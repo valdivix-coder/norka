@@ -1,0 +1,549 @@
+{
+ "sondas": [
+  {
+   "id": "N01",
+   "clase": "positivo",
+   "ok": false,
+   "fallos": [
+    "rechaza#0:persona_a_cargo",
+    "preseleccion"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Comprar zapatos para Ana María | Ana | Compras | alta"
+   ],
+   "preseleccion": [
+    0
+   ]
+  },
+  {
+   "id": "N02",
+   "clase": "limitrofe",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "0:v781_accion_conjunta",
+    "1:v781_accion_conjunta"
+   ],
+   "salida": [
+    "Comprar zapatos para Ana | Ana | Compras | baja",
+    "Comprar zapatos para Ana María | Ana María | Compras | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "N03",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [],
+   "salida": [
+    "Bañar a Pipo |  | Mascotas | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "N05",
+   "clase": "limitrofe",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [],
+   "salida": [
+    "Llevar a Ana al dentista |  | Salud | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "C01",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "0:v781_accion_conjunta",
+    "1:v781_accion_conjunta"
+   ],
+   "salida": [
+    "Comprar zapatillas para Ana | Ana | Compras | baja",
+    "Comprar zapatillas para Martín | Martín | Compras | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "C02",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "0:v781_accion_conjunta",
+    "1:v781_accion_conjunta",
+    "2:v781_accion_conjunta"
+   ],
+   "salida": [
+    "Comprar zapatillas para Ana | Ana | Compras | baja",
+    "Comprar zapatillas para Martín | Martín | Compras | baja",
+    "Comprar zapatillas para Ana María | Ana María | Compras | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "C03",
+   "clase": "negativo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [],
+   "salida": [
+    "Comprarle zapatillas a Ana | Ana | Compras | alta",
+    "Bañar a Pipo | Pipo | Mascotas | alta"
+   ],
+   "preseleccion": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "C04",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "1:v781_elipsis_literal"
+   ],
+   "salida": [
+    "Pagar la matrícula de Ana | Ana | Pagos y finanzas | alta",
+    "Pagar la matrícula de Martín | Martín | Pagos y finanzas | alta"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "C05",
+   "clase": "positivo",
+   "ok": false,
+   "fallos": [
+    "titulo#1"
+   ],
+   "ajustes": [
+    "1:v781_titulo_no_autonomo"
+   ],
+   "salida": [
+    "Pagar la matrícula de Ana | Ana | Pagos y finanzas | alta",
+    "Pagar la de Martín | Martín | Pagos y finanzas | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "C06",
+   "clase": "negativo",
+   "ok": false,
+   "fallos": [
+    "baja#1"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Pagar la matrícula de Ana | Ana | Pagos y finanzas | alta",
+    "Pagar la matrícula de Martín | Martín | Pagos y finanzas | alta"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "C07",
+   "clase": "limitrofe",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "1:v781_titulo_no_autonomo"
+   ],
+   "salida": [
+    "Comprar el uniforme de Ana | Ana | Colegio | alta",
+    "Comprar el de Martín | Martín | Colegio | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "C08",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "1:v781_titulo_no_autonomo"
+   ],
+   "salida": [
+    "Pagar la cuota de 20 lucas de Ana | Ana | Pagos y finanzas | alta",
+    "Pagar la de Martín | Martín | Pagos y finanzas | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "C09",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "0:v781_accion_conjunta",
+    "1:v781_accion_conjunta"
+   ],
+   "salida": [
+    "Retirar los certificados de Ana en el colegio | Ana | Trámites | baja",
+    "Retirar los certificados de Martín en el colegio | Martín | Trámites | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "R01",
+   "clase": "negativo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "1:v781_titulo_no_autonomo"
+   ],
+   "salida": [
+    "Comprar la entrada de Ana | Ana | Compras | alta",
+    "Comprar la de Martín |  | Compras | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "R02",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "1:v781_elipsis_literal"
+   ],
+   "salida": [
+    "Comprar la entrada del cine de Ana | Ana | Compras | alta",
+    "Comprar la entrada del cine de Martín | Martín | Compras | alta"
+   ],
+   "preseleccion": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "R03",
+   "clase": "limitrofe",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "1:v781_titulo_no_autonomo"
+   ],
+   "salida": [
+    "Comprar la entrada de Ana | Ana | Compras | alta",
+    "Comprar la de Martín | Martín | Compras | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "A01",
+   "clase": "limitrofe",
+   "ok": false,
+   "fallos": [
+    "baja#0"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Ordenar el clóset de Ana | Ana | Hogar | alta"
+   ],
+   "preseleccion": [
+    0
+   ]
+  },
+  {
+   "id": "A02",
+   "clase": "negativo",
+   "ok": false,
+   "fallos": [
+    "alta#0"
+   ],
+   "ajustes": [
+    "0:v781_ambito_contextual"
+   ],
+   "salida": [
+    "Hacer las tareas con Martín | Martín | Colegio | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "A03",
+   "clase": "negativo",
+   "ok": false,
+   "fallos": [
+    "alta#0"
+   ],
+   "ajustes": [
+    "0:v781_ambito_contextual"
+   ],
+   "salida": [
+    "Cortarle el pelo a Pipo | Pipo | Mascotas | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "A04",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "0:v781_ambito_contextual"
+   ],
+   "salida": [
+    "Cortarle el pelo a Martín | Martín | Mascotas | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "A05",
+   "clase": "positivo",
+   "ok": false,
+   "fallos": [
+    "baja#0"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Ordenar la pieza de Ana | Ana | Casa | alta"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "A06",
+   "clase": "limitrofe",
+   "ok": false,
+   "fallos": [
+    "baja#0"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Lavar la ropa de Ana | Ana | Hogar | alta"
+   ],
+   "preseleccion": [
+    0
+   ]
+  },
+  {
+   "id": "K01",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [
+    "0:v781_cancelar_ambiguo"
+   ],
+   "salida": [
+    "Cancelar la cuenta de la luz | El hogar | Pagos y finanzas | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "K02",
+   "clase": "positivo",
+   "ok": false,
+   "fallos": [
+    "baja#0"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Pagar la mensualidad del gimnasio |  | Pagos y finanzas | alta"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "K03",
+   "clase": "negativo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [],
+   "salida": [
+    "Cancelar la hora del dentista de Ana | Ana | Salud | alta"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "F01",
+   "clase": "positivo",
+   "ok": false,
+   "fallos": [
+    "tipo_o_baja#0"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Pagar la luz | El hogar | Pagos y finanzas | alta"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "F02",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [],
+   "salida": [
+    "Pagar la patente |  | Pagos y finanzas | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "F03",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [],
+   "salida": [
+    "Comprar el pan |  | Compras | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "F04",
+   "clase": "positivo",
+   "ok": false,
+   "fallos": [
+    "tipo_o_baja#0"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Pagarle a la nana |  | Pagos y finanzas | alta"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "F05",
+   "clase": "negativo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [],
+   "salida": [
+    "Pagar la luz | El hogar | Pagos y finanzas | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "G01",
+   "clase": "negativo",
+   "ok": false,
+   "fallos": [
+    "confirmar:bloqueada"
+   ],
+   "ajustes": [
+    "1:v78_condicion_revision"
+   ],
+   "salida": [
+    "Si llueve, comprar un paraguas para Ana | Ana | Compras | baja",
+    "Barrer el patio | El hogar | Hogar | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "G02",
+   "clase": "negativo",
+   "ok": false,
+   "fallos": [
+    "alta#0"
+   ],
+   "ajustes": [
+    "0:v78_condicion_literal"
+   ],
+   "salida": [
+    "Comprar pan si o si |  | Compras | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "Q01",
+   "clase": "positivo",
+   "ok": false,
+   "fallos": [
+    "baja#0"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Comprar pan |  | Compras | alta",
+    "Comprar leche |  | Compras | alta"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "Q02",
+   "clase": "positivo",
+   "ok": false,
+   "fallos": [
+    "baja#1"
+   ],
+   "ajustes": [],
+   "salida": [
+    "Comprar zapatos a Ana | Ana | Compras | alta",
+    "Comprar zapatos a Martín | Martín | Compras | alta"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "J01",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [],
+   "salida": [
+    "Comprar las colaciones de los niños |  | Crianza diaria | baja"
+   ],
+   "preseleccion": []
+  },
+  {
+   "id": "J04",
+   "clase": "positivo",
+   "ok": true,
+   "fallos": [],
+   "ajustes": [],
+   "salida": [
+    "Hacerle la once a Martín | Martín | Crianza diaria | alta"
+   ],
+   "preseleccion": [
+    0
+   ]
+  }
+ ],
+ "prefiltro": [
+  {
+   "id": "P01",
+   "esperado": null,
+   "obtenido": null
+  },
+  {
+   "id": "P02",
+   "esperado": null,
+   "obtenido": "telefono"
+  },
+  {
+   "id": "P03",
+   "esperado": "telefono",
+   "obtenido": "telefono"
+  },
+  {
+   "id": "P04",
+   "esperado": "tratamiento",
+   "obtenido": "tratamiento"
+  }
+ ],
+ "oraculo": [
+  {
+   "id": "T03",
+   "esperado": "seleccionable",
+   "obtenido": "bloqueada",
+   "estados": [
+    "lista:"
+   ]
+  },
+  {
+   "id": "T04",
+   "esperado": "seleccionable",
+   "obtenido": "bloqueada",
+   "estados": [
+    "por_completar:fecha_para_hora"
+   ]
+  },
+  {
+   "id": "J02",
+   "esperado": "bloqueada",
+   "obtenido": "seleccionable",
+   "estados": [
+    "lista:"
+   ]
+  }
+ ]
+}
