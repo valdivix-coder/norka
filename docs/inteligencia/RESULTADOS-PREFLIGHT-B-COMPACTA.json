@@ -1,0 +1,98 @@
+{
+  "estado": "B autorizada pero bloqueada por cuota real no verificada",
+  "revision": "dbedfca3fd4423211aebb2b1da7f7100d27141f1",
+  "run": 46199667535,
+  "job": 141148795802,
+  "artefacto": {
+    "id": 15285645508,
+    "sha256": "6bdaeb9c3fde79a58ba92776e1c6601bb9080c0c9ad903cacdbdcdecb09f21e2"
+  },
+  "validacion": {
+    "arnes": {
+      "pasaron": 404,
+      "total": 404
+    },
+    "congelacion": {
+      "verificadas": 77,
+      "total": 77
+    },
+    "suite": {
+      "pasaron": 10,
+      "total": 10
+    },
+    "cuerpos": {
+      "verificados": 52,
+      "total": 52
+    },
+    "locales": [
+      "N06",
+      "N07"
+    ],
+    "simulacion": 52,
+    "solicitudesReales": 0,
+    "countTokensNuevos": 0
+  },
+  "historico": {
+    "b77": {
+      "n": 14,
+      "esperadas": 17,
+      "bruta": {
+        "estricta": 10,
+        "acciones": 13
+      },
+      "v76": {
+        "estricta": 12,
+        "acciones": 15
+      },
+      "v77": {
+        "estricta": 12,
+        "acciones": 15
+      },
+      "v78": {
+        "estricta": 14,
+        "acciones": 17
+      },
+      "v781": {
+        "estricta": 14,
+        "acciones": 17
+      },
+      "v782": {
+        "estricta": 14,
+        "acciones": 17
+      },
+      "v783": {
+        "estricta": 14,
+        "acciones": 17
+      },
+      "alertasF14": [
+        "bruta:0:persona_no_mencionada"
+      ]
+    },
+    "alertas": {
+      "total": 62,
+      "patronesUnicos": 33,
+      "personasIguales": 61,
+      "personasDistintas": 1,
+      "personasIgualesNoNull": 47,
+      "ambosNull": 14,
+      "listas": 46,
+      "preseleccionadas": 25,
+      "preseleccionesConCamposPrincipalesDistintos": 0,
+      "listasConCamposPrincipalesDistintos": 0,
+      "ambitoDistinto": 2,
+      "estado": "inventario; no se modificó el evaluador ni se certifica equivalencia semántica plena"
+    }
+  },
+  "generacion": {
+    "casosEjecutados": 0,
+    "totalElegibles": 52,
+    "precision": null,
+    "latencia": null,
+    "tokensEfectivos": null
+  },
+  "avance": {
+    "hitos": 4,
+    "total": 30,
+    "ponderado": 15
+  }
+}
