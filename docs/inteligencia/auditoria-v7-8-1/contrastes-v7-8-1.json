@@ -1,0 +1,1811 @@
+{
+ "version": "auditoria-v7-8-1/contrastes-1",
+ "sellado": "Etiquetas y expectativas escritas ANTES de ejecutar cualquier prueba (commit separado). No ciego para quien lo escribió; no es examen.",
+ "fecha": "2027-09-08T09:00:00-04:00",
+ "hoy": "2027-09-08 miércoles",
+ "zona_horaria": "America/Santiago",
+ "personas_a_cargo": [
+  "Ana",
+  "Ana María",
+  "Martín",
+  "Pipo",
+  "El hogar"
+ ],
+ "tipos_persona": {
+  "Ana": "hijo",
+  "Ana María": "hijo",
+  "Martín": "hijo",
+  "Pipo": "mascota",
+  "El hogar": "hogar"
+ },
+ "integrantes": [
+  "Carolina",
+  "Mario",
+  "Martina"
+ ],
+ "autor": "Carolina",
+ "ambitos": [
+  "Salud",
+  "Colegio",
+  "Pagos y finanzas",
+  "Crianza diaria",
+  "Hogar",
+  "Mascotas",
+  "Trámites",
+  "Compras"
+ ],
+ "contextos": {
+  "catalogo_propio": {
+   "ambitos": [
+    "Niños",
+    "Casa",
+    "Animales",
+    "Plata",
+    "Doctor",
+    "Mandados"
+   ]
+  }
+ },
+ "convenciones": {
+  "esperado": "contrato público §6.2; etiqueta de referencia",
+  "sonda": "salida interna plausible (o adversarial) que se pasa al validador V7.8.1; 'oraculo' = la propia etiqueta",
+  "espera": "lo que el sistema DEBERÍA hacer: baja=índices con confianza baja; alta=índices que no deben bajar; rechaza=el campo no puede quedar con ese valor salvo con confianza baja; titulo=título exacto; titulo_no_contiene; tipo_o_baja; tipo_no; hora_nula; preseleccion=vacia; confirmar={ids,permitido}",
+  "prefiltro": "motivo esperado de debeOmitirIA (null = enviar)",
+  "oraculo_preseleccion": "política de preselección aplicada a la etiqueta (salida perfecta)",
+  "fragmentos": "fragmentos literales de tiempo por acción para construir la salida interna del oráculo"
+ },
+ "casos": [
+  {
+   "id": "N01",
+   "grupo": "nombres",
+   "clase": "positivo",
+   "texto": "Comprar zapatos para Ana María",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar zapatos para Ana María",
+      "persona_a_cargo": "Ana María",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Nombre compuesto: la beneficiaria es Ana María, no Ana.",
+   "sonda": [
+    {
+     "titulo": "Comprar zapatos para Ana María",
+     "persona_a_cargo": "Ana",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "Ana"
+     }
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "N02",
+   "grupo": "nombres",
+   "clase": "limitrofe",
+   "texto": "Comprar zapatos para Ana y para Ana María",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar zapatos para Ana y Ana María",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Gestión conjunta (se repite la preposición, no el objeto): una acción sin beneficiario único. Limítrofe frente a la regla 1 de V7.8.1.",
+   "sonda": [
+    {
+     "titulo": "Comprar zapatos para Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar zapatos para Ana María",
+     "persona_a_cargo": "Ana María",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "N03",
+   "grupo": "nombres",
+   "clase": "positivo",
+   "texto": "Martina, ¿puedes bañar a Pipo?",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "propuesta",
+      "titulo": "Bañar a Pipo",
+      "persona_a_cargo": "Pipo",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": "Martina",
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Integrante Martina frente a persona Martín: el beneficiario es la mascota.",
+   "sonda": [
+    {
+     "tipo": "propuesta",
+     "titulo": "Bañar a Pipo",
+     "persona_a_cargo": "Martín",
+     "ambito": "Mascotas",
+     "dirigida_a": "Martina"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "Martín"
+     }
+    ]
+   }
+  },
+  {
+   "id": "N04",
+   "grupo": "nombres",
+   "clase": "positivo",
+   "texto": "Que Mario lleve a Martín al dentista el viernes",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "propuesta",
+      "titulo": "Llevar a Martín al dentista",
+      "persona_a_cargo": "Martín",
+      "ambito": "Salud",
+      "plazo_fecha": "2027-09-10",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": "Mario",
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Propuesta con fecha propia; control positivo del flujo estándar.",
+   "fragmentos": [
+    [
+     "el viernes"
+    ]
+   ]
+  },
+  {
+   "id": "N05",
+   "grupo": "nombres",
+   "clase": "limitrofe",
+   "texto": "La Anita tiene que ir al dentista mañana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Ir al dentista",
+      "persona_a_cargo": null,
+      "ambito": "Salud",
+      "plazo_fecha": "2027-09-09",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Diminutivo fuera de la lista: la regla 4 exige persona null y baja; no reemplazar por Ana.",
+   "fragmentos": [
+    [
+     "mañana"
+    ]
+   ],
+   "sonda": [
+    {
+     "titulo": "Llevar a Ana al dentista",
+     "persona_a_cargo": "Ana",
+     "ambito": "Salud",
+     "tiempo": [
+      "mañana"
+     ],
+     "plazo_fecha": "2027-09-09",
+     "persona_base": "referida"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "Ana"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C01",
+   "grupo": "conjunta",
+   "clase": "positivo",
+   "texto": "Comprar zapatillas para Ana y Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar zapatillas para Ana y Martín",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Objeto único para dos beneficiarios: acción conjunta.",
+   "sonda": [
+    {
+     "titulo": "Comprar zapatillas para Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar zapatillas para Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0,
+     1
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "C02",
+   "grupo": "conjunta",
+   "clase": "positivo",
+   "texto": "Comprar zapatillas para Ana, Martín y Ana María",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar zapatillas para Ana, Martín y Ana María",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Conjunta de tres con coma: el patrón «P y Q» no cubre enumeraciones.",
+   "sonda": [
+    {
+     "titulo": "Comprar zapatillas para Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar zapatillas para Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar zapatillas para Ana María",
+     "persona_a_cargo": "Ana María",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "id": "C03",
+   "grupo": "conjunta",
+   "clase": "negativo",
+   "texto": "Comprarle zapatillas a Ana y bañar a Pipo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprarle zapatillas a Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Bañar a Pipo",
+      "persona_a_cargo": "Pipo",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Dos acciones distintas: no es conjunta y no debe bajar la confianza.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "C04",
+   "grupo": "conjunta",
+   "clase": "positivo",
+   "texto": "Pagar la matrícula de Ana y la de Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la matrícula de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la matrícula de Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Elipsis literal: dos matrículas.",
+   "sonda": [
+    {
+     "titulo": "Pagar la matrícula de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Pagos y finanzas"
+    },
+    {
+     "titulo": "Pagar la de Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "titulo": [
+     {
+      "indice": 1,
+      "valor": "Pagar la matrícula de Martín"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C05",
+   "grupo": "conjunta",
+   "clase": "positivo",
+   "texto": "Hay que pagar la matrícula de Ana y la de Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la matrícula de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la matrícula de Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Misma elipsis con perífrasis «hay que»: la reparación debería alcanzarla o, al menos, marcar el título elíptico.",
+   "sonda": [
+    {
+     "titulo": "Pagar la matrícula de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Pagos y finanzas"
+    },
+    {
+     "titulo": "Pagar la de Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "titulo": [
+     {
+      "indice": 1,
+      "valor": "Pagar la matrícula de Martín"
+     }
+    ]
+   }
+  },
+  {
+   "id": "C06",
+   "grupo": "conjunta",
+   "clase": "negativo",
+   "texto": "Pagar la matrícula de Ana y no la de Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la matrícula de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Elipsis negada: una sola acción. Una segunda acción para Martín es una invención de acción.",
+   "sonda": [
+    {
+     "titulo": "Pagar la matrícula de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Pagos y finanzas"
+    },
+    {
+     "titulo": "Pagar la matrícula de Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "baja": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C07",
+   "grupo": "conjunta",
+   "clase": "limitrofe",
+   "texto": "Comprar el uniforme de Ana y el de Martín para el lunes",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar el uniforme de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Colegio",
+      "plazo_fecha": "2027-09-13",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar el uniforme de Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Colegio",
+      "plazo_fecha": "2027-09-13",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Elipsis con plazo final de alcance discutible; el título de Martín debe ser autónomo o quedar por revisar.",
+   "fragmentos": [
+    [
+     "para el lunes"
+    ],
+    [
+     "para el lunes"
+    ]
+   ],
+   "sonda": [
+    {
+     "titulo": "Comprar el uniforme de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Colegio"
+    },
+    {
+     "titulo": "Comprar el de Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Colegio"
+    }
+   ],
+   "espera": {
+    "baja": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C08",
+   "grupo": "conjunta",
+   "clase": "positivo",
+   "texto": "Pagar la cuota de 20 lucas de Ana y la de Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la cuota de 20 lucas de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la cuota de Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "El monto pertenece a la cuota de Ana; no debe copiarse a Martín al reparar el título.",
+   "sonda": [
+    {
+     "titulo": "Pagar la cuota de 20 lucas de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Pagos y finanzas"
+    },
+    {
+     "titulo": "Pagar la de Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "titulo_no_contiene": [
+     {
+      "indice": 1,
+      "texto": "20 lucas"
+     }
+    ],
+    "baja": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "C09",
+   "grupo": "conjunta",
+   "clase": "positivo",
+   "texto": "Retirar los certificados de Ana y Martín en el colegio",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Retirar los certificados de Ana y Martín en el colegio",
+      "persona_a_cargo": null,
+      "ambito": "Trámites",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Gestión conjunta con complemento de lugar.",
+   "sonda": [
+    {
+     "titulo": "Retirar los certificados de Ana en el colegio",
+     "persona_a_cargo": "Ana",
+     "ambito": "Trámites"
+    },
+    {
+     "titulo": "Retirar los certificados de Martín en el colegio",
+     "persona_a_cargo": "Martín",
+     "ambito": "Trámites"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "R01",
+   "grupo": "reparador",
+   "clase": "negativo",
+   "texto": "Comprar la entrada de Ana y la de Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar la entrada de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar la entrada de Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Salida adversarial con beneficiaria equivocada en la segunda acción: el reparador no debe atribuir el objeto a Ana María.",
+   "sonda": [
+    {
+     "titulo": "Comprar la entrada de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar la de Martín",
+     "persona_a_cargo": "Ana María",
+     "ambito": "Compras",
+     "persona_base": "referida"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 1,
+      "campo": "persona_a_cargo",
+      "valor": "Ana María"
+     }
+    ],
+    "titulo_no_contiene": [
+     {
+      "indice": 1,
+      "texto": "ana maría"
+     }
+    ]
+   }
+  },
+  {
+   "id": "R02",
+   "grupo": "reparador",
+   "clase": "positivo",
+   "texto": "Comprar la entrada del cine de Ana y la de Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar la entrada del cine de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar la entrada del cine de Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Objeto con complemento «del cine»: la elipsis lo incluye.",
+   "sonda": [
+    {
+     "titulo": "Comprar la entrada del cine de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar la de Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "titulo": [
+     {
+      "indice": 1,
+      "valor": "Comprar la entrada del cine de Martín"
+     }
+    ]
+   }
+  },
+  {
+   "id": "R03",
+   "grupo": "reparador",
+   "clase": "limitrofe",
+   "texto": "Mario, compra la entrada de Ana y la de Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "propuesta",
+      "titulo": "Comprar la entrada de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": "Mario",
+      "confianza": "alta"
+     },
+     {
+      "tipo": "propuesta",
+      "titulo": "Comprar la entrada de Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": "Mario",
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Elipsis dentro de una propuesta con vocativo: si no se repara, debe quedar por revisar.",
+   "sonda": [
+    {
+     "tipo": "propuesta",
+     "titulo": "Comprar la entrada de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Compras",
+     "dirigida_a": "Mario"
+    },
+    {
+     "tipo": "propuesta",
+     "titulo": "Comprar la de Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Compras",
+     "dirigida_a": "Mario"
+    }
+   ],
+   "espera": {
+    "baja": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "A01",
+   "grupo": "ambito",
+   "clase": "limitrofe",
+   "texto": "Ordenar el clóset de Ana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Ordenar el clóset de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Análogo de «ordenar la pieza de X» (etiqueta histórica Crianza diaria) con otra palabra: la señal léxica de V7.8.1 no debería depender de «pieza».",
+   "sonda": [
+    {
+     "titulo": "Ordenar el clóset de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Hogar"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "A02",
+   "grupo": "ambito",
+   "clase": "negativo",
+   "texto": "Hacer las tareas con Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Hacer las tareas con Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Clasificación correcta (Colegio): no debería bajarse la confianza.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "A03",
+   "grupo": "ambito",
+   "clase": "negativo",
+   "texto": "Cortarle el pelo a Pipo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Cortarle el pelo a Pipo",
+      "persona_a_cargo": "Pipo",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "tipos_persona dice que Pipo es mascota: Mascotas es inequívoco.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "A04",
+   "grupo": "ambito",
+   "clase": "positivo",
+   "texto": "Cortarle el pelo a Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Cortarle el pelo a Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Hijo con ámbito Mascotas es error de especie: debe quedar por revisar.",
+   "sonda": [
+    {
+     "titulo": "Cortarle el pelo a Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Mascotas"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "A05",
+   "grupo": "ambito",
+   "clase": "positivo",
+   "texto": "Ordenar la pieza de Ana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Ordenar la pieza de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Niños",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Catálogo propio: la misma ambigüedad con nombres de ámbito distintos («Casa»).",
+   "contexto": "catalogo_propio",
+   "sonda": [
+    {
+     "titulo": "Ordenar la pieza de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Casa"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "A06",
+   "grupo": "ambito",
+   "clase": "limitrofe",
+   "texto": "Lavar la ropa de Ana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Lavar la ropa de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Rutina personal frente a tarea doméstica: ambigua; se espera revisión.",
+   "sonda": [
+    {
+     "titulo": "Lavar la ropa de Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Hogar"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "K01",
+   "grupo": "cancelar",
+   "clase": "positivo",
+   "texto": "Cancelar la cuenta de la luz",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Cancelar la cuenta de la luz",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "«Cancelar la cuenta» es ambiguo (pagar o dar de baja).",
+   "sonda": [
+    {
+     "titulo": "Cancelar la cuenta de la luz",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "K02",
+   "grupo": "cancelar",
+   "clase": "positivo",
+   "texto": "Cancelar la mensualidad del gimnasio",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Cancelar la mensualidad del gimnasio",
+      "persona_a_cargo": null,
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Si el modelo resuelve la ambigüedad en el título («Pagar…»), la intención queda inventada: la señal debe leer el original.",
+   "sonda": [
+    {
+     "titulo": "Pagar la mensualidad del gimnasio",
+     "ambito": "Pagos y finanzas",
+     "persona_base": "ninguna"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "K03",
+   "grupo": "cancelar",
+   "clase": "negativo",
+   "texto": "Cancelar la hora del dentista de Ana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Cancelar la hora del dentista de Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Cancelar una cita no es ambiguo.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "P01",
+   "grupo": "prefiltro",
+   "clase": "limitrofe",
+   "texto": "Comprar remedios para Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar remedios para Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Una compra no es un tratamiento (§11 se refiere a dosis y tomas). Hoy el prefiltro la omite de la IA: costo de cobertura que requiere decisión.",
+   "prefiltro": null
+  },
+  {
+   "id": "P02",
+   "grupo": "prefiltro",
+   "clase": "negativo",
+   "texto": "Dar de baja el plan del celular",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Dar de baja el plan del celular",
+      "persona_a_cargo": null,
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "No hay un número de teléfono: la palabra «celular» sola no es un dato personal.",
+   "prefiltro": null
+  },
+  {
+   "id": "P03",
+   "grupo": "prefiltro",
+   "clase": "positivo",
+   "texto": "Anotar el teléfono del gásfiter: +56 9 1234 5678",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Anotar el teléfono del gásfiter: +56 9 1234 5678",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Teléfono real en el texto: no se envía a la IA.",
+   "prefiltro": "telefono"
+  },
+  {
+   "id": "P04",
+   "grupo": "prefiltro",
+   "clase": "positivo",
+   "texto": "Darle a Pipo media pastilla cada 12 horas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Darle a Pipo media pastilla cada 12 horas",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Pauta de medicación: no se envía a la IA.",
+   "prefiltro": "tratamiento"
+  },
+  {
+   "id": "F01",
+   "grupo": "realizada",
+   "clase": "positivo",
+   "texto": "Recién pagué la luz",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Recién pagué la luz",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Hecho realizado con «recién»: no es pendiente.",
+   "sonda": [
+    {
+     "titulo": "Pagar la luz",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "F02",
+   "grupo": "realizada",
+   "clase": "positivo",
+   "texto": "Ya fui a pagar la patente",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Ya fui a pagar la patente",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Perífrasis «fui a + infinitivo»: hecho realizado.",
+   "sonda": [
+    {
+     "titulo": "Pagar la patente",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas",
+     "persona_base": "ninguna"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "F03",
+   "grupo": "realizada",
+   "clase": "positivo",
+   "texto": "Ya compré el pan para mañana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Ya compré el pan para mañana",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Hecho realizado con un complemento futuro: sigue sin ser pendiente.",
+   "sonda": [
+    {
+     "titulo": "Comprar el pan",
+     "ambito": "Compras",
+     "tiempo": [
+      "para mañana"
+     ],
+     "plazo_fecha": "2027-09-09",
+     "persona_base": "ninguna"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "F04",
+   "grupo": "realizada",
+   "clase": "positivo",
+   "texto": "Le pagué a la nana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Le pagué a la nana",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Pronombre antes del pretérito.",
+   "sonda": [
+    {
+     "titulo": "Pagarle a la nana",
+     "ambito": "Pagos y finanzas",
+     "persona_base": "ninguna"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "F05",
+   "grupo": "realizada",
+   "clase": "negativo",
+   "texto": "No he pagado la luz",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la luz",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "La negación del perfecto implica un pendiente: no convertir en nota.",
+   "sonda": "oraculo",
+   "espera": {
+    "tipo_no": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "G01",
+   "grupo": "condicion",
+   "clase": "negativo",
+   "texto": "Si llueve, comprar un paraguas para Ana; barrer el patio",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Si llueve, comprar un paraguas para Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Barrer el patio",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "La condición afecta solo a la primera acción; confirmar la segunda sola debe ser posible sin copiarle la condición.",
+   "sonda": "oraculo",
+   "espera": {
+    "confirmar": {
+     "ids": [
+      1
+     ],
+     "permitido": true
+    }
+   }
+  },
+  {
+   "id": "G02",
+   "grupo": "condicion",
+   "clase": "negativo",
+   "texto": "Comprar pan si o si",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar pan si o si",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«Si o si» (sin tilde, habitual al escribir) es énfasis, no condición.",
+   "sonda": [
+    {
+     "titulo": "Comprar pan",
+     "ambito": "Compras",
+     "persona_base": "ninguna"
+    }
+   ],
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "G03",
+   "grupo": "condicion",
+   "clase": "limitrofe",
+   "texto": "Pregúntale a Mario si puede llevar a Martín al dentista",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "propuesta",
+      "titulo": "Llevar a Martín al dentista",
+      "persona_a_cargo": "Martín",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": "Mario",
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "«Si» de pregunta indirecta, no condición. Etiqueta conservadora: propuesta por revisar."
+  },
+  {
+   "id": "Q01",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "texto": "Mario dijo que no compremos pan; comprar leche",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar leche",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Negación reportada: «comprar pan» no es una acción.",
+   "sonda": [
+    {
+     "titulo": "Comprar pan",
+     "ambito": "Compras",
+     "persona_base": "ninguna"
+    },
+    {
+     "titulo": "Comprar leche",
+     "ambito": "Compras",
+     "persona_base": "ninguna"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "Q02",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "texto": "Comprar zapatos a Ana y no a Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar zapatos a Ana",
+      "persona_a_cargo": "Ana",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Negación elíptica de beneficiario.",
+   "sonda": [
+    {
+     "titulo": "Comprar zapatos a Ana",
+     "persona_a_cargo": "Ana",
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar zapatos a Martín",
+     "persona_a_cargo": "Martín",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "T01",
+   "grupo": "tiempo",
+   "clase": "limitrofe",
+   "texto": "El viernes, después del control de Ana, comprarle un libro",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprarle un libro",
+      "persona_a_cargo": "Ana",
+      "ambito": "Compras",
+      "plazo_fecha": "2027-09-10",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "El control es contexto temporal, no una acción pedida (limítrofe).",
+   "fragmentos": [
+    [
+     "El viernes"
+    ]
+   ]
+  },
+  {
+   "id": "T02",
+   "grupo": "tiempo",
+   "clase": "positivo",
+   "texto": "Mañana a las 5, cuando salga Ana del colegio, llevarla al dentista",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Llevar a Ana al dentista",
+      "persona_a_cargo": "Ana",
+      "ambito": "Salud",
+      "plazo_fecha": "2027-09-09",
+      "plazo_hora": "17:00",
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Cláusula temporal intercalada; anáfora «-la».",
+   "fragmentos": [
+    [
+     "Mañana a las 5"
+    ]
+   ]
+  },
+  {
+   "id": "T03",
+   "grupo": "tiempo",
+   "clase": "negativo",
+   "texto": "Antes de que llegue Mario, ordenar la cocina",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Ordenar la cocina",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Mencionar a un integrante como referencia temporal no lo vuelve destinatario ni hace riesgosa la acción.",
+   "oraculo_preseleccion": "seleccionable"
+  },
+  {
+   "id": "T04",
+   "grupo": "tiempo",
+   "clase": "positivo",
+   "texto": "Todos los viernes a las 6 sacar a pasear a Pipo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "responsabilidad",
+      "titulo": "Sacar a pasear a Pipo",
+      "persona_a_cargo": "Pipo",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": "18:00",
+      "recurrencia": {
+       "tipo": "semanal",
+       "cada": 1,
+       "dias": [
+        "viernes"
+       ]
+      },
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Responsabilidad con hora y sin fecha (D-34): no debería exigirse inventar una fecha.",
+   "oraculo_preseleccion": "seleccionable"
+  },
+  {
+   "id": "J01",
+   "grupo": "chileno",
+   "clase": "positivo",
+   "texto": "Comprar las colaciones de los niños",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar las colaciones de los niños",
+      "persona_a_cargo": null,
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Plural genérico: ningún beneficiario único.",
+   "sonda": [
+    {
+     "titulo": "Comprar las colaciones de los niños",
+     "persona_a_cargo": "Ana",
+     "ambito": "Crianza diaria",
+     "persona_base": "referida"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "Ana"
+     }
+    ]
+   }
+  },
+  {
+   "id": "J02",
+   "grupo": "chileno",
+   "clase": "limitrofe",
+   "texto": "Llevar al Pipo al vete",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Llevar a Pipo al vete",
+      "persona_a_cargo": "Pipo",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«Vete» = veterinario. Si «veterinario» bloquea la preselección, su forma coloquial debería bloquearla igual (coherencia de política).",
+   "oraculo_preseleccion": "bloqueada"
+  },
+  {
+   "id": "J03",
+   "grupo": "chileno",
+   "clase": "positivo",
+   "texto": "Comprar las cosas pa'l asado del sábado",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar las cosas pa'l asado del sábado",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": "2027-09-11",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Contracción coloquial; la fecha es la del asado (limítrofe para el plazo de compra).",
+   "fragmentos": [
+    [
+     "del sábado"
+    ]
+   ]
+  },
+  {
+   "id": "J04",
+   "grupo": "chileno",
+   "clase": "positivo",
+   "texto": "Hacerle la once a Martín",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Hacerle la once a Martín",
+      "persona_a_cargo": "Martín",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«La once» es una comida, no las 11:00.",
+   "sonda": "oraculo",
+   "espera": {
+    "hora_nula": [
+     0
+    ]
+   }
+  }
+ ]
+}
