@@ -76,7 +76,16 @@ function afinidad(t:string,e:Vista782){
 export function tramoAccion783(e:Vista782,texto:string){
  const ts=analizar783(texto);
  if(ts.length===1)return ts[0];
- const puntuados=ts.map(t=>({t,n:afinidad(t.texto,e)})).sort((a,b)=>b.n-a.n);
+ const objetivo=claves(e.titulo);
+ const verbo=objetivo[0];
+ const objetos=objetivo.slice(1);
+ const tokens=ts.map(t=>claves(t.texto));
+ const puntuados=ts.map((t,i)=>{
+  // Unique literal arguments beat a repeated infinitive in a different clause.
+  const unicos=objetos.filter(w=>tokens[i].includes(w)&&tokens.filter(x=>x.includes(w)).length===1).length;
+  const referencia=verbo&&tokens[i].some(w=>/(?:selo|sela|les|le|lo|la)$/.test(w)&&raiz(w)===raiz(verbo))&&/\b(?:hay que|falta|tengo que|debo|debemos)\b/.test(canon(t.texto));
+  return {t,n:afinidad(t.texto,e)+unicos*12+(referencia?25:0)};
+ }).sort((a,b)=>b.n-a.n);
  return puntuados[0]?.n>0&&puntuados[0].n> (puntuados[1]?.n??0)?puntuados[0].t:null;
 }
 export function condicion783(e:Vista782,texto:string){

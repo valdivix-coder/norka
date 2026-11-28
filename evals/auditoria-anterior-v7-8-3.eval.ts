@@ -60,7 +60,7 @@ function evaluarSonda(c: Caso) {
   for (const x of E.tipo_no ?? []) if (el(x.indice)?.tipo === x.valor) fallos.push(`tipo_no#${x.indice}`);
   for (const i of E.hora_nula ?? []) if (el(i)?.plazo_hora !== null) fallos.push(`hora_nula#${i}`);
   const s = iniciarRevision(a, ctxRev(c.texto, D.personas_a_cargo, D.integrantes, D.autor, ambitosDe(c)))!;
-  const pre = preseleccionV782(s);
+  const pre = preseleccionV782(s,D.tipos_persona);
   if (E.preseleccion === "vacia" && pre.length) fallos.push("preseleccion");
   if (E.confirmar) {
     let ok = true; try { confirmarRevisionV782(s, 0, E.confirmar.ids); } catch { ok = false; }
@@ -157,10 +157,10 @@ test.each([["No pagar la luz", "Pagar la luz"], ["Pagar 20 lucas del furgón", "
 
 // ------------------------------------------------------------------ 5 · cobertura de preselección con salidas perfectas (oráculo) en todos los corpus de desarrollo
 test("M-1 cobertura: proporción de acciones de referencia «alta» que cada política preselecciona si el modelo acertara todo", () => {
-  type C = { fecha: string; personas_a_cargo: string[]; integrantes: string[]; autor: string; ambitos: string[]; casos: { texto: string; esperado: Interpretacion; contexto?: string }[]; contextos?: Record<string, { ambitos: string[] }> };
+  type C = { tipos_persona?:Record<string,"hijo"|"mascota"|"hogar">; fecha: string; personas_a_cargo: string[]; integrantes: string[]; autor: string; ambitos: string[]; casos: { texto: string; esperado: Interpretacion; contexto?: string }[]; contextos?: Record<string, { ambitos: string[] }> };
   const fuentes: [string, C][] = readdirSync("evals").filter(x => /^desarrollo-.*\.json$/.test(x)).map(n => [n, JSON.parse(readFileSync("evals/" + n, "utf8")) as C]);
   fuentes.push(["contrastes-v7-8-1", D as unknown as C]);
-  const perdidas:string[]=[];const ganancias:string[]=[];
+  const perdidas:string[]=[];const ganancias:string[]=[];let sinTipos=0;
   const total = { capturas: 0, accionesAlta: 0, listas: 0, v77: 0, v78: 0, v781: 0, v782:0, bloqueadasPorOtraAccion: 0 };
   for (const [, f] of fuentes) for (const c of f.casos) {
     const esp = contratoInterpretacion.safeParse(c.esperado); if (!esp.success) continue;
@@ -171,13 +171,13 @@ test("M-1 cobertura: proporción de acciones de referencia «alta» que cada pol
     total.capturas++;
     const alta = s.items.filter(i => i.actual.confianza === "alta" && i.actual.tipo !== "nota");
     total.accionesAlta += alta.length; total.listas += s.items.filter(i => i.borrador.estado === "lista").length;
-    const a = preseleccionV77(s), b = preseleccionV78(s), d = preseleccionV781(s), n=preseleccionV782(s);
+    const a = preseleccionV77(s), b = preseleccionV78(s), d = preseleccionV781(s), n=preseleccionV782(s,f.tipos_persona);sinTipos+=preseleccionV782(s).length;
     const antes=anterior782(s);for(const i of antes.filter(i=>!n.includes(i)))perdidas.push(c.texto+" #"+i);for(const i of n.filter(i=>!antes.includes(i)))ganancias.push(c.texto+" #"+i);
     total.v77 += a.length; total.v78 += b.length; total.v781 += d.length; total.v782+=n.length;
     if (!d.length && s.items.some(i => i.actual.confianza === "baja") && s.items.some(i => i.borrador.estado === "lista")) total.bloqueadasPorOtraAccion++;
   }
   console.log("COBERTURA_ORACULO_V783", JSON.stringify(total));
-  console.log("COBERTURA_CAMBIOS_V783",JSON.stringify({perdidas,ganancias}));
+  console.log("COBERTURA_CAMBIOS_V783",JSON.stringify({perdidas,ganancias,sinTipos}));
   expect(total.capturas).toBeGreaterThan(200);
   expect(total.v781).toBeLessThanOrEqual(total.v78); expect(total.listas).toBe(182); expect(total.v782).toBeGreaterThanOrEqual(99);
 });
@@ -190,7 +190,7 @@ test("preselecciones contra etiquetas selladas: cero discrepancias estructurales
  const a=contratoInterpretacion.parse(validarV782({descartes:[],elementos:sonda.map(x=>interno(c.texto,x))},ctxVal(c)).publica);
  const s=iniciarRevision(a,ctxRev(c.texto,D.personas_a_cargo,D.integrantes,D.autor,ambitosDe(c)))!;
  const m=medirAcciones77(a,c.esperado);
- for(const i of preseleccionV782(s)){
+ for(const i of preseleccionV782(s,D.tipos_persona)){
   const p=m.pares.find(p=>p.actual===i);
   if(!p?.correcta||c.esperado.elementos[p.esperado].confianza==="baja"||compararTitulo782(a.elementos[i].titulo,c.esperado.elementos[p.esperado].titulo).diferencias.length)errores.push(c.id+":"+i);
  }
