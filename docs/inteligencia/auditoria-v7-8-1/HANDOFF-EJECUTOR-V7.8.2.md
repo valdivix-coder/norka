@@ -105,5 +105,5 @@ Cada criterio debe ser una prueba nueva en `tests/arnes/interpretacion-v7-8-2.te
 ## Al terminar
 
 - Actualizar AHORA, IMPLEMENTATION_STATUS y FASE-2 con evidencia, límites y vuelta atrás.
-- Pedir a la propietaria la decisión sobre D-37 (alcance del prefiltro) y sobre retirar o compactar el prompt V7.8.1.
+- Las decisiones D-40 a D-43 ya están tomadas en `DECISIONES-V7.8.2.md` (por delegación de la propietaria).
 - Escribir un conjunto contrastivo **nuevo** antes de la siguiente ronda: este ya fue visto por el ejecutor.

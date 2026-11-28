@@ -266,3 +266,8 @@ Rama ia-universal-v7-8-1; revisión técnica c3d317d, run 46146794670 verde, arn
 ## Auditoría independiente V7.8.1 · 28-nov-2026 (rama claude/beautiful-knuth-9zau24)
 
 Revisión técnica c3d317d (punta b80ce6c). Sin Gemini ni countTokens, sin datos reales ni gasto, sin cambios a la candidata, los corpus, las expectativas, main ni fase-2. Arnés 398/398 reproducido. 48 contrastes sellados (cf648bc) antes de probar. Prueba evals/auditoria-v7-8-1.eval.ts: 27 aprobadas y 29 hallazgos reproducidos. Veredicto: corregir antes de una nueva revisión offline. P1: beneficiaria equivocada preseleccionada por nombre compuesto; acciones negadas con confianza alta; mejora circular (reglas derivadas de los mismos 7 errores); «cancelar» leído en el título; tokens probablemente sobre +10 % (estimación); falsos negativos de privacidad del prefiltro. Cobertura de preselección con salidas perfectas: V7.7 91, V7.8 85, V7.8.1 76 de 182 listas. Informe y handoff: docs/inteligencia/auditoria-v7-8-1/. Fase 3 0/11; sin hitos nuevos. Vuelta atrás: borrar esa carpeta y los dos archivos evals/auditoria-v7-8-1*.
+
+
+## Decisiones y prompt del ejecutor V7.8.2 · 28-nov-2026
+
+La propietaria delegó las decisiones en el auditor. Registradas en docs/inteligencia/auditoria-v7-8-1/DECISIONES-V7.8.2.md: D-40 prefiltro (teléfonos por número y pautas de remedios no se envían; compras de insumos sin pauta sí), D-41 prompt (no agregar texto, tope 9.864 caracteres), D-42 preselección por acción, D-43 condición por cláusula. Prompt de continuación: PROMPT-EJECUTOR-V7.8.2.md. Sin llamadas a proveedor, sin cambios de contrato, corpus ni fases. Reversible por commit.
