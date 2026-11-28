@@ -1,0 +1,233 @@
+{
+  "version": "7.8.2",
+  "autor": "ejecutor (no independiente ni ciego)",
+  "sellado": "Antes de implementar y ejecutar la nueva candidata",
+  "catalogo": [
+    "Rosa",
+    "Rosa Elena",
+    "Pablo"
+  ],
+  "casos": [
+    {
+      "id": "N1",
+      "grupo": "nombres",
+      "texto": "Comprar botas para Rosa Elena",
+      "esperado": [
+        "Rosa Elena"
+      ],
+      "justificacion": "Coincidencia completa, consumo de tokens y control negativo."
+    },
+    {
+      "id": "N2",
+      "grupo": "nombres",
+      "texto": "Comprar botas para Rosa y Rosa Elena",
+      "esperado": [
+        "Rosa",
+        "Rosa Elena"
+      ],
+      "justificacion": "Coincidencia completa, consumo de tokens y control negativo."
+    },
+    {
+      "id": "N3",
+      "grupo": "nombres",
+      "texto": "Ir con Rosana",
+      "esperado": [],
+      "justificacion": "Coincidencia completa, consumo de tokens y control negativo."
+    },
+    {
+      "id": "N4",
+      "grupo": "nombres",
+      "texto": "ROSÁ ELENA tiene ensayo",
+      "esperado": [
+        "Rosa Elena"
+      ],
+      "justificacion": "Coincidencia completa, consumo de tokens y control negativo."
+    },
+    {
+      "id": "N5",
+      "grupo": "nombres",
+      "texto": "Rosa Elena, Pablo y Rosa",
+      "esperado": [
+        "Rosa Elena",
+        "Pablo",
+        "Rosa"
+      ],
+      "justificacion": "Coincidencia completa, consumo de tokens y control negativo."
+    },
+    {
+      "id": "Q1",
+      "grupo": "negacion",
+      "texto": "Comprar manzanas para Rosa y no para Pablo",
+      "esperado": "Pablo",
+      "justificacion": "Distinguir alcance negado de obligación afirmativa."
+    },
+    {
+      "id": "Q2",
+      "grupo": "negacion",
+      "texto": "No traer peras; comprar uvas",
+      "esperado": "peras",
+      "justificacion": "Distinguir alcance negado de obligación afirmativa."
+    },
+    {
+      "id": "Q3",
+      "grupo": "negacion",
+      "texto": "No olvidar recoger el abrigo",
+      "esperado": null,
+      "justificacion": "Distinguir alcance negado de obligación afirmativa."
+    },
+    {
+      "id": "Q4",
+      "grupo": "negacion",
+      "texto": "No he pagado el agua",
+      "esperado": null,
+      "justificacion": "Distinguir alcance negado de obligación afirmativa."
+    },
+    {
+      "id": "Q5",
+      "grupo": "negacion",
+      "texto": "Dijo que no compremos duraznos; comprar harina",
+      "esperado": "duraznos",
+      "justificacion": "Distinguir alcance negado de obligación afirmativa."
+    },
+    {
+      "id": "G1",
+      "grupo": "condicion",
+      "texto": "Si nieva, llevar guantes; ordenar la bodega",
+      "esperado": true,
+      "justificacion": "Distinguir condición de énfasis o pregunta indirecta."
+    },
+    {
+      "id": "G2",
+      "grupo": "condicion",
+      "texto": "Comprar sal sí o sí",
+      "esperado": false,
+      "justificacion": "Distinguir condición de énfasis o pregunta indirecta."
+    },
+    {
+      "id": "G3",
+      "grupo": "condicion",
+      "texto": "No sé si viene la tía",
+      "esperado": false,
+      "justificacion": "Distinguir condición de énfasis o pregunta indirecta."
+    },
+    {
+      "id": "G4",
+      "grupo": "condicion",
+      "texto": "Así se ordena la caja",
+      "esperado": false,
+      "justificacion": "Distinguir condición de énfasis o pregunta indirecta."
+    },
+    {
+      "id": "G5",
+      "grupo": "condicion",
+      "texto": "Llevar paraguas si llueve",
+      "esperado": true,
+      "justificacion": "Distinguir condición de énfasis o pregunta indirecta."
+    },
+    {
+      "id": "P1",
+      "grupo": "privacidad",
+      "texto": "Comprar un jarabe para Rosa",
+      "esperado": null,
+      "justificacion": "D-40: proteger dato o pauta; no bloquear compra genérica."
+    },
+    {
+      "id": "P2",
+      "grupo": "privacidad",
+      "texto": "Darle sus cápsulas al perro al desayuno",
+      "esperado": "tratamiento",
+      "justificacion": "D-40: proteger dato o pauta; no bloquear compra genérica."
+    },
+    {
+      "id": "P3",
+      "grupo": "privacidad",
+      "texto": "El teléfono no funciona",
+      "esperado": null,
+      "justificacion": "D-40: proteger dato o pauta; no bloquear compra genérica."
+    },
+    {
+      "id": "P4",
+      "grupo": "privacidad",
+      "texto": "Anotar fono 41 234 5678",
+      "esperado": "telefono",
+      "justificacion": "D-40: proteger dato o pauta; no bloquear compra genérica."
+    },
+    {
+      "id": "P5",
+      "grupo": "privacidad",
+      "texto": "Buscar remedios en la farmacia",
+      "esperado": null,
+      "justificacion": "D-40: proteger dato o pauta; no bloquear compra genérica."
+    },
+    {
+      "id": "P6",
+      "grupo": "privacidad",
+      "texto": "Ponerle las gotas después de la cena",
+      "esperado": "tratamiento",
+      "justificacion": "D-40: proteger dato o pauta; no bloquear compra genérica."
+    },
+    {
+      "id": "P7",
+      "grupo": "privacidad",
+      "texto": "Comprar insulina de 10 unidades",
+      "esperado": "tratamiento",
+      "justificacion": "D-40: proteger dato o pauta; no bloquear compra genérica."
+    },
+    {
+      "id": "P8",
+      "grupo": "privacidad",
+      "texto": "Mi correo es ejemplo@example.invalid",
+      "esperado": "correo",
+      "justificacion": "D-40: proteger dato o pauta; no bloquear compra genérica."
+    },
+    {
+      "id": "P9",
+      "grupo": "privacidad",
+      "texto": "Organizar el plan del teléfono",
+      "esperado": null,
+      "justificacion": "D-40: proteger dato o pauta; no bloquear compra genérica."
+    },
+    {
+      "id": "I1",
+      "grupo": "invariantes",
+      "texto": "No retirar la encomienda",
+      "esperado": "Retirar la encomienda",
+      "justificacion": "Conservar significado material del título."
+    },
+    {
+      "id": "I2",
+      "grupo": "invariantes",
+      "texto": "Abonar 12 lucas",
+      "esperado": "Abonar 13 lucas",
+      "justificacion": "Conservar significado material del título."
+    },
+    {
+      "id": "I3",
+      "grupo": "invariantes",
+      "texto": "Transferir $21.000",
+      "esperado": "Transferir $22.000",
+      "justificacion": "Conservar significado material del título."
+    },
+    {
+      "id": "I4",
+      "grupo": "invariantes",
+      "texto": "Comprar harina si queda plata",
+      "esperado": "Comprar harina",
+      "justificacion": "Conservar significado material del título."
+    },
+    {
+      "id": "I5",
+      "grupo": "invariantes",
+      "texto": "Comprar 4 cuadernos",
+      "esperado": "Comprar 5 cuadernos",
+      "justificacion": "Conservar significado material del título."
+    },
+    {
+      "id": "I6",
+      "grupo": "equivalencia",
+      "texto": "Pagar 12 lucas",
+      "esperado": "Pagar $12.000",
+      "justificacion": "Expresiones monetarias equivalentes en CLP."
+    }
+  ]
+}
