@@ -1,0 +1,49 @@
+name: V7.8.3 · validación offline
+on:
+  push:
+    branches: [ia-universal-v7-8-3]
+    paths: ['src/**/*v7-8-3.ts','evals/*v7-8-3*','.github/workflows/validacion-v7-8-3.yml','docs/inteligencia/CONGELACION-V7.8.3.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run arnes
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-3-desarrollo-desarrollo-v7-3, run-id: '45994191002', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v73}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-4-desarrollo-desarrollo-v7-4, run-id: '46034647175', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v74}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-5-desarrollo-desarrollo-v7-5, run-id: '46037265864', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v75}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-5-desarrollo-desarrollo-v7-4, run-id: '46039721333', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-resistencia}
+      - uses: actions/download-artifact@v4
+        with: {name: desarrollo-b-v7-7, run-id: '46091406954', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-b77}
+      - name: Replay V7.8.2 original (reproducción de la puerta del ejecutor)
+        run: npx vitest run --config evals/vitest.replay-v7-8-2.mts
+      - name: Congelación V7.8.2 intacta
+        run: npx vitest run --config evals/vitest.congelacion-v7-8-2.mts
+      - name: Excesos de confianza (187 respuestas)
+        run: npx vitest run --config evals/vitest.exceso-confianza-v7-8-2.mts
+      - name: Auditoría independiente (conjunto sellado)
+        run: npx vitest run --config evals/vitest.auditoria-independiente-v7-8-2.mts
+      - name: Validación nueva (no proveedor)
+        run: npx vitest run --config evals/vitest.auditoria-v7-8-3.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacion-v783
+          path: |
+            /tmp/auditoria-independiente-v783.json
+            /tmp/auditoria-anterior-v783.json
+            /tmp/replay-v783.json
+          if-no-files-found: warn
+          retention-days: 30
