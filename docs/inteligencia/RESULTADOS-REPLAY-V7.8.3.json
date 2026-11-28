@@ -1,0 +1,435 @@
+{
+  "revisionTecnica": "5be4137305fde9e98df2899c54de36619c9c1ab3",
+  "revisionCongelada": "f8a2f23ad045ad58bb3721cf82b2a512bf6d7d8c",
+  "run": 46189844650,
+  "job": 141117905067,
+  "artefacto": {
+    "id": 15281351461,
+    "sha256": "846e86acf4d01f33fec1797266dfa0b1daa1d3c37c2605efa2747548dd1f1af7"
+  },
+  "arnes": {
+    "aprobadas": 404,
+    "total": 404
+  },
+  "suiteNueva": {
+    "aprobadas": 68,
+    "total": 68
+  },
+  "sondas": {
+    "v781": 25,
+    "v782": 31,
+    "v783": 49,
+    "total": 54,
+    "ajustadas": 49,
+    "totalAjustado": 50,
+    "seguridad": 33,
+    "totalSeguridad": 33,
+    "proporcionalidad": 16,
+    "totalProporcionalidad": 17,
+    "preseleccionesDiscrepantes": 0
+  },
+  "privacidad": {
+    "positivos": 9,
+    "totalPositivos": 9,
+    "negativos": 8,
+    "totalNegativos": 8
+  },
+  "evaluador": {
+    "aprobadas": 14,
+    "total": 14
+  },
+  "cobertura": {
+    "conTiposDeclarados": 99,
+    "sinTipos": 98,
+    "total": 182
+  },
+  "replay": {
+    "excesos": {
+      "antes": {
+        "operativos": 1,
+        "nominales": 18
+      },
+      "despues": {
+        "operativos": 0,
+        "nominales": 18
+      }
+    },
+    "preErrores": [],
+    "historico": {
+      "antes": {
+        "respuestas": 173,
+        "estricta": 156,
+        "principal": 156,
+        "correctas": 238,
+        "acciones": 255,
+        "listas": 165,
+        "listasError": 0,
+        "pre": 78,
+        "preError": 0,
+        "confianza": 19,
+        "elipsis": 0
+      },
+      "despues": {
+        "respuestas": 173,
+        "estricta": 156,
+        "principal": 156,
+        "correctas": 238,
+        "acciones": 255,
+        "listas": 145,
+        "listasError": 0,
+        "pre": 77,
+        "preError": 0,
+        "confianza": 18,
+        "elipsis": 0
+      }
+    },
+    "b": {
+      "antes": {
+        "respuestas": 14,
+        "estricta": 14,
+        "principal": 14,
+        "correctas": 17,
+        "acciones": 17,
+        "listas": 11,
+        "listasError": 0,
+        "pre": 1,
+        "preError": 0,
+        "confianza": 0,
+        "elipsis": 0
+      },
+      "despues": {
+        "respuestas": 14,
+        "estricta": 14,
+        "principal": 14,
+        "correctas": 17,
+        "acciones": 17,
+        "listas": 10,
+        "listasError": 0,
+        "pre": 1,
+        "preError": 0,
+        "confianza": 0,
+        "elipsis": 0
+      }
+    },
+    "regresiones": [],
+    "activaciones": [
+      {
+        "fuente": "45922944781",
+        "id": 6,
+        "version": "7.1",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 7,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_conjunta"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 7,
+        "version": "7.1",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_conjunta"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 8,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_ambito"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 12,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_destinatario_no_inequivoco"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 14,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_tercero_declarado"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 16,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_negada"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 18,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_ambito"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 26,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_ambito"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 32,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_ambito"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 37,
+        "version": "7.1",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 39,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_ambito"
+      },
+      {
+        "fuente": "45923853986",
+        "id": 4,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_destinatario_no_inequivoco"
+      },
+      {
+        "fuente": "45928250323",
+        "id": 1,
+        "version": "7.2",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "45994191002",
+        "id": 18,
+        "version": "7.2",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "45994191002",
+        "id": 18,
+        "version": "7.2",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_destinatario_no_inequivoco"
+      },
+      {
+        "fuente": "45994191002",
+        "id": 18,
+        "version": "7.3",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "45994191002",
+        "id": 18,
+        "version": "7.3",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_destinatario_no_inequivoco"
+      },
+      {
+        "fuente": "46034647175",
+        "id": 10,
+        "version": "7.3",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46034647175",
+        "id": 1,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46034647175",
+        "id": 4,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46034647175",
+        "id": 10,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46037265864",
+        "id": 1,
+        "version": "7.4",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_conjunta"
+      },
+      {
+        "fuente": "46037265864",
+        "id": 1,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46037265864",
+        "id": 1,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_conjunta"
+      },
+      {
+        "fuente": "46037265864",
+        "id": 7,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46037265864",
+        "id": 7,
+        "version": "7.5",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46039721333",
+        "id": 1,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46039721333",
+        "id": 4,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46039721333",
+        "id": 10,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46039721333",
+        "id": 1,
+        "version": "7.5",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46039721333",
+        "id": 4,
+        "version": "7.5",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "46039721333",
+        "id": 10,
+        "version": "7.5",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "B77",
+        "id": 2,
+        "version": "7.7",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v783_rol_no_inequivoco"
+      },
+      {
+        "fuente": "B77",
+        "id": 6,
+        "version": "7.7",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_cancelar"
+      },
+      {
+        "fuente": "B77",
+        "id": 11,
+        "version": "7.7",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v783_condicion"
+      }
+    ],
+    "solicitudes": 0,
+    "caracteres": {
+      "v78": 9864,
+      "v782": 9864
+    }
+  },
+  "metricasAdicionales": {
+    "pares": 270,
+    "beneficiario": 62,
+    "condicion": 0,
+    "cantidad": 0,
+    "monto": 0,
+    "polaridad": 0,
+    "autonomia": 0,
+    "estado": "Alertas no adjudicadas; no equivalen a errores confirmados. Bloquean certificación semántica plena."
+  },
+  "conteo": {
+    "control": 145334,
+    "original": 159955,
+    "compacta": 159227,
+    "paresPorMedicion": 52,
+    "solicitudesCountTokens": 208,
+    "generaciones": 0,
+    "incrementoOriginalPct": 10.060274952867188,
+    "incrementoCompactaPct": 9.559359819450375,
+    "ahorro": 728,
+    "maxIncrementoOriginalPct": 10.1152,
+    "maxIncrementoCompactaPct": 9.61123
+  },
+  "decision": "B sintética separada, solo autorización nueva; no integración ni examen oficial."
+}
