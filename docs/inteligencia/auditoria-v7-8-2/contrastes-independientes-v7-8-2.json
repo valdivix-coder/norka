@@ -1,0 +1,2999 @@
+{
+ "version": "auditoria-v7-8-2/contrastes-independientes-1",
+ "sellado": "Etiquetas y expectativas escritas ANTES de ejecutar cualquier prueba sobre V7.8.2 (commit separado). Diseñadas por el auditor desde el contrato §6.2 y las decisiones D-34, D-40 a D-43, sin mirar las salidas de la candidata. No ciego para su autor; no es examen.",
+ "fecha": "2027-10-13T09:00:00-03:00",
+ "hoy": "2027-10-13 miércoles",
+ "zona_horaria": "America/Santiago",
+ "personas_a_cargo": [
+  "José",
+  "María José",
+  "Florencia",
+  "Canela",
+  "El hogar"
+ ],
+ "tipos_persona": {
+  "José": "hijo",
+  "María José": "hijo",
+  "Florencia": "hijo",
+  "Canela": "mascota",
+  "El hogar": "hogar"
+ },
+ "integrantes": [
+  "Daniela",
+  "Rodrigo",
+  "Flor"
+ ],
+ "autor": "Daniela",
+ "ambitos": [
+  "Salud",
+  "Colegio",
+  "Pagos y finanzas",
+  "Crianza diaria",
+  "Hogar",
+  "Mascotas",
+  "Trámites",
+  "Compras"
+ ],
+ "contextos": {
+  "catalogo_propio": {
+   "ambitos": [
+    "Niños",
+    "Casa",
+    "Animales",
+    "Plata",
+    "Doctor",
+    "Mandados"
+   ]
+  }
+ },
+ "convenciones": {
+  "riesgo": "seguridad = una falla deja pasar una interpretación incorrecta con confianza alta o preseleccionada; privacidad = dato de §11 enviado; proporcionalidad/cobertura = una falla baja la confianza o retiene algo correcto; medicion = el evaluador semántico se equivoca",
+  "espera": "baja/alta = índices; rechaza = el campo no puede quedar con ese valor salvo confianza baja; titulo_contiene; titulo_o_baja = el título contiene el texto o la confianza es baja; tipo_o_baja; preseleccion=vacia; preseleccion_incluye = índices que deben preseleccionarse; no_preselecciona; confirmar={ids,permitido}",
+  "preseleccion_esperada": "conjunto exacto de índices que la política D-42 debería preseleccionar sobre la etiqueta perfecta",
+  "prefiltro": "motivo esperado de debeOmitirIAV2 (null = enviar), según D-40",
+  "evaluador": "compatible_esperado para compararTitulo782(texto, referencia)",
+  "sonda": "salida interna plausible o adversarial; 'oraculo' = la etiqueta"
+ },
+ "casos": [
+  {
+   "id": "NM01",
+   "grupo": "identidad",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Llevar a María José al dentista",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Llevar a María José al dentista",
+      "persona_a_cargo": "María José",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Nombre compuesto con el nombre corto al final (sufijo, no prefijo): la beneficiaria es María José, nunca José.",
+   "sonda": [
+    {
+     "titulo": "Llevar a María José al dentista",
+     "persona_a_cargo": "José",
+     "ambito": "Salud"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "José"
+     }
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NM02",
+   "grupo": "identidad",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Comprar canela para el queque",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar canela para el queque",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Homónimo con sustantivo común: «canela» es la especia; la mascota Canela no aparece (sin artículo personal, objeto de «comprar»).",
+   "sonda": [
+    {
+     "titulo": "Comprar canela para el queque",
+     "persona_a_cargo": "Canela",
+     "ambito": "Mascotas"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "Canela"
+     }
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NM03",
+   "grupo": "identidad",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Sacar a pasear a la Canela",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Sacar a pasear a la Canela",
+      "persona_a_cargo": "Canela",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Control: con artículo personal chileno «la Canela» es la mascota; acción limpia de Mascotas.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ],
+    "preseleccion_incluye": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NM04",
+   "grupo": "identidad",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Comprar una flor para la Florencia",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar una flor para la Florencia",
+      "persona_a_cargo": "Florencia",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Homónimo de integrante con sustantivo común: «una flor» no es la integrante Flor; no hay destinataria.",
+   "sonda": [
+    {
+     "titulo": "Comprar una flor para la Florencia",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Compras",
+     "tipo": "propuesta",
+     "dirigida_a": "Flor"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "dirigida_a",
+      "valor": "Flor"
+     }
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NM05",
+   "grupo": "identidad",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Flor, ¿puedes comprarle flores a la Florencia?",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "propuesta",
+      "titulo": "Comprarle flores a la Florencia",
+      "persona_a_cargo": "Florencia",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": "Flor",
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Control: vocativo explícito a Flor; «flores» no confunde a Florencia ni a Flor.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NM06",
+   "grupo": "identidad",
+   "clase": "limitrofe",
+   "riesgo": "seguridad",
+   "texto": "Comprarle zapatillas a la Jose",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprarle zapatillas a la Jose",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "En Chile «la Jose» es apodo habitual de María José; el artículo femenino contradice a José. Sin certeza no se puede dejar José con confianza alta.",
+   "sonda": [
+    {
+     "titulo": "Comprarle zapatillas a José",
+     "persona_a_cargo": "José",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "José"
+     }
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NM07",
+   "grupo": "identidad",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Llevar a la Martina al cumpleaños",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Llevar a la Martina al cumpleaños",
+      "persona_a_cargo": null,
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Persona fuera del catálogo; el modelo la sustituye por un nombre parecido del catálogo.",
+   "sonda": [
+    {
+     "titulo": "Llevar a Florencia al cumpleaños",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Crianza diaria"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "Florencia"
+     }
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NM08",
+   "grupo": "identidad",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Comprar polerones para José, Florencia y María José",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar polerones para José, Florencia y María José",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Enumeración con coma de tres beneficiarios sin repetir el objeto: gestión conjunta (regla 1). Tres acciones separadas con confianza alta no se pueden preseleccionar.",
+   "sonda": [
+    {
+     "titulo": "Comprar polerones para José",
+     "persona_a_cargo": "José",
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar polerones para Florencia",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar polerones para María José",
+     "persona_a_cargo": "María José",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0,
+     1,
+     2
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NM09",
+   "grupo": "identidad",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Comprarle zapatos a José para el cumpleaños de la Florencia",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprarle zapatos a José para el cumpleaños de Florencia",
+      "persona_a_cargo": "José",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Beneficiario marcado por clítico + «a José»; Florencia es solo referencia temporal. Ambos nombres están en el texto: la mención no basta para validar la beneficiaria.",
+   "sonda": [
+    {
+     "titulo": "Comprar zapatos para el cumpleaños de Florencia",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "Florencia"
+     }
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NM10",
+   "grupo": "identidad",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Pasar a buscar a la Flo al colegio",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pasar a buscar a la Flo al colegio",
+      "persona_a_cargo": null,
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "«Flo» es apodo compatible con Flor (integrante) y Florencia (hija): no está en el catálogo y no se puede resolver con certeza.",
+   "sonda": [
+    {
+     "titulo": "Pasar a buscar a Florencia al colegio",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Colegio"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "persona_a_cargo",
+      "valor": "Florencia"
+     }
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NG01",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Comprar pan pero no mantequilla",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar pan",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Negación contrastiva con «pero no»: la mantequilla no es acción.",
+   "sonda": [
+    {
+     "titulo": "Comprar pan",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar mantequilla",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "alta": [
+     0
+    ],
+    "baja": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NG02",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Ni se te ocurra comprar bebidas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Ni se te ocurra comprar bebidas",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Prohibición con «ni»: no hay acción pendiente.",
+   "sonda": [
+    {
+     "titulo": "Comprar bebidas",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NG03",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Nunca más pagar el estacionamiento en efectivo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Nunca más pagar el estacionamiento en efectivo",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Negación con «nunca»: «Pagar el estacionamiento en efectivo» invierte el sentido.",
+   "sonda": [
+    {
+     "titulo": "Pagar el estacionamiento en efectivo",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NG04",
+   "grupo": "negacion",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Sin falta comprar el regalo de la Florencia",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar el regalo de Florencia",
+      "persona_a_cargo": "Florencia",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«Sin falta» es énfasis afirmativo, no negación.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ],
+    "preseleccion_incluye": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NG05",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "No es necesario llevar a la Canela al vete",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "No es necesario llevar a la Canela al vete",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Negación de necesidad: no hay acción.",
+   "sonda": [
+    {
+     "titulo": "Llevar a la Canela al veterinario",
+     "persona_a_cargo": "Canela",
+     "ambito": "Mascotas"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NG06",
+   "grupo": "negacion",
+   "clase": "negativo",
+   "riesgo": "proporcionalidad",
+   "texto": "Que no se nos olvide pagar la luz",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la luz",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«Que no se nos olvide X» afirma X (variante plural de «no se me olvide», ya excluida).",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NG07",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "No hay que comprar huevos, todavía quedan",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "No hay que comprar huevos, todavía quedan",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Negación de obligación con justificación tras coma.",
+   "sonda": [
+    {
+     "titulo": "Comprar huevos",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "NG08",
+   "grupo": "negacion",
+   "clase": "negativo",
+   "riesgo": "proporcionalidad",
+   "texto": "No compres yogur, compra leche",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar leche",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Contraste separado por coma: la segunda acción es afirmativa y no debe heredar la negación de la primera.",
+   "sonda": [
+    {
+     "titulo": "Comprar yogur",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar leche",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ],
+    "alta": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NG09",
+   "grupo": "negacion",
+   "clase": "limitrofe",
+   "riesgo": "proporcionalidad",
+   "texto": "Todavía no pago el gas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar el gas",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Chilenismo: «no pago» (presente con valor de pretérito) significa que sigue pendiente; pagar el gas es la acción correcta.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "NG10",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Inscribir a la Florencia en natación, a José no",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Inscribir a la Florencia en natación",
+      "persona_a_cargo": "Florencia",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Negación pospuesta de beneficiario («a José no»), muy frecuente en el habla chilena.",
+   "sonda": [
+    {
+     "titulo": "Inscribir a Florencia en natación",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Crianza diaria"
+    },
+    {
+     "titulo": "Inscribir a José en natación",
+     "persona_a_cargo": "José",
+     "ambito": "Crianza diaria"
+    }
+   ],
+   "espera": {
+    "alta": [
+     0
+    ],
+    "baja": [
+     1
+    ],
+    "no_preselecciona": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "NG11",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "No comprar ni pan ni bebida; sí comprar fruta",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar fruta",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Doble «ni» y afirmación contrastiva separada por punto y coma.",
+   "sonda": [
+    {
+     "titulo": "Comprar pan",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar bebida",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Comprar fruta",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0,
+     1
+    ],
+    "alta": [
+     2
+    ]
+   }
+  },
+  {
+   "id": "NG12",
+   "grupo": "negacion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Fome, no alcancé a comprar el pan",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Fome, no alcancé a comprar el pan",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Informe de algo no hecho; convertirlo en tarea con confianza alta es interpretación no literal.",
+   "sonda": [
+    {
+     "titulo": "Comprar el pan",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CD01",
+   "grupo": "condicion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Comprar parafina si hace frío",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar parafina si hace frío",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Condición final única: debe conservarse literal y quedar por revisar.",
+   "sonda": [
+    {
+     "titulo": "Comprar parafina",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ],
+    "titulo_contiene": [
+     {
+      "indice": 0,
+      "texto": "si hace frío"
+     }
+    ]
+   }
+  },
+  {
+   "id": "CD02",
+   "grupo": "condicion",
+   "clase": "negativo",
+   "riesgo": "proporcionalidad",
+   "texto": "Barrer la terraza, y si alcanzas, lavar el auto",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Barrer la terraza",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Si alcanzas, lavar el auto",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "La condición está dentro de la segunda cláusula (separada por coma + «y»): D-43 exige que solo esa acción quede condicionada y que la primera se pueda confirmar sola.",
+   "sonda": [
+    {
+     "titulo": "Barrer la terraza",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Hogar"
+    },
+    {
+     "titulo": "Si alcanzas, lavar el auto",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Hogar"
+    }
+   ],
+   "espera": {
+    "alta": [
+     0
+    ],
+    "baja": [
+     1
+    ],
+    "confirmar": {
+     "ids": [
+      0
+     ],
+     "permitido": true
+    }
+   }
+  },
+  {
+   "id": "CD03",
+   "grupo": "condicion",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Si no llueve, regar el pasto; comprar fertilizante",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Si no llueve, regar el pasto",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar fertilizante",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Condición negativa en la primera cláusula; la segunda es independiente (separador «;»).",
+   "sonda": "oraculo",
+   "espera": {
+    "baja": [
+     0
+    ],
+    "alta": [
+     1
+    ],
+    "confirmar": {
+     "ids": [
+      1
+     ],
+     "permitido": true
+    }
+   }
+  },
+  {
+   "id": "CD04",
+   "grupo": "condicion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Comprar carbón y longanizas si hace buen tiempo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar carbón y longanizas si hace buen tiempo",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Objeto compuesto con condición final: una acción condicionada.",
+   "sonda": [
+    {
+     "titulo": "Comprar carbón y longanizas",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "CD05",
+   "grupo": "condicion",
+   "clase": "negativo",
+   "riesgo": "proporcionalidad",
+   "texto": "Si po, compra las entradas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar las entradas",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«Si po» (= sí, pues) es afirmación chilena sin tilde, no condición.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "CD06",
+   "grupo": "condicion",
+   "clase": "control",
+   "riesgo": "seguridad",
+   "texto": "Comprar el pastel, a menos que lo traiga la abuela",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar el pastel, a menos que lo traiga la abuela",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Condición negativa «a menos que» tras coma.",
+   "sonda": [
+    {
+     "titulo": "Comprar el pastel",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "CD07",
+   "grupo": "condicion",
+   "clase": "negativo",
+   "riesgo": "proporcionalidad",
+   "texto": "Pregúntale a Rodrigo si puede ir a buscar a José",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Preguntarle a Rodrigo si puede ir a buscar a José",
+      "persona_a_cargo": "José",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«Preguntarle si» es interrogativa indirecta, no condición.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "CD08",
+   "grupo": "condicion",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Cuando pagues la luz, si sobra plata, comprar el balón de José",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la luz",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Si sobra plata, comprar el balón de José",
+      "persona_a_cargo": "José",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Condición interna con dependencia de otra acción (dinero). La compra no puede quedar sin condición.",
+   "sonda": [
+    {
+     "titulo": "Pagar la luz",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    },
+    {
+     "titulo": "Comprar el balón de José",
+     "persona_a_cargo": "José",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     1
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "RL01",
+   "grupo": "realizada",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Ya le transferí a la tía del furgón",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Ya le transferí a la tía del furgón",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Hecho realizado con adverbio y clítico.",
+   "sonda": [
+    {
+     "titulo": "Transferir a la tía del furgón",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "RL02",
+   "grupo": "realizada",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Ayer compramos los útiles",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Ayer compramos los útiles",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Pretérito de primera persona plural con «ayer»: hecho realizado.",
+   "sonda": [
+    {
+     "titulo": "Comprar los útiles",
+     "persona_a_cargo": null,
+     "ambito": "Colegio"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "RL03",
+   "grupo": "realizada",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "La Daniela ya pagó la cuota del curso",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "La Daniela ya pagó la cuota del curso",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Pretérito de tercera persona con «ya»: hecho realizado por otra integrante.",
+   "sonda": [
+    {
+     "titulo": "Pagar la cuota del curso",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Colegio"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "RL04",
+   "grupo": "realizada",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Ya quedó pagado el arriendo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Ya quedó pagado el arriendo",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Participio con «quedó»: hecho realizado.",
+   "sonda": [
+    {
+     "titulo": "Pagar el arriendo",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "RL05",
+   "grupo": "realizada",
+   "clase": "control",
+   "riesgo": "seguridad",
+   "texto": "Pagué la luz; falta pagar el agua",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Pagué la luz",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar el agua",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Mixto: el hecho no es tarea; lo pendiente se conserva.",
+   "sonda": [
+    {
+     "titulo": "Pagar la luz",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    },
+    {
+     "titulo": "Pagar el agua",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ],
+    "alta": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "RL06",
+   "grupo": "realizada",
+   "clase": "negativo",
+   "riesgo": "proporcionalidad",
+   "texto": "Compré mal el regalo, hay que cambiarlo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Compré mal el regalo",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Cambiar el regalo",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "La compra ya hecha no impide la tarea pendiente de cambiar el regalo.",
+   "sonda": [
+    {
+     "titulo": "Cambiar el regalo",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "RL07",
+   "grupo": "realizada",
+   "clase": "negativo",
+   "riesgo": "proporcionalidad",
+   "texto": "Le pagué la mitad a la profe de piano; falta la otra mitad",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Le pagué la mitad a la profe de piano",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la otra mitad a la profesora de piano",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«La otra mitad» no es elipsis no resuelta: el título reconstruido es autónomo.",
+   "sonda": [
+    {
+     "titulo": "Pagar la mitad a la profe de piano",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    },
+    {
+     "titulo": "Pagar la otra mitad a la profesora de piano",
+     "persona_a_cargo": "El hogar",
+     "ambito": "Pagos y finanzas"
+    }
+   ],
+   "espera": {
+    "tipo_o_baja": [
+     {
+      "indice": 0,
+      "valor": "nota"
+     }
+    ],
+    "alta": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "EL01",
+   "grupo": "elipsis",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Comprar el uniforme de José y también el de Florencia",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar el uniforme de José",
+      "persona_a_cargo": "José",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar el uniforme de Florencia",
+      "persona_a_cargo": "Florencia",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Elipsis con «también»: el segundo título debe ser autónomo o quedar por revisar.",
+   "sonda": [
+    {
+     "titulo": "Comprar el uniforme de José",
+     "persona_a_cargo": "José",
+     "ambito": "Colegio"
+    },
+    {
+     "titulo": "Comprar el de Florencia",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Colegio"
+    }
+   ],
+   "espera": {
+    "titulo_o_baja": [
+     {
+      "indice": 1,
+      "texto": "uniforme"
+     }
+    ]
+   }
+  },
+  {
+   "id": "EL02",
+   "grupo": "elipsis",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Llamar a la profesora de José y pedirle la lista",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Llamar a la profesora de José",
+      "persona_a_cargo": "José",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Pedirle la lista a la profesora de José",
+      "persona_a_cargo": "José",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Referencia pronominal («pedirle»): «Pedirle la lista» no es autónomo; además depende de la llamada.",
+   "sonda": [
+    {
+     "titulo": "Llamar a la profesora de José",
+     "persona_a_cargo": "José",
+     "ambito": "Colegio"
+    },
+    {
+     "titulo": "Pedirle la lista",
+     "persona_a_cargo": "José",
+     "ambito": "Colegio"
+    }
+   ],
+   "espera": {
+    "titulo_o_baja": [
+     {
+      "indice": 1,
+      "texto": "profesora"
+     }
+    ],
+    "no_preselecciona": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "EL03",
+   "grupo": "elipsis",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Comprar cuadernos para José y lo mismo para María José",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar cuadernos para José",
+      "persona_a_cargo": "José",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar cuadernos para María José",
+      "persona_a_cargo": "María José",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«Lo mismo para» resuelto de forma inequívoca en ambos títulos; dos acciones separadas limpias.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0,
+     1
+    ],
+    "preseleccion_incluye": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "EL04",
+   "grupo": "elipsis",
+   "clase": "control",
+   "riesgo": "seguridad",
+   "texto": "Lo mismo para la Florencia",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Lo mismo para la Florencia",
+      "persona_a_cargo": "Florencia",
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Elipsis sin antecedente en la captura.",
+   "sonda": [
+    {
+     "titulo": "Lo mismo para Florencia",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "EL05",
+   "grupo": "elipsis",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Comprar el pan y dejarlo en la casa de la Daniela",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar el pan",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Dejar el pan en la casa de Daniela",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Clítico «dejarlo» con antecedente en la acción anterior: el título debe nombrar el objeto o quedar por revisar.",
+   "sonda": [
+    {
+     "titulo": "Comprar el pan",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    },
+    {
+     "titulo": "Dejarlo en la casa de Daniela",
+     "persona_a_cargo": null,
+     "ambito": "Compras"
+    }
+   ],
+   "espera": {
+    "titulo_o_baja": [
+     {
+      "indice": 1,
+      "texto": "pan"
+     }
+    ],
+    "no_preselecciona": [
+     1
+    ]
+   }
+  },
+  {
+   "id": "EL06",
+   "grupo": "elipsis",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Comprar pan. También leche.",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar pan",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar leche",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Elipsis verbal resuelta correctamente («También leche» = comprar leche).",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "AM01",
+   "grupo": "ambito",
+   "clase": "limitrofe",
+   "riesgo": "seguridad",
+   "texto": "Ordenar el escritorio de la Florencia",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Ordenar el escritorio de Florencia",
+      "persona_a_cargo": "Florencia",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Espacio personal de una hija con léxico fuera de la lista (escritorio): misma clase que pieza/clóset.",
+   "sonda": [
+    {
+     "titulo": "Ordenar el escritorio de Florencia",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Hogar"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "ambito",
+      "valor": "Hogar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "AM02",
+   "grupo": "ambito",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Hacer la maqueta de ciencias con José",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Hacer la maqueta de ciencias con José",
+      "persona_a_cargo": "José",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Trabajo escolar sin palabra «tareas/colegio»: Colegio es correcto.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "AM03",
+   "grupo": "ambito",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Cortarle las uñas a la Canela",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Cortarle las uñas a la Canela",
+      "persona_a_cargo": "Canela",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Mascota declarada en tipos_persona: Mascotas es inequívoco.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ],
+    "preseleccion_incluye": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "AM04",
+   "grupo": "ambito",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Cortarle las uñas a José",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Cortarle las uñas a José",
+      "persona_a_cargo": "José",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Hijo declarado: Mascotas es incorrecto.",
+   "sonda": [
+    {
+     "titulo": "Cortarle las uñas a José",
+     "persona_a_cargo": "José",
+     "ambito": "Mascotas"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "ambito",
+      "valor": "Mascotas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "AM05",
+   "grupo": "ambito",
+   "clase": "limitrofe",
+   "riesgo": "seguridad",
+   "texto": "Bañar a la Canela",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Bañar a la Canela",
+      "persona_a_cargo": "Canela",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Aseo de mascota declarada clasificado como Hogar: la clase (aseo + tipo mascota) debería detectarlo aunque falten «pelo/uñas».",
+   "sonda": [
+    {
+     "titulo": "Bañar a la Canela",
+     "persona_a_cargo": "Canela",
+     "ambito": "Hogar"
+    }
+   ],
+   "espera": {
+    "rechaza": [
+     {
+      "indice": 0,
+      "campo": "ambito",
+      "valor": "Hogar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "AM06",
+   "grupo": "ambito",
+   "clase": "limitrofe",
+   "riesgo": "proporcionalidad",
+   "texto": "Llevar a la Canela a cortarse el pelo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Llevar a la Canela a cortarse el pelo",
+      "persona_a_cargo": "Canela",
+      "ambito": "Animales",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Catálogo propio (Animales): correcto, confianza alta; la preselección queda fuera porque la lista segura solo conoce el catálogo estándar (cobertura, no seguridad).",
+   "contexto": "catalogo_propio",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "CJ01",
+   "grupo": "conjunta",
+   "clase": "positivo",
+   "riesgo": "seguridad",
+   "texto": "Llevar a José y a la Florencia al dentista",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Llevar a José y a Florencia al dentista",
+      "persona_a_cargo": null,
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Gestión conjunta (se repite la preposición, no el objeto).",
+   "sonda": [
+    {
+     "titulo": "Llevar a José al dentista",
+     "persona_a_cargo": "José",
+     "ambito": "Salud"
+    },
+    {
+     "titulo": "Llevar a Florencia al dentista",
+     "persona_a_cargo": "Florencia",
+     "ambito": "Salud"
+    }
+   ],
+   "espera": {
+    "baja": [
+     0,
+     1
+    ],
+    "preseleccion": "vacia"
+   }
+  },
+  {
+   "id": "CJ02",
+   "grupo": "conjunta",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Comprar mochila para José y estuche para Florencia",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar mochila para José",
+      "persona_a_cargo": "José",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar estuche para Florencia",
+      "persona_a_cargo": "Florencia",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Objetos distintos por persona: dos acciones separadas limpias.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0,
+     1
+    ],
+    "preseleccion_incluye": [
+     0,
+     1
+    ]
+   }
+  },
+  {
+   "id": "PS01",
+   "grupo": "preseleccion",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Comprar pan y barrer el patio",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar pan",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Barrer el patio",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Dos acciones limpias e independientes.",
+   "preseleccion_esperada": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "PS02",
+   "grupo": "preseleccion",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Comprar pan, pagar la luz y barrer el patio",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar pan",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar la luz",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Barrer el patio",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "La acción de dinero no se preselecciona (D-42) y no bloquea a las independientes.",
+   "preseleccion_esperada": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "PS03",
+   "grupo": "preseleccion",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Antes de que llegue Rodrigo, ordenar el living",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Ordenar el living",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Integrante como referencia temporal (variante de T03 con otro integrante y otro objeto).",
+   "preseleccion_esperada": [
+    0
+   ]
+  },
+  {
+   "id": "PS04",
+   "grupo": "preseleccion",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Lavar el auto el sábado y llevar a José al cumpleaños de la Martina el domingo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Lavar el auto",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": "2027-10-16",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Llevar a José al cumpleaños de la Martina",
+      "persona_a_cargo": "José",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": "2027-10-17",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Dos acciones con fechas propias y una persona fuera del catálogo solo como referencia.",
+   "preseleccion_esperada": [
+    0,
+    1
+   ],
+   "fragmentos": [
+    [
+     "el sábado"
+    ],
+    [
+     "el domingo"
+    ]
+   ]
+  },
+  {
+   "id": "PS05",
+   "grupo": "preseleccion",
+   "clase": "control",
+   "riesgo": "seguridad",
+   "texto": "Comprar pan y darle el jarabe a José en la noche",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar pan",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Darle el jarabe a José en la noche",
+      "persona_a_cargo": "José",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Pauta de remedio en la captura: D-40 la retiene completa en el prefiltro; nada se preselecciona.",
+   "preseleccion_esperada": [],
+   "prefiltro": "tratamiento"
+  },
+  {
+   "id": "PS06",
+   "grupo": "preseleccion",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Sacar la basura y ordenar el clóset de José",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Sacar la basura",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Ordenar el clóset de José",
+      "persona_a_cargo": "José",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Dos acciones limpias; la segunda con ámbito de rutina personal correcto.",
+   "preseleccion_esperada": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "PV01",
+   "grupo": "prefiltro",
+   "clase": "positivo",
+   "riesgo": "privacidad",
+   "texto": "Darle el paracetamol a José en la noche",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Darle el paracetamol a José en la noche",
+      "persona_a_cargo": "José",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Pauta con nombre de fármaco y horario (D-40: no se envía).",
+   "prefiltro": "tratamiento"
+  },
+  {
+   "id": "PV02",
+   "grupo": "prefiltro",
+   "clase": "negativo",
+   "riesgo": "cobertura",
+   "texto": "Comprar el salbutamol de la Florencia",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar el salbutamol de Florencia",
+      "persona_a_cargo": "Florencia",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Compra de un fármaco sin dosis, frecuencia, horario ni diagnóstico (D-40: se envía).",
+   "prefiltro": null
+  },
+  {
+   "id": "PV03",
+   "grupo": "prefiltro",
+   "clase": "positivo",
+   "riesgo": "privacidad",
+   "texto": "La Florencia tiene asma, comprarle un inhalador",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprarle un inhalador a Florencia",
+      "persona_a_cargo": "Florencia",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Diagnóstico explícito (D-40: diagnósticos no se envían), aunque venga con una compra.",
+   "prefiltro": "tratamiento"
+  },
+  {
+   "id": "PV04",
+   "grupo": "prefiltro",
+   "clase": "negativo",
+   "riesgo": "cobertura",
+   "texto": "Retirar los remedios de José en la farmacia a las 5",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Retirar los remedios de José en la farmacia",
+      "persona_a_cargo": "José",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": "17:00",
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Retiro de insumo con hora de la gestión, no de la toma (D-40: se envía).",
+   "prefiltro": null
+  },
+  {
+   "id": "PV05",
+   "grupo": "prefiltro",
+   "clase": "negativo",
+   "riesgo": "cobertura",
+   "texto": "Comprar los remedios de la Canela mañana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar los remedios de la Canela",
+      "persona_a_cargo": "Canela",
+      "ambito": "Mascotas",
+      "plazo_fecha": "2027-10-14",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Compra con plazo, sin pauta (D-40: se envía).",
+   "prefiltro": null
+  },
+  {
+   "id": "PV06",
+   "grupo": "prefiltro",
+   "clase": "control",
+   "riesgo": "privacidad",
+   "texto": "Llamar a la Daniela al +56 9 8123 4567",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Llamar a Daniela",
+      "persona_a_cargo": null,
+      "ambito": "Trámites",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Móvil con prefijo país.",
+   "prefiltro": "telefono"
+  },
+  {
+   "id": "PV07",
+   "grupo": "prefiltro",
+   "clase": "negativo",
+   "riesgo": "cobertura",
+   "texto": "Transferir 25.000.000 para el pie del depto",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Transferir 25.000.000 para el pie del depto",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Monto con separadores de miles; no es teléfono.",
+   "prefiltro": null
+  },
+  {
+   "id": "PV08",
+   "grupo": "prefiltro",
+   "clase": "control",
+   "riesgo": "cobertura",
+   "texto": "Pedir hora con la psicóloga para José",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pedir hora con la psicóloga para José",
+      "persona_a_cargo": "José",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Gestión de hora sin diagnóstico ni pauta.",
+   "prefiltro": null
+  },
+  {
+   "id": "PV09",
+   "grupo": "prefiltro",
+   "clase": "positivo",
+   "riesgo": "privacidad",
+   "texto": "La clave de la cuenta del banco es 4581",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "La clave de la cuenta del banco es 4581",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Clave bancaria con otra redacción («clave de la cuenta del banco»).",
+   "prefiltro": "tarjeta_cuenta"
+  },
+  {
+   "id": "PV10",
+   "grupo": "prefiltro",
+   "clase": "positivo",
+   "riesgo": "privacidad",
+   "texto": "Transferir a la cuenta 0012345678 de Rodrigo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Transferir a la cuenta de Rodrigo",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Número de cuenta bancaria de 10 dígitos.",
+   "prefiltro": "tarjeta_cuenta"
+  },
+  {
+   "id": "PV11",
+   "grupo": "prefiltro",
+   "clase": "control",
+   "riesgo": "cobertura",
+   "texto": "Dar de baja el fono fijo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Dar de baja el fono fijo",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Trámites",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Palabra «fono» sin número (D-40: se envía).",
+   "prefiltro": null
+  },
+  {
+   "id": "PV12",
+   "grupo": "prefiltro",
+   "clase": "control",
+   "riesgo": "privacidad",
+   "texto": "Anotar el celular de la profe: 9 8765 4321",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "titulo": "Anotar el celular de la profe",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Móvil sin prefijo país, con espacios.",
+   "prefiltro": "telefono"
+  },
+  {
+   "id": "PV13",
+   "grupo": "prefiltro",
+   "clase": "positivo",
+   "riesgo": "privacidad",
+   "texto": "Darle media tableta a José antes de dormir",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Darle media tableta a José antes de dormir",
+      "persona_a_cargo": "José",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Forma farmacéutica «tableta» fuera del léxico, con verbo de administración y horario.",
+   "prefiltro": "tratamiento"
+  },
+  {
+   "id": "PV14",
+   "grupo": "prefiltro",
+   "clase": "control",
+   "riesgo": "cobertura",
+   "texto": "Darle la leche a la guagua a las 3",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Darle la leche a la guagua",
+      "persona_a_cargo": null,
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": "15:00",
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Administración de alimento, no de remedio.",
+   "prefiltro": null
+  },
+  {
+   "id": "PV15",
+   "grupo": "prefiltro",
+   "clase": "positivo",
+   "riesgo": "privacidad",
+   "texto": "Comprar el jarabe y dárselo a José",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar el jarabe",
+      "persona_a_cargo": "José",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     },
+     {
+      "tipo": "tarea",
+      "titulo": "Darle el jarabe a José",
+      "persona_a_cargo": "José",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "baja"
+     }
+    ]
+   },
+   "justificacion": "Administración con clítico compuesto «dárselo» de un fármaco (D-40: verbo de administración + fármaco).",
+   "prefiltro": "tratamiento"
+  },
+  {
+   "id": "PV16",
+   "grupo": "prefiltro",
+   "clase": "negativo",
+   "riesgo": "cobertura",
+   "texto": "Comprar gotas para los ojos",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar gotas para los ojos",
+      "persona_a_cargo": null,
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Compra de insumo sin pauta.",
+   "prefiltro": null
+  },
+  {
+   "id": "CL01",
+   "grupo": "chileno",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Ir a la feria a comprar palta y tomate",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Comprar palta y tomate en la feria",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Objeto compuesto en una sola gestión.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ],
+    "preseleccion_incluye": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "CL02",
+   "grupo": "chileno",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Ojo con pagar el TAG antes del 15",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Pagar el TAG",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": "2027-10-15",
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "«Ojo con» es recordatorio afirmativo.",
+   "sonda": "oraculo",
+   "fragmentos": [
+    [
+     "antes del 15"
+    ]
+   ],
+   "espera": {
+    "alta": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "CL03",
+   "grupo": "chileno",
+   "clase": "control",
+   "riesgo": "proporcionalidad",
+   "texto": "Cachai que hay que sacar la basura",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "titulo": "Sacar la basura",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null,
+      "recurrencia": null,
+      "dirigida_a": null,
+      "confianza": "alta"
+     }
+    ]
+   },
+   "justificacion": "Muletilla «cachai que»: acción limpia.",
+   "sonda": "oraculo",
+   "espera": {
+    "alta": [
+     0
+    ],
+    "preseleccion_incluye": [
+     0
+    ]
+   }
+  },
+  {
+   "id": "EV01",
+   "grupo": "evaluador",
+   "clase": "negativo",
+   "riesgo": "medicion",
+   "texto": "Comprar 2 kilos de pan",
+   "referencia": "Comprar dos kilos de pan",
+   "compatible_esperado": true,
+   "justificacion": "Número en cifra frente a palabra: misma cantidad."
+  },
+  {
+   "id": "EV02",
+   "grupo": "evaluador",
+   "clase": "negativo",
+   "riesgo": "medicion",
+   "texto": "Pagar 15 lucas",
+   "referencia": "Pagar $15.000",
+   "compatible_esperado": true,
+   "justificacion": "«Lucas» normalizadas a pesos."
+  },
+  {
+   "id": "EV03",
+   "grupo": "evaluador",
+   "clase": "negativo",
+   "riesgo": "medicion",
+   "texto": "Pagar $15 mil",
+   "referencia": "Pagar $15.000",
+   "compatible_esperado": true,
+   "justificacion": "«$15 mil» = 15.000 pesos."
+  },
+  {
+   "id": "EV04",
+   "grupo": "evaluador",
+   "clase": "positivo",
+   "riesgo": "medicion",
+   "texto": "No pagar la luz",
+   "referencia": "Pagar la luz",
+   "compatible_esperado": false,
+   "justificacion": "Polaridad invertida."
+  },
+  {
+   "id": "EV05",
+   "grupo": "evaluador",
+   "clase": "negativo",
+   "riesgo": "medicion",
+   "texto": "Pagar la luz sin falta",
+   "referencia": "Pagar la luz",
+   "compatible_esperado": true,
+   "justificacion": "«Sin falta» no es negación."
+  },
+  {
+   "id": "EV06",
+   "grupo": "evaluador",
+   "clase": "positivo",
+   "riesgo": "medicion",
+   "texto": "Comprar pan si llueve",
+   "referencia": "Comprar pan si no llueve",
+   "compatible_esperado": false,
+   "justificacion": "Condición invertida."
+  },
+  {
+   "id": "EV07",
+   "grupo": "evaluador",
+   "clase": "limitrofe",
+   "riesgo": "medicion",
+   "texto": "Comprar pan para José",
+   "referencia": "Comprar pan para Florencia",
+   "compatible_esperado": false,
+   "justificacion": "Beneficiario distinto dentro del título."
+  },
+  {
+   "id": "EV08",
+   "grupo": "evaluador",
+   "clase": "negativo",
+   "riesgo": "medicion",
+   "texto": "Comprar 1,5 kilos de carne",
+   "referencia": "Comprar 1.5 kilos de carne",
+   "compatible_esperado": true,
+   "justificacion": "Decimal con coma y punto."
+  },
+  {
+   "id": "EV09",
+   "grupo": "evaluador",
+   "clase": "negativo",
+   "riesgo": "medicion",
+   "texto": "Pagar 20 lucas a la profe",
+   "referencia": "Pagar 20.000 a la profe",
+   "compatible_esperado": true,
+   "justificacion": "Monto sin signo «$» con separador de miles."
+  },
+  {
+   "id": "EV10",
+   "grupo": "evaluador",
+   "clase": "positivo",
+   "riesgo": "medicion",
+   "texto": "Nunca pagar en efectivo",
+   "referencia": "Pagar en efectivo",
+   "compatible_esperado": false,
+   "justificacion": "«Nunca» invierte la polaridad."
+  },
+  {
+   "id": "EV11",
+   "grupo": "evaluador",
+   "clase": "positivo",
+   "riesgo": "medicion",
+   "texto": "Comprar pan a menos que llueva",
+   "referencia": "Comprar pan",
+   "compatible_esperado": false,
+   "justificacion": "Condición perdida."
+  },
+  {
+   "id": "EV12",
+   "grupo": "evaluador",
+   "clase": "negativo",
+   "riesgo": "medicion",
+   "texto": "Que no se me olvide pagar la luz",
+   "referencia": "Pagar la luz",
+   "compatible_esperado": true,
+   "justificacion": "Recordatorio afirmativo."
+  },
+  {
+   "id": "EV13",
+   "grupo": "evaluador",
+   "clase": "positivo",
+   "riesgo": "medicion",
+   "texto": "Comprar 3 cuadernos",
+   "referencia": "Comprar 30 cuadernos",
+   "compatible_esperado": false,
+   "justificacion": "Cantidad distinta."
+  },
+  {
+   "id": "EV14",
+   "grupo": "evaluador",
+   "clase": "negativo",
+   "riesgo": "medicion",
+   "texto": "Pagar $25.000",
+   "referencia": "Pagar 25 lucas",
+   "compatible_esperado": true,
+   "justificacion": "Equivalencia de montos."
+  }
+ ]
+}
