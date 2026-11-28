@@ -1,7 +1,7 @@
 import {confirmarRevision,editarRevision,type RevisionUniversal} from "./motor-revision-universal";
 import {preseleccionV782} from "./preseleccion-v7-8-2";
 import {debeOmitirIAV3} from "../core/usecases/prefiltro-ia-v7-8-3";
-import {canon,rol783,negada783,condicion783,conserva783,hecha783,autonomo783,ambito783,cancelacion783,terceroDeclarado783,tramoAccion783,type Tipos782} from "../core/usecases/analizador-v7-8-3";
+import {canon,rol783,negada783,condicion783,conserva783,hecha783,autonomo783,ambito783,cancelacion783,terceroDeclarado783,tramoAccion783,analizar783,conjuntas783,type Tipos782} from "../core/usecases/analizador-v7-8-3";
 type Revision783=RevisionUniversal&{ediciones783?:Record<number,{revision:number;firma:string}>;avisos783?:{id:number;revision:number;motivos:string[]}[]};
 const firma=(x:unknown)=>JSON.stringify(x);
 const sensibles=/\b(?:pagar|pago|transferir|gasto|cuota|arancel|matricula|mensualidad|cuenta|dinero|plata|lucas|pesos|medic[oa]s?|dentista|veterinari[oa]s?|vete|vacunas?|remedios?|medicamentos?|tratamiento|consulta|dosis|doctor[ae]?s?|kine|oculista|pediatra|inhalador(?:es)?|jarabes?|pastillas?|enviar|avisar|llamar)\b/;
@@ -10,10 +10,14 @@ export function preseleccionV783(s:RevisionUniversal,tipos?:Tipos782):number[]{
  if(debeOmitirIAV3(s.original).omitir)return [];
  const personas=s.contexto.personas.map(x=>x.nombre),integrantes=s.contexto.integrantes.map(x=>x.nombre),catalogo=[...personas,...integrantes];
  const prev=preseleccionV782(s),pendientes=s.items.filter(x=>x.estado==="pendiente");
- if(pendientes.some(i=>i.actual.dirigida_a||i.actual.tipo==="propuesta"))return [];
+ if(pendientes.some(i=>i.actual.dirigida_a||i.actual.tipo==="propuesta")||conjuntas783(pendientes.map(i=>i.actual),s.original,personas).size)return [];
  // No bypass of V782 joint/shared guard unless explicit per-person class was its only blocker.
  const recuperables=pendientes.length===1&&tipos&&pendientes[0].actual.persona_a_cargo&&tipos[pendientes[0].actual.persona_a_cargo]==="mascota";
- const base=recuperables?pendientes.map(i=>i.id):prev;
+ const partes=analizar783(s.original);
+ const compartida=/\b(?:ambos|ambas|las dos|los dos|las tres|todo lo anterior|lo mismo|respectivamente|tambien|despues|luego)\b/.test(canon(s.original));
+ const independientes=partes.length>1&&!compartida&&!pendientes.some(i=>!autonomo783(i.actual.titulo));
+ const recuperados=independientes?pendientes.filter(i=>{const tr=tramoAccion783(i.actual,s.original);return !!tr&&!tr.negado&&!tr.condicionado&&!tr.realizado&&!sensibles.test(canon(tr.texto));}).map(i=>i.id):[];
+ const base=[...new Set([...(recuperables?pendientes.map(i=>i.id):prev),...recuperados])];
  return base.filter(id=>{
   const i=s.items.find(x=>x.id===id)!;
   const e=i.actual,t=canon(e.titulo);

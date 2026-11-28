@@ -31,7 +31,7 @@ function realizado(s:string){
  if(/\b(?:ayer|anoche|recién|hace rato|ya)\b/iu.test(s)&&!/\b(?:mañana|después|próximo)\b/iu.test(s)&&/\b\p{L}+(?:amos|emos|imos)\b/iu.test(s))return true;
  // A preterite must be a verbal head, never a name or noun at the end of a phrase.
  const candidato=s.trim().replace(/^(?:(?:ya|ayer|anoche|recién|hace rato|le|les|me|lo|la|los|las|él|ella|nos)\s+)*/iu,"");
- const pasada=/^(?:\p{Ll}+(?:é|í|ó|ió)|hice|hicimos|fui|fuimos)(?=\s|$|[;,!.?])/u.test(candidato);
+ const pasada=/^(?:\p{L}+(?:é|í|ó|ió)|hice|hicimos|fui|fuimos)(?=\s|$|[;,!.?])/iu.test(candidato);
  const sujetoPasado=/^(?:(?:el|la)\s+)?\p{Lu}[\p{L}]*(?:\s+\p{Lu}[\p{L}]*)?\s+(?:(?:ya|ayer|anoche|le|les)\s+)*(?:\p{Ll}+(?:ó|ió)|hizo|fue)(?=\s|$|[;,!.?])/u.test(s.trim());
  return (pasada||sujetoPasado)&&!/\b(?:si|cuando)\b/.test(n);
 }
@@ -66,6 +66,8 @@ function afinidad(t:string,e:Vista782){
  const x=claves(t),y=claves(e.titulo);
  let total=y.reduce((n,w)=>n+(x.includes(w)?3:x.some(z=>raiz(z).length>=3&&raiz(z)===raiz(w))?1:0),0);
  const verbo=y[0];
+ const persona=e.persona_a_cargo;
+ if(persona&&persona!=="El hogar"&&contieneNombre78(t,persona))total+=10;
  if(verbo&&raiz(verbo).length>=3&&x.some(z=>raiz(z)===raiz(verbo)))total+=8;
  // A distinguishing adjective in a residual obligation anchors that obligation even without repeated verb.
  if(/\b(?:falta|faltan|queda|quedan)\b/.test(canon(t))&&y.some(w=>["otra","otro","restante","restantes"].includes(w)&&x.includes(w)))total+=12;
@@ -97,6 +99,9 @@ export function conserva783(e:Vista782,texto:string){
 export function negada783(e:Vista782,texto:string,catalogo:readonly string[]){
  const ts=analizar783(texto),p=e.persona_a_cargo;
  if(p&&ts.some(t=>t.pospuesto&&personasMencionadas(t.texto,catalogo).includes(p)))return true;
+ // Bare negated object after a contrast inherits the prior verb, not its polarity.
+ const objeto=claves(e.titulo).slice(1).filter(w=>!catalogo.some(n=>palabras(n).includes(w)));
+ if(objeto.length&&ts.some(t=>t.negado&&!t.condicionado&&objeto.every(w=>palabras(t.texto).includes(w)))&&!ts.some(t=>!t.negado&&objeto.every(w=>palabras(t.texto).includes(w))))return true;
  const t=tramoAccion783(e,texto);
  if(t?.negado&&!t.condicionado){
   const p=e.persona_a_cargo;
@@ -160,3 +165,27 @@ export function terceroDeclarado783(e:Vista782,texto:string,integrantes:readonly
  return integrantes.some(p=>new RegExp("^(?:el |la )?"+esc(canon(p))+"\\s+(?:va a|tiene que|debe)\\b").test(n));
 }
 export function cancelacion783(e:Vista782,texto:string){return cancelarDudoso782(e,tramoAccion783(e,texto)?.texto??texto);}
+
+// All members of a single repeated object + coordinated beneficiaries must be reviewed together.
+export function conjuntas783(es:readonly Vista782[],texto:string,catalogo:readonly string[]){
+ const grupos=new Map<string,number[]>();
+ for(const [i,e] of es.entries()){
+  const p=e.persona_a_cargo;
+  if(!p||p==="El hogar"||!personasMencionadas(texto,catalogo).includes(p))continue;
+  const base=palabras(e.titulo).filter(w=>!palabras(p).includes(w)&&!stop.has(w)).join(" ");
+  if(!base)continue;
+  const key=[e.tipo,e.ambito,base].join("|");
+  grupos.set(key,[...(grupos.get(key)??[]),i]);
+ }
+ const n=canon(texto),salida=new Set<number>();
+ for(const indices of grupos.values()){
+  if(indices.length<2)continue;
+  const nombres=indices.map(i=>es[i].persona_a_cargo!);
+  if(new Set(nombres).size!==nombres.length)continue;
+  // Test a single enumeration, allowing articles and commas, never repeat or merge objects.
+  const nombre=nombres.map(x=>esc(canon(x))).sort((a,b)=>b.length-a.length).join("|");
+  const lista=new RegExp("(?:^| )(?:(?:"+nombre+")(?: (?:y |e |a |al |para |de |el |la )*)?){"+indices.length+"}(?: |$)");
+  if(lista.test(n)&&!/\b(?:y|e) (?:el|la|los|las) de\b/.test(n)&&!/\b(?:lo mismo|tambien)\b/.test(n))for(const i of indices)salida.add(i);
+ }
+ return salida;
+}

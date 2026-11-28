@@ -10,6 +10,7 @@ export function debeOmitirIAV3(texto:string):{omitir:boolean;motivo:MotivoPrefil
  const anterior=debeOmitirIA(texto);
  if(anterior.motivo==="rut"||anterior.motivo==="correo"||anterior.motivo==="tarjeta_cuenta")return anterior;
  if(/\b(?:clave|contrasena|pin)\b.*\b(?:banco|cuenta|tarjeta)\b|\b(?:banco|cuenta|tarjeta)\b.*\b(?:clave|contrasena|pin)\b/.test(t))return r("tarjeta_cuenta");
+ if(/\b(?:cuenta|iban|tarjeta)\b[^;!?\n]{0,25}(?:\d[ .-]*){8,}/.test(t))return r("tarjeta_cuenta");
  const sinMontos=t.replace(/(?:\$\s*\d+(?:[.,]\d+)*|\b\d{1,3}(?:\.\d{3})+\b|\b\d+(?:[.,]\d+)?\s*(?:lucas?|pesos?)\b)/g," ");
  if(/\b(?:cuenta|iban|tarjeta)\b[^;.!?\n]{0,35}\b\d{8,}\b/.test(sinMontos))return r("tarjeta_cuenta");
  if(/(?:^|[^\d])(?:\+?56[\s.-]*)?(?:9|2|3[2-5]|4[1-5]|5[1-8]|6[1-7]|7[1-5])(?:[\s.-]*\d){7,8}(?!\d)/.test(sinMontos))return r("telefono");

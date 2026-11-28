@@ -1,7 +1,7 @@
 // D-51 fallback: retain frozen V782 semantics; no production integration.
 import {validarV782,type ContextoV782} from "./validar-interpretacion-v7-8-2";
 import {validarV78} from "./validar-interpretacion-v7-8";
-import {rol783,negada783,condicion783,conserva783,hecha783,autonomo783,ambito783,terceroDeclarado783,cancelacion783,analizar783} from "./analizador-v7-8-3";
+import {rol783,negada783,condicion783,conserva783,hecha783,autonomo783,ambito783,terceroDeclarado783,cancelacion783,analizar783,conjuntas783} from "./analizador-v7-8-3";
 import type {SalidaInternaV71} from "../contracts/interpretacion-interna-v7-1";
 export type ContextoV783=ContextoV782;
 export function validarV783(interna:SalidaInternaV71,c:ContextoV783){
@@ -10,6 +10,7 @@ export function validarV783(interna:SalidaInternaV71,c:ContextoV783){
  const catalogo=[...c.personas,...c.integrantes];
  const es=r.publica.elementos;
  const tramos=analizar783(c.texto);
+ const conjuntas=conjuntas783(es,c.texto,c.personas);
  for(const [i,e] of es.entries()){
   if(e.tipo==="nota")continue;
   const original=base.publica.elementos[i];
@@ -31,6 +32,7 @@ export function validarV783(interna:SalidaInternaV71,c:ContextoV783){
   if(e.persona_a_cargo&&!rol783(e,c.texto,catalogo,e.persona_a_cargo))marca("v783_rol_no_inequivoco");
   if(e.dirigida_a&&!rol783(e,c.texto,catalogo,e.dirigida_a,true))marca("v783_destinatario_no_inequivoco");
   if(neg)marca("v783_negada");
+  if(conjuntas.has(i))marca("v783_conjunta");
   if(cond){
    if(es.length===1&&tramos.length===1&&!conserva783(e,c.texto)){e.titulo=c.texto.trim();r.ajustes.push({indice:i,campo:"titulo",motivo:"v783_condicion_literal"});}
    marca("v783_condicion");

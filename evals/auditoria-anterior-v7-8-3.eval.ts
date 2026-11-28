@@ -6,6 +6,7 @@ import { test, expect } from "vitest";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { validarV783 as validarV782 } from "../src/core/usecases/validar-interpretacion-v7-8-3";
 import { preseleccionV781 } from "../src/laboratorio/preseleccion-v7-8-1";
+import {preseleccionV782 as anterior782} from "../src/laboratorio/preseleccion-v7-8-2";
 import { preseleccionV783 as preseleccionV782, confirmarRevisionV783 as confirmarRevisionV782 } from "../src/laboratorio/preseleccion-v7-8-3";
 import { preseleccionV78 } from "../src/laboratorio/preseleccion-v7-8";
 import { preseleccionV77 } from "../src/laboratorio/preseleccion-v7-7";
@@ -159,6 +160,7 @@ test("M-1 cobertura: proporción de acciones de referencia «alta» que cada pol
   type C = { fecha: string; personas_a_cargo: string[]; integrantes: string[]; autor: string; ambitos: string[]; casos: { texto: string; esperado: Interpretacion; contexto?: string }[]; contextos?: Record<string, { ambitos: string[] }> };
   const fuentes: [string, C][] = readdirSync("evals").filter(x => /^desarrollo-.*\.json$/.test(x)).map(n => [n, JSON.parse(readFileSync("evals/" + n, "utf8")) as C]);
   fuentes.push(["contrastes-v7-8-1", D as unknown as C]);
+  const perdidas:string[]=[];const ganancias:string[]=[];
   const total = { capturas: 0, accionesAlta: 0, listas: 0, v77: 0, v78: 0, v781: 0, v782:0, bloqueadasPorOtraAccion: 0 };
   for (const [, f] of fuentes) for (const c of f.casos) {
     const esp = contratoInterpretacion.safeParse(c.esperado); if (!esp.success) continue;
@@ -170,10 +172,12 @@ test("M-1 cobertura: proporción de acciones de referencia «alta» que cada pol
     const alta = s.items.filter(i => i.actual.confianza === "alta" && i.actual.tipo !== "nota");
     total.accionesAlta += alta.length; total.listas += s.items.filter(i => i.borrador.estado === "lista").length;
     const a = preseleccionV77(s), b = preseleccionV78(s), d = preseleccionV781(s), n=preseleccionV782(s);
+    const antes=anterior782(s);for(const i of antes.filter(i=>!n.includes(i)))perdidas.push(c.texto+" #"+i);for(const i of n.filter(i=>!antes.includes(i)))ganancias.push(c.texto+" #"+i);
     total.v77 += a.length; total.v78 += b.length; total.v781 += d.length; total.v782+=n.length;
     if (!d.length && s.items.some(i => i.actual.confianza === "baja") && s.items.some(i => i.borrador.estado === "lista")) total.bloqueadasPorOtraAccion++;
   }
   console.log("COBERTURA_ORACULO_V783", JSON.stringify(total));
+  console.log("COBERTURA_CAMBIOS_V783",JSON.stringify({perdidas,ganancias}));
   expect(total.capturas).toBeGreaterThan(200);
   expect(total.v781).toBeLessThanOrEqual(total.v78); expect(total.listas).toBe(182); expect(total.v782).toBeGreaterThanOrEqual(99);
 });
