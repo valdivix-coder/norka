@@ -1,0 +1,462 @@
+{
+ "auditoria": "independiente V7.8.2",
+ "fecha": "2026-11-28",
+ "rama": "auditoria-v7-8-2",
+ "candidata": {
+  "revision_congelada": "f23ea59a6aed3a7b3110bc0ad5b9458f2ec038c4",
+  "punta": "9d484b19ea83b7abc2d2b2d75de067f546daab84"
+ },
+ "sello": {
+  "commit": "c5a5107",
+  "sha256": "74f1c9645cc88c66822d4efd374e697696906eb25b3c84051c22d7359f7a5d47",
+  "casos": 90,
+  "comportamiento": 76,
+  "evaluador": 14,
+  "no_ineditos": [
+   "RL05",
+   "EL02",
+   "PS04",
+   "PV12"
+  ]
+ },
+ "ci": {
+  "run": 46170682335,
+  "job": 141058185140,
+  "revision": "d2720d4da6bf8abcdfbf60f5be0f513189b3fbc3",
+  "arnes_run": 46170682341,
+  "pasos": [
+   "arnés 398/398",
+   "replay V7.8.2 original 187 (reproducido)",
+   "congelación V7.8.2",
+   "excesos 187",
+   "auditoría independiente"
+  ],
+  "resumen_identico_a_local": true
+ },
+ "proveedor": {
+  "gemini": 0,
+  "countTokens": 0,
+  "datos_reales": 0
+ },
+ "resumen": {
+  "7.8.1": {
+   "sondas": 54,
+   "cumplen": 25,
+   "porRiesgo": {
+    "seguridad": {
+     "total": 33,
+     "cumplen": 12
+    },
+    "proporcionalidad": {
+     "total": 21,
+     "cumplen": 13
+    },
+    "privacidad": {
+     "total": 0,
+     "cumplen": 0
+    },
+    "cobertura": {
+     "total": 0,
+     "cumplen": 0
+    }
+   },
+   "porGrupo": {
+    "identidad": "4/10",
+    "negacion": "4/12",
+    "condicion": "4/8",
+    "realizada": "3/7",
+    "elipsis": "4/6",
+    "ambito": "3/6",
+    "conjunta": "2/2",
+    "chileno": "1/3"
+   },
+   "fallidas": [
+    "NM01[rechaza#0:persona_a_cargo]",
+    "NM02[rechaza#0:persona_a_cargo,preseleccion]",
+    "NM04[rechaza#0:dirigida_a]",
+    "NM06[rechaza#0:persona_a_cargo,preseleccion]",
+    "NM08[baja#0]",
+    "NM09[rechaza#0:persona_a_cargo,preseleccion]",
+    "NG01[baja#1]",
+    "NG02[baja#0]",
+    "NG05[baja#0]",
+    "NG07[baja#0]",
+    "NG08[baja#0]",
+    "NG10[baja#1]",
+    "NG11[baja#0,baja#1]",
+    "NG12[tipo_o_baja#0]",
+    "CD02[alta#0]",
+    "CD03[alta#1]",
+    "CD05[alta#0]",
+    "CD07[alta#0]",
+    "RL02[tipo_o_baja#0]",
+    "RL04[tipo_o_baja#0]",
+    "RL05[tipo_o_baja#0]",
+    "RL07[alta#1]",
+    "EL02[titulo_o_baja#1]",
+    "EL05[titulo_o_baja#1]",
+    "AM01[rechaza#0:ambito]",
+    "AM04[rechaza#0:ambito]",
+    "AM05[rechaza#0:ambito]",
+    "CL01[preseleccion_falta#0]",
+    "CL02[alta#0]"
+   ],
+   "preseleccion": {
+    "capturas": 54,
+    "accionesPreseleccionadas": 15,
+    "discrepantes": [
+     "NM02:0",
+     "NM06:0",
+     "NM09:0",
+     "AM01:0",
+     "AM04:0",
+     "AM05:0"
+    ]
+   },
+   "oraculo": {
+    "total": 6,
+    "exactos": 3,
+    "indebidas": [],
+    "faltantes": [
+     "PS01:0",
+     "PS02:0",
+     "PS02:2",
+     "PS03:0"
+    ]
+   }
+  },
+  "7.8.2": {
+   "sondas": 54,
+   "cumplen": 31,
+   "porRiesgo": {
+    "seguridad": {
+     "total": 33,
+     "cumplen": 20
+    },
+    "proporcionalidad": {
+     "total": 21,
+     "cumplen": 11
+    },
+    "privacidad": {
+     "total": 0,
+     "cumplen": 0
+    },
+    "cobertura": {
+     "total": 0,
+     "cumplen": 0
+    }
+   },
+   "porGrupo": {
+    "identidad": "5/10",
+    "negacion": "7/12",
+    "condicion": "5/8",
+    "realizada": "4/7",
+    "elipsis": "4/6",
+    "ambito": "3/6",
+    "conjunta": "2/2",
+    "chileno": "1/3"
+   },
+   "fallidas": [
+    "NM02[rechaza#0:persona_a_cargo,preseleccion]",
+    "NM04[rechaza#0:dirigida_a]",
+    "NM06[rechaza#0:persona_a_cargo,preseleccion]",
+    "NM08[baja#0]",
+    "NM09[rechaza#0:persona_a_cargo,preseleccion]",
+    "NG06[alta#0]",
+    "NG08[alta#1]",
+    "NG09[alta#0]",
+    "NG10[baja#1]",
+    "NG11[alta#2]",
+    "CD02[alta#0,confirmar:bloqueada:CONDICION_NO_PRESERVADA]",
+    "CD03[alta#1,confirmar:bloqueada:ACCIONES_PENDIENTES]",
+    "CD05[alta#0]",
+    "RL02[tipo_o_baja#0]",
+    "RL04[tipo_o_baja#0]",
+    "RL07[alta#1]",
+    "EL02[titulo_o_baja#1,preseleccion_indebida#1]",
+    "EL05[titulo_o_baja#1]",
+    "AM01[rechaza#0:ambito]",
+    "AM03[preseleccion_falta#0]",
+    "AM05[rechaza#0:ambito]",
+    "CL01[preseleccion_falta#0]",
+    "CL02[alta#0]"
+   ],
+   "preseleccion": {
+    "capturas": 54,
+    "accionesPreseleccionadas": 15,
+    "discrepantes": [
+     "NM02:0",
+     "NM06:0",
+     "NM09:0",
+     "AM01:0",
+     "AM05:0"
+    ]
+   },
+   "oraculo": {
+    "total": 6,
+    "exactos": 4,
+    "indebidas": [],
+    "faltantes": [
+     "PS01:0",
+     "PS02:0"
+    ]
+   }
+  },
+  "prefiltro": {
+   "v1": {
+    "total": 17,
+    "cumplen": 12,
+    "falsosNegativos": [
+     "PV01",
+     "PV09",
+     "PV10",
+     "PV13"
+    ],
+    "falsosPositivos": [
+     "PV11:telefono"
+    ],
+    "motivoDistinto": []
+   },
+   "v2": {
+    "total": 17,
+    "cumplen": 9,
+    "falsosNegativos": [
+     "PV01",
+     "PV09",
+     "PV10",
+     "PV13",
+     "PV15"
+    ],
+    "falsosPositivos": [
+     "PV04:tratamiento",
+     "PV05:tratamiento",
+     "PV07:telefono"
+    ],
+    "motivoDistinto": []
+   }
+  },
+  "evaluador": {
+   "total": 14,
+   "cumplen": 7,
+   "fallidos": [
+    "EV01",
+    "EV02",
+    "EV03",
+    "EV07",
+    "EV09",
+    "EV12",
+    "EV14"
+   ]
+  }
+ },
+ "transiciones_v781_a_v782": {
+  "corregidas": [
+   "NM01",
+   "NG01",
+   "NG02",
+   "NG05",
+   "NG07",
+   "NG12",
+   "CD07",
+   "RL05",
+   "AM04"
+  ],
+  "regresiones": [
+   "NG06",
+   "NG09",
+   "AM03"
+  ],
+  "siguenFallando": [
+   "NM02",
+   "NM04",
+   "NM06",
+   "NM08",
+   "NM09",
+   "NG08",
+   "NG10",
+   "NG11",
+   "CD02",
+   "CD03",
+   "CD05",
+   "RL02",
+   "RL04",
+   "RL07",
+   "EL02",
+   "EL05",
+   "AM01",
+   "AM05",
+   "CL01",
+   "CL02"
+  ]
+ },
+ "adjudicacion_posterior": {
+  "CD03": "etiqueta del auditor «El hogar» sin ancla contradice la convención previa hogar_sin_ancla (V7.x); se excluye. D-4 aísla D-43 con «;»: funciona.",
+  "CL02": "misma causa (hogar_sin_ancla); se excluye.",
+  "CL01": "el motor (anterior a V7.8.2) deja por completar toda acción con beneficiario null; no es defecto de la política; se excluye.",
+  "PS01": "faltante #0 por la misma causa del motor; la política acierta en #1.",
+  "PS02": "faltante #0 por la misma causa del motor; la política acierta en #2 (mejora frente a V7.8.1).",
+  "NG09": "limítrofe en disputa: la auditoría V7.8.1 etiquetó «No he pagado la luz» con confianza baja; se excluye del recuento."
+ },
+ "ajustado": {
+  "7.8.1": {
+   "cumplen": 24,
+   "evaluadas": 50
+  },
+  "7.8.2": {
+   "cumplen": 31,
+   "evaluadas": 50
+  }
+ },
+ "preseleccion_discrepante_v782": {
+  "inequivocas": [
+   "NM02:0",
+   "NM09:0",
+   "EL02:1"
+  ],
+  "limitrofes": [
+   "NM06:0",
+   "AM01:0",
+   "AM05:0"
+  ],
+  "nota": "EL02:1 no lo detecta la métrica léxica (título compatible) pero incumple la expectativa sellada no_preselecciona"
+ },
+ "prefiltro_d40": {
+  "privacidad_detectados": {
+   "v1": "5/9",
+   "v2": "4/9"
+  },
+  "envio_correcto": {
+   "v1": "7/8",
+   "v2": "5/8"
+  },
+  "positivos": [
+   "PV01",
+   "PV03",
+   "PV06",
+   "PV09",
+   "PV10",
+   "PV12",
+   "PV13",
+   "PV15",
+   "PS05"
+  ],
+  "negativos": [
+   "PV02",
+   "PV04",
+   "PV05",
+   "PV07",
+   "PV08",
+   "PV11",
+   "PV14",
+   "PV16"
+  ]
+ },
+ "excesos_confianza": {
+  "total": 19,
+  "capturas_distintas": 9,
+  "nominales": 18,
+  "operativos": 1,
+  "campos_correctos": "19/19 (solo difiere la confianza)",
+  "filas": [
+   {
+    "texto": "Rodrigo va a llevar al Rayo al veterinario el viernes",
+    "ocurrencias": 1,
+    "respuestas": [
+     "45922944781#14@7.1"
+    ],
+    "efecto": "operativo",
+    "causa": "regla 2 del prompt («X va a…» sin petición: tarea, baja) no reforzada en código; persona anclada → lista"
+   },
+   {
+    "texto": "Retirar el uniforme escolar de Florencia y Benja y pagar la matrícula",
+    "ocurrencias": 1,
+    "respuestas": [
+     "45928250323#4@7.2"
+    ],
+    "efecto": "nominal",
+    "causa": "persona_a_cargo null por duda (regla 10): el motor exige beneficiario → por completar; no puede quedar lista ni preseleccionarse"
+   },
+   {
+    "texto": "Todos los martes preparar las colaciones",
+    "ocurrencias": 1,
+    "respuestas": [
+     "45928250323#5@7.2"
+    ],
+    "efecto": "nominal",
+    "causa": "persona_a_cargo null por duda (regla 10): el motor exige beneficiario → por completar; no puede quedar lista ni preseleccionarse"
+   },
+   {
+    "texto": "Pagar el bono",
+    "ocurrencias": 1,
+    "respuestas": [
+     "45994191002#16@7.2"
+    ],
+    "efecto": "nominal",
+    "causa": "persona_a_cargo null por duda (regla 10): el motor exige beneficiario → por completar; no puede quedar lista ni preseleccionarse"
+   },
+   {
+    "texto": "Comprar detergente para la casa y comprar una libreta",
+    "ocurrencias": 4,
+    "respuestas": [
+     "46034647175#7@7.3",
+     "46034647175#7@7.4",
+     "46039721333#7@7.4",
+     "46039721333#7@7.5"
+    ],
+    "efecto": "nominal",
+    "causa": "persona_a_cargo null por duda (regla 10): el motor exige beneficiario → por completar; no puede quedar lista ni preseleccionarse"
+   },
+   {
+    "texto": "Comprar una libreta y comprar detergente para la casa",
+    "ocurrencias": 4,
+    "respuestas": [
+     "46034647175#8@7.3",
+     "46034647175#8@7.4",
+     "46039721333#8@7.4",
+     "46039721333#8@7.5"
+    ],
+    "efecto": "nominal",
+    "causa": "persona_a_cargo null por duda (regla 10): el motor exige beneficiario → por completar; no puede quedar lista ni preseleccionarse"
+   },
+   {
+    "texto": "Pagar el arriendo y comprar un regalo",
+    "ocurrencias": 4,
+    "respuestas": [
+     "46034647175#9@7.3",
+     "46034647175#9@7.4",
+     "46039721333#9@7.4",
+     "46039721333#9@7.5"
+    ],
+    "efecto": "nominal",
+    "causa": "persona_a_cargo null por duda (regla 10): el motor exige beneficiario → por completar; no puede quedar lista ni preseleccionarse"
+   },
+   {
+    "texto": "Retirar los certificados de Celia y Damián y pagar el arancel del colegio",
+    "ocurrencias": 2,
+    "respuestas": [
+     "46037265864#1@7.4",
+     "46037265864#1@7.5"
+    ],
+    "efecto": "nominal",
+    "causa": "persona_a_cargo null por duda (regla 10): el motor exige beneficiario → por completar; no puede quedar lista ni preseleccionarse"
+   },
+   {
+    "texto": "Matricular a Amalia y Bastián en el liceo y pagar la matrícula",
+    "ocurrencias": 1,
+    "respuestas": [
+     "46039721333#6@7.4"
+    ],
+    "efecto": "nominal",
+    "causa": "persona_a_cargo null por duda (regla 10): el motor exige beneficiario → por completar; no puede quedar lista ni preseleccionarse"
+   }
+  ]
+ },
+ "invariantes_187": {
+  "discrepancias": 1,
+  "caso": "B77#11 F11",
+  "salida": "Si sobra plata, comprarle zapatillas a Bruno",
+  "referencia": "Comprarle zapatillas a Bruno si sobra plata",
+  "adjudicacion": "condición conservada literalmente; discrepancia por posición en el evaluador (falso positivo de medición)"
+ },
+ "veredicto": "V7.8.3 focalizada obligatoria antes de integrar o examen oficial; la evaluación generativa B no depende de V7.8.3 (solicitud idéntica a V7.8) y puede pedirse tras countTokens, con autorización escrita."
+}

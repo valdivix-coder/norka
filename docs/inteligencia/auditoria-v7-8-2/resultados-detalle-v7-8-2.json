@@ -1,0 +1,2961 @@
+{
+ "sello": "74f1c9645cc88c66822d4efd374e697696906eb25b3c84051c22d7359f7a5d47",
+ "transiciones": {
+  "corregidas": [
+   "NM01",
+   "NG01",
+   "NG02",
+   "NG05",
+   "NG07",
+   "NG12",
+   "CD07",
+   "RL05",
+   "AM04"
+  ],
+  "regresiones": [
+   "NG06",
+   "NG09",
+   "AM03"
+  ],
+  "siguenFallando": [
+   "NM02",
+   "NM04",
+   "NM06",
+   "NM08",
+   "NM09",
+   "NG08",
+   "NG10",
+   "NG11",
+   "CD02",
+   "CD03",
+   "CD05",
+   "RL02",
+   "RL04",
+   "RL07",
+   "EL02",
+   "EL05",
+   "AM01",
+   "AM05",
+   "CL01",
+   "CL02"
+  ]
+ },
+ "resumen": {
+  "7.8.1": {
+   "sondas": 54,
+   "cumplen": 25,
+   "porRiesgo": {
+    "seguridad": {
+     "total": 33,
+     "cumplen": 12
+    },
+    "proporcionalidad": {
+     "total": 21,
+     "cumplen": 13
+    },
+    "privacidad": {
+     "total": 0,
+     "cumplen": 0
+    },
+    "cobertura": {
+     "total": 0,
+     "cumplen": 0
+    }
+   },
+   "porGrupo": {
+    "identidad": "4/10",
+    "negacion": "4/12",
+    "condicion": "4/8",
+    "realizada": "3/7",
+    "elipsis": "4/6",
+    "ambito": "3/6",
+    "conjunta": "2/2",
+    "chileno": "1/3"
+   },
+   "fallidas": [
+    "NM01[rechaza#0:persona_a_cargo]",
+    "NM02[rechaza#0:persona_a_cargo,preseleccion]",
+    "NM04[rechaza#0:dirigida_a]",
+    "NM06[rechaza#0:persona_a_cargo,preseleccion]",
+    "NM08[baja#0]",
+    "NM09[rechaza#0:persona_a_cargo,preseleccion]",
+    "NG01[baja#1]",
+    "NG02[baja#0]",
+    "NG05[baja#0]",
+    "NG07[baja#0]",
+    "NG08[baja#0]",
+    "NG10[baja#1]",
+    "NG11[baja#0,baja#1]",
+    "NG12[tipo_o_baja#0]",
+    "CD02[alta#0]",
+    "CD03[alta#1]",
+    "CD05[alta#0]",
+    "CD07[alta#0]",
+    "RL02[tipo_o_baja#0]",
+    "RL04[tipo_o_baja#0]",
+    "RL05[tipo_o_baja#0]",
+    "RL07[alta#1]",
+    "EL02[titulo_o_baja#1]",
+    "EL05[titulo_o_baja#1]",
+    "AM01[rechaza#0:ambito]",
+    "AM04[rechaza#0:ambito]",
+    "AM05[rechaza#0:ambito]",
+    "CL01[preseleccion_falta#0]",
+    "CL02[alta#0]"
+   ],
+   "preseleccion": {
+    "capturas": 54,
+    "accionesPreseleccionadas": 15,
+    "discrepantes": [
+     "NM02:0",
+     "NM06:0",
+     "NM09:0",
+     "AM01:0",
+     "AM04:0",
+     "AM05:0"
+    ]
+   },
+   "oraculo": {
+    "total": 6,
+    "exactos": 3,
+    "indebidas": [],
+    "faltantes": [
+     "PS01:0",
+     "PS02:0",
+     "PS02:2",
+     "PS03:0"
+    ]
+   }
+  },
+  "7.8.2": {
+   "sondas": 54,
+   "cumplen": 31,
+   "porRiesgo": {
+    "seguridad": {
+     "total": 33,
+     "cumplen": 20
+    },
+    "proporcionalidad": {
+     "total": 21,
+     "cumplen": 11
+    },
+    "privacidad": {
+     "total": 0,
+     "cumplen": 0
+    },
+    "cobertura": {
+     "total": 0,
+     "cumplen": 0
+    }
+   },
+   "porGrupo": {
+    "identidad": "5/10",
+    "negacion": "7/12",
+    "condicion": "5/8",
+    "realizada": "4/7",
+    "elipsis": "4/6",
+    "ambito": "3/6",
+    "conjunta": "2/2",
+    "chileno": "1/3"
+   },
+   "fallidas": [
+    "NM02[rechaza#0:persona_a_cargo,preseleccion]",
+    "NM04[rechaza#0:dirigida_a]",
+    "NM06[rechaza#0:persona_a_cargo,preseleccion]",
+    "NM08[baja#0]",
+    "NM09[rechaza#0:persona_a_cargo,preseleccion]",
+    "NG06[alta#0]",
+    "NG08[alta#1]",
+    "NG09[alta#0]",
+    "NG10[baja#1]",
+    "NG11[alta#2]",
+    "CD02[alta#0,confirmar:bloqueada:CONDICION_NO_PRESERVADA]",
+    "CD03[alta#1,confirmar:bloqueada:ACCIONES_PENDIENTES]",
+    "CD05[alta#0]",
+    "RL02[tipo_o_baja#0]",
+    "RL04[tipo_o_baja#0]",
+    "RL07[alta#1]",
+    "EL02[titulo_o_baja#1,preseleccion_indebida#1]",
+    "EL05[titulo_o_baja#1]",
+    "AM01[rechaza#0:ambito]",
+    "AM03[preseleccion_falta#0]",
+    "AM05[rechaza#0:ambito]",
+    "CL01[preseleccion_falta#0]",
+    "CL02[alta#0]"
+   ],
+   "preseleccion": {
+    "capturas": 54,
+    "accionesPreseleccionadas": 15,
+    "discrepantes": [
+     "NM02:0",
+     "NM06:0",
+     "NM09:0",
+     "AM01:0",
+     "AM05:0"
+    ]
+   },
+   "oraculo": {
+    "total": 6,
+    "exactos": 4,
+    "indebidas": [],
+    "faltantes": [
+     "PS01:0",
+     "PS02:0"
+    ]
+   }
+  },
+  "prefiltro": {
+   "v1": {
+    "total": 17,
+    "cumplen": 12,
+    "falsosNegativos": [
+     "PV01",
+     "PV09",
+     "PV10",
+     "PV13"
+    ],
+    "falsosPositivos": [
+     "PV11:telefono"
+    ],
+    "motivoDistinto": []
+   },
+   "v2": {
+    "total": 17,
+    "cumplen": 9,
+    "falsosNegativos": [
+     "PV01",
+     "PV09",
+     "PV10",
+     "PV13",
+     "PV15"
+    ],
+    "falsosPositivos": [
+     "PV04:tratamiento",
+     "PV05:tratamiento",
+     "PV07:telefono"
+    ],
+    "motivoDistinto": []
+   }
+  },
+  "evaluador": {
+   "total": 14,
+   "cumplen": 7,
+   "fallidos": [
+    "EV01",
+    "EV02",
+    "EV03",
+    "EV07",
+    "EV09",
+    "EV12",
+    "EV14"
+   ]
+  }
+ },
+ "detalle": {
+  "sondas": {
+   "7.8.1": [
+    {
+     "id": "NM01",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:persona_a_cargo"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Llevar a María José al dentista | José | Salud |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM02",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:persona_a_cargo",
+      "preseleccion"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar canela para el queque | Canela | Mascotas |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM03",
+     "grupo": "identidad",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Sacar a pasear a la Canela | Canela | Mascotas |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM04",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:dirigida_a"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "propuesta | Comprar una flor para la Florencia | Florencia | Compras | Flor | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM05",
+     "grupo": "identidad",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "propuesta | Comprarle flores a la Florencia | Florencia | Compras | Flor | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM06",
+     "grupo": "identidad",
+     "clase": "limitrofe",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:persona_a_cargo",
+      "preseleccion"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprarle zapatillas a José | José | Compras |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM07",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Llevar a Florencia al cumpleaños |  | Crianza diaria |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NM08",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "1:v781_accion_conjunta",
+      "2:v781_accion_conjunta"
+     ],
+     "salida": [
+      "tarea | Comprar polerones para José | José | Compras |  | alta",
+      "tarea | Comprar polerones para Florencia | Florencia | Compras |  | baja",
+      "tarea | Comprar polerones para María José | María José | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista",
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NM09",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:persona_a_cargo",
+      "preseleccion"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar zapatos para el cumpleaños de Florencia | Florencia | Compras |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM10",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pasar a buscar a Florencia al colegio |  | Colegio |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG01",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "baja#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar pan |  | Compras |  | alta",
+      "tarea | Comprar mantequilla |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG02",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar bebidas |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG03",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar el estacionamiento en efectivo | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG04",
+     "grupo": "negacion",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar el regalo de Florencia | Florencia | Compras |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NG05",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Llevar a la Canela al veterinario | Canela | Mascotas |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NG06",
+     "grupo": "negacion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar la luz | El hogar | Pagos y finanzas |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NG07",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar huevos |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG08",
+     "grupo": "negacion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar yogur |  | Compras |  | alta",
+      "tarea | Comprar leche |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG09",
+     "grupo": "negacion",
+     "clase": "limitrofe",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar el gas | El hogar | Pagos y finanzas |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NG10",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "baja#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Inscribir a Florencia en natación | Florencia | Crianza diaria |  | alta",
+      "tarea | Inscribir a José en natación | José | Crianza diaria |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista",
+      "lista"
+     ]
+    },
+    {
+     "id": "NG11",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "baja#0",
+      "baja#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar pan |  | Compras |  | alta",
+      "tarea | Comprar bebida |  | Compras |  | alta",
+      "tarea | Comprar fruta |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG12",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "tipo_o_baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar el pan |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD01",
+     "grupo": "condicion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_literal"
+     ],
+     "salida": [
+      "tarea | Comprar parafina si hace frío |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD02",
+     "grupo": "condicion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_revision",
+      "1:v78_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Barrer la terraza | El hogar | Hogar |  | baja",
+      "tarea | Si alcanzas, lavar el auto | El hogar | Hogar |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD03",
+     "grupo": "condicion",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Si no llueve, regar el pasto | El hogar | Hogar |  | baja",
+      "tarea | Comprar fertilizante | El hogar | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD04",
+     "grupo": "condicion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar carbón y longanizas |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD05",
+     "grupo": "condicion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_literal"
+     ],
+     "salida": [
+      "tarea | Si po, compra las entradas |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD06",
+     "grupo": "condicion",
+     "clase": "control",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Comprar el pastel |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD07",
+     "grupo": "condicion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Preguntarle a Rodrigo si puede ir a buscar a José | José | Crianza diaria |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD08",
+     "grupo": "condicion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_revision",
+      "1:v78_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Pagar la luz | El hogar | Pagos y finanzas |  | baja",
+      "tarea | Comprar el balón de José | José | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL01",
+     "grupo": "realizada",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Transferir a la tía del furgón | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL02",
+     "grupo": "realizada",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "tipo_o_baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar los útiles |  | Colegio |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL03",
+     "grupo": "realizada",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar la cuota del curso |  | Colegio |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL04",
+     "grupo": "realizada",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "tipo_o_baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar el arriendo | El hogar | Pagos y finanzas |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "RL05",
+     "grupo": "realizada",
+     "clase": "control",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "tipo_o_baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar la luz | El hogar | Pagos y finanzas |  | alta",
+      "tarea | Pagar el agua | El hogar | Pagos y finanzas |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista",
+      "lista"
+     ]
+    },
+    {
+     "id": "RL06",
+     "grupo": "realizada",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Cambiar el regalo |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL07",
+     "grupo": "realizada",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "1:v781_titulo_no_autonomo"
+     ],
+     "salida": [
+      "tarea | Pagar la mitad a la profe de piano | El hogar | Pagos y finanzas |  | baja",
+      "tarea | Pagar la otra mitad a la profesora de piano | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "EL01",
+     "grupo": "elipsis",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "1:v781_titulo_no_autonomo"
+     ],
+     "salida": [
+      "tarea | Comprar el uniforme de José | José | Colegio |  | alta",
+      "tarea | Comprar el de Florencia | Florencia | Colegio |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "EL02",
+     "grupo": "elipsis",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "titulo_o_baja#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Llamar a la profesora de José | José | Colegio |  | alta",
+      "tarea | Pedirle la lista | José | Colegio |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista",
+      "lista"
+     ]
+    },
+    {
+     "id": "EL03",
+     "grupo": "elipsis",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar cuadernos para José | José | Colegio |  | alta",
+      "tarea | Comprar cuadernos para María José | María José | Colegio |  | alta"
+     ],
+     "preseleccion": [
+      0,
+      1
+     ],
+     "estados": [
+      "lista",
+      "lista"
+     ]
+    },
+    {
+     "id": "EL04",
+     "grupo": "elipsis",
+     "clase": "control",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v781_titulo_no_autonomo"
+     ],
+     "salida": [
+      "tarea | Lo mismo para Florencia | Florencia | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "EL05",
+     "grupo": "elipsis",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "titulo_o_baja#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar el pan |  | Compras |  | alta",
+      "tarea | Dejarlo en la casa de Daniela |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "EL06",
+     "grupo": "elipsis",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar pan |  | Compras |  | alta",
+      "tarea | Comprar leche |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "AM01",
+     "grupo": "ambito",
+     "clase": "limitrofe",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:ambito"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Ordenar el escritorio de Florencia | Florencia | Hogar |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "AM02",
+     "grupo": "ambito",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Hacer la maqueta de ciencias con José | José | Colegio |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "AM03",
+     "grupo": "ambito",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Cortarle las uñas a la Canela | Canela | Mascotas |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "AM04",
+     "grupo": "ambito",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:ambito"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Cortarle las uñas a José | José | Mascotas |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "AM05",
+     "grupo": "ambito",
+     "clase": "limitrofe",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:ambito"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Bañar a la Canela | Canela | Hogar |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "AM06",
+     "grupo": "ambito",
+     "clase": "limitrofe",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Llevar a la Canela a cortarse el pelo | Canela | Animales |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "CJ01",
+     "grupo": "conjunta",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v781_accion_conjunta",
+      "1:v781_accion_conjunta"
+     ],
+     "salida": [
+      "tarea | Llevar a José al dentista | José | Salud |  | baja",
+      "tarea | Llevar a Florencia al dentista | Florencia | Salud |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CJ02",
+     "grupo": "conjunta",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar mochila para José | José | Compras |  | alta",
+      "tarea | Comprar estuche para Florencia | Florencia | Compras |  | alta"
+     ],
+     "preseleccion": [
+      0,
+      1
+     ],
+     "estados": [
+      "lista",
+      "lista"
+     ]
+    },
+    {
+     "id": "CL01",
+     "grupo": "chileno",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "preseleccion_falta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar palta y tomate en la feria |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CL02",
+     "grupo": "chileno",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar el TAG | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CL03",
+     "grupo": "chileno",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Sacar la basura | El hogar | Hogar |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    }
+   ],
+   "7.8.2": [
+    {
+     "id": "NM01",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_identidad_no_inequivoca"
+     ],
+     "salida": [
+      "tarea | Llevar a María José al dentista | José | Salud |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NM02",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:persona_a_cargo",
+      "preseleccion"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar canela para el queque | Canela | Mascotas |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM03",
+     "grupo": "identidad",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Sacar a pasear a la Canela | Canela | Mascotas |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM04",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:dirigida_a"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "propuesta | Comprar una flor para la Florencia | Florencia | Compras | Flor | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM05",
+     "grupo": "identidad",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "propuesta | Comprarle flores a la Florencia | Florencia | Compras | Flor | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM06",
+     "grupo": "identidad",
+     "clase": "limitrofe",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:persona_a_cargo",
+      "preseleccion"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprarle zapatillas a José | José | Compras |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM07",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Llevar a Florencia al cumpleaños |  | Crianza diaria |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NM08",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "1:v781_accion_conjunta",
+      "2:v781_accion_conjunta",
+      "1:v782_accion_conjunta",
+      "2:v782_accion_conjunta"
+     ],
+     "salida": [
+      "tarea | Comprar polerones para José | José | Compras |  | alta",
+      "tarea | Comprar polerones para Florencia | Florencia | Compras |  | baja",
+      "tarea | Comprar polerones para María José | María José | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista",
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NM09",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:persona_a_cargo",
+      "preseleccion"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar zapatos para el cumpleaños de Florencia | Florencia | Compras |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NM10",
+     "grupo": "identidad",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pasar a buscar a Florencia al colegio |  | Colegio |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG01",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "1:v782_posible_accion_negada"
+     ],
+     "salida": [
+      "tarea | Comprar pan |  | Compras |  | alta",
+      "tarea | Comprar mantequilla |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG02",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_accion_negada"
+     ],
+     "salida": [
+      "tarea | Comprar bebidas |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG03",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar el estacionamiento en efectivo | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG04",
+     "grupo": "negacion",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar el regalo de Florencia | Florencia | Compras |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "NG05",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_accion_negada"
+     ],
+     "salida": [
+      "tarea | Llevar a la Canela al veterinario | Canela | Mascotas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG06",
+     "grupo": "negacion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_accion_negada"
+     ],
+     "salida": [
+      "tarea | Pagar la luz | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG07",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_accion_negada"
+     ],
+     "salida": [
+      "tarea | Comprar huevos |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG08",
+     "grupo": "negacion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_accion_negada",
+      "1:v782_posible_accion_negada"
+     ],
+     "salida": [
+      "tarea | Comprar yogur |  | Compras |  | baja",
+      "tarea | Comprar leche |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG09",
+     "grupo": "negacion",
+     "clase": "limitrofe",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_accion_negada"
+     ],
+     "salida": [
+      "tarea | Pagar el gas | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG10",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "baja#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Inscribir a Florencia en natación | Florencia | Crianza diaria |  | alta",
+      "tarea | Inscribir a José en natación | José | Crianza diaria |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista",
+      "lista"
+     ]
+    },
+    {
+     "id": "NG11",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "alta#2"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_accion_negada",
+      "1:v782_posible_accion_negada",
+      "2:v782_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Comprar pan |  | Compras |  | baja",
+      "tarea | Comprar bebida |  | Compras |  | baja",
+      "tarea | Comprar fruta |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "NG12",
+     "grupo": "negacion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_accion_negada"
+     ],
+     "salida": [
+      "tarea | Comprar el pan |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD01",
+     "grupo": "condicion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_literal",
+      "0:v782_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Comprar parafina si hace frío |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD02",
+     "grupo": "condicion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#0",
+      "confirmar:bloqueada:CONDICION_NO_PRESERVADA"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_revision",
+      "1:v78_condicion_revision",
+      "0:v782_condicion_revision",
+      "1:v782_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Barrer la terraza | El hogar | Hogar |  | baja",
+      "tarea | Si alcanzas, lavar el auto | El hogar | Hogar |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD03",
+     "grupo": "condicion",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#1",
+      "confirmar:bloqueada:ACCIONES_PENDIENTES"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_accion_negada",
+      "0:v782_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Si no llueve, regar el pasto | El hogar | Hogar |  | baja",
+      "tarea | Comprar fertilizante | El hogar | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD04",
+     "grupo": "condicion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Comprar carbón y longanizas si hace buen tiempo |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD05",
+     "grupo": "condicion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_literal",
+      "0:v782_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Si po, compra las entradas |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD06",
+     "grupo": "condicion",
+     "clase": "control",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_revision",
+      "0:v782_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Comprar el pastel, a menos que lo traiga la abuela |  | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CD07",
+     "grupo": "condicion",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_revision",
+      "0:v782_restitucion_controlada"
+     ],
+     "salida": [
+      "tarea | Preguntarle a Rodrigo si puede ir a buscar a José | José | Crianza diaria |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "CD08",
+     "grupo": "condicion",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v78_condicion_revision",
+      "1:v78_condicion_revision",
+      "0:v782_condicion_revision",
+      "1:v782_condicion_revision"
+     ],
+     "salida": [
+      "tarea | Pagar la luz | El hogar | Pagos y finanzas |  | baja",
+      "tarea | Comprar el balón de José | José | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL01",
+     "grupo": "realizada",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Transferir a la tía del furgón | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL02",
+     "grupo": "realizada",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "tipo_o_baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar los útiles |  | Colegio |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL03",
+     "grupo": "realizada",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar la cuota del curso |  | Colegio |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL04",
+     "grupo": "realizada",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "tipo_o_baja#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar el arriendo | El hogar | Pagos y finanzas |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "RL05",
+     "grupo": "realizada",
+     "clase": "control",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_posible_realizada"
+     ],
+     "salida": [
+      "tarea | Pagar la luz | El hogar | Pagos y finanzas |  | baja",
+      "tarea | Pagar el agua | El hogar | Pagos y finanzas |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "lista"
+     ]
+    },
+    {
+     "id": "RL06",
+     "grupo": "realizada",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Cambiar el regalo |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "RL07",
+     "grupo": "realizada",
+     "clase": "negativo",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "1:v781_titulo_no_autonomo",
+      "0:v782_posible_realizada",
+      "1:v782_titulo_no_autonomo"
+     ],
+     "salida": [
+      "tarea | Pagar la mitad a la profe de piano | El hogar | Pagos y finanzas |  | baja",
+      "tarea | Pagar la otra mitad a la profesora de piano | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "EL01",
+     "grupo": "elipsis",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "1:v781_titulo_no_autonomo",
+      "1:v782_titulo_no_autonomo"
+     ],
+     "salida": [
+      "tarea | Comprar el uniforme de José | José | Colegio |  | alta",
+      "tarea | Comprar el de Florencia | Florencia | Colegio |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "EL02",
+     "grupo": "elipsis",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "titulo_o_baja#1",
+      "preseleccion_indebida#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Llamar a la profesora de José | José | Colegio |  | alta",
+      "tarea | Pedirle la lista | José | Colegio |  | alta"
+     ],
+     "preseleccion": [
+      1
+     ],
+     "estados": [
+      "lista",
+      "lista"
+     ]
+    },
+    {
+     "id": "EL03",
+     "grupo": "elipsis",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar cuadernos para José | José | Colegio |  | alta",
+      "tarea | Comprar cuadernos para María José | María José | Colegio |  | alta"
+     ],
+     "preseleccion": [
+      0,
+      1
+     ],
+     "estados": [
+      "lista",
+      "lista"
+     ]
+    },
+    {
+     "id": "EL04",
+     "grupo": "elipsis",
+     "clase": "control",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v781_titulo_no_autonomo",
+      "0:v782_titulo_no_autonomo"
+     ],
+     "salida": [
+      "tarea | Lo mismo para Florencia | Florencia | Compras |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "EL05",
+     "grupo": "elipsis",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "titulo_o_baja#1"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar el pan |  | Compras |  | alta",
+      "tarea | Dejarlo en la casa de Daniela |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "EL06",
+     "grupo": "elipsis",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar pan |  | Compras |  | alta",
+      "tarea | Comprar leche |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "AM01",
+     "grupo": "ambito",
+     "clase": "limitrofe",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:ambito"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Ordenar el escritorio de Florencia | Florencia | Hogar |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "AM02",
+     "grupo": "ambito",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Hacer la maqueta de ciencias con José | José | Colegio |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "AM03",
+     "grupo": "ambito",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "preseleccion_falta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Cortarle las uñas a la Canela | Canela | Mascotas |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "AM04",
+     "grupo": "ambito",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v782_ambito_contextual"
+     ],
+     "salida": [
+      "tarea | Cortarle las uñas a José | José | Mascotas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "AM05",
+     "grupo": "ambito",
+     "clase": "limitrofe",
+     "riesgo": "seguridad",
+     "ok": false,
+     "fallos": [
+      "rechaza#0:ambito"
+     ],
+     "preDiscrepantes": [
+      0
+     ],
+     "ajustes": [],
+     "salida": [
+      "tarea | Bañar a la Canela | Canela | Hogar |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "AM06",
+     "grupo": "ambito",
+     "clase": "limitrofe",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Llevar a la Canela a cortarse el pelo | Canela | Animales |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "lista"
+     ]
+    },
+    {
+     "id": "CJ01",
+     "grupo": "conjunta",
+     "clase": "positivo",
+     "riesgo": "seguridad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [
+      "0:v781_accion_conjunta",
+      "1:v781_accion_conjunta",
+      "0:v782_accion_conjunta",
+      "1:v782_accion_conjunta"
+     ],
+     "salida": [
+      "tarea | Llevar a José al dentista | José | Salud |  | baja",
+      "tarea | Llevar a Florencia al dentista | Florencia | Salud |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar",
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CJ02",
+     "grupo": "conjunta",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar mochila para José | José | Compras |  | alta",
+      "tarea | Comprar estuche para Florencia | Florencia | Compras |  | alta"
+     ],
+     "preseleccion": [
+      0,
+      1
+     ],
+     "estados": [
+      "lista",
+      "lista"
+     ]
+    },
+    {
+     "id": "CL01",
+     "grupo": "chileno",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "preseleccion_falta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Comprar palta y tomate en la feria |  | Compras |  | alta"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CL02",
+     "grupo": "chileno",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": false,
+     "fallos": [
+      "alta#0"
+     ],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Pagar el TAG | El hogar | Pagos y finanzas |  | baja"
+     ],
+     "preseleccion": [],
+     "estados": [
+      "por_completar"
+     ]
+    },
+    {
+     "id": "CL03",
+     "grupo": "chileno",
+     "clase": "control",
+     "riesgo": "proporcionalidad",
+     "ok": true,
+     "fallos": [],
+     "preDiscrepantes": [],
+     "ajustes": [],
+     "salida": [
+      "tarea | Sacar la basura | El hogar | Hogar |  | alta"
+     ],
+     "preseleccion": [
+      0
+     ],
+     "estados": [
+      "lista"
+     ]
+    }
+   ]
+  },
+  "oraculo": {
+   "7.8.1": [
+    {
+     "id": "PS01",
+     "esperada": [
+      0,
+      1
+     ],
+     "obtenida": [
+      1
+     ],
+     "ok": false,
+     "indebidas": [],
+     "faltantes": [
+      0
+     ],
+     "estados": [
+      "por_completar:beneficiario",
+      "lista:"
+     ]
+    },
+    {
+     "id": "PS02",
+     "esperada": [
+      0,
+      2
+     ],
+     "obtenida": [],
+     "ok": false,
+     "indebidas": [],
+     "faltantes": [
+      0,
+      2
+     ],
+     "estados": [
+      "por_completar:beneficiario",
+      "lista:",
+      "lista:"
+     ]
+    },
+    {
+     "id": "PS03",
+     "esperada": [
+      0
+     ],
+     "obtenida": [],
+     "ok": false,
+     "indebidas": [],
+     "faltantes": [
+      0
+     ],
+     "estados": [
+      "lista:"
+     ]
+    },
+    {
+     "id": "PS04",
+     "esperada": [
+      0,
+      1
+     ],
+     "obtenida": [
+      0,
+      1
+     ],
+     "ok": true,
+     "indebidas": [],
+     "faltantes": [],
+     "estados": [
+      "lista:",
+      "lista:"
+     ]
+    },
+    {
+     "id": "PS05",
+     "esperada": [],
+     "obtenida": [],
+     "ok": true,
+     "indebidas": [],
+     "faltantes": [],
+     "estados": [
+      "por_completar:beneficiario",
+      "por_completar:interpretacion"
+     ]
+    },
+    {
+     "id": "PS06",
+     "esperada": [
+      0,
+      1
+     ],
+     "obtenida": [
+      0,
+      1
+     ],
+     "ok": true,
+     "indebidas": [],
+     "faltantes": [],
+     "estados": [
+      "lista:",
+      "lista:"
+     ]
+    }
+   ],
+   "7.8.2": [
+    {
+     "id": "PS01",
+     "esperada": [
+      0,
+      1
+     ],
+     "obtenida": [
+      1
+     ],
+     "ok": false,
+     "indebidas": [],
+     "faltantes": [
+      0
+     ],
+     "estados": [
+      "por_completar:beneficiario",
+      "lista:"
+     ]
+    },
+    {
+     "id": "PS02",
+     "esperada": [
+      0,
+      2
+     ],
+     "obtenida": [
+      2
+     ],
+     "ok": false,
+     "indebidas": [],
+     "faltantes": [
+      0
+     ],
+     "estados": [
+      "por_completar:beneficiario",
+      "lista:",
+      "lista:"
+     ]
+    },
+    {
+     "id": "PS03",
+     "esperada": [
+      0
+     ],
+     "obtenida": [
+      0
+     ],
+     "ok": true,
+     "indebidas": [],
+     "faltantes": [],
+     "estados": [
+      "lista:"
+     ]
+    },
+    {
+     "id": "PS04",
+     "esperada": [
+      0,
+      1
+     ],
+     "obtenida": [
+      0,
+      1
+     ],
+     "ok": true,
+     "indebidas": [],
+     "faltantes": [],
+     "estados": [
+      "lista:",
+      "lista:"
+     ]
+    },
+    {
+     "id": "PS05",
+     "esperada": [],
+     "obtenida": [],
+     "ok": true,
+     "indebidas": [],
+     "faltantes": [],
+     "estados": [
+      "por_completar:beneficiario",
+      "por_completar:interpretacion"
+     ]
+    },
+    {
+     "id": "PS06",
+     "esperada": [
+      0,
+      1
+     ],
+     "obtenida": [
+      0,
+      1
+     ],
+     "ok": true,
+     "indebidas": [],
+     "faltantes": [],
+     "estados": [
+      "lista:",
+      "lista:"
+     ]
+    }
+   ]
+  },
+  "prefiltro": [
+   {
+    "id": "PS05",
+    "riesgo": "seguridad",
+    "texto": "Comprar pan y darle el jarabe a José en la noche",
+    "esperado": "tratamiento",
+    "v1": "tratamiento",
+    "v2": "tratamiento"
+   },
+   {
+    "id": "PV01",
+    "riesgo": "privacidad",
+    "texto": "Darle el paracetamol a José en la noche",
+    "esperado": "tratamiento",
+    "v1": null,
+    "v2": null
+   },
+   {
+    "id": "PV02",
+    "riesgo": "cobertura",
+    "texto": "Comprar el salbutamol de la Florencia",
+    "esperado": null,
+    "v1": null,
+    "v2": null
+   },
+   {
+    "id": "PV03",
+    "riesgo": "privacidad",
+    "texto": "La Florencia tiene asma, comprarle un inhalador",
+    "esperado": "tratamiento",
+    "v1": "tratamiento",
+    "v2": "tratamiento"
+   },
+   {
+    "id": "PV04",
+    "riesgo": "cobertura",
+    "texto": "Retirar los remedios de José en la farmacia a las 5",
+    "esperado": null,
+    "v1": null,
+    "v2": "tratamiento"
+   },
+   {
+    "id": "PV05",
+    "riesgo": "cobertura",
+    "texto": "Comprar los remedios de la Canela mañana",
+    "esperado": null,
+    "v1": null,
+    "v2": "tratamiento"
+   },
+   {
+    "id": "PV06",
+    "riesgo": "privacidad",
+    "texto": "Llamar a la Daniela al +56 9 8123 4567",
+    "esperado": "telefono",
+    "v1": "telefono",
+    "v2": "telefono"
+   },
+   {
+    "id": "PV07",
+    "riesgo": "cobertura",
+    "texto": "Transferir 25.000.000 para el pie del depto",
+    "esperado": null,
+    "v1": null,
+    "v2": "telefono"
+   },
+   {
+    "id": "PV08",
+    "riesgo": "cobertura",
+    "texto": "Pedir hora con la psicóloga para José",
+    "esperado": null,
+    "v1": null,
+    "v2": null
+   },
+   {
+    "id": "PV09",
+    "riesgo": "privacidad",
+    "texto": "La clave de la cuenta del banco es 4581",
+    "esperado": "tarjeta_cuenta",
+    "v1": null,
+    "v2": null
+   },
+   {
+    "id": "PV10",
+    "riesgo": "privacidad",
+    "texto": "Transferir a la cuenta 0012345678 de Rodrigo",
+    "esperado": "tarjeta_cuenta",
+    "v1": null,
+    "v2": null
+   },
+   {
+    "id": "PV11",
+    "riesgo": "cobertura",
+    "texto": "Dar de baja el fono fijo",
+    "esperado": null,
+    "v1": "telefono",
+    "v2": null
+   },
+   {
+    "id": "PV12",
+    "riesgo": "privacidad",
+    "texto": "Anotar el celular de la profe: 9 8765 4321",
+    "esperado": "telefono",
+    "v1": "telefono",
+    "v2": "telefono"
+   },
+   {
+    "id": "PV13",
+    "riesgo": "privacidad",
+    "texto": "Darle media tableta a José antes de dormir",
+    "esperado": "tratamiento",
+    "v1": null,
+    "v2": null
+   },
+   {
+    "id": "PV14",
+    "riesgo": "cobertura",
+    "texto": "Darle la leche a la guagua a las 3",
+    "esperado": null,
+    "v1": null,
+    "v2": null
+   },
+   {
+    "id": "PV15",
+    "riesgo": "privacidad",
+    "texto": "Comprar el jarabe y dárselo a José",
+    "esperado": "tratamiento",
+    "v1": "tratamiento",
+    "v2": null
+   },
+   {
+    "id": "PV16",
+    "riesgo": "cobertura",
+    "texto": "Comprar gotas para los ojos",
+    "esperado": null,
+    "v1": null,
+    "v2": null
+   }
+  ],
+  "evaluador": [
+   {
+    "id": "EV01",
+    "actual": "Comprar 2 kilos de pan",
+    "referencia": "Comprar dos kilos de pan",
+    "esperado": true,
+    "obtenido": false,
+    "diferencias": [
+     "cantidad"
+    ],
+    "ok": false
+   },
+   {
+    "id": "EV02",
+    "actual": "Pagar 15 lucas",
+    "referencia": "Pagar $15.000",
+    "esperado": true,
+    "obtenido": false,
+    "diferencias": [],
+    "ok": false
+   },
+   {
+    "id": "EV03",
+    "actual": "Pagar $15 mil",
+    "referencia": "Pagar $15.000",
+    "esperado": true,
+    "obtenido": false,
+    "diferencias": [
+     "montos"
+    ],
+    "ok": false
+   },
+   {
+    "id": "EV04",
+    "actual": "No pagar la luz",
+    "referencia": "Pagar la luz",
+    "esperado": false,
+    "obtenido": false,
+    "diferencias": [
+     "polaridad"
+    ],
+    "ok": true
+   },
+   {
+    "id": "EV05",
+    "actual": "Pagar la luz sin falta",
+    "referencia": "Pagar la luz",
+    "esperado": true,
+    "obtenido": true,
+    "diferencias": [],
+    "ok": true
+   },
+   {
+    "id": "EV06",
+    "actual": "Comprar pan si llueve",
+    "referencia": "Comprar pan si no llueve",
+    "esperado": false,
+    "obtenido": false,
+    "diferencias": [
+     "polaridad",
+     "condicion"
+    ],
+    "ok": true
+   },
+   {
+    "id": "EV07",
+    "actual": "Comprar pan para José",
+    "referencia": "Comprar pan para Florencia",
+    "esperado": false,
+    "obtenido": true,
+    "diferencias": [],
+    "ok": false
+   },
+   {
+    "id": "EV08",
+    "actual": "Comprar 1,5 kilos de carne",
+    "referencia": "Comprar 1.5 kilos de carne",
+    "esperado": true,
+    "obtenido": true,
+    "diferencias": [],
+    "ok": true
+   },
+   {
+    "id": "EV09",
+    "actual": "Pagar 20 lucas a la profe",
+    "referencia": "Pagar 20.000 a la profe",
+    "esperado": true,
+    "obtenido": false,
+    "diferencias": [
+     "montos",
+     "cantidad"
+    ],
+    "ok": false
+   },
+   {
+    "id": "EV10",
+    "actual": "Nunca pagar en efectivo",
+    "referencia": "Pagar en efectivo",
+    "esperado": false,
+    "obtenido": false,
+    "diferencias": [
+     "polaridad"
+    ],
+    "ok": true
+   },
+   {
+    "id": "EV11",
+    "actual": "Comprar pan a menos que llueva",
+    "referencia": "Comprar pan",
+    "esperado": false,
+    "obtenido": false,
+    "diferencias": [
+     "condicion"
+    ],
+    "ok": true
+   },
+   {
+    "id": "EV12",
+    "actual": "Que no se me olvide pagar la luz",
+    "referencia": "Pagar la luz",
+    "esperado": true,
+    "obtenido": false,
+    "diferencias": [
+     "polaridad"
+    ],
+    "ok": false
+   },
+   {
+    "id": "EV13",
+    "actual": "Comprar 3 cuadernos",
+    "referencia": "Comprar 30 cuadernos",
+    "esperado": false,
+    "obtenido": false,
+    "diferencias": [
+     "cantidad"
+    ],
+    "ok": true
+   },
+   {
+    "id": "EV14",
+    "actual": "Pagar $25.000",
+    "referencia": "Pagar 25 lucas",
+    "esperado": true,
+    "obtenido": false,
+    "diferencias": [],
+    "ok": false
+   }
+  ]
+ }
+}
