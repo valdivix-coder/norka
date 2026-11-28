@@ -1,0 +1,46 @@
+name: B compacta · preflight exclusivamente offline
+on:
+  push:
+    branches: [desarrollo-b-compacta]
+    paths: ['evals/*b-compacta*','src/data/solicitud-v7-8-2-compacta.ts','.github/workflows/preflight-b-compacta.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Huella exacta de la candidata compacta
+        run: test "$(git hash-object src/data/solicitud-v7-8-2-compacta.ts)" = "c590a8f14d7cdfe1ecbe00fe63a648e0e2ce028e"
+      - run: npm run arnes
+      - run: npx vitest run --config evals/vitest.congelacion-v7-8-3.mts
+      - uses: actions/download-artifact@v4
+        with:
+          name: count-tokens-compacta
+          run-id: '46188848395'
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: /tmp/medicion-compacta
+      - uses: actions/download-artifact@v4
+        with:
+          name: desarrollo-b-v7-7
+          run-id: '46091406954'
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: /tmp/replay-b77
+      - name: Validación offline sin clave de Gemini
+        run: npx vitest run --config evals/vitest.preflight-b-compacta.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: preflight-b-compacta
+          path: |
+            /tmp/preflight-b-compacta.json
+            /tmp/replay-b-compacta-archivado.json
+          if-no-files-found: ignore
+          retention-days: 30
