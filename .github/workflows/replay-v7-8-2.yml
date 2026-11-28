@@ -52,6 +52,7 @@ jobs:
       - run: npx vitest run --config evals/vitest.huellas-v7-8.mts
       - run: npx vitest run --config evals/vitest.congelacion-v7-8.mts
       - run: npx vitest run --config evals/vitest.auditoria-v7-8-1.mts
+      - run: npx vitest run --config evals/vitest.congelacion-v7-8-2.mts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
