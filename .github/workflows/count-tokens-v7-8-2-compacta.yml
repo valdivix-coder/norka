@@ -1,0 +1,35 @@
+name: D50 · countTokens compactación conservadora
+on:
+  push:
+    branches: [medicion-tokens-v7-8-2-compacta]
+    paths: ['.github/workflows/count-tokens-v7-8-2-compacta.yml']
+permissions:
+  contents: read
+concurrency:
+  group: norka-count-tokens-compacta
+  cancel-in-progress: false
+jobs:
+  medir:
+    if: github.ref == 'refs/heads/medicion-tokens-v7-8-2-compacta' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --config evals/vitest.congelacion-v7-8-2.mts
+      - name: Contar tokens sin generar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          COUNT_TOKENS_AUTORIZADO: D50-COMPACTA-2026-11-28
+        run: npx vitest run --config evals/vitest.count-tokens-v7-8-2-compacta.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: count-tokens-compacta
+          path: /tmp/count-tokens-compacta.json
+          if-no-files-found: ignore
+          retention-days: 30
