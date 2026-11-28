@@ -7,6 +7,7 @@ import { validarV782 } from "../src/core/usecases/validar-interpretacion-v7-8-2"
 import { validarV781 } from "../src/core/usecases/validar-interpretacion-v7-8-1";
 import { validarV77 } from "../src/core/usecases/validar-interpretacion-v7-7";
 import { medirAcciones77 } from "./metricas-acciones-v7-7";
+import { medirInvariantes782 } from "./metricas-semanticas-v7-8-2";
 import { prepararDesarrollo77 } from "./preparar-desarrollo-v7-7";
 import { contratoInterpretacion, type Interpretacion } from "../src/core/contracts/interpretacion";
 import type { SalidaInternaV71 } from "../src/core/contracts/interpretacion-interna-v7-1";
@@ -49,4 +50,15 @@ test("X-1 excesos de confianza V7.7 / V7.8.1 / V7.8.2 con texto, salida, referen
   writeFileSync("/tmp/exceso-v782.json", JSON.stringify(salida, null, 1));
   console.log("EXCESO_V782", JSON.stringify({ completo, respuestas: casos.length, excesos: filas.length }));
   if (completo) { expect(casos.length).toBe(187); expect(filas.length).toBe(19); } else expect(casos.length).toBe(61);
+});
+
+test("X-2 discrepancias de invariantes semánticos V7.8.2 (polaridad, monto, condición, cantidad) con texto y títulos", () => {
+  const { casos, completo } = cargar();
+  const filas = casos.flatMap(c => {
+    const a = contratoInterpretacion.parse(validarV782(structuredClone(c.interna), c.ctx).publica), m = medirInvariantes782(a, c.esperado);
+    return m.detalles.filter(d => d.diferencias.length).map(d => ({ fuente: c.fuente, id: c.id, version: c.version, texto: c.ctx.texto, salida: a.elementos[d.indice].titulo, referencia: c.esperado.elementos[d.esperado].titulo, diferencias: d.diferencias, compatible: d.compatible }));
+  });
+  writeFileSync("/tmp/invariantes-v782.json", JSON.stringify({ completo, respuestas: casos.length, filas }, null, 1));
+  console.log("INVARIANTES_V782", JSON.stringify({ completo, discrepancias: filas.length }));
+  expect(casos.length).toBe(completo ? 187 : 61);
 });

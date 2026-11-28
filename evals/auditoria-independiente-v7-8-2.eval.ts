@@ -9,7 +9,7 @@ import { validarV782 } from "../src/core/usecases/validar-interpretacion-v7-8-2"
 import { validarV781 } from "../src/core/usecases/validar-interpretacion-v7-8-1";
 import { preseleccionV782, confirmarRevisionV782 } from "../src/laboratorio/preseleccion-v7-8-2";
 import { preseleccionV781 } from "../src/laboratorio/preseleccion-v7-8-1";
-import { iniciarRevision } from "../src/laboratorio/motor-revision-universal";
+import { iniciarRevision, editarRevision } from "../src/laboratorio/motor-revision-universal";
 import { contieneNombre78 } from "../src/core/usecases/semantica-captura-v7-8";
 import { debeOmitirIAV2 } from "../src/core/usecases/prefiltro-ia-v7-8-2";
 import { debeOmitirIA } from "../src/core/usecases/prefiltro-ia";
@@ -178,4 +178,25 @@ test("D-4 D-43 con «;» y beneficiario anclado sí permite confirmar la acción
 test("D-5 fragilidad de PV03: el diagnóstico solo se retiene por casualidad del clítico; con «comprar» explícito pasa a la IA", () => {
   expect(debeOmitirIAV2("La Florencia tiene asma, comprarle un inhalador").omitir).toBe(true);
   expect(debeOmitirIAV2("Comprar un inhalador para la Florencia, que tiene asma").omitir).toBe(false);
+});
+test("D-6 F11 (B77): el título literal «Si sobra plata, comprarle…» conserva la condición, pero el evaluador lo marca distinto de «Comprarle… si sobra plata» por la posición", () => {
+  const r = compararTitulo782("Si sobra plata, comprarle zapatillas a Bruno", "Comprarle zapatillas a Bruno si sobra plata");
+  expect(r.diferencias).toContain("condicion");
+  expect(compararTitulo782("Comprarle zapatillas a Bruno", "Comprarle zapatillas a Bruno si sobra plata").diferencias).toContain("condicion");
+});
+// D-7: aunque la persona revise y edite la acción (confianza alta, título correcto, beneficiario anclado), la guardia de confirmación la sigue bloqueando.
+// Las variantes con «para la casa»/«para la Florencia» son textos de diagnóstico posteriores (aíslan la guardia del requisito de beneficiario del motor).
+test.each([
+  ["NG06", "Que no se nos olvide pagar la luz", 0, "Pagar la luz", "El hogar", "Pagos y finanzas", "ACCION_NO_PENDIENTE"],
+  ["NG08", "No compres yogur, compra leche para la casa", 0, "Comprar leche para la casa", "El hogar", "Compras", "ACCION_NO_PENDIENTE"],
+  ["CD05", "Si po, compra las entradas para la Florencia", 0, "Comprar las entradas para la Florencia", "Florencia", "Compras", "CONDICION_NO_PRESERVADA"],
+  ["CD02", "Barrer la terraza, y si alcanzas, lavar el auto", 0, "Barrer la terraza", "El hogar", "Hogar", "CONDICION_NO_PRESERVADA"],
+] as const)("D-7 bloqueo sin salida tras edición humana: %s «%s» → %s", (_id, texto, i, titulo, persona, ambito, error) => {
+  const c: Caso = { id: "D7", grupo: "d", clase: "d", riesgo: "d", texto, justificacion: "diagnóstico", esperado: { elementos: [] } };
+  const e: ElementoInterpretado = { tipo: "tarea", titulo, persona_a_cargo: persona, ambito, plazo_fecha: null, plazo_hora: null, recurrencia: null, dirigida_a: null, confianza: "alta" };
+  const a = contratoInterpretacion.parse(validarV782({ descartes: [], elementos: [interno(texto, e)] }, ctxVal(c)).publica);
+  let s = iniciarRevision(a, ctxRev(c))!;
+  s = editarRevision(s, s.revision, i, e);
+  expect(s.items[i].borrador.estado).toBe("lista");
+  expect(() => confirmarRevisionV782(s, s.revision, [i])).toThrow(error);
 });

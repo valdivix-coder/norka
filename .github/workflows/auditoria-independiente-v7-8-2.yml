@@ -41,6 +41,9 @@ jobs:
       - name: Anotaciones excesos 2
         if: always()
         run: node evals/anotar-auditoria-v7-8-2.mjs /tmp/exceso-v782.json 1
+      - name: Anotaciones invariantes
+        if: always()
+        run: node evals/anotar-auditoria-v7-8-2.mjs /tmp/invariantes-v782.json 0
       - name: Anotación resumen auditoría
         if: always()
         run: node evals/anotar-auditoria-v7-8-2.mjs /tmp/auditoria-independiente-v782.json 0
@@ -52,5 +55,6 @@ jobs:
             /tmp/exceso-v782.json
             /tmp/auditoria-independiente-v782.json
             /tmp/replay-v782.json
+            /tmp/invariantes-v782.json
           if-no-files-found: warn
           retention-days: 30
