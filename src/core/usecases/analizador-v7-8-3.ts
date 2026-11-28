@@ -99,7 +99,7 @@ export function negada783(e:Vista782,texto:string,catalogo:readonly string[]){
  if(p&&ts.some(t=>t.pospuesto&&personasMencionadas(t.texto,catalogo).includes(p)))return true;
  const t=tramoAccion783(e,texto);
  if(t?.negado&&!t.condicionado){
-  const ns=canon(t.texto);const p=e.persona_a_cargo;
+  const p=e.persona_a_cargo;
   if(!p||!ts.some(q=>q!==t&&!q.negado&&personasMencionadas(q.texto,catalogo).includes(p)))return true;
  }
  // A contrast within one clause: a person/object explicitly after the negative marker.
