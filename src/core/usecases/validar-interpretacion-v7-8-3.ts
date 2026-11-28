@@ -1,7 +1,6 @@
 // D-51 fallback: retain frozen V782 semantics; no production integration.
 import {validarV782,type ContextoV782} from "./validar-interpretacion-v7-8-2";
 import {validarV78} from "./validar-interpretacion-v7-8";
-import {canonSem78} from "./semantica-captura-v7-8";
 import {rol783,negada783,condicion783,conserva783,hecha783,autonomo783,ambito783,terceroDeclarado783,cancelacion783,analizar783} from "./analizador-v7-8-3";
 import type {SalidaInternaV71} from "../contracts/interpretacion-interna-v7-1";
 export type ContextoV783=ContextoV782;
