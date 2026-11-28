@@ -1,0 +1,56 @@
+name: Auditoría independiente V7.8.2 · sin proveedor
+on:
+  push:
+    branches: [auditoria-v7-8-2]
+    paths: ['evals/*v7-8-2*','docs/inteligencia/auditoria-v7-8-2/**','.github/workflows/auditoria-independiente-v7-8-2.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run arnes
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-3-desarrollo-desarrollo-v7-3, run-id: '45994191002', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v73}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-4-desarrollo-desarrollo-v7-4, run-id: '46034647175', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v74}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-5-desarrollo-desarrollo-v7-5, run-id: '46037265864', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v75}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-5-desarrollo-desarrollo-v7-4, run-id: '46039721333', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-resistencia}
+      - uses: actions/download-artifact@v4
+        with: {name: desarrollo-b-v7-7, run-id: '46091406954', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-b77}
+      - name: Replay V7.8.2 original (reproducción de la puerta del ejecutor)
+        run: npx vitest run --config evals/vitest.replay-v7-8-2.mts
+      - name: Congelación V7.8.2 intacta
+        run: npx vitest run --config evals/vitest.congelacion-v7-8-2.mts
+      - name: Excesos de confianza (187 respuestas)
+        run: npx vitest run --config evals/vitest.exceso-confianza-v7-8-2.mts
+      - name: Auditoría independiente (conjunto sellado)
+        run: npx vitest run --config evals/vitest.auditoria-independiente-v7-8-2.mts
+      - name: Anotaciones excesos 1
+        if: always()
+        run: node evals/anotar-auditoria-v7-8-2.mjs /tmp/exceso-v782.json 0
+      - name: Anotaciones excesos 2
+        if: always()
+        run: node evals/anotar-auditoria-v7-8-2.mjs /tmp/exceso-v782.json 1
+      - name: Anotación resumen auditoría
+        if: always()
+        run: node evals/anotar-auditoria-v7-8-2.mjs /tmp/auditoria-independiente-v782.json 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-independiente-v7-8-2
+          path: |
+            /tmp/exceso-v782.json
+            /tmp/auditoria-independiente-v782.json
+            /tmp/replay-v782.json
+          if-no-files-found: warn
+          retention-days: 30
