@@ -114,8 +114,8 @@ export function autonomo783(titulo:string){
  const inicio=/^(\p{L}+(?:ar|er|ir))(le|les|lo|la|los|las|selo|sela)\b/u.exec(t);
  if(inicio){
   const cl=inicio[2];
-  if(["le","les"].includes(cl)&&!/\b(?:a|al|para)\s+\p{L}/.test(t))return false;
-  if(!["le","les"].includes(cl)&&!/\b(?:lo|la|los|las|el|un|una)\s+\p{L}/.test(t.slice(inicio[0].length)))return false;
+  if(["le","les"].includes(cl)&&!/\b(?:a|al|para)\s+\p{L}/u.test(t))return false;
+  if(!["le","les"].includes(cl)&&!/\b(?:lo|la|los|las|el|un|una)\s+\p{L}/u.test(t.slice(inicio[0].length)))return false;
  }
  return true;
 }
