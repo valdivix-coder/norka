@@ -18,7 +18,7 @@ function invariantes(titulo:string){
  s=s.replace(/\b\d+(?:[.,]\d+)?\b/g,m=>{cantidad.push(m.replace(",","."));return " cantidad ";});
  const polaridad=!recuerdo783(titulo)&&/\b(?:no|ni|tampoco|nunca|jamas)\b/.test(normal(titulo))?"negada":"afirmativa";
  const condicion=literalCondicion783(titulo);
- const beneficiario=[...normal(titulo).matchAll(/\b(?:para|a|al|de)\s+(?:el |la )?([\p{L}]+(?:\s+[\p{L}]+)?)/gu)].filter(m=>/\p{Lu}/u.test(titulo.slice(m.index??0,(m.index??0)+m[0].length))).map(m=>canon(m[1])).sort();
+ const beneficiario=[...titulo.matchAll(/\b(?:para|a|al|de)\s+(?:el |la )?(\p{Lu}[\p{L}]*(?:\s+\p{Lu}[\p{L}]*)*)/gu)].map(m=>canon(m[1])).sort();
  const base=s.replace(/\b(?:que\s+)?no\s+(?:(?:se|me|te|nos|le|les)\s+){0,3}olvid\w*\b/g," ").replace(/\bsin falta\b/g," ").trim();
  return {polaridad,montos:montos.sort((a,b)=>a-b),cantidad:cantidad.sort(),condicion,beneficiario,autonomia:autonomo783(titulo),base:canon(base)};
 }

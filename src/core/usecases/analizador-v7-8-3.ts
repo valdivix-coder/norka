@@ -9,13 +9,13 @@ const stop=new Set("a al de del el la los las un una unos unas para por con en y
 const claves=(s:string)=>palabras(s).filter(w=>w.length>2&&!stop.has(w));
 const cabeza=/^(?:(?:y|e)\s+)?(?:(?:si|a menos que|en caso de que)\s+|(?:no|ni|nunca|jamás|sí)\s+)*(?:(?:hay|tengo|tenemos|tiene|tienen)\s+que\b|(?:falta|faltan|queda|quedan|debo|debemos|después)\b|[\p{L}]+(?:ar|er|ir)(?:se|le|les|lo|la|los|las|selo|sela)?\b|[\p{L}]+(?:a|e|ad|ed|id|en|an|es|as)\b)/iu;
 function inicioAccion(s:string){
- const t=s.trim();
+ const t=s.trim().replace(/^(?:y|e)\s+/iu,"");
  // Morphological endings alone are insufficient: demand a following argument or explicit marker.
  if(/^(?:a|al|de|del|para|con|el|la|los|las|un|una|en|por|antes|cuando|todos|todas)\b/i.test(t))return false;
  return cabeza.test(t)&&(/\s+\p{L}/u.test(t)||/^(?:falta|queda|sí|no)\b/iu.test(t));
 }
 export function esCondicion783(s:string){
- const x=s.replace(/\bsí\b/giu," ").replace(/^\s*si\s*(?:po\b|,)/iu," ").replace(/\bsi\s+o\s+si\b/giu," ").replace(/\bno\s+sé\s+si\b/giu," ");
+ const x=s.replace(/(?<!\p{L})sí(?!\p{L})/giu," ").replace(/^\s*si\s*(?:po\b|,)/iu," ").replace(/\bsi\s+o\s+si\b/giu," ").replace(/\bno\s+sé\s+si\b/giu," ");
  const n=canon(x);
  if(/\b(?:pregunt\w*|averigu\w*|consult\w*|saber|ver)\b.*\bsi\b/.test(n))return false;
  return /\b(?:si|a menos que|en caso de que|siempre que|con tal de que)\s+\p{L}/u.test(n);
@@ -29,7 +29,11 @@ function realizado(s:string){
  if(/\b(?:no|ni|tampoco)\b/.test(n)||/\b(?:voy|vamos|va|van)\s+a\b/.test(n))return false;
  if(/\b(?:quedó|quedaron|está|están|ya está|ya están)\s+\p{L}+(?:ado|ido|ada|ida|ados|idos|adas|idas)\b/iu.test(s))return true;
  if(/\b(?:ayer|anoche|recién|hace rato|ya)\b/iu.test(s)&&!/\b(?:mañana|después|próximo)\b/iu.test(s)&&/\b\p{L}+(?:amos|emos|imos)\b/iu.test(s))return true;
- return /(?:^|\s)(?:\p{L}+(?:é|í|ó|ió)|hice|hicimos|fui|fuimos)(?=\s|$|[;,!.?])/u.test(s)&&!/\b(?:si|cuando)\b/.test(n);
+ // A preterite must be a verbal head, never a name or noun at the end of a phrase.
+ const candidato=s.trim().replace(/^(?:(?:ya|ayer|anoche|recién|hace rato|le|les|me|lo|la|los|las|él|ella|nos)\s+)*/iu,"");
+ const pasada=/^(?:\p{Ll}+(?:é|í|ó|ió)|hice|hicimos|fui|fuimos)(?=\s|$|[;,!.?])/u.test(candidato);
+ const sujetoPasado=/^(?:(?:el|la)\s+)?\p{Lu}[\p{L}]*(?:\s+\p{Lu}[\p{L}]*)?\s+(?:(?:ya|ayer|anoche|le|les)\s+)*(?:\p{Ll}+(?:ó|ió)|hizo|fue)(?=\s|$|[;,!.?])/u.test(s.trim());
+ return (pasada||sujetoPasado)&&!/\b(?:si|cuando)\b/.test(n);
 }
 export function analizar783(s:string):Tramo[]{
  // Keep conditional introduction with its consequent; isolate explicit new heads, not object enumerations.
@@ -42,12 +46,12 @@ export function analizar783(s:string):Tramo[]{
    if(i%2===0){actual+=t;continue;}
    const siguiente=trozos[i+1]??"";
    const pos=/^\s*(?:a|al|para)\b.*\bno\s*$/iu.test(siguiente);
-   const condInicial=esCondicion783(actual)&&/^\s*(?:si|a menos que|en caso de que|siempre que|con tal de que)\b/iu.test(actual)&&!actual.includes(",");
+   const condInicial=esCondicion783(actual)&&/^\s*(?:(?:y|e)\s+)?(?:si|a menos que|en caso de que|siempre que|con tal de que)\b/iu.test(actual)&&!actual.includes(",");
    const separar=pos||!condInicial&&inicioAccion(siguiente);
-   if(separar){if(actual.trim())partes.push(actual.trim());actual="";}
+   if(separar){if(actual.trim())partes.push(actual.trim().replace(/^(?:y|e)\s+/iu,""));actual="";}
    else actual+=t;
   }
-  if(actual.trim())partes.push(actual.trim());
+  if(actual.trim())partes.push(actual.trim().replace(/^(?:y|e)\s+/iu,""));
  }
  return partes.map(texto=>{
   const n=canon(texto),pospuesto=/^(?:a|al|para)\b.*\bno$/.test(n);
@@ -60,7 +64,12 @@ function raiz(w:string){
 }
 function afinidad(t:string,e:Vista782){
  const x=claves(t),y=claves(e.titulo);
- return y.reduce((n,w)=>n+(x.includes(w)?3:x.some(z=>raiz(z).length>=3&&raiz(z)===raiz(w))?1:0),0);
+ let total=y.reduce((n,w)=>n+(x.includes(w)?3:x.some(z=>raiz(z).length>=3&&raiz(z)===raiz(w))?1:0),0);
+ const verbo=y[0];
+ if(verbo&&raiz(verbo).length>=3&&x.some(z=>raiz(z)===raiz(verbo)))total+=8;
+ // A distinguishing adjective in a residual obligation anchors that obligation even without repeated verb.
+ if(/\b(?:falta|faltan|queda|quedan)\b/.test(canon(t))&&y.some(w=>["otra","otro","restante","restantes"].includes(w)&&x.includes(w)))total+=12;
+ return total;
 }
 export function tramoAccion783(e:Vista782,texto:string){
  const ts=analizar783(texto);
@@ -89,9 +98,12 @@ export function negada783(e:Vista782,texto:string,catalogo:readonly string[]){
  const ts=analizar783(texto),p=e.persona_a_cargo;
  if(p&&ts.some(t=>t.pospuesto&&personasMencionadas(t.texto,catalogo).includes(p)))return true;
  const t=tramoAccion783(e,texto);
- if(t?.negado&&!t.condicionado)return true;
+ if(t?.negado&&!t.condicionado){
+  const ns=canon(t.texto);const p=e.persona_a_cargo;
+  if(!p||!ts.some(q=>q!==t&&!q.negado&&personasMencionadas(q.texto,catalogo).includes(p)))return true;
+ }
  // A contrast within one clause: a person/object explicitly after the negative marker.
- const n=canon(texto),m=/\b(?:y no|pero no|ni|tampoco)\b\s+(.+)$/.exec(n);
+ const n=canon(t?.texto??texto),m=/\b(?:y no|pero no|ni|tampoco)\b\s+(.+)$/.exec(n);
  if(m&&!recuerdo783(texto)){
   if(p&&contieneNombre78(m[1],p)&&!contieneNombre78(n.slice(0,m.index),p))return true;
   const k=claves(e.titulo).slice(1);
@@ -115,7 +127,7 @@ export function autonomo783(titulo:string){
  if(inicio){
   const cl=inicio[2];
   if(["le","les"].includes(cl)&&!/\b(?:a|al|para)\s+\p{L}/u.test(t))return false;
-  if(!["le","les"].includes(cl)&&!/\b(?:lo|la|los|las|el|un|una)\s+\p{L}/u.test(t.slice(inicio[0].length)))return false;
+  if(!["le","les"].includes(cl)&&!/^\s+(?:lo|la|los|las|el|un|una)\s+\p{L}/u.test(t.slice(inicio[0].length)))return false;
  }
  return true;
 }

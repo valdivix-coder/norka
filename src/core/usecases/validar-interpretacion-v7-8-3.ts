@@ -19,7 +19,7 @@ export function validarV783(interna:SalidaInternaV71,c:ContextoV783){
   const reparable=(motivo:string)=>
    (!cond&&["v78_condicion_revision","v78_condicion_literal","v782_condicion_revision"].includes(motivo))||
    (!neg&&motivo==="v782_posible_accion_negada")||
-   (!hecha&&motivo==="v782_posible_realizada")||
+   (!hecha&&["v782_posible_realizada","v77_posible_accion_realizada"].includes(motivo))||
    (autonomo783(vista.titulo)&&["v781_titulo_no_autonomo","v782_titulo_no_autonomo"].includes(motivo))||
    motivo==="v782_restitucion_controlada";
   if(original?.confianza==="alta"&&interna.elementos[i]?.confianza==="alta"&&previa.length&&previa.every(x=>reparable(x.motivo))){
