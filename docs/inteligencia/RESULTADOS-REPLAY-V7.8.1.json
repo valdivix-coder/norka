@@ -1,0 +1,160 @@
+{
+  "revision": "c3d317df68cde2250d64f4df897f4b9dea31b023",
+  "run": 46146794670,
+  "artefacto": 15263682468,
+  "digest": "sha256:0878c0456e75edf70e5f979faf4455e0f8e3e37447517f0cb6e2cb1614a1504b",
+  "resultado": {
+    "historico": {
+      "antes": {
+        "respuestas": 173,
+        "estricta": 156,
+        "principal": 156,
+        "correctas": 238,
+        "acciones": 255,
+        "listas": 172,
+        "listasError": 7,
+        "pre": 58,
+        "preError": 2,
+        "confianza": 21,
+        "elipsis": 0
+      },
+      "despues": {
+        "respuestas": 173,
+        "estricta": 156,
+        "principal": 156,
+        "correctas": 238,
+        "acciones": 255,
+        "listas": 165,
+        "listasError": 0,
+        "pre": 53,
+        "preError": 0,
+        "confianza": 19,
+        "elipsis": 0
+      }
+    },
+    "b": {
+      "antes": {
+        "respuestas": 14,
+        "estricta": 14,
+        "principal": 14,
+        "correctas": 17,
+        "acciones": 17,
+        "listas": 11,
+        "listasError": 0,
+        "pre": 1,
+        "preError": 0,
+        "confianza": 1,
+        "elipsis": 1
+      },
+      "despues": {
+        "respuestas": 14,
+        "estricta": 14,
+        "principal": 14,
+        "correctas": 17,
+        "acciones": 17,
+        "listas": 11,
+        "listasError": 0,
+        "pre": 1,
+        "preError": 0,
+        "confianza": 0,
+        "elipsis": 0
+      }
+    },
+    "regresiones": [],
+    "activaciones": [
+      {
+        "fuente": "45922944781",
+        "id": 7,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v781_accion_conjunta"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 7,
+        "version": "7.1",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v781_accion_conjunta"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 8,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v781_ambito_contextual"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 18,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v781_ambito_contextual"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 26,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v781_ambito_contextual"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 32,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v781_ambito_contextual"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 39,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v781_ambito_contextual"
+      },
+      {
+        "fuente": "46037265864",
+        "id": 1,
+        "version": "7.4",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v781_accion_conjunta"
+      },
+      {
+        "fuente": "46037265864",
+        "id": 1,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v781_accion_conjunta"
+      },
+      {
+        "fuente": "B77",
+        "id": 6,
+        "version": "7.7",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v781_cancelar_ambiguo"
+      },
+      {
+        "fuente": "B77",
+        "id": 7,
+        "version": "7.7",
+        "indice": 1,
+        "campo": "titulo",
+        "motivo": "v781_elipsis_literal"
+      }
+    ],
+    "solicitudes": 0,
+    "caracteres": {
+      "v78": 9864,
+      "v781": 10313
+    }
+  }
+}
