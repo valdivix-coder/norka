@@ -28,11 +28,15 @@ jobs:
           github-token: '${{ secrets.GITHUB_TOKEN }}'
           path: /tmp/medicion-compacta
       - uses: actions/download-artifact@v4
-        with:
-          name: desarrollo-b-v7-7
-          run-id: '46091406954'
-          github-token: '${{ secrets.GITHUB_TOKEN }}'
-          path: /tmp/replay-b77
+        with: {name: evaluacion-v7-3-desarrollo-desarrollo-v7-3, run-id: '45994191002', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v73}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-4-desarrollo-desarrollo-v7-4, run-id: '46034647175', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v74}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-5-desarrollo-desarrollo-v7-5, run-id: '46037265864', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v75}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-5-desarrollo-desarrollo-v7-4, run-id: '46039721333', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-resistencia}
+      - uses: actions/download-artifact@v4
+        with: {name: desarrollo-b-v7-7, run-id: '46091406954', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-b77}
       - name: Validación offline sin clave de Gemini
         run: npx vitest run --config evals/vitest.preflight-b-compacta.mts
       - uses: actions/upload-artifact@v4
@@ -42,5 +46,7 @@ jobs:
           path: |
             /tmp/preflight-b-compacta.json
             /tmp/replay-b-compacta-archivado.json
+            /tmp/alertas-beneficiario-b-compacta.json
+            /tmp/replay-v783-b-compacta.json
           if-no-files-found: ignore
           retention-days: 30
