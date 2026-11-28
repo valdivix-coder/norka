@@ -41,7 +41,7 @@ export function accionNegada782(e:Vista782,texto:string,catalogo:readonly string
 }
 const sinNoCondicion=(s:string)=>normal(s).replace(/\bsi\s+o\s+si\b|\bno\s+se\s+si\b|\b(?:pregunta(?:le)?|preguntar|averiguar|consultar|ver|saber)\s+[^,;.!?]{0,55}\bsi\b/g," ");
 export function hayCondicion782(s:string){return /\b(?:si|en caso de que|siempre que|a menos que|con tal de que)\s+\p{L}/u.test(sinNoCondicion(s));}
-export function clausulas782(s:string){return s.split(/[;!\n]+|\.\s+(?=\p{L})/u).map(x=>x.trim()).filter(Boolean);}
+export function clausulas782(s:string){return s.split(/[;!\n]+|\.\s+(?=\p{L})|(?:,\s*|\s+y\s+)(?=(?:falta(?:n)?|hay que|tengo que|tenemos que|queda(?:n)?|debo|debemos|despu[eé]s)\b)/iu).map(x=>x.trim()).filter(Boolean);}
 export function fragmentoAccion782(e:Vista782,texto:string):string|null{
  const cs=clausulas782(texto);
  if(cs.length===1)return cs[0];
