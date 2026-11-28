@@ -35,6 +35,14 @@ jobs:
         run: npx vitest run --config evals/vitest.exceso-confianza-v7-8-2.mts
       - name: Auditoría independiente (conjunto sellado)
         run: npx vitest run --config evals/vitest.auditoria-independiente-v7-8-2.mts
+      - name: Conservación de suites anteriores
+        run: |
+          npx vitest run --config evals/vitest.replay-v7-8-1.mts
+          npx vitest run --config evals/vitest.auditoria-v7-8-1.mts
+          npx vitest run --config evals/vitest.congelacion-v7-7.mts
+          npx vitest run --config evals/vitest.congelacion-v7-8.mts
+      - name: Congelación V7.8.3
+        run: npx vitest run --config evals/vitest.congelacion-v7-8-3.mts
       - name: Validación nueva (no proveedor)
         run: npx vitest run --config evals/vitest.auditoria-v7-8-3.mts
       - uses: actions/upload-artifact@v4
