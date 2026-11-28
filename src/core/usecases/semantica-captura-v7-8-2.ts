@@ -20,19 +20,20 @@ export function personasMencionadas(texto:string,catalogo:readonly string[]):str
 }
 const normal=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase();
 const stop=new Set(["el","la","los","las","un","una","de","del","a","al","para","con","por","en","y","e","que","su","sus","le","lo","hacer","comprar","pagar","llevar","retirar","ordenar","lavar","cortar","dar","barrer","limpiar","poner","buscar","cancelar","todos","cada","dia","dias"]);
-const claves=(s:string)=>palabras(s).filter(x=>!stop.has(x)&&x.length>2);
+const claves=(s:string)=>palabras(s).filter(x=>!stop.has(x)&&!["le","les","lo","la","los","las"].some(cl=>x.endsWith(cl)&&stop.has(x.slice(0,-cl.length)))&&x.length>2);
 const contiene=(s:string,w:string)=>palabras(s).includes(w);
 const parteNegada=/\b(?:no|ni|tampoco)\b/;
+const sinCorreccionesFecha=(s:string)=>normal(s).replace(/\b((?:el |este )?(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|hoy|manana))\s*,?\s+no\s*,?\s+(?=(?:mejor\s+)?(?:el |este )?(?:lunes|martes|miercoles|jueves|viernes|sabado|domingo|hoy|manana)\b)/g,"$1 ");
 export function fragmentosNegados(texto:string):string[]{
- const t=normal(texto).replace(/\b(?:no (?:olvid(?:ar|es|en)|te olvides|se me olvide|dejar de|dejes de)|no (?:he|hemos|ha|han|habia) \p{L}+|no se si)\b/gu,"");
- return t.split(/[;.!?\n]+|\bpero\s+(?:si\s+)?|\bsino\b/).flatMap(c=>{
+ const t=sinCorreccionesFecha(texto).replace(/\b(?:no (?:olvid(?:ar|es|en)|te olvides|se me olvide|dejar de|dejes de)|no (?:he|hemos|ha|han|habia) \p{L}+|no se si)\b/gu,"");
+ return t.split(/[;.!?\n]+|\bpero\s+(?:si\s+)?|\bsino\b|\bmejor\s+(?=(?:comprar|llevar|pagar|ordenar|hacer|barrer|limpiar|retirar|buscar|poner|dar)\b)/).flatMap(c=>{
   const m=parteNegada.exec(c);if(!m)return [];
   return [c.slice(m.index).split(/\s+y\s+(?=(?:hay que|comprar|llevar|pagar|ordenar|hacer|barrer|limpiar|retirar|buscar|poner|dar)\b)/)[0].trim()];
  }).filter(Boolean);
 }
 export function accionNegada782(e:Vista782,texto:string,catalogo:readonly string[]){
  const neg=fragmentosNegados(texto);if(!neg.length)return false;
- const afirm=normal(texto).split(/[;.!?\n]+|\bpero\s+(?:si\s+)?|\bsino\b/).map(c=>{const m=parteNegada.exec(c);return m?c.slice(0,m.index):c;}).join(" ");
+ const afirm=sinCorreccionesFecha(texto).split(/[;.!?\n]+|\bpero\s+(?:si\s+)?|\bsino\b|\bmejor\s+(?=(?:comprar|llevar|pagar|ordenar|hacer|barrer|limpiar|retirar|buscar|poner|dar)\b)/).map(c=>{const m=parteNegada.exec(c);return m?c.slice(0,m.index):c;}).join(" ");
  const p=e.persona_a_cargo;
  if(p&&p!=="El hogar"&&neg.some(n=>personasMencionadas(n,catalogo).includes(p))&&!personasMencionadas(afirm,catalogo).includes(p))return true;
  const k=claves(e.titulo).filter(x=>!catalogo.some(n=>palabras(n).includes(x)));
@@ -62,7 +63,7 @@ export function conservaCondicion782(e:Vista782,texto:string){
 export function realizada782(e:Vista782,texto:string){
  const c=fragmentoAccion782(e,texto)??texto;
  if(/\bno\s+(?:(?:he|hemos|ha)\s+)?(?:pagado|pague|comprado|compre|hecho|hice|retirado|retire)\b/.test(normal(c)))return false;
- const m=/(?:^|[;,]\s*|^\s*)(?:(?:recién|hace rato|ya|ayer|anoche|hoy|le|les|me|lo|la|los|las)\s+)*(?:pagué|compré|gasté|transferí|retiré|entregué|llevé|terminé|ordené|limpié|envié|llamé|hice|fui)\b/iu;
+ const m=/(?:^|[;,]\s*|^\s*)(?:(?:recién|hace rato|ya|ayer|anoche|hoy|le|les|me|lo|la|los|las)\s+)*(?:pagué|compré|gasté|transferí|retiré|entregué|llevé|terminé|ordené|limpié|envié|llamé|hice|fui)(?=\s|$|[.,;!?])/iu;
  if(!m.test(c)&&!indicioRealizada78(c))return false;
  const k=claves(e.titulo);return k.length>0&&k.every(w=>contiene(c,w));
 }

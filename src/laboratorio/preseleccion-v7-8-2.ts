@@ -4,13 +4,15 @@ import {canonSem78,realizadaUnica78} from "../core/usecases/semantica-captura-v7
 import {personasMencionadas,accionNegada782,ambitoDudoso782,cancelarDudoso782,condicionAccion782,conservaCondicion782,realizada782,conjunta782,eliptico782,fragmentoAccion782} from "../core/usecases/semantica-captura-v7-8-2";
 import {debeOmitirIAV2} from "../core/usecases/prefiltro-ia-v7-8-2";
 const seguros=new Set(["Compras","Hogar","Mascotas","Colegio","Crianza diaria","Trámites"]);
-const sensible=/\b(?:pagar|pago|pague|transferir|transferencia|gasto|gaste|cuota|cobro|arancel|matricula|mensualidad|cuenta|dinero|plata|lucas|pesos|medic[oa]s?|dentista|veterinari[oa]s?|vete|vacunas?|remedios?|medicamentos?|tratamiento|consulta|dosis|doctor[ae]?s?|kine|oculista|pediatra|inhaladores?|jarabes?|pastillas?|enviar|avisar|llamar)\b/;
+const sensible=/\b(?:pagar|pago|pague|transferir|transferencia|gasto|gaste|cuota|cobro|arancel|matricula|mensualidad|cuenta|dinero|plata|lucas|pesos|medic[oa]s?|dentista|veterinari[oa]s?|vete|vacunas?|remedios?|medicamentos?|tratamiento|consulta|dosis|doctor[ae]?s?|kine|oculista|pediatra|inhalador(?:es)?|jarabes?|pastillas?|enviar|avisar|llamar)\b/;
 export function preseleccionV782(s:RevisionUniversal):number[]{
  if(debeOmitirIAV2(s.original).omitir)return [];
  const personas=s.contexto.personas.map(p=>p.nombre),integrantes=s.contexto.integrantes.map(p=>p.nombre),catalogo=[...personas,...integrantes];
  const mencion=personasMencionadas(s.original,catalogo),es=s.items.filter(i=>i.estado==="pendiente");
  const juntas=conjunta782(es.map(i=>i.actual),s.original,personas);
  if(juntas.size||es.some(i=>i.actual.tipo==="propuesta"||i.actual.dirigida_a!==null))return [];
+ // An unresolved shared reference or elipsis prevents assigning a final date to one action arbitrarily.
+ if(es.length>1&&es.some(i=>eliptico782(i.actual.titulo)))return [];
  const compartida=/\b(?:ambos|ambas|las dos|los dos|las tres|todo lo anterior|lo mismo|respectivamente)\b/.test(canonSem78(s.original));
  if(compartida&&es.some(i=>i.actual.confianza==="baja"))return [];
  return es.filter(i=>{
