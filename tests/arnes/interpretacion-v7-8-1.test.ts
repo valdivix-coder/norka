@@ -47,6 +47,7 @@ test("literal elipsis restores source noun, preserves distinct beneficiaries and
  const a=validar(t,{...el,titulo:"Comprar la entrada de Lina"},{...el,titulo:"Comprar la de Roco",persona_a_cargo:"Roco"});
  expect(a.elementos.map(x=>x.titulo)).toEqual(["Comprar la entrada de Lina","Comprar la entrada de Roco"]);
  expect(a.elementos.map(x=>x.persona_a_cargo)).toEqual(["Lina","Roco"]);
+ expect(a.elementos.every(x=>x.confianza==="alta")).toBe(true);
 });
 test("mixed clauses do not trigger inferred title repair",()=>{
  const t="Comprar la entrada de Lina y la de Roco; después llamar";

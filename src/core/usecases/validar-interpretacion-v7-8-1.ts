@@ -52,10 +52,11 @@ function restaurarElipsis(a:{elementos:Vista[]},texto:string){
 export function validarV781(interna:SalidaInternaV71,c:ContextoV74){
  const r=validarV78(interna,c);
  const a=r.publica;
- if(restaurarElipsis(a,c.texto))r.ajustes.push({indice:1,campo:"titulo",motivo:"v781_elipsis_literal"});
+ const elipsisRestaurada=restaurarElipsis(a,c.texto);
+ if(elipsisRestaurada)r.ajustes.push({indice:1,campo:"titulo",motivo:"v781_elipsis_literal"});
  const motivos=a.elementos.map(e=>motivosRevision781(e,c.texto,c.personas));
  for(let i=0;i<a.elementos.length;i++)for(let j=i+1;j<a.elementos.length;j++){
-  if(posibleConjunta(a.elementos[i],a.elementos[j],c.texto)){
+  if(!elipsisRestaurada&&posibleConjunta(a.elementos[i],a.elementos[j],c.texto)){
    motivos[i].push("v781_accion_conjunta");motivos[j].push("v781_accion_conjunta");
   }
  }
