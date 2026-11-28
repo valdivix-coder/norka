@@ -1,0 +1,212 @@
+{
+  "revision": "f23ea59a6aed3a7b3110bc0ad5b9458f2ec038c4",
+  "run": 46161967877,
+  "job": 141031049788,
+  "artefacto": 15270067694,
+  "sha256Zip": "0d254c154ba7e46b51ce47bee053c934072b799372d09f0e62eabc7bf98ec584",
+  "replay": {
+    "preErrores": [],
+    "historico": {
+      "antes": {
+        "respuestas": 173,
+        "estricta": 156,
+        "principal": 156,
+        "correctas": 238,
+        "acciones": 255,
+        "listas": 165,
+        "listasError": 0,
+        "pre": 53,
+        "preError": 0,
+        "confianza": 19,
+        "elipsis": 0
+      },
+      "despues": {
+        "respuestas": 173,
+        "estricta": 156,
+        "principal": 156,
+        "correctas": 238,
+        "acciones": 255,
+        "listas": 165,
+        "listasError": 0,
+        "pre": 78,
+        "preError": 0,
+        "confianza": 19,
+        "elipsis": 0
+      }
+    },
+    "b": {
+      "antes": {
+        "respuestas": 14,
+        "estricta": 14,
+        "principal": 14,
+        "correctas": 17,
+        "acciones": 17,
+        "listas": 11,
+        "listasError": 0,
+        "pre": 1,
+        "preError": 0,
+        "confianza": 0,
+        "elipsis": 0
+      },
+      "despues": {
+        "respuestas": 14,
+        "estricta": 14,
+        "principal": 14,
+        "correctas": 17,
+        "acciones": 17,
+        "listas": 11,
+        "listasError": 0,
+        "pre": 1,
+        "preError": 0,
+        "confianza": 0,
+        "elipsis": 0
+      }
+    },
+    "regresiones": [],
+    "activaciones": [
+      {
+        "fuente": "45922944781",
+        "id": 7,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v782_accion_conjunta"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 7,
+        "version": "7.1",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v782_accion_conjunta"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 8,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v782_ambito_contextual"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 18,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v782_ambito_contextual"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 26,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v782_ambito_contextual"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 32,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v782_ambito_contextual"
+      },
+      {
+        "fuente": "45922944781",
+        "id": 39,
+        "version": "7.1",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v782_ambito_contextual"
+      },
+      {
+        "fuente": "46037265864",
+        "id": 1,
+        "version": "7.4",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v782_accion_conjunta"
+      },
+      {
+        "fuente": "46037265864",
+        "id": 1,
+        "version": "7.4",
+        "indice": 1,
+        "campo": "confianza",
+        "motivo": "v782_accion_conjunta"
+      },
+      {
+        "fuente": "B77",
+        "id": 6,
+        "version": "7.7",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v782_cancelar_ambiguo"
+      },
+      {
+        "fuente": "B77",
+        "id": 11,
+        "version": "7.7",
+        "indice": 0,
+        "campo": "confianza",
+        "motivo": "v782_condicion_revision"
+      }
+    ],
+    "solicitudes": 0,
+    "caracteres": {
+      "v78": 9864,
+      "v782": 9864
+    }
+  },
+  "audit": {
+    "sondas": 36,
+    "aprobadas": 36,
+    "fallidas": [],
+    "prefiltro": [],
+    "oraculo": [
+      "T04:bloqueada"
+    ]
+  },
+  "coverage": {
+    "capturas": 207,
+    "accionesAlta": 198,
+    "listas": 182,
+    "v77": 91,
+    "v78": 85,
+    "v781": 76,
+    "v782": 99,
+    "bloqueadasPorOtraAccion": 9
+  },
+  "preflight": {
+    "total": 54,
+    "enviables": 52,
+    "locales": [
+      "N06",
+      "N07"
+    ],
+    "cambios": [],
+    "solicitudes": 0
+  },
+  "invariantes": {
+    "pares": 270,
+    "sinPar": 2,
+    "omitidas": 2,
+    "compatibles": 269,
+    "polaridad": 0,
+    "montos": 0,
+    "condicion": 1,
+    "cantidad": 0,
+    "adjudicacion": "B77 F11; mismas cifras antes y después"
+  },
+  "d34": "T04 por completar; no inventar fecha",
+  "pruebas": {
+    "arnes": 398,
+    "ampliadas": 90,
+    "auditoriaAnterior": {
+      "aprobadas": 27,
+      "fallosEsperados": 29
+    }
+  },
+  "solicitudes": 0
+}
