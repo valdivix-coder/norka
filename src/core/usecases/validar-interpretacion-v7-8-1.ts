@@ -29,7 +29,7 @@ export function motivosRevision781(e:Vista,texto:string,personas:readonly string
  if(e.tipo==="nota")return motivos;
  if(e.ambito&&ambiguos.has(e.ambito)&&e.persona_a_cargo&&e.persona_a_cargo!=="El hogar"&&nombres(e.titulo,personas).includes(e.persona_a_cargo)&&
  /\b(?:pieza|habitacion|dormitorio|cama|tareas|pelo|cabello|peluqueria)\b/.test(t)&&
- !/\b(?:escolar|colegio|escuela|canina|canino|veterinaria|veterinario|mascota)\b/.test(t))motivos.push("v781_ambito_contextual");
+ !/\b(?:escolar(?:es)?|colegio|escuela|canin[oa]s?|veterinari[oa]s?|mascotas?)\b/.test(t))motivos.push("v781_ambito_contextual");
  if(/\bcancelar\b/.test(t)&&/\b(?:mensualidad|cuota|cuenta|servicio|suscripcion|arancel|matricula|plan|contrato)\b/.test(t)&&
  !/\b(?:dar de baja|pagar|saldar|anular)\b/.test(s))motivos.push("v781_cancelar_ambiguo");
  if(tituloEliptico78(e.titulo)||/\b(?:lo anterior|lo otro|la otra|el otro|eso mismo)\b/.test(t))motivos.push("v781_titulo_no_autonomo");
