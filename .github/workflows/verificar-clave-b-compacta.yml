@@ -1,0 +1,29 @@
+name: B compacta · verificar coincidencia de clave sin red
+on:
+  push:
+    branches: [desarrollo-b-compacta]
+    paths: ['.github/workflows/verificar-clave-b-compacta.yml']
+permissions:
+  contents: read
+jobs:
+  coincidencia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Comparación local, sin revelar clave
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, hmac
+          clave = os.environ.get("GEMINI_API_KEY", "")
+          if not clave:
+              print("CLAVE_CONFIGURADA=NO")
+              raise SystemExit(1)
+          print("CLAVE_CONFIGURADA=SI")
+          if not hmac.compare_digest(clave[-4:], "pErg"):
+              print("COINCIDENCIA_SUFIJO_NORKA=NO")
+              raise SystemExit(1)
+          print("COINCIDENCIA_SUFIJO_NORKA=SI")
+          PY
