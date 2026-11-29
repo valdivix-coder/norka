@@ -1,0 +1,16 @@
+# Decisiones propuestas · ninguna aprobada por esta auditoría
+
+Se buscó D-52 en adelante en la base `c1e4281`: solo aparece la instrucción del encargo para iniciar esa numeración. No se encontraron decisiones sustantivas que colisionen. Antes de integrar estas propuestas con otras ramas, volver a comprobarlo.
+
+| Propuesta | Opciones y recomendación | Riesgo / costo | Criterio para aceptar |
+|---|---|---|---|
+| D-52 · candidata | Mantener compacta, mínima o estructural. Recomendada estructural de 9.681 caracteres para diagnóstico; mínima como respaldo | Puede aumentar abstención o alterar atención al orden. Tokens nuevos NO VERIFICADO | Hash congelado, ninguna activación, solo instrucción distinta; futura comparación pareada y conservación de referencias |
+| D-53 · medición | Métrica histórica sola o histórica + complemento. Recomendada segunda | Más revisión humana; paráfrasis nuevas producen alertas, no errores automáticos | Mantener históricos; reportar bruta/interna/normalizada por separado, FP/FN, roles, condiciones y alineamiento adjudicado |
+| D-54 · diagnóstico | No ejecutar, o autorizar por separado conteo y después 24 nuevos + F14 por brazo | Máximo 50 solicitudes sin reintentos; STOP puede dejar pares incompletos | Cuota gratuita verificada, límites exactos, modelo fijo, aprobación escrita y puerta del PLAN-DIAGNOSTICO |
+| D-55 · independencia | Usar desarrollo como evaluación o custodio externo. Recomendada custodia independiente de ≥50 capturas | Requiere otro juez/sesión y acuerdo sobre oráculos; sin gasto de API ahora | Ingeniero no ve reserva; compromiso previo verificable, revisión de sesgos, adjudicación sin cambios retrospectivos |
+| D-56 · arquitectura futura | Prompt actual o contrato versionado de evidencia/identidades. Explorar contrato separado, sin implementar aquí | Más tokens/salida y migración de contrato; nombres homónimos no bastan para identidad | Estudio offline que vincule acción→beneficiario→fragmento verificable, IDs opacos estables, minimización de contexto y compatibilidad con privacidad; autorización nueva |
+| D-57 · ambigüedades heredadas | Conservar política o especificar precedencia de notas, condición por acción y hora recurrente | Cambio semántico podría alterar históricos; D-34 sigue vigente | Decisión explícita, versión nueva y contraste independiente; nunca inventar fecha para representar hora semanal |
+
+D-52 no aprueba D-54. D-54 no aprueba B completa, examen, activación ni producción. No reasignar aprobaciones D-19/D-50/D-51 anteriores a esta candidata. Si la revisión independiente identifica un error de etiqueta o regla, preservar la versión sellada y crear otra con motivo, fecha y hashes antes de medir.
+
+La mejora potencial de D-56 es separar evidencia observable de la explicación libre: un enum `referida` no demuestra referencia. Una segunda llamada de autocorrección podría elevar costo/latencia y esconder la primera invención; no se recomienda como primer paso con presupuesto adicional cero. Tampoco se recomienda sustituir la interpretación por reglas de palabras «jardín» o nombres concretos. La arquitectura híbrida sigue siendo necesaria: interpretación generativa, validación independiente y revisión humana cumplen funciones distintas.

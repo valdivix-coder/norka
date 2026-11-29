@@ -1,5 +1,17 @@
 # Estado de la implementación
 
+## 29-nov-2026 · Auditoría generativa V7.8.4 cerrada sin proveedor
+
+Rama `auditoria-v784-generativa-independiente`, desde `c1e428168b51bd7e3363d452fa80f08057075a6d`. Paquete: [INFORME](inteligencia/auditoria-v784-generativa/INFORME.md), [HANDOFF](inteligencia/auditoria-v784-generativa/HANDOFF.md), [estado de publicación/CI](inteligencia/auditoria-v784-generativa/CI-Y-PUBLICACION.md). **No fusionada; candidata desactivada.**
+
+553/553 comprobaciones locales (404 arnés + 111 históricas + 38 nuevas); ocho resultados de replay iguales a los originales. 652 archivos previos conservados byte a byte, excluyendo únicamente estos tres documentos de estado. 64 contrastes nuevos en 32 pares (30 mínimos conservadores), sellados; son desarrollo no ciego. 24 casos diagnósticos preseleccionados + F14 conocido separado. Candidata estructural de 9.681 caracteres, alternativa de 9.680; hashes, diff y cuerpos no ejecutados incluidos. Precisión/tokens/latencia de candidata: **NO VERIFICADO**.
+
+Hallazgos: F14 sigue inventando beneficiario en las dos corridas brutas; F11 pierde condición; el 14/14 focal es corrección local. Métricas anteriores admiten cambios de verbo/intercambio de importes y generan algunas alertas nominales falsas. El complemento no reemplaza métricas oficiales. D-52–57 propuestas, ninguna aprobada; reserva ciega ≥50 y segundo juez pendientes.
+
+Cero Gemini, countTokens, examen, datos reales, cambios de producción, contratos o corpus oficiales. No Supabase/Vercel. Siguiente: revisión independiente y decisión del propietario; conteo/diagnóstico requieren permisos separados. Plan **4/30 hitos, 15% ponderado**, fase 3 **0/11**, sin avance automático. Reversión: abandonar la rama o revertir solo sus incorporaciones documentales/evaluación; no hay integración de producto que retirar.
+
+---
+
 Se actualiza al cerrar cada tarea, con evidencia. Estados: pendiente · en curso · entregada (espera aprobación) · aprobada.
 
 | Fase | Contenido | Estado | Evidencia | Documento |

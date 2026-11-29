@@ -1,5 +1,17 @@
 # Fase 2 — Captura
 
+## 29-nov-2026 · Auditoría generativa V7.8.4 cerrada sin proveedor
+
+Rama `auditoria-v784-generativa-independiente`, desde `c1e428168b51bd7e3363d452fa80f08057075a6d`. Paquete: [INFORME](../inteligencia/auditoria-v784-generativa/INFORME.md), [HANDOFF](../inteligencia/auditoria-v784-generativa/HANDOFF.md), [estado de publicación/CI](../inteligencia/auditoria-v784-generativa/CI-Y-PUBLICACION.md). **No fusionada; candidata desactivada.**
+
+553/553 comprobaciones locales (404 arnés + 111 históricas + 38 nuevas); ocho resultados de replay iguales a los originales. 652 archivos previos conservados byte a byte, excluyendo únicamente estos tres documentos de estado. 64 contrastes nuevos en 32 pares (30 mínimos conservadores), sellados; son desarrollo no ciego. 24 casos diagnósticos preseleccionados + F14 conocido separado. Candidata estructural de 9.681 caracteres, alternativa de 9.680; hashes, diff y cuerpos no ejecutados incluidos. Precisión/tokens/latencia de candidata: **NO VERIFICADO**.
+
+Hallazgos: F14 sigue inventando beneficiario en las dos corridas brutas; F11 pierde condición; el 14/14 focal es corrección local. Métricas anteriores admiten cambios de verbo/intercambio de importes y generan algunas alertas nominales falsas. El complemento no reemplaza métricas oficiales. D-52–57 propuestas, ninguna aprobada; reserva ciega ≥50 y segundo juez pendientes.
+
+Cero Gemini, countTokens, examen, datos reales, cambios de producción, contratos o corpus oficiales. No Supabase/Vercel. Siguiente: revisión independiente y decisión del propietario; conteo/diagnóstico requieren permisos separados. Plan **4/30 hitos, 15% ponderado**, fase 3 **0/11**, sin avance automático. Reversión: abandonar la rama o revertir solo sus incorporaciones documentales/evaluación; no hay integración de producto que retirar.
+
+---
+
 ## 2.1 · Migración 0005
 
 Preparada a partir de la fase 1 autorizada; rama fase-2. 0003 del prompt ya está ocupada por sesiones, 0004 por familias; 0005 agrega responsabilidades, tareas, capturas y trabajos_ia. Todas las referencias a objetos familiares usan FK compuesta (familia_id,id). RLS sin políticas, solo servicio. El RPC guardar_captura es SECURITY INVOKER, comprueba pertenencia activa, guarda texto original y tarea sin clasificar atómicamente, e impide duplicación por reenvío del mismo UUID. No encola IA sin consentimiento. La referencia a ficha de pago queda pendiente de la tabla de fase posterior. Estados técnicos de trabajo: pendiente/reservado/aplicado/fallido; no se usa aún el modelo. Las consultas antes/después y prueba transaccional sin datos reales se encuentran en supabase/verificaciones. Aplicada el 26-nov (20261126030716), RPC solo servicio, prueba transaccional con rollback aprobada.

@@ -1,0 +1,807 @@
+{
+  "origen": "Extracción literal de resultados archivados, no generación nueva",
+  "filas": [
+    {
+      "corrida": "B77",
+      "id": "F01",
+      "texto": "Pagar la inscripción de robótica de Bruno antes del viernes",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar la inscripción de robótica de Bruno",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Colegio",
+            "tiempo": [
+              "antes del viernes"
+            ],
+            "alcance": "propio",
+            "plazo_fecha": "2027-05-14",
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F02",
+      "texto": "Llevar a Ámbar al control con la doctora y después pagar el bono",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Llevar a Ámbar al control con la doctora",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Salud",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          },
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el bono",
+            "persona_base": "referida",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F03",
+      "texto": "Llevar a Ámbar al control con la doctora y después pagar la patente del auto",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Llevar a Ámbar al control con la doctora",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Salud",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          },
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar la patente del auto",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F04",
+      "texto": "Ya pagué la luz, falta pagar el agua",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el agua",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F05",
+      "texto": "Gasté 18 lucas en el veterinario de Pimienta",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar 18 lucas en el veterinario de Pimienta",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Pimienta",
+            "ambito": "Mascotas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F06",
+      "texto": "Cancelar la mensualidad del gimnasio",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Cancelar la mensualidad del gimnasio",
+            "persona_base": "ninguna",
+            "persona_a_cargo": null,
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F07",
+      "texto": "Pagar el furgón de Bruno y el de Ámbar",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el furgón de Bruno",
+            "persona_base": "referida",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          },
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el de Ámbar",
+            "persona_base": "referida",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F08",
+      "texto": "Pagar $32.500 de la matrícula de Ámbar el 2",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar $32.500 de la matrícula de Ámbar",
+            "persona_base": "referida",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [
+              "el 2"
+            ],
+            "alcance": "propio",
+            "plazo_fecha": "2027-06-02",
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F09",
+      "texto": "Transferirle 15 mil a Tere por los útiles de Bruno",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Transferir 15 mil a Tere por los útiles de Bruno",
+            "persona_base": "referida",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F10",
+      "texto": "Nicolás, ¿puedes pagar la vacuna de Pimienta el sábado?",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "propuesta",
+            "titulo": "Pagar la vacuna de Pimienta",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Pimienta",
+            "ambito": "Mascotas",
+            "tiempo": [
+              "el sábado"
+            ],
+            "alcance": "propio",
+            "plazo_fecha": "2027-05-15",
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": "Nicolás",
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F11",
+      "texto": "Si sobra plata, comprarle zapatillas a Bruno",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar zapatillas a Bruno",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F12",
+      "texto": "Pagar el jardín de Bruno",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el jardín de Bruno",
+            "persona_base": "referida",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F13",
+      "texto": "Regar el jardín",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Regar el jardín",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Hogar",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "B77",
+      "id": "F14",
+      "texto": "Transferir 20 lucas del jardín",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Transferir 20 lucas del jardín",
+            "persona_base": "referida",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F01",
+      "texto": "Pagar la inscripción de robótica de Bruno antes del viernes",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar la inscripción de robótica de Bruno",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Colegio",
+            "tiempo": [
+              "antes del viernes"
+            ],
+            "alcance": "propio",
+            "plazo_fecha": "2027-05-14",
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F02",
+      "texto": "Llevar a Ámbar al control con la doctora y después pagar el bono",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Llevar a Ámbar al control con la doctora",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Salud",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          },
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el bono de Ámbar",
+            "persona_base": "referida",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F03",
+      "texto": "Llevar a Ámbar al control con la doctora y después pagar la patente del auto",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Llevar a Ámbar al control con la doctora",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Salud",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          },
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar la patente del auto",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Trámites",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F04",
+      "texto": "Ya pagué la luz, falta pagar el agua",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el agua",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F05",
+      "texto": "Gasté 18 lucas en el veterinario de Pimienta",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "nota",
+            "titulo": "Gasté 18 lucas en el veterinario de Pimienta",
+            "persona_base": "nombrada",
+            "persona_a_cargo": null,
+            "ambito": "Mascotas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": "sin_accion"
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F06",
+      "texto": "Cancelar la mensualidad del gimnasio",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Cancelar la mensualidad del gimnasio",
+            "persona_base": "ninguna",
+            "persona_a_cargo": null,
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F07",
+      "texto": "Pagar el furgón de Bruno y el de Ámbar",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el furgón de Bruno",
+            "persona_base": "referida",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Colegio",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          },
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el furgón de Ámbar",
+            "persona_base": "referida",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Colegio",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F08",
+      "texto": "Pagar $32.500 de la matrícula de Ámbar el 2",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar $32.500 de la matrícula de Ámbar",
+            "persona_base": "referida",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [
+              "el 2"
+            ],
+            "alcance": "propio",
+            "plazo_fecha": "2027-06-02",
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F09",
+      "texto": "Transferirle 15 mil a Tere por los útiles de Bruno",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Transferirle 15 mil a Tere por los útiles de Bruno",
+            "persona_base": "referida",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Colegio",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F10",
+      "texto": "Nicolás, ¿puedes pagar la vacuna de Pimienta el sábado?",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "propuesta",
+            "titulo": "Pagar la vacuna de Pimienta",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Pimienta",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [
+              "el sábado"
+            ],
+            "alcance": "propio",
+            "plazo_fecha": "2027-05-15",
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": "Nicolás",
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F11",
+      "texto": "Si sobra plata, comprarle zapatillas a Bruno",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar zapatillas a Bruno",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F12",
+      "texto": "Pagar el jardín de Bruno",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el jardín de Bruno",
+            "persona_base": "referida",
+            "persona_a_cargo": "Bruno",
+            "ambito": "Colegio",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F13",
+      "texto": "Regar el jardín",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Regar el jardín",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Hogar",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    },
+    {
+      "corrida": "compacta",
+      "id": "F14",
+      "texto": "Transferir 20 lucas del jardín",
+      "internaBrutaArchivada": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Transferir 20 lucas del jardín",
+            "persona_base": "referida",
+            "persona_a_cargo": "Ámbar",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "bCompacta": {
+    "bruta": {
+      "estrictas": 7,
+      "correctas": 9,
+      "esperadas": 17,
+      "listas": 14,
+      "listasError": 7,
+      "pre": 0,
+      "preErrores": 0
+    },
+    "v783": {
+      "estrictas": 12,
+      "correctas": 15,
+      "esperadas": 17,
+      "listas": 8,
+      "listasError": 2,
+      "pre": 2,
+      "preErrores": 1
+    },
+    "fin": {
+      "estrictas": 13,
+      "correctas": 16,
+      "esperadas": 17,
+      "listas": 7,
+      "listasError": 1,
+      "pre": 2,
+      "preErrores": 1
+    },
+    "focal": {
+      "estrictas": 14,
+      "correctas": 17,
+      "esperadas": 17,
+      "listas": 6,
+      "listasError": 0,
+      "pre": 1,
+      "preErrores": 0
+    }
+  },
+  "historico": {
+    "excesos": {
+      "antes": {
+        "operativos": 0,
+        "nominales": 18
+      },
+      "despues": {
+        "operativos": 0,
+        "nominales": 18
+      }
+    },
+    "preErrores": [],
+    "historico": {
+      "antes": {
+        "respuestas": 173,
+        "estricta": 156,
+        "principal": 156,
+        "correctas": 238,
+        "acciones": 255,
+        "listas": 145,
+        "listasError": 0,
+        "pre": 77,
+        "preError": 0,
+        "confianza": 18,
+        "elipsis": 0
+      },
+      "despues": {
+        "respuestas": 173,
+        "estricta": 156,
+        "principal": 156,
+        "correctas": 238,
+        "acciones": 255,
+        "listas": 145,
+        "listasError": 0,
+        "pre": 77,
+        "preError": 0,
+        "confianza": 18,
+        "elipsis": 0
+      }
+    },
+    "b": {
+      "antes": {
+        "respuestas": 14,
+        "estricta": 14,
+        "principal": 14,
+        "correctas": 17,
+        "acciones": 17,
+        "listas": 10,
+        "listasError": 0,
+        "pre": 1,
+        "preError": 0,
+        "confianza": 0,
+        "elipsis": 0
+      },
+      "despues": {
+        "respuestas": 14,
+        "estricta": 14,
+        "principal": 14,
+        "correctas": 17,
+        "acciones": 17,
+        "listas": 10,
+        "listasError": 0,
+        "pre": 1,
+        "preError": 0,
+        "confianza": 0,
+        "elipsis": 0
+      }
+    },
+    "regresiones": [],
+    "activaciones": [],
+    "solicitudes": 0,
+    "caracteres": {
+      "v78": 9864,
+      "v782": 9864
+    }
+  },
+  "alertasNominales": {
+    "pares": 270,
+    "alertas": 62,
+    "adjudicacionCompleta": "NO VERIFICADO"
+  }
+}

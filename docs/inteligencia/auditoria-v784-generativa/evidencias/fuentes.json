@@ -1,0 +1,128 @@
+[
+  {
+    "artefacto": 15194768714,
+    "sha256zip": "34fa416cb303c1925c4b3ceabb0e954c917da51fbfef88f9993b8c5385df3cdd",
+    "archivos": [
+      {
+        "nombre": "salida-eval-v7-3.json",
+        "sha256": "33b17bfb22783e2949c2815c459a54e84c04df985a5bda27fa501bb0278fbf89"
+      }
+    ]
+  },
+  {
+    "artefacto": 15215444062,
+    "sha256zip": "9c62c975eafb197a06b4faa7bdf5630fbe7a393d3b6215a27705cf6e7407a3ad",
+    "archivos": [
+      {
+        "nombre": "salida-eval-v7-4.json",
+        "sha256": "ef3437df7a1ba4c2e5cf9807eeaae2d04054bd2ce85f35921aeaa4377ed03efb"
+      }
+    ]
+  },
+  {
+    "artefacto": 15217727699,
+    "sha256zip": "a29242d8a79d4796a9177604143d09e2b808d1c1461b9ac6e0349eed496a81f1",
+    "archivos": [
+      {
+        "nombre": "salida-eval-v7-5.json",
+        "sha256": "c3802c4f29560a80be79242282824f3658276c2440f4949e490577456c429af0"
+      }
+    ]
+  },
+  {
+    "artefacto": 15218619188,
+    "sha256zip": "61a1a7154d09981a5c797acceadc813e84dc0317ee9d70d5d4f4426836b052dc",
+    "archivos": [
+      {
+        "nombre": "salida-eval-v7-5.json",
+        "sha256": "d48b4ed225f9177fc92c9d2512e2a575d1249578219d42d003ed979a84cd2d6d"
+      }
+    ]
+  },
+  {
+    "artefacto": 15241391443,
+    "sha256zip": "b4c17c1eb720d48d2b7e08a98351d589e9ec351be9595c56e75b3c4d0718dd72",
+    "archivos": [
+      {
+        "nombre": "salida-b-v7-7.json",
+        "sha256": "94b2bea38f0a847fd077950b53166eac973c6874084da73140bffded99ff58ad"
+      }
+    ]
+  },
+  {
+    "artefacto": 15280701730,
+    "sha256zip": "b6ad971ffa4ca503ba50a1cad4613696cf6fb2aeb64dfa2a7054bdd49e833167",
+    "archivos": [
+      {
+        "nombre": "count-tokens-compacta.json",
+        "sha256": "909711faffe6a0fef91b9733807a626b571c89447c2fcdf142cfe9d64be1d9a9"
+      }
+    ]
+  },
+  {
+    "artefacto": 15306190671,
+    "sha256zip": "e726622a6731c486c2837ae84113bb38b2d98414be30d1fcf1add400128990e5",
+    "archivos": [
+      {
+        "nombre": "salida-b-compacta.json",
+        "sha256": "b8fe6997b5b59e9391508c827b74c313f34d04674dfaea54aaae729ebbb1ad82"
+      },
+      {
+        "nombre": "resumen-b-compacta.json",
+        "sha256": "4d082bbc246493cb867f78f1c066d552f1e39d4684f3b93ca1064ce8c1785ec1"
+      }
+    ]
+  },
+  {
+    "artefacto": 15307010200,
+    "sha256zip": "adb7ccb1db510859023abbfb9d7faaa175f357176a598d6e9ea78aa54f774631",
+    "archivos": [
+      {
+        "nombre": "salida-b-continuacion.json",
+        "sha256": "49882f1a09d279c943aed03b6ae829d2d101a6ff2ffd825b55303b52b2648392"
+      },
+      {
+        "nombre": "resumen-b-continuacion.json",
+        "sha256": "9f1724b029f25b0751937e2ef8def64863934c94818c09787bf00c33320ceaa4"
+      }
+    ]
+  },
+  {
+    "artefacto": 15310109629,
+    "sha256zip": "b6caf604a8b782dbf5bcd08d3884ce484365cd1205774097fc342cbef97f8fce",
+    "archivos": [
+      {
+        "nombre": "preflight-b-compacta.json",
+        "sha256": "f8cab853ece37ed01c9d2455e0f344295135a088d1a9cfb9c82fab13d076d41a"
+      },
+      {
+        "nombre": "replay-b-compacta-archivado.json",
+        "sha256": "b71572220bc8379f8c8bf5aa62491f36f9c7c15e989888d0877bd0bd0abae36f"
+      },
+      {
+        "nombre": "alertas-beneficiario-b-compacta.json",
+        "sha256": "8e67aac5c093a9cfb512b5757aa4055a9a4f9f1c86504bce51cc4c7454ef3bf1"
+      },
+      {
+        "nombre": "replay-v783-b-compacta.json",
+        "sha256": "a026a19e54abbf59a52de1c2be9881b98f1b67ce05c8a2621a860d51d8a2a7cc"
+      },
+      {
+        "nombre": "continuacion-replay-cuatro.json",
+        "sha256": "70e7cb2b61b1ca7add24986af49566a8622550b0dab20a9474b667101519ccde"
+      },
+      {
+        "nombre": "replay-finanzas.json",
+        "sha256": "7283b58248a53b0a5e319cda81fc32f392a8da50a5d5e87cf270f3c1f980ac37"
+      },
+      {
+        "nombre": "replay-v784-focal-b.json",
+        "sha256": "cb042b58843292a42a806ccf6d14791676ed091a1a3e09efca7dac664f215afc"
+      },
+      {
+        "nombre": "replay-v784-focal-historico.json",
+        "sha256": "7283b58248a53b0a5e319cda81fc32f392a8da50a5d5e87cf270f3c1f980ac37"
+      }
+    ]
+  }
+]

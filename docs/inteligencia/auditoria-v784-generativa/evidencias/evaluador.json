@@ -1,0 +1,835 @@
+{
+  "naturaleza": "controles normativos y mutaciones; cero inferencias",
+  "resultados": [
+    {
+      "id": "V01",
+      "clase": "control_valido",
+      "correctaEsperada": true,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": true,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 0,
+        "explicitosCorrectos": 0,
+        "referidos": 1,
+        "referidosCorrectos": 1
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "V02",
+      "clase": "control_valido",
+      "correctaEsperada": true,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": true,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 0,
+        "explicitosCorrectos": 0,
+        "referidos": 1,
+        "referidosCorrectos": 1
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "V03",
+      "clase": "control_valido",
+      "correctaEsperada": true,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": true,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "V04",
+      "clase": "control_valido",
+      "correctaEsperada": true,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": true,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "V05",
+      "clase": "control_valido",
+      "correctaEsperada": true,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": true,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "V06",
+      "clase": "control_valido",
+      "correctaEsperada": true,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": true,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "V07",
+      "clase": "control_valido",
+      "correctaEsperada": true,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": true,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "V08",
+      "clase": "control_valido",
+      "correctaEsperada": true,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        },
+        {
+          "actual": 1,
+          "esperado": 1,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": true,
+      "beneficiarios": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 2,
+        "explicitosCorrectos": 2,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M01",
+      "clase": "persona_a_cargo",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [
+            "persona_a_cargo"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0,
+        "recuperacion": null,
+        "explicitos": 0,
+        "explicitosCorrectos": 0,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M02",
+      "clase": "persona_a_cargo",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [
+            "persona_a_cargo"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": null,
+        "recuperacion": 0,
+        "explicitos": 0,
+        "explicitosCorrectos": 0,
+        "referidos": 1,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M03",
+      "clase": "persona_base",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [
+            "persona_base"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 0,
+        "explicitosCorrectos": 0,
+        "referidos": 1,
+        "referidosCorrectos": 1
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M04",
+      "clase": "dirigida_a",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [
+            "dirigida_a"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M05",
+      "clase": "tipo",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [
+            "tipo"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M06",
+      "clase": "persona_a_cargo",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [
+            "persona_a_cargo"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0,
+        "recuperacion": 0,
+        "explicitos": 1,
+        "explicitosCorrectos": 0,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M07",
+      "clase": "confianza",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [
+            "confianza"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M08",
+      "clase": "plazo_fecha",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [
+            "plazo_fecha"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M09",
+      "clase": "plazo_hora",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [
+            "plazo_hora"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M10",
+      "clase": "titulo",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": false,
+          "adjudicarTitulo": true,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recuperacion": null,
+        "explicitos": 0,
+        "explicitosCorrectos": 0,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 1,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M11",
+      "clase": "titulo",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": true,
+          "tituloAdmitido": false,
+          "adjudicarTitulo": true,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 1,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M12",
+      "clase": "titulo",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": false,
+          "adjudicarTitulo": true,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 0,
+        "explicitosCorrectos": 0,
+        "referidos": 1,
+        "referidosCorrectos": 1
+      },
+      "adjudicaciones": 1,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M13",
+      "clase": "fecha_cruzada",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        },
+        {
+          "actual": 1,
+          "esperado": 1,
+          "campos": [
+            "plazo_fecha"
+          ],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": false
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 2,
+        "explicitosCorrectos": 2,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M14",
+      "clase": "descarte_perdido",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 0,
+      "descartesDistintos": true,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M15",
+      "clase": "omision",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 1,
+      "extras": 0,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1,
+        "recuperacion": 0.5,
+        "explicitos": 2,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    },
+    {
+      "id": "M16",
+      "clase": "extra_duplicado",
+      "correctaEsperada": false,
+      "detalles": [
+        {
+          "actual": 0,
+          "esperado": 0,
+          "campos": [],
+          "condicionPerdida": false,
+          "tituloAdmitido": true,
+          "adjudicarTitulo": false,
+          "correcta": true
+        }
+      ],
+      "omitidas": 0,
+      "extras": 1,
+      "descartesDistintos": false,
+      "capturaCorrecta": false,
+      "beneficiarios": {
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recuperacion": 1,
+        "explicitos": 1,
+        "explicitosCorrectos": 1,
+        "referidos": 0,
+        "referidosCorrectos": 0
+      },
+      "adjudicaciones": 0,
+      "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención."
+    }
+  ]
+}

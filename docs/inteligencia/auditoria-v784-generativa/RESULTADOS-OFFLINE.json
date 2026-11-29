@@ -1,0 +1,165 @@
+{
+  "fecha": "2026-11-29",
+  "estado": "auditoria_offline_aprobada_no_aceptacion_generativa",
+  "rama": "auditoria-v784-generativa-independiente",
+  "base": "c1e428168b51bd7e3363d452fa80f08057075a6d",
+  "generacionesNuevas": 0,
+  "conteosNuevos": 0,
+  "candidataActiva": false,
+  "examenOficialEjecutado": false,
+  "suites": [
+    {
+      "suite": "arnes",
+      "comando": [
+        "npm",
+        "run",
+        "arnes"
+      ],
+      "exit": 0,
+      "aprobadas": 404,
+      "total": 404,
+      "registro": "evidencias/arnes.log"
+    },
+    {
+      "suite": "congelacion-v7-8-3",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.congelacion-v7-8-3.mts"
+      ],
+      "exit": 0,
+      "aprobadas": 1,
+      "total": 1,
+      "registro": "evidencias/congelacion-v7-8-3.log"
+    },
+    {
+      "suite": "preflight-b-compacta",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.preflight-b-compacta.mts"
+      ],
+      "exit": 0,
+      "aprobadas": 10,
+      "total": 10,
+      "registro": "evidencias/preflight-b-compacta.log"
+    },
+    {
+      "suite": "auditoria-v7-8-3",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.auditoria-v7-8-3.mts"
+      ],
+      "exit": 0,
+      "aprobadas": 68,
+      "total": 68,
+      "registro": "evidencias/auditoria-v7-8-3.log"
+    },
+    {
+      "suite": "continuacion-offline",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.continuacion-offline.mts"
+      ],
+      "exit": 0,
+      "aprobadas": 15,
+      "total": 15,
+      "registro": "evidencias/continuacion-offline.log"
+    },
+    {
+      "suite": "v784-focal",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.v784-focal.mts"
+      ],
+      "exit": 0,
+      "aprobadas": 17,
+      "total": 17,
+      "registro": "evidencias/v784-focal.log"
+    },
+    {
+      "suite": "auditoria-v784-generativa",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.auditoria-v784-generativa.mts"
+      ],
+      "exit": 0,
+      "aprobadas": 38,
+      "total": 38,
+      "registro": "evidencias/auditoria-v784-generativa.log"
+    }
+  ],
+  "totalPruebas": 553,
+  "aprobadas": 553,
+  "porcentaje": 100,
+  "archivosPreviosIntactos": 652,
+  "replayOriginalesIguales": {
+    "iguales": 8,
+    "total": 8
+  },
+  "contrastes": {
+    "casos": 64,
+    "pares": 32,
+    "paresMinimosConservadores": 30,
+    "legitimos": 36,
+    "referidos": 12,
+    "negativosAmbiguos": 27,
+    "resistencia": 40,
+    "locales": 1,
+    "elegibles": 63,
+    "ciegos": false,
+    "reservaCiega": "NO PREPARADA"
+  },
+  "constructor": {
+    "historicosIdenticos": 52,
+    "paresDiagnostico": 25,
+    "cuerposConteoCandidata": 52,
+    "soloCambiaSystemInstruction": true
+  },
+  "controlesEvaluador": {
+    "validos": 8,
+    "validosAceptados": 8,
+    "mutaciones": 16,
+    "mutacionesRechazadas": 16,
+    "naturaleza": "JSON normativos; no salidas generativas"
+  },
+  "candidata": {
+    "caracteres": 9681,
+    "sha256": "6276100b88a569c1ed743dc35d03b5301220c37c658efd61ff144d73e4c64732",
+    "tokens": "NO VERIFICADO",
+    "precision": "NO VERIFICADO",
+    "latencia": "NO VERIFICADO"
+  },
+  "plan": {
+    "hitos": 4,
+    "total": 30,
+    "ponderadoPorcentaje": 15,
+    "fase3": {
+      "hechos": 0,
+      "total": 11
+    }
+  },
+  "limites": [
+    "sin adjudicación completa de 62 alertas históricas",
+    "sin segundo juez de etiquetas",
+    "sin prueba ciega ni generación candidata",
+    "sin UI/navegador/SQL nuevos; no modificados",
+    "CI remoto se documenta por separado"
+  ]
+}

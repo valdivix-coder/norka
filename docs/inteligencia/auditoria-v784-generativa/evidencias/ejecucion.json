@@ -1,0 +1,84 @@
+{
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "git": "486f8c665cbd377dbbd6eb37cc227f1eb616bde7",
+  "suites": [
+    {
+      "suite": "arnes",
+      "comando": [
+        "npm",
+        "run",
+        "arnes"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "congelacion-v7-8-3",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.congelacion-v7-8-3.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "preflight-b-compacta",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.preflight-b-compacta.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "auditoria-v7-8-3",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.auditoria-v7-8-3.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "continuacion-offline",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.continuacion-offline.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "v784-focal",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.v784-focal.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "auditoria-v784-generativa",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.auditoria-v784-generativa.mts"
+      ],
+      "exit": 0
+    }
+  ],
+  "generaciones": 0,
+  "conteosNuevos": 0
+}

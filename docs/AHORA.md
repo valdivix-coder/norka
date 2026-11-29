@@ -1,6 +1,18 @@
 # Ahora
 
-**Actualizado:** 27 de noviembre de 2026.
+## 29-nov-2026 · Auditoría generativa V7.8.4 cerrada sin proveedor
+
+Rama `auditoria-v784-generativa-independiente`, desde `c1e428168b51bd7e3363d452fa80f08057075a6d`. Paquete: [INFORME](inteligencia/auditoria-v784-generativa/INFORME.md), [HANDOFF](inteligencia/auditoria-v784-generativa/HANDOFF.md), [estado de publicación/CI](inteligencia/auditoria-v784-generativa/CI-Y-PUBLICACION.md). **No fusionada; candidata desactivada.**
+
+553/553 comprobaciones locales (404 arnés + 111 históricas + 38 nuevas); ocho resultados de replay iguales a los originales. 652 archivos previos conservados byte a byte, excluyendo únicamente estos tres documentos de estado. 64 contrastes nuevos en 32 pares (30 mínimos conservadores), sellados; son desarrollo no ciego. 24 casos diagnósticos preseleccionados + F14 conocido separado. Candidata estructural de 9.681 caracteres, alternativa de 9.680; hashes, diff y cuerpos no ejecutados incluidos. Precisión/tokens/latencia de candidata: **NO VERIFICADO**.
+
+Hallazgos: F14 sigue inventando beneficiario en las dos corridas brutas; F11 pierde condición; el 14/14 focal es corrección local. Métricas anteriores admiten cambios de verbo/intercambio de importes y generan algunas alertas nominales falsas. El complemento no reemplaza métricas oficiales. D-52–57 propuestas, ninguna aprobada; reserva ciega ≥50 y segundo juez pendientes.
+
+Cero Gemini, countTokens, examen, datos reales, cambios de producción, contratos o corpus oficiales. No Supabase/Vercel. Siguiente: revisión independiente y decisión del propietario; conteo/diagnóstico requieren permisos separados. Plan **4/30 hitos, 15% ponderado**, fase 3 **0/11**, sin avance automático. Reversión: abandonar la rama o revertir solo sus incorporaciones documentales/evaluación; no hay integración de producto que retirar.
+
+---
+
+**Registro histórico anterior:** 27 de noviembre de 2026.
 
 **27-nov-2026 · V7.3: PUNTO DE PARADA.** 7.3 congelada en `266549c`. Desarrollo real (22 frases nuevas): normalizada V6 13/22, 7.2 14/22, 7.3 21/22; hogar FP 7→0; entrada +6,0 %. Replay sin proveedor sobre 61 salidas reales: validador 7.3 55/61 frente a 53/61 de 7.2. A/B oficial (run 45995259777) detenido en el caso 3 por una alerta de invención del **control V6** (3/50 pares). Arnés 260/260. Esperar al propietario: D-21 (alerta del control), autorización del laboratorio independiente y decisión sobre 7.4. Traspaso: [TRASPASO-V7.3-LABORATORIO.md](inteligencia/TRASPASO-V7.3-LABORATORIO.md).
 
