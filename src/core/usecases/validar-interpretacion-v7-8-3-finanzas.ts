@@ -12,7 +12,11 @@ export function pagoPorClausula(e:Vista782,texto:string,catalogo:readonly string
  if(!head.test(titulo)||inseguro.test(titulo)||!autonomo783(e.titulo)||negada783(e,texto,catalogo)||hecha783(e,texto)||condicion783(e,texto))return false;
  const args=objeto(titulo);
  if(!args.length)return false;
- const candidatas=analizar783(texto).filter(t=>!t.negado&&!t.condicionado&&!t.realizado&&!inseguro.test(canon(t.texto))&&head.test(canon(t.texto))&&args.every(w=>canon(t.texto).split(" ").includes(w)));
+ // The frozen segmenter handles "después" but not every sequential adverb. Only
+ // separate an explicit conjunction followed by a new payment head, never arbitrary nouns.
+ // Conditional/negative/realized checks above still use the unmodified capture.
+ const segmentable=texto.replace(/\s+(?:y|e)\s+(?=(?:luego|entonces|también|tambien)\s+(?:(?:hay que|tengo que|tenemos que|falta|queda|debo|debemos)\s+)?(?:pagar|transferir)\b)/giu,"; ");
+ const candidatas=analizar783(segmentable).filter(t=>!t.negado&&!t.condicionado&&!t.realizado&&!inseguro.test(canon(t.texto))&&head.test(canon(t.texto))&&args.every(w=>canon(t.texto).split(" ").includes(w)));
  return candidatas.length===1;
 }
 export function validarV783Fin(interna:SalidaInternaV71,c:ContextoV783){
