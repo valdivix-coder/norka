@@ -8,7 +8,6 @@ import {preseleccionV784Focal} from "../src/laboratorio/preseleccion-v7-8-4-foca
 import {validarV783Fin} from "../src/core/usecases/validar-interpretacion-v7-8-3-finanzas";
 
 
-import {validarV783} from "../src/core/usecases/validar-interpretacion-v7-8-3";
 import {preseleccionV783} from "../src/laboratorio/preseleccion-v7-8-3";
 import {medirInvariantes783} from "./metricas-semanticas-v7-8-3";
 import {iniciarRevision} from "../src/laboratorio/motor-revision-universal";
