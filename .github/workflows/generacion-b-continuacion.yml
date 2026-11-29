@@ -1,0 +1,54 @@
+name: B continuación · solo 48 pendientes autorizadas
+on:
+  push:
+    branches: [desarrollo-b-continuacion]
+    paths: ['.github/workflows/generacion-b-continuacion.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: norka-b-continuacion-unica
+  cancel-in-progress: false
+jobs:
+  generar:
+    if: github.ref == 'refs/heads/desarrollo-b-continuacion' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Candidata exacta
+        run: test "$(git hash-object src/data/solicitud-v7-8-2-compacta.ts)" = "c590a8f14d7cdfe1ecbe00fe63a648e0e2ce028e"
+      - run: npx vitest run --config evals/vitest.congelacion-v7-8-3.mts
+      - uses: actions/download-artifact@v4
+        with:
+          name: count-tokens-compacta
+          run-id: '46188848395'
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: /tmp/medicion-compacta
+      - uses: actions/download-artifact@v4
+        with:
+          name: resultado-b-compacta
+          run-id: '46250521551'
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: /tmp/b-anterior
+      - name: Ejecutar B una sola vez (sin examen oficial)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NORKA_B_CONTINUACION_AUTORIZADA: '1'
+        run: npx vitest run --config evals/vitest.generacion-b-continuacion.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultado-b-continuacion
+          path: |
+            /tmp/salida-b-continuacion.json
+            /tmp/resumen-b-continuacion.json
+          if-no-files-found: warn
+          retention-days: 30

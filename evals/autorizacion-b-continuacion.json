@@ -1,0 +1,44 @@
+{
+  "modo": "desarrollo-B",
+  "autorizada": true,
+  "modelo": "gemini-3.5-flash-lite",
+  "presupuestoAdicional": 0,
+  "revisionEjecutor": "4d44d9a1dd5ad6e4d463e61be59942ae4f66b72e",
+  "fuenteCuota": "Capturas del 29-nov 07:01; revisadas tras cinco intentos anteriores, 500 menos pico histórico 253 menos cinco = 242 estimadas, no saldo instantáneo. Free Tier y coincidencia sufijo acreditados. Vence evidencia 07:31 local.",
+  "limites": {
+    "rpm": 15,
+    "tpm": 250000,
+    "rpd": 500,
+    "picoRpm": 15,
+    "picoTpm": 34960,
+    "picoRpd": 253
+  },
+  "resguardo": "Continuación de 48 casos pendientes; 5 intentos archivados cuentan para el máximo acumulado 104. Excepción autorizada solo HTTP 503 recuperado, consumo desconocido. Mantener cuota, pausa 15100ms, sin fallback, sin producción ni examen.",
+  "cuota": {
+    "modelo": "gemini-3.5-flash-lite",
+    "nivel": "Free Tier",
+    "proyectoCoincideConClave": true,
+    "sinFacturacionActiva": true,
+    "verificadaEn": "2026-11-29T10:01:00Z",
+    "restantesDia": 242,
+    "rpmDisponible": 4,
+    "tpmEntradaDisponible": 20000
+  },
+  "preflightAnterior": {
+    "run": 46250447758,
+    "solicitudes": 0,
+    "causa": "checkout sin historial; HEAD^ falló antes de cualquier transporte"
+  },
+  "archivo": {
+    "run": 46250521551,
+    "sha256": "b8fe6997b5b59e9391508c827b74c313f34d04674dfaea54aaae729ebbb1ad82",
+    "validas": 4,
+    "intentos": 5
+  },
+  "validacion": {
+    "run": 46251893094,
+    "revision": "4d44d9a1dd5ad6e4d463e61be59942ae4f66b72e",
+    "pruebas": 15,
+    "regresiones": 0
+  }
+}
