@@ -27,4 +27,5 @@ jobs:
             /tmp/auditoria-v784-generativa/ejecucion.json
             /tmp/diagnostico-v784-preparado.json
             /tmp/oraculos-diagnostico.json
+            /tmp/simulacion-diagnostico.json
           if-no-files-found: warn

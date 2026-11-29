@@ -78,7 +78,7 @@ export function verificarCuotaDiagnostico(c:CuotaDiagnostico|null,ahora:number){
  if(![c.restantesDia,c.rpmDisponible,c.tpmDisponible,c.maxEntradaVerificada].every(Number.isSafeInteger)||c.restantesDia<100||c.rpmDisponible<1||c.maxEntradaVerificada<1||c.tpmDisponible<c.maxEntradaVerificada)throw Error("CUOTA_INSUFICIENTE_O_TPM_NO_VERIFICADO");
  return {maxIntentos:100,pausaMs:Math.max(15100,Math.ceil(60000/c.rpmDisponible)+100,Math.ceil(60000*c.maxEntradaVerificada/c.tpmDisponible)+100)};
 }
-type Intento={http:number|null;ms:number;resultado:string;tokensEntrada:number|null;tokensSalida:number|null;tokensRazonamiento:number|null;textoBruto:string|null};
+type Intento={http:number|null;ms:number;msRespuesta:number|null;resultado:string;tokensEntrada:number|null;tokensSalida:number|null;tokensRazonamiento:number|null;textoBruto:string|null};
 type Fila={id:string;brazo:Brazo;sha256:string;estado:"no_ejecutada"|"valida"|"fallida";intentos:Intento[];medicion?:ReturnType<typeof medirDiagnostico>};
 type Estado={filas:Fila[];solicitudes:number;parada:string|null;validas:number;paresCompletos:number};
 export async function ejecutarDiagnostico(o:{cuota:CuotaDiagnostico|null;ahora:()=>number;esperar:(ms:number)=>Promise<void>;transporte:(cuerpo:string)=>Promise<Response>;progreso:(e:Estado)=>void}){
@@ -93,9 +93,9 @@ export async function ejecutarDiagnostico(o:{cuota:CuotaDiagnostico|null;ahora:(
   for(let k=0;k<2;k++){
    if(solicitudes>=lim.maxIntentos){parada=s.id+":limite";break;}
    if(solicitudes)await o.esperar(lim.pausaMs);
-   const inicio=o.ahora(),a:Intento={http:null,ms:0,resultado:"iniciado",tokensEntrada:null,tokensSalida:null,tokensRazonamiento:null,textoBruto:null};f.intentos.push(a);solicitudes++;guardar();
+   const inicio=o.ahora(),a:Intento={http:null,ms:0,msRespuesta:null,resultado:"iniciado",tokensEntrada:null,tokensSalida:null,tokensRazonamiento:null,textoBruto:null};f.intentos.push(a);solicitudes++;guardar();
    try{
-    const res=await o.transporte(s.body);a.http=res.status;a.textoBruto=await res.text();
+    const res=await o.transporte(s.body);a.http=res.status;a.textoBruto=await res.text();a.msRespuesta=o.ahora()-inicio;
     const j=(()=>{try{return JSON.parse(a.textoBruto!);}catch{return null;}})();
     const tok=(v:unknown)=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0?v:null;
     a.tokensEntrada=tok(j?.usageMetadata?.promptTokenCount);a.tokensSalida=tok(j?.usageMetadata?.candidatesTokenCount);a.tokensRazonamiento=tok(j?.usageMetadata?.thoughtsTokenCount);
@@ -120,11 +120,25 @@ export async function ejecutarDiagnostico(o:{cuota:CuotaDiagnostico|null;ahora:(
  }
  return guardar();
 }
+export function intervaloWilson(k:number,n:number){
+ if(n===0)return null;
+ const z=1.959963984540054,p=k/n,d=1+z*z/n,centro=(p+z*z/(2*n))/d,radio=z*Math.sqrt((p*(1-p)+z*z/(4*n))/n)/d;
+ return {inferior:Math.max(0,centro-radio),superior:Math.min(1,centro+radio)};
+}
 export function resumirDiagnostico(e:Estado){
  const brazos=Object.fromEntries((["compacta","candidata"] as const).map(b=>{
-  const fs=e.filas.filter(x=>x.brazo===b),nuevas=fs.filter(x=>x.id!=="F14"&&x.estado==="valida"),med=nuevas.flatMap(x=>x.medicion?[x.medicion]:[]),intentos=fs.flatMap(x=>x.intentos),lat=intentos.filter(x=>x.resultado==="valida").map(x=>x.ms).sort((a,b)=>a-b);
+  const fs=e.filas.filter(x=>x.brazo===b),nuevas=fs.filter(x=>x.id!=="F14"&&x.estado==="valida"),med=nuevas.flatMap(x=>x.medicion?[x.medicion]:[]),intentos=fs.flatMap(x=>x.intentos),lat=intentos.filter(x=>x.resultado==="valida"&&x.msRespuesta!==null).map(x=>x.msRespuesta!).sort((a,b)=>a-b);
   const tp=med.reduce((s,x)=>s+x.original.beneficiarios.tp,0),fp=med.reduce((s,x)=>s+x.original.beneficiarios.fp,0),fn=med.reduce((s,x)=>s+x.original.beneficiarios.fn,0);
-  return [b,{validasNuevas:nuevas.length,objetivo:24,estrictaHistorica:med.filter(x=>x.replay.versiones.bruta.estricta).length,normalizadaHistorica:med.filter(x=>x.replay.versiones.focal.estricta).length,complementariaLiteral:med.filter(x=>x.original.capturaCorrecta).length,adjudicadaAutomatica:med.filter(x=>x.adjudicada).length,beneficiarios:{tp,fp,fn,precision:tp+fp?tp/(tp+fp):null,recuperacion:tp+fn?tp/(tp+fn):null},f14:fs.find(x=>x.id==="F14")?.estado,solicitudes:intentos.length,tokensEntradaMedidos:intentos.reduce((s,x)=>s+(x.tokensEntrada??0),0),tokensSalidaMedidos:intentos.reduce((s,x)=>s+(x.tokensSalida??0),0),intentosSinMedicion:intentos.filter(x=>x.tokensEntrada===null||x.tokensSalida===null).length,medianaMs:lat.length?(lat[Math.floor((lat.length-1)/2)]+lat[Math.floor(lat.length/2)])/2:null,p95Ms:lat.length?lat[Math.ceil(lat.length*.95)-1]:null}];
+  const idBase=med.reduce((s,x)=>s+x.original.roles.identidadYBaseCorrectas,0),respaldados=med.reduce((s,x)=>s+x.original.roles.totalIdentidadesRespaldadas,0);
+  const nuevaCorrecta=med.filter(x=>x.adjudicada).length;
+  const versiones=Object.fromEntries((["bruta","v76","v77","v78","v781","v782","v783","fin","focal"] as const).map(v=>{
+   const xs=med.map(x=>x.replay.versiones[v]);
+   return [v,{principal:xs.filter(x=>x.principal).length,estricta:xs.filter(x=>x.estricta).length,accionesCorrectas:xs.reduce((s,x)=>s+x.acciones.correctas,0),accionesEsperadas:xs.reduce((s,x)=>s+x.acciones.esperadas,0),accionesEntregadas:xs.reduce((s,x)=>s+x.acciones.entregadas,0),omitidas:xs.reduce((s,x)=>s+x.acciones.omitidas,0),extras:xs.reduce((s,x)=>s+x.acciones.sinPar,0),listas:xs.reduce((s,x)=>s+x.listas,0),listasError:xs.reduce((s,x)=>s+x.listasError,0),preselecciones:xs.reduce((s,x)=>s+x.preseleccion.length,0),preErrores:xs.reduce((s,x)=>s+x.preErrores.length,0)}];
+  }));
+  return [b,{validasNuevas:nuevas.length,objetivo:24,versiones,estrictaHistorica:med.filter(x=>x.replay.versiones.bruta.estricta).length,normalizadaHistorica:med.filter(x=>x.replay.versiones.focal.estricta).length,complementariaLiteral:med.filter(x=>x.original.capturaCorrecta).length,adjudicadaAutomatica:nuevaCorrecta,intervaloWilson95:intervaloWilson(nuevaCorrecta,nuevas.length),beneficiarios:{tp,fp,fn,precision:tp+fp?tp/(tp+fp):null,recuperacion:tp+fn?tp/(tp+fn):null,intervaloPrecision:intervaloWilson(tp,tp+fp),intervaloRecuperacion:intervaloWilson(tp,tp+fn),explicitos:med.reduce((s,x)=>s+x.original.beneficiarios.explicitos,0),explicitosCorrectos:med.reduce((s,x)=>s+x.original.beneficiarios.explicitosCorrectos,0),referidos:med.reduce((s,x)=>s+x.original.beneficiarios.referidos,0),referidosCorrectos:med.reduce((s,x)=>s+x.original.beneficiarios.referidosCorrectos,0)},roles:{identidadYBaseCorrectas:idBase,totalRespaldados:respaldados,recuperacion:respaldados?idBase/respaldados:null,baseIncorrecta:med.reduce((s,x)=>s+x.original.roles.baseIncorrecta,0),destinatarioIncorrecto:med.reduce((s,x)=>s+x.original.roles.destinatarioIncorrecto,0),requiereAdjudicacion:true},f14:fs.find(x=>x.id==="F14")?.medicion??null,alertas:fs.flatMap(x=>(x.medicion?.alertas??[]).map(a=>x.id+":"+a)),solicitudes:intentos.length,tokensEntradaMedidos:intentos.reduce((s,x)=>s+(x.tokensEntrada??0),0),tokensSalidaMedidos:intentos.reduce((s,x)=>s+(x.tokensSalida??0),0),tokensRazonamientoMedidos:intentos.reduce((s,x)=>s+(x.tokensRazonamiento??0),0),intentosSinMedicion:intentos.filter(x=>x.tokensEntrada===null||x.tokensSalida===null).length,intentosSinMedicionRazonamiento:intentos.filter(x=>x.tokensRazonamiento===null).length,errores:intentos.filter(x=>x.resultado!=="valida").map(x=>({http:x.http,resultado:x.resultado,ms:x.ms,tokensEntrada:x.tokensEntrada,tokensSalida:x.tokensSalida})),medianaMs:lat.length?(lat[Math.floor((lat.length-1)/2)]+lat[Math.floor(lat.length/2)])/2:null,p95Ms:lat.length?lat[Math.ceil(lat.length*.95)-1]:null}];
  }));
- return {brazos,solicitudes:e.solicitudes,paresCompletos:e.paresCompletos,parada:e.parada,aprobado:false,revisionManual:"pendiente; no promover automáticamente"};
+ const pares=e.filas.filter(f=>f.id!=="F14"&&f.brazo==="compacta"&&f.medicion).flatMap(a=>{
+  const b=e.filas.find(f=>f.id===a.id&&f.brazo==="candidata");return b?.medicion?[{id:a.id,compacta:a.medicion!.adjudicada,candidata:b.medicion.adjudicada}]:[];
+ });
+ return {brazos,solicitudes:e.solicitudes,paresCompletos:e.paresCompletos,paresNuevosCompletos:pares.length,discordancias:{mejora:pares.filter(p=>!p.compacta&&p.candidata).length,empeora:pares.filter(p=>p.compacta&&!p.candidata).length},pares,parada:e.parada,aprobado:false,revisionManual:"pendiente; no promover automáticamente",notaIntervalos:"Wilson descriptivo; pares/casos relacionados no son muestras independientes"};
 }

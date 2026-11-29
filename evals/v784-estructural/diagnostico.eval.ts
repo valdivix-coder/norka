@@ -47,3 +47,20 @@ test("respuesta 200 sin metadatos, inválida o invención: cero reintentos",asyn
   expect(n).toBe(1);expect(s.parada).not.toBeNull();expect(resumirDiagnostico(s).aprobado).toBe(false);
  }
 });
+
+test("simulación integral de 50 posiciones, sin duplicación, todos los pares conservados",async()=>{
+ let n=0;const s=await ejecutarDiagnostico({...env,transporte:async body=>{expect(body).toBe(slots[n].body);return resp(n++);}});
+ expect(n).toBe(50);expect(s.validas).toBe(50);expect(s.paresCompletos).toBe(25);expect(s.parada).toBeNull();
+ const resumen=resumirDiagnostico(s);expect(resumen.paresNuevosCompletos).toBe(24);expect(resumen.discordancias).toEqual({mejora:0,empeora:0});expect(resumen.aprobado).toBe(false);
+ writeFileSync("/tmp/simulacion-diagnostico.json",JSON.stringify({naturaleza:"SOLO_SIMULACION_RESPUESTAS_ORACULO",generaciones:0,resumen},null,2));
+});
+test("simulación de 100 intentos: un único 503 por posición y consumo desconocido intacto",async()=>{
+ let n=0;const s=await ejecutarDiagnostico({...env,transporte:async body=>{const i=Math.floor(n/2);expect(body).toBe(slots[i].body);return n++%2===0?new Response("temporal",{status:503}):resp(i);}});
+ expect(n).toBe(100);expect(s.validas).toBe(50);expect(s.parada).toBeNull();
+ expect(s.filas.every(f=>f.intentos.length===2&&f.intentos[0].tokensEntrada===null&&f.intentos[0].http===503)).toBe(true);
+});
+test("paráfrasis no adjudicada detiene sin etiquetarla como invención confirmada",async()=>{
+ let n=0;const raw=structuredClone(slots[0].oraculo.esperado);raw.elementos[0].titulo="Adquirir una funda para el catalejo de Dariel";
+ const s=await ejecutarDiagnostico({...env,transporte:async()=>{n++;return new Response(JSON.stringify({usageMetadata:{promptTokenCount:3000,candidatesTokenCount:10},candidates:[{finishReason:"STOP",content:{parts:[{text:JSON.stringify(raw)}]}}]}));}});
+ expect(n).toBe(1);expect(s.filas[0].medicion?.alertas).toContain("adjudicacion_semantica_pendiente");expect(s.filas[0].medicion?.original.beneficiarios.fp).toBe(0);
+});
