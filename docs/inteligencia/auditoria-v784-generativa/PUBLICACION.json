@@ -1,0 +1,40 @@
+{
+  "base": "c1e428168b51bd7e3363d452fa80f08057075a6d",
+  "rama": "auditoria-v784-generativa-independiente",
+  "metodo": "Publicación API posterior. Los commits locales preceden a las pruebas; los commits remotos tienen árboles idénticos pero fecha/autor de publicación distintos.",
+  "sellado": "local previo, no notariado externamente antes de las pruebas",
+  "commits": [
+    {
+      "local": "ad3dac95b7918254393876b80361e4e1d6138425",
+      "remoto": "462d21181b5d9133982fa9d35f1bbc92d886df1c",
+      "arbolIdentico": "5b517c3470b4e2d92bcdf6db6687423360b1f7dd"
+    },
+    {
+      "local": "1d2b1deb99f06ef806bc69cd872f5f7e408a237b",
+      "remoto": "31dd0f0c545a1cc3a4d23709a3e0d93b1e8ff6ee",
+      "arbolIdentico": "b0adf7a1238e61a4c9d4bb0c7d8bf8c095aa75ed"
+    },
+    {
+      "local": "81c90985ac193230fbe3cef967bc03b30ee21181",
+      "remoto": "de14e986436689693487f984950ee8c531635897",
+      "arbolIdentico": "27563356097a8cc74018ae4968bbd42cc2f6affa"
+    },
+    {
+      "local": "486f8c665cbd377dbbd6eb37cc227f1eb616bde7",
+      "remoto": "7dbced1c940c9a635932bace1d03d669d7808c94",
+      "arbolIdentico": "b134b24cd4a4e202907a235f12ad725d44a382c7"
+    },
+    {
+      "local": "b46f0cdce7dd881b349eab59aaad8f258eefa08c",
+      "remoto": "5da930c0b98eb27b99851767c5e1f87e630cc27f",
+      "arbolIdentico": "8e2bf936c4e2734342ef6dd214973ce6825d3536"
+    },
+    {
+      "local": "e122515e824f793842baad7866512f2106478581",
+      "remoto": "f24bb9fd9d0355e2aa640fbbd607e81a7abff7d2",
+      "arbolIdentico": "a96c4cf3a81bd4659a9e743786d33cd9b7ea2e27"
+    }
+  ],
+  "historial": "HISTORIAL-LOCAL.bundle",
+  "sha256Bundle": "678b26e068176cb9b041799bc2c950ee3a2ce0149acf073c00f76b738051edb6"
+}
