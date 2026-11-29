@@ -1,6 +1,6 @@
 {
   "estado": "NO_ACTIVA",
-  "fecha": "2026-11-29T14:21:23.163Z",
+  "fecha": "2026-11-29T14:21:46.524Z",
   "baseCommit": "c1e428168b51bd7e3363d452fa80f08057075a6d",
   "reglasModificadas": [
     "4",
@@ -27,11 +27,11 @@
       "deltaPorcentaje": -0.9921243735297125
     },
     "CANDIDATA-PROMPT.txt": {
-      "caracteresUTF16": 9839,
-      "puntosUnicode": 9839,
-      "bytesUTF8": 10108,
-      "sha256": "d9ef56c82b256d28651b1eb8d83c4e40e8c81f2efd531cc065e67bfb4afbc016",
-      "deltaPorcentaje": 0.6341413521530059
+      "caracteresUTF16": 9681,
+      "puntosUnicode": 9681,
+      "bytesUTF8": 9945,
+      "sha256": "6276100b88a569c1ed743dc35d03b5301220c37c658efd61ff144d73e4c64732",
+      "deltaPorcentaje": -0.9818962872046644
     }
   },
   "tokens": "NO VERIFICADO",
