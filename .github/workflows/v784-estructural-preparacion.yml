@@ -1,0 +1,42 @@
+name: V784 estructural · offline y countTokens autorizado
+on:
+  push:
+    branches: [ia-v784-estructural-preparacion]
+    paths: ['.github/workflows/v784-estructural-preparacion.yml']
+permissions:
+  contents: read
+concurrency:
+  group: norka-v784-estructural-conteo
+  cancel-in-progress: false
+jobs:
+  preparar:
+    if: github.ref == 'refs/heads/ia-v784-estructural-preparacion' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Reproducir 553 comprobaciones sin proveedor
+        run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - name: Sellos, comparabilidad y plan diagnóstico sin transporte
+        run: npx vitest run --config evals/vitest.v784-estructural-preparacion.mts
+      - name: Conteo real exclusivo (sin generación)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NORKA_COUNT_V784: D52-D55-2026-11-29
+        run: npx vitest run --config evals/vitest.v784-estructural-conteo.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v784-estructural-preparacion
+          path: |
+            /tmp/auditoria-v784-generativa/*.log
+            /tmp/auditoria-v784-generativa/ejecucion.json
+            /tmp/diagnostico-v784-preparado.json
+            /tmp/conteo-v784-estructural.json
+          if-no-files-found: warn
+          retention-days: 30
