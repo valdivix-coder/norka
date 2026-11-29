@@ -1,7 +1,6 @@
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {crearGeminiSintetico} from "../../src/data/gemini-sintetico";
-import {prepararDesarrollo77} from "../preparar-desarrollo-v7-7";
 import {prepararCompacta,MODELO} from "../preflight-b-compacta";
 import {construirOffline} from "../auditoria-v784-generativa/constructor";
 const ruta="docs/inteligencia/auditoria-v784-generativa/";

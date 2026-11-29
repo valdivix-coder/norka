@@ -20,6 +20,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Retry only after previous revision failed lint before any count call.
       - name: Reproducir 553 comprobaciones sin proveedor
         run: python3 evals/auditoria-v784-generativa/reproducir.py
       - name: Sellos, comparabilidad y plan diagnóstico sin transporte

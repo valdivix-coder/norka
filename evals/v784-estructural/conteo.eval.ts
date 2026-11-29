@@ -23,7 +23,7 @@ test("D52-D55 exclusively countTokens; 52 synthetic candidate requests",async()=
    if(!res.ok)throw Error("HTTP_"+res.status);
    const j=await res.json() as {totalTokens?:number};
    if(typeof j.totalTokens!=="number"||!Number.isSafeInteger(j.totalTokens)||j.totalTokens<=0)throw Error("RESPUESTA_INVALIDA");
-   const {cuerpo:_,...datos}=x;resultados.push({...datos,tokens:j.totalTokens,ms:Date.now()-inicio});guardar();
+   resultados.push({id:x.id,sha256:x.sha256,controlSha256:x.controlSha256,controlTokens:x.controlTokens,compactaTokens:x.compactaTokens,tokens:j.totalTokens,ms:Date.now()-inicio});guardar();
   }
  }catch(e){parada=e instanceof Error&&/^(HTTP_\d+|LIMITE|RESPUESTA_INVALIDA)$/.test(e.message)?e.message:"ERROR_TRANSPORTE";}finally{console.log("CONTEO_V784",JSON.stringify(guardar()));}
  expect(parada).toBeNull();expect(resultados).toHaveLength(52);
