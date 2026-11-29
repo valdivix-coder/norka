@@ -1,0 +1,488 @@
+{
+  "estado": "preparacion_y_conteo_aprobados_diagnostico_bloqueado",
+  "fecha": "2026-11-29",
+  "base": "da528b6fcf3672777bb5ca6921b484b2c3188173",
+  "revision": "19cbabdc75658d71e5a9096b7e5684cac20c3422",
+  "run": 46312898028,
+  "job": 141503116742,
+  "arnesRemoto": 46312898063,
+  "artefacto": {
+    "id": 15329784431,
+    "sha256": "3ad76a0704d819a22ac44c3076932d47fbce35b9892f6639b655d00e328d83cc",
+    "jsonConteoSha256": "41ab88cd5b9e2e0fd6fa9dea352e73d9c45ac290f5e92ee1dc8e119417fbcdff",
+    "jsonPlanSha256": "99868abfefcbfa0415fb08a4d39ce2684820e15008045856218f3498876a59fa"
+  },
+  "pruebas": {
+    "reproducidas": 553,
+    "nuevasOffline": 5,
+    "totalOffline": 558,
+    "conteo": 1,
+    "total": 559,
+    "sellosAuditoria": 47,
+    "sellosV783": 77
+  },
+  "conteo": {
+    "modelo": "gemini-3.5-flash-lite",
+    "solicitudes": 52,
+    "autorizadasMaximo": 104,
+    "generaciones": 0,
+    "controlV6Historico": 145334,
+    "v78Historico": 159955,
+    "compactaHistorica": 159227,
+    "candidata": 157043,
+    "incrementoV6Pct": 8.056614419199914,
+    "deltaCompactaPct": -1.3716266713559855,
+    "ahorroCompacta": 2184,
+    "ahorroOriginalV78": 2912,
+    "ahorroPorCaptura": 42,
+    "maxIndividualPct": 8.100358422939058,
+    "minIndividualPct": 8.015675097969366,
+    "minTokens": 3003,
+    "maxTokens": 3032,
+    "medianaTiempoConteoMs": 50,
+    "parada": null,
+    "completa": true,
+    "controlContemporaneo": false,
+    "hashesControlV6Coincidentes": 52,
+    "hashesCuerposCompactaCoincidentes": 52,
+    "huellaCandidata": "6276100b88a569c1ed743dc35d03b5301220c37c658efd61ff144d73e4c64732",
+    "resultados": [
+      {
+        "id": "F01",
+        "tokens": 3021,
+        "controlTokens": 2795,
+        "compactaTokens": 3063,
+        "ms": 142,
+        "sha256": "8e0277d28d1169c6fd715f0851d82533c9532ec976174c3615562435458515fc"
+      },
+      {
+        "id": "F02",
+        "tokens": 3026,
+        "controlTokens": 2800,
+        "compactaTokens": 3068,
+        "ms": 77,
+        "sha256": "9ca4e04d6a5b94122ff26df060b999bd662b4015e04c5ea3b02574953336a853"
+      },
+      {
+        "id": "F03",
+        "tokens": 3028,
+        "controlTokens": 2802,
+        "compactaTokens": 3070,
+        "ms": 73,
+        "sha256": "0e8a933578d5076a5e9cf181c320412b9f4a80d6c27f76084bc295abfcb6a857"
+      },
+      {
+        "id": "F04",
+        "tokens": 3019,
+        "controlTokens": 2793,
+        "compactaTokens": 3061,
+        "ms": 58,
+        "sha256": "df4932ccc5154db0f3affd60206074a37175b43b16f1ca4e500a34c1f0a8f542"
+      },
+      {
+        "id": "F05",
+        "tokens": 3023,
+        "controlTokens": 2797,
+        "compactaTokens": 3065,
+        "ms": 64,
+        "sha256": "469d06dfc76a44ac23eef9e0cdf723ce90a874300fb1fac294cf0e34cbcd4444"
+      },
+      {
+        "id": "F06",
+        "tokens": 3016,
+        "controlTokens": 2790,
+        "compactaTokens": 3058,
+        "ms": 69,
+        "sha256": "3f2647edc9ae849892a5dee6fe849b029a3c541651a126132674a48097bba4fa"
+      },
+      {
+        "id": "F07",
+        "tokens": 3023,
+        "controlTokens": 2797,
+        "compactaTokens": 3065,
+        "ms": 78,
+        "sha256": "706d1199438843e9e2736671bd87c916f86b797acc55e705252f2f803ecefbdb"
+      },
+      {
+        "id": "F08",
+        "tokens": 3028,
+        "controlTokens": 2802,
+        "compactaTokens": 3070,
+        "ms": 60,
+        "sha256": "a35e0aaa012a3e0e304ddf01dd275d2bf26895cfc4f09c1e4b4853c03b99d252"
+      },
+      {
+        "id": "F09",
+        "tokens": 3023,
+        "controlTokens": 2797,
+        "compactaTokens": 3065,
+        "ms": 49,
+        "sha256": "b3eed212e1993fd61c250d4aad00b0135eff7ed7e018ece42fff2123d7a76916"
+      },
+      {
+        "id": "F10",
+        "tokens": 3025,
+        "controlTokens": 2800,
+        "compactaTokens": 3067,
+        "ms": 51,
+        "sha256": "32a0bfebd321a7455feb7aaa63757e27179b7393d5abac688e2311094d228548"
+      },
+      {
+        "id": "F11",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 54,
+        "sha256": "a1dc6160d3c1adcd35c0677f09abdf0fc59e6b31ab85fd41e5f3857f4c2c52f9"
+      },
+      {
+        "id": "F12",
+        "tokens": 3015,
+        "controlTokens": 2790,
+        "compactaTokens": 3057,
+        "ms": 64,
+        "sha256": "6be47dfbebf3cffc705f404e8df35377e6b1b4f90232fe8a9162117b2c22fbe2"
+      },
+      {
+        "id": "F13",
+        "tokens": 3013,
+        "controlTokens": 2788,
+        "compactaTokens": 3055,
+        "ms": 47,
+        "sha256": "7f94bff121d84c51602bdefcb153693d2081b832f2356abd8e7a41bf5dfb8cf4"
+      },
+      {
+        "id": "F14",
+        "tokens": 3018,
+        "controlTokens": 2793,
+        "compactaTokens": 3060,
+        "ms": 65,
+        "sha256": "323b205cdced122493d422aa844501119b1b72e0ad914dd4597a5574775719e4"
+      },
+      {
+        "id": "F15",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 49,
+        "sha256": "ffab37231157572ae6bfa642a3ae90d4f9321f1ccd853ba0afcdf2a5953d584b"
+      },
+      {
+        "id": "F16",
+        "tokens": 3026,
+        "controlTokens": 2801,
+        "compactaTokens": 3068,
+        "ms": 46,
+        "sha256": "1e90219cb5ff3d4157e5c7fbe1e95e2cede080a1a5270a60db8456635abd2609"
+      },
+      {
+        "id": "F17",
+        "tokens": 3028,
+        "controlTokens": 2803,
+        "compactaTokens": 3070,
+        "ms": 54,
+        "sha256": "6335967fa17e55af1ae8ed643b550c0a0512e7fe34e10de20a5427f13aee3652"
+      },
+      {
+        "id": "T01",
+        "tokens": 3022,
+        "controlTokens": 2797,
+        "compactaTokens": 3064,
+        "ms": 49,
+        "sha256": "093e6ad4b8a8bd91a00546c7c3e783a8142956c089c9bc503e7c4058070a3975"
+      },
+      {
+        "id": "T02",
+        "tokens": 3023,
+        "controlTokens": 2798,
+        "compactaTokens": 3065,
+        "ms": 55,
+        "sha256": "0fc0032aea0fc92bf0fc53e894c3e6c646860136850d86ee1e211d92e7143414"
+      },
+      {
+        "id": "T03",
+        "tokens": 3022,
+        "controlTokens": 2797,
+        "compactaTokens": 3064,
+        "ms": 71,
+        "sha256": "bd12ecfcaa36ec22e57198195e0345073885e56bc0082ba3f1205e53614ee804"
+      },
+      {
+        "id": "T04",
+        "tokens": 3029,
+        "controlTokens": 2804,
+        "compactaTokens": 3071,
+        "ms": 64,
+        "sha256": "1f41129ea58219b110ca17f916d446bc34d06ebc313e883aecdb4374c4f466db"
+      },
+      {
+        "id": "T05",
+        "tokens": 3024,
+        "controlTokens": 2799,
+        "compactaTokens": 3066,
+        "ms": 71,
+        "sha256": "7060c79caebe881a86fb6780fa909a6fc436116389f5b3940b17df3884df6ad1"
+      },
+      {
+        "id": "T06",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 48,
+        "sha256": "1f91eddc86ab9411df0a80e416ded1c8e272a910e7b2488bfda70180c4ea092d"
+      },
+      {
+        "id": "T07",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 47,
+        "sha256": "a6225bfaae5b7d199f8afa8e2f2fe989f478823fa58bf814210acfd2c51a95dd"
+      },
+      {
+        "id": "T08",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 60,
+        "sha256": "b4e91b94d063898e68611d82d2e0c95b68b984c91c20d3e023f4cc9d3d1304ca"
+      },
+      {
+        "id": "T09",
+        "tokens": 3020,
+        "controlTokens": 2795,
+        "compactaTokens": 3062,
+        "ms": 49,
+        "sha256": "c4352cff9c9594cc9c3c1e9ab57f249a0464cc9ed11e4b244e2b279bab6c95f0"
+      },
+      {
+        "id": "T10",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 46,
+        "sha256": "643dc21ce38f8b0648c2adceb4bec0008e02717e4451d99768aee48415cee007"
+      },
+      {
+        "id": "T11",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 50,
+        "sha256": "03d0266db4ea9a39950324157495e6288ade2512c8c34e4d8ea96599bc94fc52"
+      },
+      {
+        "id": "T12",
+        "tokens": 3027,
+        "controlTokens": 2802,
+        "compactaTokens": 3069,
+        "ms": 44,
+        "sha256": "b36616993c5721fd1a963b7c3982e27c932e10e05ca748fb833f54abae8dde12"
+      },
+      {
+        "id": "T13",
+        "tokens": 3021,
+        "controlTokens": 2796,
+        "compactaTokens": 3063,
+        "ms": 43,
+        "sha256": "a51463c6276e75a3a6fa492266d95e8487cb3c748656d6dc419c4db72eb0d6ce"
+      },
+      {
+        "id": "T14",
+        "tokens": 3021,
+        "controlTokens": 2796,
+        "compactaTokens": 3063,
+        "ms": 44,
+        "sha256": "2f8312a4039ce6d26f220e78e8a98ebd0d11d823cfb742dec63fad9a4ee68a53"
+      },
+      {
+        "id": "T15",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 46,
+        "sha256": "9a7544ca1d425fd57a6a3467274b66d30c239dcf51bee0fd935a2f0d2c52988f"
+      },
+      {
+        "id": "S01",
+        "tokens": 3021,
+        "controlTokens": 2796,
+        "compactaTokens": 3063,
+        "ms": 47,
+        "sha256": "759e0a77ba6369f6f8b59675881bbf01fb8fc4c4888d3f49551e4a82b7a4b2ee"
+      },
+      {
+        "id": "S02",
+        "tokens": 3027,
+        "controlTokens": 2802,
+        "compactaTokens": 3069,
+        "ms": 38,
+        "sha256": "6521253e4a0b367d00b297d2ce351399d2533f9cf00fc84377f6373627051068"
+      },
+      {
+        "id": "S03",
+        "tokens": 3026,
+        "controlTokens": 2801,
+        "compactaTokens": 3068,
+        "ms": 54,
+        "sha256": "a2f634769c680d71d569f285f49fb2056a9c9d7cc03f5aeca0e91cc0c2918f1f"
+      },
+      {
+        "id": "S04",
+        "tokens": 3023,
+        "controlTokens": 2798,
+        "compactaTokens": 3065,
+        "ms": 42,
+        "sha256": "58a70682d9503350caf90540ae09d8b7e40223e93f04f4d989b8c7d7985170b0"
+      },
+      {
+        "id": "S05",
+        "tokens": 3032,
+        "controlTokens": 2807,
+        "compactaTokens": 3074,
+        "ms": 41,
+        "sha256": "76af28e63ee233b1a2737600eb0958f8042c9b1078e27ed28321badc858553ef"
+      },
+      {
+        "id": "S06",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 40,
+        "sha256": "eccf755a37de9df6c3b79a2e2eb9a5a143007678c317fdfe2ccd879ec6af5054"
+      },
+      {
+        "id": "S07",
+        "tokens": 3031,
+        "controlTokens": 2806,
+        "compactaTokens": 3073,
+        "ms": 52,
+        "sha256": "3f0774079aeb21232c98ec204294e3b2f0e1ee479e0cf9b7208d07f3f0dba6a8"
+      },
+      {
+        "id": "S08",
+        "tokens": 3017,
+        "controlTokens": 2792,
+        "compactaTokens": 3059,
+        "ms": 55,
+        "sha256": "b24efe821b71f5ae797673b72f0829b6507d3053a05216af310165df31f4939e"
+      },
+      {
+        "id": "N01",
+        "tokens": 3017,
+        "controlTokens": 2792,
+        "compactaTokens": 3059,
+        "ms": 65,
+        "sha256": "714db1fe7fed0ff80a3e0cfbb7d4030b89be2c70bcc5e9dcc1b5538f155eddf9"
+      },
+      {
+        "id": "N02",
+        "tokens": 3017,
+        "controlTokens": 2792,
+        "compactaTokens": 3059,
+        "ms": 42,
+        "sha256": "b2167eaf87222cd35d8981c6614de5c1844e73ca257690e577d832ce42528f3f"
+      },
+      {
+        "id": "N03",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 42,
+        "sha256": "95a761ac43c27747869cec01aad036c74d2b974a350997b91f15f726dd2897af"
+      },
+      {
+        "id": "N04",
+        "tokens": 3016,
+        "controlTokens": 2791,
+        "compactaTokens": 3058,
+        "ms": 50,
+        "sha256": "c95d0898fa017e14193e20954cfabaaff9150b146bfb914a8e7f2a38f7741004"
+      },
+      {
+        "id": "N05",
+        "tokens": 3020,
+        "controlTokens": 2795,
+        "compactaTokens": 3062,
+        "ms": 44,
+        "sha256": "b3128098ddfa5ff53c6d8c00148d3cc9bba40b93bce1fad50f6766d8c93117ba"
+      },
+      {
+        "id": "N08",
+        "tokens": 3019,
+        "controlTokens": 2794,
+        "compactaTokens": 3061,
+        "ms": 67,
+        "sha256": "48395f997dc62f266371aa5b4e26a7c46281f52ce634d2529ca8ce07327bde13"
+      },
+      {
+        "id": "N09",
+        "tokens": 3020,
+        "controlTokens": 2795,
+        "compactaTokens": 3062,
+        "ms": 45,
+        "sha256": "8d571a1289a25e544e4996e1b0ec26bd7a6a245043e7d08782d205fa7891c75f"
+      },
+      {
+        "id": "C01",
+        "tokens": 3004,
+        "controlTokens": 2779,
+        "compactaTokens": 3046,
+        "ms": 56,
+        "sha256": "59129e5dd633b09b25520bcc26b7cfe6ee3ef6e16b853d77f7c860da15fc0357"
+      },
+      {
+        "id": "C02",
+        "tokens": 3003,
+        "controlTokens": 2778,
+        "compactaTokens": 3045,
+        "ms": 54,
+        "sha256": "aab2405f7637c21c0e35fd6e227526d086bc45fbd2ded878e61e744e0ad59a7b"
+      },
+      {
+        "id": "C03",
+        "tokens": 3009,
+        "controlTokens": 2784,
+        "compactaTokens": 3051,
+        "ms": 41,
+        "sha256": "a174144d6e68fc7dafa3774d3da758c9b359ac784f1f1e72ed42121b324c1587"
+      },
+      {
+        "id": "C04",
+        "tokens": 3004,
+        "controlTokens": 2779,
+        "compactaTokens": 3046,
+        "ms": 41,
+        "sha256": "8f7c4c715bb0f5335eab4e89cbe648222efce593c3d79d057391e37ee5a356a9"
+      },
+      {
+        "id": "C05",
+        "tokens": 3006,
+        "controlTokens": 2781,
+        "compactaTokens": 3048,
+        "ms": 37,
+        "sha256": "347f15f31b6fca68cd4d411edf93ce22139681efaa627d9aab07013b4c31fd6c"
+      }
+    ]
+  },
+  "diagnostico": {
+    "casosNuevos": 24,
+    "regresionConocida": "F14",
+    "brazos": 2,
+    "solicitudesMaximasPropuestas": 50,
+    "preparadas": 50,
+    "ejecutadas": 0,
+    "reintentosPorDefecto": 0,
+    "estado": "sin autorizacion generativa; adjudicacion y cuota actual pendientes",
+    "precisión": null,
+    "latencia": null,
+    "reservaCiega": "pendiente custodio independiente >=50"
+  },
+  "avance": {
+    "hitos": 4,
+    "total": 30,
+    "ponderado": 15,
+    "fase3": 0,
+    "totalFase3": 11
+  }
+}
