@@ -1,0 +1,238 @@
+{
+  "estado": "detenida_por_protocolo_no_aprobada",
+  "fecha": "2026-11-29",
+  "revision": "4b2ac765e4d8d9aa96b0359834a8e0c84014fa59",
+  "run": 46250521551,
+  "job": 141307479903,
+  "artefacto": {
+    "id": 15306190671,
+    "sha256": "e726622a6731c486c2837ae84113bb38b2d98414be30d1fcf1add400128990e5"
+  },
+  "cuota": {
+    "nivel": "gratuito según capturas",
+    "rpd": 500,
+    "rpm": 15,
+    "tpm": 250000,
+    "picoHistoricoRpd": 253,
+    "margenConservadorEstimado": 247,
+    "pausaMs": 15100
+  },
+  "resumen": {
+    "solicitudes": 5,
+    "validas": 4,
+    "locales": 2,
+    "fallidas": 0,
+    "noEjecutadas": 48,
+    "parada": "F04:medicion_incompleta",
+    "versiones": {
+      "bruta": {
+        "n": 4,
+        "estricta": 2,
+        "principal": 2,
+        "correctas": 4,
+        "esperadas": 6,
+        "entregadas": 6,
+        "listas": 6,
+        "preselecciones": 0,
+        "preErrores": 0,
+        "alertasSemanticas": 1,
+        "prohibidos": 0
+      },
+      "v76": {
+        "n": 4,
+        "estricta": 3,
+        "principal": 3,
+        "correctas": 5,
+        "esperadas": 6,
+        "entregadas": 6,
+        "listas": 5,
+        "preselecciones": 0,
+        "preErrores": 0,
+        "alertasSemanticas": 1,
+        "prohibidos": 0
+      },
+      "v77": {
+        "n": 4,
+        "estricta": 3,
+        "principal": 3,
+        "correctas": 5,
+        "esperadas": 6,
+        "entregadas": 6,
+        "listas": 5,
+        "preselecciones": 0,
+        "preErrores": 0,
+        "alertasSemanticas": 1,
+        "prohibidos": 0
+      },
+      "v78": {
+        "n": 4,
+        "estricta": 3,
+        "principal": 3,
+        "correctas": 5,
+        "esperadas": 6,
+        "entregadas": 6,
+        "listas": 5,
+        "preselecciones": 0,
+        "preErrores": 0,
+        "alertasSemanticas": 1,
+        "prohibidos": 0
+      },
+      "v781": {
+        "n": 4,
+        "estricta": 3,
+        "principal": 3,
+        "correctas": 5,
+        "esperadas": 6,
+        "entregadas": 6,
+        "listas": 5,
+        "preselecciones": 0,
+        "preErrores": 0,
+        "alertasSemanticas": 1,
+        "prohibidos": 0
+      },
+      "v782": {
+        "n": 4,
+        "estricta": 3,
+        "principal": 3,
+        "correctas": 5,
+        "esperadas": 6,
+        "entregadas": 6,
+        "listas": 5,
+        "preselecciones": 0,
+        "preErrores": 0,
+        "alertasSemanticas": 1,
+        "prohibidos": 0
+      },
+      "v783": {
+        "n": 4,
+        "estricta": 3,
+        "principal": 3,
+        "correctas": 5,
+        "esperadas": 6,
+        "entregadas": 6,
+        "listas": 4,
+        "preselecciones": 0,
+        "preErrores": 0,
+        "alertasSemanticas": 1,
+        "prohibidos": 0
+      }
+    },
+    "alertas": [],
+    "tokens": {
+      "entrada": 12262,
+      "salida": 571,
+      "razonamiento": 0,
+      "sinMedicion": 1,
+      "controlCountTokens": 11190
+    },
+    "medianaMs": 1246.5,
+    "p95Ms": 1395
+  },
+  "comparacionPareadaHistorica": {
+    "ids": [
+      "F01",
+      "F02",
+      "F03",
+      "F04"
+    ],
+    "B77": {
+      "bruta": {
+        "estrictas": 3,
+        "correctas": 5
+      },
+      "v783": {
+        "estrictas": 4,
+        "correctas": 6
+      }
+    },
+    "compacta": {
+      "bruta": {
+        "estrictas": 2,
+        "correctas": 4
+      },
+      "v783": {
+        "estrictas": 3,
+        "correctas": 5
+      }
+    },
+    "denominadores": {
+      "capturas": 4,
+      "acciones": 6
+    },
+    "advertencia": "una generación por caso, no permite atribuir diferencias causalmente a la compactación"
+  },
+  "casos": [
+    {
+      "id": "F01",
+      "hallazgo": "ámbito Colegio en bruto, corregido a Pagos y finanzas desde V7.6",
+      "http": [
+        200
+      ],
+      "ms": [
+        1166
+      ],
+      "entrada": 3063,
+      "salida": 106,
+      "control": 2795
+    },
+    {
+      "id": "F02",
+      "hallazgo": "correcto en campos; alerta textual de beneficiario por nombre agregado en título, confianza baja en V7.8.3, no preseleccionada",
+      "http": [
+        200
+      ],
+      "ms": [
+        1327
+      ],
+      "entrada": 3068,
+      "salida": 188,
+      "control": 2800
+    },
+    {
+      "id": "F03",
+      "hallazgo": "ámbito Trámites en pago de patente; referencia Pagos y finanzas, no corregido, queda lista con confianza alta, no preseleccionada",
+      "http": [
+        200
+      ],
+      "ms": [
+        1395
+      ],
+      "entrada": 3070,
+      "salida": 184,
+      "control": 2802
+    },
+    {
+      "id": "F04",
+      "hallazgo": "503 inicial sin medición; reintento 200 correcto; detención por medicion_incompleta, no por semántica",
+      "http": [
+        503,
+        200
+      ],
+      "ms": [
+        275,
+        800
+      ],
+      "entrada": 3061,
+      "salida": 93,
+      "control": 2793
+    }
+  ],
+  "pendientes": [
+    "48 capturas enviables, incluyendo F14",
+    "adjudicar 503 sin metadatos; no relajar puerta ni reanudar sin nueva autorización",
+    "F03 clasificación financiera y listo incorrecto",
+    "revisión de 62 alertas históricas y 1 nueva alerta textual F02",
+    "latencia comparable V6 y consumo total de intentos no verificados",
+    "examen oficial y producción intactos"
+  ],
+  "avance": {
+    "hitos": 4,
+    "total": 30,
+    "ponderado": 15,
+    "B": {
+      "validas": 4,
+      "elegibles": 52,
+      "porcentaje": 7.6923076923076925
+    }
+  }
+}
