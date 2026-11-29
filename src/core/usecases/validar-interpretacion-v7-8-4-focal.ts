@@ -1,7 +1,7 @@
 // Experimental: financial clitics, not new public contract or provider prompt.
 import {validarV783Fin} from "./validar-interpretacion-v7-8-3-finanzas";
 import type {ContextoV783} from "./validar-interpretacion-v7-8-3";
-import {analizar783,canon,negada783,hecha783,condicion783,autonomo783,type Vista782} from "./analizador-v7-8-3";
+import {analizar783,canon,negada783,hecha783,condicion783,type Vista782} from "./analizador-v7-8-3";
 import type {SalidaInternaV71} from "../contracts/interpretacion-interna-v7-1";
 const FIN="Pagos y finanzas";
 const tematicos=new Set(["Trámites","Colegio","Mascotas","Salud","Compras","Hogar","Crianza diaria"]);
@@ -17,7 +17,9 @@ export function transferenciaMonetariaExplicita(t:string){
 }
 export function pagoCliticoAnclado(e:Vista782,texto:string,catalogo:readonly string[]){
  const titulo=canon(e.titulo);
- if(!head.test(titulo)||!transferenciaMonetariaExplicita(e.titulo)||inseguro.test(titulo)||!autonomo783(e.titulo)||negada783(e,texto,catalogo)||hecha783(e,texto)||condicion783(e,texto))return false;
+ if(!head.test(titulo)||!transferenciaMonetariaExplicita(e.titulo)||inseguro.test(titulo)||negada783(e,texto,catalogo)||hecha783(e,texto)||condicion783(e,texto))return false;
+ // Classification alone can be unequivocal even when the beneficiary is not.
+ // The exact clause must match and confidence is lowered; preselection remains forbidden.
  const args=titulo.replace(head,"").split(" ").filter(w=>w.length>2||/^\d+$/.test(w));
  if(!args.length)return false;
  return analizar783(texto).filter(t=>!t.negado&&!t.condicionado&&!t.realizado&&!inseguro.test(canon(t.texto))&&head.test(canon(t.texto))&&transferenciaMonetariaExplicita(t.texto)&&canon(t.texto).replace(head,"")===titulo.replace(head,"")).length===1;
