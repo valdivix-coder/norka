@@ -1,0 +1,27 @@
+{
+  "modo": "desarrollo-B",
+  "autorizada": true,
+  "modelo": "gemini-3.5-flash-lite",
+  "presupuestoAdicional": 0,
+  "revisionEjecutor": "7b32b89335e8913bfbaad6cb6975e45df426edf3",
+  "fuenteCuota": "Capturas AI Studio de norka aportadas 2026-11-29 07:01 America/Santiago; máximo de siete días, no saldo en directo. Nivel gratuito documentado y sufijo coincidente run 46220552610.",
+  "limites": {
+    "rpm": 15,
+    "tpm": 250000,
+    "rpd": 500,
+    "picoRpm": 15,
+    "picoTpm": 34960,
+    "picoRpd": 253
+  },
+  "resguardo": "247 estimadas restando pico histórico, no saldo garantizado; asignación conservadora 4 RPM/20000 TPM, no disponibilidad instantánea; 104 intentos máximo; 429 detiene, sin fallback, sin facturación",
+  "cuota": {
+    "modelo": "gemini-3.5-flash-lite",
+    "nivel": "Free Tier",
+    "proyectoCoincideConClave": true,
+    "sinFacturacionActiva": true,
+    "verificadaEn": "2026-11-29T10:01:00Z",
+    "restantesDia": 247,
+    "rpmDisponible": 4,
+    "tpmEntradaDisponible": 20000
+  }
+}

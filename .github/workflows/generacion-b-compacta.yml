@@ -1,0 +1,46 @@
+name: B compacta · única corrida sintética autorizada
+on:
+  push:
+    branches: [desarrollo-b-compacta]
+    paths: ['.github/workflows/generacion-b-compacta.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: norka-b-compacta-unica
+  cancel-in-progress: false
+jobs:
+  generar:
+    if: github.ref == 'refs/heads/desarrollo-b-compacta' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Candidata exacta
+        run: test "$(git hash-object src/data/solicitud-v7-8-2-compacta.ts)" = "c590a8f14d7cdfe1ecbe00fe63a648e0e2ce028e"
+      - run: npx vitest run --config evals/vitest.congelacion-v7-8-3.mts
+      - uses: actions/download-artifact@v4
+        with:
+          name: count-tokens-compacta
+          run-id: '46188848395'
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: /tmp/medicion-compacta
+      - name: Ejecutar B una sola vez (sin examen oficial)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NORKA_B_COMPACTA_AUTORIZADA: '1'
+        run: npx vitest run --config evals/vitest.generacion-b-compacta.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: resultado-b-compacta
+          path: |
+            /tmp/salida-b-compacta.json
+            /tmp/resumen-b-compacta.json
+          if-no-files-found: warn
+          retention-days: 30
