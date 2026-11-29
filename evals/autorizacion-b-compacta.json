@@ -3,7 +3,7 @@
   "autorizada": true,
   "modelo": "gemini-3.5-flash-lite",
   "presupuestoAdicional": 0,
-  "revisionEjecutor": "7b32b89335e8913bfbaad6cb6975e45df426edf3",
+  "revisionEjecutor": "51f36e3f7cea9441c859fbe3edbb57603489ccc5",
   "fuenteCuota": "Capturas AI Studio de norka aportadas 2026-11-29 07:01 America/Santiago; máximo de siete días, no saldo en directo. Nivel gratuito documentado y sufijo coincidente run 46220552610.",
   "limites": {
     "rpm": 15,
@@ -23,5 +23,10 @@
     "restantesDia": 247,
     "rpmDisponible": 4,
     "tpmEntradaDisponible": 20000
+  },
+  "preflightAnterior": {
+    "run": 46250447758,
+    "solicitudes": 0,
+    "causa": "checkout sin historial; HEAD^ falló antes de cualquier transporte"
   }
 }
