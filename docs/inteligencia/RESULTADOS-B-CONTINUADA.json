@@ -132,6 +132,36 @@
   "candidataLocal": {
     "revision": "ebfd9fddcbf25b8193d4c1064a2ece5511d68179",
     "runOffline": 46262399175,
-    "estado": "pendiente_verificacion_final"
+    "estado": "validada_offline_no_integrada",
+    "artefacto": {
+      "id": 15310109629,
+      "sha256": "b6caf604a8b782dbf5bcd08d3884ce484365cd1205774097fc342cbef97f8fce"
+    },
+    "pruebas": {
+      "arnes": 404,
+      "huellas": 77,
+      "preflight": 10,
+      "auditoria": 68,
+      "continuacion": 15,
+      "focal": 17
+    },
+    "regresiones": 0,
+    "historico": {
+      "capturas": 187,
+      "estrictas": 170,
+      "acciones": 272,
+      "correctas": 255
+    },
+    "b": {
+      "capturas": 14,
+      "estrictas": 14,
+      "acciones": 17,
+      "correctas": 17,
+      "listas": 6,
+      "listasError": 0,
+      "pre": 1,
+      "preError": 0,
+      "paradaOriginal": "F14:alerta_candidata"
+    }
   }
 }
