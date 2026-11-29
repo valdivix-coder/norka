@@ -1,0 +1,29 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> norka@0.1.0 arnes
+> node tests/arnes/ejecutar.mjs
+
+
+Tipos de rutas
+Generating route types...
+✓ Types generated successfully
+
+TypeScript
+
+Linter
+
+Pruebas
+
+ RUN  v5.1.1 /workspace/scratch/282abbb121a8/norka
+
+
+ Test Files  45 passed (45)
+      Tests  404 passed (404)
+   Start at  16:41:17
+   Duration  2.20s (tests 55%, import 30%, transform 12%, worker 2%)
+
+    Isolate  45 workers spawned · ~137ms startup each (spawn + environment, per file)
+             at least ~632ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+Arnés mínimo aprobado.
