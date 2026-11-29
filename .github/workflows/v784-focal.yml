@@ -1,0 +1,71 @@
+name: V7.8.4 focal · sin proveedor
+on:
+  push:
+    branches: [ia-universal-v7-8-4-focal]
+    paths: ['evals/*v784*','src/core/usecases/validar-interpretacion-v7-8-4-focal.ts','src/laboratorio/preseleccion-v7-8-4-focal.ts','.github/workflows/v784-focal.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Huella exacta de la candidata compacta
+        run: test "$(git hash-object src/data/solicitud-v7-8-2-compacta.ts)" = "c590a8f14d7cdfe1ecbe00fe63a648e0e2ce028e"
+      - run: npm run arnes
+      - run: npx vitest run --config evals/vitest.congelacion-v7-8-3.mts
+      - uses: actions/download-artifact@v4
+        with:
+          name: count-tokens-compacta
+          run-id: '46188848395'
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: /tmp/medicion-compacta
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-3-desarrollo-desarrollo-v7-3, run-id: '45994191002', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v73}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-4-desarrollo-desarrollo-v7-4, run-id: '46034647175', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v74}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-5-desarrollo-desarrollo-v7-5, run-id: '46037265864', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-v75}
+      - uses: actions/download-artifact@v4
+        with: {name: evaluacion-v7-5-desarrollo-desarrollo-v7-4, run-id: '46039721333', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-resistencia}
+      - uses: actions/download-artifact@v4
+        with: {name: desarrollo-b-v7-7, run-id: '46091406954', github-token: '${{ secrets.GITHUB_TOKEN }}', path: /tmp/replay-b77}
+      - uses: actions/download-artifact@v4
+        with:
+          name: resultado-b-compacta
+          run-id: '46250521551'
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: /tmp/b-anterior
+      - uses: actions/download-artifact@v4
+        with:
+          name: resultado-b-continuacion
+          run-id: '46252054465'
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: /tmp/b-continuada
+      - name: Validación offline sin clave de Gemini
+        run: npx vitest run --config evals/vitest.preflight-b-compacta.mts
+      - run: npx vitest run --config evals/vitest.auditoria-v7-8-3.mts
+      - run: npx vitest run --config evals/vitest.continuacion-offline.mts
+      - run: npx vitest run --config evals/vitest.v784-focal.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v784-focal-offline
+          path: |
+            /tmp/preflight-b-compacta.json
+            /tmp/replay-b-compacta-archivado.json
+            /tmp/alertas-beneficiario-b-compacta.json
+            /tmp/replay-v783-b-compacta.json
+            /tmp/continuacion-replay-cuatro.json
+            /tmp/replay-finanzas.json
+            /tmp/replay-v784-focal-b.json
+            /tmp/replay-v784-focal-historico.json
+          if-no-files-found: ignore
+          retention-days: 30
