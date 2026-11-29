@@ -1,0 +1,39 @@
+{
+  "estado": "NO_ACTIVA",
+  "fecha": "2026-11-29T14:21:23.163Z",
+  "baseCommit": "c1e428168b51bd7e3363d452fa80f08057075a6d",
+  "reglasModificadas": [
+    "4",
+    "10"
+  ],
+  "reglaReordenada": "4 después de 1",
+  "ejemplosAjustados": [
+    "autonomía del título con colación",
+    "confianza baja en compra sin beneficiario"
+  ],
+  "archivos": {
+    "BASE-COMPACTA-9777.txt": {
+      "caracteresUTF16": 9777,
+      "puntosUnicode": 9777,
+      "bytesUTF8": 10046,
+      "sha256": "f81a8dcc8b9dc79ac496c05eefa8ae857b32dca2252097a72a65d82610946a31",
+      "deltaPorcentaje": 0
+    },
+    "ALTERNATIVA-MINIMA.txt": {
+      "caracteresUTF16": 9680,
+      "puntosUnicode": 9680,
+      "bytesUTF8": 9938,
+      "sha256": "bdd8669ebb54dd22bae5c5c31e3a57d0643258a15f20b94a24d2588b4a02239a",
+      "deltaPorcentaje": -0.9921243735297125
+    },
+    "CANDIDATA-PROMPT.txt": {
+      "caracteresUTF16": 9839,
+      "puntosUnicode": 9839,
+      "bytesUTF8": 10108,
+      "sha256": "d9ef56c82b256d28651b1eb8d83c4e40e8c81f2efd531cc065e67bfb4afbc016",
+      "deltaPorcentaje": 0.6341413521530059
+    }
+  },
+  "tokens": "NO VERIFICADO",
+  "eficaciaGenerativa": "NO VERIFICADO"
+}
