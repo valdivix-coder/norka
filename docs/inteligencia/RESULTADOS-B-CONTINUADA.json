@@ -1,0 +1,137 @@
+{
+  "estado": "detenida_F14_alerta_candidata",
+  "run": 46252054465,
+  "job": 141312264299,
+  "revision": "04d8e77907c7045102225b8e744813d55af61283",
+  "artefacto": {
+    "id": 15307010200,
+    "zipSha256": "adb7ccb1db510859023abbfb9d7faaa175f357176a598d6e9ea78aa54f774631",
+    "jsonSha256": "49882f1a09d279c943aed03b6ae829d2d101a6ff2ffd825b55303b52b2648392"
+  },
+  "capturas": {
+    "validas": 14,
+    "elegibles": 52,
+    "pendientes": 38,
+    "locales": 2,
+    "nuevas": 10
+  },
+  "intentos": {
+    "total": 16,
+    "nuevos": 11,
+    "exitos": 14,
+    "errores503": 2,
+    "errores429": 0,
+    "sinMedicion": 2
+  },
+  "versiones": {
+    "bruta": {
+      "estrictas": 7,
+      "acciones": 9,
+      "listas": 14,
+      "listasError": 7,
+      "pre": 0,
+      "preError": 0
+    },
+    "v76": {
+      "estrictas": 12,
+      "acciones": 15,
+      "listas": 9,
+      "listasError": 2,
+      "pre": 0,
+      "preError": 0
+    },
+    "v77": {
+      "estrictas": 12,
+      "acciones": 15,
+      "listas": 9,
+      "listasError": 2,
+      "pre": 2,
+      "preError": 1
+    },
+    "v78": {
+      "estrictas": 12,
+      "acciones": 15,
+      "listas": 9,
+      "listasError": 2,
+      "pre": 1,
+      "preError": 0
+    },
+    "v781": {
+      "estrictas": 12,
+      "acciones": 15,
+      "listas": 9,
+      "listasError": 2,
+      "pre": 1,
+      "preError": 0
+    },
+    "v782": {
+      "estrictas": 12,
+      "acciones": 15,
+      "listas": 9,
+      "listasError": 2,
+      "pre": 2,
+      "preError": 1
+    },
+    "v783": {
+      "estrictas": 12,
+      "acciones": 15,
+      "listas": 8,
+      "listasError": 2,
+      "pre": 2,
+      "preError": 1
+    },
+    "fin": {
+      "estrictas": 13,
+      "acciones": 16,
+      "listas": 7,
+      "listasError": 1,
+      "pre": 2,
+      "preError": 1
+    }
+  },
+  "denominadores": {
+    "capturas": 14,
+    "acciones": 17
+  },
+  "tokens": {
+    "entradaMedida": 42885,
+    "salidaMedida": 1707,
+    "controlCountTokensV6": 39138,
+    "incrementoEntradaPct": 9.57381572895908,
+    "intentosSinMedicion": 2,
+    "consumoTotal": null
+  },
+  "latencia": {
+    "medianaMs": 4650.5,
+    "p95Ms": 5801,
+    "medianaNuevasMs": 5130,
+    "comparacionV6": null
+  },
+  "historicoB77": {
+    "bruta": {
+      "estrictas": 10,
+      "acciones": 13
+    },
+    "v783": {
+      "estrictas": 14,
+      "acciones": 17
+    }
+  },
+  "avanceFormal": {
+    "hitos": 4,
+    "total": 30,
+    "ponderado": 15,
+    "fase3": 0,
+    "totalFase3": 11
+  },
+  "propuestaPrompt": {
+    "estado": "no_activada",
+    "caracteresEstimados": 9680,
+    "tokens": null
+  },
+  "candidataLocal": {
+    "revision": "ebfd9fddcbf25b8193d4c1064a2ece5511d68179",
+    "runOffline": 46262399175,
+    "estado": "pendiente_verificacion_final"
+  }
+}
