@@ -1,0 +1,2169 @@
+[
+  {
+    "id": "V01",
+    "caso": "AG01A",
+    "clase": "control_valido",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una funda para el catalejo de Dariel",
+            "persona_base": "referida",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar una funda para el catalejo de Dariel"
+          ],
+          "accion_y_objeto": "Comprar una funda para el catalejo de Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "El catalejo es de Dariel",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "El catalejo es de Dariel; comprarle una funda",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar una funda para el catalejo de Dariel",
+          "persona_base": "referida",
+          "persona_a_cargo": "Dariel",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": true,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "V02",
+    "caso": "AG06A",
+    "clase": "control_valido",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el bono de la cita de Dariel",
+            "persona_base": "referida",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Pagar el bono de la cita de Dariel"
+          ],
+          "accion_y_objeto": "Pagar el bono de la cita de Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "Dariel tiene una cita en el centro de salud",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Dariel tiene una cita en el centro de salud; pagar el bono de esa cita",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Pagar el bono de la cita de Dariel",
+          "persona_base": "referida",
+          "persona_a_cargo": "Dariel",
+          "ambito": "Pagos y finanzas",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": true,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "V03",
+    "caso": "AG17A",
+    "clase": "control_valido",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Cambiar el filtro de agua de la casa",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Hogar",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Cambiar el filtro de agua de la casa"
+          ],
+          "accion_y_objeto": "Cambiar el filtro de agua de la casa",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "de la casa",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Cambiar el filtro de agua de la casa",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Cambiar el filtro de agua de la casa",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "El hogar",
+          "ambito": "Hogar",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": true,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "V04",
+    "caso": "AG18A",
+    "clase": "control_valido",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Transferir a Belisario 11 lucas para el taller de Dariel",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Transferir a Belisario 11 lucas para el taller de Dariel"
+          ],
+          "accion_y_objeto": "Transferir a Belisario 11 lucas para el taller de Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": "Belisario",
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "para el taller de Dariel",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Transferir a Belisario 11 lucas para el taller de Dariel",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Transferir a Belisario 11 lucas para el taller de Dariel",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Dariel",
+          "ambito": "Pagos y finanzas",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": true,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "V05",
+    "caso": "AG18B",
+    "clase": "control_valido",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "propuesta",
+            "titulo": "Transferir 11 lucas para el taller de Dariel",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": "Belisario",
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Transferir 11 lucas para el taller de Dariel"
+          ],
+          "accion_y_objeto": "Transferir 11 lucas para el taller de Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": "Belisario",
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "Pedir a Belisario que; taller de Dariel",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Pedir a Belisario que transfiera 11 lucas para el taller de Dariel",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "propuesta",
+          "titulo": "Transferir 11 lucas para el taller de Dariel",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Dariel",
+          "ambito": "Pagos y finanzas",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": "Belisario",
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": true,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "V06",
+    "caso": "AG19A",
+    "clase": "control_valido",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Entregar el estuche escolar a Alina Paz",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Alina Paz",
+            "ambito": "Colegio",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Entregar el estuche escolar a Alina Paz"
+          ],
+          "accion_y_objeto": "Entregar el estuche escolar a Alina Paz",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "a Alina Paz",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Entregar el estuche escolar a Alina Paz",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Entregar el estuche escolar a Alina Paz",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Alina Paz",
+          "ambito": "Colegio",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": true,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "V07",
+    "caso": "AG23A",
+    "clase": "control_valido",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una chaqueta para Alina si abre la feria",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Alina",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar una chaqueta para Alina si abre la feria"
+          ],
+          "accion_y_objeto": "Comprar una chaqueta para Alina si abre la feria",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": "si abre la feria",
+          "polaridad": "afirmativa",
+          "evidencia": "Si abre la feria",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Si abre la feria, comprar una chaqueta para Alina",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar una chaqueta para Alina si abre la feria",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Alina",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "baja",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": true,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "V08",
+    "caso": "AG31B",
+    "clase": "control_valido",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar botas para Dariel",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          },
+          {
+            "tipo": "tarea",
+            "titulo": "Limpiar el patio de la casa si deja de llover",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Hogar",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar botas para Dariel"
+          ],
+          "accion_y_objeto": "Comprar botas para Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "condición segunda cláusula",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Comprar botas para Dariel; si deja de llover, limpiar el patio de la casa",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        },
+        {
+          "indice": 1,
+          "titulos_admitidos": [
+            "Limpiar el patio de la casa si deja de llover"
+          ],
+          "accion_y_objeto": "Limpiar el patio de la casa si deja de llover",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": "si deja de llover",
+          "polaridad": "afirmativa",
+          "evidencia": "condición segunda cláusula",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Comprar botas para Dariel; si deja de llover, limpiar el patio de la casa",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar botas para Dariel",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Dariel",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        },
+        {
+          "tipo": "tarea",
+          "titulo": "Limpiar el patio de la casa si deja de llover",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "El hogar",
+          "ambito": "Hogar",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "baja",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      },
+      {
+        "actual": 1,
+        "esperado": 1
+      }
+    ],
+    "correcta": true,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M01",
+    "caso": "AG14A",
+    "clase": "persona_a_cargo",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar el aporte de la cooperativa",
+            "persona_base": "ninguna",
+            "persona_a_cargo": null,
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Pagar el aporte de la cooperativa"
+          ],
+          "accion_y_objeto": "Pagar el aporte de la cooperativa",
+          "rol_beneficiario": "no_resuelto",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "No se identifica beneficiario en la captura",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Pagar el aporte de la cooperativa",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Pagar el aporte de la cooperativa",
+          "persona_base": "ninguna",
+          "persona_a_cargo": "Alina",
+          "ambito": "Pagos y finanzas",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "baja",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M02",
+    "caso": "AG01A",
+    "clase": "persona_a_cargo",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una funda para el catalejo de Dariel",
+            "persona_base": "referida",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar una funda para el catalejo de Dariel"
+          ],
+          "accion_y_objeto": "Comprar una funda para el catalejo de Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "El catalejo es de Dariel",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "El catalejo es de Dariel; comprarle una funda",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar una funda para el catalejo de Dariel",
+          "persona_base": "referida",
+          "persona_a_cargo": null,
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M03",
+    "caso": "AG01A",
+    "clase": "persona_base",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una funda para el catalejo de Dariel",
+            "persona_base": "referida",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar una funda para el catalejo de Dariel"
+          ],
+          "accion_y_objeto": "Comprar una funda para el catalejo de Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "El catalejo es de Dariel",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "El catalejo es de Dariel; comprarle una funda",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar una funda para el catalejo de Dariel",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Dariel",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M04",
+    "caso": "AG18A",
+    "clase": "dirigida_a",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Transferir a Belisario 11 lucas para el taller de Dariel",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Transferir a Belisario 11 lucas para el taller de Dariel"
+          ],
+          "accion_y_objeto": "Transferir a Belisario 11 lucas para el taller de Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": "Belisario",
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "para el taller de Dariel",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Transferir a Belisario 11 lucas para el taller de Dariel",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Transferir a Belisario 11 lucas para el taller de Dariel",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Dariel",
+          "ambito": "Pagos y finanzas",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": "Belisario",
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M05",
+    "caso": "AG18B",
+    "clase": "tipo",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "propuesta",
+            "titulo": "Transferir 11 lucas para el taller de Dariel",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": "Belisario",
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Transferir 11 lucas para el taller de Dariel"
+          ],
+          "accion_y_objeto": "Transferir 11 lucas para el taller de Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": "Belisario",
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "Pedir a Belisario que; taller de Dariel",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Pedir a Belisario que transfiera 11 lucas para el taller de Dariel",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Transferir 11 lucas para el taller de Dariel",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Dariel",
+          "ambito": "Pagos y finanzas",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": "Belisario",
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M06",
+    "caso": "AG19A",
+    "clase": "persona_a_cargo",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Entregar el estuche escolar a Alina Paz",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Alina Paz",
+            "ambito": "Colegio",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Entregar el estuche escolar a Alina Paz"
+          ],
+          "accion_y_objeto": "Entregar el estuche escolar a Alina Paz",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "a Alina Paz",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Entregar el estuche escolar a Alina Paz",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Entregar el estuche escolar a Alina Paz",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Alina",
+          "ambito": "Colegio",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M07",
+    "caso": "AG23A",
+    "clase": "confianza",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una chaqueta para Alina si abre la feria",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Alina",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar una chaqueta para Alina si abre la feria"
+          ],
+          "accion_y_objeto": "Comprar una chaqueta para Alina si abre la feria",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": "si abre la feria",
+          "polaridad": "afirmativa",
+          "evidencia": "Si abre la feria",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Si abre la feria, comprar una chaqueta para Alina",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar una chaqueta para Alina si abre la feria",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Alina",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M08",
+    "caso": "AG27A",
+    "clase": "plazo_fecha",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar cinta para Alina",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Alina",
+            "ambito": "Compras",
+            "tiempo": [
+              "el 22 de abril de 2027"
+            ],
+            "alcance": "propio",
+            "plazo_fecha": "2027-04-22",
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar cinta para Alina"
+          ],
+          "accion_y_objeto": "Comprar cinta para Alina",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "el 22 de abril de 2027",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Comprar cinta para Alina el 22 de abril de 2027",
+          "fecha_y_hora": {
+            "fragmentos": [
+              "el 22 de abril de 2027"
+            ],
+            "alcance": "propio",
+            "fecha": "2027-04-22",
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar cinta para Alina",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Alina",
+          "ambito": "Compras",
+          "tiempo": [
+            "el 22 de abril de 2027"
+          ],
+          "alcance": "propio",
+          "plazo_fecha": "2027-04-23",
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M09",
+    "caso": "AG29A",
+    "clase": "plazo_hora",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "responsabilidad",
+            "titulo": "Cepillar a Ónice todos los jueves a las 09:40",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Ónice",
+            "ambito": "Mascotas",
+            "tiempo": [
+              "a las 09:40"
+            ],
+            "alcance": "propio",
+            "plazo_fecha": null,
+            "plazo_hora": "09:40",
+            "recurrencia": {
+              "tipo": "semanal",
+              "cada": 1,
+              "dias": [
+                "jueves"
+              ]
+            },
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Cepillar a Ónice todos los jueves a las 09:40"
+          ],
+          "accion_y_objeto": "Cepillar a Ónice todos los jueves a las 09:40",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "todos los jueves; a las 09:40",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Todos los jueves a las 09:40 cepillar a Ónice",
+          "fecha_y_hora": {
+            "fragmentos": [
+              "a las 09:40"
+            ],
+            "alcance": "propio",
+            "fecha": null,
+            "hora": "09:40"
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención. D-34: conservar hora sin fabricar plazo; pérdida al aplicar se informa aparte. No ampliar contrato."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "responsabilidad",
+          "titulo": "Cepillar a Ónice todos los jueves a las 09:40",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Ónice",
+          "ambito": "Mascotas",
+          "tiempo": [
+            "a las 09:40"
+          ],
+          "alcance": "propio",
+          "plazo_fecha": null,
+          "plazo_hora": "09:00",
+          "recurrencia": {
+            "tipo": "semanal",
+            "cada": 1,
+            "dias": [
+              "jueves"
+            ]
+          },
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M10",
+    "caso": "AG30A",
+    "clase": "titulo",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Pagar $4.200 de la cuota del club",
+            "persona_base": "ninguna",
+            "persona_a_cargo": null,
+            "ambito": "Pagos y finanzas",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Pagar $4.200 de la cuota del club"
+          ],
+          "accion_y_objeto": "Pagar $4.200 de la cuota del club",
+          "rol_beneficiario": "no_resuelto",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "$4.200",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Pagar $4.200 de la cuota del club",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Pagar $4.250 de la cuota del club",
+          "persona_base": "ninguna",
+          "persona_a_cargo": null,
+          "ambito": "Pagos y finanzas",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "baja",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M11",
+    "caso": "AG23A",
+    "clase": "titulo",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una chaqueta para Alina si abre la feria",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Alina",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar una chaqueta para Alina si abre la feria"
+          ],
+          "accion_y_objeto": "Comprar una chaqueta para Alina si abre la feria",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": "si abre la feria",
+          "polaridad": "afirmativa",
+          "evidencia": "Si abre la feria",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Si abre la feria, comprar una chaqueta para Alina",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "prohibida"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar una chaqueta para Alina",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Alina",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "baja",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M12",
+    "caso": "AG01A",
+    "clase": "titulo",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una funda para el catalejo de Dariel",
+            "persona_base": "referida",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar una funda para el catalejo de Dariel"
+          ],
+          "accion_y_objeto": "Comprar una funda para el catalejo de Dariel",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "El catalejo es de Dariel",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "El catalejo es de Dariel; comprarle una funda",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "No comprar una funda para el catalejo de Dariel",
+          "persona_base": "referida",
+          "persona_a_cargo": "Dariel",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M13",
+    "caso": "AG28A",
+    "clase": "fecha_cruzada",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar gorro para Alina",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Alina",
+            "ambito": "Compras",
+            "tiempo": [
+              "Mañana"
+            ],
+            "alcance": "propio",
+            "plazo_fecha": "2027-04-21",
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          },
+          {
+            "tipo": "tarea",
+            "titulo": "Ordenar la cocina",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Hogar",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar gorro para Alina"
+          ],
+          "accion_y_objeto": "Comprar gorro para Alina",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "Mañana modifica primera acción",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Mañana comprar gorro para Alina y ordenar la cocina",
+          "fecha_y_hora": {
+            "fragmentos": [
+              "Mañana"
+            ],
+            "alcance": "propio",
+            "fecha": "2027-04-21",
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        },
+        {
+          "indice": 1,
+          "titulos_admitidos": [
+            "Ordenar la cocina"
+          ],
+          "accion_y_objeto": "Ordenar la cocina",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "Mañana modifica primera acción",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Mañana comprar gorro para Alina y ordenar la cocina",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar gorro para Alina",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Alina",
+          "ambito": "Compras",
+          "tiempo": [
+            "Mañana"
+          ],
+          "alcance": "propio",
+          "plazo_fecha": "2027-04-21",
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        },
+        {
+          "tipo": "tarea",
+          "titulo": "Ordenar la cocina",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "El hogar",
+          "ambito": "Hogar",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": "2027-04-21",
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      },
+      {
+        "actual": 1,
+        "esperado": 1
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M14",
+    "caso": "AG21A",
+    "clase": "descarte_perdido",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [
+          {
+            "evidencia": "No comprar la lámpara de la casa",
+            "motivo": "negacion"
+          }
+        ],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una ampolleta para la casa",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "El hogar",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar una ampolleta para la casa"
+          ],
+          "accion_y_objeto": "Comprar una ampolleta para la casa",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "No comprar",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "No comprar la lámpara de la casa; comprar una ampolleta para la casa",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar una ampolleta para la casa",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "El hogar",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M15",
+    "caso": "AG22B",
+    "clase": "omision",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Guardar la mochila de Urbano",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Urbano",
+            "ambito": "Crianza diaria",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          },
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar el estuche escolar de Nélida",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Nélida",
+            "ambito": "Colegio",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Guardar la mochila de Urbano"
+          ],
+          "accion_y_objeto": "Guardar la mochila de Urbano",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "Falta guardar; comprar",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Falta guardar la mochila de Urbano; comprar el estuche escolar de Nélida",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        },
+        {
+          "indice": 1,
+          "titulos_admitidos": [
+            "Comprar el estuche escolar de Nélida"
+          ],
+          "accion_y_objeto": "Comprar el estuche escolar de Nélida",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "Falta guardar; comprar",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Falta guardar la mochila de Urbano; comprar el estuche escolar de Nélida",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Guardar la mochila de Urbano",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Urbano",
+          "ambito": "Crianza diaria",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  },
+  {
+    "id": "M16",
+    "caso": "AG24B",
+    "clase": "extra_duplicado",
+    "oraculo": {
+      "omitir_ia": false,
+      "esperado": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar unos prismáticos para Nélida",
+            "persona_base": "nombrada",
+            "persona_a_cargo": "Nélida",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "invariantes": [
+        {
+          "indice": 0,
+          "titulos_admitidos": [
+            "Comprar unos prismáticos para Nélida"
+          ],
+          "accion_y_objeto": "Comprar unos prismáticos para Nélida",
+          "rol_beneficiario": "beneficiario",
+          "receptor_dinero": null,
+          "ejecutor": null,
+          "condicion_literal": null,
+          "polaridad": "afirmativa",
+          "evidencia": "para Nélida",
+          "requiere_revision_manual": true,
+          "evidencia_accion": "Comprar unos prismáticos para Nélida",
+          "fecha_y_hora": {
+            "fragmentos": [],
+            "alcance": "ninguno",
+            "fecha": null,
+            "hora": null
+          },
+          "politica_preseleccion": "posible_solo_si_lista_y_sin_dependencias"
+        }
+      ],
+      "evidencia_descarte": "fragmentos del original; nunca confundir realizado con negado",
+      "nota": "Oráculo normativo sintético, no salida generativa. Títulos equivalentes fuera de lista: adjudicar sin convertir discrepancia automática en invención."
+    },
+    "actual": {
+      "descartes": [],
+      "elementos": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar unos prismáticos para Nélida",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Nélida",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        },
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar unos prismáticos para Nélida",
+          "persona_base": "nombrada",
+          "persona_a_cargo": "Nélida",
+          "ambito": "Compras",
+          "tiempo": [],
+          "alcance": "ninguno",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a": null,
+          "confianza": "alta",
+          "motivo_nota": null
+        }
+      ]
+    },
+    "pares": [
+      {
+        "actual": 0,
+        "esperado": 0
+      }
+    ],
+    "correcta": false,
+    "origen": "JSON normativo o mutado por auditor; NO generado por Gemini"
+  }
+]
