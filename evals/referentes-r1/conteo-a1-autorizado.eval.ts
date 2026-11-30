@@ -4,7 +4,6 @@ import {readFileSync,mkdirSync,writeFileSync,renameSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {ACTIVACION,validarActivacion,type ActivacionConteo} from "./activacion-conteo-a1";
 import {crearTransporteConteo,ejecutarConteo,prepararPlanConteo} from "./conteo-a1";
-import {hashR1} from "./preparar";
 const git=(...args:string[])=>execFileSync("git",args,{encoding:"utf8"}).trim();
 const path="/tmp/conteo-r1-a1-real/";
 test("R1-A1: exclusivamente countTokens, activación de uso único",async()=>{
