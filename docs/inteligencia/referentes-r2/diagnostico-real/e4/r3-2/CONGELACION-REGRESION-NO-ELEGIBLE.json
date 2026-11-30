@@ -1,0 +1,28 @@
+{
+  "version": "R3.2-regresion-no-elegible",
+  "codigoCommit": "13183e32c579091ad27aaca0a6baf52c50cdc9fc",
+  "CI": 46519964406,
+  "arnes": 46519966480,
+  "blobs": {
+    "compuertas": "f0209df22de79d9e599d8edd80fc315c1b11897a",
+    "consolidadorV2": "7e44b01d69b711bb60c3464cad23031b5c28e1e7",
+    "regresion": "39e2a07e23a1440ff885685a053f207cb23f4d3f",
+    "prerregistro": "206f778b65dde9f05a1a254b7bb5aa097499b13b",
+    "especificacionD2": "7628b8ec219bbad273891890fd2dd0f853329d26"
+  },
+  "artefactos": [
+    {
+      "id": 15425588613,
+      "sha256": "991d4c6f063df81cc24ab5be8aa038679268da059f12d6060b84fd19b8f0dae5"
+    },
+    {
+      "id": 15426926176,
+      "sha256": "ce47cc130e1fe5de480064399a0fd44656b088b1c2296c09b3f049e77553a6de"
+    }
+  ],
+  "G3": "incumplida",
+  "D2": "no creado, no abierto, no autorizado",
+  "proveedor": 0,
+  "reserva": false,
+  "candidata": false
+}

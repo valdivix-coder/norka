@@ -1,0 +1,35 @@
+name: R3.2 custodiar regresión offline
+on:
+  push:
+    branches: [r3-2-offline]
+    paths: ['.github/workflows/archivar-r32-offline.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archivar:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Custodiar originales
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest="docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-2/originales"
+          mkdir -p "$dest"
+          for id in 15425588613 15426926176; do
+            test ! -e "$dest/$id.zip"
+            gh api repos/valdivix-coder/norka/actions/artifacts/$id/zip > "$dest/$id.zip"
+          done
+          echo "991d4c6f063df81cc24ab5be8aa038679268da059f12d6060b84fd19b8f0dae5  $dest/15425588613.zip" | sha256sum -c -
+          echo "ce47cc130e1fe5de480064399a0fd44656b088b1c2296c09b3f049e77553a6de  $dest/15426926176.zip" | sha256sum -c -
+          unzip -p "$dest/15426926176.zip" REGRESION-E4-R32.json | sha256sum | grep '^401761afe064ced19057279d1e4587902b0b0d6128ed371924b29fecfa3ff255 '
+          test "$(git hash-object evals/r3-2-offline/compuertas.ts)" = f0209df22de79d9e599d8edd80fc315c1b11897a
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$dest"
+          git commit -m "R3.2: custodiar regresiones originales no elegibles"
+          git push origin HEAD:refs/heads/r3-2-offline
