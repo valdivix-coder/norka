@@ -1,0 +1,16 @@
+{
+  "estado": "propuesta_experimental_no_candidata",
+  "reglasCommit": "10957eb0e0ebff8658f1a3cff55df6e359115a35",
+  "reglasBlob": "f1b1b73360100358cb603310cc806b232de278a3",
+  "calibracion": {
+    "ci": 46510993101,
+    "artefacto": 15423506400,
+    "sha256": "0e77c553cb162c3fa13b2f0415cb87a43f919813eb582f2a60cd6fe198be9efc",
+    "n": 65
+  },
+  "corpusE4": 130,
+  "originalE4Sha256": "9c3c9806956926dee2a05ad4f2f0eebbed2a4f2dfdd09a99d31df7dedecda1e9",
+  "consolidacionSha256": "cff239d3a87d13a8e1c685453b65085227fd9f1cc8fcaef65b3667a84f08bb5d",
+  "reserva": "no consultada",
+  "llamadas": 0
+}

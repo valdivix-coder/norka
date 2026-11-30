@@ -1,0 +1,30 @@
+name: R3 factorial E4 offline
+on:
+  push:
+    branches: [r3-comprobaciones-offline]
+    paths: ['evals/r3-comprobaciones/factorial*','evals/r3-comprobaciones/vitest.factorial.mts','.github/workflows/r3-factorial-offline.yml']
+permissions:
+  contents: read
+jobs:
+  factorial:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/generativo-r2-v3/verificar-e42-original.py docs/inteligencia/referentes-r2/diagnostico-real/e4/originales/15412067536.zip
+      - run: npx vitest run --config evals/r3-comprobaciones/vitest.cal.mts
+      - run: npx vitest run --config evals/r3-comprobaciones/vitest.factorial.mts
+      - run: npx eslint evals/r3-comprobaciones/
+      - run: npx tsc --noEmit -p tsconfig.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-factorial-e4
+          path: /tmp/r3-e4/
+          if-no-files-found: error
