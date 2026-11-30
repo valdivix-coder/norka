@@ -1,0 +1,35 @@
+{
+  "parent": "2fdda11b8d0d49e2ddb8278b51d780508dab490d",
+  "blobs": {
+    "evals/v784-estructural/diagnostico.ts": "b7ff0159481dbe52e27bc401d7691563fc26efca",
+    "evals/v784-estructural/diagnostico.eval.ts": "cf678116d21b9a3005138aa3058d549703bcf867",
+    "evals/vitest.v784-diagnostico.mts": "657a604f9ec12ede86de78f4e3d75e78c43a8152",
+    ".github/workflows/v784-diagnostico-offline.yml": "40828e8cfae139609675df08c821febc6c0a61ef",
+    "evals/v784-estructural/preparar.ts": "a6696017c84d90950816b4846d5203e33b7bb926",
+    "evals/v784-estructural/roles.ts": "867bea8a845f18549ff0c772b3d52f6cafc1b96a",
+    "docs/inteligencia/PROPUESTA-ADJUDICACION-DIAGNOSTICO-V784.md": "a8a448911e0d2a21919091dc390d3bd9f598c7fc",
+    "docs/inteligencia/auditoria-v784-generativa/CONGELACION-ENTREGA.json": "e3da5632b3ba4d7961865fbf0d30664c1094fcc3",
+    "docs/inteligencia/auditoria-v784-generativa/MANIFIESTO.json": "46753d7c921e1a1ad58eb66cd970aa361d69ea0d",
+    "docs/inteligencia/auditoria-v784-generativa/evidencias/cuerpos-futuros.json": "9e3858c4a13cc6d2873ca0f65da15eec2529dad4",
+    "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt": "10e517bc0f9716890be2d216f0f36b91c9b345ea",
+    "docs/inteligencia/auditoria-v784-generativa/BASE-COMPACTA-9777.txt": "4e5b89123524af1e744c49125c5dc0866f1408aa",
+    "evals/v784-estructural/transporte-diagnostico.ts": "6271c8175ff1d1e2e7c5b1103ea22bedfe8bc1d6",
+    "evals/v784-estructural/transporte-diagnostico.eval.ts": "cb13903c85144f378405742c69c4248e45b9dd4c",
+    "evals/vitest.v784-transporte-diagnostico.mts": "a1203ad5defcd91b4df5b62d13e3e4bbe4b0720b"
+  },
+  "autorizacion": "2026-11-29-D52-D55-diagnostico-pareado-48-conteos-100-intentos",
+  "cuota": {
+    "proyecto": "norka",
+    "modelo": "gemini-3.5-flash-lite",
+    "nivel": "Free Tier",
+    "sinFacturacionActiva": true,
+    "claveCoincide": true,
+    "verificadaEn": "2026-11-29T21:08:00-03:00",
+    "restantesDia": 199,
+    "rpmDisponible": 4,
+    "tpmDisponible": 215000,
+    "fuente": "Capturas del propietario 21:08–21:10: Free Tier, 68 solicitudes en 1 día, última hora sin datos; máximos históricos 253/500 RPD, 34.96K/250K TPM; reservar conservadoramente otros 48 conteos aun si no cuentan como inferencia. Margen inferido conservador, no contador instantáneo."
+  },
+  "maxConteos": 48,
+  "maxGeneraciones": 100
+}

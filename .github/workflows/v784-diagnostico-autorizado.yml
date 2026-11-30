@@ -1,0 +1,55 @@
+name: V784 diagnóstico autorizado · conteo y generación condicionada
+on:
+  push:
+    branches: [ia-v784-diagnostico-pareado]
+    paths: ['evals/v784-estructural/autorizacion-diagnostico-20261129.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: norka-evaluacion-sintetica
+  cancel-in-progress: false
+jobs:
+  diagnostico:
+    if: github.ref == 'refs/heads/ia-v784-diagnostico-pareado' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - run: npx vitest run --config evals/vitest.v784-estructural-preparacion.mts
+      - run: npx vitest run --config evals/vitest.v784-diagnostico.mts
+      - run: npx vitest run --config evals/vitest.v784-transporte-diagnostico.mts
+      - uses: actions/download-artifact@v4
+        with:
+          name: v784-estructural-preparacion
+          run-id: '46312898028'
+          github-token: '${{ secrets.GITHUB_TOKEN }}'
+          path: /tmp/conteo-estructural-descarga
+      - name: Recuperar conteo histórico
+        run: |
+          mkdir -p /tmp/conteo-estructural
+          find /tmp/conteo-estructural-descarga -name conteo-v784-estructural.json -exec cp {} /tmp/conteo-estructural/conteo-v784-estructural.json \;
+          test -f /tmp/conteo-estructural/conteo-v784-estructural.json
+      - name: Conteo y diagnóstico exclusivo autorizado
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NORKA_DIAG_AUTH: 2026-11-29-D52-D55-diagnostico-pareado-48-conteos-100-intentos
+        run: npx vitest run --config evals/vitest.v784-diagnostico-autorizado.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v784-diagnostico-real
+          path: |
+            /tmp/conteo-diagnostico-real.json
+            /tmp/diagnostico-generativo-real.json
+            /tmp/auditoria-v784-generativa/ejecucion.json
+          if-no-files-found: warn
+          retention-days: 30
