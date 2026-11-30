@@ -1,5 +1,9 @@
 # Ahora
 
+## 30-nov-2026 · E4.3 — paquete ciego preparado; espera de dos jueces
+
+E4.2 130/130 respuestas y 65 pares, original sellado. CI [46499038248](https://github.com/valdivix-coder/norka/actions/runs/46499038248) verde (3/3 pruebas, tsc/lint/verificación original), commit ce7557e. Paquete de 51 respuestas con revisión pendiente o sin oráculo de título, 102 votos requeridos; SHA256 JSON 34cb566532f25c6e5601a9ae81d7d935a534bfc68cffcce1db3cf60a27f4e4fe, artefacto de jueces 15415558343; clave separada, no entregar. Instrucción e informe en docs/inteligencia/referentes-r2/diagnostico-real/e4/adjudicacion-v3/. Consolidador offline preparado, sin votos reales todavía. No iniciar E4.4 ni E5, no abrir reserva, no proveedor, no cambios protegidos. Formal 4/30, 15%. NO VERIFICADO: adjudicación independiente.
+
 ## 30-nov-2026 · E4.2 — ejecución completa, pendiente E4.3
 
 CI real [46487737239](https://github.com/valdivix-coder/norka/actions/runs/46487737239) success; activación ae04ae8, 94/94 nuevas en orden, 130/130 acumuladas HTTP200, cero reintentos, 65 pares, parada nueva null. 36 originales intactas salvo medición v3. Artefacto original 15412067536 SHA256 9c3c9806956926dee2a05ad4f2f0eebbed2a4f2dfdd09a99d31df7dedecda1e9; verificación 97 huellas y 130 respuestas; custodia Git offline. Estructural 29/64 vs B 35/64 conjunción focal automática; 6 vs 5 alertas, 14 vs 10 señales de pérdida, 39 pares determinados, p=0.7265625. Ambas inelegibles E5. F14 sin alertas en ambas, focal estricto correcto. 51 registros requieren revisión o sin oráculo de título; paquete y dos jueces E4.3 pendientes. Informe en docs/inteligencia/referentes-r2/diagnostico-real/e4/INFORME-E4.2.md. No relanzar, ni E5/reserva/proveedor. Formal 4/30, 15%. NO VERIFICADO: adjudicación, precisión generalizable, cargo/saldo.
