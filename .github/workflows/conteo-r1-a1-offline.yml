@@ -31,6 +31,7 @@ jobs:
       - run: npx vitest run --config evals/vitest.referentes-r1.mts
       - run: npx vitest run --config evals/vitest.referentes-r1-a1.mts
       - run: npx vitest run --config evals/vitest.conteo-r1-a1.mts
+      - run: python3 evals/referentes-r1/verificar-conteo-real.py
 
   recuperar-evidencia:
     runs-on: ubuntu-24.04
