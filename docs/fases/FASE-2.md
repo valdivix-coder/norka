@@ -1,5 +1,12 @@
 # Fase 2 — Captura
 
+## 30-nov-2026 · R1-A1 diagnóstico real detenido en posición 003
+
+3/50 válidas, 3 intentos, 0 reintentos, 1/25 pares completos, 47 pendientes; R1 RR01B omite biblioteca y persona_base incorrecta, null correcto. Parada semántica deliberada, no fallo de transporte. Primera pareja RR01A empate fiel. 2/3 conjunción focal observada, no precisión poblacional. 9395 tokens totales, 0 gasto adicional. Originales, revisiones y [informe](https://github.com/valdivix-coder/norka/blob/diagnostico-r1-a1-real/docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/INFORME-PARCIAL.md) preservados. No activar 004 ni repetir; decisión específica sobre comparador o nueva candidata. 4/30, 15%, F3 0/11. Sin fusión ni examen oficial.
+
+---
+
+
 ## 30-nov-2026 · R1-A1 diagnóstico real autorizado, preparación del transporte
 
 Rama `diagnostico-r1-a1-real` desde 82b085c. Autorización expresa de 50 posiciones/100 intentos, un reintento 503/timeout por posición, Free Tier permanente. Conteos 100/100 y puerta +9,52% verificados; no repetir. Nuevo ejecutor por posición, registro atómico y guardas de continuidad: revisión integral explícita de cada respuesta, sin alertas no resueltas; ningún avance automático. Activación real ausente hasta CI verde. 0 generaciones R1-A1; 4/30, 15%, fase 3 0/11. Sin examen oficial ni fusión. Reversión: abandonar rama, preservar evidencias.
