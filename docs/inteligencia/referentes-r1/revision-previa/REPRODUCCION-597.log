@@ -1,0 +1,77 @@
+arnes 0
+congelacion-v7-8-3 0
+preflight-b-compacta 0
+auditoria-v7-8-3 0
+continuacion-offline 0
+v784-focal 0
+auditoria-v784-generativa 0
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.1 /workspace/scratch/8a06b5ba3fe2/norka
+
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  00:23:56
+   Duration  355ms (tests 34%, transform 33%, import 32%, worker 1%)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.1 /workspace/scratch/8a06b5ba3fe2/norka
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  00:23:56
+   Duration  917ms (tests 79%, import 13%, transform 7%)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.1 /workspace/scratch/8a06b5ba3fe2/norka
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  00:23:58
+   Duration  604ms (tests 69%, import 20%, transform 11%)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.1 /workspace/scratch/8a06b5ba3fe2/norka
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:23:59
+   Duration  309ms (tests 42%, import 30%, transform 27%, worker 1%)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.1 /workspace/scratch/8a06b5ba3fe2/norka
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  00:23:59
+   Duration  2.70s (tests 91%, import 7%, transform 2%)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.1 /workspace/scratch/8a06b5ba3fe2/norka
+
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  00:24:02
+   Duration  386ms (tests 53%, import 23%, transform 23%, worker 1%)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+ RUN  v5.1.1 /workspace/scratch/8a06b5ba3fe2/norka
+
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  00:24:03
+   Duration  640ms (tests 73%, import 16%, transform 10%)
+

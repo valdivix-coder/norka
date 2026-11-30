@@ -1,0 +1,168 @@
+{
+  "fechaChile": "2026-11-30",
+  "naturaleza": "verificación documental y reproducción de pruebas previas, no inferencia",
+  "baseRemota": "1fa9d27e9f703a6b5ef06c4d1d4ff7ea5c35a79f",
+  "clasificaciones": {
+    "fiel_en_alcance_focal": 44,
+    "pierde_referente": 24,
+    "sustituye_objeto": 23,
+    "pierde_especificidad": 1,
+    "ambiguedad_por_adjudicar": 4
+  },
+  "capturas": 24,
+  "titulos": 96,
+  "fuentesCongeladasIntactas": [
+    {
+      "archivo": "docs/inteligencia/referentes-r1/CONTRASTES.json",
+      "sha256": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45"
+    },
+    {
+      "archivo": "docs/inteligencia/referentes-r1/SELLO-CONTRASTES.json",
+      "sha256": "0183fae2ccf32aa062c33b8b60a97e0c4f96a60048140c885c9f4b81cabc450f"
+    },
+    {
+      "archivo": "docs/inteligencia/referentes-r1/REVISION-ETIQUETAS.json",
+      "sha256": "67c8ea8c78ca68382869c81c907d8aeb3197326a3924c13bd4fd3496961e589b"
+    },
+    {
+      "archivo": "docs/inteligencia/referentes-r1/CANDIDATA-R1.txt",
+      "sha256": "4071b4eb17dcbbcd23b0f14536405d18bc9d89e539ebf3fc0244861e63e9ff8c"
+    },
+    {
+      "archivo": "docs/inteligencia/referentes-r1/DIFF-R1.patch",
+      "sha256": "b2e30835efd9b907e47ac269e10e1cb05eec4c399d6c63330bd20ecf40751785"
+    },
+    {
+      "archivo": "docs/inteligencia/referentes-r1/MANIFIESTO-R1.json",
+      "sha256": "0bc48e4eca8f25967d1192845d883888825b1a04d6238761ed3c8e5a2c60513c"
+    },
+    {
+      "archivo": "docs/inteligencia/referentes-r1/MANIFIESTO-CUERPOS.json",
+      "sha256": "f3f34ece0d2a27430d534b6c86dc1b21324323283efdd78b5a7f5b111c571c6a"
+    },
+    {
+      "archivo": "evals/referentes-r1/preparar.ts",
+      "sha256": "eb5c8f2962e5ab18f627da00cd6826de2b382a0c31f7ddb74dc9e01ad13ffcb3"
+    },
+    {
+      "archivo": "evals/referentes-r1/preparacion.eval.ts",
+      "sha256": "97bbb72e0cc873b1adbda8de2ff90df2b283a79a5f55260277c096e4e7fa658f"
+    },
+    {
+      "archivo": "evals/vitest.referentes-r1.mts",
+      "sha256": "caf6484f96c927a5cbed713d4a661324bdbbd51e3e237491f168948ef3c7a732"
+    },
+    {
+      "archivo": ".github/workflows/referentes-r1-offline.yml",
+      "sha256": "82e71583e3dba1336b2078fe2ad05ec89922ecc44f757c9cf73bd34addb41e60"
+    }
+  ],
+  "archivosPreviosModificados": [
+    "docs/AHORA.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/fases/FASE-2.md"
+  ],
+  "arnes": {
+    "exitCode": 0,
+    "tests": 404,
+    "tipos": true,
+    "linter": true
+  },
+  "offline": {
+    "unicas": 597,
+    "nuevasPruebas": 0,
+    "ejecuciones": [
+      {
+        "comando": [
+          "python3",
+          "evals/auditoria-v784-generativa/reproducir.py"
+        ],
+        "exitCode": 0,
+        "segundos": 13.82
+      },
+      {
+        "comando": [
+          "npx",
+          "vitest",
+          "run",
+          "--config",
+          "evals/vitest.v784-estructural-preparacion.mts"
+        ],
+        "exitCode": 0,
+        "segundos": 0.71
+      },
+      {
+        "comando": [
+          "npx",
+          "vitest",
+          "run",
+          "--config",
+          "evals/vitest.v784-diagnostico.mts"
+        ],
+        "exitCode": 0,
+        "segundos": 1.27
+      },
+      {
+        "comando": [
+          "npx",
+          "vitest",
+          "run",
+          "--config",
+          "evals/vitest.v784-transporte-diagnostico.mts"
+        ],
+        "exitCode": 0,
+        "segundos": 0.94
+      },
+      {
+        "comando": [
+          "npx",
+          "vitest",
+          "run",
+          "--config",
+          "evals/vitest.adjudicacion-ag01a.mts"
+        ],
+        "exitCode": 0,
+        "segundos": 0.64
+      },
+      {
+        "comando": [
+          "npx",
+          "vitest",
+          "run",
+          "--config",
+          "evals/vitest.continuacion-ag01a.mts"
+        ],
+        "exitCode": 0,
+        "segundos": 3.05
+      },
+      {
+        "comando": [
+          "npx",
+          "vitest",
+          "run",
+          "--config",
+          "evals/vitest.resultado-continuacion-ag01a.mts"
+        ],
+        "exitCode": 0,
+        "segundos": 0.81
+      },
+      {
+        "comando": [
+          "npx",
+          "vitest",
+          "run",
+          "--config",
+          "evals/vitest.referentes-r1.mts"
+        ],
+        "exitCode": 0,
+        "segundos": 1.0
+      }
+    ]
+  },
+  "independiente": false,
+  "nuevosCountTokens": 0,
+  "nuevasGeneraciones": 0,
+  "etiquetasAplicadas": false,
+  "avancePonderado": 15,
+  "hitosAceptados": "4/30"
+}
