@@ -1,5 +1,12 @@
 # Fase 2 — Captura
 
+## 30-nov-2026 · preparación R1-A1 autorizada (offline, no habilita proveedor)
+
+Rama `preparacion-r1-a1-offline`, desde dictamen sellado `ffccb1c86ef76e2313b955c1e8f9ad29e39f1d1a`. El propietario autorizó adoptar recomendaciones justificadas. Nuevo oráculo focal en `docs/inteligencia/referentes-r1/preparacion-a1/ORACULO-R1-A1.json`, evaluador y pruebas separados. Se conservan 24 capturas, candidata y cuerpos históricos; las 96 etiquetas quedan en revisión versionada, no se sobrescriben. Parada conservadora ante toda respuesta sin inspección integral de capas; no existe todavía runner autorizado. CI y comprobación final de hashes pendientes, no se acredita nuevo hito. 0 countTokens/Gemini, 4/30 hitos, 15%, fase 3 0/11. Sin producción ni fusión. Reversión: abandonar rama. Siguiente: verificar CI, completar inspección de capas y congelación, solicitar permiso específico de conteo y cuota vigente.
+
+---
+
+
 ## 30-nov-2026 (Chile) · revisión previa R1: tres puntos de adjudicación
 
 Tarea 2.6-R1-R, rama `revision-etiquetas-referentes-r1`, base remota `1fa9d27`. [Informe](/docs/inteligencia/referentes-r1/revision-previa/INFORME.md), [96 clasificaciones](/docs/inteligencia/referentes-r1/revision-previa/REVISION-96-TITULOS.json), [encargo para revisor distinto](/docs/inteligencia/referentes-r1/revision-previa/ENCARGO-ADJUDICACION.md). Revisión informada del contexto ejecutor, no externa/independiente/ciega. 24 capturas y 96 títulos revisados normativamente: 44 positivos compatibles, 4 ambiguos de pasaporte, 48 negativos con una reclasificación propuesta. RR11A base nombrada/referida por posesión por adjudicar. Originales, overlays, candidata, cuerpos y evaluadores intactos; ninguna propuesta aplicada.

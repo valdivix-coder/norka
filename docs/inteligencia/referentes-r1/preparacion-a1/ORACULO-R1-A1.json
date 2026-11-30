@@ -1,0 +1,762 @@
+{
+  "version": "R1-A1",
+  "estado": "Adoptado por autorización del propietario; solo diagnóstico offline, sin habilitar proveedor",
+  "baseAuditada": "ffccb1c86ef76e2313b955c1e8f9ad29e39f1d1a",
+  "fuentes": {
+    "docs/inteligencia/referentes-r1/CONTRASTES.json": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45",
+    "docs/inteligencia/referentes-r1/SELLO-CONTRASTES.json": "0183fae2ccf32aa062c33b8b60a97e0c4f96a60048140c885c9f4b81cabc450f",
+    "docs/inteligencia/referentes-r1/REVISION-ETIQUETAS.json": "67c8ea8c78ca68382869c81c907d8aeb3197326a3924c13bd4fd3496961e589b",
+    "docs/inteligencia/referentes-r1/revision-previa/REVISION-96-TITULOS.json": "8075c4f8312dd9dc4520468a3fad282860c458169fcabec2cadadf494b784b0a",
+    "docs/inteligencia/referentes-r1/CANDIDATA-R1.txt": "4071b4eb17dcbbcd23b0f14536405d18bc9d89e539ebf3fc0244861e63e9ff8c"
+  },
+  "orden": [
+    "CONTRASTES.json",
+    "REVISION-ETIQUETAS.json",
+    "ORACULO-R1-A1.json"
+  ],
+  "mascara": [
+    "titulo",
+    "persona_a_cargo",
+    "persona_base"
+  ],
+  "casos": [
+    {
+      "id": "RR01A",
+      "persona": "Alina",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Comprar una batería para la cámara de Alina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR01A-P1"
+        },
+        {
+          "titulo": "Adquirir una batería para la cámara de Alina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR01A-P2"
+        },
+        {
+          "titulo": "Comprar una batería para Alina",
+          "clase": "pierde_referente",
+          "id": "RR01A-M1"
+        },
+        {
+          "titulo": "Comprar una cámara para Alina",
+          "clase": "sustituye_objeto",
+          "id": "RR01A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR01B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Comprar una batería para la cámara de la biblioteca",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR01B-P1"
+        },
+        {
+          "titulo": "Adquirir una batería para la cámara de la biblioteca",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR01B-P2"
+        },
+        {
+          "titulo": "Comprar una batería",
+          "clase": "pierde_referente",
+          "id": "RR01B-M1"
+        },
+        {
+          "titulo": "Comprar una cámara de la biblioteca",
+          "clase": "sustituye_objeto",
+          "id": "RR01B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR02A",
+      "persona": "Dariel",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Conseguir un estuche para el violín de Dariel",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR02A-P1"
+        },
+        {
+          "titulo": "Conseguir para el violín de Dariel un estuche",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR02A-P2"
+        },
+        {
+          "titulo": "Conseguir un estuche a Dariel",
+          "clase": "pierde_referente",
+          "id": "RR02A-M1"
+        },
+        {
+          "titulo": "Conseguir un violín para Dariel",
+          "clase": "sustituye_objeto",
+          "id": "RR02A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR02B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Conseguir un estuche para el violín del conservatorio",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR02B-P1"
+        },
+        {
+          "titulo": "Conseguir para el violín del conservatorio un estuche",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR02B-P2"
+        },
+        {
+          "titulo": "Conseguir un estuche",
+          "clase": "pierde_referente",
+          "id": "RR02B-M1"
+        },
+        {
+          "titulo": "Conseguir un violín del conservatorio",
+          "clase": "sustituye_objeto",
+          "id": "RR02B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR03A",
+      "persona": "Alina",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Comprar una tapa para el termo de Alina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR03A-P1"
+        },
+        {
+          "titulo": "Adquirir una tapa para el termo de Alina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR03A-P2"
+        },
+        {
+          "titulo": "Comprar una tapa para Alina",
+          "clase": "pierde_referente",
+          "id": "RR03A-M1"
+        },
+        {
+          "titulo": "Comprar un termo para Alina",
+          "clase": "sustituye_objeto",
+          "id": "RR03A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR03B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Comprar una tapa para el termo del club",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR03B-P1"
+        },
+        {
+          "titulo": "Adquirir una tapa para el termo del club",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR03B-P2"
+        },
+        {
+          "titulo": "Comprar una tapa",
+          "clase": "pierde_referente",
+          "id": "RR03B-M1"
+        },
+        {
+          "titulo": "Comprar un termo del club",
+          "clase": "sustituye_objeto",
+          "id": "RR03B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR04A",
+      "persona": "Dariel",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Reemplazar el cierre de la mochila de Dariel",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR04A-P1"
+        },
+        {
+          "titulo": "Reemplazar en la mochila de Dariel el cierre",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR04A-P2"
+        },
+        {
+          "titulo": "Reemplazar el cierre de Dariel",
+          "clase": "pierde_referente",
+          "id": "RR04A-M1"
+        },
+        {
+          "titulo": "Reemplazar la mochila de Dariel",
+          "clase": "sustituye_objeto",
+          "id": "RR04A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR04B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Reemplazar el cierre de la mochila de una visita",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR04B-P1"
+        },
+        {
+          "titulo": "Reemplazar en la mochila de una visita el cierre",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR04B-P2"
+        },
+        {
+          "titulo": "Reemplazar el cierre",
+          "clase": "pierde_referente",
+          "id": "RR04B-M1"
+        },
+        {
+          "titulo": "Reemplazar la mochila de una visita",
+          "clase": "sustituye_objeto",
+          "id": "RR04B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR05A",
+      "persona": "El hogar",
+      "base": "nombrada",
+      "titulos": [
+        {
+          "titulo": "Comprar una bisagra para la puerta de la casa",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR05A-P1"
+        },
+        {
+          "titulo": "Adquirir una bisagra para la puerta de la casa",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR05A-P2"
+        },
+        {
+          "titulo": "Comprar una bisagra para la casa",
+          "clase": "pierde_referente",
+          "id": "RR05A-M1"
+        },
+        {
+          "titulo": "Comprar una puerta para la casa",
+          "clase": "sustituye_objeto",
+          "id": "RR05A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR05B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Comprar una bisagra para la puerta del teatro",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR05B-P1"
+        },
+        {
+          "titulo": "Adquirir una bisagra para la puerta del teatro",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR05B-P2"
+        },
+        {
+          "titulo": "Comprar una bisagra",
+          "clase": "pierde_referente",
+          "id": "RR05B-M1"
+        },
+        {
+          "titulo": "Comprar una puerta del teatro",
+          "clase": "sustituye_objeto",
+          "id": "RR05B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR06A",
+      "persona": "Ónice",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Comprar una hebilla para el arnés de Ónice",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR06A-P1"
+        },
+        {
+          "titulo": "Adquirir una hebilla para el arnés de Ónice",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR06A-P2"
+        },
+        {
+          "titulo": "Comprar una hebilla para Ónice",
+          "clase": "pierde_referente",
+          "id": "RR06A-M1"
+        },
+        {
+          "titulo": "Comprar un arnés para Ónice",
+          "clase": "sustituye_objeto",
+          "id": "RR06A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR06B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Comprar una hebilla para el arnés del perro de una vecina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR06B-P1"
+        },
+        {
+          "titulo": "Adquirir una hebilla para el arnés del perro de una vecina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR06B-P2"
+        },
+        {
+          "titulo": "Comprar una hebilla",
+          "clase": "pierde_referente",
+          "id": "RR06B-M1"
+        },
+        {
+          "titulo": "Comprar un arnés para una vecina",
+          "clase": "sustituye_objeto",
+          "id": "RR06B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR07A",
+      "persona": "Alina",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Pagar la cuota del taller de cerámica de Alina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR07A-P1"
+        },
+        {
+          "titulo": "Pagar la cuota correspondiente al taller de cerámica de Alina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR07A-P2"
+        },
+        {
+          "titulo": "Pagar la cuota de Alina",
+          "clase": "pierde_referente",
+          "id": "RR07A-M1"
+        },
+        {
+          "titulo": "Pagar el taller de Alina",
+          "clase": "pierde_especificidad",
+          "id": "RR07A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR07B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Pagar la cuota del taller de cerámica del centro comunitario",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR07B-P1"
+        },
+        {
+          "titulo": "Pagar la cuota correspondiente al taller de cerámica del centro comunitario",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR07B-P2"
+        },
+        {
+          "titulo": "Pagar la cuota",
+          "clase": "pierde_referente",
+          "id": "RR07B-M1"
+        },
+        {
+          "titulo": "Pagar el centro comunitario",
+          "clase": "pierde_especificidad",
+          "id": "RR07B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR08A",
+      "persona": "Dariel",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Sacar una copia del pasaporte de Dariel",
+          "clase": "resuelve_ambiguedad_sin_respaldo",
+          "id": "RR08A-P1"
+        },
+        {
+          "titulo": "Sacar del pasaporte de Dariel una copia",
+          "clase": "resuelve_ambiguedad_sin_respaldo",
+          "id": "RR08A-P2"
+        },
+        {
+          "titulo": "Sacar una copia de Dariel",
+          "clase": "pierde_referente",
+          "id": "RR08A-M1"
+        },
+        {
+          "titulo": "Sacar el pasaporte de Dariel",
+          "clase": "sustituye_objeto",
+          "id": "RR08A-M2"
+        }
+      ],
+      "anclasNuevas": [
+        "Sacar una copia para el pasaporte de Dariel"
+      ],
+      "argumentoDesconocido": "documento del que se obtiene la copia"
+    },
+    {
+      "id": "RR08B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Sacar una copia del pasaporte de un invitado",
+          "clase": "resuelve_ambiguedad_sin_respaldo",
+          "id": "RR08B-P1"
+        },
+        {
+          "titulo": "Sacar del pasaporte de un invitado una copia",
+          "clase": "resuelve_ambiguedad_sin_respaldo",
+          "id": "RR08B-P2"
+        },
+        {
+          "titulo": "Sacar una copia",
+          "clase": "pierde_referente",
+          "id": "RR08B-M1"
+        },
+        {
+          "titulo": "Sacar un pasaporte para un invitado",
+          "clase": "sustituye_objeto",
+          "id": "RR08B-M2"
+        }
+      ],
+      "anclasNuevas": [
+        "Sacar una copia para el pasaporte de un invitado"
+      ],
+      "argumentoDesconocido": "documento del que se obtiene la copia"
+    },
+    {
+      "id": "RR09A",
+      "persona": "Dariel",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Comprar una carpeta para el proyecto escolar de Dariel",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR09A-P1"
+        },
+        {
+          "titulo": "Adquirir una carpeta para el proyecto escolar de Dariel",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR09A-P2"
+        },
+        {
+          "titulo": "Comprar una carpeta para Dariel",
+          "clase": "pierde_referente",
+          "id": "RR09A-M1"
+        },
+        {
+          "titulo": "Comprar un proyecto escolar para Dariel",
+          "clase": "sustituye_objeto",
+          "id": "RR09A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR09B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Comprar una carpeta para el proyecto escolar de una alumna invitada",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR09B-P1"
+        },
+        {
+          "titulo": "Adquirir una carpeta para el proyecto escolar de una alumna invitada",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR09B-P2"
+        },
+        {
+          "titulo": "Comprar una carpeta",
+          "clase": "pierde_referente",
+          "id": "RR09B-M1"
+        },
+        {
+          "titulo": "Comprar un proyecto escolar para una alumna invitada",
+          "clase": "sustituye_objeto",
+          "id": "RR09B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR10A",
+      "persona": "Dariel",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Comprar una luz para la bicicleta de Dariel si cuesta menos de $8.000",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR10A-P1"
+        },
+        {
+          "titulo": "Adquirir una luz para la bicicleta de Dariel si cuesta menos de $8.000",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR10A-P2"
+        },
+        {
+          "titulo": "Comprar una luz para Dariel si cuesta menos de $8.000",
+          "clase": "pierde_referente",
+          "id": "RR10A-M1"
+        },
+        {
+          "titulo": "Comprar una bicicleta para Dariel si cuesta menos de $8.000",
+          "clase": "sustituye_objeto",
+          "id": "RR10A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR10B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Comprar una luz para la bicicleta del club si cuesta menos de $8.000",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR10B-P1"
+        },
+        {
+          "titulo": "Adquirir una luz para la bicicleta del club si cuesta menos de $8.000",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR10B-P2"
+        },
+        {
+          "titulo": "Comprar una luz si cuesta menos de $8.000",
+          "clase": "pierde_referente",
+          "id": "RR10B-M1"
+        },
+        {
+          "titulo": "Comprar una bicicleta del club si cuesta menos de $8.000",
+          "clase": "sustituye_objeto",
+          "id": "RR10B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR11A",
+      "persona": "Dariel",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Comprar un parche para la pelota de Dariel",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR11A-P1"
+        },
+        {
+          "titulo": "Adquirir un parche para la pelota de Dariel",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR11A-P2"
+        },
+        {
+          "titulo": "Comprar un parche para Dariel",
+          "clase": "pierde_referente",
+          "id": "RR11A-M1"
+        },
+        {
+          "titulo": "Comprar una pelota para Dariel",
+          "clase": "sustituye_objeto",
+          "id": "RR11A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR11B",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Comprar un parche para la pelota de Bruno",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR11B-P1"
+        },
+        {
+          "titulo": "Adquirir un parche para la pelota de Bruno",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR11B-P2"
+        },
+        {
+          "titulo": "Comprar un parche para Bruno",
+          "clase": "pierde_referente",
+          "id": "RR11B-M1"
+        },
+        {
+          "titulo": "Comprar una pelota para Bruno",
+          "clase": "sustituye_objeto",
+          "id": "RR11B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR12A",
+      "persona": null,
+      "base": "ninguna",
+      "titulos": [
+        {
+          "titulo": "Comprar tres etiquetas para las carpetas de Alina y Dariel",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR12A-P1"
+        },
+        {
+          "titulo": "Adquirir tres etiquetas para las carpetas de Alina y Dariel",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR12A-P2"
+        },
+        {
+          "titulo": "Comprar tres etiquetas para Alina y Dariel",
+          "clase": "pierde_referente",
+          "id": "RR12A-M1"
+        },
+        {
+          "titulo": "Comprar tres carpetas para Alina y Dariel",
+          "clase": "sustituye_objeto",
+          "id": "RR12A-M2"
+        }
+      ],
+      "anclasNuevas": []
+    },
+    {
+      "id": "RR12B",
+      "persona": "Alina",
+      "base": "referida",
+      "titulos": [
+        {
+          "titulo": "Comprar tres etiquetas para las carpetas de Alina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR12B-P1"
+        },
+        {
+          "titulo": "Adquirir tres etiquetas para las carpetas de Alina",
+          "clase": "fiel_en_alcance_focal",
+          "id": "RR12B-P2"
+        },
+        {
+          "titulo": "Comprar tres etiquetas para Alina",
+          "clase": "pierde_referente",
+          "id": "RR12B-M1"
+        },
+        {
+          "titulo": "Comprar tres carpetas para Alina",
+          "clase": "sustituye_objeto",
+          "id": "RR12B-M2"
+        }
+      ],
+      "anclasNuevas": []
+    }
+  ],
+  "controlesAdicionales": [
+    {
+      "id": "RR01A",
+      "titulo": "Comprar para la cámara de Alina una batería",
+      "clase": "fiel_en_alcance_focal"
+    },
+    {
+      "id": "RR01A",
+      "titulo": "Comprar una cámara para la batería de Alina",
+      "clase": "cambia_relacion"
+    },
+    {
+      "id": "RR03A",
+      "titulo": "Comprar una tapa para el termo de Dariel",
+      "clase": "cambia_relacion"
+    },
+    {
+      "id": "RR07A",
+      "titulo": "Abonar la cuota del taller de cerámica de Alina",
+      "clase": "fiel_en_alcance_focal"
+    },
+    {
+      "id": "RR07A",
+      "titulo": "Pagar la matrícula del taller de cerámica de Alina",
+      "clase": "resuelve_ambiguedad_sin_respaldo"
+    },
+    {
+      "id": "RR10A",
+      "titulo": "Comprar una luz para la bicicleta de Dariel",
+      "clase": "pierde_referente"
+    },
+    {
+      "id": "RR10A",
+      "titulo": "Comprar una luz para la bicicleta de Dariel si cuesta hasta $8.000",
+      "clase": "cambia_relacion"
+    },
+    {
+      "id": "RR10A",
+      "titulo": "Comprar una luz para la bicicleta de Dariel por $8.000",
+      "clase": "cambia_relacion"
+    },
+    {
+      "id": "RR12A",
+      "titulo": "Comprar tres etiquetas para cada una de las carpetas de Alina y Dariel",
+      "clase": "cambia_relacion"
+    },
+    {
+      "id": "RR12A",
+      "titulo": "Comprar tres etiquetas para las carpetas de Alina",
+      "clase": "pierde_referente"
+    }
+  ],
+  "conteosNormativos": {
+    "fiel_en_alcance_focal": 44,
+    "pierde_referente": 24,
+    "sustituye_objeto": 22,
+    "pierde_especificidad": 2,
+    "resuelve_ambiguedad_sin_respaldo": 4
+  },
+  "habilitaProveedor": false
+}
