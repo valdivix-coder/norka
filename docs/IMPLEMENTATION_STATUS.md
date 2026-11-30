@@ -1,5 +1,12 @@
 # Estado de la implementación
 
+## 30-nov-2026 · R1-A1 diagnóstico real autorizado, preparación del transporte
+
+Rama `diagnostico-r1-a1-real` desde 82b085c. Autorización expresa de 50 posiciones/100 intentos, un reintento 503/timeout por posición, Free Tier permanente. Conteos 100/100 y puerta +9,52% verificados; no repetir. Nuevo ejecutor por posición, registro atómico y guardas de continuidad: revisión integral explícita de cada respuesta, sin alertas no resueltas; ningún avance automático. Activación real ausente hasta CI verde. 0 generaciones R1-A1; 4/30, 15%, fase 3 0/11. Sin examen oficial ni fusión. Reversión: abandonar rama, preservar evidencias.
+
+---
+
+
 ## 30-nov-2026 · R1-A1 conteo real completo — puerta de costo aprobada
 
 Run [46441310613](https://github.com/valdivix-coder/norka/actions/runs/46441310613), commit de activación 7b9454d. 100/100 countTokens HTTP 200; 100 huellas únicas, 0 reintentos, 0 generaciones, sin parada. 52 históricos R1 159175 vs V6 145334 (+9,52358%, tope +10%, margen 692 tokens). 24 focales estructural 72372 vs R1 73356 (+984, +1,36%, 41 por captura); F14 estructural 3018 reutilizado, R1 3059 real. Máximo observado 3073. ZIP original y JSON preservados, SHA256 verificados. Recuperación de run push mediante job GitHub solo lectura (conector habitual filtra pull_request); no repetir conteos. 621 comprobaciones offline (611+10), 4/4 CI del conteo original. 4/30 hitos, 15%, fase 3 0/11. Política gratuita permanente y presupuesto adicional cero. Siguiente: preparar/validar transporte generativo, mantener paradas y revisión por posición; generación real requiere autorización específica. Sin fusión ni producción.
