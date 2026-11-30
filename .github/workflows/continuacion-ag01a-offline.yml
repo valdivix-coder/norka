@@ -1,5 +1,7 @@
 name: Continuación AG01A · comprobaciones sin proveedor
 on:
+  pull_request:
+    paths: ['evals/v784-estructural/*continuacion-ag01a*','evals/vitest.continuacion-ag01a*','.github/workflows/continuacion-ag01a-offline.yml']
   push:
     branches: [continuacion-ag01a-v784]
     paths: ['evals/v784-estructural/*continuacion-ag01a*','evals/vitest.continuacion-ag01a*','.github/workflows/continuacion-ag01a-offline.yml']

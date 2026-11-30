@@ -6,7 +6,7 @@
     "evals/v784-estructural/ejecutar-continuacion-ag01a.eval.ts": "d4f77b1664efcc6c76f8529d2834f2bb0d46a93bb4ebb5dfe391d887b75e2d31",
     "evals/vitest.continuacion-ag01a.mts": "1a41079868dfe25c550c1ae10c5e634ddb32def9a44e26749423f41b176eb1da",
     "evals/vitest.continuacion-ag01a-real.mts": "3be7b097bbf73c4d049a0bcdae3807038f8a4eebd61bb90bff6c2be1701bc5c3",
-    ".github/workflows/continuacion-ag01a-offline.yml": "f1819350eb8a96bc0dcd3b2d540614e8f03eb99226be572317f7722083089ec4",
+    ".github/workflows/continuacion-ag01a-offline.yml": "9bd06ba4ac0edba7f717776caf943cd1c0a72e48183f590e7668a41a2ec1d00e",
     ".github/workflows/continuacion-ag01a-real.yml": "edcac44594d9f503d8500397e56ac8fe919e69b2690d0663c6bbab2eb678cfbd",
     "evals/v784-estructural/diagnostico.ts": "0fee54c58442bc23e1c33327e29088f00e77fe6673f8f9267656e3fde975dbdd",
     "evals/v784-estructural/roles.ts": "7b59208ba5f08b78873317e19564db95b477b3224abd931fdb94a2a6fe38dfc0",
