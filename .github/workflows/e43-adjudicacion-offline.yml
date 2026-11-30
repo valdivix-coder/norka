@@ -1,0 +1,34 @@
+name: E4.3 adjudicación ciega offline
+on:
+  push:
+    branches: [diagnostico-r2-real]
+    paths: ['evals/generativo-r2-v3/adjudicacion/**','.github/workflows/e43-adjudicacion-offline.yml']
+permissions:
+  contents: read
+jobs:
+  paquete:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/generativo-r2-v3/verificar-e42-original.py docs/inteligencia/referentes-r2/diagnostico-real/e4/originales/15412067536.zip
+      - run: npx vitest run --config evals/generativo-r2-v3/adjudicacion/vitest.mts
+      - run: npx eslint evals/generativo-r2-v3/adjudicacion/
+      - run: npx tsc --noEmit -p tsconfig.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e43-paquete-ciego-jueces
+          path: /tmp/e43/jueces/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: e43-clave-privada-no-entregar
+          path: /tmp/e43/privado/
+          if-no-files-found: error
+          retention-days: 90
