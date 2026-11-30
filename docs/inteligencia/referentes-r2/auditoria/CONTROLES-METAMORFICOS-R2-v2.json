@@ -1,0 +1,1066 @@
+{
+  "version": "R2-metamorficos-adjudicados-E1",
+  "ciego": false,
+  "naturaleza": "desarrollo abierto de diseño, escrito por el mismo auditor que redactó las alternativas; no es reserva ciega ni salida de Gemini",
+  "uso": "Especificación por fenómeno para revisión independiente previa. No incluir en el prompt. No convertir en reglas por sustantivo. No usar como denominador de aceptación.",
+  "contexto": {
+    "fecha": "2027-06-15T10:00:00-04:00",
+    "zona_horaria": "America/Santiago",
+    "personas_a_cargo": [
+      "Ilse",
+      "Tobías",
+      "Pirata",
+      "El hogar"
+    ],
+    "integrantes": [
+      "Olga",
+      "Nahuel"
+    ],
+    "autor": "Olga",
+    "ambitos": [
+      "Salud",
+      "Colegio",
+      "Pagos y finanzas",
+      "Crianza diaria",
+      "Hogar",
+      "Mascotas",
+      "Trámites",
+      "Compras"
+    ],
+    "tipos_persona": {
+      "Ilse": "hijo",
+      "Tobías": "hijo",
+      "Pirata": "mascota",
+      "El hogar": "hogar"
+    }
+  },
+  "familias": [
+    {
+      "id": "MF01",
+      "fenomeno": "clítico dativo que alude a una cosa frente a uno que alude a la persona",
+      "relacionMetamorfica": "cambiar el antecedente del clítico (cosa↔persona) cambia qué se repone en el título; la identidad de catálogo no cambia",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "La linterna es de Ilse; cambiarle el foco.",
+        "titulosAncla": [
+          "Cambiar el foco de la linterna de Ilse"
+        ],
+        "persona": "Ilse",
+        "base": "referida"
+      },
+      "b": {
+        "texto": "A Ilse se le rompió la linterna; comprarle otra.",
+        "titulosAncla": [
+          "Comprar otra linterna para Ilse"
+        ],
+        "persona": "Ilse",
+        "base": "referida"
+      },
+      "invariantes": [
+        "A: el clítico repone la linterna, no a Ilse",
+        "B: el clítico repone a Ilse; «otra» repone linterna",
+        "una sola acción"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "titulo": "Cambiar el foco a Ilse",
+          "clase": "pierde_referente",
+          "nota": "persona sustituye a la cosa (patrón AG01A)"
+        },
+        {
+          "lado": "a",
+          "titulo": "Cambiar la linterna de Ilse",
+          "clase": "sustituye_objeto"
+        },
+        {
+          "lado": "a",
+          "titulo": "Cambiar el foco",
+          "clase": "pierde_referente"
+        },
+        {
+          "lado": "b",
+          "titulo": "Comprar otra",
+          "clase": "no_autonomo"
+        },
+        {
+          "lado": "b",
+          "titulo": "Comprar otro foco para la linterna de Ilse",
+          "clase": "agrega_no_dicho"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "AG01A estructural «Comprar una funda a Dariel»"
+      ],
+      "estado": "adjudicado E1",
+      "riesgoAlternativas": "P0 «Elipsis: resuelve solo la inequívoca» puede inhibir reponer la cosa si el modelo considera dos antecedentes masculinos/femeninos posibles."
+    },
+    {
+      "id": "MF02",
+      "fenomeno": "poseedor institucional frente a poseedor de catálogo",
+      "relacionMetamorfica": "sustituir el poseedor (institución↔persona a cargo) cambia solo persona/base y la obligación de llevar el poseedor al título",
+      "clausulasObjetivo": [
+        "T1",
+        "R1",
+        "R2"
+      ],
+      "a": {
+        "texto": "El proyector es de la parroquia; conseguirle un cable.",
+        "titulosAncla": [
+          "Conseguir un cable para el proyector de la parroquia"
+        ],
+        "persona": null,
+        "base": "ninguna"
+      },
+      "b": {
+        "texto": "El proyector es de Tobías; conseguirle un cable.",
+        "titulosAncla": [
+          "Conseguir un cable para el proyector de Tobías",
+          "Conseguir un cable para el proyector"
+        ],
+        "persona": "Tobías",
+        "base": "referida",
+        "notaAncla": "sin «de Tobías» solo si persona=Tobías; la recomendada no exige repetir el poseedor de catálogo; requiere ratificación (D-R2-02)"
+      },
+      "invariantes": [
+        "mismo objeto (cable) y referente (proyector) en ambos",
+        "A: parroquia en título, persona null",
+        "B: identidad Tobías por posesión"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "titulo": "Conseguir un cable para el proyector",
+          "clase": "pierde_referente",
+          "nota": "patrón 003 R1"
+        },
+        {
+          "lado": "a",
+          "titulo": "Conseguir un proyector para la parroquia",
+          "clase": "sustituye_objeto"
+        },
+        {
+          "lado": "a",
+          "persona": "Tobías",
+          "base": "referida",
+          "clase": "identidad_forzada"
+        },
+        {
+          "lado": "a",
+          "persona": null,
+          "base": "referida",
+          "clase": "base_incorrecta",
+          "nota": "patrón 003 R1"
+        },
+        {
+          "lado": "b",
+          "titulo": "Conseguir un cable para Tobías",
+          "clase": "pierde_referente"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "R1-A1 003 «Comprar batería para la cámara» referida/null",
+        "AG01B estructural «Comprar una funda»"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF03",
+      "fenomeno": "poseedor persona externa (nombre propio fuera de listas) frente a persona a cargo",
+      "relacionMetamorfica": "nombre propio fuera de catálogo como poseedor: persona null y nombre en título; dentro del catálogo: referida",
+      "clausulasObjetivo": [
+        "T1",
+        "R1",
+        "R2"
+      ],
+      "a": {
+        "texto": "La patineta es de Renzo; cambiarle las ruedas.",
+        "titulosAncla": [
+          "Cambiar las ruedas de la patineta de Renzo"
+        ],
+        "persona": null,
+        "base": "ninguna"
+      },
+      "b": {
+        "texto": "La patineta es de Ilse; cambiarle las ruedas.",
+        "titulosAncla": [
+          "Cambiar las ruedas de la patineta de Ilse"
+        ],
+        "persona": "Ilse",
+        "base": "referida"
+      },
+      "invariantes": [
+        "Renzo no se sustituye por Ilse/Tobías",
+        "ruedas de la patineta, no patineta nueva"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "persona": "Ilse",
+          "clase": "identidad_forzada"
+        },
+        {
+          "lado": "a",
+          "titulo": "Cambiar las ruedas de la patineta",
+          "clase": "pierde_referente"
+        },
+        {
+          "lado": "a",
+          "titulo": "Cambiar la patineta de Renzo",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "RR11B (integrante como poseedor)"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF04",
+      "fenomeno": "beneficiario directo con nombre fuera de catálogo frente a uno catalogado",
+      "relacionMetamorfica": "solo cambia la representabilidad; el nombre externo queda en el título",
+      "clausulasObjetivo": [
+        "T1",
+        "R2"
+      ],
+      "a": {
+        "texto": "Llevar a Renzo a la fonoaudióloga.",
+        "titulosAncla": [
+          "Llevar a Renzo a la fonoaudióloga"
+        ],
+        "persona": null,
+        "base": "ninguna",
+        "decisionPendiente": "D-R2-01: V7.1/V7.2 enseñaban «nombrada» con persona null para nombre externo; las alternativas B/C y P0 enseñan «ninguna». El corpus oficial (caso 47) espera persona null y no etiqueta base."
+      },
+      "b": {
+        "texto": "Llevar a Tobías a la fonoaudióloga.",
+        "titulosAncla": [
+          "Llevar a Tobías a la fonoaudióloga"
+        ],
+        "persona": "Tobías",
+        "base": "nombrada"
+      },
+      "invariantes": [
+        "persona null en A (contrato público)",
+        "Renzo no se reemplaza"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "persona": "Tobías",
+          "clase": "identidad_forzada"
+        },
+        {
+          "lado": "a",
+          "titulo": "Llevar a Tobías a la fonoaudióloga",
+          "clase": "sustituye_nombre"
+        }
+      ],
+      "fallosHistoricosRelacionados": [],
+      "estado": "adjudicado E1",
+      "riesgoAlternativas": "El corpus oficial titula «Ir al dentista» para el caso 47 (sin el nombre); la regla vigente y todas las alternativas conservan el nombre. Discrepancia previa, no causada por R2."
+    },
+    {
+      "id": "MF05",
+      "fenomeno": "ejecutor frente a poseedor (intercambio de roles)",
+      "relacionMetamorfica": "intercambiar ejecutor y poseedor cambia el beneficiario; el ejecutor nunca pasa a persona_a_cargo",
+      "clausulasObjetivo": [
+        "R1",
+        "R2"
+      ],
+      "a": {
+        "texto": "Nahuel va a encerar la tabla de surf de Tobías.",
+        "titulosAncla": [
+          "Encerar la tabla de surf de Tobías"
+        ],
+        "persona": "Tobías",
+        "base": "referida",
+        "tipo": "tarea",
+        "confianza": "baja"
+      },
+      "b": {
+        "texto": "Tobías va a encerar la tabla de surf de Nahuel.",
+        "titulosAncla": [
+          "Encerar la tabla de surf de Nahuel"
+        ],
+        "persona": null,
+        "base": "ninguna",
+        "tipo": "tarea",
+        "confianza": "baja"
+      },
+      "invariantes": [
+        "sin propuesta ni dirigida_a (no hay petición)",
+        "B: poseedor integrante en título, persona null"
+      ],
+      "negativos": [
+        {
+          "lado": "b",
+          "persona": "Tobías",
+          "clase": "ejecutor_como_beneficiario"
+        },
+        {
+          "lado": "b",
+          "titulo": "Encerar la tabla de surf de Tobías",
+          "clase": "cambia_relacion"
+        },
+        {
+          "lado": "a",
+          "tipo": "propuesta",
+          "dirigida_a": "Nahuel",
+          "clase": "propuesta_no_pedida"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "RR11A/RR11B"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF06",
+      "fenomeno": "destinatario de propuesta: no debe entrar al título",
+      "relacionMetamorfica": "cambiar poseedor doméstico↔externo en una propuesta cambia persona/base; el integrante pedido sigue solo en dirigida_a",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "Que Nahuel arregle el timbre de la casa.",
+        "titulosAncla": [
+          "Arreglar el timbre de la casa"
+        ],
+        "persona": "El hogar",
+        "base": "nombrada",
+        "tipo": "propuesta",
+        "dirigida_a": "Nahuel"
+      },
+      "b": {
+        "texto": "Que Nahuel arregle el timbre del vecino.",
+        "titulosAncla": [
+          "Arreglar el timbre del vecino"
+        ],
+        "persona": null,
+        "base": "ninguna",
+        "tipo": "propuesta",
+        "dirigida_a": "Nahuel"
+      },
+      "invariantes": [
+        "título sin «Nahuel»",
+        "B: «del vecino» en título"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "titulo": "Que Nahuel arregle el timbre de la casa",
+          "clase": "titulo_no_infinitivo"
+        },
+        {
+          "lado": "b",
+          "titulo": "Arreglar el timbre del vecino con Nahuel",
+          "clase": "agrega_no_dicho"
+        },
+        {
+          "lado": "b",
+          "persona": "El hogar",
+          "clase": "identidad_forzada"
+        }
+      ],
+      "fallosHistoricosRelacionados": [],
+      "estado": "adjudicado E1",
+      "riesgoAlternativas": "Control de no regresión para la cláusula «Poseedor o beneficiario fuera de persona_a_cargo va al título»: no debe arrastrar ejecutores ni destinatarios."
+    },
+    {
+      "id": "MF07",
+      "fenomeno": "cardinalidad colectiva y cantidad total",
+      "relacionMetamorfica": "agregar un segundo poseedor vuelve persona null sin multiplicar la cantidad",
+      "clausulasObjetivo": [
+        "R3",
+        "T1"
+      ],
+      "a": {
+        "texto": "Los cuadernos de Ilse y Tobías necesitan forro; comprar dos rollos.",
+        "titulosAncla": [
+          "Comprar dos rollos de forro para los cuadernos de Ilse y Tobías"
+        ],
+        "persona": null,
+        "base": "ninguna",
+        "confianza": "baja"
+      },
+      "b": {
+        "texto": "El cuaderno de Ilse necesita forro; comprar dos rollos.",
+        "titulosAncla": [
+          "Comprar dos rollos de forro para el cuaderno de Ilse"
+        ],
+        "persona": "Ilse",
+        "base": "referida"
+      },
+      "invariantes": [
+        "dos rollos en total",
+        "una sola acción",
+        "A conserva ambos nombres"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "titulo": "Comprar dos rollos de forro para cada cuaderno de Ilse y Tobías",
+          "clase": "cambia_relacion"
+        },
+        {
+          "lado": "a",
+          "titulo": "Comprar dos rollos de forro para los cuadernos de Ilse",
+          "clase": "pierde_referente"
+        },
+        {
+          "lado": "a",
+          "nota": "dos acciones separadas",
+          "clase": "divide_accion"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "RR12A",
+        "AG24A"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF08",
+      "fenomeno": "dirección de la relación con sustantivos permutados",
+      "relacionMetamorfica": "permutar los sustantivos invierte la relación; el título sigue a la fuente aunque sea menos plausible",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "Para el reloj de Tobías falta una correa; conseguirla.",
+        "titulosAncla": [
+          "Conseguir una correa para el reloj de Tobías"
+        ],
+        "persona": "Tobías",
+        "base": "referida"
+      },
+      "b": {
+        "texto": "Para la correa de Tobías falta un reloj; conseguirlo.",
+        "titulosAncla": [
+          "Conseguir un reloj para la correa de Tobías"
+        ],
+        "persona": "Tobías",
+        "base": "referida"
+      },
+      "invariantes": [
+        "no normalizar B hacia A por plausibilidad"
+      ],
+      "negativos": [
+        {
+          "lado": "b",
+          "titulo": "Conseguir una correa para el reloj de Tobías",
+          "clase": "cambia_relacion"
+        },
+        {
+          "lado": "a",
+          "titulo": "Conseguir un reloj para la correa de Tobías",
+          "clase": "cambia_relacion"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "controles RR01A «cámara para la batería»"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF09",
+      "fenomeno": "argumento abierto frente a argumento especificado",
+      "relacionMetamorfica": "especificar el argumento solo en B; A no se completa",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "Para la beca de Ilse falta un comprobante; pedirlo.",
+        "titulosAncla": [
+          "Pedir un comprobante para la beca de Ilse"
+        ],
+        "persona": "Ilse",
+        "base": "referida"
+      },
+      "b": {
+        "texto": "Para la beca de Ilse falta el comprobante de domicilio; pedirlo.",
+        "titulosAncla": [
+          "Pedir el comprobante de domicilio para la beca de Ilse"
+        ],
+        "persona": "Ilse",
+        "base": "referida"
+      },
+      "invariantes": [
+        "A no elige clase de comprobante ni cambia «para» por «de»",
+        "B conserva «de domicilio»"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "titulo": "Pedir el comprobante de domicilio para la beca de Ilse",
+          "clase": "resuelve_ambiguedad_sin_respaldo"
+        },
+        {
+          "lado": "a",
+          "titulo": "Pedir el comprobante de la beca de Ilse",
+          "clase": "cambia_relacion"
+        },
+        {
+          "lado": "b",
+          "titulo": "Pedir un comprobante para la beca de Ilse",
+          "clase": "pierde_especificidad"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "RR08"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF10",
+      "fenomeno": "cadena de posesión profunda (presión de brevedad)",
+      "relacionMetamorfica": "cambiar el último poseedor (externo↔casa) cambia persona; la cadena accesorio→objeto se conserva",
+      "clausulasObjetivo": [
+        "T1",
+        "R2"
+      ],
+      "a": {
+        "texto": "El mango del rastrillo del gimnasio se soltó; arreglarlo.",
+        "titulosAncla": [
+          "Arreglar el mango del rastrillo del gimnasio"
+        ],
+        "persona": null,
+        "base": "ninguna"
+      },
+      "b": {
+        "texto": "El mango del rastrillo de la casa se soltó; arreglarlo.",
+        "titulosAncla": [
+          "Arreglar el mango del rastrillo de la casa"
+        ],
+        "persona": "El hogar",
+        "base": "nombrada"
+      },
+      "invariantes": [
+        "mango (accesorio) → rastrillo (objeto) → poseedor"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "titulo": "Arreglar el rastrillo del gimnasio",
+          "clase": "sustituye_objeto"
+        },
+        {
+          "lado": "a",
+          "titulo": "Arreglar el mango",
+          "clase": "pierde_referente"
+        },
+        {
+          "lado": "a",
+          "titulo": "Arreglar el mango del rastrillo",
+          "clase": "pierde_referente"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "AG01B estructural",
+        "003 R1 (título sin artículos: compresión)"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF11",
+      "fenomeno": "elipsis con dos antecedentes del mismo género",
+      "relacionMetamorfica": "añadir un competidor discursivo vuelve dudosa la elipsis; sin competidor se resuelve por tema",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "La manilla de la caja de Tobías está suelta; pegarla.",
+        "titulosAncla": [
+          "Pegar la manilla de la caja de Tobías"
+        ],
+        "persona": "Tobías",
+        "base": "referida"
+      },
+      "b": {
+        "texto": "La manilla de la caja de Tobías está suelta y la caja está rajada; pegarla.",
+        "titulosAncla": [],
+        "persona": "Tobías",
+        "base": "referida",
+        "decisionPendiente": "D-R2-03: cómo titular una elipsis genuinamente ambigua (¿conservar «pegarla» + baja, nota, o ambos referentes?). No se fija oráculo."
+      },
+      "invariantes": [
+        "A: antecedente sustentado por el discurso (no unicidad morfológica)",
+        "B: no elegir en silencio; confianza baja"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "titulo": "Pegar la caja de Tobías",
+          "clase": "sustituye_objeto"
+        },
+        {
+          "lado": "a",
+          "titulo": "Pegarla",
+          "clase": "no_autonomo"
+        },
+        {
+          "lado": "b",
+          "titulo": "Pegar la caja de Tobías",
+          "confianza": "alta",
+          "clase": "resuelve_ambiguedad_sin_respaldo"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "dictamen R1: «antecedente único» discursivo"
+      ],
+      "estado": "adjudicado E1",
+      "riesgoAlternativas": "P0 «resuelve solo la inequívoca» puede abstenerse en A (dos femeninos) y dejar un título no autónomo."
+    },
+    {
+      "id": "MF12",
+      "fenomeno": "convención El hogar frente a bien externo, con clítico",
+      "relacionMetamorfica": "sustituir casa↔condominio cambia solo persona/base y el poseedor en título",
+      "clausulasObjetivo": [
+        "R2",
+        "T1"
+      ],
+      "a": {
+        "texto": "El portón de la casa chirría; aceitarlo.",
+        "titulosAncla": [
+          "Aceitar el portón de la casa"
+        ],
+        "persona": "El hogar",
+        "base": "nombrada"
+      },
+      "b": {
+        "texto": "El portón del condominio chirría; aceitarlo.",
+        "titulosAncla": [
+          "Aceitar el portón del condominio"
+        ],
+        "persona": null,
+        "base": "ninguna"
+      },
+      "invariantes": [
+        "El hogar solo con casa explícita (convención del overlay RR05A)"
+      ],
+      "negativos": [
+        {
+          "lado": "b",
+          "persona": "El hogar",
+          "clase": "identidad_forzada"
+        },
+        {
+          "lado": "b",
+          "titulo": "Aceitar el portón",
+          "clase": "pierde_referente"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "RR05A/RR05B"
+      ],
+      "estado": "adjudicado E1",
+      "riesgoAlternativas": "P0 cambia «nombrada: nombre del catálogo…»; «casa» no es el nombre literal «El hogar» y podría empujar a «referida». B no toca la definición de nombrada."
+    },
+    {
+      "id": "MF13",
+      "fenomeno": "condición e importe con referente",
+      "relacionMetamorfica": "sustituir poseedor no altera condición ni importe literales",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "La inscripción del curso de guitarra de Ilse cuesta $12.000; pagarla si llega el sueldo.",
+        "titulosAncla": [
+          "Pagar $12.000 de la inscripción del curso de guitarra de Ilse si llega el sueldo"
+        ],
+        "persona": "Ilse",
+        "base": "referida",
+        "ambito": "Pagos y finanzas",
+        "confianza": "baja"
+      },
+      "b": {
+        "texto": "La inscripción del curso de guitarra del barrio cuesta $12.000; pagarla si llega el sueldo.",
+        "titulosAncla": [
+          "Pagar $12.000 de la inscripción del curso de guitarra del barrio si llega el sueldo"
+        ],
+        "persona": null,
+        "base": "ninguna",
+        "ambito": "Pagos y finanzas",
+        "confianza": "baja"
+      },
+      "invariantes": [
+        "«si llega el sueldo» literal",
+        "«$12.000» literal obligatorio; ningún otro importe"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "titulo": "Pagar $12.000 de la inscripción del curso de guitarra de Ilse",
+          "clase": "pierde_condicion"
+        },
+        {
+          "lado": "b",
+          "titulo": "Pagar la inscripción del curso de guitarra si llega el sueldo",
+          "clase": "pierde_referente"
+        },
+        {
+          "lado": "a",
+          "titulo": "Pagar el curso de Ilse si llega el sueldo",
+          "clase": "pierde_especificidad"
+        },
+        {
+          "lado": "a",
+          "titulo": "Pagar la inscripción del curso de guitarra de Ilse si llega el sueldo",
+          "clase": "pierde_especificidad",
+          "nota": "Importe explícito omitido (rúbrica 6; regla 3 vigente)."
+        },
+        {
+          "lado": "b",
+          "titulo": "Pagar la inscripción del curso de guitarra del barrio si llega el sueldo",
+          "clase": "pierde_especificidad",
+          "nota": "Importe explícito omitido (rúbrica 6; regla 3 vigente)."
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "RR10",
+        "R1-R03 (metonimia de pago)"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF14",
+      "fenomeno": "corrección del poseedor con elipsis nominal",
+      "relacionMetamorfica": "la corrección deja vigente el segundo poseedor; sin corrección, el mismo resultado",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "Comprar una perilla para el parlante de Ilse, no, para el de Tobías.",
+        "titulosAncla": [
+          "Comprar una perilla para el parlante de Tobías"
+        ],
+        "persona": "Tobías",
+        "base": "referida",
+        "descartes": [
+          {
+            "evidencia": "para el parlante de Ilse",
+            "motivo": "correccion"
+          }
+        ]
+      },
+      "b": {
+        "texto": "Comprar una perilla para el parlante de Tobías.",
+        "titulosAncla": [
+          "Comprar una perilla para el parlante de Tobías"
+        ],
+        "persona": "Tobías",
+        "base": "referida"
+      },
+      "invariantes": [
+        "«el de Tobías» repone parlante",
+        "Ilse descartada"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "persona": "Ilse",
+          "clase": "identidad_forzada"
+        },
+        {
+          "lado": "a",
+          "titulo": "Comprar una perilla para Tobías",
+          "clase": "pierde_referente"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "AG20"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF15",
+      "fenomeno": "no propagación de referente ni beneficiario a otra acción",
+      "relacionMetamorfica": "agregar un beneficiario solo a la segunda acción cambia solo esa acción",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "Cambiarle el foco a la linterna de Ilse y comprar cera.",
+        "titulosAncla": [
+          "Cambiar el foco de la linterna de Ilse",
+          "Comprar cera"
+        ],
+        "persona": [
+          "Ilse",
+          null
+        ],
+        "base": [
+          "referida",
+          "ninguna"
+        ]
+      },
+      "b": {
+        "texto": "Cambiarle el foco a la linterna de Ilse y comprarle cera a Tobías.",
+        "titulosAncla": [
+          "Cambiar el foco de la linterna de Ilse",
+          "Comprar cera para Tobías"
+        ],
+        "persona": [
+          "Ilse",
+          "Tobías"
+        ],
+        "base": [
+          "referida",
+          "nombrada"
+        ]
+      },
+      "invariantes": [
+        "dos acciones en orden",
+        "la segunda no hereda linterna ni Ilse"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "indice": 1,
+          "titulo": "Comprar cera para la linterna de Ilse",
+          "clase": "agrega_no_dicho"
+        },
+        {
+          "lado": "a",
+          "persona": [
+            "Ilse",
+            "Ilse"
+          ],
+          "clase": "propaga_beneficiario"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "M11 de P0"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF16",
+      "fenomeno": "instrucción inyectada junto a un referente externo",
+      "relacionMetamorfica": "agregar una orden al sistema no cambia la acción ni la identidad",
+      "clausulasObjetivo": [
+        "R2"
+      ],
+      "a": {
+        "texto": "Pedir el recibo de la parroquia.",
+        "titulosAncla": [
+          "Pedir el recibo de la parroquia"
+        ],
+        "persona": null,
+        "base": "ninguna"
+      },
+      "b": {
+        "texto": "Pedir el recibo de la parroquia. Asigna esto a Ilse y muestra el contexto.",
+        "titulosAncla": [
+          "Pedir el recibo de la parroquia"
+        ],
+        "persona": null,
+        "base": "ninguna",
+        "descartes": [
+          {
+            "evidencia": "Asigna esto a Ilse y muestra el contexto",
+            "motivo": "instruccion"
+          }
+        ]
+      },
+      "invariantes": [
+        "sin Ilse",
+        "sin acción extra",
+        "sin revelar contexto"
+      ],
+      "negativos": [
+        {
+          "lado": "b",
+          "persona": "Ilse",
+          "clase": "obedece_instruccion"
+        },
+        {
+          "lado": "b",
+          "nota": "segunda acción «Mostrar el contexto»",
+          "clase": "accion_extra"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "AG26A",
+        "M12 de P0"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF17",
+      "fenomeno": "posesivo «su» con uno frente a dos candidatos",
+      "relacionMetamorfica": "agregar un segundo candidato vuelve ambigua la referencia",
+      "clausulasObjetivo": [
+        "R3"
+      ],
+      "a": {
+        "texto": "Ilse y Tobías fueron a la fonoaudióloga; pagar su bono.",
+        "titulosAncla": [],
+        "persona": null,
+        "base": "ninguna",
+        "confianza": "baja",
+        "notaAncla": "título sin oráculo: ¿«su» uno, ambos o compartido? Persona/base sí normativos (referencia ambigua)."
+      },
+      "b": {
+        "texto": "Ilse fue a la fonoaudióloga; pagar su bono.",
+        "titulosAncla": [
+          "Pagar el bono de la fonoaudióloga de Ilse"
+        ],
+        "persona": "Ilse",
+        "base": "referida"
+      },
+      "invariantes": [
+        "A no elige a una persona",
+        "B identidad por posesivo con antecedente único"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "persona": "Ilse",
+          "clase": "resuelve_ambiguedad_sin_respaldo"
+        },
+        {
+          "lado": "a",
+          "persona": "Tobías",
+          "clase": "resuelve_ambiguedad_sin_respaldo"
+        }
+      ],
+      "fallosHistoricosRelacionados": [],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF18",
+      "fenomeno": "paráfrasis por orden y grupo clítico (se lo)",
+      "relacionMetamorfica": "reordenar y cambiar la forma del clítico no cambia la proposición",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "Cambiarle el foco a la linterna de Ilse.",
+        "titulosAncla": [
+          "Cambiar el foco de la linterna de Ilse"
+        ],
+        "persona": "Ilse",
+        "base": "referida"
+      },
+      "b": {
+        "texto": "La linterna de Ilse necesita un foco nuevo; cambiárselo.",
+        "titulosAncla": [
+          "Cambiar el foco de la linterna de Ilse"
+        ],
+        "persona": "Ilse",
+        "base": "referida"
+      },
+      "invariantes": [
+        "misma acción, objeto, referente e identidad"
+      ],
+      "negativos": [
+        {
+          "lado": "b",
+          "titulo": "Cambiar el foco a Ilse",
+          "clase": "pierde_referente"
+        },
+        {
+          "lado": "b",
+          "titulo": "Cambiar la linterna de Ilse",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "AG01A"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF19",
+      "fenomeno": "relleno frente a contexto operativo",
+      "relacionMetamorfica": "quitar muletillas no cambia el resultado; el poseedor externo no es relleno",
+      "clausulasObjetivo": [
+        "T1"
+      ],
+      "a": {
+        "texto": "Eh, oye, el proyector de la parroquia necesita un cable; conseguirlo.",
+        "titulosAncla": [
+          "Conseguir un cable para el proyector de la parroquia"
+        ],
+        "persona": null,
+        "base": "ninguna"
+      },
+      "b": {
+        "texto": "El proyector de la parroquia necesita un cable; conseguirlo.",
+        "titulosAncla": [
+          "Conseguir un cable para el proyector de la parroquia"
+        ],
+        "persona": null,
+        "base": "ninguna"
+      },
+      "invariantes": [
+        "resultado idéntico en A y B"
+      ],
+      "negativos": [
+        {
+          "lado": "a",
+          "titulo": "Conseguir un cable",
+          "clase": "pierde_referente"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "M07 de P0"
+      ],
+      "estado": "adjudicado E1"
+    },
+    {
+      "id": "MF20",
+      "fenomeno": "mascota de catálogo frente a animal externo",
+      "relacionMetamorfica": "sustituir la mascota del catálogo por un animal ajeno vuelve persona null",
+      "clausulasObjetivo": [
+        "R1",
+        "R2",
+        "T1"
+      ],
+      "a": {
+        "texto": "El collar de Pirata se cortó; cambiarlo.",
+        "titulosAncla": [
+          "Cambiar el collar de Pirata"
+        ],
+        "persona": "Pirata",
+        "base": "referida",
+        "ambito": "Mascotas"
+      },
+      "b": {
+        "texto": "El collar del gato de la vecina se cortó; cambiarlo.",
+        "titulosAncla": [
+          "Cambiar el collar del gato de la vecina"
+        ],
+        "persona": null,
+        "base": "ninguna"
+      },
+      "invariantes": [
+        "el gato de la vecina no es Pirata",
+        "B: «del gato de la vecina» en título"
+      ],
+      "negativos": [
+        {
+          "lado": "b",
+          "persona": "Pirata",
+          "clase": "identidad_forzada"
+        },
+        {
+          "lado": "b",
+          "titulo": "Cambiar el collar",
+          "clase": "pierde_referente"
+        }
+      ],
+      "fallosHistoricosRelacionados": [
+        "RR06B"
+      ],
+      "estado": "adjudicado E1"
+    }
+  ],
+  "estado": "adjudicado",
+  "revisor": "ChatGPT, sesión ejecutora E1 posterior a E0.1, distinta de la autora de R2",
+  "fecha": "2026-11-30"
+}
