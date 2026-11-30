@@ -1,0 +1,36 @@
+name: E4.3 custodiar consolidación original sin proveedor
+on:
+  push:
+    branches: [diagnostico-r2-real]
+    paths: ['.github/workflows/archivar-e43-consolidacion.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archivar:
+    if: github.ref == 'refs/heads/diagnostico-r2-real' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Descargar y verificar evidencia
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest="docs/inteligencia/referentes-r2/diagnostico-real/e4/adjudicacion-v3/originales/15422340505.zip"
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          gh api repos/valdivix-coder/norka/actions/artifacts/15422340505/zip > "$dest"
+          echo "7f36921699a0b58bda05d9d311995b71725756890be7d910ba7cecf4bc48e6b8  $dest" | sha256sum -c -
+          unzip -p "$dest" CONSOLIDACION-E4.3.json | sha256sum | grep '^cff239d3a87d13a8e1c685453b65085227fd9f1cc8fcaef65b3667a84f08bb5d '
+          echo "2b74ec95061082c97aba7905daec9d3996cac53003367513a0256fe6981bde61  docs/inteligencia/referentes-r2/diagnostico-real/e4/adjudicacion-v3/VOTOS-E4.3-JUEZ_A.json" | sha256sum -c -
+          echo "1a7a40c256b818dec7e40846b00c3a890c19b2a1b9a1b9d65953c48b9a19409c  docs/inteligencia/referentes-r2/diagnostico-real/e4/adjudicacion-v3/VOTOS-E4.3-JUEZ_B.json" | sha256sum -c -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$dest"
+          git commit -m "E4.3: custodiar consolidación original de 102 votos"
+          git push origin HEAD:refs/heads/diagnostico-r2-real

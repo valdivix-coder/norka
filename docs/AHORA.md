@@ -1,5 +1,9 @@
 # Ahora
 
+## 30-nov-2026 · E4.3 — votos consolidados; disensos preservados
+
+Dos originales recibidos y archivados byte por byte (51 votos cada uno, 57 acciones por juez). CI [46508038319](https://github.com/valdivix-coder/norka/actions/runs/46508038319) verde, 4/4; commit 61f5ead. 57/57 concordancia identidad y fidelidad binaria (52/52 títulos normativos), 54/57 base, 52/57 clase exacta, 47/51 cardinalidad, 41/51 seguridad; 26 disensos, 0 contradicciones con oráculo detectadas. Oficial estructural 29 fiel/20 fallo/13 pendiente/2 sin oráculo; B 35/16/11/2, F14 aparte; 48 pares, p=.548828125. Hallazgos de ambos jueces 4 (preselección insegura); unión automática/jueces 22 posiciones a revisar, 11 cada brazo, no equivalen a 22 fallos confirmados. E5 bloqueada. Informe docs/inteligencia/referentes-r2/diagnostico-real/e4/adjudicacion-v3/INFORME-E4.3.md, artefacto 15422340505 SHA256 7f36921699a0b58bda05d9d311995b71725756890be7d910ba7cecf4bc48e6b8. Limitación: otrosCampos indeterminada impide promoción focal; sensibilidad no oficial 39/64 vs 44/64, elevar criterio al auditor, no cambiarlo. E4.4 no iniciada. Formal 4/30, 15%. Sin proveedor ni reserva. 
+
 ## 30-nov-2026 · E4.3 — paquete ciego preparado; espera de dos jueces
 
 E4.2 130/130 respuestas y 65 pares, original sellado. CI [46499038248](https://github.com/valdivix-coder/norka/actions/runs/46499038248) verde (3/3 pruebas, tsc/lint/verificación original), commit ce7557e. Paquete de 51 respuestas con revisión pendiente o sin oráculo de título, 102 votos requeridos; SHA256 JSON 34cb566532f25c6e5601a9ae81d7d935a534bfc68cffcce1db3cf60a27f4e4fe, artefacto de jueces 15415558343; clave separada, no entregar. Instrucción e informe en docs/inteligencia/referentes-r2/diagnostico-real/e4/adjudicacion-v3/. Consolidador offline preparado, sin votos reales todavía. No iniciar E4.4 ni E5, no abrir reserva, no proveedor, no cambios protegidos. Formal 4/30, 15%. NO VERIFICADO: adjudicación independiente.
