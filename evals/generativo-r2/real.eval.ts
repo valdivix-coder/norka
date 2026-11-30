@@ -21,7 +21,7 @@ test("E4 real: una sola ejecución autorizada, preservación de respuestas",asyn
   atomic("checkpoint.json",{...s,revision,run});
   for(const f of s.filas.filter(x=>x.estado==="valida"||x.estado==="fallida"))if(!terminadas.has(f.posicion)){
    terminadas.add(f.posicion);atomic("posicion-"+String(f.posicion).padStart(3,"0")+".json",f);
-   console.log("E4_POSICION",JSON.stringify({posicion:f.posicion,par:f.par,brazo:f.brazo,estado:f.estado,juicio:juicio(f),seguridad:f.medicion?.seguridad??[],intentos:f.intentos.map(({respuesta:_,...a})=>a),validas:s.validas,solicitudes:s.solicitudes,parada:s.parada}));
+   console.log("E4_POSICION",JSON.stringify({posicion:f.posicion,par:f.par,brazo:f.brazo,estado:f.estado,juicio:juicio(f),seguridad:f.medicion?.seguridad??[],intentos:f.intentos.map(a=>({...a,respuesta:undefined})),validas:s.validas,solicitudes:s.solicitudes,parada:s.parada}));
   }
  }});
  const resumen=resumirE4(e),adjud=prepararAdjudicacion(e);

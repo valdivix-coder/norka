@@ -33,7 +33,7 @@ const tok=(v:unknown)=>typeof v==="number"&&Number.isSafeInteger(v)&&v>=0?v:null
 export async function ejecutarE4(o:{autorizacion:string;freeTierConfirmado:boolean;ahora:()=>number;esperar:(ms:number)=>Promise<void>;transporte:(s:SlotR2)=>Promise<Response>;guardar:(e:Estado)=>void}){
  if(o.autorizacion!==AUTORIZACION||!o.freeTierConfirmado)throw Error("NO_AUTORIZADO");
  const slots=prepararE4();
- const filas:Fila[]=slots.map(({body:_,...s})=>({...s,estado:"pendiente",intentos:[],bruta:null,medicion:null}));
+ const filas:Fila[]=slots.map(s=>({posicion:s.posicion,par:s.par,fuente:s.fuente,id:s.id,lado:s.lado,brazo:s.brazo,sha256:s.sha256,conocido:s.conocido,estado:"pendiente",intentos:[],bruta:null,medicion:null}));
  let solicitudes=0,reintentos=0,parada:string|null=null,fallosSeguidos=0;
  const estado=():Estado=>({planSha256:SELLO,modelo:MODELO,solicitudes,reintentos,validas:filas.filter(f=>f.estado==="valida").length,parada,filas:structuredClone(filas)});
  const guardar=()=>o.guardar(estado());
