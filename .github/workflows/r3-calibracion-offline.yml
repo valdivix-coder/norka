@@ -1,0 +1,26 @@
+name: R3 calibración histórica offline
+on:
+  push:
+    branches: [r3-propuesta-offline]
+    paths: ['evals/r3-offline/**','.github/workflows/r3-calibracion-offline.yml']
+permissions:
+  contents: read
+jobs:
+  calibracion:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --config evals/r3-offline/vitest.calibracion.mts
+      - run: npx eslint evals/r3-offline/
+      - run: npx tsc --noEmit -p tsconfig.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r3-calibracion-historica
+          path: /tmp/r3-calibracion/
+          if-no-files-found: error
