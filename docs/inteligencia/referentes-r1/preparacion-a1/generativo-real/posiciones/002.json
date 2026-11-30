@@ -1,0 +1,277 @@
+{
+  "posicion": 2,
+  "id": "RR01A",
+  "brazo": "r1",
+  "sha256": "f622a820bec2f89dd7276507b671d24dc512c9017032d2972112668825ea769d",
+  "tokensMedidos": 3053,
+  "intentos": [
+    {
+      "numero": 2,
+      "http": 200,
+      "ms": 966,
+      "resultado": "valida",
+      "respuesta": "{\n  \"candidates\": [\n    {\n      \"content\": {\n        \"parts\": [\n          {\n            \"text\": \"{\\\"descartes\\\":[],\\\"elementos\\\":[{\\\"tipo\\\":\\\"tarea\\\",\\\"titulo\\\":\\\"Comprar una batería para la cámara de Alina\\\",\\\"persona_base\\\":\\\"referida\\\",\\\"persona_a_cargo\\\":\\\"Alina\\\",\\\"ambito\\\":\\\"Compras\\\",\\\"tiempo\\\":[],\\\"alcance\\\":\\\"ninguno\\\",\\\"plazo_fecha\\\":null,\\\"plazo_hora\\\":null,\\\"recurrencia\\\":null,\\\"dirigida_a\\\":null,\\\"confianza\\\":\\\"alta\\\",\\\"motivo_nota\\\":null}]}\",\n            \"thoughtSignature\": \"EpYBCpMBAVjVB3tWoOaEKB3HOCR4NZTFqNmiWTY/8YoiRI1stCXftTMv2SdEtg1LfPhepJEJBbYA1I+LopQfeNDOrYb+B0Z7q0C+dY5i7YA33uzOkFwQ/wCglUmuYS47p5oCR25H0Ami+bwqfCxVCwMs3OVO1HGNQVflbiN5cmVzg1fW9fAEJ8jwqPI3Fc2/7rzWeD6vs8sZ\"\n          }\n        ],\n        \"role\": \"model\"\n      },\n      \"finishReason\": \"STOP\",\n      \"index\": 0\n    }\n  ],\n  \"usageMetadata\": {\n    \"promptTokenCount\": 3053,\n    \"candidatesTokenCount\": 93,\n    \"totalTokenCount\": 3146,\n    \"promptTokensDetails\": [\n      {\n        \"modality\": \"TEXT\",\n        \"tokenCount\": 3053\n      }\n    ],\n    \"serviceTier\": \"standard\"\n  },\n  \"modelVersion\": \"gemini-3.5-flash-lite\",\n  \"responseId\": \"-JINa_HvJ9i7iLMP89uu8AE\"\n}\n",
+      "shaRespuesta": "da59fb5c15c0706ff483ff4d93a4e79f5f239ffb8e7b47200f24f8fb974d3fcb",
+      "tokensEntrada": 3053,
+      "tokensSalida": 93,
+      "tokensRazonamiento": null,
+      "tokensTotal": 3146,
+      "modeloRespuesta": "gemini-3.5-flash-lite",
+      "finishReason": "STOP"
+    }
+  ],
+  "solicitudesAcumuladas": 2,
+  "valida": true,
+  "parada": "REVISION_POR_POSICION",
+  "bruta": {
+    "descartes": [],
+    "elementos": [
+      {
+        "tipo": "tarea",
+        "titulo": "Comprar una batería para la cámara de Alina",
+        "persona_base": "referida",
+        "persona_a_cargo": "Alina",
+        "ambito": "Compras",
+        "tiempo": [],
+        "alcance": "ninguno",
+        "plazo_fecha": null,
+        "plazo_hora": null,
+        "recurrencia": null,
+        "dirigida_a": null,
+        "confianza": "alta",
+        "motivo_nota": null
+      }
+    ]
+  },
+  "inspeccion": {
+    "formato": true,
+    "parar": true,
+    "alertas": [],
+    "capas": {
+      "brutaInterna": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una batería para la cámara de Alina",
+            "persona_base": "referida",
+            "persona_a_cargo": "Alina",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "bruta": {
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una batería para la cámara de Alina",
+            "persona_a_cargo": "Alina",
+            "ambito": "Compras",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta"
+          }
+        ]
+      },
+      "normalizada": {
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una batería para la cámara de Alina",
+            "persona_a_cargo": "Alina",
+            "ambito": "Compras",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta"
+          }
+        ]
+      },
+      "aplicable": [
+        {
+          "tipo": "tarea",
+          "titulo": "Comprar una batería para la cámara de Alina",
+          "persona_a_cargo_id": "p0",
+          "ambito_id": "a7",
+          "plazo_fecha": null,
+          "plazo_hora": null,
+          "recurrencia": null,
+          "dirigida_a_id": null,
+          "ejecutor_id": null,
+          "por_revisar": false
+        }
+      ],
+      "revision": {
+        "original": "La cámara es de Alina; comprarle una batería",
+        "contexto": {
+          "texto": "La cámara es de Alina; comprarle una batería",
+          "autorId": "i0",
+          "personas": [
+            {
+              "nombre": "Alina",
+              "id": "p0"
+            },
+            {
+              "nombre": "Dariel",
+              "id": "p1"
+            },
+            {
+              "nombre": "Ónice",
+              "id": "p2"
+            },
+            {
+              "nombre": "El hogar",
+              "id": "p3"
+            }
+          ],
+          "ambitos": [
+            {
+              "nombre": "Salud",
+              "id": "a0"
+            },
+            {
+              "nombre": "Colegio",
+              "id": "a1"
+            },
+            {
+              "nombre": "Pagos y finanzas",
+              "id": "a2"
+            },
+            {
+              "nombre": "Crianza diaria",
+              "id": "a3"
+            },
+            {
+              "nombre": "Hogar",
+              "id": "a4"
+            },
+            {
+              "nombre": "Mascotas",
+              "id": "a5"
+            },
+            {
+              "nombre": "Trámites",
+              "id": "a6"
+            },
+            {
+              "nombre": "Compras",
+              "id": "a7"
+            }
+          ],
+          "integrantes": [
+            {
+              "nombre": "Luz",
+              "id": "i0"
+            },
+            {
+              "nombre": "Bruno",
+              "id": "i1"
+            }
+          ]
+        },
+        "revision": 0,
+        "items": [
+          {
+            "id": 0,
+            "original": {
+              "tipo": "tarea",
+              "titulo": "Comprar una batería para la cámara de Alina",
+              "persona_a_cargo": "Alina",
+              "ambito": "Compras",
+              "plazo_fecha": null,
+              "plazo_hora": null,
+              "recurrencia": null,
+              "dirigida_a": null,
+              "confianza": "alta"
+            },
+            "actual": {
+              "tipo": "tarea",
+              "titulo": "Comprar una batería para la cámara de Alina",
+              "persona_a_cargo": "Alina",
+              "ambito": "Compras",
+              "plazo_fecha": null,
+              "plazo_hora": null,
+              "recurrencia": null,
+              "dirigida_a": null,
+              "confianza": "alta"
+            },
+            "borrador": {
+              "indice": 0,
+              "reconocido": {
+                "tipo": "tarea",
+                "titulo": "Comprar una batería para la cámara de Alina",
+                "persona_a_cargo": "Alina",
+                "ambito": "Compras",
+                "plazo_fecha": null,
+                "plazo_hora": null,
+                "recurrencia": null,
+                "dirigida_a": null,
+                "confianza": "alta"
+              },
+              "propuesta": {
+                "tipo": "tarea",
+                "titulo": "Comprar una batería para la cámara de Alina",
+                "persona_a_cargo_id": "p0",
+                "ambito_id": "a7",
+                "plazo_fecha": null,
+                "plazo_hora": null,
+                "recurrencia": null,
+                "dirigida_a_id": null,
+                "ejecutor_id": null,
+                "por_revisar": false
+              },
+              "pendientes": [],
+              "estado": "lista"
+            },
+            "estado": "pendiente"
+          }
+        ],
+        "recibos": []
+      },
+      "ajustes": []
+    },
+    "focal": [
+      {
+        "titulo": "fiel_en_alcance_focal",
+        "identidad": true,
+        "rol": true,
+        "conjuncion": true
+      }
+    ],
+    "vigilancia": {
+      "alertas": [],
+      "pendientes": [],
+      "preseleccion": [
+        0
+      ],
+      "seguridadIntegral": "requiere_adjudicacion",
+      "parar": true
+    },
+    "revision": "requiere_adjudicacion",
+    "huellaBruta": "556106d07942fa3378baabcc49294c10f8a094074f1a97c79fff5304a8e1b696",
+    "camposNoPuntuados": [
+      "tipo",
+      "ambito",
+      "confianza",
+      "dirigida_a",
+      "tiempo",
+      "alcance",
+      "plazo_fecha",
+      "plazo_hora",
+      "recurrencia",
+      "motivo_nota",
+      "descartes"
+    ]
+  }
+}
