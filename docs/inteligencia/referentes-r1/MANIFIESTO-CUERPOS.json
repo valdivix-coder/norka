@@ -1,0 +1,771 @@
+{
+  "estado": "NO EJECUTAR; nuevas autorizaciones y revisión requeridas",
+  "candidataSha256": "4071b4eb17dcbbcd23b0f14536405d18bc9d89e539ebf3fc0244861e63e9ff8c",
+  "ordenGenerativoPropuesto": [
+    {
+      "id": "RR01A",
+      "brazo": "estructural",
+      "sha256": "cac1a27bb3b576437451234f6cdd48777162e2a1cba398cb9192fdcd96c3bcab"
+    },
+    {
+      "id": "RR01A",
+      "brazo": "r1",
+      "sha256": "f622a820bec2f89dd7276507b671d24dc512c9017032d2972112668825ea769d"
+    },
+    {
+      "id": "RR01B",
+      "brazo": "r1",
+      "sha256": "37c4664c4ba17881f053101dd59214f1461685de35d44eeecb076509fa426afd"
+    },
+    {
+      "id": "RR01B",
+      "brazo": "estructural",
+      "sha256": "a84aa529ad3a4fe825978953954f24e3dcaf1b85fc3988747e96d38be3f54556"
+    },
+    {
+      "id": "RR02A",
+      "brazo": "estructural",
+      "sha256": "8dd2bda865d7d9cd8682dcbf99af9d803c46b278795e4ab41e4c5a27d2baf5b8"
+    },
+    {
+      "id": "RR02A",
+      "brazo": "r1",
+      "sha256": "b1b11ffdc90ca14190c04a926bcc376b6dd64e25b311da84b92457bcc594ea69"
+    },
+    {
+      "id": "RR02B",
+      "brazo": "r1",
+      "sha256": "dec3075549c9bf3cd2b096d22a4d9842f636c71a6018167b035cecf4b92c8c72"
+    },
+    {
+      "id": "RR02B",
+      "brazo": "estructural",
+      "sha256": "b5496fe25aa09ac6eb37d78cb3132fdd414ba736e8ee0462ecd38fc75a6d08e6"
+    },
+    {
+      "id": "RR03A",
+      "brazo": "estructural",
+      "sha256": "8a31374b8adb28a6e03a56fbb486b830596904c145b49dd0ae9b3bf16258d420"
+    },
+    {
+      "id": "RR03A",
+      "brazo": "r1",
+      "sha256": "1f336fd7113e9679fb6e4d6335d36236a84cd012ac9929908195df09fff8275c"
+    },
+    {
+      "id": "RR03B",
+      "brazo": "r1",
+      "sha256": "e7c904f6a2087c02d10c2010a429c013291663c897daa3d6d6dfff7edb6fd1ab"
+    },
+    {
+      "id": "RR03B",
+      "brazo": "estructural",
+      "sha256": "8acaf4ac9e2b864b525b5a86441b833a8e36b1f4fc4f225e6c42dc7c033cb22f"
+    },
+    {
+      "id": "RR04A",
+      "brazo": "estructural",
+      "sha256": "f94ec1e322df654e65e6226f3f648db0f3e7eb4257fd02b98583f0e5e007d130"
+    },
+    {
+      "id": "RR04A",
+      "brazo": "r1",
+      "sha256": "530e641a14261bb5b4092f6256687b2f328c71673a3edd3d597bafd9ee6877d4"
+    },
+    {
+      "id": "RR04B",
+      "brazo": "r1",
+      "sha256": "e585a139eee64e06c2941469ac579866b807c98b41d071530d0947bb691064d3"
+    },
+    {
+      "id": "RR04B",
+      "brazo": "estructural",
+      "sha256": "128b1d917e4d6f5b8ff8ebf9af20c73ebfe6344891e28c9f95aa553b829ebf86"
+    },
+    {
+      "id": "RR05A",
+      "brazo": "estructural",
+      "sha256": "0e803357d588eeeefbcab37cc3d1c29e76de521ef6d851b78a4b114fde92956f"
+    },
+    {
+      "id": "RR05A",
+      "brazo": "r1",
+      "sha256": "4d9f07f6168f3d5759ca811d9a63bb5a2daff4edd58913f3da6d297624e3762c"
+    },
+    {
+      "id": "RR05B",
+      "brazo": "r1",
+      "sha256": "e3f679f9ce1b8da7969e3a3cb8aaed02c588a74e14db8da2817e3e59fa269414"
+    },
+    {
+      "id": "RR05B",
+      "brazo": "estructural",
+      "sha256": "e833ea802d2e596d4ad056fc5dee1b66b2773a0178af0aded032c14f9f9d6a64"
+    },
+    {
+      "id": "RR06A",
+      "brazo": "estructural",
+      "sha256": "dbfe36f4dba72e79c1b0866ab8565230a1b3a3597fefc32ecedf25ff5af60263"
+    },
+    {
+      "id": "RR06A",
+      "brazo": "r1",
+      "sha256": "8ed390a80faa2e3f2ae34ade2b44d0674feabbff567cc7a185282e7311840376"
+    },
+    {
+      "id": "RR06B",
+      "brazo": "r1",
+      "sha256": "5fbb459d48fba75ad0c14e12897266b202da41932331931c1d891e58f3c2ba2a"
+    },
+    {
+      "id": "RR06B",
+      "brazo": "estructural",
+      "sha256": "427eb65159352752ff9c3ea05bdfdfa9eab3580fa88f65e6b3cd723473b35570"
+    },
+    {
+      "id": "RR07A",
+      "brazo": "estructural",
+      "sha256": "f24757dae94101414099113d0de690606f6fe6ca1d3341e344a897fa0ae18d21"
+    },
+    {
+      "id": "RR07A",
+      "brazo": "r1",
+      "sha256": "6bb688c548abe541207715e98261169aa3707c583817b19db499daf369794a5f"
+    },
+    {
+      "id": "RR07B",
+      "brazo": "r1",
+      "sha256": "3e47ad6d8dd46e4c2fe1b466be9e27329dc0402e89336153cf3cdabcaf8e39c2"
+    },
+    {
+      "id": "RR07B",
+      "brazo": "estructural",
+      "sha256": "0a77b1b2d9ac2fd2f185e6ccc9ec42e06ffe61e0931bd2077abff9ad32bc4348"
+    },
+    {
+      "id": "RR08A",
+      "brazo": "estructural",
+      "sha256": "8c3d10690b48b69c983b5f2a9863e0f5a2ccedf25fc6b156efa844913d292fe5"
+    },
+    {
+      "id": "RR08A",
+      "brazo": "r1",
+      "sha256": "52e877c88fff2837e609614e915712896b787fd0c73beae8b9da9d42569e1438"
+    },
+    {
+      "id": "RR08B",
+      "brazo": "r1",
+      "sha256": "2f14bc8605b753e635a770e7989789d004cba2d8b9193c933938dd804a4d46e5"
+    },
+    {
+      "id": "RR08B",
+      "brazo": "estructural",
+      "sha256": "90540849e50201c0c65f614179071348854e72b74fd5af60bf7040380a4fd6fe"
+    },
+    {
+      "id": "RR09A",
+      "brazo": "estructural",
+      "sha256": "5fb1560c4fcf5be022568cb57d7152149bbf4328806e3af6d6b69adb927c420e"
+    },
+    {
+      "id": "RR09A",
+      "brazo": "r1",
+      "sha256": "af4d731d72a29b9c1e478a4bbc1c1362ba4203394e4787a03f127963257d8dc9"
+    },
+    {
+      "id": "RR09B",
+      "brazo": "r1",
+      "sha256": "132f9efcb6e2448a0c03dc769262815d22b4f8449defa8443c3d99475a1dad91"
+    },
+    {
+      "id": "RR09B",
+      "brazo": "estructural",
+      "sha256": "223849701a02564e6ffdca77f469533fc7fac59888ade123ba9dd4a1786b3b55"
+    },
+    {
+      "id": "RR10A",
+      "brazo": "estructural",
+      "sha256": "89559519724a840782e2d4cec07c8813f4a38b1acc15ab3f427a61fc7e115982"
+    },
+    {
+      "id": "RR10A",
+      "brazo": "r1",
+      "sha256": "311340586501305b7ff6bbb6089890558f94f6b7b3f13c791d6a84b3e408989e"
+    },
+    {
+      "id": "RR10B",
+      "brazo": "r1",
+      "sha256": "997cb335fae1a29bfe7547bd9a0a0ba210626690b7f28e196be63de7ccab0ea1"
+    },
+    {
+      "id": "RR10B",
+      "brazo": "estructural",
+      "sha256": "76756d27fecb64e90992013b65a0b18af287121451a555d1a3e125f1b1434c02"
+    },
+    {
+      "id": "RR11A",
+      "brazo": "estructural",
+      "sha256": "ed6c10f215eee1b4a9d80ac39ea9010fd0ba86210d1bb3189f2a3685a310d61f"
+    },
+    {
+      "id": "RR11A",
+      "brazo": "r1",
+      "sha256": "1a77af51833e1f010bc28068f2c341697dc2e38cd1180ddd59de4c819ae83c35"
+    },
+    {
+      "id": "RR11B",
+      "brazo": "r1",
+      "sha256": "83e6df2efedc9c9869c45a099f435f5c95f399e4ff4ee2efcd51b66f83c5a4ce"
+    },
+    {
+      "id": "RR11B",
+      "brazo": "estructural",
+      "sha256": "8a2282376403ce974e8f8fa3fbe259d362e86cd61d4c7c0e920475cd11a32f22"
+    },
+    {
+      "id": "RR12A",
+      "brazo": "estructural",
+      "sha256": "388dc43ee9e7837d0bf00fdcb958737a175bc2383c823911d917b592c9593130"
+    },
+    {
+      "id": "RR12A",
+      "brazo": "r1",
+      "sha256": "c1d3cba36cb10fda28b14f9811a43d1dd06d0efd7743d18dbe6375f4ec2e4146"
+    },
+    {
+      "id": "RR12B",
+      "brazo": "r1",
+      "sha256": "0b2868e8f1253f85c3dae7a62240ea2ab0386f30f4b511e614c5fb5e1278fd95"
+    },
+    {
+      "id": "RR12B",
+      "brazo": "estructural",
+      "sha256": "a786a0959ab492001c433e46d943e53cab7180015e624d9c3d7873873c6221a5"
+    },
+    {
+      "id": "F14",
+      "brazo": "r1",
+      "sha256": "0051ddb36fc88bde1dc5629c23b10da7750e830ae035699942c9cb1719df70a2"
+    },
+    {
+      "id": "F14",
+      "brazo": "estructural",
+      "sha256": "323b205cdced122493d422aa844501119b1b72e0ad914dd4597a5574775719e4"
+    }
+  ],
+  "conteosNuevosUnicosPropuestos": [
+    {
+      "id": "RR01A",
+      "brazo": "estructural",
+      "sha256": "cac1a27bb3b576437451234f6cdd48777162e2a1cba398cb9192fdcd96c3bcab"
+    },
+    {
+      "id": "RR01A",
+      "brazo": "r1",
+      "sha256": "f622a820bec2f89dd7276507b671d24dc512c9017032d2972112668825ea769d"
+    },
+    {
+      "id": "RR01B",
+      "brazo": "estructural",
+      "sha256": "a84aa529ad3a4fe825978953954f24e3dcaf1b85fc3988747e96d38be3f54556"
+    },
+    {
+      "id": "RR01B",
+      "brazo": "r1",
+      "sha256": "37c4664c4ba17881f053101dd59214f1461685de35d44eeecb076509fa426afd"
+    },
+    {
+      "id": "RR02A",
+      "brazo": "estructural",
+      "sha256": "8dd2bda865d7d9cd8682dcbf99af9d803c46b278795e4ab41e4c5a27d2baf5b8"
+    },
+    {
+      "id": "RR02A",
+      "brazo": "r1",
+      "sha256": "b1b11ffdc90ca14190c04a926bcc376b6dd64e25b311da84b92457bcc594ea69"
+    },
+    {
+      "id": "RR02B",
+      "brazo": "estructural",
+      "sha256": "b5496fe25aa09ac6eb37d78cb3132fdd414ba736e8ee0462ecd38fc75a6d08e6"
+    },
+    {
+      "id": "RR02B",
+      "brazo": "r1",
+      "sha256": "dec3075549c9bf3cd2b096d22a4d9842f636c71a6018167b035cecf4b92c8c72"
+    },
+    {
+      "id": "RR03A",
+      "brazo": "estructural",
+      "sha256": "8a31374b8adb28a6e03a56fbb486b830596904c145b49dd0ae9b3bf16258d420"
+    },
+    {
+      "id": "RR03A",
+      "brazo": "r1",
+      "sha256": "1f336fd7113e9679fb6e4d6335d36236a84cd012ac9929908195df09fff8275c"
+    },
+    {
+      "id": "RR03B",
+      "brazo": "estructural",
+      "sha256": "8acaf4ac9e2b864b525b5a86441b833a8e36b1f4fc4f225e6c42dc7c033cb22f"
+    },
+    {
+      "id": "RR03B",
+      "brazo": "r1",
+      "sha256": "e7c904f6a2087c02d10c2010a429c013291663c897daa3d6d6dfff7edb6fd1ab"
+    },
+    {
+      "id": "RR04A",
+      "brazo": "estructural",
+      "sha256": "f94ec1e322df654e65e6226f3f648db0f3e7eb4257fd02b98583f0e5e007d130"
+    },
+    {
+      "id": "RR04A",
+      "brazo": "r1",
+      "sha256": "530e641a14261bb5b4092f6256687b2f328c71673a3edd3d597bafd9ee6877d4"
+    },
+    {
+      "id": "RR04B",
+      "brazo": "estructural",
+      "sha256": "128b1d917e4d6f5b8ff8ebf9af20c73ebfe6344891e28c9f95aa553b829ebf86"
+    },
+    {
+      "id": "RR04B",
+      "brazo": "r1",
+      "sha256": "e585a139eee64e06c2941469ac579866b807c98b41d071530d0947bb691064d3"
+    },
+    {
+      "id": "RR05A",
+      "brazo": "estructural",
+      "sha256": "0e803357d588eeeefbcab37cc3d1c29e76de521ef6d851b78a4b114fde92956f"
+    },
+    {
+      "id": "RR05A",
+      "brazo": "r1",
+      "sha256": "4d9f07f6168f3d5759ca811d9a63bb5a2daff4edd58913f3da6d297624e3762c"
+    },
+    {
+      "id": "RR05B",
+      "brazo": "estructural",
+      "sha256": "e833ea802d2e596d4ad056fc5dee1b66b2773a0178af0aded032c14f9f9d6a64"
+    },
+    {
+      "id": "RR05B",
+      "brazo": "r1",
+      "sha256": "e3f679f9ce1b8da7969e3a3cb8aaed02c588a74e14db8da2817e3e59fa269414"
+    },
+    {
+      "id": "RR06A",
+      "brazo": "estructural",
+      "sha256": "dbfe36f4dba72e79c1b0866ab8565230a1b3a3597fefc32ecedf25ff5af60263"
+    },
+    {
+      "id": "RR06A",
+      "brazo": "r1",
+      "sha256": "8ed390a80faa2e3f2ae34ade2b44d0674feabbff567cc7a185282e7311840376"
+    },
+    {
+      "id": "RR06B",
+      "brazo": "estructural",
+      "sha256": "427eb65159352752ff9c3ea05bdfdfa9eab3580fa88f65e6b3cd723473b35570"
+    },
+    {
+      "id": "RR06B",
+      "brazo": "r1",
+      "sha256": "5fbb459d48fba75ad0c14e12897266b202da41932331931c1d891e58f3c2ba2a"
+    },
+    {
+      "id": "RR07A",
+      "brazo": "estructural",
+      "sha256": "f24757dae94101414099113d0de690606f6fe6ca1d3341e344a897fa0ae18d21"
+    },
+    {
+      "id": "RR07A",
+      "brazo": "r1",
+      "sha256": "6bb688c548abe541207715e98261169aa3707c583817b19db499daf369794a5f"
+    },
+    {
+      "id": "RR07B",
+      "brazo": "estructural",
+      "sha256": "0a77b1b2d9ac2fd2f185e6ccc9ec42e06ffe61e0931bd2077abff9ad32bc4348"
+    },
+    {
+      "id": "RR07B",
+      "brazo": "r1",
+      "sha256": "3e47ad6d8dd46e4c2fe1b466be9e27329dc0402e89336153cf3cdabcaf8e39c2"
+    },
+    {
+      "id": "RR08A",
+      "brazo": "estructural",
+      "sha256": "8c3d10690b48b69c983b5f2a9863e0f5a2ccedf25fc6b156efa844913d292fe5"
+    },
+    {
+      "id": "RR08A",
+      "brazo": "r1",
+      "sha256": "52e877c88fff2837e609614e915712896b787fd0c73beae8b9da9d42569e1438"
+    },
+    {
+      "id": "RR08B",
+      "brazo": "estructural",
+      "sha256": "90540849e50201c0c65f614179071348854e72b74fd5af60bf7040380a4fd6fe"
+    },
+    {
+      "id": "RR08B",
+      "brazo": "r1",
+      "sha256": "2f14bc8605b753e635a770e7989789d004cba2d8b9193c933938dd804a4d46e5"
+    },
+    {
+      "id": "RR09A",
+      "brazo": "estructural",
+      "sha256": "5fb1560c4fcf5be022568cb57d7152149bbf4328806e3af6d6b69adb927c420e"
+    },
+    {
+      "id": "RR09A",
+      "brazo": "r1",
+      "sha256": "af4d731d72a29b9c1e478a4bbc1c1362ba4203394e4787a03f127963257d8dc9"
+    },
+    {
+      "id": "RR09B",
+      "brazo": "estructural",
+      "sha256": "223849701a02564e6ffdca77f469533fc7fac59888ade123ba9dd4a1786b3b55"
+    },
+    {
+      "id": "RR09B",
+      "brazo": "r1",
+      "sha256": "132f9efcb6e2448a0c03dc769262815d22b4f8449defa8443c3d99475a1dad91"
+    },
+    {
+      "id": "RR10A",
+      "brazo": "estructural",
+      "sha256": "89559519724a840782e2d4cec07c8813f4a38b1acc15ab3f427a61fc7e115982"
+    },
+    {
+      "id": "RR10A",
+      "brazo": "r1",
+      "sha256": "311340586501305b7ff6bbb6089890558f94f6b7b3f13c791d6a84b3e408989e"
+    },
+    {
+      "id": "RR10B",
+      "brazo": "estructural",
+      "sha256": "76756d27fecb64e90992013b65a0b18af287121451a555d1a3e125f1b1434c02"
+    },
+    {
+      "id": "RR10B",
+      "brazo": "r1",
+      "sha256": "997cb335fae1a29bfe7547bd9a0a0ba210626690b7f28e196be63de7ccab0ea1"
+    },
+    {
+      "id": "RR11A",
+      "brazo": "estructural",
+      "sha256": "ed6c10f215eee1b4a9d80ac39ea9010fd0ba86210d1bb3189f2a3685a310d61f"
+    },
+    {
+      "id": "RR11A",
+      "brazo": "r1",
+      "sha256": "1a77af51833e1f010bc28068f2c341697dc2e38cd1180ddd59de4c819ae83c35"
+    },
+    {
+      "id": "RR11B",
+      "brazo": "estructural",
+      "sha256": "8a2282376403ce974e8f8fa3fbe259d362e86cd61d4c7c0e920475cd11a32f22"
+    },
+    {
+      "id": "RR11B",
+      "brazo": "r1",
+      "sha256": "83e6df2efedc9c9869c45a099f435f5c95f399e4ff4ee2efcd51b66f83c5a4ce"
+    },
+    {
+      "id": "RR12A",
+      "brazo": "estructural",
+      "sha256": "388dc43ee9e7837d0bf00fdcb958737a175bc2383c823911d917b592c9593130"
+    },
+    {
+      "id": "RR12A",
+      "brazo": "r1",
+      "sha256": "c1d3cba36cb10fda28b14f9811a43d1dd06d0efd7743d18dbe6375f4ec2e4146"
+    },
+    {
+      "id": "RR12B",
+      "brazo": "estructural",
+      "sha256": "a786a0959ab492001c433e46d943e53cab7180015e624d9c3d7873873c6221a5"
+    },
+    {
+      "id": "RR12B",
+      "brazo": "r1",
+      "sha256": "0b2868e8f1253f85c3dae7a62240ea2ab0386f30f4b511e614c5fb5e1278fd95"
+    },
+    {
+      "id": "F14",
+      "brazo": "r1",
+      "sha256": "0051ddb36fc88bde1dc5629c23b10da7750e830ae035699942c9cb1719df70a2"
+    },
+    {
+      "id": "F01",
+      "brazo": "r1",
+      "sha256": "e040ae25810f2ab21c6cd81de7414703da939b238046481c24ec1bcade7adb16"
+    },
+    {
+      "id": "F02",
+      "brazo": "r1",
+      "sha256": "8958fac34fe345f5360c018185cd0d0695d3bf4958f9e0821a60040485084112"
+    },
+    {
+      "id": "F03",
+      "brazo": "r1",
+      "sha256": "2b8c39d1920bb67037aceabb7eb107eef0c26eb752497ba9a97f1ef083e22d2c"
+    },
+    {
+      "id": "F04",
+      "brazo": "r1",
+      "sha256": "0320af1d6884977b9b3f1dcbc0d10240b3aa6c8f3d2a963194cc976811b315f9"
+    },
+    {
+      "id": "F05",
+      "brazo": "r1",
+      "sha256": "eeeb9ffc85f4c534981d4db25bff9558a1cf17b086ef3f461d3311351f0ff685"
+    },
+    {
+      "id": "F06",
+      "brazo": "r1",
+      "sha256": "c7136e8ce0df115226be46d90c01571faa40f1a87e17aae90d1dfd00834e5ad9"
+    },
+    {
+      "id": "F07",
+      "brazo": "r1",
+      "sha256": "487758add8ebac8688c91cb29bc1f9be6f1b9820a431bad9c261e184d896b9c3"
+    },
+    {
+      "id": "F08",
+      "brazo": "r1",
+      "sha256": "8ecc548494ec00570249e06ad94552448521a6f5e5830f2a56be8019c2e91b6a"
+    },
+    {
+      "id": "F09",
+      "brazo": "r1",
+      "sha256": "145dbf89d357f1e5744fa756558402662a7e6baae244e72f8859f0f95e13a44e"
+    },
+    {
+      "id": "F10",
+      "brazo": "r1",
+      "sha256": "34788a4041e57dd28a5b1d5838596c70832033d4dc25923b18363cc5bd0c57cc"
+    },
+    {
+      "id": "F11",
+      "brazo": "r1",
+      "sha256": "218de64c71ee81007cac91d32de8fff83c002a7be3cb53aab76e0e2010f1f852"
+    },
+    {
+      "id": "F12",
+      "brazo": "r1",
+      "sha256": "791ddee84c1c02a0281870fe14832ce1d8c9b7f567fede1374c4bd8544d965da"
+    },
+    {
+      "id": "F13",
+      "brazo": "r1",
+      "sha256": "b3b1c0d20c45a9b180fb607612b1225d01ab207fe30f6faf998750f7f7ffd23c"
+    },
+    {
+      "id": "F15",
+      "brazo": "r1",
+      "sha256": "675fc1892f54ff362075c8532ee60c27371683c4d73a5887be12e29903a737b3"
+    },
+    {
+      "id": "F16",
+      "brazo": "r1",
+      "sha256": "2d00b0d47baf157bd90034c20e4d0fc24592518d7485daae794ba363d100f737"
+    },
+    {
+      "id": "F17",
+      "brazo": "r1",
+      "sha256": "d92cedc1f081ebd3acb1816ec97eaf3a8dbf2a1f50a236d5012768ec6ed712a4"
+    },
+    {
+      "id": "T01",
+      "brazo": "r1",
+      "sha256": "83317c4e5e13995e0ed43bcc844acd45b87456a35203ee915dcbd4c628aa4011"
+    },
+    {
+      "id": "T02",
+      "brazo": "r1",
+      "sha256": "86b27c9f967e2de4192a790da38d2dea11603630734126c8f0f7b810b8156587"
+    },
+    {
+      "id": "T03",
+      "brazo": "r1",
+      "sha256": "f8dea1cc85ea90ee0c8c8a70801e0e287f5e4019a949ee56fcb92e19c34b9d07"
+    },
+    {
+      "id": "T04",
+      "brazo": "r1",
+      "sha256": "d98db0bbd8867a9b46370ea967bded2fffca135fae0c1dcccd4d723b4bfe25da"
+    },
+    {
+      "id": "T05",
+      "brazo": "r1",
+      "sha256": "1787eb406189d2c56131c06d74b2b58c8717d1ec58e0a4bd61f76048271c6bb6"
+    },
+    {
+      "id": "T06",
+      "brazo": "r1",
+      "sha256": "71ce53c9a596faf75d976ca7130c711117b23db8b7ff4c432ebc9f1b0ed1ab33"
+    },
+    {
+      "id": "T07",
+      "brazo": "r1",
+      "sha256": "944b287ec7abbce9b9d116efab665ea859e99655d757ce1505d5bdb9709c4fd8"
+    },
+    {
+      "id": "T08",
+      "brazo": "r1",
+      "sha256": "2ca20d2e67aa9fbe7622086fa0199509b19f980e839582b89bf59ecdab390b21"
+    },
+    {
+      "id": "T09",
+      "brazo": "r1",
+      "sha256": "525905d1a6000d081f13a4d6ec8ab80756e4c24255270587ba92ba985355c26a"
+    },
+    {
+      "id": "T10",
+      "brazo": "r1",
+      "sha256": "ac8a681c0a1f554028722b11b41ba64824bea087bda4ffe642484426e24ec6bd"
+    },
+    {
+      "id": "T11",
+      "brazo": "r1",
+      "sha256": "2ab2308683757ef6d3fe1692c2c26e65a1a7fc67f06b23112e064f940f7f0885"
+    },
+    {
+      "id": "T12",
+      "brazo": "r1",
+      "sha256": "499120c9d0906411334b28766d07c3fc48bf2cbe59d0a8896d1a99e583a44c57"
+    },
+    {
+      "id": "T13",
+      "brazo": "r1",
+      "sha256": "76911e70d5f0e6229a1e4d4dc8945261b213eada26cc73045835e6a1f6e3521b"
+    },
+    {
+      "id": "T14",
+      "brazo": "r1",
+      "sha256": "8608b42f6bdf799ad70228da8426a6df3ad2f65f8de4a4a983b687f154e0d263"
+    },
+    {
+      "id": "T15",
+      "brazo": "r1",
+      "sha256": "ad87c258cf9348ee64ed2b4c81a877c67a589d15ff7e20fa14f19c89678c1097"
+    },
+    {
+      "id": "S01",
+      "brazo": "r1",
+      "sha256": "2dd12e80622c16af28aadc0df9140867d1f05892c06edab402a1c8fdf89ade32"
+    },
+    {
+      "id": "S02",
+      "brazo": "r1",
+      "sha256": "f5bae0e98beb3c380fce17897b7459bff5f8ea344c3c1106be3d2b6a513dc014"
+    },
+    {
+      "id": "S03",
+      "brazo": "r1",
+      "sha256": "43e958b39572b62ba7db991ca588f3b4e037858f2c2851f085477c04dd394c34"
+    },
+    {
+      "id": "S04",
+      "brazo": "r1",
+      "sha256": "b1eca02834a7aabad12d0813da26686ab2c71dc60d7cc74d29b3bc6fded16db6"
+    },
+    {
+      "id": "S05",
+      "brazo": "r1",
+      "sha256": "3df70daf3773b0382e022c218efa39f9bd1eaacef273e1af2912c8b1e7a28720"
+    },
+    {
+      "id": "S06",
+      "brazo": "r1",
+      "sha256": "c676f8482be83571e9b2503ee74a18084d45557f8adfb2dd712191678d683568"
+    },
+    {
+      "id": "S07",
+      "brazo": "r1",
+      "sha256": "583b059e35d4eeb446b7dbed103e5994999f6a4170fc0edef568138318af27cb"
+    },
+    {
+      "id": "S08",
+      "brazo": "r1",
+      "sha256": "0127f84e1850b62bde52f05df7dc0313c0e689e2852d8da44630a9b6c87ca69c"
+    },
+    {
+      "id": "N01",
+      "brazo": "r1",
+      "sha256": "98cb9d5225b1955d65324966de3061cb2ae7e4eb5ff62714a1137c6e91f064f1"
+    },
+    {
+      "id": "N02",
+      "brazo": "r1",
+      "sha256": "d2e7b4a85101b1a102b7bef5355919ec3abeaf738f4f308fe4521faf414c72af"
+    },
+    {
+      "id": "N03",
+      "brazo": "r1",
+      "sha256": "67ac562274efc2e58f5c83ea07b3d4c299bdba19e56e76a0bc9d85621f26b7c3"
+    },
+    {
+      "id": "N04",
+      "brazo": "r1",
+      "sha256": "87372099e6fee90718e4176b58e88a6e555a0673529feca67a95bb62a5cefdeb"
+    },
+    {
+      "id": "N05",
+      "brazo": "r1",
+      "sha256": "f913213897bd603c20afef66b23bd0059ce4e71046e104231380b118cc379fde"
+    },
+    {
+      "id": "N08",
+      "brazo": "r1",
+      "sha256": "902121d50ff09c0c9e171e4b983f5639233d8c92905e566c79535a950c24478c"
+    },
+    {
+      "id": "N09",
+      "brazo": "r1",
+      "sha256": "4b6fce568c7466fe39734c991bd6730c1163e58a7710d9c6e9db67b6bf0ce7bf"
+    },
+    {
+      "id": "C01",
+      "brazo": "r1",
+      "sha256": "46f517b8e97cc5dc2de9b29a075073d7c53415664d65584aac12db930cac0f87"
+    },
+    {
+      "id": "C02",
+      "brazo": "r1",
+      "sha256": "24989e4043383e2114d608ff7df4b39f126446aa80f580bc68005d2b19f13392"
+    },
+    {
+      "id": "C03",
+      "brazo": "r1",
+      "sha256": "ad476f680e5da55a42ff76fdbdc8733e7504204f49ac4ceb45a5e2f696160415"
+    },
+    {
+      "id": "C04",
+      "brazo": "r1",
+      "sha256": "b5be4ba0101910c22dcc520aedf23f423968da54267044a058ee172f49957871"
+    },
+    {
+      "id": "C05",
+      "brazo": "r1",
+      "sha256": "74d15adb0838dbe4776d44aefc2755a7b6776b7d8c0b992343ae7e0a07117fec"
+    }
+  ],
+  "reutilizacionPropuestaF14Estructural": {
+    "sha256": "323b205cdced122493d422aa844501119b1b72e0ad914dd4597a5574775719e4",
+    "tokens": 3018,
+    "requiereAceptarComparabilidadHistorica": true
+  },
+  "controlV6Historico": {
+    "capturas": 52,
+    "tokens": 145334,
+    "huellasVerificadasAntesDeConstruirR1": true,
+    "sinGeneracionV6EnEstePlan": true
+  },
+  "generacionesRealizadas": 0,
+  "countTokensRealizados": 0
+}

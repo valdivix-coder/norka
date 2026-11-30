@@ -1,5 +1,17 @@
 # Estado de la implementación
 
+## 29-nov-2026 (Chile) · Referentes R1 preparada offline
+
+Rama `ia-v784-referentes-r1`, base `a8a83bf`. [Informe](inteligencia/referentes-r1/INFORME.md), [candidata no activa](inteligencia/referentes-r1/CANDIDATA-R1.txt), [diff](inteligencia/referentes-r1/DIFF-R1.patch), [revisión requerida](inteligencia/referentes-r1/HANDOFF-REVISION.md). R1 reformula y mueve solo regla 3 antes de persona: acción/objeto/contexto necesario se conservan aunque persona sea null/baja. Otras reglas y ejemplos exactos, contrato intacto. 9853 caracteres (+172, +1,78% frente a 9681), tope 9864; tokens/precisión/latencia R1 NO VERIFICADO. No se promete mejora generativa.
+
+24 capturas/12 pares y 96 controles normativos publicados en `5861decc` antes de candidata; desarrollo no ciego del mismo autor. Overlay RR05A versionado antes de proveedor, sin sobrescribir sello. Etiquetas focales título/rol; resto de contrato y juez independiente pendientes. 597/597 comprobaciones offline (585 previas +12), arnés 404/404, tipos/linter aprobados. Tres respuestas reales anteriores conservan resultado y errores.
+
+48 cuerpos focales + 2 F14 conocido separados construidos. Preparados 52 R1 históricos para costo vs V6 (145334 tokens control histórico verificado). Paquete completo propone 100 countTokens nuevos únicos y reutilizar F14 estructural 3018 por hash; F14 R1 no se cuenta dos veces. Futuro diagnóstico nuevo propuesto: 50 posiciones pareadas, no las 47 pendientes anteriores. Sin transporte nuevo ni activación; 0 Gemini/countTokens. Cada etapa requiere aprobación específica y cuota nueva; no heredar permiso de AG01A/AG01B ni cambiar paradas.
+
+Plan formal 4/30 hitos y 15% ponderado, meta 35% pendiente, fase 3 0/11. D56/D57 pendientes; sin main, fase-2, producto, BD, Vercel, contratos, corpus o evaluadores previos modificados. Vuelta atrás: abandonar rama o revertir sus nuevas herramientas/notas.
+
+---
+
 ## 29-nov-2026 (Chile) · continuidad real detenida en AG01B
 
 Ingreso Google y cuota gratuitos acreditados; ejecución autorizada en revisión `229f0b4`, run [46339472737](https://github.com/valdivix-coder/norka/actions/runs/46339472737). [Informe comparativo real](inteligencia/continuacion-ag01a/INFORME-RESULTADO-REAL.md), [resultados](inteligencia/continuacion-ag01a/RESULTADO-REAL.json). Artefacto 15341790843 descargado y SHA256 verificado, preservado íntegro. La conclusión failure es parada semántica deliberada, no fallo técnico del proveedor.
