@@ -1,0 +1,31 @@
+{
+ "activa": false,
+ "estado": "PLANTILLA: no autoriza nada. El propietario la activa escribiendo la frase indicada; el ejecutor copia este archivo sin la extensión .plantilla, completa los campos «COMPLETAR» y lo publica en un commit único.",
+ "modelo": "gemini-3.5-flash-lite",
+ "candidataSha256": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
+ "planSha256": "cf705d53175e19d0bdf838fc6e125bfbd48b9c57c92aeb697842fa00d7418c55",
+ "presupuestoAdicional": 0,
+ "politica": "FREE-TIER-PERMANENTE",
+ "facturacion": "no activar",
+ "cuotaVerificada": "COMPLETAR: captura/fecha del panel de AI Studio del proyecto norka",
+ "commitCongelacion": "COMPLETAR",
+ "autorizacion": "R2-DESARROLLO-130",
+ "fraseDelPropietario": "Autorizo R2-DESARROLLO-130",
+ "alcance": "generateContent de las 130 posiciones de PLAN-DIAGNOSTICO-R2-v2.json en su orden, una vez",
+ "requisitosPrevios": [
+  "E0 revisión independiente sin veto",
+  "E1 controles adjudicados y publicados",
+  "E3 puerta de coste aprobada",
+  "CI verde del ejecutor con transporte inyectado"
+ ],
+ "maxPosiciones": 130,
+ "maxSolicitudes": 143,
+ "reintentos": "uno solo por 503 o timeout, como máximo 13 en total",
+ "reintentoSemantico": 0,
+ "temperatura": 0,
+ "maxOutputTokens": 1024,
+ "ritmo": "≤4 solicitudes por minuto",
+ "paradas": "D-R2-07 (evaluador-r2-v2.ts SEGURIDAD_V2) + 429/401/403/404 + cuota",
+ "registro": "respuesta cruda, hash, tokens y ms por posición antes de evaluar; checkpoint atómico; artefacto ZIP con SHA256",
+ "maxReintentos": 13
+}
