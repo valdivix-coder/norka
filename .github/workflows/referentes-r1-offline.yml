@@ -1,0 +1,34 @@
+name: Referentes R1 · preparación sin proveedor
+on:
+  push:
+    branches: [ia-v784-referentes-r1]
+    paths: ['evals/referentes-r1/**','evals/vitest.referentes-r1.mts','docs/inteligencia/referentes-r1/**','.github/workflows/referentes-r1-offline.yml']
+  pull_request:
+    paths: ['evals/referentes-r1/**','evals/vitest.referentes-r1.mts','docs/inteligencia/referentes-r1/**','.github/workflows/referentes-r1-offline.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - run: npx vitest run --config evals/vitest.v784-estructural-preparacion.mts
+      - run: npx vitest run --config evals/vitest.v784-diagnostico.mts
+      - run: npx vitest run --config evals/vitest.v784-transporte-diagnostico.mts
+      - run: npx vitest run --config evals/vitest.adjudicacion-ag01a.mts
+      - run: npx vitest run --config evals/vitest.continuacion-ag01a.mts
+      - run: npx vitest run --config evals/vitest.resultado-continuacion-ag01a.mts
+      - run: npx vitest run --config evals/vitest.referentes-r1.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: referentes-r1-offline
+          path: /tmp/referentes-r1/
+          if-no-files-found: warn

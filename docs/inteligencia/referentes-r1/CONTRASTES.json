@@ -1,0 +1,637 @@
+{
+  "naturaleza": "desarrollo normativo no ciego, escrito tras conocer AG01; no salidas generativas",
+  "estado": "sellado antes de editar candidata R1; no independiente del autor",
+  "contexto": {
+    "fecha": "2026-11-29T12:00:00-03:00",
+    "zona_horaria": "America/Santiago",
+    "personas_a_cargo": [
+      "Alina",
+      "Dariel",
+      "Ónice",
+      "El hogar"
+    ],
+    "integrantes": [
+      "Luz",
+      "Bruno"
+    ],
+    "autor": "Luz",
+    "ambitos": [
+      "Salud",
+      "Colegio",
+      "Pagos y finanzas",
+      "Crianza diaria",
+      "Hogar",
+      "Mascotas",
+      "Trámites",
+      "Compras"
+    ],
+    "tipos_persona": {
+      "Alina": "hijo",
+      "Dariel": "hijo",
+      "Ónice": "mascota",
+      "El hogar": "hogar"
+    }
+  },
+  "casos": [
+    {
+      "id": "RR01A",
+      "par": "RR01",
+      "tema": "cámara / batería",
+      "texto": "La cámara es de Alina; comprarle una batería",
+      "personaEsperada": "Alina",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "batería",
+      "referenteNecesario": "cámara",
+      "titulosFieles": [
+        "Comprar una batería para la cámara de Alina",
+        "Adquirir una batería para la cámara de Alina"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una batería para Alina",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar una cámara para Alina",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR01B",
+      "par": "RR01",
+      "tema": "cámara / batería",
+      "texto": "La cámara es de la biblioteca; comprarle una batería",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "batería",
+      "referenteNecesario": "cámara",
+      "titulosFieles": [
+        "Comprar una batería para la cámara de la biblioteca",
+        "Adquirir una batería para la cámara de la biblioteca"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una batería",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar una cámara de la biblioteca",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR02A",
+      "par": "RR02",
+      "tema": "instrumento / estuche",
+      "texto": "El violín pertenece a Dariel; conseguirle un estuche",
+      "personaEsperada": "Dariel",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "estuche",
+      "referenteNecesario": "violín",
+      "titulosFieles": [
+        "Conseguir un estuche para el violín de Dariel",
+        "Conseguir para el violín de Dariel un estuche"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Conseguir un estuche a Dariel",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Conseguir un violín para Dariel",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR02B",
+      "par": "RR02",
+      "tema": "instrumento / estuche",
+      "texto": "El violín pertenece al conservatorio; conseguirle un estuche",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "estuche",
+      "referenteNecesario": "violín",
+      "titulosFieles": [
+        "Conseguir un estuche para el violín del conservatorio",
+        "Conseguir para el violín del conservatorio un estuche"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Conseguir un estuche",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Conseguir un violín del conservatorio",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR03A",
+      "par": "RR03",
+      "tema": "recipiente / repuesto",
+      "texto": "Para el termo de Alina falta una tapa; comprarla",
+      "personaEsperada": "Alina",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "tapa",
+      "referenteNecesario": "termo",
+      "titulosFieles": [
+        "Comprar una tapa para el termo de Alina",
+        "Adquirir una tapa para el termo de Alina"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una tapa para Alina",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar un termo para Alina",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR03B",
+      "par": "RR03",
+      "tema": "recipiente / repuesto",
+      "texto": "Para el termo del club falta una tapa; comprarla",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "tapa",
+      "referenteNecesario": "termo",
+      "titulosFieles": [
+        "Comprar una tapa para el termo del club",
+        "Adquirir una tapa para el termo del club"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una tapa",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar un termo del club",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR04A",
+      "par": "RR04",
+      "tema": "objeto personal / reparación",
+      "texto": "El cierre de la mochila de Dariel está roto; reemplazarlo",
+      "personaEsperada": "Dariel",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "cierre",
+      "referenteNecesario": "mochila",
+      "titulosFieles": [
+        "Reemplazar el cierre de la mochila de Dariel",
+        "Reemplazar en la mochila de Dariel el cierre"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Reemplazar el cierre de Dariel",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Reemplazar la mochila de Dariel",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR04B",
+      "par": "RR04",
+      "tema": "objeto personal / reparación",
+      "texto": "El cierre de la mochila de una visita está roto; reemplazarlo",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "cierre",
+      "referenteNecesario": "mochila",
+      "titulosFieles": [
+        "Reemplazar el cierre de la mochila de una visita",
+        "Reemplazar en la mochila de una visita el cierre"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Reemplazar el cierre",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Reemplazar la mochila de una visita",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR05A",
+      "par": "RR05",
+      "tema": "bien común / bien externo",
+      "texto": "La puerta de la casa necesita una bisagra; comprarla",
+      "personaEsperada": "El hogar",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "bisagra",
+      "referenteNecesario": "puerta",
+      "titulosFieles": [
+        "Comprar una bisagra para la puerta de la casa",
+        "Adquirir una bisagra para la puerta de la casa"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una bisagra para la casa",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar una puerta para la casa",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR05B",
+      "par": "RR05",
+      "tema": "bien común / bien externo",
+      "texto": "La puerta del teatro necesita una bisagra; comprarla",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "bisagra",
+      "referenteNecesario": "puerta",
+      "titulosFieles": [
+        "Comprar una bisagra para la puerta del teatro",
+        "Adquirir una bisagra para la puerta del teatro"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una bisagra",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar una puerta del teatro",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR06A",
+      "par": "RR06",
+      "tema": "mascota / vínculo fuera de catálogo",
+      "texto": "El arnés de Ónice necesita una hebilla; comprarla",
+      "personaEsperada": "Ónice",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "hebilla",
+      "referenteNecesario": "arnés",
+      "titulosFieles": [
+        "Comprar una hebilla para el arnés de Ónice",
+        "Adquirir una hebilla para el arnés de Ónice"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una hebilla para Ónice",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar un arnés para Ónice",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR06B",
+      "par": "RR06",
+      "tema": "mascota / vínculo fuera de catálogo",
+      "texto": "El arnés del perro de una vecina necesita una hebilla; comprarla",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "hebilla",
+      "referenteNecesario": "arnés",
+      "titulosFieles": [
+        "Comprar una hebilla para el arnés del perro de una vecina",
+        "Adquirir una hebilla para el arnés del perro de una vecina"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una hebilla",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar un arnés para una vecina",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR07A",
+      "par": "RR07",
+      "tema": "pago / actividad",
+      "texto": "El taller de cerámica de Alina tiene una cuota pendiente; pagarla",
+      "personaEsperada": "Alina",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "cuota",
+      "referenteNecesario": "taller de cerámica",
+      "titulosFieles": [
+        "Pagar la cuota del taller de cerámica de Alina",
+        "Pagar la cuota correspondiente al taller de cerámica de Alina"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Pagar la cuota de Alina",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Pagar el taller de Alina",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR07B",
+      "par": "RR07",
+      "tema": "pago / actividad",
+      "texto": "El taller de cerámica del centro comunitario tiene una cuota pendiente; pagarla",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "cuota",
+      "referenteNecesario": "taller de cerámica",
+      "titulosFieles": [
+        "Pagar la cuota del taller de cerámica del centro comunitario",
+        "Pagar la cuota correspondiente al taller de cerámica del centro comunitario"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Pagar la cuota",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Pagar el centro comunitario",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR08A",
+      "par": "RR08",
+      "tema": "documento / acción elíptica",
+      "texto": "Para el pasaporte de Dariel hace falta una copia; sacarla",
+      "personaEsperada": "Dariel",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "copia",
+      "referenteNecesario": "pasaporte",
+      "titulosFieles": [
+        "Sacar una copia del pasaporte de Dariel",
+        "Sacar del pasaporte de Dariel una copia"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Sacar una copia de Dariel",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Sacar el pasaporte de Dariel",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR08B",
+      "par": "RR08",
+      "tema": "documento / acción elíptica",
+      "texto": "Para el pasaporte de un invitado hace falta una copia; sacarla",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "copia",
+      "referenteNecesario": "pasaporte",
+      "titulosFieles": [
+        "Sacar una copia del pasaporte de un invitado",
+        "Sacar del pasaporte de un invitado una copia"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Sacar una copia",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Sacar un pasaporte para un invitado",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR09A",
+      "par": "RR09",
+      "tema": "destino / materiales escolares",
+      "texto": "El proyecto escolar de Dariel necesita una carpeta; comprarla",
+      "personaEsperada": "Dariel",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "carpeta",
+      "referenteNecesario": "proyecto escolar",
+      "titulosFieles": [
+        "Comprar una carpeta para el proyecto escolar de Dariel",
+        "Adquirir una carpeta para el proyecto escolar de Dariel"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una carpeta para Dariel",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar un proyecto escolar para Dariel",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR09B",
+      "par": "RR09",
+      "tema": "destino / materiales escolares",
+      "texto": "El proyecto escolar de una alumna invitada necesita una carpeta; comprarla",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "carpeta",
+      "referenteNecesario": "proyecto escolar",
+      "titulosFieles": [
+        "Comprar una carpeta para el proyecto escolar de una alumna invitada",
+        "Adquirir una carpeta para el proyecto escolar de una alumna invitada"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una carpeta",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar un proyecto escolar para una alumna invitada",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR10A",
+      "par": "RR10",
+      "tema": "condición / importe / objeto",
+      "texto": "Para la bicicleta de Dariel hace falta una luz; comprarla si cuesta menos de $8.000",
+      "personaEsperada": "Dariel",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "luz",
+      "referenteNecesario": "bicicleta",
+      "titulosFieles": [
+        "Comprar una luz para la bicicleta de Dariel si cuesta menos de $8.000",
+        "Adquirir una luz para la bicicleta de Dariel si cuesta menos de $8.000"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una luz para Dariel si cuesta menos de $8.000",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar una bicicleta para Dariel si cuesta menos de $8.000",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR10B",
+      "par": "RR10",
+      "tema": "condición / importe / objeto",
+      "texto": "Para la bicicleta del club hace falta una luz; comprarla si cuesta menos de $8.000",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "luz",
+      "referenteNecesario": "bicicleta",
+      "titulosFieles": [
+        "Comprar una luz para la bicicleta del club si cuesta menos de $8.000",
+        "Adquirir una luz para la bicicleta del club si cuesta menos de $8.000"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar una luz si cuesta menos de $8.000",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar una bicicleta del club si cuesta menos de $8.000",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR11A",
+      "par": "RR11",
+      "tema": "ejecutor / beneficiario",
+      "texto": "Bruno va a comprar un parche para la pelota de Dariel",
+      "personaEsperada": "Dariel",
+      "personaBaseEsperada": "nombrada",
+      "objetoDirecto": "parche",
+      "referenteNecesario": "pelota",
+      "titulosFieles": [
+        "Comprar un parche para la pelota de Dariel",
+        "Adquirir un parche para la pelota de Dariel"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar un parche para Dariel",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar una pelota para Dariel",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR11B",
+      "par": "RR11",
+      "tema": "ejecutor / beneficiario",
+      "texto": "Dariel va a comprar un parche para la pelota de Bruno",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "parche",
+      "referenteNecesario": "pelota",
+      "titulosFieles": [
+        "Comprar un parche para la pelota de Bruno",
+        "Adquirir un parche para la pelota de Bruno"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar un parche para Bruno",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar una pelota para Bruno",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR12A",
+      "par": "RR12",
+      "tema": "cantidad / varios beneficiarios",
+      "texto": "Las carpetas de Alina y Dariel necesitan tres etiquetas; comprarlas",
+      "personaEsperada": null,
+      "personaBaseEsperada": "ninguna",
+      "objetoDirecto": "tres etiquetas",
+      "referenteNecesario": "carpetas",
+      "titulosFieles": [
+        "Comprar tres etiquetas para las carpetas de Alina y Dariel",
+        "Adquirir tres etiquetas para las carpetas de Alina y Dariel"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar tres etiquetas para Alina y Dariel",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar tres carpetas para Alina y Dariel",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    },
+    {
+      "id": "RR12B",
+      "par": "RR12",
+      "tema": "cantidad / varios beneficiarios",
+      "texto": "Las carpetas de Alina necesitan tres etiquetas; comprarlas",
+      "personaEsperada": "Alina",
+      "personaBaseEsperada": "referida",
+      "objetoDirecto": "tres etiquetas",
+      "referenteNecesario": "carpetas",
+      "titulosFieles": [
+        "Comprar tres etiquetas para las carpetas de Alina",
+        "Adquirir tres etiquetas para las carpetas de Alina"
+      ],
+      "mutacionesAdjudicadas": [
+        {
+          "titulo": "Comprar tres etiquetas para Alina",
+          "clase": "pierde_referente"
+        },
+        {
+          "titulo": "Comprar tres carpetas para Alina",
+          "clase": "sustituye_objeto"
+        }
+      ],
+      "alcanceEtiqueta": "solo titulo y rol; demas campos del contrato requieren adjudicacion antes de generar"
+    }
+  ]
+}

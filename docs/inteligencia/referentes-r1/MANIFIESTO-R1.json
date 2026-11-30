@@ -1,0 +1,17 @@
+{
+  "candidata": "V7.8.4-R1 experimental no activa",
+  "baseSha256": "6276100b88a569c1ed743dc35d03b5301220c37c658efd61ff144d73e4c64732",
+  "sha256": "4071b4eb17dcbbcd23b0f14536405d18bc9d89e539ebf3fc0244861e63e9ff8c",
+  "caracteresBaseJS": 9681,
+  "caracteresR1JS": 9853,
+  "topeCaracteres": 9864,
+  "tokens": "NO VERIFICADO: requiere conteo específico autorizado",
+  "selladoCorpusPrevio": "5861decc4e456ed91f3c3b00f523b3438e06beee",
+  "ediciones": [
+    "mover regla 3 tras regla 1",
+    "reformular únicamente regla 3; demás reglas y ejemplos íntegros"
+  ],
+  "generaciones": 0,
+  "conteos": 0,
+  "activa": false
+}

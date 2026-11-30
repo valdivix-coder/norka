@@ -1,0 +1,11 @@
+{
+  "base": "a8a83bf43ddce28008aef41519cb8e5ccf6e52c3",
+  "etapa": "sellado previo a candidata R1",
+  "capturas": 24,
+  "paresContrastivos": 12,
+  "controlesFieles": 48,
+  "mutacionesConocidas": 48,
+  "sha256": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45",
+  "noGenerar": true,
+  "sinReservaCiega": true
+}

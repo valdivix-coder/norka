@@ -1,0 +1,25 @@
+{
+  "base": "a8a83bf43ddce28008aef41519cb8e5ccf6e52c3",
+  "archivosPreviosIdenticos": 764,
+  "excepcionesEstado": [
+    "docs/AHORA.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/fases/FASE-2.md"
+  ],
+  "archivosNuevosCongelados": 11,
+  "pruebasPreviasReproducidas": 585,
+  "pruebasNuevas": 12,
+  "totalOffline": 597,
+  "arnes": 404,
+  "tipos": true,
+  "linter": true,
+  "generacionesNuevas": 0,
+  "countTokensNuevos": 0,
+  "respuestasRealesR1": 0,
+  "avanceFormal": {
+    "hitos": 4,
+    "total": 30,
+    "ponderado": 15,
+    "meta": 35
+  }
+}

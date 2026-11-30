@@ -1,0 +1,19 @@
+{
+  "base": "a8a83bf43ddce28008aef41519cb8e5ccf6e52c3",
+  "corpusPublicadoAntesDeCandidata": "5861decc4e456ed91f3c3b00f523b3438e06beee",
+  "archivos": {
+    "docs/inteligencia/referentes-r1/CONTRASTES.json": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45",
+    "docs/inteligencia/referentes-r1/SELLO-CONTRASTES.json": "0183fae2ccf32aa062c33b8b60a97e0c4f96a60048140c885c9f4b81cabc450f",
+    "docs/inteligencia/referentes-r1/REVISION-ETIQUETAS.json": "67c8ea8c78ca68382869c81c907d8aeb3197326a3924c13bd4fd3496961e589b",
+    "docs/inteligencia/referentes-r1/CANDIDATA-R1.txt": "4071b4eb17dcbbcd23b0f14536405d18bc9d89e539ebf3fc0244861e63e9ff8c",
+    "docs/inteligencia/referentes-r1/DIFF-R1.patch": "b2e30835efd9b907e47ac269e10e1cb05eec4c399d6c63330bd20ecf40751785",
+    "docs/inteligencia/referentes-r1/MANIFIESTO-R1.json": "0bc48e4eca8f25967d1192845d883888825b1a04d6238761ed3c8e5a2c60513c",
+    "docs/inteligencia/referentes-r1/MANIFIESTO-CUERPOS.json": "f3f34ece0d2a27430d534b6c86dc1b21324323283efdd78b5a7f5b111c571c6a",
+    "evals/referentes-r1/preparar.ts": "eb5c8f2962e5ab18f627da00cd6826de2b382a0c31f7ddb74dc9e01ad13ffcb3",
+    "evals/referentes-r1/preparacion.eval.ts": "97bbb72e0cc873b1adbda8de2ff90df2b283a79a5f55260277c096e4e7fa658f",
+    "evals/vitest.referentes-r1.mts": "caf6484f96c927a5cbed713d4a661324bdbbd51e3e237491f168948ef3c7a732",
+    ".github/workflows/referentes-r1-offline.yml": "82e71583e3dba1336b2078fe2ad05ec89922ecc44f757c9cf73bd34addb41e60"
+  },
+  "noActiva": true,
+  "sinProveedor": true
+}
