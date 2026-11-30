@@ -1,5 +1,9 @@
 # Fase 2 — Captura
 
+## 30-nov-2026 · E4.2 — continuación única activada
+
+Autorización condicional R2-DESARROLLO-37-130 del propietario y mensaje «Continúa» posterior a E4.1. Congelación `911829dff85078498bcffa69995d6682c412f768`, CI 46486931255 verde; activación única `ae04ae8e71f5dd839b21744c98d5eb1c078c42e8`, [ejecución 46487737239](https://github.com/valdivix-coder/norka/actions/runs/46487737239). Solo posiciones 37–130 del plan sellado, máximo 104 nuevas solicitudes y 10 reintentos solo 503/timeout. 36 originales preservadas, D-R2-08-adenda, v3, F14 histórico. No repetir, no relanzar, no E5/reserva/countTokens/producción/main. Al cierre recuperar ZIP, verificar huellas y resultados; E4.3 y E4.4 por separado. Estado: ejecución activa, nuevas respuestas NO VERIFICADAS; avance formal 4/30, 15%; saldo/cargo efectivo NO VERIFICADO. Free Tier confirmado por propietario, presupuesto adicional cero.
+
 ## 30-nov-2026 · E4.1 — v3 y continuación congelada (sin proveedor)
 
 Dictamen auditor A modificada: D-R2-08-adenda preserva alertas de ambos brazos y no detiene diagnóstico por ellas; ambas inelegibles E5 si alguna alerta. Rojo 28d3ba5/CI 46485653651 3 fallos previstos; verde d97692d/CI 46486119132 6/6 y aa77f7a/CI 46486500837 12/12, histórico verde. 36 replay íntegro: 1 alerta estructural (36), 1 R2-B (26), pérdidas en 2 vs 3 posiciones; conjunción 12/18 vs 11/18. Informe, congelación y resumen en `docs/inteligencia/referentes-r2/diagnostico-real/e4/`. 94 posiciones pendientes exactas 37–130; 104 solicitudes máximo, 10 retries solo 503/timeout. Plantilla inactiva, CI de commit de congelación y «continúa» requeridos antes de E4.2. No nuevas llamadas, reserva ni cambios protegidos. Avance formal 4/30, 15%; fase 3 0/11. NO VERIFICADO: adjudicación independiente, resultados restantes, precisión generalizable de v3 y saldo/cargo efectivo.
