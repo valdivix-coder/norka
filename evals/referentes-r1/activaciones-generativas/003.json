@@ -1,0 +1,12 @@
+{
+  "autorizacion": "R1-A1-50-posiciones-100-intentos",
+  "parent": "ecc499d67e572518aafe35cb77172f14dfd7c5ef",
+  "hashPlan": "6926413a77e896f4be96ec23517593bd187a4e3663bd5186ecf3cbc64e5a392f",
+  "posicion": 3,
+  "sha256": "37c4664c4ba17881f053101dd59214f1461685de35d44eeecb076509fa426afd",
+  "maxIntentos": 100,
+  "maxPosiciones": 50,
+  "presupuestoAdicional": 0,
+  "politica": "FREE-TIER-PERMANENTE",
+  "reintento": "503_o_timeout_una_vez"
+}
