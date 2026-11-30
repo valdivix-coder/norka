@@ -1,0 +1,84 @@
+{
+ "base": "44a09161bbb23bc24bd467ec6c1358665305cc9d",
+ "adjudicacionCommit": "1f7e8cb17c97c05dd36558d06230ecec4170757c",
+ "version": "E1-1",
+ "llamadas": {
+  "generaciones": 0,
+  "conteos": 0,
+  "presupuestoAdicional": 0
+ },
+ "archivos": {
+  ".github/workflows/referentes-r2-offline.yml": {
+   "sha256": "109c09f000b27e7b49658ebf860c5c3b441de2e21f5c3835d7769de9367f0cd4",
+   "justificacion": "Ejecutar E0.1 intacta en su estado sellado y E1 sobre HEAD"
+  },
+  "docs/AHORA.md": {
+   "sha256": "58be0683e6f20c19f8f86d5deadd3c00613abd4e4893db503a5fb00fd53648ef",
+   "justificacion": "Adjudicación, trazabilidad, protocolo o estado E1"
+  },
+  "docs/fases/FASE-2.md": {
+   "sha256": "9ac32e8a323852b0ca5699c7bb8682c5a6bf530c3eb0368eea47f58092bf95c2",
+   "justificacion": "Adjudicación, trazabilidad, protocolo o estado E1"
+  },
+  "docs/IMPLEMENTATION_STATUS.md": {
+   "sha256": "e0ce880272b6ab1552c7112556293cb5b23b5ef78c397e257727b3166bd1ff53",
+   "justificacion": "Adjudicación, trazabilidad, protocolo o estado E1"
+  },
+  "docs/inteligencia/referentes-r2/auditoria/CONTROLES-METAMORFICOS-R2-v2.json": {
+   "sha256": "43957dfbaba8025cd2b275c8fa3dcc07d236da2b37ddabaffa01d1b66528c637",
+   "justificacion": "Adjudicación, trazabilidad, protocolo o estado E1"
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/ADENDA-ENCARGO-E1.md": {
+   "sha256": "8620ee04feec775776bda2b1eb0200c217656aa0bc8d8c8aa6eb88289c083475",
+   "justificacion": "Adjudicación, trazabilidad, protocolo o estado E1"
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/AUTORIZACION-CONTEO-R2-v3.plantilla.json": {
+   "sha256": "4267b2d61b51033b933c98af60b9d5fd7642c59576c72117f00c9a1008055e51",
+   "justificacion": "Plantilla inactiva vinculada a nuevo plan"
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/AUTORIZACION-DIAGNOSTICO-R2-v3.plantilla.json": {
+   "sha256": "cacc11971e1073dc0b420204b884085b34a60a8ad7f2017778a407f625730088",
+   "justificacion": "Plantilla inactiva vinculada a nuevo plan"
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/OVERLAY-R2-ADJUDICADO-v2.json": {
+   "sha256": "cd837e27faf7e72347263f4f68baa0370dffa0cfb8a51ee59cd9d4361eb0ff1b",
+   "justificacion": "Adjudicación, trazabilidad, protocolo o estado E1"
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/PLAN-DIAGNOSTICO-R2-v3.json": {
+   "sha256": "66101db6d133507d6c30c02d2d55e0c7ff3deb24793ac53c5acb482e4cc1b586",
+   "justificacion": "Metadatos E1 y huellas, mismos cuerpos"
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/RUTAS-E1-v3.json": {
+   "sha256": "21256deb4ad1a397a01905547601c0ba6eb2a73b6dd70bdde9b11656829a4288",
+   "justificacion": "Adjudicación, trazabilidad, protocolo o estado E1"
+  },
+  "docs/inteligencia/referentes-r2/revision-r2/ADJUDICACION-R2.json": {
+   "sha256": "cdab08e5e9a9cfac83e9a84c4351fa896aa041671ad6019bf185dc1cc02672dc",
+   "justificacion": "Adjudicación, trazabilidad, protocolo o estado E1"
+  },
+  "docs/inteligencia/referentes-r2/revision-r2/INFORME-E1.md": {
+   "sha256": "d95f249b0263fc32af0dcc90d88eac621511a4bd3570ad244fceeda3ac57b4bf",
+   "justificacion": "Adjudicación, trazabilidad, protocolo o estado E1"
+  },
+  "evals/referentes-r2/adjudicacion-e1.eval.ts": {
+   "sha256": "907035543af7ef18b38a137921427cfebdb420af0ec5bdf1aa50d5af611e2a1d",
+   "justificacion": "Pruebas E1 sobre expectativas congeladas y conservación de seguridad"
+  },
+  "evals/referentes-r2/esperados-e1.ts": {
+   "sha256": "38ddb30e2d207916a21657e79010998e559082e39a4652fb419d32549da65987",
+   "justificacion": "Consumo verificado de adjudicación y overlay"
+  },
+  "evals/referentes-r2/evaluador-r2-e1.ts": {
+   "sha256": "00acff6096870784d4579e02de7e650f3bea67a8ab965086507300164f78883d",
+   "justificacion": "Nueva versión, sin cambiar bloque de seguridad"
+  },
+  "evals/referentes-r2/verificar-e1.py": {
+   "sha256": "01125154d6b4aabb629d33101135bea57e76cec247af7d277e621ab5cd163326",
+   "justificacion": "Verificador E1 y protección del árbol previo"
+  },
+  "evals/referentes-r2/vitest.e1.mts": {
+   "sha256": "7ea6eca7131f23f9f5d07eb615b002570e7f9693ebb50981bf143a855685ae00",
+   "justificacion": "Configuración E1"
+  }
+ }
+}

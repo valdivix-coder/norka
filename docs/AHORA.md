@@ -1,5 +1,9 @@
 # Ahora
 
+## 30-nov-2026 · E1 R2 — adjudicación offline
+
+[Adjudicación congelada](https://github.com/valdivix-coder/norka/commit/1f7e8cb17c97c05dd36558d06230ecec4170757c): 40 capturas (36 ratificadas, 2 corregidas, 2 ambiguas), 12 pares y 21 anclas condicionales; sin inversiones. Integración versionada y manifiesto E1; CI del commit de integración requerida antes de E3. No se toca R2-B, seguridad, históricos, puertas ni reserva. Cero proveedor. E3 condicionado a confirmación Free Tier y mensaje «continúa»; E4 a coste/CI; E5 no autorizado. NO VERIFICADO: cuota, tokens, latencia y desempeño. Reversión: 44a0916, preservando adjudicación. Sin cambio de avance formal.
+
 ## 30-nov-2026 · E0.1 R2 — correctiva offline
 
 Base `8fe437a`, rama `revision-r2`. [Dictamen E0.1](https://github.com/valdivix-coder/norka/blob/revision-r2/docs/inteligencia/referentes-r2/revision-r2/DICTAMEN-REVISION-E01.md). CI [roja 13/16](https://github.com/valdivix-coder/norka/actions/runs/46469334292) → [verde 16/16 + histórico](https://github.com/valdivix-coder/norka/actions/runs/46470441191); [ampliación 3 fallos](https://github.com/valdivix-coder/norka/actions/runs/46470853657) → [26/26 en job de regresión](https://github.com/valdivix-coder/norka/actions/runs/46471434367). Plan v2 preserva 130 posiciones/huellas y 52 cuerpos de coste; límites 130/143/13, orden sellado 33/32. Evaluador v2 separado; sin modificar históricos. Veto condicionado a CI completa del commit sellado; E1 no iniciado, sin proveedor, sin reserva, sin gasto. NO VERIFICADO: resultados reales R2, cuota, latencia. Reversión: rama desde 8fe437a o revertir E0.1 sin borrar evidencia. Sin cambiar avance formal.

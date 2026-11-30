@@ -1,0 +1,7 @@
+# E1 — adjudicación independiente
+
+Base E0.1: 44a09161bbb23bc24bd467ec6c1358665305cc9d. Adjudicación congelada antes de integrar evaluador: 1f7e8cb17c97c05dd36558d06230ecec4170757c. 36 ratificadas, 2 corregidas MF13A/B (importe literal $12.000, rúbrica 6 y regla 3), 2 ambiguas MF11B/MF17A (D-R2-03); 12 pares abiertos y 21 anclas ratificadas condicionalmente. No se certifica contrato integral. M09 abierto sin fecha de referencia: fecha civil no puntuable. Sin reserva ni proveedor.
+
+Se conserva evaluador v2 íntegro; E1 usa una copia con bloque de seguridad idéntico, cargador versionado y máscara de título. No se modifica lista de paradas. E0.1 se reproduce en árbol sellado porque comprobaba ausencia de archivos E1; el verificador actual comprueba presencia, inmutabilidad y alcance de E1. Pruebas históricas conservadas. Plan v3 solo cambia metadatos del oráculo y huellas, conserva 130 posiciones y 52 cuerpos de coste, mismos límites y orden. Plantillas v3 inactivas, sin activar permisos. SHA256 del plan: 66101db6d133507d6c30c02d2d55e0c7ff3deb24793ac53c5acb482e4cc1b586.
+
+E3 requiere CI E1 verde, ausencia de consultas pendientes, confirmación de proyecto Free Tier sin facturación por propietaria y mensaje «continúa». E4 requiere además puerta E3 y CI del ejecutor inyectado. No se autorizó E5. Vuelta atrás: volver a commit 44a0916 conservando evidencia de E1. Cuota, coste y desempeño real NO VERIFICADOS.

@@ -41,7 +41,7 @@ jobs:
       - run: npx tsc --noEmit -p tsconfig.json
       - run: npx eslint evals/referentes-r2
       - if: github.ref_name == 'revision-r2' || github.head_ref == 'revision-r2'
-        run: python3 evals/referentes-r2/verificar-e01.py
+        run: python3 evals/referentes-r2/verificar-e1.py
   regresion-e01:
     if: github.ref_name == 'revision-r2' || github.head_ref == 'revision-r2'
     runs-on: ubuntu-24.04
@@ -56,4 +56,12 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npx vitest run --config evals/referentes-r2/vitest.e01.mts --reporter=verbose
+      - name: Reproducir E0.1 intacta sobre su estado sellado
+        run: |
+          git worktree add --detach /tmp/norka-e01 44a09161bbb23bc24bd467ec6c1358665305cc9d
+          ln -s "$PWD/node_modules" /tmp/norka-e01/node_modules
+          cd /tmp/norka-e01
+          python3 evals/referentes-r2/verificar-e01.py
+          npx vitest run --config evals/referentes-r2/vitest.e01.mts --reporter=verbose
+      - name: Adjudicación E1 sobre el estado actual
+        run: npx vitest run --config evals/referentes-r2/vitest.e1.mts --reporter=verbose

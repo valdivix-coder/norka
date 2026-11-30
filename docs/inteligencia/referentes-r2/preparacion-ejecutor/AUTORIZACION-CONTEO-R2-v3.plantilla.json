@@ -1,0 +1,29 @@
+{
+ "activa": false,
+ "estado": "PLANTILLA: no autoriza nada. El propietario la activa escribiendo la frase indicada; el ejecutor copia este archivo sin la extensión .plantilla, completa los campos «COMPLETAR» y lo publica en un commit único.",
+ "modelo": "gemini-3.5-flash-lite",
+ "candidataSha256": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
+ "planSha256": "66101db6d133507d6c30c02d2d55e0c7ff3deb24793ac53c5acb482e4cc1b586",
+ "presupuestoAdicional": 0,
+ "politica": "FREE-TIER-PERMANENTE",
+ "facturacion": "no activar",
+ "cuotaVerificada": "COMPLETAR: captura/fecha del panel de AI Studio del proyecto norka",
+ "commitCongelacion": "COMPLETAR",
+ "autorizacion": "R2-CONTEO-52",
+ "fraseDelPropietario": "Autorizo R2-CONTEO-52",
+ "alcance": "countTokens de los 52 cuerpos históricos con R2-B listados en PLAN-DIAGNOSTICO-R2-v3.json/costoHistorico",
+ "maxSolicitudes": 52,
+ "reintentos": 0,
+ "generaciones": 0,
+ "pausaMs": 1000,
+ "puerta": {
+  "controlV6": 145334,
+  "maximo": 159867,
+  "regla": "suma B ≤ maximo; si no, detener y no generar"
+ },
+ "paradas": [
+  "cualquier HTTP distinto de 200",
+  "huella de cuerpo distinta",
+  "tokens no enteros"
+ ]
+}
