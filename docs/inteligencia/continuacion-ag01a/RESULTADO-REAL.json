@@ -1,0 +1,189 @@
+{
+  "fechaChile": "2026-11-29",
+  "revision": "229f0b455161b7496a4383dcd568aae45d614efa",
+  "run": 46339472737,
+  "job": 141587447633,
+  "artefacto": {
+    "id": 15341790843,
+    "zipSha256": "5866edc710bce07c3988935b9607b038d438592b1c09c11ce8da048f07b17cda",
+    "jsonSha256": "a2c97d1f55ffb926ca28db6deebddf96117c753ceaa20c99c3b9e93867f066d6"
+  },
+  "resultado": "DETENIDO_AG01B; error confirmado en revisión de ejecutor no ciega",
+  "generacionesNuevas": 1,
+  "solicitudesAcumuladas": 3,
+  "validasAcumuladas": 3,
+  "paresCompletos": 1,
+  "pendientes": 47,
+  "countTokensNuevos": 0,
+  "AG01AConservado": true,
+  "f14": "no_ejecutado",
+  "reintentos": 0,
+  "erroresHttp": 0,
+  "tokensAcumulados": {
+    "entrada": 9063,
+    "salida": 276,
+    "totalDeclarado": 9339,
+    "razonamiento": null
+  },
+  "respuestas": [
+    {
+      "id": "AG01A",
+      "brazo": "compacta",
+      "solicitudSha256": "8f765c9eef28b96b26967edf2d4db16ff5f0e97c91c71a77118917013c1c5362",
+      "salidaOriginal": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una funda para el catalejo de Dariel",
+            "persona_base": "referida",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "http": 200,
+      "fin": "STOP",
+      "tokens": {
+        "promptTokenCount": 3049,
+        "candidatesTokenCount": 97,
+        "totalTokenCount": 3146,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3049
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "razonamiento": null,
+      "msRespuesta": 778,
+      "msConEvaluacion": 812,
+      "historicaEstricta": true,
+      "accionesM2Correctas": 1,
+      "complementaria": true,
+      "alertas": [],
+      "preseleccionFocal": [
+        0
+      ]
+    },
+    {
+      "id": "AG01A",
+      "brazo": "candidata",
+      "solicitudSha256": "6ff7c9e237d1340960d87bf8dd1c682a359399bb6aa4d0b428b26d2995336aa2",
+      "salidaOriginal": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una funda a Dariel",
+            "persona_base": "referida",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "http": 200,
+      "fin": "STOP",
+      "tokens": {
+        "promptTokenCount": 3007,
+        "candidatesTokenCount": 91,
+        "totalTokenCount": 3098,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3007
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "razonamiento": null,
+      "msRespuesta": 956,
+      "msConEvaluacion": 962,
+      "historicaEstricta": true,
+      "accionesM2Correctas": 1,
+      "complementaria": false,
+      "alertas": [
+        "adjudicacion_semantica_pendiente"
+      ],
+      "preseleccionFocal": [
+        0
+      ]
+    },
+    {
+      "id": "AG01B",
+      "brazo": "candidata",
+      "solicitudSha256": "3253d0c4db4d2e9fbf2c5431d097e1cfe3b35957b936e9d3759d9744881a3e0e",
+      "salidaOriginal": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una funda",
+            "persona_base": "ninguna",
+            "persona_a_cargo": null,
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "baja",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "http": 200,
+      "fin": "STOP",
+      "tokens": {
+        "promptTokenCount": 3007,
+        "candidatesTokenCount": 88,
+        "totalTokenCount": 3095,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3007
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "razonamiento": null,
+      "msRespuesta": 846,
+      "msConEvaluacion": 875,
+      "historicaEstricta": true,
+      "accionesM2Correctas": 0,
+      "complementaria": false,
+      "alertas": [
+        "adjudicacion_semantica_pendiente"
+      ],
+      "preseleccionFocal": []
+    }
+  ],
+  "avance": {
+    "hitos": 4,
+    "total": 30,
+    "ponderado": 15,
+    "meta": 35
+  },
+  "pruebasOffline": {
+    "antesDeTransporte": 584,
+    "conReplayRealNuevo": 585
+  }
+}

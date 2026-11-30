@@ -375,3 +375,15 @@ El propietario aprobó AG01A-CONT-01 y pidió avanzar hacia datos generativos re
 Avance formal 4/30 y 15% ponderado, fase 3 0/11. Ruta 35% exige completar L1 y L2 (10/30 hitos): resistencia, oficial, ciego, decisión, E2E y piloto/puerta. Preparación actual no se adjudica esos hitos. Examen oficial/B completa, fusión y producción no autorizados por esta continuidad; D56/D57 pendientes. Reversión: abandonar rama o revertir solo nuevas herramientas/notas.
 
 ---
+
+## 29-nov-2026 (Chile) · continuidad real detenida en AG01B
+
+Ingreso Google y cuota gratuitos acreditados; ejecución autorizada en revisión `229f0b4`, run [46339472737](https://github.com/valdivix-coder/norka/actions/runs/46339472737). [Informe comparativo real](../inteligencia/continuacion-ag01a/INFORME-RESULTADO-REAL.md), [resultados](../inteligencia/continuacion-ag01a/RESULTADO-REAL.json). Artefacto 15341790843 descargado y SHA256 verificado, preservado íntegro. La conclusión failure es parada semántica deliberada, no fallo técnico del proveedor.
+
+Una generación nueva HTTP 200/STOP: AG01B estructural «Comprar una funda» omite el referente «catalejo del centro cultural». Persona null/base ninguna/baja correctos; ninguna persona inventada observada. Se detuvo antes del control compacta de AG01B. AG01A y sus dos salidas intactas. Diagnóstico acumulado 3/50 posiciones válidas (6%), 1/25 pares completos (4%), 47 pendientes, F14 no ejecutado. 3 intentos acumulados, cero reintentos/errores HTTP, cero countTokens nuevos. Nueva respuesta 3007 entrada + 88 salida = 3095 tokens; acumulado 9339, razonamiento null/no medido.
+
+Histórica estricta compacta 1/1 vs estructural 2/2; M2 acciones 1/1 vs 1/2; complemento 1/1 vs 0/2. Son denominadores pequeños y relacionados, no precisión global. Pérdida semántica revisada por ejecutor, no juez externo ciego. 584 comprobaciones previas del run aprobadas; replay real adicional 1/1 y arnés 404/404, tipos/linter aprobados: 585 offline, sin duplicar repeticiones.
+
+Mantener parada AG01B: la excepción AG01A no cubre nuevas alertas. No relanzar workflow ni repetir checkpoint original. No promover candidata ni mezclar prompt nuevo con las 47 posiciones residuales. Recomendación: corrección general de referentes y nuevo experimento con congelación propia; no generar sin decisión nueva. Plan 4/30 hitos y 15% ponderado, meta 35% pendiente, fase 3 0/11. Sin producción, fusiones, B completa, oficial ni datos familiares. Reversión: abandonar rama experimental o revertir nuevas adiciones, conservando evidencia.
+
+---
