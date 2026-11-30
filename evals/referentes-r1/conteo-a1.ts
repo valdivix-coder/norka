@@ -9,8 +9,17 @@ export const AUTORIZACION="R1-A1-100-countTokens-solo-sinteticos";
 export const ENDPOINT="https://generativelanguage.googleapis.com/v1beta/models/"+MODELO+":countTokens";
 const ruta=rutaR1+"preparacion-a1/MANIFIESTO-EXPERIMENTAL.json";
 type Slot={id:string;brazo:string;sha256:string};
-export type Cuota={proyecto:"norka";modelo:string;nivel:"Free Tier";sinFacturacionActiva:true;claveCoincide:true;verificadaEn:string;restantesDia:number;rpmDisponible:number;tpmDisponible:number;fuente:string};
+export type CuotaHistorica={proyecto:"norka";modelo:string;nivel:"Free Tier";sinFacturacionActiva:true;claveCoincide:true;verificadaEn:string;restantesDia:number;rpmDisponible:number;tpmDisponible:number;fuente:string};
+export type PoliticaConteo={politica:"FREE-TIER-PERMANENTE-COUNT-V1";proyecto:"norka";modelo:string;nivel:"Free Tier";sinFacturacionActiva:true;declaradaEn:string;fuente:string;presupuestoAdicional:0};
+export type Cuota=CuotaHistorica|PoliticaConteo;
 export function verificarCuotaConteo(c:Cuota|null,ahora:number,pendientes=100){
+ // countTokens is not inference and is not billed; do not invent a remaining inference quota.
+ // Permanent owner policy, actual API rate-limit errors still stop the run.
+ if(c&&"politica" in c){
+  const t=Date.parse(c.declaradaEn);
+  if(c.politica!=="FREE-TIER-PERMANENTE-COUNT-V1"||c.proyecto!=="norka"||c.modelo!==MODELO||c.nivel!=="Free Tier"||c.sinFacturacionActiva!==true||c.presupuestoAdicional!==0||!c.fuente.trim()||!Number.isFinite(t)||t>ahora||!Number.isSafeInteger(pendientes)||pendientes<1||pendientes>100)throw Error("POLITICA_CONTEO_INVALIDA");
+  return 1000;
+ }
  if(!c||c.proyecto!=="norka"||c.modelo!==MODELO||c.nivel!=="Free Tier"||c.sinFacturacionActiva!==true||c.claveCoincide!==true||!c.fuente.trim())throw Error("CUOTA_GRATUITA_NO_VERIFICADA");
  const t=Date.parse(c.verificadaEn);
  if(!Number.isFinite(t)||t>ahora||ahora-t>1800000)throw Error("CUOTA_CADUCADA");

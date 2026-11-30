@@ -7,3 +7,7 @@ NO VERIFICADO: cuota privada actual. No se habilita workflow con secretos ni se 
 ## Activación preparada
 
 Workflow de uso único con registro atómico, artefacto, comparación de padre y manifiesto; la activación está ausente. Nunca relanzar. La CI offline no recibe secretos. Acreditar cuota vigente antes de publicar el único commit de activación. Si caduca o falla una llamada, conservar el expediente y parar; no repetir automáticamente. La respuesta histórica usaba el mismo wrapper generateContentRequest y el mismo endpoint countTokens. No hay permiso de generación. La validación real del transporte permanece pendiente de la cuota.
+
+## Política permanente
+
+Aplicar POLITICA-FREE-TIER.md. CI de dc04f47 4/4 aprobada; nuevo modo pendiente de CI. No se ha activado proveedor.

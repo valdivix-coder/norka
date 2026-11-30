@@ -1,5 +1,12 @@
 # Estado de la implementación
 
+## 30-nov-2026 · política permanente Free Tier (decisión del propietario)
+
+[Política](inteligencia/referentes-r1/preparacion-a1/POLITICA-FREE-TIER.md): presupuesto adicional cero, no activar facturación, no reconfirmar cada 30 minutos. Evidencia del propietario confirma norka gratuito; gráficos Hydrogen no se usan como cuota Flash Lite. countTokens no consume cuota de inferencia según soporte Google; nuevo modo exclusivo countTokens con 1 s de pausa, máximo 100, sin reintentos, paradas duras y sellos intactos. Cuota numérica Flash Lite no medida. Validación CI pendiente; autorización existente de conteo, no generación. Las ramas y guardas históricas se preservan. 4/30, 15%, fase 3 0/11. Reversión: revertir política y nuevo modo, no borrar evidencias.
+
+---
+
+
 ## 30-nov-2026 · R1-A1: ejecutor de conteo y activación cerrada
 
 Autorización de 100 countTokens recibida. Rama `conteo-r1-a1`, [PR #6](https://github.com/valdivix-coder/norka/pull/6). Ejecutor y transporte separados, registro atómico antes/después de cada intento, activación por commit único que no existe aún; nuevo workflow solo se dispara al publicar esa activación. Sin reintentos ni generación. CI inicial detectó TS18047, corregido en 0d23bb0 sin alterar pruebas. Nueva CI pendiente. Cuota autenticada vigente NO VERIFICADA; no se publica activación hasta acreditarla. 0 llamadas reales, 15%, 4/30, fase 3 0/11. Reversión: abandonar rama. No fusionar.

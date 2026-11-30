@@ -20,3 +20,10 @@ test("activación única: rechaza relanzamiento, cambio de padre, manifiesto, ge
  for(const x of [{...c,intento:"2"},{...c,existia:true},{...c,parent:"otro"},{...c,hashManifiesto:"otro"},{...c,diff:[ACTIVACION,"src/otro"]},{...c,ahora:now+1800001}])expect(()=>validarActivacion(m,x)).toThrow();
  expect(()=>validarActivacion({...m,maxGeneraciones:1 as never},c)).toThrow();
 });
+
+test("política permanente de conteo: sin vencimiento de 30 minutos ni saldo de inferencia ficticio",async()=>{
+ const cuota={politica:"FREE-TIER-PERMANENTE-COUNT-V1" as const,proyecto:"norka" as const,modelo:"gemini-3.5-flash-lite",nivel:"Free Tier" as const,sinFacturacionActiva:true as const,declaradaEn:new Date(now-86400000).toISOString(),fuente:"SIMULACION",presupuestoAdicional:0 as const};
+ let n=0;const e=await ejecutarConteo({...env,cuota,transporte:async()=>{n++;return n===1?resp():new Response("",{status:429});}});
+ expect(n).toBe(2);expect(e.parada).toBe("HTTP_429");expect(e.generaciones).toBe(0);
+ await expect(ejecutarConteo({...env,cuota:{...cuota,presupuestoAdicional:1 as never},transporte:async()=>{throw Error("NO DEBE LLAMAR");}})).rejects.toThrow("POLITICA_CONTEO_INVALIDA");
+});
