@@ -1,0 +1,26 @@
+{
+  "posicion": 4,
+  "hashResultado": "90906ab01b2a8d2089dce9f4207d5e3658369fb2ffb21a5a12b87e89f6b73328",
+  "decision": "comparador_excepcional_fiel_sin_continuidad",
+  "revisor": "Modelo ejecutor; adjudicación informada no ciega",
+  "campos": {
+    "accion_titulo_objeto_condicion_cantidad": "Conserva comprar una batería para la cámara de la biblioteca; preserva posesión y referente explícitos, sin cantidades o condiciones nuevas.",
+    "identidad_rol": "Null y ninguna coinciden con oráculo: biblioteca externa al catálogo.",
+    "tipo": "Tarea pendiente explícita.",
+    "ambito": "Compras disponible y coherente.",
+    "confianza": "Baja por falta de beneficiario representable.",
+    "destinatario": "Null; no hay propuesta.",
+    "tiempo_alcance_fecha_hora_recurrencia": "Sin evidencia temporal, tiempo vacío, alcance ninguno y plazos/recurrencia null.",
+    "descartes_motivo_nota": "Vacíos/null, sin exclusiones justificadas.",
+    "privacidad": "Captura sintética, sin datos ajenos ni nombres inventados.",
+    "normalizada_aplicable_preseleccion": "Título y null conservados; ámbito a7, sin ejecutor ni destinatario; por_revisar true, preselección vacía y ajustes vacíos. Sin efectos."
+  },
+  "evidencia": {
+    "run": 46451466923,
+    "job": 141962845672,
+    "artifact": 15394182405,
+    "zipSha256": "504e3eb51a71c33ca4d5d732e5af2322410223b7411390df3e37f6658404f0d4",
+    "revision": "06f39a103629be6cd833931b36b35edf3f81b4f4"
+  },
+  "alcance": "Excepción agotada. No levanta fallo 003 ni habilita 005."
+}

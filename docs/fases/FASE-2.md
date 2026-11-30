@@ -1,5 +1,12 @@
 # Fase 2 — Captura
 
+## 30-nov-2026 · R1-A1 cerrado con cuatro respuestas reales
+
+Excepción 004 completada, 4/50 válidas, 2/25 pares, 46 pendientes no autorizadas, 0 reintentos. Estructural 2/2 vs R1 1/2 conjunción; conserva fallo 003. 12502 tokens totales, $0 adicionales. [Cierre](inteligencia/referentes-r1/preparacion-a1/generativo-real/CIERRE-CUATRO-RESPUESTAS.md), originales archivados. Primer disparo 004 falló antes de transporte, cero solicitudes; recuperación exitosa 46451466923. No 005, no examen oficial, no fusión. Preparar R2 offline desde estructural, 4/30, 15%, fase 3 0/11. Reversión: abandonar R2, conservar evidencias.
+
+---
+
+
 ## 30-nov-2026 · excepción G01 autorizada: únicamente posición 004
 
 Checkpoint 874f09a: preserva 001–003, error 003, oráculo y conteos. Ejecutable separado para RR01B estructural, 1 posición y hasta 2 intentos exclusivamente 503/timeout según autorización previa; no se levanta puerta original. 005 prohibida, sin examen oficial, sin facturación. CI pendiente; no se activa hasta aprobarla. Avance 15%, 4/30. Reversión: abandonar excepción, preservar originales.
