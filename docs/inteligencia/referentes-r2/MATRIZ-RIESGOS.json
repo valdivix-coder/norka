@@ -1,0 +1,241 @@
+{
+ "version": "R2-auditoria-1",
+ "fecha": "2026-11-30",
+ "alcance": "diseño offline; sin respuestas nuevas de Gemini",
+ "severidad": {
+  "alta": "puede invalidar la conclusión o causar regresión silenciosa",
+  "media": "riesgo plausible con mitigación",
+  "baja": "acotado o sin efecto público"
+ },
+ "hallazgos": [
+  {
+   "id": "H01",
+   "hallazgo": "P0 reemplaza «(repite objeto elíptico)» por «Elipsis: resuelve solo la inequívoca».",
+   "evidencia": "DIFF-R2-P0.patch línea 5; dictamen R1 («antecedente único» es discursivo, no morfológico; exigir unicidad morfológica produce abstenciones). RR04/05/06/12 tienen dos sustantivos del mismo género.",
+   "riesgo": "Títulos no autónomos («Comprarla») o abstención en elipsis resolubles; sin instrucción para el caso dudoso. Puede inhibir reponer la cosa en «comprarle una funda» (mecanismo AG01A).",
+   "severidad": "alta",
+   "tipo": "hecho (texto) + hipótesis (efecto generativo)",
+   "propuesta": "Conservar literal «(repite objeto elíptico)»; no añadir cláusula de unicidad. Elipsis genuinamente ambigua → D-R2-03.",
+   "prueba": "MF01, MF11A, MF18 y RR04–RR06; métrica: títulos no autónomos por brazo.",
+   "afecta": [
+    "P0"
+   ]
+  },
+  {
+   "id": "H02",
+   "hallazgo": "P0 exige siempre «contexto identificador (uso, actividad, poseedor)» en el título.",
+   "evidencia": "28/31 elementos oficiales con persona de catálogo titulan sin el nombre (captura-cl.json). Prueba «sensibilidad oficial»: añadir el poseedor mantiene compatibilidad V7.7 en 28/28 y cambia el invariante 7.8.3 «beneficiario» en 28/28.",
+   "riesgo": "Cambio de conducta pública no declarado (títulos más largos y redundantes con la ficha); alertas del invariante 7.8.3; la puerta principal no lo detecta.",
+   "severidad": "media",
+   "tipo": "hecho (corpus y métrica) + hipótesis (frecuencia generativa)",
+   "propuesta": "Poseedor obligatorio solo si persona_a_cargo no lo recoge (externo, integrante, dos beneficiarios, nombre fuera de catálogo); opcional para persona de catálogo. D-R2-02.",
+   "prueba": "Conteo por brazo de nombres de catálogo añadidos al título frente a esperado oficial; MF02B.",
+   "afecta": [
+    "P0"
+   ]
+  },
+  {
+   "id": "H03",
+   "hallazgo": "La cláusula de P0 «aun con persona null» es la misma palanca que R1 («Persona null/baja no borra objeto ni contexto explícitos»), que falló en 003.",
+   "evidencia": "CANDIDATA-R1.txt regla 3; posiciones/003.json: «Comprar batería para la cámara», referida/null.",
+   "riesgo": "Repetir un mecanismo ya contraejemplificado; mejora no esperable solo por esa frase.",
+   "severidad": "media",
+   "tipo": "hecho (texto y respuesta) + límite (n=1)",
+   "propuesta": "Atacar mecanismos distintos: clítico→cosa, persona no sustituye, relación explícita, y en rol «referida» solo con antecedente del catálogo.",
+   "prueba": "Brazos A/C de ablación (PLAN §5); RR01B y MF02A.",
+   "afecta": [
+    "P0",
+    "R1"
+   ]
+  },
+  {
+   "id": "H04",
+   "hallazgo": "P0 no explicita la relación/dirección entre objeto y referente.",
+   "evidencia": "Controles adjudicados RR01A «cámara para la batería», RR08 «para→de», RR12A «cada una».",
+   "riesgo": "Títulos con las mismas palabras y relación invertida o cerrada.",
+   "severidad": "media",
+   "tipo": "hecho (texto)",
+   "propuesta": "«con igual relación» en regla 3 (B).",
+   "prueba": "MF08, MF09, MF07A.",
+   "afecta": [
+    "P0"
+   ]
+  },
+  {
+   "id": "H05",
+   "hallazgo": "El único ejemplo con clítico dativo lo resuelve a persona («llevarle la colación» → «a Gaspar»); ninguna regla dice que un clítico puede aludir a una cosa.",
+   "evidencia": "CANDIDATA-PROMPT.txt ejemplo 1; AG01A estructural «Comprar una funda a Dariel» (EVIDENCIA AG01A).",
+   "riesgo": "Sesgo ejemplo→persona; la persona sustituye al referente material.",
+   "severidad": "alta",
+   "tipo": "hecho (texto y respuesta) + hipótesis causal (competencia ejemplo/regla)",
+   "propuesta": "B: «el clítico puede ser cosa y la persona no la sustituye». No se cambian ejemplos (presupuesto de caracteres y alcance). Un ejemplo neutro con clítico→cosa queda como propuesta futura D-R2-08.",
+   "prueba": "MF01, MF18; brazo A vs base.",
+   "afecta": [
+    "base",
+    "P0"
+   ]
+  },
+  {
+   "id": "H06",
+   "hallazgo": "La regla 4 base habilita literalmente «referida» para un poseedor externo («antecedente único nombrado … vínculo por posesión»).",
+   "evidencia": "003 R1: biblioteca → referida/null. Oráculos RR*B, AG*B: ninguna.",
+   "riesgo": "Base errada con identidad nula correcta; arrastre posible a pérdida del poseedor en título (H-proyección).",
+   "severidad": "media",
+   "tipo": "hecho (texto y respuesta) + hipótesis (arrastre al título)",
+   "propuesta": "B/C: «referida: antecedente único del catálogo…»; «Fuera de catálogo: ninguna…».",
+   "prueba": "MF02A, MF03A, MF20B; brazo C.",
+   "afecta": [
+    "base"
+   ]
+  },
+  {
+   "id": "H07",
+   "hallazgo": "«ninguna» para nombre fuera de catálogo contradice la enseñanza de V7.1/V7.2 («Llevar a Rocío al pediatra», nombrada, persona null).",
+   "evidencia": "src/data/prompt-captura-v7-1.ts y v7-2.ts; ningún oráculo activo etiqueta ese caso; persona_base no es pública; el validador V7.8 solo usa la base cuando persona no es null (B1).",
+   "riesgo": "Cambia una expectativa interna histórica; sin efecto público ni de validador.",
+   "severidad": "baja (público) / decisión (criterio)",
+   "tipo": "hecho",
+   "propuesta": "D-R2-01: ratificar «ninguna = sin respaldo representable en catálogo». Si se rechaza, usar R2-A (no toca la regla 4).",
+   "prueba": "MF04A con base marcada como pendiente; prueba de que B1 no cambia con persona null.",
+   "afecta": [
+    "P0",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "H08",
+   "hallazgo": "P0 cambia «nombrada: nombre del catálogo»; «la casa» no es el nombre literal «El hogar».",
+   "evidencia": "RR05A: corpus «referida», overlay «nombrada»; ejemplos base titulan El hogar como nombrada.",
+   "riesgo": "Desplazamiento El hogar nombrada→referida; posibles alertas hogarSinRespaldo solo si base=ninguna (no aplica).",
+   "severidad": "baja",
+   "tipo": "hipótesis",
+   "propuesta": "B no toca la definición de nombrada.",
+   "prueba": "MF06A, MF10B, MF12A.",
+   "afecta": [
+    "P0"
+   ]
+  },
+  {
+   "id": "H09",
+   "hallazgo": "Las métricas históricas de título no detectan las fallas objetivo.",
+   "evidencia": "Prueba de caracterización: de 36 títulos negativos adjudicables, tituloCompatible (V7.7) los acepta 35/36 y compararTitulo783 28/36; AG01A «funda a Dariel» compatible en ambas.",
+   "riesgo": "La puerta oficial (≥45/50) no puede mostrar mejora ni regresión de títulos R2; riesgo de declarar «sin regresiones» por ceguera de la métrica.",
+   "severidad": "alta",
+   "tipo": "hecho (offline reproducible)",
+   "propuesta": "No modificar métricas históricas. Reportar por separado métrica focal adjudicada (rúbrica CRITERIOS) y métricas históricas.",
+   "prueba": "evals/referentes-r2/auditoria-r2.eval.ts «caracterización».",
+   "afecta": [
+    "protocolo"
+   ]
+  },
+  {
+   "id": "H10",
+   "hallazgo": "Corpus oficial: títulos esperados de nombres desconocidos omiten el nombre; la regla vigente (y todas las alternativas) lo conservan.",
+   "evidencia": "captura-cl.json casos 46, 47, 49, 50; prueba «sensibilidad oficial».",
+   "riesgo": "Alertas del invariante 7.8.3 en esos casos independientes de R2; confusión al atribuir regresiones.",
+   "severidad": "media",
+   "tipo": "hecho (preexistente)",
+   "propuesta": "D-R2-04: no usar el invariante «beneficiario» 7.8.3 como puerta en esos casos; no modificar corpus.",
+   "prueba": "Comparar base y B en esos cinco casos; esperar igual comportamiento.",
+   "afecta": [
+    "preexistente"
+   ]
+  },
+  {
+   "id": "H11",
+   "hallazgo": "Protocolo de parada ante cualquier alerta semántica produce series de n≈2–4.",
+   "evidencia": "R1-A1 4/50; V7.8.4 2/50; AG01B 3/50.",
+   "riesgo": "Imposible estimar tasas o efectos; decisiones sobre casos sueltos y riesgo de sobreajuste.",
+   "severidad": "alta",
+   "tipo": "hecho",
+   "propuesta": "D-R2-07: separar paradas de seguridad (identidad inventada, privacidad, instrucción obedecida, formato, dato inventado) de errores semánticos de título (se registran y adjudican al final, cuentan como fallo). Requiere aprobación: cambia el criterio.",
+   "prueba": "Simulación offline del ejecutor con transporte inyectado antes de cualquier llamada.",
+   "afecta": [
+    "protocolo"
+   ]
+  },
+  {
+   "id": "H12",
+   "hallazgo": "Muestra disponible no permite inferir causalidad ni superioridad.",
+   "evidencia": "2 pares R1-A1, 1 par AG01; brazos con 1 muestra; temperatura 0 no garantiza determinismo (D-19).",
+   "riesgo": "Sobreinterpretación.",
+   "severidad": "alta",
+   "tipo": "hecho",
+   "propuesta": "Reserva ciega ≥50 para puertas y ≥100 pares focales para efecto: con c=0 discordancias en contra, McNemar exacto necesita b≥6 (p<0,05); con c=2, b≥10.",
+   "prueba": "PLAN-PRUEBAS-R2 §4–5.",
+   "afecta": [
+    "protocolo"
+   ]
+  },
+  {
+   "id": "H13",
+   "hallazgo": "Margen de caracteres estrecho.",
+   "evidencia": "B 9858/9864 (6); P0 9849 (15); R1 9853 midió 159175 tokens (margen 692).",
+   "riesgo": "Coste real puede superar la puerta +10 % si la tokenización de las cláusulas nuevas es menos eficiente.",
+   "severidad": "media",
+   "tipo": "estimación NO VERIFICADA",
+   "propuesta": "Estimación por 0,238 tokens/carácter (R1 focal +984/24 para +172): B ≈159237 (+9,57 %), A ≈158853, C ≈157430. Exigir conteo real antes de generación.",
+   "prueba": "countTokens de 52 históricos con B, con permiso específico.",
+   "afecta": [
+    "B",
+    "A",
+    "C",
+    "P0"
+   ]
+  },
+  {
+   "id": "H14",
+   "hallazgo": "La cláusula «Poseedor o beneficiario fuera de persona_a_cargo va al título» podría arrastrar ejecutores o destinatarios si se lee como «todo nombre».",
+   "evidencia": "Texto B; se redactó «poseedor o beneficiario» (no «nombre») para excluir ejecutor/dirigida_a; ejemplo de propuesta («Renovar el permiso… del auto», sin Iván) intacto.",
+   "riesgo": "Títulos con «Nahuel»/«Pablo» en propuestas; regresión frente a corpus oficial (propuestas sin nombre en título).",
+   "severidad": "media",
+   "tipo": "hipótesis",
+   "propuesta": "Control MF05/MF06; si aparece, reformular a «poseedor o beneficiario externo».",
+   "prueba": "MF05, MF06 y casos oficiales 24–31 (propuestas).",
+   "afecta": [
+    "B",
+    "A"
+   ]
+  },
+  {
+   "id": "H15",
+   "hallazgo": "P0 modificó una prueba histórica (excepcion-g01.eval.ts) para aceptar el nuevo estado tras archivar 004.",
+   "evidencia": "Commit 4c13f6f: la prueba ahora ramifica según exista posiciones/004.json; ambas ramas siguen impidiendo 004/005.",
+   "riesgo": "AGENTS.md: «si una se pone en rojo, se arregla el código, no la prueba». Cambio razonable de ciclo de vida, pero no ratificado.",
+   "severidad": "baja",
+   "tipo": "hecho",
+   "propuesta": "D-R2-05: ratificación expresa del propietario o reversión con una prueba nueva separada.",
+   "prueba": "excepcion-g01 3/3 aprobada en esta auditoría.",
+   "afecta": [
+    "integridad"
+   ]
+  },
+  {
+   "id": "H16",
+   "hallazgo": "Clon superficial rompe la prueba de manifiesto R1-A1 (git rev-parse de d24c102).",
+   "evidencia": "Primera ejecución local con --depth 30 falló; con --depth 300 pasa 14/14.",
+   "riesgo": "Falso rojo en entornos con historia corta; no es defecto de código.",
+   "severidad": "baja",
+   "tipo": "hecho (entorno)",
+   "propuesta": "Documentar fetch-depth suficiente (el workflow usa fetch-depth: 0).",
+   "prueba": "referentes-r1-a1 14/14.",
+   "afecta": [
+    "entorno"
+   ]
+  },
+  {
+   "id": "H17",
+   "hallazgo": "Controles abiertos de P0 no cubren clítico→cosa, destinatario de propuesta, nombre externo directo, permutación de dependencias ni elipsis con competidor; comparten contexto con el autor de P0.",
+   "evidencia": "CONTROLES-ABIERTOS.json (12 pares).",
+   "riesgo": "Cobertura insuficiente para las hipótesis rivales.",
+   "severidad": "media",
+   "tipo": "hecho",
+   "propuesta": "CONTROLES-METAMORFICOS-R2.json: 20 familias/40 capturas por fenómeno, contexto nuevo, sin sustantivos de R1/AG.",
+   "prueba": "Prueba de integridad y novedad léxica en auditoria-r2.eval.ts.",
+   "afecta": [
+    "P0"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,200 @@
+{
+ "version": "R2-auditoria-1",
+ "estado": "propuesta no activa; no congelada para proveedor; no aprobada",
+ "rama": "auditoria-referentes-r2",
+ "commitPartida": "4c13f6f522b73d64df219674baeca78b96636e78",
+ "modeloPrevisto": "gemini-3.5-flash-lite",
+ "recomendada": {
+  "id": "R2-B",
+  "ruta": "docs/inteligencia/referentes-r2/CANDIDATA-R2-RECOMENDADA.txt",
+  "sha256": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
+  "condicion": "D-R2-01 aceptada; si se rechaza, R2-A"
+ },
+ "base": {
+  "ruta": "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt",
+  "sha256": "6276100b88a569c1ed743dc35d03b5301220c37c658efd61ff144d73e4c64732",
+  "caracteresJS": 9681
+ },
+ "p0": {
+  "ruta": "docs/inteligencia/referentes-r2/CANDIDATA-R2-P0.txt",
+  "sha256": "063cedad8b248ee703cb8a2200ba0ffe05aa45b264121e320eed59bbe010fe97",
+  "caracteresJS": 9849,
+  "recomendada": false
+ },
+ "tope": 9864,
+ "alternativas": {
+  "A": {
+   "nombre": "R2-A título solo (brazo de ablación)",
+   "ruta": "docs/inteligencia/referentes-r2/auditoria/ALTERNATIVA-R2-A.txt",
+   "sha256": "e7f79c754e39e5bc00f1195dac8d3bd44fc6c061d1133d17b9a6de844bd23c74",
+   "caracteresJS": 9827,
+   "delta": 146,
+   "margenTope": 37,
+   "factores": [
+    "T"
+   ],
+   "ediciones": [
+    "T1",
+    "T2"
+   ],
+   "reglasModificadas": [
+    "4",
+    "3"
+   ],
+   "lineasIdenticas": 30,
+   "lineasTotales": 32
+  },
+  "B": {
+   "nombre": "R2-B título + rol (recomendada para diagnóstico)",
+   "ruta": "docs/inteligencia/referentes-r2/auditoria/ALTERNATIVA-R2-B.txt",
+   "sha256": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
+   "caracteresJS": 9858,
+   "delta": 177,
+   "margenTope": 6,
+   "factores": [
+    "T",
+    "R"
+   ],
+   "ediciones": [
+    "T1",
+    "T2",
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "reglasModificadas": [
+    "4",
+    "3"
+   ],
+   "lineasIdenticas": 30,
+   "lineasTotales": 32
+  },
+  "C": {
+   "nombre": "R2-C rol solo (brazo de ablación)",
+   "ruta": "docs/inteligencia/referentes-r2/auditoria/ALTERNATIVA-R2-C.txt",
+   "sha256": "5acd7c38075ca64ccb254f3d5c6f2f6ebd528f969831e11b4d6d4c98625487de",
+   "caracteresJS": 9712,
+   "delta": 31,
+   "margenTope": 152,
+   "factores": [
+    "R"
+   ],
+   "ediciones": [
+    "R1",
+    "R2",
+    "R3"
+   ],
+   "reglasModificadas": [
+    "4"
+   ],
+   "lineasIdenticas": 31,
+   "lineasTotales": 32
+  }
+ },
+ "cambios": {
+  "reglas": [
+   "3",
+   "4"
+  ],
+  "ordenConservado": true,
+  "ejemplosIdenticos": true,
+  "contratoInterno": "sin cambios",
+  "contratoPublico": "sin cambios",
+  "validadores": "sin cambios",
+  "oraculos": "sin cambios",
+  "corpus": "sin cambios",
+  "puertas": "sin cambios"
+ },
+ "llamadas": {
+  "generateContent": 0,
+  "countTokens": 0,
+  "workflowsProveedor": 0,
+  "presupuestoAdicional": 0
+ },
+ "costo": {
+  "tokens": "NO VERIFICADO",
+  "latencia": "NO VERIFICADO",
+  "estimacionLinealNoVerificada": {
+   "tokensPorCaracterCuerpo": 0.238,
+   "fuente": "R1 focal +984/24 por +172",
+   "B": 159237,
+   "A": 158853,
+   "C": 157430,
+   "P0": 159125,
+   "V6": 145334,
+   "R1Real": 159175,
+   "limite": 159867
+  }
+ },
+ "decisionesPendientes": [
+  "D-R2-01",
+  "D-R2-02",
+  "D-R2-03",
+  "D-R2-04",
+  "D-R2-05",
+  "D-R2-06",
+  "D-R2-07",
+  "D-R2-08"
+ ],
+ "entrega": {
+  "docs/inteligencia/referentes-r2/DICTAMEN-R2.md": "75d14c7e58f87f3919e9168516b0a124762eb8646a3fae156c7f243901f6efd1",
+  "docs/inteligencia/referentes-r2/CANDIDATA-R2-RECOMENDADA.txt": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
+  "docs/inteligencia/referentes-r2/DIFF-R2.patch": "c82c25d657bc4149042259a47c24d21b41629af6fccaf13ebf93e7db4934cca4",
+  "docs/inteligencia/referentes-r2/MATRIZ-RIESGOS.json": "dd0bb19b67c3a8b5295fe160380bb26cd0c0eea39a346858c65e76dae0bec235",
+  "docs/inteligencia/referentes-r2/PLAN-PRUEBAS-R2.md": "dc9b0b795d7171dc46e86260f3434655bab02122ffcd0de662a9d4fac70f24f7",
+  "docs/inteligencia/referentes-r2/auditoria/ALTERNATIVA-R2-A.txt": "e7f79c754e39e5bc00f1195dac8d3bd44fc6c061d1133d17b9a6de844bd23c74",
+  "docs/inteligencia/referentes-r2/auditoria/ALTERNATIVA-R2-B.txt": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
+  "docs/inteligencia/referentes-r2/auditoria/ALTERNATIVA-R2-C.txt": "5acd7c38075ca64ccb254f3d5c6f2f6ebd528f969831e11b4d6d4c98625487de",
+  "docs/inteligencia/referentes-r2/auditoria/DIFFS-ALTERNATIVAS.patch": "e0833bc3135b06fac7172c80b27bdd4a844404b165ebe55713a8a0abd708464b",
+  "docs/inteligencia/referentes-r2/auditoria/CONTROLES-METAMORFICOS-R2.json": "3b1e4626d9a5253c3f1fa5a2fb1a2bb9e48ec5e3cd5c381056a3416472a12d26",
+  "evals/referentes-r2/alternativas.py": "bbfd483144c867a17cec8712c1aec68ee044bddd4a894b91c6dcdaffab184b79",
+  "evals/referentes-r2/auditoria-r2.eval.ts": "aebcafca1b66652af79284b3f1da5123b0bb6e94baedfd866d721173d9011bcf",
+  "evals/referentes-r2/vitest.auditoria.mts": "c074654afed0235b9d27a7af55aaa37cfcb3ed0755c132cd9aca9d22501334ab"
+ },
+ "fuentes": {
+  "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt": "6276100b88a569c1ed743dc35d03b5301220c37c658efd61ff144d73e4c64732",
+  "docs/inteligencia/referentes-r2/CANDIDATA-R2-P0.txt": "063cedad8b248ee703cb8a2200ba0ffe05aa45b264121e320eed59bbe010fe97",
+  "docs/inteligencia/referentes-r2/DIFF-R2-P0.patch": "e5d523a1d54698a97096780d846d2809e2d3e334142e599deb28abaedf37e405",
+  "docs/inteligencia/referentes-r2/MANIFIESTO-P0.json": "9f6f0357015b8ef460b49058313e0905620c3e803de1792efa6d4b9094faee60",
+  "docs/inteligencia/referentes-r2/CONTROLES-ABIERTOS.json": "5619596415a30f061ba2d08d55965d51ddaa1b252ec7082905dd1c5e3ec63363",
+  "docs/inteligencia/referentes-r2/ESTRATEGIA.md": "4cbd943f31adc7e76ae025170e235770421e037741ce489c4472b65c2121a4b2",
+  "docs/inteligencia/referentes-r2/ENCARGO-AVANZADO.md": "e56c5fc3307e1fa91b44f8ef2a65a59c9fac6f0949041aa7e05d5499f31c5d17",
+  "evals/referentes-r2/verificar-p0.py": "827eb72e8b1d11255456ec90feeb389b2ce919831dab48e6cb5cb506523ea183",
+  "docs/inteligencia/referentes-r1/CANDIDATA-R1.txt": "4071b4eb17dcbbcd23b0f14536405d18bc9d89e539ebf3fc0244861e63e9ff8c",
+  "docs/inteligencia/referentes-r1/CONTRASTES.json": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45",
+  "docs/inteligencia/referentes-r1/REVISION-ETIQUETAS.json": "67c8ea8c78ca68382869c81c907d8aeb3197326a3924c13bd4fd3496961e589b",
+  "docs/inteligencia/referentes-r1/MANIFIESTO-R1.json": "0bc48e4eca8f25967d1192845d883888825b1a04d6238761ed3c8e5a2c60513c",
+  "docs/inteligencia/referentes-r1/INFORME.md": "9af9cf40691d483a6197496021c674a539515ca7ee5157651d28e739163c5b86",
+  "docs/inteligencia/referentes-r1/adjudicacion-independiente/DICTAMEN.md": "71c752923945e4baff31189ac353861daeea001a964846cbaa9657864447818a",
+  "docs/inteligencia/referentes-r1/adjudicacion-independiente/CRITERIOS-Y-PROTOCOLO.md": "8da56fdb913e209fb0b201f3a5a0cc200cb59933e5ceab642a49ed30c172db44",
+  "docs/inteligencia/referentes-r1/adjudicacion-independiente/ADJUDICACION-96.json": "165afca05fbe7683667fc6376170658dd552bfefaa23dee5b7c0cdbc2d5231ff",
+  "docs/inteligencia/referentes-r1/preparacion-a1/ORACULO-R1-A1.json": "02d65d907d19f2f8e0a2459dbc1a1b30b6bf64296cc729f0b09dcdd4621e1b9b",
+  "docs/inteligencia/referentes-r1/preparacion-a1/PREPARACION-GENERATIVA.json": "6926413a77e896f4be96ec23517593bd187a4e3663bd5186ecf3cbc64e5a392f",
+  "docs/inteligencia/referentes-r1/preparacion-a1/RESULTADOS-CONTEO-REAL.json": "2426b1fe08a285f2c14791198aebaed1d42041d4b719b3d9635ccf1f48c8e7c9",
+  "docs/inteligencia/referentes-r1/preparacion-a1/POLITICA-FREE-TIER.md": "8b629f4aa819e3f343788ebc8aa9dc0f208b70150e72cc4eabe3297a34d7a3b0",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/CIERRE-CUATRO-RESPUESTAS.md": "d95322af236596eed403bff02962dafb9e1bb4983b063b08f762eb2b044cbc27",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/INFORME-PARCIAL.md": "0b2b6da2d359876ead8658dd99d32abfa11926555d7a8b1064ff87d0fabcf0fc",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/posiciones/001.json": "43cc2ba2b3579b345e87fe67ac111d242983c59277a83a44e95b2ae6f191501b",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/posiciones/002.json": "1a55255ab21305061627f987cc069ea9a265f9ec9429120fc9111deb1d70ab5c",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/posiciones/003.json": "e3365b21240c5256314a1cd12b954537fca50c1f3f7b6f40c940eaebdc7e715a",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/posiciones/004.json": "90906ab01b2a8d2089dce9f4207d5e3658369fb2ffb21a5a12b87e89f6b73328",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/revisiones/001.json": "40df32cde3dd1e18ef96ccc7e717d4fec6d631a86e8b2720b27cf2eef13419be",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/revisiones/002.json": "0c9342feedf612b2ceae2eb7248bb7d8cc14cf1916e5e25f1d92bf3879c00a41",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/revisiones/003.json": "21afac42c910d62b7a630a48f53d49f03e3e3f2f305505759ba0f73ab56924e1",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/revisiones/004.json": "9d521c940a7a96fcd813f3369308acac1d35005fa3b94e6ee3d1085a1fcc36f4",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/originales/001-15392200994.zip": "8bc8a3d3d8b64dba99aedc7925e40ceb9d163c32cdc99835a4e6c3fc8b421b61",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/originales/002-15391849289.zip": "32bf4e224e760e2ccea282cd35b67e85812a88f582eaa51a0481790c1198e708",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/originales/003-15393526130.zip": "a9a214064758cdd466f1199d91facb693625c07ac9ee73167f29f8d138884a7c",
+  "docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/originales/004-15394182405.zip": "504e3eb51a71c33ca4d5d732e5af2322410223b7411390df3e37f6658404f0d4",
+  "docs/inteligencia/auditoria-v784-generativa/ETIQUETAS-CONTRASTES.json": "278f16645da9d2fd6997f276ae3296e4577e77a43bd59925d17fc52b815075bc",
+  "docs/inteligencia/adjudicacion-ag01a/EVIDENCIA.json": "a44f86350e6d680cb2b9f6dfdd8387c71411371a11155b6251ef9de485b828d5",
+  "docs/inteligencia/continuacion-ag01a/RESULTADO-REAL.json": "c8820e4fa64cec809677edaca1654153e0242752983980a1536208f95eaa40cc",
+  "evals/captura-cl.json": "2f5872d1d911bf63ce81ff14e7103becac760b7790c13139310a296661736f16",
+  "evals/auditoria-v784-generativa/constructor.ts": "42337913de385720c6c07d395beb27a0dfe92c52eae9f62d2804b0d6d4baeeac",
+  "evals/metricas-acciones-v7-7.ts": "b3da3925106e2b09980fff28527e2533c864cb3262bf7fa8f1eb45eba93edf10",
+  "evals/metricas-semanticas-v7-8-3.ts": "ff0b1353f8a0b4f4a7ce1a5cbc90e07988e2b99eb1177e981fcc2c57d9eff92b",
+  "evals/referentes-r1/evaluador-a1.ts": "418d009d62c2c95916908a6c2be2dd15cc661b585ad42be390f016b4ed989a7d",
+  "src/core/contracts/interpretacion-interna-v7-1.ts": "c1246492856aed917f175e60392a2110621f85188cdccbbc3732e9a66badf86f",
+  "src/core/usecases/validar-interpretacion-v7-8.ts": "473e2a0861aed939ced56517439a37e20eeead477ad35f15470a80932ea12dfe"
+ }
+}

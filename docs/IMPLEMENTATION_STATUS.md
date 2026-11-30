@@ -1,5 +1,12 @@
 # Estado de la implementación
 
+## 30-nov-2026 · Auditoría avanzada R2: P0 no recomendada, R2-B propuesta para diagnóstico, sin proveedor
+
+Rama `auditoria-referentes-r2` desde 4c13f6f, sin fusionar. [Dictamen](inteligencia/referentes-r2/DICTAMEN-R2.md), [candidata recomendada](inteligencia/referentes-r2/CANDIDATA-R2-RECOMENDADA.txt), [diff](inteligencia/referentes-r2/DIFF-R2.patch), [matriz de riesgos](inteligencia/referentes-r2/MATRIZ-RIESGOS.json), [plan](inteligencia/referentes-r2/PLAN-PRUEBAS-R2.md), [manifiesto](inteligencia/referentes-r2/MANIFIESTO-R2.json), [verificación](inteligencia/referentes-r2/VERIFICACION-OFFLINE.md). P0 no recomendada: quita «repite objeto elíptico», fuerza poseedor de catálogo en título (28/31 oficiales sin nombre), repite la palanca que falló en 003, no protege relación ni clítico→cosa. R2-B (9858 JS, +177, margen 6) cambia solo reglas 3 y 4; brazos de ablación R2-A (título) y R2-C (rol). Hallazgo: métricas históricas de título aceptan 35/36 (V7.7) y 28/36 (7.8.3) negativos de control, incluida la pérdida AG01A. 20 familias metamórficas abiertas (40 capturas), no ciegas. Decisiones pendientes D-R2-01…08 (significado de «ninguna», poseedor de catálogo en título, protocolo de parada). Tokens/latencia NO VERIFICADOS (estimación B ≈159237, tope 159867). 0 Gemini/countTokens, presupuesto adicional cero; oráculos, corpus, puertas y producción intactos. 4/30, 15 %, F3 0/11, sin sumar hitos. Reversión: abandonar rama. Siguiente: decisiones del propietario y adjudicación independiente de controles; sin proveedor.
+
+---
+
+
 ## 30-nov-2026 · R2-P0 preparado desde estructural, no activo
 
 R1-A1 cerrado en e780085 (4/50 válidas, 2 pares; 003 fallo, 004 excepción agotada). Rama independiente preparacion-referentes-r2. Candidata P0 de 9849 caracteres, solo reglas 4 y 3, mismo orden; no aprobación ni tokens reales. Estrategia, 12 pares documentales abiertos y encargo avanzado en docs/inteligencia/referentes-r2/. Prueba histórica de checkpoint conserva rechazo después de archivo 004; sin cambios de guardas, oráculos ni producción. CI pendiente. 0 nuevas llamadas Gemini/countTokens, presupuesto adicional cero. 4/30, 15%, F3 0/11. Reversión: abandonar rama. Próximo: auditoría avanzada independiente de diseño (no ciega a casos conocidos), validar antes de autorizar proveedor.
