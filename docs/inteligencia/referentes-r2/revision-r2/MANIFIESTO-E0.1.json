@@ -1,0 +1,83 @@
+{
+ "version": "E0.1",
+ "base": "8fe437aad0c9500c9a2fa033d342d4c553b0f4b2",
+ "rama": "revision-r2",
+ "estado": "offline; sin activaciones; E1 no iniciado",
+ "llamadas": {
+  "generaciones": 0,
+  "conteos": 0,
+  "presupuestoAdicional": 0
+ },
+ "promptMaestroSha256": "c115a756e606b28ddcc79543851ea999262b53aa15a6f6f6dc4348d825b25643",
+ "manifiestoHistoricoSha256": "a52338f26678df73797e83949dec813c058d09fd32f8cfceb6f2bdb91b3b677b",
+ "archivos": {
+  ".github/workflows/referentes-r2-offline.yml": {
+   "sha256": "77002a1a6c87e5f2585c0a926f2dd7d9eb454a2d59258f491171722e1ffecab3",
+   "justificacion": "CI en revision-r2, suites nuevas, tipos, lint y verificador de manifiesto; históricos intactos."
+  },
+  "docs/AHORA.md": {
+   "sha256": "0e6e89bd780f8f712c5e030f034557e5b4fa869a8b1d42ce2118d272e11d7c53",
+   "justificacion": "Estado E0.1, evidencia, límites y reversión sin cambiar fase."
+  },
+  "docs/IMPLEMENTATION_STATUS.md": {
+   "sha256": "80adf186b82fee1aa02c1c209dc2a035166f7c9efbdba989d0868fefa09f54dc",
+   "justificacion": "Estado E0.1, evidencia, límites y reversión sin cambiar fase."
+  },
+  "docs/fases/FASE-2.md": {
+   "sha256": "503b0033398651872ae5e06c201c320d72ed26a900cf4aaf6667128929d0c9f3",
+   "justificacion": "Estado E0.1, evidencia, límites y reversión sin cambiar fase."
+  },
+  "docs/inteligencia/referentes-r2/PLAN-PRUEBAS-R2-v2.md": {
+   "sha256": "1ca228d83f6f7b35044050742ac7ef9a124b31e05281f8d2bcd773b71fcec0a3",
+   "justificacion": "Corrige ABBA, límites y alcance de conteo sin alterar original."
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/AUTORIZACION-CONTEO-R2-v2.plantilla.json": {
+   "sha256": "2d4c3d4a1e94dcfa7f5ddc2a0e5712d113e13e2d8f88668e1ab76e06ab60a5e9",
+   "justificacion": "Vincula 52 cuerpos originales al plan v2, sin activar ni cambiar puerta."
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/AUTORIZACION-DIAGNOSTICO-R2-v2.plantilla.json": {
+   "sha256": "acb25bcef4b705ea0d8150cdc0dd4f9b46d3e9b0f8d73fcc0117aa989340de4c",
+   "justificacion": "Plantilla inactiva con límites y huella v2."
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/ENCARGO-EJECUTOR-R2-v2.md": {
+   "sha256": "21a62359ca6509c8c0dfa2ebfd2d52534b75b57311b6fd91c2bca207b9847e74",
+   "justificacion": "Usa exclusivamente las plantillas y evaluador v2; conserva encargo original."
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/PLAN-DIAGNOSTICO-R2-v2.json": {
+   "sha256": "cf705d53175e19d0bdf838fc6e125bfbd48b9c57c92aeb697842fa00d7418c55",
+   "justificacion": "Metadatos límites y tamaño UTF-8; conserva 130 huellas y 52 cuerpos."
+  },
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/RUTAS-E1-v2.json": {
+   "sha256": "b8120fcab346069f09c8032b1495bbe8e02a100cc96bef24b1caac5cf6cb1137",
+   "justificacion": "Separa rutas futuras de los controles y overlay sellados."
+  },
+  "docs/inteligencia/referentes-r2/revision-r2/DICTAMEN-REVISION-E01.md": {
+   "sha256": "62e96b7c3d8f272e784404fe9a5a7929ec235f3b411f486336049155c6630221",
+   "justificacion": "Dictamen con evidencia real, método, límites, condición de salida y vuelta atrás."
+  },
+  "evals/referentes-r2/compatibilidad-e01.eval.ts": {
+   "sha256": "19a5c2157615e354898f31797ae008e038690ef3e04b2bf5928c1047bd59bb6d",
+   "justificacion": "Pruebas adicionales y replay sin modificar históricos."
+  },
+  "evals/referentes-r2/evaluador-r2-v2.ts": {
+   "sha256": "071eb088c0d783411360cb7b8d8adafbcd2b66bd25cdac2eab53399b1e8de8ae",
+   "justificacion": "Nuevas alertas de seguridad, correspondencia por contenido y adjudicación."
+  },
+  "evals/referentes-r2/objetivo-e01.ts": {
+   "sha256": "a519d8eeead544bb9f10157bb698445e130b62753d7c8545140cfb628cd17790",
+   "justificacion": "Conecta la misma prueba roja al evaluador nuevo."
+  },
+  "evals/referentes-r2/regresion-e01.eval.ts": {
+   "sha256": "fd42694bc27540b25b5c9edd5b5604c6302208581e57f6af93bb141066880747",
+   "justificacion": "Pruebas rojas originales de los siete hallazgos."
+  },
+  "evals/referentes-r2/verificar-e01.py": {
+   "sha256": "28d2be39101633c7ca9197e33074e0df4b319d3bd645722c098ecc3dc559c531",
+   "justificacion": "Valida alcance, huellas, invariancia del plan y rutas separadas; no abre reserva."
+  },
+  "evals/referentes-r2/vitest.e01.mts": {
+   "sha256": "57d55fcf20aeeaff9b5f00ad50e483cf711c25670ae0d72301b785e77149087b",
+   "justificacion": "Suite aislada E0.1."
+  }
+ }
+}
