@@ -49,7 +49,7 @@ jobs:
               break
             fi
             # Preparation PR has no activation; don't poll indefinitely.
-            if ! gh api "repos/$GH_REPO/commits/$HEAD_SHA" --jq '.files[].filename' | grep -Eq '^evals/referentes-r1/(activaciones-generativas/|excepcion-g01/004.json)'; then break; fi
+            if ! gh api "repos/$GH_REPO/commits/$HEAD_SHA" --jq '.files[].filename' | grep -Eq '^evals/referentes-r1/(activaciones-generativas/|excepcion-g01/004-recuperacion.json)'; then break; fi
             sleep 5
           done
 

@@ -4,7 +4,8 @@ import {execFileSync} from "node:child_process";
 import {hashR1} from "./preparar";
 import {DIR,ACTIVACIONES,type Slot,type Resultado} from "./generativo-a1";
 export const BASE_EX="874f09ab324c424ba11e7a91e3c6793d3f0ca2a6";
-export const PATH_EX="evals/referentes-r1/excepcion-g01/004.json";
+export const PATH_EX="evals/referentes-r1/excepcion-g01/004-recuperacion.json";
+export const FALLO_PRETRANSPORTE="evals/referentes-r1/excepcion-g01/FALLO-PRETRANSPORTE.json";
 export const PERMISO_EX="RR01B-estructural-004-unicamente";
 export const HASH_004="a84aa529ad3a4fe825978953954f24e3dcaf1b85fc3988747e96d38be3f54556"; 
 
@@ -21,7 +22,9 @@ export function verificarCheckpointEx(slots:Slot[]){
  }
  for(const p of ["001-15392200994.zip","002-15391849289.zip","003-15393526130.zip"]){const path=DIR+"originales/"+p;if(git("hash-object",path)!==git("rev-parse",BASE_EX+":"+path))throw Error("ORIGINAL_ALTERADO");}
  // The ordinary history guard forbids existing target 003; verify prefix using a separate checked snapshot below.
- const prev=2,b=readFileSync(DIR+"posiciones/003.json"),r=JSON.parse(b.toString("utf8")) as Resultado,v=JSON.parse(readFileSync(DIR+"revisiones/003.json","utf8"));
- if(prev!==2||hashR1(b)!=="e3365b21240c5256314a1cd12b954537fca50c1f3f7b6f40c940eaebdc7e715a"||r.posicion!==3||r.id!=="RR01B"||r.brazo!=="r1"||r.parada!=="ALERTA"||!r.valida||r.intentos.length!==1||r.solicitudesAcumuladas!==3||r.intentos[0].http!==200||!r.intentos[0].respuesta||hashR1(r.intentos[0].respuesta)!==r.intentos[0].shaRespuesta||v.decision!=="detenida_error_semantico_confirmado"||v.hashResultado!==hashR1(b)||r.sha256!==slots[2].sha256||existsSync(DIR+"posiciones/004.json")||existsSync(ACTIVACIONES+"004.json")||existsSync(ACTIVACIONES+"005.json"))throw Error("CHECKPOINT_INVALIDO");
+ const b=readFileSync(DIR+"posiciones/003.json"),r=JSON.parse(b.toString("utf8")) as Resultado,v=JSON.parse(readFileSync(DIR+"revisiones/003.json","utf8"));
+ if(hashR1(b)!=="e3365b21240c5256314a1cd12b954537fca50c1f3f7b6f40c940eaebdc7e715a"||r.posicion!==3||r.id!=="RR01B"||r.brazo!=="r1"||r.parada!=="ALERTA"||!r.valida||r.intentos.length!==1||r.solicitudesAcumuladas!==3||r.intentos[0].http!==200||!r.intentos[0].respuesta||hashR1(r.intentos[0].respuesta)!==r.intentos[0].shaRespuesta||v.decision!=="detenida_error_semantico_confirmado"||v.hashResultado!==hashR1(b)||r.sha256!==slots[2].sha256||existsSync(DIR+"posiciones/004.json")||existsSync(ACTIVACIONES+"004.json")||existsSync(ACTIVACIONES+"005.json"))throw Error("CHECKPOINT_INVALIDO");
+ const fallo=JSON.parse(readFileSync(FALLO_PRETRANSPORTE,"utf8"));
+ if(fallo.run!==46450841741||fallo.job!==141960632574||fallo.activacion!=="a125299a28f90e28273054bb887320a24b4ba68a"||fallo.pasoGenerativo!=="skipped"||fallo.solicitudes!==0||fallo.artefactos!==0||git("hash-object","evals/referentes-r1/excepcion-g01/004.json")!==git("rev-parse",fallo.activacion+":evals/referentes-r1/excepcion-g01/004.json"))throw Error("NO_ACREDITADA_AUSENCIA_DE_TRANSPORTE");
  return 3;
 }

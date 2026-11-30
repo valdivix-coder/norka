@@ -2,7 +2,7 @@ name: R1-A1 excepción comparador 004
 on:
   push:
     branches: [diagnostico-r1-a1-real]
-    paths: ['evals/referentes-r1/excepcion-g01/004.json']
+    paths: ['evals/referentes-r1/excepcion-g01/004-recuperacion.json']
 permissions:
   contents: read
 concurrency:
@@ -22,6 +22,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
       - run: python3 evals/referentes-r1/verificar-conteo-real.py
       - run: npx vitest run --config evals/vitest.excepcion-g01.mts
       - run: npx vitest run --config evals/vitest.excepcion-g01-real.mts
