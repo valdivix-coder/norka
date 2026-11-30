@@ -1,0 +1,24 @@
+{
+  "version": "R3-propuesta-1",
+  "estado": "congelado antes de ejecutar factorial E4",
+  "calibracion": {
+    "commit": "30f162314e53f9c1c97c18e6eff1d1c1147dc3b0",
+    "ci": 46515073681,
+    "artefacto": 15425835546,
+    "sha256Zip": "57a8da5dc192e232bc90aa54613e5f8dfa455f6bdc2d05d9b27df417742ec05e",
+    "total": 65,
+    "pruebas": "5/5",
+    "argumentos": 2,
+    "divisiones": 1,
+    "sinCobertura": 8
+  },
+  "codigoGitBlob": "014f5f64dafa8847c2e8ac4f37dfca2979a9eca3",
+  "calibracionGitBlob": "dcb2e0367db53d6ef7594cd0385657917190b0ec",
+  "e4OriginalSha256": "9c3c9806956926dee2a05ad4f2f0eebbed2a4f2dfdd09a99d31df7dedecda1e9",
+  "e43ConsolidacionSha256": "cff239d3a87d13a8e1c685453b65085227fd9f1cc8fcaef65b3667a84f08bb5d",
+  "protocolo": "Factorial 2x2. Aplicar ambas comprobaciones a cada respuesta almacenada, mismo contexto. Medir detectores por separado antes de fusión; medir política conjunta y cambio de preselección; no acreditar nueva fidelidad de texto sin adjudicación. Referencia parcial, excluir desconocidos de denominadores, separar F14. No ajustar código según E4.",
+  "advertencia": "Desarrollo conocido, no reserva ni prueba de generalización: ejecutor conoce los informes E4 y R1 comparte dos capturas con E4; las reglas se calibraron únicamente en las 65 respuestas históricas. No se usarán ejemplos E4 para calibrar después de congelar.",
+  "proveedor": 0,
+  "main": false,
+  "reserva": false
+}
