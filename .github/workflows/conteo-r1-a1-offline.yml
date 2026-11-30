@@ -53,3 +53,7 @@ jobs:
             gh api "repos/$GH_REPO/actions/runs/$id/jobs?per_page=100" --jq '{jobs:[.jobs[] | {id,name,status,conclusion,steps:[.steps[] | {name,status,conclusion}]}]}' 
             gh api "repos/$GH_REPO/actions/runs/$id/artifacts?per_page=100" --jq '{artifacts:[.artifacts[] | {id,name,expired,size_in_bytes}]}'
           done
+          # Recuperación de un artefacto ya creado; no se llama al proveedor.
+          gh api "repos/$GH_REPO/actions/artifacts/15389671758/zip" > /tmp/conteo-r1-a1-original.zip
+          echo "fbdc9cda3bc45356247b1d0c4a25bc44cbd9d7707ae9c83a96fbb9f962a61ca2  /tmp/conteo-r1-a1-original.zip" | sha256sum -c -
+          echo "R1_A1_ARCHIVO_BASE64 $(base64 -w0 /tmp/conteo-r1-a1-original.zip)"
