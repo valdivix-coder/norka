@@ -1,0 +1,33 @@
+name: E4.1 v3 offline
+on:
+  push:
+    branches: [diagnostico-r2-real]
+    paths: ['evals/generativo-r2-v3/**','.github/workflows/e4-v3-offline.yml','docs/inteligencia/referentes-r2/preparacion-ejecutor/DECISIONES-R2.md']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/generativo-r2/verificar-e4-original.py docs/inteligencia/referentes-r2/diagnostico-real/e4/originales/15406674061.zip
+      - run: npx vitest run --config evals/generativo-r2-v3/vitest.mts
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - run: npx vitest run --config evals/referentes-r2/vitest.e1.mts
+      - run: npx vitest run --config evals/generativo-r2/vitest.offline.mts
+      - run: npx tsc --noEmit -p tsconfig.json
+      - run: npx eslint evals/generativo-r2-v3
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: e4-v3-offline
+          path: /tmp/e4-v3-offline/
+          if-no-files-found: ignore

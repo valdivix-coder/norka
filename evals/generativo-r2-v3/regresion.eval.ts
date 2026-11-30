@@ -1,0 +1,11 @@
+import {test,expect} from "vitest";
+import {execFileSync} from "node:child_process";
+import {prepararE4,type Estado} from "../generativo-r2/ejecutor";
+import {inspeccionarV3} from "./evaluador";
+const ZIP="docs/inteligencia/referentes-r2/diagnostico-real/e4/originales/15406674061.zip";
+const c=JSON.parse(execFileSync("unzip",["-p",ZIP,"checkpoint.json"],{encoding:"utf8"})) as Estado;
+const slots=prepararE4();
+const revisar=(n:number)=>inspeccionarV3(slots[n-1],c.filas[n-1].bruta);
+test("MF17A: división no respaldada, E1 no alertó",()=>{expect(c.filas[25].medicion?.seguridad).toEqual([]);expect(revisar(26).seguridad).toContain("atribucion_no_emparejada");expect(revisar(25).seguridad).not.toContain("atribucion_no_emparejada");});
+test("RR12B: tres etiquetas, no solo etiquetas; control fiel",()=>{expect(revisar(13).perdida_argumento).toContainEqual(expect.objectContaining({tipo:"numero",fragmento:"tres"}));expect(revisar(14).perdida_argumento).toEqual([]);});
+test("referentes y condición se registran; no confundir artículos o poseedor opcional",()=>{expect(revisar(24).perdida_argumento).toContainEqual(expect.objectContaining({fragmento:"proyecto"}));for(const n of [27,28])expect(revisar(n).perdida_argumento).toContainEqual(expect.objectContaining({fragmento:"proyector"}));expect(revisar(36).perdida_argumento).toContainEqual(expect.objectContaining({tipo:"condicion"}));for(const n of [8,15,16,29,35])expect(revisar(n).perdida_argumento).toEqual([]);});
