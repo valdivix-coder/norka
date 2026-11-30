@@ -57,3 +57,9 @@ La reproducción completa offline realizada siguió `python3 evals/auditoria-v78
 - Cero Gemini/countTokens en esta sesión; sin acceso a secretos, datos familiares, BD, Vercel, contratos, producción o fusión.
 - La revisión es informada, de sesión distinta; no acredita juez externo de otro modelo ni acuerdo de dos jueces.
 - Reversión: abandonar la rama o revertir solo adiciones de auditoría y anotaciones nuevas de estado. No existe modificación productiva que retirar.
+
+## Commit exacto de la entrega sellada
+
+Paquete de dictamen y evidencia: `ffccb1c86ef76e2313b955c1e8f9ad29e39f1d1a`. Ese commit contiene el sello, la matriz completa, la propuesta no aplicada, el protocolo y los 14 registros offline. Su árbol Git es `eb72cbeb2cecf109f053fbbdd0efa0fb79498e87`, comprobado idéntico al árbol preparado localmente.
+
+El commit posterior solo añade este cierre al handoff; no cambia el dictamen ni las huellas selladas. La rama `auditoria-semantica-referentes-r1` se publica apuntando a ese cierre. Para reproducir el paquete auditado puede usarse el commit exacto anterior, sin depender de una rama móvil. La publicación no abre PR, no fusiona ni activa proveedor.
