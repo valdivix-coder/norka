@@ -1,0 +1,71 @@
+{
+  "fecha": "2026-11-29",
+  "estado": "autorizado_preparado_offline_bloqueado_cuota_actual",
+  "base": "05c090f0d2b2e2f94ca59295377c8aa9de8fdbc2",
+  "revision": "de7304cacdaff5dd40f66b719ead7a0c24be6935",
+  "run": 46326276925,
+  "job": 141545715566,
+  "arnes": 46326276964,
+  "artefacto": {
+    "id": 15335752275,
+    "sha256": "6ab21c6bb7c47aeed4a9244ad9d41d8ab3ce44a0d2cc459952dfcd8ca882cffb"
+  },
+  "pruebas": {
+    "reproducidas": 553,
+    "preparacion": 5,
+    "nuevas": 11,
+    "totalOffline": 569,
+    "sellosEntrega": 47,
+    "sellosV783": 77
+  },
+  "simulacion": {
+    "posiciones": 50,
+    "paresNuevos": 24,
+    "paresTotales": 25,
+    "intentosEscenarioMaximo": 100,
+    "oraculos": 25,
+    "oraculosSinAlertas": 25,
+    "oraculosSinRegresionEstricta": 25,
+    "nota": "Se suministró el oráculo a ambos brazos, no se midió inferencia, precisión ni velocidad real."
+  },
+  "cuota": {
+    "evidenciaAnteriorLocal": "2026-11-29 07:01 America/Santiago",
+    "vigenciaMaximaMin": 30,
+    "proyecto": "norka",
+    "modelo": "gemini-3.5-flash-lite",
+    "nivelActual": null,
+    "restantesDiaActual": null,
+    "rpmActual": null,
+    "tpmActual": null,
+    "estado": "NO_VERIFICADO; no hay acceso al panel privado",
+    "maxIntentos": 100,
+    "requiereMaxEntradaVerificada": true
+  },
+  "generacion": {
+    "solicitudes": 0,
+    "countTokensNuevos": 0,
+    "paresCompletos": 0,
+    "validasCompacta": 0,
+    "validasCandidata": 0,
+    "precision": null,
+    "latencia": null,
+    "tokensEntrada": null,
+    "tokensSalida": null,
+    "costeAdicionalProveedor": 0
+  },
+  "conteoAnterior": {
+    "controlV6": 145334,
+    "compacta": 159227,
+    "candidata": 157043,
+    "casos": 52,
+    "incrementoCandidataPct": 8.056614419199914,
+    "deltaCompactaPct": -1.3716266713559855
+  },
+  "avance": {
+    "hitos": 4,
+    "total": 30,
+    "ponderado": 15,
+    "fase3": 0,
+    "totalFase3": 11
+  }
+}

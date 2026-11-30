@@ -1,0 +1,18 @@
+{
+  "revision": "de7304cacdaff5dd40f66b719ead7a0c24be6935",
+  "estado": "solo_offline",
+  "blobsGit": {
+    "evals/v784-estructural/diagnostico.ts": "b7ff0159481dbe52e27bc401d7691563fc26efca",
+    "evals/v784-estructural/diagnostico.eval.ts": "cf678116d21b9a3005138aa3058d549703bcf867",
+    "evals/vitest.v784-diagnostico.mts": "657a604f9ec12ede86de78f4e3d75e78c43a8152",
+    ".github/workflows/v784-diagnostico-offline.yml": "6efce4ca365ea263c82aaa3c95710a82b1f8049a",
+    "evals/v784-estructural/preparar.ts": "a6696017c84d90950816b4846d5203e33b7bb926",
+    "evals/v784-estructural/roles.ts": "867bea8a845f18549ff0c772b3d52f6cafc1b96a",
+    "docs/inteligencia/PROPUESTA-ADJUDICACION-DIAGNOSTICO-V784.md": "a8a448911e0d2a21919091dc390d3bd9f598c7fc",
+    "docs/inteligencia/auditoria-v784-generativa/CONGELACION-ENTREGA.json": "e3da5632b3ba4d7961865fbf0d30664c1094fcc3",
+    "docs/inteligencia/auditoria-v784-generativa/MANIFIESTO.json": "46753d7c921e1a1ad58eb66cd970aa361d69ea0d",
+    "docs/inteligencia/auditoria-v784-generativa/evidencias/cuerpos-futuros.json": "9e3858c4a13cc6d2873ca0f65da15eec2529dad4",
+    "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt": "10e517bc0f9716890be2d216f0f36b91c9b345ea",
+    "docs/inteligencia/auditoria-v784-generativa/BASE-COMPACTA-9777.txt": "4e5b89123524af1e744c49125c5dc0866f1408aa"
+  }
+}
