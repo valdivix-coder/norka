@@ -1,0 +1,37 @@
+name: E4.2 R2 continuación única autorizada
+on:
+  push:
+    branches: [diagnostico-r2-real]
+    paths: ['docs/inteligencia/referentes-r2/preparacion-ejecutor/AUTORIZACION-CONTINUACION-E4-v3.json']
+permissions:
+  contents: read
+concurrency:
+  group: norka-evaluacion-sintetica
+  cancel-in-progress: false
+jobs:
+  generativo:
+    if: github.ref == 'refs/heads/diagnostico-r2-real' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/generativo-r2/verificar-e4-original.py docs/inteligencia/referentes-r2/diagnostico-real/e4/originales/15406674061.zip
+      - run: python3 evals/conteo-r2/verificar-e3.py
+      - run: npx vitest run --config evals/generativo-r2-v3/vitest.mts
+      - run: npx vitest run --config evals/generativo-r2-v3/vitest.real.mts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e4-v3-real-continuacion
+          path: /tmp/e4-v3-real/
+          if-no-files-found: warn
+          retention-days: 90

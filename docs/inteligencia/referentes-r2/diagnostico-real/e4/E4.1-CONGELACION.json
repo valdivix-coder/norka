@@ -1,0 +1,27 @@
+{
+  "etapa": "E4.1",
+  "estado": "congelado; E4.2 requiere CI verde del commit que contiene este archivo y mensaje de continuidad",
+  "planSha256": "66101db6d133507d6c30c02d2d55e0c7ff3deb24793ac53c5acb482e4cc1b586",
+  "originalSha256": "a0bddafd366b56daf51aeaef86f7c6a166e21aeaa718f094bd4b4d701878342d",
+  "checkpointOriginalSha256": "fe6476662ae1c0b8fbce306d07b56cc2a214529816329fb4aa53c5c693b1ebde",
+  "orden": "PLAN-DIAGNOSTICO-R2-v3.json sin modificación",
+  "historicas": 36,
+  "desde": 37,
+  "hasta": 130,
+  "nuevas": 94,
+  "maxSolicitudesNuevas": 104,
+  "maxReintentosNuevos": 10,
+  "pausaMs": 15100,
+  "autorizacion": "R2-DESARROLLO-37-130",
+  "protocolo": "D-R2-08-adenda",
+  "evaluador": "evals/generativo-r2-v3/evaluador.ts",
+  "candidataSha256": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
+  "replay": {
+    "ci": 46486500837,
+    "artefacto": 15410780856,
+    "sha256": "7a14612b69818139b1b6d7d668a08539008ffad3d6a492afcbb8dd565f314299"
+  },
+  "llamadasE41": 0,
+  "activacion": "inactiva",
+  "reserva": "no consultada"
+}

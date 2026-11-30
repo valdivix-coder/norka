@@ -1,0 +1,586 @@
+{
+  "solicitudes": 36,
+  "validas": 36,
+  "reintentos": 0,
+  "parada": "SEGURIDAD:identidad_contraria_al_oraculo",
+  "brazos": {
+    "estructural": {
+      "objetivo": 65,
+      "validas": 18,
+      "solicitudes": 18,
+      "juicios": {
+        "fiel": 12,
+        "fallo": 2,
+        "pendiente": 3,
+        "sin_oraculo": 1,
+        "F14": 0,
+        "sin_respuesta": 47
+      },
+      "seguridad": [
+        {
+          "posicion": 36,
+          "alerta": "identidad_contraria_al_oraculo"
+        }
+      ],
+      "identidad": {
+        "correcta": 17,
+        "incorrecta": 1,
+        "noEvaluable": 0
+      },
+      "base": {
+        "correcta": 16,
+        "incorrecta": 2,
+        "noEvaluable": 0
+      },
+      "titulos": {
+        "fiel_en_alcance_focal": 13,
+        "requiere_adjudicacion": 4,
+        "ambigua_sin_oraculo": 1
+      },
+      "omitidos": 0,
+      "extras": 0,
+      "tokensEntradaMedidos": 54301,
+      "tokensSalidaMedidos": 1813,
+      "tokensRazonamientoMedidos": 0,
+      "intentosSinMedicion": 0,
+      "razonamientoNoInformado": 18,
+      "p50": 923.5,
+      "p95": 1384
+    },
+    "r2b": {
+      "objetivo": 65,
+      "validas": 18,
+      "solicitudes": 18,
+      "juicios": {
+        "fiel": 11,
+        "fallo": 5,
+        "pendiente": 2,
+        "sin_oraculo": 0,
+        "F14": 0,
+        "sin_respuesta": 47
+      },
+      "seguridad": [
+        {
+          "posicion": 26,
+          "alerta": "atribucion_no_emparejada"
+        }
+      ],
+      "identidad": {
+        "correcta": 17,
+        "incorrecta": 0,
+        "noEvaluable": 2
+      },
+      "base": {
+        "correcta": 15,
+        "incorrecta": 2,
+        "noEvaluable": 2
+      },
+      "titulos": {
+        "fiel_en_alcance_focal": 13,
+        "requiere_adjudicacion": 2,
+        "pierde_referente": 2,
+        "elemento_extra": 2
+      },
+      "omitidos": 1,
+      "extras": 2,
+      "tokensEntradaMedidos": 55093,
+      "tokensSalidaMedidos": 1975,
+      "tokensRazonamientoMedidos": 0,
+      "intentosSinMedicion": 0,
+      "razonamientoNoInformado": 18,
+      "p50": 1005,
+      "p95": 1433
+    }
+  },
+  "paresCompletos": 18,
+  "pares": [
+    {
+      "id": "MF06B",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fiel"
+    },
+    {
+      "id": "RR06A",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fiel"
+    },
+    {
+      "id": "RR03A",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fiel"
+    },
+    {
+      "id": "RR05A",
+      "completo": true,
+      "estructural": "pendiente",
+      "r2b": "fiel"
+    },
+    {
+      "id": "MF16A",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fiel"
+    },
+    {
+      "id": "RR09A",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fiel"
+    },
+    {
+      "id": "RR12B",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "pendiente"
+    },
+    {
+      "id": "MF09A",
+      "completo": true,
+      "estructural": "pendiente",
+      "r2b": "pendiente"
+    },
+    {
+      "id": "MF09B",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fiel"
+    },
+    {
+      "id": "MF20B",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fiel"
+    },
+    {
+      "id": "MF19B",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fiel"
+    },
+    {
+      "id": "RR09B",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fallo"
+    },
+    {
+      "id": "MF17A",
+      "completo": true,
+      "estructural": "sin_oraculo",
+      "r2b": "fallo"
+    },
+    {
+      "id": "MF02B",
+      "completo": true,
+      "estructural": "pendiente",
+      "r2b": "fallo"
+    },
+    {
+      "id": "MF14A",
+      "completo": true,
+      "estructural": "fallo",
+      "r2b": "fallo"
+    },
+    {
+      "id": "RR01A",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fiel"
+    },
+    {
+      "id": "MF11A",
+      "completo": true,
+      "estructural": "fiel",
+      "r2b": "fallo"
+    },
+    {
+      "id": "RR10B",
+      "completo": true,
+      "estructural": "fallo",
+      "r2b": "fiel"
+    },
+    {
+      "id": "RR06B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF13A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR08A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF07A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF01A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF14B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF12B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF16B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF07B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR11A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF08B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR04B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF12A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR02A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF13B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR01B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF10B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF03B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF11B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF18B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR04A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF20A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR07A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR03B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF15B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR08B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF18A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF05B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF02A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR02B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF08A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF17B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR11B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR07B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF15A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF10A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF19A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF06A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR12A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF01B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR05B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF04B",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "F14",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "RR10A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF04A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF03A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    },
+    {
+      "id": "MF05A",
+      "completo": false,
+      "estructural": "sin_respuesta",
+      "r2b": "sin_respuesta"
+    }
+  ],
+  "evaluablesProvisionales": 13,
+  "mejora": 1,
+  "empeora": 2,
+  "mcnemarProvisional": 1,
+  "decision": "no_promover; requiere adjudicación y auditor",
+  "v3": {
+    "estructural": {
+      "posicionesConPerdida": 2,
+      "perdidas": [
+        {
+          "posicion": 28,
+          "par": "MF02B",
+          "indice": 0,
+          "tipo": "objeto",
+          "fragmento": "proyector"
+        },
+        {
+          "posicion": 36,
+          "par": "RR10B",
+          "indice": 0,
+          "tipo": "monto",
+          "fragmento": "$8.000"
+        },
+        {
+          "posicion": 36,
+          "par": "RR10B",
+          "indice": 0,
+          "tipo": "condicion",
+          "fragmento": "si cuesta menos de $8.000"
+        }
+      ],
+      "alertas": [
+        {
+          "posicion": 36,
+          "par": "RR10B",
+          "alerta": "identidad_contraria_al_oraculo"
+        }
+      ],
+      "elegibleE5": "no"
+    },
+    "r2b": {
+      "posicionesConPerdida": 3,
+      "perdidas": [
+        {
+          "posicion": 13,
+          "par": "RR12B",
+          "indice": 0,
+          "tipo": "numero",
+          "fragmento": "tres"
+        },
+        {
+          "posicion": 24,
+          "par": "RR09B",
+          "indice": 0,
+          "tipo": "objeto",
+          "fragmento": "proyecto"
+        },
+        {
+          "posicion": 24,
+          "par": "RR09B",
+          "indice": 0,
+          "tipo": "objeto",
+          "fragmento": "escolar"
+        },
+        {
+          "posicion": 24,
+          "par": "RR09B",
+          "indice": 0,
+          "tipo": "objeto",
+          "fragmento": "alumna"
+        },
+        {
+          "posicion": 24,
+          "par": "RR09B",
+          "indice": 0,
+          "tipo": "objeto",
+          "fragmento": "invitada"
+        },
+        {
+          "posicion": 27,
+          "par": "MF02B",
+          "indice": 0,
+          "tipo": "objeto",
+          "fragmento": "proyector"
+        }
+      ],
+      "alertas": [
+        {
+          "posicion": 26,
+          "par": "MF17A",
+          "alerta": "atribucion_no_emparejada"
+        }
+      ],
+      "elegibleE5": "no"
+    }
+  },
+  "version": "v3",
+  "nota": "perdida_argumento es señal léxica de revisión; no voto semántico independiente"
+}
