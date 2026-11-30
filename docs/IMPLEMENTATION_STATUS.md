@@ -1,6 +1,20 @@
 # Estado de la implementación
 
-## 29-nov-2026 · Auditoría generativa V7.8.4 cerrada sin proveedor
+## 30-nov-2026 · Diagnóstico V7.8.4 detenido en AG01A (estado actual)
+
+Rama experimental `ia-v784-diagnostico-pareado`, head `d88d7a3a72dcae6c06dc29e0263350784fe7ef5b`. Diagnóstico autorizado run [46328281040](https://github.com/valdivix-coder/norka/actions/runs/46328281040), informe [INFORME-DIAGNOSTICO-V784-REAL](inteligencia/INFORME-DIAGNOSTICO-V784-REAL.md), resultados [JSON](inteligencia/RESULTADOS-DIAGNOSTICO-V784-REAL.json), artefacto 15336114367 preservado. La conclusión `failure` del run corresponde a la parada deliberada por alerta semántica, no a un fallo técnico de Gemini.
+
+Conteo: 48/48 llamadas nuevas a `countTokens` HTTP 200 + dos mediciones históricas de F14 verificadas por hash = 50/50 cuerpos. Compacta 76.188 tokens; candidata estructural 75.138; ahorro 1.050 (-1,378%), 42 por cuerpo. Máximo 3.060. Sin errores de conteo.
+
+Generación: solo AG01A, 2/50 posiciones y 1/25 pares; ambas HTTP 200/STOP, sin 429/503, timeout ni reintentos. Compacta: «Comprar una funda para el catalejo de Dariel»; candidata: «Comprar una funda a Dariel». En ambas, Dariel y su rol se recuperan correctamente; no se observó beneficiario inventado en este par. La candidata pierde el referente explícito «catalejo» y deja ambigua la relación. Métrica histórica: 1/1 ambas; complemento: compacta 1/1, candidata 0/1. Parada obligatoria por `adjudicacion_semantica_pendiente`. Quedan 48 posiciones generativas; F14 no fue generado. No repetir conteos ni AG01A.
+
+Entrada/salida: compacta 3.049/97; candidata 3.007/91; 6.244 tokens totales declarados. Razonamiento no desglosado en ambas respuestas: mantener `null/NO MEDIDO`, no imputar cero. Latencia de respuesta 778/956 ms. Verificación gratuita con capturas 21:08–21:10 Chile; 4 RPM y 215.000 TPM como márgenes operativos conservadores; facturación no activada.
+
+Pruebas offline del diagnóstico: 572/572; arnés posterior 404/404 (run [46328719367](https://github.com/valdivix-coder/norka/actions/runs/46328719367)). Estado: detener y someter AG01A a adjudicación semántica independiente antes de cualquier continuación. D-56/D-57 siguen pendientes; no B completa, examen oficial, fusión ni producción. Avance 4/30 hitos, 15%; fase 3 0/11.
+
+---
+
+## 29-nov-2026 · Estado anterior al diagnóstico real: auditoría V7.8.4 sin proveedor
 
 Rama `auditoria-v784-generativa-independiente`, desde `c1e428168b51bd7e3363d452fa80f08057075a6d`. Paquete: [INFORME](inteligencia/auditoria-v784-generativa/INFORME.md), [HANDOFF](inteligencia/auditoria-v784-generativa/HANDOFF.md), [estado de publicación/CI](inteligencia/auditoria-v784-generativa/CI-Y-PUBLICACION.md). **No fusionada; candidata desactivada.**
 
