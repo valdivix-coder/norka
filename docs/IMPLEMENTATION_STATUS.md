@@ -1,5 +1,14 @@
 # Estado de la implementación
 
+## 30-nov-2026 (Chile) · revisión previa R1: tres puntos de adjudicación
+
+Tarea 2.6-R1-R, rama `revision-etiquetas-referentes-r1`, base remota `1fa9d27`. [Informe](/docs/inteligencia/referentes-r1/revision-previa/INFORME.md), [96 clasificaciones](/docs/inteligencia/referentes-r1/revision-previa/REVISION-96-TITULOS.json), [encargo para revisor distinto](/docs/inteligencia/referentes-r1/revision-previa/ENCARGO-ADJUDICACION.md). Revisión informada del contexto ejecutor, no externa/independiente/ciega. 24 capturas y 96 títulos revisados normativamente: 44 positivos compatibles, 4 ambiguos de pasaporte, 48 negativos con una reclasificación propuesta. RR11A base nombrada/referida por posesión por adjudicar. Originales, overlays, candidata, cuerpos y evaluadores intactos; ninguna propuesta aplicada.
+
+No habilita proveedor ni levanta AG01B. R1 sigue sin precisión/tokens/latencia generativa medidos. Siguiente: adjudicación externa de R1-R01/02/03 y alcance de contrato; versionar decisiones y manifiesto final antes de pedir autorización de conteo/diagnóstico. Cambiar capturas implicaría cuerpos/huellas nuevos: no asumir 100 conteos anteriores automáticamente. 0 Gemini/countTokens, D56/D57 pendientes; plan 4/30 y 15%, fase 3 0/11. Reproducción y registro en VERIFICACION.json de la carpeta. Sin cambios de producto, main, BD ni producción. Vuelta atrás: abandonar esta rama o revertir solo notas nuevas y tres anotaciones de estado.
+
+---
+
+
 ## 29-nov-2026 (Chile) · Referentes R1 preparada offline
 
 Rama `ia-v784-referentes-r1`, base `a8a83bf`. [Informe](inteligencia/referentes-r1/INFORME.md), [candidata no activa](inteligencia/referentes-r1/CANDIDATA-R1.txt), [diff](inteligencia/referentes-r1/DIFF-R1.patch), [revisión requerida](inteligencia/referentes-r1/HANDOFF-REVISION.md). R1 reformula y mueve solo regla 3 antes de persona: acción/objeto/contexto necesario se conservan aunque persona sea null/baja. Otras reglas y ejemplos exactos, contrato intacto. 9853 caracteres (+172, +1,78% frente a 9681), tope 9864; tokens/precisión/latencia R1 NO VERIFICADO. No se promete mejora generativa.

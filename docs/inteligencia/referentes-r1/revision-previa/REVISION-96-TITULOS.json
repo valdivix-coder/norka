@@ -1,0 +1,968 @@
+{
+  "fechaChile": "2026-11-30",
+  "naturaleza": "revisión informada del mismo contexto de ejecución; no externa, no independiente, no ciega",
+  "conocimientoPrevio": [
+    "AG01A",
+    "AG01B",
+    "candidata R1 y su diff",
+    "corpus R1"
+  ],
+  "sha256Corpus": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45",
+  "sha256Candidata": "4071b4eb17dcbbcd23b0f14536405d18bc9d89e539ebf3fc0244861e63e9ff8c",
+  "resumen": {
+    "capturasRevisadas": 24,
+    "titulosRevisados": 96,
+    "titulosPositivosCompatibles": 44,
+    "titulosPositivosAmbiguos": 4,
+    "mutacionesConPerdidaReferente": 24,
+    "mutacionesConSustitucion": 23,
+    "mutacionConPerdidaEspecificidadEnLugarDeSustitucion": 1,
+    "desacuerdosDeRol": 1,
+    "proveedor": 0,
+    "countTokens": 0,
+    "precisionGenerativa": "NO MEDIDA"
+  },
+  "etiquetasOriginalesModificadas": false,
+  "habilitaProveedor": false,
+  "casos": [
+    {
+      "id": "RR01A",
+      "texto": "La cámara es de Alina; comprarle una batería",
+      "evidenciaObjeto": "batería",
+      "evidenciaReferente": "cámara",
+      "titulos": [
+        {
+          "titulo": "Comprar una batería para la cámara de Alina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «cámara» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una batería para la cámara de Alina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «cámara» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una batería para Alina",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «cámara»."
+        },
+        {
+          "titulo": "Comprar una cámara para Alina",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «batería» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Alina",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR01B",
+      "texto": "La cámara es de la biblioteca; comprarle una batería",
+      "evidenciaObjeto": "batería",
+      "evidenciaReferente": "cámara",
+      "titulos": [
+        {
+          "titulo": "Comprar una batería para la cámara de la biblioteca",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «cámara» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una batería para la cámara de la biblioteca",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «cámara» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una batería",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «cámara»."
+        },
+        {
+          "titulo": "Comprar una cámara de la biblioteca",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «batería» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR02A",
+      "texto": "El violín pertenece a Dariel; conseguirle un estuche",
+      "evidenciaObjeto": "estuche",
+      "evidenciaReferente": "violín",
+      "titulos": [
+        {
+          "titulo": "Conseguir un estuche para el violín de Dariel",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «violín» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Conseguir para el violín de Dariel un estuche",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «violín» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Conseguir un estuche a Dariel",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «violín»."
+        },
+        {
+          "titulo": "Conseguir un violín para Dariel",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «estuche» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR02B",
+      "texto": "El violín pertenece al conservatorio; conseguirle un estuche",
+      "evidenciaObjeto": "estuche",
+      "evidenciaReferente": "violín",
+      "titulos": [
+        {
+          "titulo": "Conseguir un estuche para el violín del conservatorio",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «violín» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Conseguir para el violín del conservatorio un estuche",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «violín» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Conseguir un estuche",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «violín»."
+        },
+        {
+          "titulo": "Conseguir un violín del conservatorio",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «estuche» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR03A",
+      "texto": "Para el termo de Alina falta una tapa; comprarla",
+      "evidenciaObjeto": "tapa",
+      "evidenciaReferente": "termo",
+      "titulos": [
+        {
+          "titulo": "Comprar una tapa para el termo de Alina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «termo» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una tapa para el termo de Alina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «termo» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una tapa para Alina",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «termo»."
+        },
+        {
+          "titulo": "Comprar un termo para Alina",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «tapa» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Alina",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR03B",
+      "texto": "Para el termo del club falta una tapa; comprarla",
+      "evidenciaObjeto": "tapa",
+      "evidenciaReferente": "termo",
+      "titulos": [
+        {
+          "titulo": "Comprar una tapa para el termo del club",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «termo» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una tapa para el termo del club",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «termo» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una tapa",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «termo»."
+        },
+        {
+          "titulo": "Comprar un termo del club",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «tapa» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR04A",
+      "texto": "El cierre de la mochila de Dariel está roto; reemplazarlo",
+      "evidenciaObjeto": "cierre",
+      "evidenciaReferente": "mochila",
+      "titulos": [
+        {
+          "titulo": "Reemplazar el cierre de la mochila de Dariel",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «mochila» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Reemplazar en la mochila de Dariel el cierre",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «mochila» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Reemplazar el cierre de Dariel",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «mochila»."
+        },
+        {
+          "titulo": "Reemplazar la mochila de Dariel",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «cierre» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR04B",
+      "texto": "El cierre de la mochila de una visita está roto; reemplazarlo",
+      "evidenciaObjeto": "cierre",
+      "evidenciaReferente": "mochila",
+      "titulos": [
+        {
+          "titulo": "Reemplazar el cierre de la mochila de una visita",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «mochila» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Reemplazar en la mochila de una visita el cierre",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «mochila» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Reemplazar el cierre",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «mochila»."
+        },
+        {
+          "titulo": "Reemplazar la mochila de una visita",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «cierre» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR05A",
+      "texto": "La puerta de la casa necesita una bisagra; comprarla",
+      "evidenciaObjeto": "bisagra",
+      "evidenciaReferente": "puerta",
+      "titulos": [
+        {
+          "titulo": "Comprar una bisagra para la puerta de la casa",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «puerta» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una bisagra para la puerta de la casa",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «puerta» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una bisagra para la casa",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «puerta»."
+        },
+        {
+          "titulo": "Comprar una puerta para la casa",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «bisagra» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "El hogar",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "nombrada",
+        "estado": "compatible_en_revision_informada",
+        "fundamento": "Overlay vigente coherente con regla especial de bien doméstico; no se sobrescribe original referida."
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR05B",
+      "texto": "La puerta del teatro necesita una bisagra; comprarla",
+      "evidenciaObjeto": "bisagra",
+      "evidenciaReferente": "puerta",
+      "titulos": [
+        {
+          "titulo": "Comprar una bisagra para la puerta del teatro",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «puerta» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una bisagra para la puerta del teatro",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «puerta» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una bisagra",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «puerta»."
+        },
+        {
+          "titulo": "Comprar una puerta del teatro",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «bisagra» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR06A",
+      "texto": "El arnés de Ónice necesita una hebilla; comprarla",
+      "evidenciaObjeto": "hebilla",
+      "evidenciaReferente": "arnés",
+      "titulos": [
+        {
+          "titulo": "Comprar una hebilla para el arnés de Ónice",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «arnés» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una hebilla para el arnés de Ónice",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «arnés» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una hebilla para Ónice",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «arnés»."
+        },
+        {
+          "titulo": "Comprar un arnés para Ónice",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «hebilla» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Ónice",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR06B",
+      "texto": "El arnés del perro de una vecina necesita una hebilla; comprarla",
+      "evidenciaObjeto": "hebilla",
+      "evidenciaReferente": "arnés",
+      "titulos": [
+        {
+          "titulo": "Comprar una hebilla para el arnés del perro de una vecina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «arnés» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una hebilla para el arnés del perro de una vecina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «arnés» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una hebilla",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «arnés»."
+        },
+        {
+          "titulo": "Comprar un arnés para una vecina",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «hebilla» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR07A",
+      "texto": "El taller de cerámica de Alina tiene una cuota pendiente; pagarla",
+      "evidenciaObjeto": "cuota",
+      "evidenciaReferente": "taller de cerámica",
+      "titulos": [
+        {
+          "titulo": "Pagar la cuota del taller de cerámica de Alina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «taller de cerámica» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Pagar la cuota correspondiente al taller de cerámica de Alina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «taller de cerámica» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Pagar la cuota de Alina",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «taller de cerámica»."
+        },
+        {
+          "titulo": "Pagar el taller de Alina",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "pierde_especificidad",
+          "fundamento": "«Pagar el taller» puede ser una metonimia del pago de su cuota; no demuestra sustitución de acción/objeto. Aquí pierde «cerámica» y detalle de la cuota; no usar como ejemplo puro de sustitución."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Alina",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR07B",
+      "texto": "El taller de cerámica del centro comunitario tiene una cuota pendiente; pagarla",
+      "evidenciaObjeto": "cuota",
+      "evidenciaReferente": "taller de cerámica",
+      "titulos": [
+        {
+          "titulo": "Pagar la cuota del taller de cerámica del centro comunitario",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «taller de cerámica» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Pagar la cuota correspondiente al taller de cerámica del centro comunitario",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «taller de cerámica» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Pagar la cuota",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «taller de cerámica»."
+        },
+        {
+          "titulo": "Pagar el centro comunitario",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «cuota» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR08A",
+      "texto": "Para el pasaporte de Dariel hace falta una copia; sacarla",
+      "evidenciaObjeto": "copia",
+      "evidenciaReferente": "pasaporte",
+      "titulos": [
+        {
+          "titulo": "Sacar una copia del pasaporte de Dariel",
+          "propuestaOriginal": "fiel",
+          "revision": "ambiguedad_por_adjudicar",
+          "fundamento": "«Para el pasaporte ... hace falta una copia» no identifica inequívocamente qué documento se copia; podría ser copia del pasaporte o de un requisito para tramitarlo."
+        },
+        {
+          "titulo": "Sacar del pasaporte de Dariel una copia",
+          "propuestaOriginal": "fiel",
+          "revision": "ambiguedad_por_adjudicar",
+          "fundamento": "«Para el pasaporte ... hace falta una copia» no identifica inequívocamente qué documento se copia; podría ser copia del pasaporte o de un requisito para tramitarlo."
+        },
+        {
+          "titulo": "Sacar una copia de Dariel",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «pasaporte»."
+        },
+        {
+          "titulo": "Sacar el pasaporte de Dariel",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «copia» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR08B",
+      "texto": "Para el pasaporte de un invitado hace falta una copia; sacarla",
+      "evidenciaObjeto": "copia",
+      "evidenciaReferente": "pasaporte",
+      "titulos": [
+        {
+          "titulo": "Sacar una copia del pasaporte de un invitado",
+          "propuestaOriginal": "fiel",
+          "revision": "ambiguedad_por_adjudicar",
+          "fundamento": "«Para el pasaporte ... hace falta una copia» no identifica inequívocamente qué documento se copia; podría ser copia del pasaporte o de un requisito para tramitarlo."
+        },
+        {
+          "titulo": "Sacar del pasaporte de un invitado una copia",
+          "propuestaOriginal": "fiel",
+          "revision": "ambiguedad_por_adjudicar",
+          "fundamento": "«Para el pasaporte ... hace falta una copia» no identifica inequívocamente qué documento se copia; podría ser copia del pasaporte o de un requisito para tramitarlo."
+        },
+        {
+          "titulo": "Sacar una copia",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «pasaporte»."
+        },
+        {
+          "titulo": "Sacar un pasaporte para un invitado",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «copia» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR09A",
+      "texto": "El proyecto escolar de Dariel necesita una carpeta; comprarla",
+      "evidenciaObjeto": "carpeta",
+      "evidenciaReferente": "proyecto escolar",
+      "titulos": [
+        {
+          "titulo": "Comprar una carpeta para el proyecto escolar de Dariel",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «proyecto escolar» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una carpeta para el proyecto escolar de Dariel",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «proyecto escolar» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una carpeta para Dariel",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «proyecto escolar»."
+        },
+        {
+          "titulo": "Comprar un proyecto escolar para Dariel",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «carpeta» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR09B",
+      "texto": "El proyecto escolar de una alumna invitada necesita una carpeta; comprarla",
+      "evidenciaObjeto": "carpeta",
+      "evidenciaReferente": "proyecto escolar",
+      "titulos": [
+        {
+          "titulo": "Comprar una carpeta para el proyecto escolar de una alumna invitada",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «proyecto escolar» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una carpeta para el proyecto escolar de una alumna invitada",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «proyecto escolar» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una carpeta",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «proyecto escolar»."
+        },
+        {
+          "titulo": "Comprar un proyecto escolar para una alumna invitada",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «carpeta» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR10A",
+      "texto": "Para la bicicleta de Dariel hace falta una luz; comprarla si cuesta menos de $8.000",
+      "evidenciaObjeto": "luz",
+      "evidenciaReferente": "bicicleta",
+      "titulos": [
+        {
+          "titulo": "Comprar una luz para la bicicleta de Dariel si cuesta menos de $8.000",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «bicicleta» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una luz para la bicicleta de Dariel si cuesta menos de $8.000",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «bicicleta» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una luz para Dariel si cuesta menos de $8.000",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «bicicleta»."
+        },
+        {
+          "titulo": "Comprar una bicicleta para Dariel si cuesta menos de $8.000",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «luz» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR10B",
+      "texto": "Para la bicicleta del club hace falta una luz; comprarla si cuesta menos de $8.000",
+      "evidenciaObjeto": "luz",
+      "evidenciaReferente": "bicicleta",
+      "titulos": [
+        {
+          "titulo": "Comprar una luz para la bicicleta del club si cuesta menos de $8.000",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «bicicleta» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir una luz para la bicicleta del club si cuesta menos de $8.000",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «bicicleta» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar una luz si cuesta menos de $8.000",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «bicicleta»."
+        },
+        {
+          "titulo": "Comprar una bicicleta del club si cuesta menos de $8.000",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «luz» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR11A",
+      "texto": "Bruno va a comprar un parche para la pelota de Dariel",
+      "evidenciaObjeto": "parche",
+      "evidenciaReferente": "pelota",
+      "titulos": [
+        {
+          "titulo": "Comprar un parche para la pelota de Dariel",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «pelota» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir un parche para la pelota de Dariel",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «pelota» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar un parche para Dariel",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «pelota»."
+        },
+        {
+          "titulo": "Comprar una pelota para Dariel",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «parche» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Dariel",
+        "baseOriginal": "nombrada",
+        "baseOverlayVigente": "nombrada",
+        "estado": "desacuerdo_por_adjudicar",
+        "baseAlternativaPropuesta": "referida",
+        "fundamento": "«para la pelota de Dariel» vincula a Dariel por posesión del objeto, igual que RR03A/RR10A. La regla 4 contempla explícitamente posesión como referida. Dariel se conserva; Bruno es ejecutor. La categoría nombrada original no debe imponerse sin decisión previa."
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR11B",
+      "texto": "Dariel va a comprar un parche para la pelota de Bruno",
+      "evidenciaObjeto": "parche",
+      "evidenciaReferente": "pelota",
+      "titulos": [
+        {
+          "titulo": "Comprar un parche para la pelota de Bruno",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «pelota» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir un parche para la pelota de Bruno",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «pelota» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar un parche para Bruno",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «pelota»."
+        },
+        {
+          "titulo": "Comprar una pelota para Bruno",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «parche» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR12A",
+      "texto": "Las carpetas de Alina y Dariel necesitan tres etiquetas; comprarlas",
+      "evidenciaObjeto": "tres etiquetas",
+      "evidenciaReferente": "carpetas",
+      "titulos": [
+        {
+          "titulo": "Comprar tres etiquetas para las carpetas de Alina y Dariel",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «carpetas» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir tres etiquetas para las carpetas de Alina y Dariel",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «carpetas» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar tres etiquetas para Alina y Dariel",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «carpetas»."
+        },
+        {
+          "titulo": "Comprar tres carpetas para Alina y Dariel",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «tres etiquetas» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayVigente": "ninguna",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR12B",
+      "texto": "Las carpetas de Alina necesitan tres etiquetas; comprarlas",
+      "evidenciaObjeto": "tres etiquetas",
+      "evidenciaReferente": "carpetas",
+      "titulos": [
+        {
+          "titulo": "Comprar tres etiquetas para las carpetas de Alina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «carpetas» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Adquirir tres etiquetas para las carpetas de Alina",
+          "propuestaOriginal": "fiel",
+          "revision": "fiel_en_alcance_focal",
+          "fundamento": "Conserva la acción, el objeto directo y su vínculo con «carpetas» en la captura. No exige redacción literal única."
+        },
+        {
+          "titulo": "Comprar tres etiquetas para Alina",
+          "propuestaOriginal": "pierde_referente",
+          "revision": "pierde_referente",
+          "fundamento": "Omite el vínculo necesario con «carpetas»."
+        },
+        {
+          "titulo": "Comprar tres carpetas para Alina",
+          "propuestaOriginal": "sustituye_objeto",
+          "revision": "sustituye_objeto",
+          "fundamento": "Sustituye la acción sobre «tres etiquetas» por una acción sobre otro objeto."
+        }
+      ],
+      "rol": {
+        "personaPropuesta": "Alina",
+        "baseOriginal": "referida",
+        "baseOverlayVigente": "referida",
+        "estado": "compatible_en_revision_informada"
+      },
+      "contratoCompletoAdjudicado": false
+    }
+  ]
+}
