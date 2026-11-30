@@ -1,0 +1,60 @@
+name: R1-A1 conteo offline
+on:
+  push:
+    branches: [conteo-r1-a1]
+  pull_request:
+    paths: ['evals/referentes-r1/conteo-a1*','evals/vitest.conteo-r1-a1.mts','.github/workflows/conteo-r1-a1-offline.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run arnes
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - run: npx vitest run --config evals/vitest.v784-estructural-preparacion.mts
+      - run: npx vitest run --config evals/vitest.v784-diagnostico.mts
+      - run: npx vitest run --config evals/vitest.v784-transporte-diagnostico.mts
+      - run: npx vitest run --config evals/vitest.adjudicacion-ag01a.mts
+      - run: npx vitest run --config evals/vitest.continuacion-ag01a.mts
+      - run: npx vitest run --config evals/vitest.resultado-continuacion-ag01a.mts
+      - run: npx vitest run --config evals/vitest.referentes-r1.mts
+      - run: npx vitest run --config evals/vitest.referentes-r1-a1.mts
+      - run: npx vitest run --config evals/vitest.conteo-r1-a1.mts
+      - run: python3 evals/referentes-r1/verificar-conteo-real.py
+
+  recuperar-evidencia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Consultar todas las ejecuciones del commit original, sin filtro pull_request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha=7b9454d85da9ea6d86f588f7b39dc343a1925d84
+          gh api --paginate "repos/$GH_REPO/actions/runs?head_sha=$sha&per_page=100" --jq '.workflow_runs[] | {id,name,path,event,head_sha,status,conclusion,run_attempt,html_url}' > /tmp/r1-a1-runs.jsonl
+          echo 'R1_A1_RUNS_INICIO'
+          cat /tmp/r1-a1-runs.jsonl
+          echo 'R1_A1_RUNS_FIN'
+          jq -s '[.[] | select(.event == "push" and .head_sha == "7b9454d85da9ea6d86f588f7b39dc343a1925d84" and (.path | startswith(".github/workflows/conteo-r1-a1-autorizado.yml")))]' /tmp/r1-a1-runs.jsonl > /tmp/r1-a1-live.json
+          echo "R1_A1_REAL_RUNS $(jq -c . /tmp/r1-a1-live.json)"
+          for id in $(jq -r '.[].id' /tmp/r1-a1-live.json); do
+            gh api "repos/$GH_REPO/actions/runs/$id/jobs?per_page=100" --jq '{jobs:[.jobs[] | {id,name,status,conclusion,steps:[.steps[] | {name,status,conclusion}]}]}' 
+            gh api "repos/$GH_REPO/actions/runs/$id/artifacts?per_page=100" --jq '{artifacts:[.artifacts[] | {id,name,expired,size_in_bytes}]}'
+          done
+          # Recuperación de un artefacto ya creado; no se llama al proveedor.
+          gh api "repos/$GH_REPO/actions/artifacts/15389671758/zip" > /tmp/conteo-r1-a1-original.zip
+          echo "fbdc9cda3bc45356247b1d0c4a25bc44cbd9d7707ae9c83a96fbb9f962a61ca2  /tmp/conteo-r1-a1-original.zip" | sha256sum -c -
+          echo "R1_A1_ARCHIVO_BASE64 $(base64 -w0 /tmp/conteo-r1-a1-original.zip)"

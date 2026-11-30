@@ -1,0 +1,35 @@
+name: R1-A1 countTokens autorizado
+on:
+  push:
+    branches: [conteo-r1-a1]
+    paths: ['evals/referentes-r1/activacion-conteo-a1.json']
+permissions:
+  contents: read
+concurrency:
+  group: conteo-r1-a1-autorizado-unico
+  cancel-in-progress: false
+jobs:
+  conteo:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - run: npx vitest run --config evals/vitest.conteo-r1-a1-autorizado.mts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conteo-r1-a1-real
+          path: /tmp/conteo-r1-a1-real/
+          if-no-files-found: warn
+          retention-days: 30

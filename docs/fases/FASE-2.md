@@ -1,5 +1,33 @@
 # Fase 2 — Captura
 
+## 30-nov-2026 · R1-A1 conteo real completo — puerta de costo aprobada
+
+Run [46441310613](https://github.com/valdivix-coder/norka/actions/runs/46441310613), commit de activación 7b9454d. 100/100 countTokens HTTP 200; 100 huellas únicas, 0 reintentos, 0 generaciones, sin parada. 52 históricos R1 159175 vs V6 145334 (+9,52358%, tope +10%, margen 692 tokens). 24 focales estructural 72372 vs R1 73356 (+984, +1,36%, 41 por captura); F14 estructural 3018 reutilizado, R1 3059 real. Máximo observado 3073. ZIP original y JSON preservados, SHA256 verificados. Recuperación de run push mediante job GitHub solo lectura (conector habitual filtra pull_request); no repetir conteos. 621 comprobaciones offline (611+10), 4/4 CI del conteo original. 4/30 hitos, 15%, fase 3 0/11. Política gratuita permanente y presupuesto adicional cero. Siguiente: preparar/validar transporte generativo, mantener paradas y revisión por posición; generación real requiere autorización específica. Sin fusión ni producción.
+
+---
+
+
+## 30-nov-2026 · política permanente Free Tier (decisión del propietario)
+
+[Política](inteligencia/referentes-r1/preparacion-a1/POLITICA-FREE-TIER.md): presupuesto adicional cero, no activar facturación, no reconfirmar cada 30 minutos. Evidencia del propietario confirma norka gratuito; gráficos Hydrogen no se usan como cuota Flash Lite. countTokens no consume cuota de inferencia según soporte Google; nuevo modo exclusivo countTokens con 1 s de pausa, máximo 100, sin reintentos, paradas duras y sellos intactos. Cuota numérica Flash Lite no medida. Validación CI pendiente; autorización existente de conteo, no generación. Las ramas y guardas históricas se preservan. 4/30, 15%, fase 3 0/11. Reversión: revertir política y nuevo modo, no borrar evidencias.
+
+---
+
+
+## 30-nov-2026 · R1-A1: ejecutor de conteo y activación cerrada
+
+Autorización de 100 countTokens recibida. Rama `conteo-r1-a1`, [PR #6](https://github.com/valdivix-coder/norka/pull/6). Ejecutor y transporte separados, registro atómico antes/después de cada intento, activación por commit único que no existe aún; nuevo workflow solo se dispara al publicar esa activación. Sin reintentos ni generación. CI inicial detectó TS18047, corregido en 0d23bb0 sin alterar pruebas. Nueva CI pendiente. Cuota autenticada vigente NO VERIFICADA; no se publica activación hasta acreditarla. 0 llamadas reales, 15%, 4/30, fase 3 0/11. Reversión: abandonar rama. No fusionar.
+
+---
+
+
+## 30-nov-2026 · R1-A1 conteo autorizado, sin transporte activo
+
+El propietario autorizó hasta 100 countTokens de 17f9ae0 y comparabilidad histórica F14/V6 condicionada a huellas. Rama `conteo-r1-a1`, ejecutor y pruebas de transporte inyectado nuevos, sin workflow real ni credenciales. 611 comprobaciones previas aprobadas en 46434477626. CI del conteo pendiente. Cuota Free Tier actual NO VERIFICADA: requiere panel autenticado proyecto norka, modelo, facturación inactiva, clave coincidente y margen de 100 solicitudes. Cero llamadas reales. No reintentos (100 cuerpos/100 intentos), detener cualquier fallo; no generación, no cambios de prompt/producto, no fusión. 4/30 y 15%, fase 3 0/11. Reversión: abandonar rama. Siguiente: evidencia de cuota y transporte de uso único con checkpoint persistente.
+
+---
+
+
 ## 30-nov-2026 · R1-A1: inspección de capas y congelación sin proveedor
 
 CI anterior 72d9f9f: arnés 46433243445, R1 46433243481, R1-A1 46433243648, todos success. Nueva inspección pura de bruta, normalizada, aplicable y preselección; no ejecuta ni afirma seguridad integral, exige adjudicación por posición. F14 separado con rúbrica histórica. Nuevo manifiesto experimental enlaza commit de código y cuerpos exactos, sin habilitar proveedor. Nueva CI pendiente; no se autoriza transporte ni se declara aceptación. 0 Gemini/countTokens; 4/30, 15%, fase 3 0/11. Reversión: revertir solo nuevos archivos/anotaciones en rama experimental. Siguiente: verificar CI final, solicitar autorización específica de conteo y cuota, luego autorización generativa y runner sellado.
