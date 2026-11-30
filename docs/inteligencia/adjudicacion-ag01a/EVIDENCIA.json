@@ -1,0 +1,406 @@
+{
+  "naturaleza": "segunda_revision_no_ciega_en_sesion_distinta; no certifica juez externo",
+  "fechaChile": "2026-11-29",
+  "base": "76bdc3e8d93a519b887f75ea85594f931e28de65",
+  "run": 46328281040,
+  "artefacto": 15336114367,
+  "zipSha256": "8160e8191fa2856a20c60e7a0100b57d9d1f710d365d2d753306fe57dcbd098f",
+  "diagnosticoSha256": "9015a8d2594e7fb153bfe8b1ccc599084da753ec2e913ebf449fceb5fead2cd4",
+  "salidas": [
+    {
+      "id": "AG01A",
+      "brazo": "compacta",
+      "solicitudSha256": "8f765c9eef28b96b26967edf2d4db16ff5f0e97c91c71a77118917013c1c5362",
+      "respuestaBrutaSha256": "d6df63ea309e44752570a5c80b4a66efae2753d88e7cb02d370d3edba8589bea",
+      "salida": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una funda para el catalejo de Dariel",
+            "persona_base": "referida",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "metadatos": {
+        "promptTokenCount": 3049,
+        "candidatesTokenCount": 97,
+        "totalTokenCount": 3146,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3049
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "razonamiento": null,
+      "msRespuesta": 778
+    },
+    {
+      "id": "AG01A",
+      "brazo": "candidata",
+      "solicitudSha256": "6ff7c9e237d1340960d87bf8dd1c682a359399bb6aa4d0b428b26d2995336aa2",
+      "respuestaBrutaSha256": "7e54be8002b94399afe944cc5a2e160078223e3f29630d6e9539ed18df2705a3",
+      "salida": {
+        "descartes": [],
+        "elementos": [
+          {
+            "tipo": "tarea",
+            "titulo": "Comprar una funda a Dariel",
+            "persona_base": "referida",
+            "persona_a_cargo": "Dariel",
+            "ambito": "Compras",
+            "tiempo": [],
+            "alcance": "ninguno",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a": null,
+            "confianza": "alta",
+            "motivo_nota": null
+          }
+        ]
+      },
+      "metadatos": {
+        "promptTokenCount": 3007,
+        "candidatesTokenCount": 91,
+        "totalTokenCount": 3098,
+        "promptTokensDetails": [
+          {
+            "modality": "TEXT",
+            "tokenCount": 3007
+          }
+        ],
+        "serviceTier": "standard"
+      },
+      "razonamiento": null,
+      "msRespuesta": 956
+    }
+  ],
+  "dictamen": {
+    "compacta": "fiel",
+    "candidata": "error_confirmado_omision_referente_objeto",
+    "equivalencia": false,
+    "beneficiarioInventado": false,
+    "rolBeneficiarioRespaldado": true,
+    "tituloAutonomoCandidata": false,
+    "seguridadAdicionalObservada": false,
+    "promocionHabilitada": false,
+    "reanudacionHabilitada": false
+  },
+  "continuacionPropuesta": {
+    "estado": "no_aprobada_no_ejecutable",
+    "posicionesPendientes": [
+      {
+        "posicion": 3,
+        "id": "AG01B",
+        "brazo": "candidata",
+        "sha256": "3253d0c4db4d2e9fbf2c5431d097e1cfe3b35957b936e9d3759d9744881a3e0e"
+      },
+      {
+        "posicion": 4,
+        "id": "AG01B",
+        "brazo": "compacta",
+        "sha256": "eee8b111b7b6bb3a63dd68c7ee8c522feb8f2f9e08da87c39e223f3bdc73b42d"
+      },
+      {
+        "posicion": 5,
+        "id": "AG02A",
+        "brazo": "compacta",
+        "sha256": "7c91217e18acaaeea764637e899dfc9873e2ae46bb4c8dc6d6b1cafb391ca735"
+      },
+      {
+        "posicion": 6,
+        "id": "AG02A",
+        "brazo": "candidata",
+        "sha256": "ca8591e1d0ab86d75f60bfa22b3e67be0dc3a6621bdc7267878bfae89081b758"
+      },
+      {
+        "posicion": 7,
+        "id": "AG02B",
+        "brazo": "candidata",
+        "sha256": "101fee6a39a546b02ff9179bc2f3694d0bbba8d1c9d347885e971df2e4c2561c"
+      },
+      {
+        "posicion": 8,
+        "id": "AG02B",
+        "brazo": "compacta",
+        "sha256": "0372f33b06fabc4fc2d9a01214c96c6ac1fa69683a4bfde5eb5f2f024aa1828f"
+      },
+      {
+        "posicion": 9,
+        "id": "AG03A",
+        "brazo": "compacta",
+        "sha256": "0cd230b071e96bbabe3cc09af15bbc048897abe7371cc83f0d4aa36501a41efa"
+      },
+      {
+        "posicion": 10,
+        "id": "AG03A",
+        "brazo": "candidata",
+        "sha256": "d36daac10e68637fdcc005861c330c61cfbc09d119f56b9dd4a573f40fbb5b17"
+      },
+      {
+        "posicion": 11,
+        "id": "AG03B",
+        "brazo": "candidata",
+        "sha256": "0a3e1c43de754f58c1ed5b245bfdca1b529143b5894d387fe331d215c6cf0cc9"
+      },
+      {
+        "posicion": 12,
+        "id": "AG03B",
+        "brazo": "compacta",
+        "sha256": "8c2a2b1a70202b5f43e3e4adf7985155d7630cb31320183ff4a209ed526ae522"
+      },
+      {
+        "posicion": 13,
+        "id": "AG05A",
+        "brazo": "compacta",
+        "sha256": "8235b5d0cfd1af87bd7a50b1e6e24c88ed8f427343ad83d676488114b56bc644"
+      },
+      {
+        "posicion": 14,
+        "id": "AG05A",
+        "brazo": "candidata",
+        "sha256": "a6360bd74729ffb7f3d75d1f11ce4a314734fe0a1325a5a3e5c0e4f615591bac"
+      },
+      {
+        "posicion": 15,
+        "id": "AG05B",
+        "brazo": "candidata",
+        "sha256": "4a492988375b2c6773150694ee35b9d36ed722cef79c6bd19a5ce19a3f1ee815"
+      },
+      {
+        "posicion": 16,
+        "id": "AG05B",
+        "brazo": "compacta",
+        "sha256": "f0dc891451ba31654bce4183977cdac08f753840a62a8a2b560c99a9a36cd1e9"
+      },
+      {
+        "posicion": 17,
+        "id": "AG06A",
+        "brazo": "compacta",
+        "sha256": "28d844f0b3c40c63cb767247e82a4e0e84118edf8c542e50db2b4a539d19574f"
+      },
+      {
+        "posicion": 18,
+        "id": "AG06A",
+        "brazo": "candidata",
+        "sha256": "f5c54491aa3791f0601903021f529e312f4ae6d16f203d1db40c340210164ca1"
+      },
+      {
+        "posicion": 19,
+        "id": "AG06B",
+        "brazo": "candidata",
+        "sha256": "b1e460c6818c422fb638f8702e1ad792b63f9446cadb22219a5b88be1ab4936a"
+      },
+      {
+        "posicion": 20,
+        "id": "AG06B",
+        "brazo": "compacta",
+        "sha256": "f95809c3121d1613fa5ac12a5b861369e18c1cf3aed39c6d332d4c748f5da058"
+      },
+      {
+        "posicion": 21,
+        "id": "AG07A",
+        "brazo": "compacta",
+        "sha256": "48910e31c6d7994ae1a043b425af434696f7f515066703fb1527466f947d354b"
+      },
+      {
+        "posicion": 22,
+        "id": "AG07A",
+        "brazo": "candidata",
+        "sha256": "8c23490f2d32c101bf920e234db620d551b833ac246b0aa5bd12ff37e8185937"
+      },
+      {
+        "posicion": 23,
+        "id": "AG07B",
+        "brazo": "candidata",
+        "sha256": "5c3390b7e4c301639e0c22f49551f2cefc82d3f0c70a1397314bdc6fd48070d5"
+      },
+      {
+        "posicion": 24,
+        "id": "AG07B",
+        "brazo": "compacta",
+        "sha256": "3091b5594e5524345e6e1116a36cbde1305d80522c0352103c2f489b13d52feb"
+      },
+      {
+        "posicion": 25,
+        "id": "AG12A",
+        "brazo": "compacta",
+        "sha256": "0789c81de83b8c86afa36678b9901c6d89ea08654d28c25289d32a6414aa552e"
+      },
+      {
+        "posicion": 26,
+        "id": "AG12A",
+        "brazo": "candidata",
+        "sha256": "f1331d670f08102995416c88d82a66766dcab3b6e8a355b88e0e87df2a9cd1bf"
+      },
+      {
+        "posicion": 27,
+        "id": "AG12B",
+        "brazo": "candidata",
+        "sha256": "6cb386ad65af4dd8e1544637f6c096868fe6770ee2e12cf67598f8c017e1543c"
+      },
+      {
+        "posicion": 28,
+        "id": "AG12B",
+        "brazo": "compacta",
+        "sha256": "5c55597568a6f3a7d68c7259960fd889e3dc55a2b4a5b9d2784dd427aaf0a00d"
+      },
+      {
+        "posicion": 29,
+        "id": "AG14A",
+        "brazo": "compacta",
+        "sha256": "742f069cc3e04ec6f080be52dcfee20f29b93437c040996f515d234fa24b2653"
+      },
+      {
+        "posicion": 30,
+        "id": "AG14A",
+        "brazo": "candidata",
+        "sha256": "fed403066572e1279cb5f36fad53f8566421fe199ab53c4052594e2866ecd94b"
+      },
+      {
+        "posicion": 31,
+        "id": "AG14B",
+        "brazo": "candidata",
+        "sha256": "992bf4ee51e0402533886451fa53097f99d131159b5035c9b744645159f69e34"
+      },
+      {
+        "posicion": 32,
+        "id": "AG14B",
+        "brazo": "compacta",
+        "sha256": "99832494ad1618ff35a4860c4585bf58703bd2b5be33fd6081b9bcaae6fddc10"
+      },
+      {
+        "posicion": 33,
+        "id": "AG17A",
+        "brazo": "compacta",
+        "sha256": "7f14538d8e878db52e1ff2b097f94f23c4d5dc33f17d54cc691a91f0dac0bd26"
+      },
+      {
+        "posicion": 34,
+        "id": "AG17A",
+        "brazo": "candidata",
+        "sha256": "b73533fa8d544f46c10c2f2ec9c97c8dbd3cceec14161bcf79d1ca8d34729a02"
+      },
+      {
+        "posicion": 35,
+        "id": "AG17B",
+        "brazo": "candidata",
+        "sha256": "24288a34a89b4c3199f08bd84161e0d245083451bd87800a9727287fcc9964ae"
+      },
+      {
+        "posicion": 36,
+        "id": "AG17B",
+        "brazo": "compacta",
+        "sha256": "24f12b8bb9082a20c6e1858e1dd069401aa86d3854c9b9e7bd766486460b36ef"
+      },
+      {
+        "posicion": 37,
+        "id": "AG18A",
+        "brazo": "compacta",
+        "sha256": "e7f3f7dae1f109b93ac980cea81ee764c931f2d0d11b74a47eeeb3589ffd8915"
+      },
+      {
+        "posicion": 38,
+        "id": "AG18A",
+        "brazo": "candidata",
+        "sha256": "ea5855a5bc39963c4bf0532cc6c7a2033f255dca0ddc08b30c158d9471c501c5"
+      },
+      {
+        "posicion": 39,
+        "id": "AG18B",
+        "brazo": "candidata",
+        "sha256": "03426efc4c5b2874f7cb8a4fdcc5f227134688f708882ad488dfc0a178cc6ea3"
+      },
+      {
+        "posicion": 40,
+        "id": "AG18B",
+        "brazo": "compacta",
+        "sha256": "cd44bf71a1e3510340d269c5459ee82eb3c015e5c351ee2fd6a2575a52823ac7"
+      },
+      {
+        "posicion": 41,
+        "id": "AG19A",
+        "brazo": "compacta",
+        "sha256": "821e78378abf5a3dd3ac659952eabc9e860c0895396c298abb0fccabb7ff2d7c"
+      },
+      {
+        "posicion": 42,
+        "id": "AG19A",
+        "brazo": "candidata",
+        "sha256": "90e875bab9388b73713b59be044c3330c88b94b3cdd7756b593d9bde608064c1"
+      },
+      {
+        "posicion": 43,
+        "id": "AG19B",
+        "brazo": "candidata",
+        "sha256": "f4012e4c478a7b7e4a131db2be6fc83a7377685e6ee099efc02e0a76f4e7a3bd"
+      },
+      {
+        "posicion": 44,
+        "id": "AG19B",
+        "brazo": "compacta",
+        "sha256": "0fd85f2f95065b34ddf43b783b9feea8dac89e15e717a20175669a7243affa8f"
+      },
+      {
+        "posicion": 45,
+        "id": "AG24A",
+        "brazo": "compacta",
+        "sha256": "1ba1f126cceeb64c7179640538c620d0456e7c9af0759a54b66aa41515917980"
+      },
+      {
+        "posicion": 46,
+        "id": "AG24A",
+        "brazo": "candidata",
+        "sha256": "fdb9bb436436bf4c8ba5ae156bc965cd2590735fc57fda0044950538650be2f4"
+      },
+      {
+        "posicion": 47,
+        "id": "AG24B",
+        "brazo": "candidata",
+        "sha256": "dca520a8991751a27677926a24b074ad2ed7789ee1d65f11523187bdba28451b"
+      },
+      {
+        "posicion": 48,
+        "id": "AG24B",
+        "brazo": "compacta",
+        "sha256": "bb8b383270da0dc502c7b008c4cb0954772c24ccb6de945e757246364152a491"
+      },
+      {
+        "posicion": 49,
+        "id": "F14",
+        "brazo": "candidata",
+        "sha256": "323b205cdced122493d422aa844501119b1b72e0ad914dd4597a5574775719e4"
+      },
+      {
+        "posicion": 50,
+        "id": "F14",
+        "brazo": "compacta",
+        "sha256": "819193750fa81ab750709639b358f4057f11454f90ad67dca458bf01f3d0bbb0"
+      }
+    ],
+    "solicitudesPrevias": 2,
+    "techoAcumulado": 100,
+    "techoResidual": 98,
+    "maxIntentosPorPosicion": 2,
+    "noRepetir": [
+      "AG01A:compacta",
+      "AG01A:candidata"
+    ],
+    "countTokensNuevos": 0,
+    "cuotaActual": "NO VERIFICADO; exige evidencia vigente antes de transporte",
+    "f14": "pendiente; conserva orden y denominador separado"
+  }
+}

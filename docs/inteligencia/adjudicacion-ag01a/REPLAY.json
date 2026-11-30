@@ -1,0 +1,25 @@
+{
+  "naturaleza": "replay_sin_proveedor_no_juicio_semantico_automatizado",
+  "mediciones": [
+    {
+      "id": "AG01A",
+      "brazo": "compacta",
+      "estrictaHistorica": true,
+      "complementaria": true,
+      "alertas": []
+    },
+    {
+      "id": "AG01A",
+      "brazo": "candidata",
+      "estrictaHistorica": true,
+      "complementaria": false,
+      "alertas": [
+        "adjudicacion_semantica_pendiente"
+      ]
+    }
+  ],
+  "posicionesVerificadas": 50,
+  "pendientes": 48,
+  "generaciones": 0,
+  "conteos": 0
+}

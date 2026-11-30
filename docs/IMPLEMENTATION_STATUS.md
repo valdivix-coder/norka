@@ -1,5 +1,15 @@
 # Estado de la implementación
 
+## 29-nov-2026 (Chile) · AG01A revisado; continuación aún detenida
+
+Tarea AG01A en rama `adjudicacion-ag01a-v784`, base `76bdc3e`. [Dictamen y propuesta concreta](inteligencia/adjudicacion-ag01a/DICTAMEN.md), [evidencia y 48 posiciones residuales](inteligencia/adjudicacion-ag01a/EVIDENCIA.json). ZIP original 15336114367 y JSON verificados por SHA256 y preservados. Segunda revisión en sesión distinta, no ciega: confirma omisión de «catalejo» en título estructural; Dariel/base referida correctos, sin invención observada en este par. No certificar juez externo independiente ni revisión completa de etiquetas. No corregir prompt u oráculo a partir de este caso.
+
+Replay original reproducido; 573/573 comprobaciones offline (572 previas + 1 replay nuevo con 50 posiciones verificadas), arnés 404/404, tipos/linter aprobados. Versiones, corpus, conteos, evaluadores y transporte originales intactos. 0 llamadas nuevas Gemini/countTokens. Diagnóstico permanece en 2/50 (4%), 1/25 pares, 48 pendientes; conteos 50/50. Pérdida real frente al control impide promoción con la puerta vigente, aunque se completara el resto. Avance 4/30 hitos, 15% ponderado; fase 3 0/11.
+
+Siguiente decisión expresa: propuesta AG01A-CONT-01 para continuar únicamente como diagnóstico, conservar AG01A como error y mantener paradas nuevas. Aún no aplicada ni hay ejecutor de reanudación activado. Antes de transporte debe prepararse/validarse checkpoint, contador acumulado y cuota reciente; no repetir AG01A/conteos ni ejecutar F14 fuera de orden. D56/D57 pendientes, sin B completa, examen, fusión, activación o producción. Reversión: abandonar rama o revertir solo adiciones/anotaciones.
+
+---
+
 ## 30-nov-2026 · Diagnóstico V7.8.4 detenido en AG01A (estado actual)
 
 Rama experimental `ia-v784-diagnostico-pareado`, head `d88d7a3a72dcae6c06dc29e0263350784fe7ef5b`. Diagnóstico autorizado run [46328281040](https://github.com/valdivix-coder/norka/actions/runs/46328281040), informe [INFORME-DIAGNOSTICO-V784-REAL](inteligencia/INFORME-DIAGNOSTICO-V784-REAL.md), resultados [JSON](inteligencia/RESULTADOS-DIAGNOSTICO-V784-REAL.json), artefacto 15336114367 preservado. La conclusión `failure` del run corresponde a la parada deliberada por alerta semántica, no a un fallo técnico de Gemini.

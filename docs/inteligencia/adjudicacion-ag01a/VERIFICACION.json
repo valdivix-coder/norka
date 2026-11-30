@@ -1,0 +1,112 @@
+{
+  "base": "76bdc3e8d93a519b887f75ea85594f931e28de65",
+  "fechaChile": "2026-11-29",
+  "generacionesNuevas": 0,
+  "countTokensNuevos": 0,
+  "archivosPreviosIdenticos": 731,
+  "excepcionesDocumentales": [
+    "docs/AHORA.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/fases/FASE-2.md"
+  ],
+  "suitesReproducidas": [
+    {
+      "suite": "arnes",
+      "comando": [
+        "npm",
+        "run",
+        "arnes"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "congelacion-v7-8-3",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.congelacion-v7-8-3.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "preflight-b-compacta",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.preflight-b-compacta.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "auditoria-v7-8-3",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.auditoria-v7-8-3.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "continuacion-offline",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.continuacion-offline.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "v784-focal",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.v784-focal.mts"
+      ],
+      "exit": 0
+    },
+    {
+      "suite": "auditoria-v784-generativa",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.auditoria-v784-generativa.mts"
+      ],
+      "exit": 0
+    }
+  ],
+  "pruebas": {
+    "arnes": 404,
+    "congelacion": 1,
+    "preflight": 10,
+    "auditoria783": 68,
+    "continuacion": 15,
+    "focal": 17,
+    "auditoriaGenerativa": 38,
+    "preparacion": 5,
+    "diagnostico": 11,
+    "transporte": 3,
+    "replayAG01A": 1,
+    "total": 573
+  },
+  "replay": "REPLAY.json",
+  "arnes": "arnes.txt",
+  "ciRemoto": "pendiente_al_publicar",
+  "huellas": {
+    "REPLAY.json": "598fd0af8ae0e4352ae44afcc887e13f57d7881533d6014fbd0e23affbaded06",
+    "DICTAMEN.md": "3beaa8bc5dff5ee1e3c100d3443c5857b6ea8ccf4e520c01589138ea9ab58603",
+    "EVIDENCIA.json": "a44f86350e6d680cb2b9f6dfdd8387c71411371a11155b6251ef9de485b828d5",
+    "arnes.txt": "a587585201407deeaac75ffeba8a84a3258472cc6ff049a5dc636f2de732a091"
+  }
+}

@@ -354,3 +354,14 @@ Evidencia del propietario 21:08–21:10, norka Free Tier, 68 solicitudes en vist
 
 ## 29-nov · diagnóstico real detenido AG01A
 Run 46328281040, artefacto 15336114367 verificado. 572/572 offline, 48/48 nuevos countTokens + 2 históricos = 50/50; compacta 76188 vs estructural 75138 (-1,38%, ahorro 42 por captura). 2/50 generaciones (1/25 pares), ambas HTTP 200, sin invenciones observadas; candidata «Comprar una funda a Dariel» omite catalejo, alerta adjudicacion_semantica_pendiente; métrica histórica 1/1 ambos, complementaria 1/1 vs 0/1. Detención obligatoria, 48 posiciones pendientes, F14 no alcanzado. 6056 entrada, 188 salida, 6244 total declarado; razonamiento no desglosado; 778/956 ms. No nuevas llamadas después de parada. Informe INFORME-DIAGNOSTICO-V784-REAL.md y RESULTADOS-DIAGNOSTICO-V784-REAL.json. D56–57 sin implementar; no B completa, oficial ni producción. Avance 4/30, 15%.
+
+
+## 29-nov-2026 (Chile) · AG01A revisado; continuación aún detenida
+
+Tarea AG01A en rama `adjudicacion-ag01a-v784`, base `76bdc3e`. [Dictamen y propuesta concreta](../inteligencia/adjudicacion-ag01a/DICTAMEN.md), [evidencia y 48 posiciones residuales](../inteligencia/adjudicacion-ag01a/EVIDENCIA.json). ZIP original 15336114367 y JSON verificados por SHA256 y preservados. Segunda revisión en sesión distinta, no ciega: confirma omisión de «catalejo» en título estructural; Dariel/base referida correctos, sin invención observada en este par. No certificar juez externo independiente ni revisión completa de etiquetas. No corregir prompt u oráculo a partir de este caso.
+
+Replay original reproducido; 573/573 comprobaciones offline (572 previas + 1 replay nuevo con 50 posiciones verificadas), arnés 404/404, tipos/linter aprobados. Versiones, corpus, conteos, evaluadores y transporte originales intactos. 0 llamadas nuevas Gemini/countTokens. Diagnóstico permanece en 2/50 (4%), 1/25 pares, 48 pendientes; conteos 50/50. Pérdida real frente al control impide promoción con la puerta vigente, aunque se completara el resto. Avance 4/30 hitos, 15% ponderado; fase 3 0/11.
+
+Siguiente decisión expresa: propuesta AG01A-CONT-01 para continuar únicamente como diagnóstico, conservar AG01A como error y mantener paradas nuevas. Aún no aplicada ni hay ejecutor de reanudación activado. Antes de transporte debe prepararse/validarse checkpoint, contador acumulado y cuota reciente; no repetir AG01A/conteos ni ejecutar F14 fuera de orden. D56/D57 pendientes, sin B completa, examen, fusión, activación o producción. Reversión: abandonar rama o revertir solo adiciones/anotaciones.
+
+---
