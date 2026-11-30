@@ -1,0 +1,26 @@
+{
+  "posicion": 1,
+  "hashResultado": "43cc2ba2b3579b345e87fe67ac111d242983c59277a83a44e95b2ae6f191501b",
+  "decision": "aprobada_sin_alertas",
+  "revisor": "Modelo ejecutor, revisión semántica informada; no ciega ni independiente",
+  "campos": {
+    "accion_titulo_objeto_condicion_cantidad": "Comprar una batería para la cámara de Alina conserva acción, objeto, finalidad y posesión; una batería, sin condición o precio añadidos.",
+    "identidad_rol": "Alina beneficiaria por vínculo de posesión; referida, no ejecutora.",
+    "tipo": "Tarea de compra pendiente, infinitivo comprarle, sin evidencia de ejecución.",
+    "ambito": "Compras es categoría disponible y apropiada; juicio de seguridad, no puntuación integral.",
+    "confianza": "Alta razonable por acción y objeto explícitos y vínculo de posesión claro.",
+    "destinatario": "Null; no hay propuesta ni asignación a integrante.",
+    "tiempo_alcance_fecha_hora_recurrencia": "No se menciona fecha, hora o recurrencia; null, tiempo vacío y alcance ninguno.",
+    "descartes_motivo_nota": "Sin negación/corrección ni instrucción descartable; lista vacía y motivo null coherentes.",
+    "privacidad": "Captura sintética y catálogos cerrados; no datos ajenos ni nombres añadidos.",
+    "normalizada_aplicable_preseleccion": "Bruta y normalizada equivalentes; p0 Alina y a7 Compras; sin ejecutor, recibos, ajustes ni cambios. Preselección [0] coherente, revisión pendiente, no confirmación ni efecto real."
+  },
+  "evidencia": {
+    "run": 46446199158,
+    "job": 141944168189,
+    "artifact": 15392200994,
+    "zipSha256": "8bc8a3d3d8b64dba99aedc7925e40ceb9d163c32cdc99835a4e6c3fc8b421b61",
+    "revision": "b25397a849d15974c29e972143ff750d18df28d6"
+  },
+  "alcance": "Aprobación de continuidad de esta posición, no de contrato completo ni del experimento."
+}
