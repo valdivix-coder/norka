@@ -2,6 +2,8 @@ name: R1-A1 conteo offline
 on:
   push:
     branches: [conteo-r1-a1]
+  pull_request:
+    paths: ['evals/referentes-r1/conteo-a1*','evals/vitest.conteo-r1-a1.mts','.github/workflows/conteo-r1-a1-offline.yml']
 permissions:
   contents: read
 jobs:

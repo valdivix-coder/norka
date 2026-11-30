@@ -9,7 +9,6 @@ export const AUTORIZACION="R1-A1-100-countTokens-solo-sinteticos";
 export const ENDPOINT="https://generativelanguage.googleapis.com/v1beta/models/"+MODELO+":countTokens";
 const ruta=rutaR1+"preparacion-a1/MANIFIESTO-EXPERIMENTAL.json";
 type Slot={id:string;brazo:string;sha256:string};
-type Cuerpo=Slot&{body:string};
 export type Cuota={proyecto:"norka";modelo:string;nivel:"Free Tier";sinFacturacionActiva:true;claveCoincide:true;verificadaEn:string;restantesDia:number;rpmDisponible:number;tpmDisponible:number;fuente:string};
 export function verificarCuotaConteo(c:Cuota|null,ahora:number,pendientes=100){
  if(!c||c.proyecto!=="norka"||c.modelo!==MODELO||c.nivel!=="Free Tier"||c.sinFacturacionActiva!==true||c.claveCoincide!==true||!c.fuente.trim())throw Error("CUOTA_GRATUITA_NO_VERIFICADA");
@@ -60,8 +59,8 @@ async function contarPlan(p:Plan,o:{cuota:Cuota|null;ahora:()=>number;esperar:(m
    if(!res.ok)throw Error("HTTP_"+res.status);
    const j=JSON.parse(f.respuesta);
    if(!Number.isSafeInteger(j.totalTokens)||j.totalTokens<1||j.candidates!==undefined)throw Error("CONTEO_INVALIDO");
-   f.tokens=j.totalTokens;f.estado="valida";
-   if(f.tokens>8192){parada="MARGEN_TPM_SUPERADO";break;}
+   const tokens:number=j.totalTokens;f.tokens=tokens;f.estado="valida";
+   if(tokens>8192){parada="MARGEN_TPM_SUPERADO";break;}
    const parcial=p.historicos.reduce((n,h)=>n+(filas.find(x=>x.sha256===h.sha256)?.tokens??0),0);
    if(parcial>159867){parada="PUERTA_COSTO_SUPERADA";break;}
   }catch(e){f.estado="fallida";parada=e instanceof Error&&/^(HTTP_\d+|CONTEO_INVALIDO)$/.test(e.message)?e.message:"TRANSPORTE_O_RESPUESTA_INVALIDA";break;}
