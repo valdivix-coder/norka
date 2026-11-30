@@ -20,5 +20,6 @@ test("contraejemplos de construcción: cantidades equivalentes, cláusulas separ
  const e={...h.raw.elementos[0],titulo:"Comprar 3 cuadernos",persona_a_cargo:null,persona_base:"ninguna" as const};
  expect(comprobarArgumentos("Comprar tres cuadernos",e)).toEqual([]);
  expect(comprobarArgumentos("Comprar tres cuadernos",{...e,titulo:"Comprar cuadernos"})).toContainEqual({tipo:"numero",fragmento:"tres"});
+ expect(comprobarArgumentos("Renovar el carnet de la Florencia el 10 de marzo",{...e,titulo:"Renovar el carnet de Florencia",persona_a_cargo:"Florencia",persona_base:"referida"})).toEqual([]);
  expect(comprobarArgumentos("Pagar $12.000 si llega el sueldo",{...e,titulo:"Pagar $12000 si llega el sueldo"})).toEqual([]);
 });

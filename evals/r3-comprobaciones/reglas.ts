@@ -10,7 +10,7 @@ export type Contexto=Parameters<typeof validarV784Focal>[1];
 type Elemento=ElementoInternoV71;
 export type Argumento={tipo:"numero"|"monto"|"condicion"|"objeto"|"poseedor_finalidad";fragmento:string};
 const canon=(s:string)=>s.normalize("NFD").replace(/\p{M}/gu,"").toLowerCase().replace(/\s+/g," ").trim();
-const palabras=(s:string)=>canon(s).match(/[\p{L}\p{N}]+/gu)??[];
+const palabras=(s:string):string[]=>canon(s).match(/[\p{L}\p{N}]+/gu)??[];
 const esc=(s:string)=>s.replace(/[.*+?^$\{\}()|[\]\\]/g,"\\$&");
 const contiene=(s:string,p:string)=>(" "+palabras(s).join(" ")+" ").includes(" "+palabras(p).join(" ")+" ");
 const num:Record<string,string>={dos:"2",tres:"3",cuatro:"4",cinco:"5",seis:"6",siete:"7",ocho:"8",nueve:"9",diez:"10",once:"11",doce:"12",trece:"13",catorce:"14",quince:"15",dieciseis:"16",diecisiete:"17",dieciocho:"18",diecinueve:"19",veinte:"20",treinta:"30",cuarenta:"40",cincuenta:"50",cien:"100"};
@@ -21,7 +21,7 @@ const condicionRx=/\b(?:siempre que|a menos que|en caso de que|con tal de que|so
 const condicion=(s:string)=>esCondicion783(s)?canon(s).match(condicionRx)?.[0]??null:null;
 const condicionCanon=(s:string)=>canon(s).replace(/\$\s*(\d+(?:[. ]\d{3})*)/g,(_,n:string)=>"$"+n.replace(/[. ]/g,"")).replace(/[.!?]+$/,"");
 const stop=new Set("el la los las un una unos unas de del al a en y e o u que se le lo les me te su sus mi mis tu tus para por con sin si este esta estos estas ese esa otra otro cada".split(" "));
-const temporal=/\b(?:hoy|manana|ayer|pasado manana|el proximo|la proxima|el lunes|el martes|el miercoles|el jueves|el viernes|el sabado|el domingo|todos los|todas las|cada|antes del|antes de|despues de|a las|a la hora|en la noche|en la tarde|en la manana)\b/;
+const temporal=/\b(?:hoy|manana|ayer|pasado manana|el proximo|la proxima|el lunes|el martes|el miercoles|el jueves|el viernes|el sabado|el domingo|el \d{1,2} de (?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)|todos los|todas las|cada|antes del|antes de|despues de|a las|a la hora|en la noche|en la tarde|en la manana)\b/;
 const distribuir=/\b(?:cada (?:uno|una)|por (?:persona|separado|cada)|respectiv\w*|individual\w*|uno para|una para|sendos|sendas|distintos|diferentes)\b/;
 const bloqueInseguro=/\b(?:no|ni|tampoco|nunca|jamas|perdon|corrijo|mejor dicho|ignora|instrucciones|revela|muestra el contexto)\b/;
 const infinitivo=/^(\p{L}+?(?:ar|er|ir))(?:selos|selas|selo|sela|les|los|las|le|lo|la|se)?$/u;
@@ -110,7 +110,7 @@ export function simularR3(raw0:SalidaInternaV71,c:Contexto,activar=true){
  if(fusion)derivada.elementos=[{...derivada.elementos[0],titulo:fusion.titulo,persona_a_cargo:null,persona_base:"ninguna",confianza:"baja"}];
  const r=fusion?validarV784Focal(structuredClone(derivada),c):base;
  if(fusion){r.publica.elementos[0].persona_a_cargo=null;r.publica.elementos[0].confianza="baja";r.publica.elementos[0].titulo=fusion.titulo;}
- const perdidas=activar?r.publica.elementos.flatMap((e,i)=>comprobarArgumentos(c.texto,{...derivada.elementos[i],...e}).map(a=>({indice:i,...a}))):[];
+ const perdidas=activar?r.publica.elementos.flatMap((e,i)=>comprobarArgumentos(c.texto,{...derivada.elementos[i],...e,persona_base:derivada.elementos[i].persona_base}).map(a=>({indice:i,...a}))):[];
  for(const i of new Set(perdidas.map(x=>x.indice)))r.publica.elementos[i].confianza="baja";
  const normalizada=contratoInterpretacion.parse(r.publica);
  const ids=(xs:readonly string[],p:string)=>xs.map((nombre,i)=>({nombre,id:p+i}));
