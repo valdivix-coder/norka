@@ -1,0 +1,28 @@
+name: R3.3 regresión conocida offline
+on:
+  push:
+    branches: [r3-3-offline]
+    paths: ['evals/r3-3-offline/**','.github/workflows/r33-regresion.yml']
+permissions:
+  contents: read
+jobs:
+  regresion:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --config evals/r3-3-offline/vitest.sinteticas.mts
+      - run: python3 evals/generativo-r2-v3/verificar-e42-original.py docs/inteligencia/referentes-r2/diagnostico-real/e4/originales/15412067536.zip
+      - run: npx vitest run --config evals/r3-3-offline/vitest.regresion.mts
+      - run: npx eslint evals/r3-3-offline/
+      - run: npx tsc --noEmit -p tsconfig.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r33-regresion
+          path: /tmp/r33/
+          if-no-files-found: warn
