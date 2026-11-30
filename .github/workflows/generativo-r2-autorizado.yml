@@ -1,0 +1,37 @@
+name: R2 E4 diagnostico generativo autorizado
+on:
+  push:
+    branches: [diagnostico-r2-real]
+    paths: ['docs/inteligencia/referentes-r2/preparacion-ejecutor/AUTORIZACION-DIAGNOSTICO-R2-v3.json']
+permissions:
+  contents: read
+concurrency:
+  group: norka-evaluacion-sintetica
+  cancel-in-progress: false
+jobs:
+  generativo:
+    if: github.ref == 'refs/heads/diagnostico-r2-real' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - run: python3 evals/conteo-r2/verificar-e3.py
+      - run: npx vitest run --config evals/generativo-r2/vitest.offline.mts
+      - run: npx vitest run --config evals/generativo-r2/vitest.real.mts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: generativo-r2-real
+          path: /tmp/generativo-r2-real/
+          if-no-files-found: warn
+          retention-days: 90
