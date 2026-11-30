@@ -36,3 +36,10 @@ test("monotonía estricta y contraejemplo de dos acciones legítimas",()=>{
  const x=compuertaFinal(raw.elementos,[{por_revisar:false},{por_revisar:true}],[0],r);
  expect(x.preseleccion.every(i=>i===0)).toBe(true);expect(x.aplicable[1].por_revisar).toBe(true);
 });
+
+test("no destruir adyacencia gramatical al omitir un nombre; los artículos capitalizados no son nombres",()=>{
+ const r=run("El cuaderno de Irene requiere una cubierta; adquirirla",e("Adquirir una cubierta para el cuaderno"));
+ expect(r.registros[0].evidencias.some(x=>x.tipo==="sustantivo"&&x.fragmento==="requiere")).toBe(false);
+ const z=run("La cubierta de la agenda de Irene; sustituirla",e("Sustituir la cubierta de la agenda"));
+ expect(z.registros[0].evidencias.some(x=>x.tipo==="identidad"&&x.fragmento.endsWith(": La"))).toBe(false);
+});

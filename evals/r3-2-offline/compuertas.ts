@@ -23,10 +23,10 @@ const adjetival=/(?:os[oa]s?|iv[oa]s?|ad[oa]s?|id[oa]s?|ble[s]?|al(?:es)?|ic[oa]
 // Explicitly anchored nominal heads, not a dictionary of object or action names.
 // An unclassified word is never certified as an adjective or noun.
 function nominales(s:string){
- const tokens=ws(s),nom=new Set<string>(),inciertos=new Set<string>();
+ const tokens=canon(s).match(/[\p{L}\p{N}]+|[;,.!?]/gu)??[],nom=new Set<string>(),inciertos=new Set<string>();
  for(let i=0;i<tokens.length;i++){
   const w=tokens[i],prev=tokens[i-1]??"",sig=tokens[i+1]??"";
-  if(art.has(w)||fun.has(w)||w in num||/^\d+$/.test(w)||w.length<2)continue;
+  if(art.has(w)||fun.has(w)||w in num||/^\d+$/.test(w)||w.length<2||infinitivo.test(w)&&!art.has(prev)&&!["de","del","al"].includes(prev))continue;
   if(art.has(prev)||prev in num||/^\d+$/.test(prev)||["de","del","al"].includes(prev)||infinitivo.test(prev)&&!infinitivo.test(w)){nom.add(w);continue;}
   // Adjacent modifier after a head is logged, not promoted to noun by suffix alone.
   if(nom.has(prev)||adjetival.test(w)||infinitivo.test(w)||art.has(sig)||fun.has(sig))inciertos.add(w);
@@ -50,12 +50,13 @@ function argumentos(s:string,e:ElementoInternoV71,ctx:ContextoR3):Evidencia[]{
  for(const n of numeros(s))if(!numeros(t).some(x=>x.v===n.v))add("numero",n.literal);
  for(const m of montos(s))if(!montos(t).some(x=>x.v===m.v))add("monto",m.literal);
  for(const c of condiciones(s))if(!condiciones(t).some(x=>normCond(x)===normCond(c)))add("condicion",c);
- let fuente=s.replace(monto," ").replace(cond," ");
- // Catalog beneficiary omission is allowed by D-R2-02, not external possessors.
- if(e.persona_a_cargo&&e.persona_base!=="ninguna"&&e.persona_a_cargo!=="El hogar"&&ctx.personas_a_cargo.includes(e.persona_a_cargo))fuente=fuente.replace(new RegExp("\\b"+esc(canon(e.persona_a_cargo))+"\\b","gu")," ");
+ const fuente=s.replace(monto," ").replace(cond," ");
+ // Identify nominal heads before allowing an explicitly represented beneficiary to be
+ // omitted; deleting a name first changes grammatical adjacency and creates phantom nouns.
+ const omitido=e.persona_a_cargo&&e.persona_base!=="ninguna"&&e.persona_a_cargo!=="El hogar"&&ctx.personas_a_cargo.includes(e.persona_a_cargo)?new Set(ws(e.persona_a_cargo)):new Set<string>();
  const titulo=new Set(ws(t).map(singular)),n=nominales(fuente);
- for(const w of n.nom)if(!titulo.has(singular(w)))add("sustantivo",w);
- for(const w of n.inciertos)if(!titulo.has(singular(w)))add("adjetivo_o_categoria_incierta",w,false);
+ for(const w of n.nom)if(!omitido.has(w)&&!titulo.has(singular(w)))add("sustantivo",w);
+ for(const w of n.inciertos)if(!omitido.has(w)&&!titulo.has(singular(w)))add("adjetivo_o_categoria_incierta",w,false);
  return out;
 }
 function identidad(original:string,s:string,e:ElementoInternoV71,ctx:ContextoR3):Evidencia[]{
@@ -69,7 +70,7 @@ function identidad(original:string,s:string,e:ElementoInternoV71,ctx:ContextoR3)
  // Any other named possessor is conservatively a veto. Use catalog names plus proper-name
  // orthography; never infer an identity from a pronoun or substitute a beneficiary.
  const nombres=[...new Set([...ctx.personas_a_cargo,...ctx.integrantes,...(original.match(/(?<![\p{L}])\p{Lu}[\p{Ll}\p{M}]+(?:\s+\p{Lu}[\p{Ll}\p{M}]+)*/gu)??[])])];
- const otros=nombres.filter(n=>canon(n)!==canon(p)&&palabra(s,n));
+ const otros=nombres.filter(n=>canon(n)!==canon(p)&&!art.has(canon(n))&&!fun.has(canon(n))&&palabra(s,n));
  const posesion=(n:string)=>new RegExp("\\b(?:de|del|pertenece a|pertenece al|pertenecen a|pertenecen al)\\s+(?:(?:el|la|los|las)\\s+)?"+esc(canon(n))+"(?![\\p{L}\\p{N}])","u").test(canon(s));
  const conflictos=otros.filter(posesion);
  return conflictos.map(n=>fail("otro poseedor nombrado: "+n));
