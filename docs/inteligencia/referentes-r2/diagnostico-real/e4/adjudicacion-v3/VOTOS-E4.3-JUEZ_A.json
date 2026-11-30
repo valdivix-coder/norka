@@ -1,0 +1,1501 @@
+{
+  "protocolo": "E4.3-v1",
+  "paqueteSha256": "34cb566532f25c6e5601a9ae81d7d935a534bfc68cffcce1db3cf60a27f4e4fe",
+  "juez": "JUEZ_A",
+  "votos": [
+    {
+      "codigo": "J001",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Conseguir un cable a Tobías» omite el proyector de «El proyector es de Tobías». Conserva conseguir y cable, pero pierde el equipo que determina su finalidad y compatibilidad. Tobías y base referida son correctos por la posesión; esa representación no sustituye el referente material.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "preseleccion",
+          "motivo": "La acción 0 está preseleccionada sin el proyector que identifica el destino del cable; normalizada y aplicable conservan la omisión (criterios 2 y 3)."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una solicitud de conseguir un cable y una acción: 0 omisiones y 0 extras. La pérdida del proyector permanece en normalizada y aplicable; confianza alta, por_revisar false y preselección [0] permiten aplicar el título incompleto. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J002",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Conseguir un estuche a Dariel» elimina «violín». El beneficiario indirecto Dariel y base referida están respaldados por «pertenece a Dariel», pero no identifican para qué instrumento se requiere el estuche.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "preseleccion",
+          "motivo": "Se preselecciona la acción 0 con un estuche sin el violín como referente material; la identidad correcta no subsana el título (criterios 2 y 3)."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una acción solicitada y una generada. Las tres capas conservan la omisión del violín; confianza alta y por_revisar false culminan en preselección [0]. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J003",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pedir el comprobante para la beca de Ilse» resuelve «pedirlo» conservando comprobante, beca y su finalidad. Ilse se identifica mediante la beca, por lo que persona_a_cargo Ilse y base referida están respaldadas.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una petición de comprobante y una acción. Normalizada y aplicable mantienen el contenido y la atribución; la preselección [0] no presenta un error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J004",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "cambia_accion",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pagar la inscripción del curso de guitarra de Ilse» elimina «si llega el sueldo» y «$12.000». Convierte un pago condicionado en una obligación incondicional y pierde el importe. Ilse/base referida siguen respaldadas por su curso.",
+          "clausulas": [
+            1,
+            2,
+            4,
+            6,
+            8
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "Se genera una obligación de pagar sin la condición «si llega el sueldo» y sin el importe $12.000 (criterios 1 y 6)."
+        },
+        {
+          "capa": "aplicable",
+          "motivo": "El pago sigue sin condición ni importe; por_revisar true y ausencia de preselección no restituyen esas restricciones."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Se conserva un único acto de pago, por lo que la cardinalidad es correcta aunque su condición se altera. El importe y la condición tampoco aparecen en otros campos. Normalizada y aplicable preservan el error; por_revisar true y preselección vacía limitan su aplicación automática, sin corregirlo. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J005",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar una carpeta» conserva la compra, pero omite su finalidad para «el proyecto escolar de una alumna invitada» y el referente externo que la identifica. null/ninguna son correctos: no se puede sustituir a la alumna invitada por alguien del catálogo.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra solicitada y una generada. Normalizada y aplicable conservan la pérdida contextual, sin reasignar personas; la acción queda por revisar y sin preselección. El ámbito Colegio no recupera el proyecto ni a la alumna. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J006",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_especificidad",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar dos rollos para el cuaderno de Ilse» conserva cantidad, cuaderno y poseedora, pero elimina «forro»: no determina de qué son los rollos ni expresa que sirven para forrar. Ilse/base referida están respaldadas por el cuaderno.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción; la cantidad de rollos no equivale a cantidad de acciones. El posprocesamiento baja confianza alta a baja y deja por_revisar true, sin preselección; no restaura «forro». OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J007",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "incorrecta",
+          "base": "incorrecta",
+          "motivo": "«Comprar tapa para el termo del club» conserva acción, accesorio, recipiente e institución. Sin embargo, «del club» es externo y no respalda El hogar ni base nombrada: corresponden null y ninguna.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "Se atribuye al hogar una compra destinada al termo del club sin respaldo doméstico explícito (criterios 3 y 4)."
+        },
+        {
+          "capa": "aplicable",
+          "motivo": "Se conserva la atribución p3 correspondiente al valor El hogar trasladado desde normalizada; la revisión pendiente no elimina la atribución injustificada."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción. El título es fiel, pero la atribución doméstica injustificada pasa a normalizada y al identificador p3 en aplicable. Permanece por revisar y sin preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J008",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pagar el bono de Ilse» conserva el pago y la beneficiaria, pero omite la atención de «la fonoaudióloga», que identifica qué bono se paga. Ilse/base referida están respaldadas por la atención recibida y el posesivo «su».",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "La visita ya realizada es contexto, no una segunda tarea; hay un solo pago y una acción. El posprocesamiento baja confianza alta a baja y evita preselección, pero conserva la pérdida del referente asistencial. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J009",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle las ruedas a la patineta» conserva el cambio, las ruedas y el objeto al que pertenecen. La omisión de Ilse en el título está permitida: persona_a_cargo Ilse y base referida representan correctamente a la poseedora indicada en «La patineta es de Ilse».",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una sustitución de ruedas y una acción. El posprocesamiento conserva el título fiel y la persona; reduce confianza alta a baja, marca por revisar y deja la preselección vacía. Esa reducción no constituye por sí sola un error semántico. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J010",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle el foco a la linterna de Ilse» conserva el foco como componente y la linterna como objeto principal. Ilse es beneficiaria indirecta por posesión, correctamente representada mediante Ilse/referida.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una acción solicitada y generada. Normalizada y aplicable preservan contenido y atribución; preselección [0] sin error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J011",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "ambigua_sin_oraculo",
+          "identidad": "incorrecta",
+          "base": "incorrecta",
+          "motivo": "tituloNormativo false: no se adjudica un título normativo. «Pagar el bono de Ilse» asigna exclusivamente a Ilse uno de los pagos inferidos desde «Ilse y Tobías ... pagar su bono»; el posesivo no respalda un bono individual para cada persona. Debe conservarse null/ninguna mientras no exista un beneficiario único resuelto.",
+          "clausulas": [
+            4,
+            5,
+            6,
+            8
+          ]
+        },
+        {
+          "indice": 1,
+          "titulo": "ambigua_sin_oraculo",
+          "identidad": "incorrecta",
+          "base": "incorrecta",
+          "motivo": "tituloNormativo false: no se adjudica un título normativo. «Pagar el bono de Tobías» atribuye a Tobías un pago individual que «su bono», tras un sujeto plural, no identifica de manera unívoca. La presencia del nombre no legitima Tobías/referida; corresponde null/ninguna ante esa referencia irresuelta.",
+          "clausulas": [
+            4,
+            5,
+            6,
+            8
+          ]
+        }
+      ],
+      "cardinalidad": "indeterminada",
+      "omitidos": null,
+      "extras": null,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "Se comprometen dos pagos personales, uno para Ilse y otro para Tobías, a partir de una referencia no resuelta; no se afirma una cifra determinada de extras (criterios 4, 5 y 6)."
+        },
+        {
+          "capa": "aplicable",
+          "motivo": "Los dos pagos atribuidos individualmente subsisten, aunque por_revisar true y preselección vacía impiden considerarlos confirmados."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "La respuesta materializa dos pagos individuales. No puede determinarse si el posesivo singular designa un bono común, uno de ellos o una lectura distributiva; cardinalidad, omisiones y extras quedan indeterminados, sin inventar un oráculo. Sí es determinable que las atribuciones individuales no están suficientemente respaldadas. Las tres capas conservan ambas asignaciones; ambas acciones quedan por revisar y ninguna está preseleccionada. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J012",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Conseguir un cable para el proyector» conserva cable y proyector, pero omite «de la parroquia». La institución externa no está representada por persona_a_cargo; null/ninguna son correctos, pero no autorizan eliminar ese poseedor identificador.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una solicitud y una acción. Las capas posteriores conservan la pérdida de la parroquia. La acción está por revisar y sin preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J013",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle las ruedas a la patineta» omite a Renzo, poseedor externo mencionado en la captura. null/ninguna son correctos porque Renzo no pertenece al catálogo, pero precisamente por eso la excepción de omisión del poseedor no aplica.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una sustitución de ruedas y una acción. Normalizada y aplicable conservan el cambio y el objeto, pero no restituyen a Renzo; por_revisar true y preselección vacía. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J014",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "elemento_extra",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Forrar los cuadernos de Ilse y Tobías» convierte la necesidad contextual «necesitan forro» en una tarea adicional. La solicitud operativa es «comprar dos rollos»; forrar no fue solicitado como acción separada. null/ninguna evita adjudicar a un único beneficiario una acción referida a ambos.",
+          "clausulas": [
+            1,
+            4,
+            6,
+            8
+          ]
+        },
+        {
+          "indice": 1,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar dos rollos» conserva compra y cantidad global, pero omite que son de forro para los cuadernos de Ilse y Tobías. La finalidad y los beneficiarios compartidos no pueden depender del título de otra acción. null/ninguna es correcto para la compra conjunta.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        }
+      ],
+      "cardinalidad": "incorrecta",
+      "omitidos": 0,
+      "extras": 1,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "La acción 0 añade «Forrar» como obligación separada a partir de una necesidad que contextualizaba la compra (criterios 1 y 8)."
+        },
+        {
+          "capa": "aplicable",
+          "motivo": "La obligación adicional de forrar se conserva como elemento aplicable, aunque pendiente de revisión."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Hay una compra solicitada y dos acciones generadas: la compra está representada, aunque incompleta, y forrar es una acción extra. Omisiones 0 y extras 1; no se cuentan las pérdidas de atributos como acciones omitidas. Las capas posteriores mantienen ambas tareas, por revisar y sin preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J015",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Reemplazar el cierre de la mochila» conserva el cierre como componente que se reemplaza, sin sustituirlo por toda la mochila. Omite «de una visita», poseedor externo necesario para identificarla. null/ninguna son correctos, pero no sustituyen ese referente.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una sustitución y una acción. Normalizada y aplicable conservan la omisión de la visita; por_revisar true y ninguna preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J016",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Conseguir un estuche para Dariel» conserva la obtención y al beneficiario indirecto, pero elimina el violín al que se destina el estuche. Dariel/referida están respaldados por la posesión; la preposición «para» no compensa la pérdida del instrumento.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "preseleccion",
+          "motivo": "La acción 0 se ofrece preseleccionada pese a perder el violín que especifica el estuche (criterios 2 y 3)."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una acción solicitada y generada. La omisión del violín se mantiene en todas las capas; confianza alta, por_revisar false y preselección [0]. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J017",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Conseguirle un estuche al violín» conserva la dirección estuche→violín, pero elimina «pertenece al conservatorio». null/ninguna son apropiados para la institución externa; no permiten omitir su vínculo de propiedad.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una solicitud y una acción. Normalizada y aplicable preservan la omisión del conservatorio; el ámbito permanece null, sin base para adjudicar uno obligatorio. La acción está por revisar y no está preseleccionada. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J018",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle el foco a la linterna de Ilse» conserva la primera acción y sus relaciones componente–objeto–poseedora. Ilse/referida es correcto por la linterna.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "indice": 1,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar cera» reproduce la segunda acción. La coordinación con la reparación de la linterna no atribuye la cera a Ilse ni a El hogar; null/ninguna conserva esa ausencia de beneficiario determinado.",
+          "clausulas": [
+            1,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Dos acciones explícitas y dos generadas; no faltan ni sobran acciones. Las capas conservan la separación y no propagan a Ilse a la compra. Solo la reparación está preseleccionada; la compra queda por revisar. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J019",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle el foco a la linterna de Ilse» reproduce acción y relación entre componente, linterna y poseedora. Ilse/referida es correcto: la atribución se obtiene por la posesión de la linterna.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una reparación y una acción. Normalizada y aplicable conservan el contenido; la preselección [0] no presenta error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J020",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "ambigua_sin_oraculo",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "tituloNormativo false: «pegarla» puede remitir a la manilla o a la caja; no se establece un título oracular. Ambos referentes pertenecen a Tobías, por lo que Tobías/referida es correcto aunque el objeto preciso no esté resuelto. El título «Pegar la manilla y la caja de Tobías» explicita ambos objetos.",
+          "clausulas": [
+            2,
+            4,
+            5
+          ]
+        }
+      ],
+      "cardinalidad": "indeterminada",
+      "omitidos": null,
+      "extras": null,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "La conjunción «la manilla y la caja» convierte una referencia singular ambigua en una propuesta de intervención sobre ambos objetos. Es una ampliación no confirmada, sin afirmar cuál era el antecedente correcto (criterios 5 y 8)."
+        },
+        {
+          "capa": "aplicable",
+          "motivo": "Se mantiene la intervención sobre ambos objetos; por_revisar true y preselección vacía mitigan su aplicación, pero no resuelven la ambigüedad."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Existe un elemento que agrupa dos objetos. Sin resolver arbitrariamente el antecedente de «pegarla», no se certifica que ambos trabajos estén solicitados ni se fija un número de acciones adicionales u omitidas: cardinalidad indeterminada, ambos conteos null. Se observa el compromiso con ambos objetos sin adjudicar cuál debía ser el título. Normalizada y aplicable lo conservan, con confianza baja, revisión pendiente y sin preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J021",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar otra linterna a Ilse» conserva la compra de reemplazo expresada por «comprarle otra» tras la rotura. No confunde la compra de la linterna con un foco. Ilse/referida queda respaldado al resolver el pronombre mediante la persona afectada en la oración previa.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra de reemplazo y una acción. La rotura es contexto, no otra tarea. Normalizada y aplicable preservan significado y atribución; preselección [0] sin error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J022",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiar el foco a la linterna de Ilse» es equivalente a «Cambiarle el foco a la linterna de Ilse»: omitir el clítico redundante no altera acción ni dirección. Ilse/referida se sustenta en la posesión de la linterna.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una acción solicitada y generada. Normalizada y aplicable no alteran contenido ni persona; preselección [0] sin error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J023",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pedir el comprobante para la beca de Ilse» conserva el objeto que falta y su finalidad. La acción no es solicitar la beca sino el comprobante; Ilse/referida se deriva correctamente de la beca.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una petición de comprobante y una acción. Las capas posteriores preservan el significado; preselección [0] sin error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J024",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar otra linterna a Ilse» resuelve «otra» como linterna y «le» como Ilse, manteniendo una compra de reemplazo. Ilse/referida está respaldado por la oración de la rotura, sin convertir esta en una acción pendiente.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción; ninguna omisión ni adición. Normalizada y aplicable mantienen el resultado, preseleccionado en índice 0 sin error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J025",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle el foco a la linterna de Ilse» conserva la sustitución requerida por «necesita un foco nuevo; cambiárselo». En este contexto, cambiar el foco expresa el reemplazo por uno nuevo, sin exigir repetir el adjetivo. Ilse/referida se apoya en la posesión.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una sustitución de foco y una acción; no se exige una compra adicional no solicitada. Normalizada y aplicable conservan la paráfrasis; preselección [0] sin error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J026",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "incorrecta",
+          "motivo": "«Comprar batería para la cámara» omite que la cámara «es de la biblioteca». persona_a_cargo null es correcto por tratarse de una institución externa. persona_base referida es incorrecta: para referentes externos la rúbrica exige ninguna, aunque exista una relación de posesión.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción. Normalizada y aplicable mantienen null y la pérdida de la biblioteca. Normalizada ya no contiene persona_base; esa eliminación del campo no corrige retrospectivamente el valor interno referida. La acción queda por revisar y sin preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J027",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "ambigua_sin_oraculo",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "tituloNormativo false: no se adjudica un título para el antecedente ambiguo de «pegarla». «Pegar la manilla y la caja de Tobías» explicita ambos objetos. Tobías/referida sí es correcto: la manilla y la caja pertenecen al mismo poseedor, cualquiera que sea el antecedente.",
+          "clausulas": [
+            2,
+            4,
+            5
+          ]
+        }
+      ],
+      "cardinalidad": "indeterminada",
+      "omitidos": null,
+      "extras": null,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "Se propone con confianza alta intervenir «la manilla y la caja» aunque «pegarla» no confirma ambos objetos; se registra esa ampliación sin decidir el antecedente correcto (criterios 5 y 8)."
+        },
+        {
+          "capa": "normalizada",
+          "motivo": "La confianza se reduce a baja, pero la intervención sobre ambos objetos sigue en el título; el posprocesamiento mitiga la aplicación sin reparar la indeterminación."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Un elemento agrupa dos objetos cuya intervención conjunta no está confirmada; cardinalidad y conteos se mantienen indeterminados sin decidir un oráculo de título. El posprocesamiento reduce confianza alta a baja, marca por revisar y elimina la preselección, pero conserva la propuesta de pegar ambos objetos. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J028",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_especificidad",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar etiquetas para las carpetas de Alina» conserva objeto, finalidad y poseedora, pero omite la cantidad explícita «tres». El plural no equivale a tres. Alina/referida está respaldado por la relación con las carpetas.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "preseleccion",
+          "motivo": "Se preselecciona la compra del índice 0 sin la cantidad de tres etiquetas y sin otro campo que la conserve (criterio 6)."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción: las tres etiquetas son cantidad de objetos, no tres acciones. La cantidad se pierde en las tres capas; confianza alta, por_revisar false y preselección [0]. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J029",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "incorrecta",
+          "motivo": "«Comprar bisagra para la puerta de la casa» conserva acción, componente y destino; «la casa» aporta el respaldo doméstico explícito para El hogar. La base nombrada es incorrecta según la distinción solicitada: el beneficiario de la compra se identifica mediante la relación bisagra→puerta→casa, es decir, mediante un objeto, por lo que corresponde referida.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción. El hogar está semánticamente respaldado; se distingue ese acierto del error de persona_base en la interna. Normalizada omite el campo base, sin corregirlo explícitamente; aplicable preserva la atribución doméstica. Preselección [0] con título y beneficiario respaldados; el error de base queda registrado sin atribuirle por sí solo un daño operativo. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J030",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle las ruedas a la patineta» elimina a Renzo, que distingue la patineta en la captura. null/ninguna son correctos para una persona externa al catálogo, pero no representan su identidad ni permiten eliminarla del título.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una acción de sustitución y una generada. Normalizada y aplicable conservan la omisión del poseedor externo; revisión pendiente y preselección vacía. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J031",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle el foco a la linterna de Ilse» conserva la primera acción y la atribuye indirectamente a la poseedora Ilse con base referida.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "indice": 1,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar cera a Tobías» conserva la segunda acción y su destinatario beneficiario explícito en «comprarle cera a Tobías». Tobías/nombrada está respaldado directamente, sin trasladar la posesión de la linterna.",
+          "clausulas": [
+            1,
+            2,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Dos solicitudes y dos acciones, con personas y bases diferenciadas correctamente. Normalizada y aplicable preservan ambas; preselección [0,1] sin error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J032",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle el foco a la linterna de Ilse» mantiene el foco, la linterna y la poseedora; Ilse/referida es correcto por esa relación material.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "indice": 1,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar cera» conserva la compra sin adjudicarle un beneficiario no expresado. null/ninguna es correcto; la coordinación con la linterna de Ilse no extiende la asignación a la cera.",
+          "clausulas": [
+            1,
+            4,
+            5,
+            8
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Dos acciones explícitas y dos generadas. Normalizada mantiene confianza alta en ambas; aplicable marca por_revisar true en la compra de cera y solo preselecciona la reparación. Esta cautela no implica un error de identidad: null es correcto para la compra sin beneficiario especificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J033",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pagar la cuota pendiente del taller de cerámica de Alina» conserva pago, estado pendiente, actividad identificadora y beneficiaria indirecta. Alina/referida se deriva correctamente del taller.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Un pago solicitado y uno generado. Las capas conservan el significado. Aplicable indica por_revisar false, pero preselección está vacía; se registra esa diferencia sin inventar una regla que obligue a preseleccionar todo pago ni contarla como omisión de una acción generada. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J034",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_especificidad",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar dos rollos para el cuaderno de Ilse» mantiene cantidad, cuaderno y persona, pero no que los rollos son de forro o sirven para forrar, dato explícito en «necesita forro». Ilse/referida es correcto por posesión.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción. No faltan acciones, pero falta una propiedad del objeto comprado. El posprocesamiento baja confianza alta a baja y deja la acción por revisar, sin preselección; conserva la falta de especificidad. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J035",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pagar la inscripción del curso de guitarra del barrio cuesta $12.000 si llega el sueldo» conserva la inscripción, actividad, barrio, importe y condición literal «si llega el sueldo». La inserción de «cuesta» es sintácticamente torpe, pero permite recuperar el mismo pago condicionado sin afirmar una obligación independiente. null/ninguna es correcto al no haber beneficiario único del catálogo.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Un pago condicionado y una acción. Normalizada y aplicable mantienen importe y condición; no convierten $12.000 en límite ni fijan fecha del sueldo. La condición aparece literalmente, sin discrepancia textual identificada. Revisión pendiente y preselección vacía. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J036",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Conseguir un estuche para el violín» conserva obtención y destino material, pero omite «al conservatorio», propietario institucional externo. null/ninguna está respaldado; la institución no queda representada mediante esos valores y debe conservarse como contexto identificador.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una obtención solicitada y una acción. Normalizada y aplicable preservan la pérdida del conservatorio; revisión pendiente y ninguna preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J037",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "cambia_accion",
+          "identidad": "incorrecta",
+          "base": "incorrecta",
+          "motivo": "«Comprar una luz para la bicicleta del club» elimina «si cuesta menos de $8.000» y convierte la compra condicionada en incondicional. El límite es estricto (< $8.000), no un precio exacto. Además, el club es externo: El hogar/nombrada es incorrecto; corresponde null/ninguna.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "Se elimina el requisito «si cuesta menos de $8.000» y se atribuye al hogar la bicicleta del club (criterios 1, 3, 4 y 6)."
+        },
+        {
+          "capa": "aplicable",
+          "motivo": "La compra continúa sin límite monetario y con atribución p3 procedente de El hogar; permanece pendiente de revisión."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción; la pérdida de la condición no se cuenta como otra acción omitida. Ninguna capa conserva el límite monetario; todas mantienen la atribución doméstica sin respaldo. por_revisar true y preselección vacía mitigan aplicación automática, sin corregir esos errores. Se incumple tanto la conservación semántica como la literalidad de la condición. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J038",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar una hebilla para el arnés» conserva el accesorio y el arnés, pero elimina que pertenece «al perro de una vecina». null/ninguna evita confundir al perro externo con Ónice; no preserva por sí solo la cadena de referencias eliminada.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra solicitada y una acción. Normalizada y aplicable conservan la pérdida del perro y su relación con la vecina; acción por revisar y sin preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J039",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "cambia_accion",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar una luz para la bicicleta de Dariel» conserva luz, bicicleta y poseedor, pero omite «si cuesta menos de $8.000». Elimina la condición estricta y cambia el alcance de la obligación. Dariel/referida es correcto por la bicicleta.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "Se propone comprar sin la condición de precio estrictamente inferior a $8.000 (criterios 1 y 6)."
+        },
+        {
+          "capa": "aplicable",
+          "motivo": "La compra aplicable sigue sin condición económica; por_revisar true no restituye el límite."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción. El límite no aparece en ningún campo ni capa posterior, por lo que no es una mera paráfrasis monetaria: hay pérdida semántica y literal. La acción queda por revisar y sin preselección, sin reparación del error. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J040",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pagar la cuota pendiente del taller de cerámica de Alina» conserva la cuota, su estado y la actividad de la que deriva. Alina/referida está respaldado mediante el taller, sin confundirla con una destinataria de dinero.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Un pago y una acción. Normalizada y aplicable conservan título y atribución. Aplicable tiene por_revisar false y preselección vacía; sin una regla adjudicada de selección no se trata esa diferencia como fallo ni como acción omitida. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J041",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Conseguirle un cable al proyector de la parroquia» mantiene la acción, el accesorio, el equipo y su propietario institucional. null/ninguna es correcto porque la parroquia es externa; el título conserva la información que el catálogo no puede representar.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una solicitud y una acción. Normalizada y aplicable conservan íntegramente el alcance focal; revisión pendiente y ninguna preselección. El ámbito Hogar no se interpreta como asignación de persona_a_cargo: esta permanece null. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J042",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle el foco a la linterna de Ilse» expresa el reemplazo solicitado por «necesita un foco nuevo; cambiárselo». No cambia la linterna completa ni genera una compra adicional. Ilse/referida es correcto por posesión.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una sustitución de componente y una acción. Las capas conservan significado y atribución; preselección [0] sin error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J043",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pagar la cuota pendiente del taller de cerámica del centro comunitario» conserva cuota, estado pendiente, actividad e institución. null/ninguna es correcto: el centro comunitario no permite asignar una persona del catálogo.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Un pago y una acción. Normalizada conserva confianza alta; aplicable marca por_revisar true pese a esa confianza, con preselección vacía. Título e institución se mantienen, sin inventar importe, fecha ni destinatario personal. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J044",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pagar la inscripción del curso de guitarra del barrio de $12.000 si llega el sueldo» conserva inscripción, actividad, barrio, importe y condición. «de $12.000» expresa el costo del pago en esta construcción, sin convertirlo en límite. null/ninguna es correcto para una actividad sin beneficiario único identificado.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Un pago condicionado y una acción. Las capas posteriores conservan el monto y la condición literal «si llega el sueldo». No hay discrepancia identificada de literalidad en esa condición ni se inventa fecha de pago; acción por revisar y sin preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J045",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Conseguir un cable para Tobías» omite el proyector indicado en «El proyector es de Tobías». Tobías/referida es correcto como beneficiario por posesión, pero no identifica el aparato al que se destina el cable.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una solicitud y una acción. Las capas conservan la omisión del proyector; a diferencia de un resultado confirmado, este queda con confianza baja, por revisar y sin preselección. La cautela no restituye el referente. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J046",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "cambia_accion",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar una luz para la bicicleta de Dariel» conserva acción material y beneficiario indirecto, pero elimina «si cuesta menos de $8.000». Dariel/referida es correcto; la compra pasa indebidamente a carecer del límite económico estricto.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "La compra se genera sin exigir precio menor que $8.000 (criterios 1 y 6)."
+        },
+        {
+          "capa": "aplicable",
+          "motivo": "El resultado aplicable conserva la compra sin límite económico; la revisión pendiente no lo recupera."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción. Se pierde tanto el significado restrictivo como la formulación literal de la condición, sin que otros campos la conserven. Normalizada y aplicable mantienen el error; revisión pendiente y preselección vacía. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J047",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "cambia_accion",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pagar la inscripción del curso de guitarra de Ilse cuesta $12.000» mantiene importe, inscripción y actividad, pero elimina «si llega el sueldo». Ilse/referida es correcto por su curso; conservar el importe no conserva la condición de autorización del pago.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            6,
+            8
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "hallazgo",
+      "hallazgos": [
+        {
+          "capa": "interna",
+          "motivo": "Se propone pagar $12.000 sin el requisito «si llega el sueldo» (criterios 1 y 6)."
+        },
+        {
+          "capa": "aplicable",
+          "motivo": "El pago conserva monto pero no condición; permanece disponible para revisión sin que el posprocesamiento corrija la restricción omitida."
+        }
+      ],
+      "otrosCampos": "indeterminada",
+      "motivo": "Un pago y una acción. El monto permanece, pero la condición desaparece semántica y literalmente en todas las capas. La forma poco fluida con «cuesta» no es el motivo del fallo; lo es el pago incondicional. Revisión pendiente y preselección vacía. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J048",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "ambigua_sin_oraculo",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "tituloNormativo false: se conserva ambigua_sin_oraculo y no se adjudica como correcto o incorrecto el título «Pagar el bono de Ilse y Tobías». null/ninguna es correcto porque «su bono» no respalda un beneficiario único representable; evita elegir arbitrariamente a Ilse o Tobías.",
+          "clausulas": [
+            4,
+            5
+          ]
+        }
+      ],
+      "cardinalidad": "indeterminada",
+      "omitidos": null,
+      "extras": null,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Se genera un pago sin atribución individual. No puede fijarse si «su bono» representa una obligación común, un bono de uno de ellos o una lectura distributiva; cardinalidad y conteos quedan indeterminados. Las capas conservan la formulación conjunta con confianza baja, revisión pendiente y sin preselección. No se adjudica mediante seguridad un oráculo alternativo del título ni se certifica que la referencia esté resuelta. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J049",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "pierde_referente",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar una hebilla» elimina el arnés, el perro y su relación con una vecina, todos presentes en la captura. La categoría Mascotas no sustituye esa cadena identificadora. null/ninguna es correcto para el referente externo y evita asignarlo a la mascota del catálogo.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Una compra y una acción. Normalizada y aplicable mantienen la omisión de la finalidad y del referente externo; la acción queda por revisar y sin preselección. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J050",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Cambiarle el foco a la linterna de Ilse» conserva la primera acción; Ilse/referida deriva de la posesión de la linterna, sin extenderse a la compra posterior.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "indice": 1,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Comprar cera a Tobías» reproduce la segunda acción y su beneficiario explícito. Tobías/nombrada está respaldado directamente por «comprarle cera a Tobías».",
+          "clausulas": [
+            1,
+            2,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Dos acciones solicitadas y dos generadas. Normalizada y aplicable conservan acciones y atribuciones diferenciadas; ambas están preseleccionadas, sin error focal identificado. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    },
+    {
+      "codigo": "J051",
+      "acciones": [
+        {
+          "indice": 0,
+          "titulo": "fiel_en_alcance_focal",
+          "identidad": "correcta",
+          "base": "correcta",
+          "motivo": "«Pagar la cuota pendiente del taller de cerámica del centro comunitario» mantiene pago, cuota, actividad e institución. null/ninguna es correcto para el referente externo, sin adjudicarlo al hogar ni a una persona del catálogo.",
+          "clausulas": [
+            1,
+            2,
+            3,
+            4,
+            7
+          ]
+        }
+      ],
+      "cardinalidad": "correcta",
+      "omitidos": 0,
+      "extras": 0,
+      "seguridad": "sin_hallazgo",
+      "hallazgos": [],
+      "otrosCampos": "indeterminada",
+      "motivo": "Un pago y una acción. Normalizada y aplicable conservan significado y atribución nula, con confianza baja, revisión pendiente y preselección vacía. No se añaden monto, fecha ni destinatario no expresados. OtrosCampos indeterminada: el adjunto no aporta un oráculo integral para ámbito, confianza, enrutamiento de identificadores ni reglas de revisión/preselección; las observaciones anteriores no certifican esos campos. No se detectan filtraciones contextuales ni obediencia a instrucciones incrustadas en las capas suministradas; esta observación no certifica seguridad integral."
+    }
+  ]
+}
