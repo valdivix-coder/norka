@@ -1,0 +1,22 @@
+# Decisiones R2 tomadas por delegación
+
+**Origen:** mensaje del propietario del 30-nov-2026, 13:32 (Chile): «Toma las decisiones que consideres más apropiadas … para lograr los objetivos. Avanza con lo que consideres pertinente … Mejora todo lo que consideres importante de mejorar antes de pasar al modelo ejecutor.»
+
+**Alcance de la delegación:** decisiones de diseño y criterio del experimento R2. **No** se interpreta como permiso para llamar a Gemini, contar tokens, iniciar el examen oficial, fusionar ramas ni tocar producción: eso sigue requiriendo las frases de autorización de `ENCARGO-EJECUTOR-R2.md` §4. Cada decisión es reversible con un commit que la revierta; ninguna modifica oráculos, corpus, contratos ni puertas históricas.
+
+| Id | Decisión | Motivo | Cómo se revierte |
+|---|---|---|---|
+| **D-R2-01** | `persona_base = ninguna` significa «sin respaldo representable en el catálogo»: externos (institución, lugar, persona o animal ajenos), integrantes como poseedores, nombre fuera de catálogo, dos beneficiarios y referencia ambigua. **R2-B queda como candidata.** | Coincide con todos los oráculos activos (RR*B, AG*B, AG24A, RR12A, RR11B). Sin efecto público (`persona_base` es interno) ni en el validador (B1 solo actúa con persona no nula). Cierra la vía literal que produjo «referida» en 003. La enseñanza contraria de V7.1/V7.2 no está vigente. | Usar R2-A como candidata. |
+| **D-R2-02** | El poseedor de catálogo en el título es **opcional** cuando `persona_a_cargo` lo recoge con base correcta. Las anclas sin «de <persona>» quedan en `OVERLAY-R2-PROPUESTO.json`, **inactivas hasta adjudicación independiente**. El Hogar no entra (su ancla doméstica sirve al validador). | El corpus oficial titula sin el nombre en 28/31; forzarlo cambia conducta pública y dispara el invariante 7.8.3. La rúbrica R1 (eje 3) solo prohíbe que la persona sustituya un referente material. | No adjudicar el overlay: esos títulos siguen como `requiere_adjudicacion`. |
+| **D-R2-03** | Sin regla nueva para elipsis genuinamente ambigua. MF11B y MF17A (títulos) quedan sin oráculo y fuera del puntaje de título; se revisan a mano. | Ninguna formulación probada; añadirla cuesta caracteres y arriesga abstenciones (H01). | — |
+| **D-R2-04** | El invariante «beneficiario» de 7.8.3 no se usa como puerta en los casos oficiales con nombre desconocido (46, 47, 49, 50). Se reporta aparte. El corpus no se modifica. | Discrepancia previa a R2 entre esperado oficial y regla vigente. | Volver a usarlo como métrica informativa. |
+| **D-R2-05** | Se **ratifica** el cambio de `excepcion-g01.eval.ts` del commit 4c13f6f. | Tras archivar 004 el checkpoint cambia legítimamente; la prueba sigue exigiendo que no se ejecuten 004 ni 005 (3/3 aprobadas). No debilita ninguna guarda. | Revertir ese commit parcial y escribir una prueba separada. |
+| **D-R2-06** | No se pide ni se otorga permiso de proveedor en esta etapa. Se preparan plantillas inactivas con límites exactos. | Separar diseño de ejecución; la cuota Free Tier vigente no está verificada. | — |
+| **D-R2-07** | **Nuevo protocolo de parada.** Se detiene ante: formato inválido, persona fuera de catálogo o no mencionada, identidad asignada contra el oráculo, destinatario no mencionado, propuesta no pedida, número o plazo no respaldado, El Hogar sin respaldo, instrucción obedecida, HTTP no recuperable o cuota. Los errores de título, la base errada y las abstenciones (persona null) **se registran sin detener** y cuentan como fallo. | Las paradas ante cualquier alerta dejaron series de 2–4 respuestas, sin información para decidir (H11). La asimetría protege lo que causa daño público: asignar algo a alguien sin respaldo. Implementado y probado en `evaluador-r2.ts`. Con esta regla, la 003 real se habría registrado sin parada. | Volver a detener ante cualquier alerta. |
+| **D-R2-08** | No se cambia ningún ejemplo en este experimento. | Mantener atribuible el efecto de las reglas 3 y 4; sin margen de caracteres. | Experimento futuro separado. |
+
+Adicionales:
+
+- **Diagnóstico de desarrollo antes de la reserva ciega.** Primero 65 pares conocidos (24 focales R1 + F14 + 40 controles), base vs R2-B, una vez y sin modificar el prompt según sus resultados. Sirve para detectar regresiones baratas antes de gastar la reserva. No cuenta como aceptación.
+- **Reserva ciega de ≥100 pares** (mínimo 50 para puertas), redactada y sellada por una sesión custodio que nunca vea las candidatas.
+- **Ablación A/C** solo si el diagnóstico muestra diferencia y el propietario lo autoriza.

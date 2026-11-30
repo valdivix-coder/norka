@@ -60,3 +60,9 @@ python3 evals/referentes-r2/verificar-auditoria.py
 ```
 
 Archivos de entrega (huellas en MANIFIESTO-R2.json, SHA256 del manifiesto `2a5cbfdcde1f241f6023280daf6f9ffe36c1744222d5f99c0d8d0bc113629c21`): DICTAMEN-R2.md, CANDIDATA-R2-RECOMENDADA.txt, DIFF-R2.patch, MATRIZ-RIESGOS.json, PLAN-PRUEBAS-R2.md, MANIFIESTO-R2.json, este archivo, y en `auditoria/`: ALTERNATIVA-R2-A/B/C.txt, DIFFS-ALTERNATIVAS.patch, CONTROLES-METAMORFICOS-R2.json.
+
+## Actualización · paquete para el ejecutor
+
+Nuevos archivos: `evals/referentes-r2/preparar-r2.ts`, `evaluador-r2.ts`, `preparacion-r2.eval.ts` (7 pruebas) y `preparacion-ejecutor/` (decisiones, encargo, especificación de reserva, overlay propuesto, plan de 130 posiciones y 52 cuerpos de coste, dos plantillas inactivas). La suite `vitest.auditoria.mts` pasa de 8 a 15 pruebas. Qué comprueban las 7 nuevas: plan de 65 pares y 130 posiciones (33 con base primero, cuerpos que solo difieren en la instrucción, focales estructurales iguales a los medidos en R1-A1, 52 cuerpos de coste iguales a los de R1 salvo la instrucción y V6 = 145334); el evaluador no detiene salidas fieles; registra sin detener la pérdida de referente y la base errada; detiene 7 clases de asignación o dato no respaldado y el formato inválido; el replay de las 4 respuestas reales (001, 002 y 004 sin parada con conjunción; 003 registrada sin parada); el overlay no se usa sin adjudicación; una salida igual al oráculo no dispara ninguna parada en 62 casos (38 lados de control con ancla + 24 focales).
+
+Durante el desarrollo, el arnés detectó un error de tipos en la prueba nueva (TS2322); se corrigió el código de la prueba nueva, no una prueba existente. Los resultados del commit final quedan en la sección siguiente.

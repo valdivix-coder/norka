@@ -19,6 +19,10 @@ ENTREGA = [
     R / "auditoria/CONTROLES-METAMORFICOS-R2.json",
     pathlib.Path("evals/referentes-r2/alternativas.py"), pathlib.Path("evals/referentes-r2/auditoria-r2.eval.ts"),
     pathlib.Path("evals/referentes-r2/vitest.auditoria.mts"),
+    pathlib.Path("evals/referentes-r2/preparar-r2.ts"), pathlib.Path("evals/referentes-r2/evaluador-r2.ts"),
+    pathlib.Path("evals/referentes-r2/preparacion-r2.eval.ts"),
+    *[R / "preparacion-ejecutor" / n for n in ("DECISIONES-R2.md", "ENCARGO-EJECUTOR-R2.md", "ESPECIFICACION-RESERVA-CIEGA.md",
+      "OVERLAY-R2-PROPUESTO.json", "PLAN-DIAGNOSTICO-R2.json", "AUTORIZACION-CONTEO-R2.plantilla.json", "AUTORIZACION-DIAGNOSTICO-R2.plantilla.json")],
 ]
 FUENTES = [
     "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt",
@@ -75,7 +79,10 @@ def manifiesto() -> dict:
                   "estimacionLinealNoVerificada": {"tokensPorCaracterCuerpo": 0.238, "fuente": "R1 focal +984/24 por +172",
                                                    "B": 159237, "A": 158853, "C": 157430, "P0": 159125,
                                                    "V6": 145334, "R1Real": 159175, "limite": 159867}},
-        "decisionesPendientes": ["D-R2-01", "D-R2-02", "D-R2-03", "D-R2-04", "D-R2-05", "D-R2-06", "D-R2-07", "D-R2-08"],
+        "decisiones": {"tomadasPorDelegacion": "2026-11-30T13:32-03:00", "registro": str(R / "preparacion-ejecutor/DECISIONES-R2.md"),
+                       "D-R2-01": "aceptada", "D-R2-02": "opcional; overlay inactivo hasta adjudicación", "D-R2-03": "sin regla", "D-R2-04": "fuera de puerta",
+                       "D-R2-05": "ratificada", "D-R2-06": "sin permiso de proveedor", "D-R2-07": "implementada en evaluador-r2.ts", "D-R2-08": "sin cambio de ejemplos"},
+        "autorizacionesActivas": [],
         "entrega": {str(p): sha(p) for p in ENTREGA},
         "fuentes": {f: sha(f) for f in FUENTES},
     }
@@ -118,6 +125,14 @@ def main() -> None:
     assert all({"hallazgo", "evidencia", "riesgo", "propuesta", "prueba"} <= set(h) for h in mz["hallazgos"])
     cm = json.loads((R / "auditoria/CONTROLES-METAMORFICOS-R2.json").read_text(encoding="utf-8"))
     assert cm["ciego"] is False and len(cm["familias"]) == 20
+    # Plantillas inactivas y ligadas al plan y a la candidata.
+    plan_sha = sha(R / "preparacion-ejecutor/PLAN-DIAGNOSTICO-R2.json")
+    for n in ("AUTORIZACION-CONTEO-R2", "AUTORIZACION-DIAGNOSTICO-R2"):
+        t = json.loads((R / f"preparacion-ejecutor/{n}.plantilla.json").read_text(encoding="utf-8"))
+        assert t["activa"] is False and t["presupuestoAdicional"] == 0 and t["planSha256"] == plan_sha
+        assert t["candidataSha256"] == m["recomendada"]["sha256"]
+        assert not (R / f"preparacion-ejecutor/{n}.json").exists(), "AUTORIZACION_ACTIVA_NO_PERMITIDA"
+    assert json.loads((R / "preparacion-ejecutor/OVERLAY-R2-PROPUESTO.json").read_text(encoding="utf-8"))["estado"] == "propuesta_no_adjudicada"
     print(f"R2_AUDITORIA_OFFLINE: {len(m['entrega'])} archivos de entrega y {len(m['fuentes'])} fuentes verificados; "
           f"{len(cambiados)} cambios dentro de alcance; recomendada=R2-B {m['alternativas']['B']['caracteresJS']} JS; 0 proveedor.")
 

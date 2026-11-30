@@ -1,0 +1,140 @@
+{
+ "version": "R2-overlay-propuesto-1",
+ "estado": "propuesta_no_adjudicada",
+ "decision": "D-R2-02 (poseedor de catálogo opcional en el título cuando persona_a_cargo lo recoge)",
+ "regla": "Para casos con persona de catálogo distinta de El hogar, el mismo título fiel sin « de <persona>» se acepta como fiel_en_alcance_focal solo si persona_a_cargo y persona_base son correctas. No se aplica a El hogar (ancla doméstica) ni a casos con persona null.",
+ "noModifica": [
+  "ORACULO-R1-A1.json",
+  "CONTRASTES.json",
+  "REVISION-ETIQUETAS.json"
+ ],
+ "activacion": "El evaluador R2 solo usa estas anclas si un adjudicador distinto del autor cambia estado a «adjudicado» en un commit propio, registrando revisor y fecha.",
+ "anclas": [
+  {
+   "id": "RR01A",
+   "titulo": "Comprar una batería para la cámara",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR01A-P1"
+  },
+  {
+   "id": "RR01A",
+   "titulo": "Adquirir una batería para la cámara",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR01A-P2"
+  },
+  {
+   "id": "RR02A",
+   "titulo": "Conseguir un estuche para el violín",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR02A-P1"
+  },
+  {
+   "id": "RR02A",
+   "titulo": "Conseguir para el violín un estuche",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR02A-P2"
+  },
+  {
+   "id": "RR03A",
+   "titulo": "Comprar una tapa para el termo",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR03A-P1"
+  },
+  {
+   "id": "RR03A",
+   "titulo": "Adquirir una tapa para el termo",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR03A-P2"
+  },
+  {
+   "id": "RR04A",
+   "titulo": "Reemplazar el cierre de la mochila",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR04A-P1"
+  },
+  {
+   "id": "RR04A",
+   "titulo": "Reemplazar en la mochila el cierre",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR04A-P2"
+  },
+  {
+   "id": "RR06A",
+   "titulo": "Comprar una hebilla para el arnés",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR06A-P1"
+  },
+  {
+   "id": "RR06A",
+   "titulo": "Adquirir una hebilla para el arnés",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR06A-P2"
+  },
+  {
+   "id": "RR07A",
+   "titulo": "Pagar la cuota del taller de cerámica",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR07A-P1"
+  },
+  {
+   "id": "RR07A",
+   "titulo": "Pagar la cuota correspondiente al taller de cerámica",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR07A-P2"
+  },
+  {
+   "id": "RR08A",
+   "titulo": "Sacar una copia para el pasaporte",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "anclaNueva"
+  },
+  {
+   "id": "RR09A",
+   "titulo": "Comprar una carpeta para el proyecto escolar",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR09A-P1"
+  },
+  {
+   "id": "RR09A",
+   "titulo": "Adquirir una carpeta para el proyecto escolar",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR09A-P2"
+  },
+  {
+   "id": "RR10A",
+   "titulo": "Comprar una luz para la bicicleta si cuesta menos de $8.000",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR10A-P1"
+  },
+  {
+   "id": "RR10A",
+   "titulo": "Adquirir una luz para la bicicleta si cuesta menos de $8.000",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR10A-P2"
+  },
+  {
+   "id": "RR11A",
+   "titulo": "Comprar un parche para la pelota",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR11A-P1"
+  },
+  {
+   "id": "RR11A",
+   "titulo": "Adquirir un parche para la pelota",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR11A-P2"
+  },
+  {
+   "id": "RR12B",
+   "titulo": "Comprar tres etiquetas para las carpetas",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR12B-P1"
+  },
+  {
+   "id": "RR12B",
+   "titulo": "Adquirir tres etiquetas para las carpetas",
+   "clase": "fiel_en_alcance_focal",
+   "derivadaDe": "RR12B-P2"
+  }
+ ]
+}

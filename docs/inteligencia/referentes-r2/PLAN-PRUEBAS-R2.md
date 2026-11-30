@@ -57,6 +57,8 @@ Cobertura que falta a propósito: fechas, horas y recurrencia (reglas no tocadas
 
 ## 5. Diagnóstico pareado futuro (requiere permisos)
 
+Actualización por D-R2-07 y DECISIONES-R2.md: antes de la reserva ciega hay un **diagnóstico de desarrollo** de 65 pares conocidos (24 focales R1 + F14 + 40 controles) = 130 posiciones, ya construido y sellado en `preparacion-ejecutor/PLAN-DIAGNOSTICO-R2.json` (semilla 20261130, 33 pares con base primero, cuerpos estructurales focales idénticos a los medidos en R1-A1). Paradas según `evaluador-r2.ts`. Etapas y autorizaciones en `preparacion-ejecutor/ENCARGO-EJECUTOR-R2.md`.
+
 1. **Coste primero.** Permiso de countTokens: 52 históricos con B (no repetir V6 ni R1) y los cuerpos de la reserva para ambos brazos. Puerta: entrada ≤ +10 % frente a V6 (159867). Estimación NO VERIFICADA de B: ≈159237.
 2. **Brazos.** Base estructural vs R2-B; mismo modelo (`gemini-3.5-flash-lite`), mismo esquema, temperatura 0, `maxOutputTokens` 1024, una inferencia por captura, sin razonamiento pedido.
 3. **Orden contrabalanceado.** Por par, alternar qué brazo va primero (ABBA); orden de pares aleatorio con semilla publicada antes.

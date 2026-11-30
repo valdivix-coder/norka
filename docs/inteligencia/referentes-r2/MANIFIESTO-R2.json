@@ -126,22 +126,25 @@
    "limite": 159867
   }
  },
- "decisionesPendientes": [
-  "D-R2-01",
-  "D-R2-02",
-  "D-R2-03",
-  "D-R2-04",
-  "D-R2-05",
-  "D-R2-06",
-  "D-R2-07",
-  "D-R2-08"
- ],
+ "decisiones": {
+  "tomadasPorDelegacion": "2026-11-30T13:32-03:00",
+  "registro": "docs/inteligencia/referentes-r2/preparacion-ejecutor/DECISIONES-R2.md",
+  "D-R2-01": "aceptada",
+  "D-R2-02": "opcional; overlay inactivo hasta adjudicación",
+  "D-R2-03": "sin regla",
+  "D-R2-04": "fuera de puerta",
+  "D-R2-05": "ratificada",
+  "D-R2-06": "sin permiso de proveedor",
+  "D-R2-07": "implementada en evaluador-r2.ts",
+  "D-R2-08": "sin cambio de ejemplos"
+ },
+ "autorizacionesActivas": [],
  "entrega": {
-  "docs/inteligencia/referentes-r2/DICTAMEN-R2.md": "75d14c7e58f87f3919e9168516b0a124762eb8646a3fae156c7f243901f6efd1",
+  "docs/inteligencia/referentes-r2/DICTAMEN-R2.md": "534f1bd38db010178259822300c4a48761038ba6dd3dd187f1d1a1b584fa9e50",
   "docs/inteligencia/referentes-r2/CANDIDATA-R2-RECOMENDADA.txt": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
   "docs/inteligencia/referentes-r2/DIFF-R2.patch": "c82c25d657bc4149042259a47c24d21b41629af6fccaf13ebf93e7db4934cca4",
   "docs/inteligencia/referentes-r2/MATRIZ-RIESGOS.json": "dd0bb19b67c3a8b5295fe160380bb26cd0c0eea39a346858c65e76dae0bec235",
-  "docs/inteligencia/referentes-r2/PLAN-PRUEBAS-R2.md": "dc9b0b795d7171dc46e86260f3434655bab02122ffcd0de662a9d4fac70f24f7",
+  "docs/inteligencia/referentes-r2/PLAN-PRUEBAS-R2.md": "f3e84b9f423ba634e5762e533815c6827b6a048d6fe84a6a8cd1b95382e090fc",
   "docs/inteligencia/referentes-r2/auditoria/ALTERNATIVA-R2-A.txt": "e7f79c754e39e5bc00f1195dac8d3bd44fc6c061d1133d17b9a6de844bd23c74",
   "docs/inteligencia/referentes-r2/auditoria/ALTERNATIVA-R2-B.txt": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
   "docs/inteligencia/referentes-r2/auditoria/ALTERNATIVA-R2-C.txt": "5acd7c38075ca64ccb254f3d5c6f2f6ebd528f969831e11b4d6d4c98625487de",
@@ -149,7 +152,17 @@
   "docs/inteligencia/referentes-r2/auditoria/CONTROLES-METAMORFICOS-R2.json": "3b1e4626d9a5253c3f1fa5a2fb1a2bb9e48ec5e3cd5c381056a3416472a12d26",
   "evals/referentes-r2/alternativas.py": "bbfd483144c867a17cec8712c1aec68ee044bddd4a894b91c6dcdaffab184b79",
   "evals/referentes-r2/auditoria-r2.eval.ts": "aebcafca1b66652af79284b3f1da5123b0bb6e94baedfd866d721173d9011bcf",
-  "evals/referentes-r2/vitest.auditoria.mts": "c074654afed0235b9d27a7af55aaa37cfcb3ed0755c132cd9aca9d22501334ab"
+  "evals/referentes-r2/vitest.auditoria.mts": "609ddb7bd85f5a9f83aee08f1eb9ac3d75acdaff689af58bca31d9603d6ce8b3",
+  "evals/referentes-r2/preparar-r2.ts": "699d9df62a983aaee188826604bc17710e6e8ef64fc14aaaa45e533a1e41d282",
+  "evals/referentes-r2/evaluador-r2.ts": "7828d38945a30896884220164c36215833a51209fff9ef3aef96bbb916faa1d2",
+  "evals/referentes-r2/preparacion-r2.eval.ts": "b46f5ef6900f04e9943d7699319bfb8dbdb9441aa5cfe14d71af0ac035988a25",
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/DECISIONES-R2.md": "4e96c8806230bef138ffc58d688327e2c1c2cd8d5e8b1e4796f3e18d5074f208",
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/ENCARGO-EJECUTOR-R2.md": "ca9771525007fc41712aa1fb01b72ac565ff33e4e3865b708b045bd5fc2e7d36",
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/ESPECIFICACION-RESERVA-CIEGA.md": "ca1a31f3c5b7d4f1e6da6377e8bf65b7a28c2efb054ec801abac9eb00a9dbcff",
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/OVERLAY-R2-PROPUESTO.json": "8ea0064fe88a0ab00b1e8f37de216b730d5a45ee16ba3b8f6f4454cbb95c88b6",
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/PLAN-DIAGNOSTICO-R2.json": "cf67bbbb31d96487955f77bc1f6044b0c3ce465b1be85c5cf47d8d09a0578281",
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/AUTORIZACION-CONTEO-R2.plantilla.json": "db1d061847287cde9c298d53078e65742e37f6a1ee8c5b877304a3f26fcd735a",
+  "docs/inteligencia/referentes-r2/preparacion-ejecutor/AUTORIZACION-DIAGNOSTICO-R2.plantilla.json": "3b236e3ae53949f42b432177928a30eadc7667d371415c85820f78f47ae2beb6"
  },
  "fuentes": {
   "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt": "6276100b88a569c1ed743dc35d03b5301220c37c658efd61ff144d73e4c64732",

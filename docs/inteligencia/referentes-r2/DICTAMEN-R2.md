@@ -114,6 +114,10 @@ Proxy medido: R1 focal +984 tokens en 24 cuerpos por +172 caracteres ≈ 0,238 t
 - **D-R2-07** Protocolo: detener solo por alertas de seguridad y registrar errores de título para adjudicación posterior, contándolos como fallo. Recomiendo aceptarlo; sin esto los diagnósticos seguirán dando 2–4 respuestas.
 - **D-R2-08** (futuro, no aplicado) Ejemplo neutro con clítico que alude a una cosa; requiere presupuesto de caracteres y su propio experimento.
 
-## 11. Limitaciones
+## 11. Decisiones tomadas por delegación (actualización 13:32)
+
+El propietario delegó las decisiones de criterio. Quedaron registradas en `preparacion-ejecutor/DECISIONES-R2.md`: D-R2-01 aceptada (R2-B sigue como candidata), D-R2-02 poseedor de catálogo opcional (overlay inactivo hasta adjudicación), D-R2-03 sin regla nueva, D-R2-04 invariante 7.8.3 fuera de puerta en nombres desconocidos, D-R2-05 ratificada, D-R2-06 sin permiso de proveedor todavía, D-R2-07 nuevo protocolo de parada implementado en `evaluador-r2.ts`, D-R2-08 sin cambiar ejemplos. Paquete para el ejecutor: `preparacion-ejecutor/ENCARGO-EJECUTOR-R2.md`, plan de 130 posiciones conocidas y 52 cuerpos de coste (`PLAN-DIAGNOSTICO-R2.json`), especificación de reserva ciega para una sesión custodio y plantillas de autorización inactivas.
+
+## 12. Limitaciones
 
 Sin ejecución generativa ni juez independiente; sin conteo real; sin acceso a la consola de CI desde esta sesión (`gh` sin credencial), por lo que el resultado de CI del push queda **NO VERIFICADO** aquí. Node local 22 frente al motor declarado ≥24 (CI usa 24). Las 20 familias de control son abiertas y del mismo autor. La estimación de tokens es lineal. Ninguna de estas tareas suma hitos: el plan sigue en 4/30, 15 %, fase 3 0/11.
