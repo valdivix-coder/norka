@@ -1,0 +1,17 @@
+{
+  "autorizacion": "R1-A1-100-countTokens-solo-sinteticos",
+  "parent": "788659343778b408c74cd1078b467cd5b951898d",
+  "hashManifiesto": "59a82a27e22c560571cfa64a1058cd926ea42ba41ee3fb099723d284db034c19",
+  "maxConteos": 100,
+  "maxGeneraciones": 0,
+  "cuota": {
+    "politica": "FREE-TIER-PERMANENTE-COUNT-V1",
+    "proyecto": "norka",
+    "modelo": "gemini-3.5-flash-lite",
+    "nivel": "Free Tier",
+    "sinFacturacionActiva": true,
+    "declaradaEn": "2026-11-30T14:33:00Z",
+    "fuente": "Capturas del propietario 11:33–11:34 Chile: norka nivel gratuito, configurar facturación; declaración permanente del propietario sin facturación ni uso adicional. Saldo numérico Flash Lite no medido. countTokens no consume cuota de inferencia según soporte Google; política documentada.",
+    "presupuestoAdicional": 0
+  }
+}
