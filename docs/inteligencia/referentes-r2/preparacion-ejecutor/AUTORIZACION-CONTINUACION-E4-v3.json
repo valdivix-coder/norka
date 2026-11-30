@@ -1,0 +1,27 @@
+{
+  "activa": true,
+  "autorizacion": "R2-DESARROLLO-37-130",
+  "fraseDelPropietario": "Autorizo R2-DESARROLLO-37-130",
+  "modelo": "gemini-3.5-flash-lite",
+  "planSha256": "66101db6d133507d6c30c02d2d55e0c7ff3deb24793ac53c5acb482e4cc1b586",
+  "candidataSha256": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
+  "originalSha256": "a0bddafd366b56daf51aeaef86f7c6a166e21aeaa718f094bd4b4d701878342d",
+  "commitCongelacion": "911829dff85078498bcffa69995d6682c412f768",
+  "ciOffline": {
+    "run": 46486931255,
+    "commit": "911829dff85078498bcffa69995d6682c412f768",
+    "conclusion": "success"
+  },
+  "presupuestoAdicional": 0,
+  "freeTier": true,
+  "facturacion": "no activar",
+  "desde": 37,
+  "hasta": 130,
+  "maxSolicitudes": 104,
+  "maxReintentos": 10,
+  "reintentosSemanticos": 0,
+  "pausaMs": 15100,
+  "protocolo": "D-R2-08-adenda",
+  "continuidad": "Continúa, posterior al cierre E4.1; autorización literal del propietario en dictamen E4, alternativa A modificada",
+  "cuotaVerificada": "Confirmación escrita permanente del propietario: API Free Tier y claves activas; sin facturación; saldo de inferencia NO MEDIDO; parada ante cuota o sospecha de clave."
+}
