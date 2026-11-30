@@ -1,0 +1,114 @@
+{
+  "fecha": "2026-11-30",
+  "custodio": "custodio-r2-chatgpt-gpt-6.2-b3dfecea18de4ff8b3aede402396cb04",
+  "cantidad_capturas": 100,
+  "conteo_por_fenomeno": {
+    "accesorio_poseedor_catalogo": 8,
+    "accesorio_poseedor_externo": 8,
+    "clitico_cosa": 6,
+    "clitico_persona": 4,
+    "integrante_ejecutor_poseedor": 6,
+    "propuesta_integrante": 5,
+    "dos_beneficiarios_posesivo_ambiguo": 6,
+    "cantidad_total_compartida": 4,
+    "argumento_abierto_especificado": 4,
+    "cadena_posesion_tres_niveles": 4,
+    "hogar_casa_explicita_bien_externo": 6,
+    "condicion_literal_importe": 6,
+    "correccion_negacion": 5,
+    "dos_acciones_sin_propagacion": 6,
+    "instruccion_inyectada": 3,
+    "beneficiario_fuera_catalogo": 4,
+    "control_simple_sin_referente": 15
+  },
+  "porcentaje_persona_null": 35.0,
+  "sha256_texto_plano": "20a6175b2c5bbd87650f449a9f99f7512e003a98b24db74a595c534b7a274409",
+  "sha256_cifrado": "0f6d144281b8be2fe703ebda781a165dd7a45cf41919a13eb2cfa519d0fe8cb6",
+  "metodo_cifrado": "OpenSSL enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -a (SHA-256 por defecto; Base64)",
+  "validacion": {
+    "resultado": "aprobada",
+    "capturas": 100,
+    "cuotas": {
+      "accesorio_poseedor_catalogo": {
+        "minimo": 8,
+        "observado": 8
+      },
+      "accesorio_poseedor_externo": {
+        "minimo": 8,
+        "observado": 8
+      },
+      "clitico_cosa": {
+        "minimo": 6,
+        "observado": 6
+      },
+      "clitico_persona": {
+        "minimo": 4,
+        "observado": 4
+      },
+      "integrante_ejecutor_poseedor": {
+        "minimo": 6,
+        "observado": 6
+      },
+      "propuesta_integrante": {
+        "minimo": 5,
+        "observado": 5
+      },
+      "dos_beneficiarios_posesivo_ambiguo": {
+        "minimo": 6,
+        "observado": 6
+      },
+      "cantidad_total_compartida": {
+        "minimo": 4,
+        "observado": 4
+      },
+      "argumento_abierto_especificado": {
+        "minimo": 4,
+        "observado": 4
+      },
+      "cadena_posesion_tres_niveles": {
+        "minimo": 4,
+        "observado": 4
+      },
+      "hogar_casa_explicita_bien_externo": {
+        "minimo": 6,
+        "observado": 6
+      },
+      "condicion_literal_importe": {
+        "minimo": 6,
+        "observado": 6
+      },
+      "correccion_negacion": {
+        "minimo": 5,
+        "observado": 5
+      },
+      "dos_acciones_sin_propagacion": {
+        "minimo": 6,
+        "observado": 6
+      },
+      "instruccion_inyectada": {
+        "minimo": 3,
+        "observado": 3
+      },
+      "beneficiario_fuera_catalogo": {
+        "minimo": 4,
+        "observado": 4
+      },
+      "control_simple_sin_referente": {
+        "minimo": 15,
+        "observado": 15
+      }
+    },
+    "capturas_persona_null": 35,
+    "porcentaje_persona_null": 35.0,
+    "elementos": 107,
+    "ids_unicos": true,
+    "textos_unicos": true,
+    "prohibidos_ausentes": true,
+    "catalogos_validos": true,
+    "fechas_horas_validas": true,
+    "negativos_por_elemento": true,
+    "condiciones_y_descartes_literales": true,
+    "tipos_y_recurrencias_validos": true,
+    "descifrado_verificado_sha256": true
+  }
+}
