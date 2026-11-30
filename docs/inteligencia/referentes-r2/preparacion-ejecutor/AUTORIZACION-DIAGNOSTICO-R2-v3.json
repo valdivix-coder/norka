@@ -1,0 +1,43 @@
+{
+ "activa": true,
+ "estado": "ACTIVACION UNICA E4: continuidad escrita, E3 aprobada y CI verde; no repetir ni modificar prompts; sin reserva",
+ "modelo": "gemini-3.5-flash-lite",
+ "candidataSha256": "af49db02c47c8ab3a2d7cb18b414fcd874aaf3c897ca9a40e9ad48a7a6d54a47",
+ "planSha256": "66101db6d133507d6c30c02d2d55e0c7ff3deb24793ac53c5acb482e4cc1b586",
+ "presupuestoAdicional": 0,
+ "politica": "FREE-TIER-PERMANENTE",
+ "facturacion": "no activar",
+ "cuotaVerificada": "Declaración expresa de la propietaria 30-nov-2026: «La API está en el free tier y todas las claves están activas». Política permanente sin facturación; saldo de inferencia NO MEDIDO; parar ante señales de cuota/acceso.",
+ "commitCongelacion": "bb720307962b8ee26d3824a0f9b089f2c0ad0890",
+ "autorizacion": "R2-DESARROLLO-130",
+ "fraseDelPropietario": "Autorizo R2-DESARROLLO-130",
+ "alcance": "generateContent de las 130 posiciones de PLAN-DIAGNOSTICO-R2-v3.json en su orden, una vez",
+ "requisitosPrevios": [
+  "E0 revisión independiente sin veto",
+  "E1 controles adjudicados y publicados",
+  "E3 puerta de coste aprobada",
+  "CI verde del ejecutor con transporte inyectado"
+ ],
+ "maxPosiciones": 130,
+ "maxSolicitudes": 143,
+ "reintentos": "uno solo por 503 o timeout, como máximo 13 en total",
+ "reintentoSemantico": 0,
+ "temperatura": 0,
+ "maxOutputTokens": 1024,
+ "ritmo": "≤4 solicitudes por minuto",
+ "paradas": "D-R2-07 (evaluador-r2-e1.ts SEGURIDAD_V2) + 429/401/403/404 + cuota",
+ "registro": "respuesta cruda, hash, tokens y ms por posición antes de evaluar; checkpoint atómico; artefacto ZIP con SHA256",
+ "maxReintentos": 13,
+ "ciOffline": {
+  "run": 46480160144,
+  "commit": "bb720307962b8ee26d3824a0f9b089f2c0ad0890",
+  "conclusion": "success"
+ },
+ "freeTier": {
+  "confirmado": true,
+  "sinFacturacion": true,
+  "proyecto": "norka",
+  "saldo": "NO MEDIDO"
+ },
+ "continuidad": "Continúa (30-nov-2026), posterior al informe E3"
+}
