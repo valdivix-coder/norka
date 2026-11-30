@@ -1,5 +1,12 @@
 # Fase 2 — Captura
 
+## 30-nov-2026 · R1-A1 conteo autorizado, sin transporte activo
+
+El propietario autorizó hasta 100 countTokens de 17f9ae0 y comparabilidad histórica F14/V6 condicionada a huellas. Rama `conteo-r1-a1`, ejecutor y pruebas de transporte inyectado nuevos, sin workflow real ni credenciales. 611 comprobaciones previas aprobadas en 46434477626. CI del conteo pendiente. Cuota Free Tier actual NO VERIFICADA: requiere panel autenticado proyecto norka, modelo, facturación inactiva, clave coincidente y margen de 100 solicitudes. Cero llamadas reales. No reintentos (100 cuerpos/100 intentos), detener cualquier fallo; no generación, no cambios de prompt/producto, no fusión. 4/30 y 15%, fase 3 0/11. Reversión: abandonar rama. Siguiente: evidencia de cuota y transporte de uso único con checkpoint persistente.
+
+---
+
+
 ## 30-nov-2026 · R1-A1: inspección de capas y congelación sin proveedor
 
 CI anterior 72d9f9f: arnés 46433243445, R1 46433243481, R1-A1 46433243648, todos success. Nueva inspección pura de bruta, normalizada, aplicable y preselección; no ejecuta ni afirma seguridad integral, exige adjudicación por posición. F14 separado con rúbrica histórica. Nuevo manifiesto experimental enlaza commit de código y cuerpos exactos, sin habilitar proveedor. Nueva CI pendiente; no se autoriza transporte ni se declara aceptación. 0 Gemini/countTokens; 4/30, 15%, fase 3 0/11. Reversión: revertir solo nuevos archivos/anotaciones en rama experimental. Siguiente: verificar CI final, solicitar autorización específica de conteo y cuota, luego autorización generativa y runner sellado.
