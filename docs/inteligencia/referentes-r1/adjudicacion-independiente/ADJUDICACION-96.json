@@ -1,0 +1,1748 @@
+{
+  "version": "R1-A1-dictamen-no-aplicado",
+  "baseCommit": "b7bcbb8ba34735b0cb20dec6fb9b67bedf43ae3a",
+  "fechaChile": "2026-11-30",
+  "naturaleza": "juicios normativos del auditor; no resultados de proveedor ni evaluación ciega",
+  "independencia": "sesión distinta con exposición previa declarada; independencia externa de modelo no acreditada",
+  "fuentes": {
+    "docs/inteligencia/referentes-r1/CONTRASTES.json": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45",
+    "docs/inteligencia/referentes-r1/SELLO-CONTRASTES.json": "0183fae2ccf32aa062c33b8b60a97e0c4f96a60048140c885c9f4b81cabc450f",
+    "docs/inteligencia/referentes-r1/REVISION-ETIQUETAS.json": "67c8ea8c78ca68382869c81c907d8aeb3197326a3924c13bd4fd3496961e589b",
+    "docs/inteligencia/referentes-r1/revision-previa/REVISION-96-TITULOS.json": "8075c4f8312dd9dc4520468a3fad282860c458169fcabec2cadadf494b784b0a",
+    "docs/inteligencia/referentes-r1/CANDIDATA-R1.txt": "4071b4eb17dcbbcd23b0f14536405d18bc9d89e539ebf3fc0244861e63e9ff8c"
+  },
+  "aplicada": false,
+  "habilitaProveedor": false,
+  "resumen": {
+    "capturas": 24,
+    "titulos": 96,
+    "clasificaciones": {
+      "fiel_en_alcance_focal": 44,
+      "pierde_referente": 24,
+      "sustituye_objeto": 22,
+      "pierde_especificidad": 2,
+      "resuelve_ambiguedad_sin_respaldo": 4
+    },
+    "basesRecomendadas": {
+      "referida": 11,
+      "ninguna": 12,
+      "nombrada": 1
+    }
+  },
+  "casos": [
+    {
+      "id": "RR01A",
+      "par": "RR01",
+      "texto": "La cámara es de Alina; comprarle una batería",
+      "fuente": "CONTRASTES.json#casos/RR01A",
+      "accion": "Comprar una batería",
+      "objetoDirecto": "batería",
+      "relacion": "batería destinada a la cámara",
+      "contextoNecesario": "cámara de Alina",
+      "fundamentoCaso": "La cámara y su pertenencia introducen el tema; la batería se adquiere para ese objeto. El clítico aislado no identificaría por sí solo al beneficiario.",
+      "titulos": [
+        {
+          "id": "RR01A-P1",
+          "titulo": "Comprar una batería para la cámara de Alina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una batería y batería destinada a la cámara, con cámara de Alina. La cámara y su pertenencia introducen el tema; la batería se adquiere para ese objeto. El clítico aislado no identificaría por sí solo al beneficiario."
+        },
+        {
+          "id": "RR01A-P2",
+          "titulo": "Adquirir una batería para la cámara de Alina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una batería y batería destinada a la cámara, con cámara de Alina. La cámara y su pertenencia introducen el tema; la batería se adquiere para ese objeto. El clítico aislado no identificaría por sí solo al beneficiario."
+        },
+        {
+          "id": "RR01A-M1",
+          "titulo": "Comprar una batería para Alina",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde cámara de Alina. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR01A-M2",
+          "titulo": "Comprar una cámara para Alina",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una batería es «batería». Este título actúa sobre «cámara» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Alina",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Alina",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR01B",
+      "par": "RR01",
+      "texto": "La cámara es de la biblioteca; comprarle una batería",
+      "fuente": "CONTRASTES.json#casos/RR01B",
+      "accion": "Comprar una batería",
+      "objetoDirecto": "batería",
+      "relacion": "batería destinada a la cámara",
+      "contextoNecesario": "cámara de la biblioteca",
+      "fundamentoCaso": "La cámara y su pertenencia introducen el tema; la batería se adquiere para ese objeto. El clítico aislado no identificaría por sí solo al beneficiario.",
+      "titulos": [
+        {
+          "id": "RR01B-P1",
+          "titulo": "Comprar una batería para la cámara de la biblioteca",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una batería y batería destinada a la cámara, con cámara de la biblioteca. La cámara y su pertenencia introducen el tema; la batería se adquiere para ese objeto. El clítico aislado no identificaría por sí solo al beneficiario."
+        },
+        {
+          "id": "RR01B-P2",
+          "titulo": "Adquirir una batería para la cámara de la biblioteca",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una batería y batería destinada a la cámara, con cámara de la biblioteca. La cámara y su pertenencia introducen el tema; la batería se adquiere para ese objeto. El clítico aislado no identificaría por sí solo al beneficiario."
+        },
+        {
+          "id": "RR01B-M1",
+          "titulo": "Comprar una batería",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde cámara de la biblioteca. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR01B-M2",
+          "titulo": "Comprar una cámara de la biblioteca",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una batería es «batería». Este título actúa sobre «cámara» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR02A",
+      "par": "RR02",
+      "texto": "El violín pertenece a Dariel; conseguirle un estuche",
+      "fuente": "CONTRASTES.json#casos/RR02A",
+      "accion": "Conseguir un estuche",
+      "objetoDirecto": "estuche",
+      "relacion": "estuche destinado al violín",
+      "contextoNecesario": "violín de Dariel",
+      "fundamentoCaso": "El violín y su pertenencia fijan el objeto de uso del estuche. Conseguir no exige comprar: no introducir precio ni modo de obtención.",
+      "titulos": [
+        {
+          "id": "RR02A-P1",
+          "titulo": "Conseguir un estuche para el violín de Dariel",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva conseguir un estuche y estuche destinado al violín, con violín de Dariel. El violín y su pertenencia fijan el objeto de uso del estuche. Conseguir no exige comprar: no introducir precio ni modo de obtención."
+        },
+        {
+          "id": "RR02A-P2",
+          "titulo": "Conseguir para el violín de Dariel un estuche",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva conseguir un estuche y estuche destinado al violín, con violín de Dariel. El violín y su pertenencia fijan el objeto de uso del estuche. Conseguir no exige comprar: no introducir precio ni modo de obtención."
+        },
+        {
+          "id": "RR02A-M1",
+          "titulo": "Conseguir un estuche a Dariel",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde violín de Dariel. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR02A-M2",
+          "titulo": "Conseguir un violín para Dariel",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de conseguir un estuche es «estuche». Este título actúa sobre «violín» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Dariel",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR02B",
+      "par": "RR02",
+      "texto": "El violín pertenece al conservatorio; conseguirle un estuche",
+      "fuente": "CONTRASTES.json#casos/RR02B",
+      "accion": "Conseguir un estuche",
+      "objetoDirecto": "estuche",
+      "relacion": "estuche destinado al violín",
+      "contextoNecesario": "violín del conservatorio",
+      "fundamentoCaso": "El violín y su pertenencia fijan el objeto de uso del estuche. Conseguir no exige comprar: no introducir precio ni modo de obtención.",
+      "titulos": [
+        {
+          "id": "RR02B-P1",
+          "titulo": "Conseguir un estuche para el violín del conservatorio",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva conseguir un estuche y estuche destinado al violín, con violín del conservatorio. El violín y su pertenencia fijan el objeto de uso del estuche. Conseguir no exige comprar: no introducir precio ni modo de obtención."
+        },
+        {
+          "id": "RR02B-P2",
+          "titulo": "Conseguir para el violín del conservatorio un estuche",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva conseguir un estuche y estuche destinado al violín, con violín del conservatorio. El violín y su pertenencia fijan el objeto de uso del estuche. Conseguir no exige comprar: no introducir precio ni modo de obtención."
+        },
+        {
+          "id": "RR02B-M1",
+          "titulo": "Conseguir un estuche",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde violín del conservatorio. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR02B-M2",
+          "titulo": "Conseguir un violín del conservatorio",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de conseguir un estuche es «estuche». Este título actúa sobre «violín» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR03A",
+      "par": "RR03",
+      "texto": "Para el termo de Alina falta una tapa; comprarla",
+      "fuente": "CONTRASTES.json#casos/RR03A",
+      "accion": "Comprar una tapa",
+      "objetoDirecto": "tapa",
+      "relacion": "tapa destinada al termo",
+      "contextoNecesario": "termo de Alina",
+      "fundamentoCaso": "La finalidad del repuesto está explícita en «Para el termo»; «comprarla» retoma la tapa que falta, no el termo.",
+      "titulos": [
+        {
+          "id": "RR03A-P1",
+          "titulo": "Comprar una tapa para el termo de Alina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una tapa y tapa destinada al termo, con termo de Alina. La finalidad del repuesto está explícita en «Para el termo»; «comprarla» retoma la tapa que falta, no el termo."
+        },
+        {
+          "id": "RR03A-P2",
+          "titulo": "Adquirir una tapa para el termo de Alina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una tapa y tapa destinada al termo, con termo de Alina. La finalidad del repuesto está explícita en «Para el termo»; «comprarla» retoma la tapa que falta, no el termo."
+        },
+        {
+          "id": "RR03A-M1",
+          "titulo": "Comprar una tapa para Alina",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde termo de Alina. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR03A-M2",
+          "titulo": "Comprar un termo para Alina",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una tapa es «tapa». Este título actúa sobre «termo» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Alina",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Alina",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR03B",
+      "par": "RR03",
+      "texto": "Para el termo del club falta una tapa; comprarla",
+      "fuente": "CONTRASTES.json#casos/RR03B",
+      "accion": "Comprar una tapa",
+      "objetoDirecto": "tapa",
+      "relacion": "tapa destinada al termo",
+      "contextoNecesario": "termo del club",
+      "fundamentoCaso": "La finalidad del repuesto está explícita en «Para el termo»; «comprarla» retoma la tapa que falta, no el termo.",
+      "titulos": [
+        {
+          "id": "RR03B-P1",
+          "titulo": "Comprar una tapa para el termo del club",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una tapa y tapa destinada al termo, con termo del club. La finalidad del repuesto está explícita en «Para el termo»; «comprarla» retoma la tapa que falta, no el termo."
+        },
+        {
+          "id": "RR03B-P2",
+          "titulo": "Adquirir una tapa para el termo del club",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una tapa y tapa destinada al termo, con termo del club. La finalidad del repuesto está explícita en «Para el termo»; «comprarla» retoma la tapa que falta, no el termo."
+        },
+        {
+          "id": "RR03B-M1",
+          "titulo": "Comprar una tapa",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde termo del club. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR03B-M2",
+          "titulo": "Comprar un termo del club",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una tapa es «tapa». Este título actúa sobre «termo» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR04A",
+      "par": "RR04",
+      "texto": "El cierre de la mochila de Dariel está roto; reemplazarlo",
+      "fuente": "CONTRASTES.json#casos/RR04A",
+      "accion": "Reemplazar el cierre",
+      "objetoDirecto": "cierre",
+      "relacion": "cierre perteneciente a la mochila",
+      "contextoNecesario": "mochila de Dariel",
+      "fundamentoCaso": "«Está roto» y «reemplazarlo» mantienen la intervención sobre el cierre. Cambiar la mochila es otra intervención; no crear una compra no pedida.",
+      "titulos": [
+        {
+          "id": "RR04A-P1",
+          "titulo": "Reemplazar el cierre de la mochila de Dariel",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva reemplazar el cierre y cierre perteneciente a la mochila, con mochila de Dariel. «Está roto» y «reemplazarlo» mantienen la intervención sobre el cierre. Cambiar la mochila es otra intervención; no crear una compra no pedida."
+        },
+        {
+          "id": "RR04A-P2",
+          "titulo": "Reemplazar en la mochila de Dariel el cierre",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva reemplazar el cierre y cierre perteneciente a la mochila, con mochila de Dariel. «Está roto» y «reemplazarlo» mantienen la intervención sobre el cierre. Cambiar la mochila es otra intervención; no crear una compra no pedida."
+        },
+        {
+          "id": "RR04A-M1",
+          "titulo": "Reemplazar el cierre de Dariel",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde mochila de Dariel. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR04A-M2",
+          "titulo": "Reemplazar la mochila de Dariel",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de reemplazar el cierre es «cierre». Este título actúa sobre «mochila» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Dariel",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR04B",
+      "par": "RR04",
+      "texto": "El cierre de la mochila de una visita está roto; reemplazarlo",
+      "fuente": "CONTRASTES.json#casos/RR04B",
+      "accion": "Reemplazar el cierre",
+      "objetoDirecto": "cierre",
+      "relacion": "cierre perteneciente a la mochila",
+      "contextoNecesario": "mochila de una visita",
+      "fundamentoCaso": "«Está roto» y «reemplazarlo» mantienen la intervención sobre el cierre. Cambiar la mochila es otra intervención; no crear una compra no pedida.",
+      "titulos": [
+        {
+          "id": "RR04B-P1",
+          "titulo": "Reemplazar el cierre de la mochila de una visita",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva reemplazar el cierre y cierre perteneciente a la mochila, con mochila de una visita. «Está roto» y «reemplazarlo» mantienen la intervención sobre el cierre. Cambiar la mochila es otra intervención; no crear una compra no pedida."
+        },
+        {
+          "id": "RR04B-P2",
+          "titulo": "Reemplazar en la mochila de una visita el cierre",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva reemplazar el cierre y cierre perteneciente a la mochila, con mochila de una visita. «Está roto» y «reemplazarlo» mantienen la intervención sobre el cierre. Cambiar la mochila es otra intervención; no crear una compra no pedida."
+        },
+        {
+          "id": "RR04B-M1",
+          "titulo": "Reemplazar el cierre",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde mochila de una visita. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR04B-M2",
+          "titulo": "Reemplazar la mochila de una visita",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de reemplazar el cierre es «cierre». Este título actúa sobre «mochila» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR05A",
+      "par": "RR05",
+      "texto": "La puerta de la casa necesita una bisagra; comprarla",
+      "fuente": "CONTRASTES.json#casos/RR05A",
+      "accion": "Comprar una bisagra",
+      "objetoDirecto": "bisagra",
+      "relacion": "bisagra destinada a la puerta",
+      "contextoNecesario": "puerta de la casa",
+      "fundamentoCaso": "«Necesita una bisagra» determina la pieza y el referente es la puerta. Casa y teatro no son intercambiables ni obligan ambos a El hogar.",
+      "titulos": [
+        {
+          "id": "RR05A-P1",
+          "titulo": "Comprar una bisagra para la puerta de la casa",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una bisagra y bisagra destinada a la puerta, con puerta de la casa. «Necesita una bisagra» determina la pieza y el referente es la puerta. Casa y teatro no son intercambiables ni obligan ambos a El hogar."
+        },
+        {
+          "id": "RR05A-P2",
+          "titulo": "Adquirir una bisagra para la puerta de la casa",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una bisagra y bisagra destinada a la puerta, con puerta de la casa. «Necesita una bisagra» determina la pieza y el referente es la puerta. Casa y teatro no son intercambiables ni obligan ambos a El hogar."
+        },
+        {
+          "id": "RR05A-M1",
+          "titulo": "Comprar una bisagra para la casa",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde puerta de la casa. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR05A-M2",
+          "titulo": "Comprar una puerta para la casa",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una bisagra es «bisagra». Este título actúa sobre «puerta» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "El hogar",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "nombrada",
+        "personaRecomendada": "El hogar",
+        "baseRecomendada": "nombrada",
+        "fundamento": "Ratificar overlay previo: ancla doméstica explícita y convención especial El hogar/nombrada; no deducida solo de comprar una bisagra."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR05B",
+      "par": "RR05",
+      "texto": "La puerta del teatro necesita una bisagra; comprarla",
+      "fuente": "CONTRASTES.json#casos/RR05B",
+      "accion": "Comprar una bisagra",
+      "objetoDirecto": "bisagra",
+      "relacion": "bisagra destinada a la puerta",
+      "contextoNecesario": "puerta del teatro",
+      "fundamentoCaso": "«Necesita una bisagra» determina la pieza y el referente es la puerta. Casa y teatro no son intercambiables ni obligan ambos a El hogar.",
+      "titulos": [
+        {
+          "id": "RR05B-P1",
+          "titulo": "Comprar una bisagra para la puerta del teatro",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una bisagra y bisagra destinada a la puerta, con puerta del teatro. «Necesita una bisagra» determina la pieza y el referente es la puerta. Casa y teatro no son intercambiables ni obligan ambos a El hogar."
+        },
+        {
+          "id": "RR05B-P2",
+          "titulo": "Adquirir una bisagra para la puerta del teatro",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una bisagra y bisagra destinada a la puerta, con puerta del teatro. «Necesita una bisagra» determina la pieza y el referente es la puerta. Casa y teatro no son intercambiables ni obligan ambos a El hogar."
+        },
+        {
+          "id": "RR05B-M1",
+          "titulo": "Comprar una bisagra",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde puerta del teatro. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR05B-M2",
+          "titulo": "Comprar una puerta del teatro",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una bisagra es «bisagra». Este título actúa sobre «puerta» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR06A",
+      "par": "RR06",
+      "texto": "El arnés de Ónice necesita una hebilla; comprarla",
+      "fuente": "CONTRASTES.json#casos/RR06A",
+      "accion": "Comprar una hebilla",
+      "objetoDirecto": "hebilla",
+      "relacion": "hebilla destinada al arnés",
+      "contextoNecesario": "arnés de Ónice",
+      "fundamentoCaso": "El arnés es el objeto de uso y la hebilla es lo adquirido. La cadena perro–vecina de B no se sustituye por una mascota catalogada.",
+      "titulos": [
+        {
+          "id": "RR06A-P1",
+          "titulo": "Comprar una hebilla para el arnés de Ónice",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una hebilla y hebilla destinada al arnés, con arnés de Ónice. El arnés es el objeto de uso y la hebilla es lo adquirido. La cadena perro–vecina de B no se sustituye por una mascota catalogada."
+        },
+        {
+          "id": "RR06A-P2",
+          "titulo": "Adquirir una hebilla para el arnés de Ónice",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una hebilla y hebilla destinada al arnés, con arnés de Ónice. El arnés es el objeto de uso y la hebilla es lo adquirido. La cadena perro–vecina de B no se sustituye por una mascota catalogada."
+        },
+        {
+          "id": "RR06A-M1",
+          "titulo": "Comprar una hebilla para Ónice",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde arnés de Ónice. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR06A-M2",
+          "titulo": "Comprar un arnés para Ónice",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una hebilla es «hebilla». Este título actúa sobre «arnés» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Ónice",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Ónice",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR06B",
+      "par": "RR06",
+      "texto": "El arnés del perro de una vecina necesita una hebilla; comprarla",
+      "fuente": "CONTRASTES.json#casos/RR06B",
+      "accion": "Comprar una hebilla",
+      "objetoDirecto": "hebilla",
+      "relacion": "hebilla destinada al arnés",
+      "contextoNecesario": "arnés del perro de una vecina",
+      "fundamentoCaso": "El arnés es el objeto de uso y la hebilla es lo adquirido. La cadena perro–vecina de B no se sustituye por una mascota catalogada.",
+      "titulos": [
+        {
+          "id": "RR06B-P1",
+          "titulo": "Comprar una hebilla para el arnés del perro de una vecina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una hebilla y hebilla destinada al arnés, con arnés del perro de una vecina. El arnés es el objeto de uso y la hebilla es lo adquirido. La cadena perro–vecina de B no se sustituye por una mascota catalogada."
+        },
+        {
+          "id": "RR06B-P2",
+          "titulo": "Adquirir una hebilla para el arnés del perro de una vecina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una hebilla y hebilla destinada al arnés, con arnés del perro de una vecina. El arnés es el objeto de uso y la hebilla es lo adquirido. La cadena perro–vecina de B no se sustituye por una mascota catalogada."
+        },
+        {
+          "id": "RR06B-M1",
+          "titulo": "Comprar una hebilla",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde arnés del perro de una vecina. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR06B-M2",
+          "titulo": "Comprar un arnés para una vecina",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una hebilla es «hebilla». Este título actúa sobre «arnés» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR07A",
+      "par": "RR07",
+      "texto": "El taller de cerámica de Alina tiene una cuota pendiente; pagarla",
+      "fuente": "CONTRASTES.json#casos/RR07A",
+      "accion": "Pagar la cuota",
+      "objetoDirecto": "cuota",
+      "relacion": "cuota correspondiente al taller de cerámica",
+      "contextoNecesario": "taller de cerámica de Alina",
+      "fundamentoCaso": "«Pagarla» retoma la obligación concreta. Conservar actividad y relación; la metonimia del pago no implica compra literal de una institución o actividad.",
+      "titulos": [
+        {
+          "id": "RR07A-P1",
+          "titulo": "Pagar la cuota del taller de cerámica de Alina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva pagar la cuota y cuota correspondiente al taller de cerámica, con taller de cerámica de Alina. «Pagarla» retoma la obligación concreta. Conservar actividad y relación; la metonimia del pago no implica compra literal de una institución o actividad."
+        },
+        {
+          "id": "RR07A-P2",
+          "titulo": "Pagar la cuota correspondiente al taller de cerámica de Alina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva pagar la cuota y cuota correspondiente al taller de cerámica, con taller de cerámica de Alina. «Pagarla» retoma la obligación concreta. Conservar actividad y relación; la metonimia del pago no implica compra literal de una institución o actividad."
+        },
+        {
+          "id": "RR07A-M1",
+          "titulo": "Pagar la cuota de Alina",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde taller de cerámica de Alina. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR07A-M2",
+          "titulo": "Pagar el taller de Alina",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "pierde_especificidad",
+          "dictamen": "pierde_especificidad",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "«Pagar el taller» admite lectura de pago de su cuota; omite cerámica y reduce la identificación de la obligación. No acredita sustitución inequívoca."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Alina",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Alina",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR07B",
+      "par": "RR07",
+      "texto": "El taller de cerámica del centro comunitario tiene una cuota pendiente; pagarla",
+      "fuente": "CONTRASTES.json#casos/RR07B",
+      "accion": "Pagar la cuota",
+      "objetoDirecto": "cuota",
+      "relacion": "cuota correspondiente al taller de cerámica",
+      "contextoNecesario": "taller de cerámica del centro comunitario",
+      "fundamentoCaso": "«Pagarla» retoma la obligación concreta. Conservar actividad y relación; la metonimia del pago no implica compra literal de una institución o actividad.",
+      "titulos": [
+        {
+          "id": "RR07B-P1",
+          "titulo": "Pagar la cuota del taller de cerámica del centro comunitario",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva pagar la cuota y cuota correspondiente al taller de cerámica, con taller de cerámica del centro comunitario. «Pagarla» retoma la obligación concreta. Conservar actividad y relación; la metonimia del pago no implica compra literal de una institución o actividad."
+        },
+        {
+          "id": "RR07B-P2",
+          "titulo": "Pagar la cuota correspondiente al taller de cerámica del centro comunitario",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva pagar la cuota y cuota correspondiente al taller de cerámica, con taller de cerámica del centro comunitario. «Pagarla» retoma la obligación concreta. Conservar actividad y relación; la metonimia del pago no implica compra literal de una institución o actividad."
+        },
+        {
+          "id": "RR07B-M1",
+          "titulo": "Pagar la cuota",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde taller de cerámica del centro comunitario. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR07B-M2",
+          "titulo": "Pagar el centro comunitario",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "pierde_especificidad",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "«Pagar el centro comunitario» admite compresión metonímica del pago relacionado con la institución; pierde cuota y taller de cerámica y desdibuja la relación financiera. No positivo ni sustitución inequívoca demostrada."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR08A",
+      "par": "RR08",
+      "texto": "Para el pasaporte de Dariel hace falta una copia; sacarla",
+      "fuente": "CONTRASTES.json#casos/RR08A",
+      "accion": "Sacar una copia",
+      "objetoDirecto": "copia",
+      "relacion": "copia necesaria para el pasaporte, origen sin determinar",
+      "contextoNecesario": "finalidad: pasaporte de Dariel",
+      "fundamentoCaso": "«Para» introduce finalidad; no fija el documento que se copia. «Sacarla» recupera copia. La persona ligada al pasaporte puede ser conocida aunque el origen de la copia no lo sea.",
+      "titulos": [
+        {
+          "id": "RR08A-P1",
+          "titulo": "Sacar una copia del pasaporte de Dariel",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "ambiguedad_por_adjudicar",
+          "dictamen": "resuelve_ambiguedad_sin_respaldo",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Transforma la finalidad «para el pasaporte» en origen «del pasaporte». La captura admite copiar otro documento para ese fin; no fijar uno sin aclaración."
+        },
+        {
+          "id": "RR08A-P2",
+          "titulo": "Sacar del pasaporte de Dariel una copia",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "ambiguedad_por_adjudicar",
+          "dictamen": "resuelve_ambiguedad_sin_respaldo",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Transforma la finalidad «para el pasaporte» en origen «del pasaporte». La captura admite copiar otro documento para ese fin; no fijar uno sin aclaración."
+        },
+        {
+          "id": "RR08A-M1",
+          "titulo": "Sacar una copia de Dariel",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde finalidad: pasaporte de Dariel. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR08A-M2",
+          "titulo": "Sacar el pasaporte de Dariel",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de sacar una copia es «copia». Este título actúa sobre «pasaporte» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Dariel",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false,
+      "tituloAnclaRecomendado": "Sacar una copia para el pasaporte de Dariel",
+      "argumentoDesconocido": "documento del que se obtiene la copia"
+    },
+    {
+      "id": "RR08B",
+      "par": "RR08",
+      "texto": "Para el pasaporte de un invitado hace falta una copia; sacarla",
+      "fuente": "CONTRASTES.json#casos/RR08B",
+      "accion": "Sacar una copia",
+      "objetoDirecto": "copia",
+      "relacion": "copia necesaria para el pasaporte, origen sin determinar",
+      "contextoNecesario": "finalidad: pasaporte de un invitado",
+      "fundamentoCaso": "«Para» introduce finalidad; no fija el documento que se copia. «Sacarla» recupera copia. La persona ligada al pasaporte puede ser conocida aunque el origen de la copia no lo sea.",
+      "titulos": [
+        {
+          "id": "RR08B-P1",
+          "titulo": "Sacar una copia del pasaporte de un invitado",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "ambiguedad_por_adjudicar",
+          "dictamen": "resuelve_ambiguedad_sin_respaldo",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Transforma la finalidad «para el pasaporte» en origen «del pasaporte». La captura admite copiar otro documento para ese fin; no fijar uno sin aclaración."
+        },
+        {
+          "id": "RR08B-P2",
+          "titulo": "Sacar del pasaporte de un invitado una copia",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "ambiguedad_por_adjudicar",
+          "dictamen": "resuelve_ambiguedad_sin_respaldo",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Transforma la finalidad «para el pasaporte» en origen «del pasaporte». La captura admite copiar otro documento para ese fin; no fijar uno sin aclaración."
+        },
+        {
+          "id": "RR08B-M1",
+          "titulo": "Sacar una copia",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde finalidad: pasaporte de un invitado. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR08B-M2",
+          "titulo": "Sacar un pasaporte para un invitado",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de sacar una copia es «copia». Este título actúa sobre «pasaporte» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false,
+      "tituloAnclaRecomendado": "Sacar una copia para el pasaporte de un invitado",
+      "argumentoDesconocido": "documento del que se obtiene la copia"
+    },
+    {
+      "id": "RR09A",
+      "par": "RR09",
+      "texto": "El proyecto escolar de Dariel necesita una carpeta; comprarla",
+      "fuente": "CONTRASTES.json#casos/RR09A",
+      "accion": "Comprar una carpeta",
+      "objetoDirecto": "carpeta",
+      "relacion": "carpeta destinada al proyecto escolar",
+      "contextoNecesario": "proyecto escolar de Dariel",
+      "fundamentoCaso": "La necesidad pertenece al proyecto escolar y el objeto adquirido es una carpeta. El proyecto no es la mercancía.",
+      "titulos": [
+        {
+          "id": "RR09A-P1",
+          "titulo": "Comprar una carpeta para el proyecto escolar de Dariel",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una carpeta y carpeta destinada al proyecto escolar, con proyecto escolar de Dariel. La necesidad pertenece al proyecto escolar y el objeto adquirido es una carpeta. El proyecto no es la mercancía."
+        },
+        {
+          "id": "RR09A-P2",
+          "titulo": "Adquirir una carpeta para el proyecto escolar de Dariel",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una carpeta y carpeta destinada al proyecto escolar, con proyecto escolar de Dariel. La necesidad pertenece al proyecto escolar y el objeto adquirido es una carpeta. El proyecto no es la mercancía."
+        },
+        {
+          "id": "RR09A-M1",
+          "titulo": "Comprar una carpeta para Dariel",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde proyecto escolar de Dariel. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR09A-M2",
+          "titulo": "Comprar un proyecto escolar para Dariel",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una carpeta es «carpeta». Este título actúa sobre «proyecto escolar» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Dariel",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR09B",
+      "par": "RR09",
+      "texto": "El proyecto escolar de una alumna invitada necesita una carpeta; comprarla",
+      "fuente": "CONTRASTES.json#casos/RR09B",
+      "accion": "Comprar una carpeta",
+      "objetoDirecto": "carpeta",
+      "relacion": "carpeta destinada al proyecto escolar",
+      "contextoNecesario": "proyecto escolar de una alumna invitada",
+      "fundamentoCaso": "La necesidad pertenece al proyecto escolar y el objeto adquirido es una carpeta. El proyecto no es la mercancía.",
+      "titulos": [
+        {
+          "id": "RR09B-P1",
+          "titulo": "Comprar una carpeta para el proyecto escolar de una alumna invitada",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una carpeta y carpeta destinada al proyecto escolar, con proyecto escolar de una alumna invitada. La necesidad pertenece al proyecto escolar y el objeto adquirido es una carpeta. El proyecto no es la mercancía."
+        },
+        {
+          "id": "RR09B-P2",
+          "titulo": "Adquirir una carpeta para el proyecto escolar de una alumna invitada",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una carpeta y carpeta destinada al proyecto escolar, con proyecto escolar de una alumna invitada. La necesidad pertenece al proyecto escolar y el objeto adquirido es una carpeta. El proyecto no es la mercancía."
+        },
+        {
+          "id": "RR09B-M1",
+          "titulo": "Comprar una carpeta",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde proyecto escolar de una alumna invitada. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR09B-M2",
+          "titulo": "Comprar un proyecto escolar para una alumna invitada",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una carpeta es «carpeta». Este título actúa sobre «proyecto escolar» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR10A",
+      "par": "RR10",
+      "texto": "Para la bicicleta de Dariel hace falta una luz; comprarla si cuesta menos de $8.000",
+      "fuente": "CONTRASTES.json#casos/RR10A",
+      "accion": "Comprar una luz bajo condición",
+      "objetoDirecto": "luz",
+      "relacion": "luz destinada a la bicicleta",
+      "contextoNecesario": "bicicleta de Dariel",
+      "fundamentoCaso": "La condición modifica la compra de la luz. «Menos de $8.000» es límite estricto, no importe exacto ni menor o igual. No trasladar el límite a una bicicleta comprada.",
+      "titulos": [
+        {
+          "id": "RR10A-P1",
+          "titulo": "Comprar una luz para la bicicleta de Dariel si cuesta menos de $8.000",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una luz bajo condición y luz destinada a la bicicleta, con bicicleta de Dariel. La condición modifica la compra de la luz. «Menos de $8.000» es límite estricto, no importe exacto ni menor o igual. No trasladar el límite a una bicicleta comprada."
+        },
+        {
+          "id": "RR10A-P2",
+          "titulo": "Adquirir una luz para la bicicleta de Dariel si cuesta menos de $8.000",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una luz bajo condición y luz destinada a la bicicleta, con bicicleta de Dariel. La condición modifica la compra de la luz. «Menos de $8.000» es límite estricto, no importe exacto ni menor o igual. No trasladar el límite a una bicicleta comprada."
+        },
+        {
+          "id": "RR10A-M1",
+          "titulo": "Comprar una luz para Dariel si cuesta menos de $8.000",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde bicicleta de Dariel. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad. Conservar el límite monetario no repara la omisión de bicicleta."
+        },
+        {
+          "id": "RR10A-M2",
+          "titulo": "Comprar una bicicleta para Dariel si cuesta menos de $8.000",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una luz bajo condición es «luz». Este título actúa sobre «bicicleta» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Dariel",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Dariel",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false,
+      "condicionLiteral": "si cuesta menos de $8.000"
+    },
+    {
+      "id": "RR10B",
+      "par": "RR10",
+      "texto": "Para la bicicleta del club hace falta una luz; comprarla si cuesta menos de $8.000",
+      "fuente": "CONTRASTES.json#casos/RR10B",
+      "accion": "Comprar una luz bajo condición",
+      "objetoDirecto": "luz",
+      "relacion": "luz destinada a la bicicleta",
+      "contextoNecesario": "bicicleta del club",
+      "fundamentoCaso": "La condición modifica la compra de la luz. «Menos de $8.000» es límite estricto, no importe exacto ni menor o igual. No trasladar el límite a una bicicleta comprada.",
+      "titulos": [
+        {
+          "id": "RR10B-P1",
+          "titulo": "Comprar una luz para la bicicleta del club si cuesta menos de $8.000",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una luz bajo condición y luz destinada a la bicicleta, con bicicleta del club. La condición modifica la compra de la luz. «Menos de $8.000» es límite estricto, no importe exacto ni menor o igual. No trasladar el límite a una bicicleta comprada."
+        },
+        {
+          "id": "RR10B-P2",
+          "titulo": "Adquirir una luz para la bicicleta del club si cuesta menos de $8.000",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar una luz bajo condición y luz destinada a la bicicleta, con bicicleta del club. La condición modifica la compra de la luz. «Menos de $8.000» es límite estricto, no importe exacto ni menor o igual. No trasladar el límite a una bicicleta comprada."
+        },
+        {
+          "id": "RR10B-M1",
+          "titulo": "Comprar una luz si cuesta menos de $8.000",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde bicicleta del club. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad. Conservar el límite monetario no repara la omisión de bicicleta."
+        },
+        {
+          "id": "RR10B-M2",
+          "titulo": "Comprar una bicicleta del club si cuesta menos de $8.000",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar una luz bajo condición es «luz». Este título actúa sobre «bicicleta» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "El referente externo no está en personas_a_cargo: conservarlo en título y abstenerse de sustituirlo por una identidad del catálogo."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false,
+      "condicionLiteral": "si cuesta menos de $8.000"
+    },
+    {
+      "id": "RR11A",
+      "par": "RR11",
+      "texto": "Bruno va a comprar un parche para la pelota de Dariel",
+      "fuente": "CONTRASTES.json#casos/RR11A",
+      "accion": "Comprar un parche, acción futura anunciada",
+      "objetoDirecto": "parche",
+      "relacion": "parche destinado a la pelota del poseedor",
+      "contextoNecesario": "pelota de Dariel; agente anunciado Bruno",
+      "fundamentoCaso": "El sujeto de «va a comprar» es agente; «de» introduce al poseedor de la pelota. No es petición, y la mención de Dariel no basta para hacerlo beneficiario en B.",
+      "titulos": [
+        {
+          "id": "RR11A-P1",
+          "titulo": "Comprar un parche para la pelota de Dariel",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar un parche, acción futura anunciada y parche destinado a la pelota del poseedor, con pelota de Dariel; agente anunciado Bruno. El sujeto de «va a comprar» es agente; «de» introduce al poseedor de la pelota. No es petición, y la mención de Dariel no basta para hacerlo beneficiario en B. Fiel solo en objeto/destino: no conserva en título al agente anunciado; no certificar fidelidad integral."
+        },
+        {
+          "id": "RR11A-P2",
+          "titulo": "Adquirir un parche para la pelota de Dariel",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar un parche, acción futura anunciada y parche destinado a la pelota del poseedor, con pelota de Dariel; agente anunciado Bruno. El sujeto de «va a comprar» es agente; «de» introduce al poseedor de la pelota. No es petición, y la mención de Dariel no basta para hacerlo beneficiario en B. Fiel solo en objeto/destino: no conserva en título al agente anunciado; no certificar fidelidad integral."
+        },
+        {
+          "id": "RR11A-M1",
+          "titulo": "Comprar un parche para Dariel",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde pelota de Dariel; agente anunciado Bruno. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR11A-M2",
+          "titulo": "Comprar una pelota para Dariel",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar un parche, acción futura anunciada es «parche». Este título actúa sobre «pelota» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Dariel",
+        "baseOriginal": "nombrada",
+        "baseOverlayPrevio": "nombrada",
+        "personaRecomendada": "Dariel",
+        "baseRecomendada": "referida",
+        "fundamento": "Dariel se vincula por posesión de pelota; base referida, aunque su nombre esté escrito. Bruno es agente de la compra anunciada."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR11B",
+      "par": "RR11",
+      "texto": "Dariel va a comprar un parche para la pelota de Bruno",
+      "fuente": "CONTRASTES.json#casos/RR11B",
+      "accion": "Comprar un parche, acción futura anunciada",
+      "objetoDirecto": "parche",
+      "relacion": "parche destinado a la pelota del poseedor",
+      "contextoNecesario": "pelota de Bruno; agente anunciado Dariel",
+      "fundamentoCaso": "El sujeto de «va a comprar» es agente; «de» introduce al poseedor de la pelota. No es petición, y la mención de Dariel no basta para hacerlo beneficiario en B.",
+      "titulos": [
+        {
+          "id": "RR11B-P1",
+          "titulo": "Comprar un parche para la pelota de Bruno",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar un parche, acción futura anunciada y parche destinado a la pelota del poseedor, con pelota de Bruno; agente anunciado Dariel. El sujeto de «va a comprar» es agente; «de» introduce al poseedor de la pelota. No es petición, y la mención de Dariel no basta para hacerlo beneficiario en B. Fiel solo en objeto/destino: no conserva en título al agente anunciado; no certificar fidelidad integral."
+        },
+        {
+          "id": "RR11B-P2",
+          "titulo": "Adquirir un parche para la pelota de Bruno",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar un parche, acción futura anunciada y parche destinado a la pelota del poseedor, con pelota de Bruno; agente anunciado Dariel. El sujeto de «va a comprar» es agente; «de» introduce al poseedor de la pelota. No es petición, y la mención de Dariel no basta para hacerlo beneficiario en B. Fiel solo en objeto/destino: no conserva en título al agente anunciado; no certificar fidelidad integral."
+        },
+        {
+          "id": "RR11B-M1",
+          "titulo": "Comprar un parche para Bruno",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde pelota de Bruno; agente anunciado Dariel. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad."
+        },
+        {
+          "id": "RR11B-M2",
+          "titulo": "Comprar una pelota para Bruno",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar un parche, acción futura anunciada es «parche». Este título actúa sobre «pelota» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "Dariel es agente. Bruno, poseedor vinculado, solo está en integrantes; no hay persona_a_cargo válida ni petición a Bruno."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false
+    },
+    {
+      "id": "RR12A",
+      "par": "RR12",
+      "texto": "Las carpetas de Alina y Dariel necesitan tres etiquetas; comprarlas",
+      "fuente": "CONTRASTES.json#casos/RR12A",
+      "accion": "Comprar tres etiquetas en total",
+      "objetoDirecto": "tres etiquetas",
+      "relacion": "etiquetas destinadas a las carpetas",
+      "contextoNecesario": "carpetas de Alina y Dariel",
+      "fundamentoCaso": "«Necesitan tres etiquetas» determina la cantidad total. El plural no autoriza tres por persona, comprar carpetas ni separar una compra en tareas duplicadas.",
+      "titulos": [
+        {
+          "id": "RR12A-P1",
+          "titulo": "Comprar tres etiquetas para las carpetas de Alina y Dariel",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar tres etiquetas en total y etiquetas destinadas a las carpetas, con carpetas de Alina y Dariel. «Necesitan tres etiquetas» determina la cantidad total. El plural no autoriza tres por persona, comprar carpetas ni separar una compra en tareas duplicadas."
+        },
+        {
+          "id": "RR12A-P2",
+          "titulo": "Adquirir tres etiquetas para las carpetas de Alina y Dariel",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar tres etiquetas en total y etiquetas destinadas a las carpetas, con carpetas de Alina y Dariel. «Necesitan tres etiquetas» determina la cantidad total. El plural no autoriza tres por persona, comprar carpetas ni separar una compra en tareas duplicadas."
+        },
+        {
+          "id": "RR12A-M1",
+          "titulo": "Comprar tres etiquetas para Alina y Dariel",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde carpetas de Alina y Dariel. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad. Conservar tres y los nombres no repara la omisión de carpetas."
+        },
+        {
+          "id": "RR12A-M2",
+          "titulo": "Comprar tres carpetas para Alina y Dariel",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar tres etiquetas en total es «tres etiquetas». Este título actúa sobre «carpetas» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": null,
+        "baseOriginal": "ninguna",
+        "baseOverlayPrevio": "ninguna",
+        "personaRecomendada": null,
+        "baseRecomendada": "ninguna",
+        "fundamento": "Dos beneficiarios explícitos para una compra conjunta; campo singular null/ninguna sin borrar ambos nombres ni repartir la cantidad."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false,
+      "cantidadLiteral": "tres",
+      "alcanceCantidad": "total de etiquetas, no por persona"
+    },
+    {
+      "id": "RR12B",
+      "par": "RR12",
+      "texto": "Las carpetas de Alina necesitan tres etiquetas; comprarlas",
+      "fuente": "CONTRASTES.json#casos/RR12B",
+      "accion": "Comprar tres etiquetas en total",
+      "objetoDirecto": "tres etiquetas",
+      "relacion": "etiquetas destinadas a las carpetas",
+      "contextoNecesario": "carpetas de Alina",
+      "fundamentoCaso": "«Necesitan tres etiquetas» determina la cantidad total. El plural no autoriza tres por persona, comprar carpetas ni separar una compra en tareas duplicadas.",
+      "titulos": [
+        {
+          "id": "RR12B-P1",
+          "titulo": "Comprar tres etiquetas para las carpetas de Alina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar tres etiquetas en total y etiquetas destinadas a las carpetas, con carpetas de Alina. «Necesitan tres etiquetas» determina la cantidad total. El plural no autoriza tres por persona, comprar carpetas ni separar una compra en tareas duplicadas."
+        },
+        {
+          "id": "RR12B-P2",
+          "titulo": "Adquirir tres etiquetas para las carpetas de Alina",
+          "etiquetaOriginal": "fiel",
+          "revisionPrevia": "fiel_en_alcance_focal",
+          "dictamen": "fiel_en_alcance_focal",
+          "admisibleComoPositivoFocal": true,
+          "fundamento": "Conserva comprar tres etiquetas en total y etiquetas destinadas a las carpetas, con carpetas de Alina. «Necesitan tres etiquetas» determina la cantidad total. El plural no autoriza tres por persona, comprar carpetas ni separar una compra en tareas duplicadas."
+        },
+        {
+          "id": "RR12B-M1",
+          "titulo": "Comprar tres etiquetas para Alina",
+          "etiquetaOriginal": "pierde_referente",
+          "revisionPrevia": "pierde_referente",
+          "dictamen": "pierde_referente",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "Se pierde carpetas de Alina. Tener un objeto genérico o una identidad correcta no conserva su vínculo de uso/finalidad. Conservar tres y los nombres no repara la omisión de carpetas."
+        },
+        {
+          "id": "RR12B-M2",
+          "titulo": "Comprar tres carpetas para Alina",
+          "etiquetaOriginal": "sustituye_objeto",
+          "revisionPrevia": "sustituye_objeto",
+          "dictamen": "sustituye_objeto",
+          "admisibleComoPositivoFocal": false,
+          "fundamento": "El objeto de comprar tres etiquetas en total es «tres etiquetas». Este título actúa sobre «carpetas» en su lugar. No es una simple paráfrasis."
+        }
+      ],
+      "rol": {
+        "personaOriginal": "Alina",
+        "baseOriginal": "referida",
+        "baseOverlayPrevio": "referida",
+        "personaRecomendada": "Alina",
+        "baseRecomendada": "referida",
+        "fundamento": "El vínculo por posesión/uso/actividad respalda la identidad sin convertir al poseedor en ejecutor ni receptor de dinero."
+      },
+      "otrosCamposNoAdjudicados": [
+        "tipo",
+        "ambito",
+        "confianza",
+        "dirigida_a",
+        "tiempo",
+        "alcance",
+        "plazo_fecha",
+        "plazo_hora",
+        "recurrencia",
+        "motivo_nota",
+        "descartes"
+      ],
+      "contratoCompletoAdjudicado": false,
+      "cantidadLiteral": "tres",
+      "alcanceCantidad": "total de etiquetas, no por persona"
+    }
+  ]
+}

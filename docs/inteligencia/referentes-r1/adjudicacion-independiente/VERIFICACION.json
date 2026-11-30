@@ -1,0 +1,264 @@
+{
+  "fechaChile": "2026-11-30",
+  "baseCommit": "b7bcbb8ba34735b0cb20dec6fb9b67bedf43ae3a",
+  "baseTree": "4c7d8305148ad0351928339b52ea4040983bb534",
+  "rama": "auditoria-semantica-referentes-r1",
+  "archivosBaseTotales": 792,
+  "archivosBaseIntactos": 789,
+  "archivosEstadoSoloAdiciones": [
+    "docs/AHORA.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/fases/FASE-2.md"
+  ],
+  "pruebasOfflineReproducidas": 597,
+  "nuevasPruebasProducto": 0,
+  "arnes": {
+    "tests": 404,
+    "exit": 0,
+    "tipos": true,
+    "linter": true,
+    "navegadorCompletoEjecutado": false
+  },
+  "suites": [
+    {
+      "suite": "arnes",
+      "comando": [
+        "npm",
+        "run",
+        "arnes"
+      ],
+      "exit": 0,
+      "tests": 404,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-arnes.log",
+      "sha256Log": "5ca4cb871a963a0842cd1bc899749f022e659b47816e03433dac7f323b8a3a37"
+    },
+    {
+      "suite": "congelacion-v7-8-3",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.congelacion-v7-8-3.mts"
+      ],
+      "exit": 0,
+      "tests": 1,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-congelacion-v7-8-3.log",
+      "sha256Log": "9a7cbcfdb54eb411a70c2ee35efad3045468a1cd26091c18130f3d1d49379393"
+    },
+    {
+      "suite": "preflight-b-compacta",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.preflight-b-compacta.mts"
+      ],
+      "exit": 0,
+      "tests": 10,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-preflight-b-compacta.log",
+      "sha256Log": "6fa7faead316cf37ba0dc7472baedce7bb988f23c5a524561c7313b473598e8a"
+    },
+    {
+      "suite": "auditoria-v7-8-3",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.auditoria-v7-8-3.mts"
+      ],
+      "exit": 0,
+      "tests": 68,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-auditoria-v7-8-3.log",
+      "sha256Log": "6e64424ddfc90fca711bc8554b06ea31e0e05ac2444d18945468892f0d429950"
+    },
+    {
+      "suite": "continuacion-offline",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.continuacion-offline.mts"
+      ],
+      "exit": 0,
+      "tests": 15,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-continuacion-offline.log",
+      "sha256Log": "2dbcaab98fc1689d3de3221dd41c583fccc4babe15c15142e81a26d823ef8d51"
+    },
+    {
+      "suite": "v784-focal",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.v784-focal.mts"
+      ],
+      "exit": 0,
+      "tests": 17,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-v784-focal.log",
+      "sha256Log": "91a0f2c2847e6599fcfac26a4184bdf59aa48b585ec9b45ce6e243bbd9fc782b"
+    },
+    {
+      "suite": "auditoria-v784-generativa",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.auditoria-v784-generativa.mts"
+      ],
+      "exit": 0,
+      "tests": 38,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-auditoria-v784-generativa.log",
+      "sha256Log": "7ca39de849d4756653ebf7849bc6d2f4d77b24afd131e93020932a114a03445b"
+    },
+    {
+      "suite": "v784-estructural-preparacion",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.v784-estructural-preparacion.mts"
+      ],
+      "exit": 0,
+      "tests": 5,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-v784-estructural-preparacion.log",
+      "sha256Log": "ae4258173e1874a8d5d936d7a6decb6dd7ad0785897e443045a07189bb05a054"
+    },
+    {
+      "suite": "v784-diagnostico",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.v784-diagnostico.mts"
+      ],
+      "exit": 0,
+      "tests": 11,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-v784-diagnostico.log",
+      "sha256Log": "b4f58dc78a830cf391ca4609fae967fd4cd2f2828294b61a9e44917f239fa724"
+    },
+    {
+      "suite": "v784-transporte-diagnostico",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.v784-transporte-diagnostico.mts"
+      ],
+      "exit": 0,
+      "tests": 3,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-v784-transporte-diagnostico.log",
+      "sha256Log": "021b99d602e8403a34f0a8ca31b41be6df521478e68324f89098b607086de3f1"
+    },
+    {
+      "suite": "adjudicacion-ag01a",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.adjudicacion-ag01a.mts"
+      ],
+      "exit": 0,
+      "tests": 1,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-adjudicacion-ag01a.log",
+      "sha256Log": "999fb06523f9a99e4fba74776486243c7fd6f8eb362f0fa00b592355364ee3f0"
+    },
+    {
+      "suite": "continuacion-ag01a",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.continuacion-ag01a.mts"
+      ],
+      "exit": 0,
+      "tests": 11,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-continuacion-ag01a.log",
+      "sha256Log": "3a53f9ab5bb81b335252b138ce8d27e1d074c2fc12d6f72132c64f5adc8b8ebd"
+    },
+    {
+      "suite": "resultado-continuacion-ag01a",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.resultado-continuacion-ag01a.mts"
+      ],
+      "exit": 0,
+      "tests": 1,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-resultado-continuacion-ag01a.log",
+      "sha256Log": "b61b616088523e2ac6786cb61bd010e5c68b97f37924e48aaa79a00fc301cdeb"
+    },
+    {
+      "suite": "referentes-r1",
+      "comando": [
+        "node",
+        "node_modules/vitest/vitest.mjs",
+        "run",
+        "--config",
+        "evals/vitest.referentes-r1.mts"
+      ],
+      "exit": 0,
+      "tests": 12,
+      "log": "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-referentes-r1.log",
+      "sha256Log": "e2125515c5aec3d4c690eec8abac268a78e5f79acfebdfce5c207f83ecd9efc6"
+    }
+  ],
+  "runtime": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "dependencias": "lockfile idéntico al checkout local existente; dependencias reutilizadas sin instalar ni actualizar"
+  },
+  "cuerposReconstruidosCoincidentes": 50,
+  "sha256Fuentes": {
+    "AGENTS.md": "4b17441b29bee034fc3d8e912a1d13fb294aa45513939634a0ba3a8e9ef2896e",
+    "docs/PROMPT-MAESTRO.md": "c115a756e606b28ddcc79543851ea999262b53aa15a6f6f6dc4348d825b25643",
+    "docs/inteligencia/referentes-r1/CANDIDATA-R1.txt": "4071b4eb17dcbbcd23b0f14536405d18bc9d89e539ebf3fc0244861e63e9ff8c",
+    "docs/inteligencia/referentes-r1/CI-VERIFICADO.md": "a5f5d5df532f5346ab6b9e1b653993d664e79818ced8bf1dbcf7cef813b7c53a",
+    "docs/inteligencia/referentes-r1/CONGELACION-R1.json": "24a05b9e4c6f75245cad85f183b15582c369102c29ab420d9341cdfc486ac760",
+    "docs/inteligencia/referentes-r1/CONTRASTES.json": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45",
+    "docs/inteligencia/referentes-r1/DIFF-R1.patch": "b2e30835efd9b907e47ac269e10e1cb05eec4c399d6c63330bd20ecf40751785",
+    "docs/inteligencia/referentes-r1/HANDOFF-REVISION.md": "30b388725b0ab6b5cffa7a7522b71730cd8248623057b4b1488dbd15d84a0c2b",
+    "docs/inteligencia/referentes-r1/INFORME.md": "9af9cf40691d483a6197496021c674a539515ca7ee5157651d28e739163c5b86",
+    "docs/inteligencia/referentes-r1/MANIFIESTO-CUERPOS.json": "f3f34ece0d2a27430d534b6c86dc1b21324323283efdd78b5a7f5b111c571c6a",
+    "docs/inteligencia/referentes-r1/MANIFIESTO-R1.json": "0bc48e4eca8f25967d1192845d883888825b1a04d6238761ed3c8e5a2c60513c",
+    "docs/inteligencia/referentes-r1/RESULTADOS-PREPARACION.json": "ec7a28988e644a81fc838e15d2c3c2f24f75c2f902f8cbe86c6b180853d79a41",
+    "docs/inteligencia/referentes-r1/REVISION-ETIQUETAS.json": "67c8ea8c78ca68382869c81c907d8aeb3197326a3924c13bd4fd3496961e589b",
+    "docs/inteligencia/referentes-r1/SELLO-CONTRASTES.json": "0183fae2ccf32aa062c33b8b60a97e0c4f96a60048140c885c9f4b81cabc450f",
+    "docs/inteligencia/referentes-r1/VERIFICACION.json": "a0d60f88bdaa5d478836bc05821ee38032fd29b5ab28f1863c2c7c15b469f2eb",
+    "docs/inteligencia/referentes-r1/revision-previa/ARNES.log": "414e2711bc65cf6e7158abfd98cd74b1cbe15a493a8ef63b7070a1aac44e1793",
+    "docs/inteligencia/referentes-r1/revision-previa/ENCARGO-ADJUDICACION.md": "a4caf6553078f8adcc6012f9cf5a0da01566e29c5ae68da913e4666554f516e0",
+    "docs/inteligencia/referentes-r1/revision-previa/INFORME.md": "8ba66e436991a03fa0a6cd9fd3601acdbb7de521b2076aba9efb6517970dfc41",
+    "docs/inteligencia/referentes-r1/revision-previa/REPRODUCCION-597.log": "a9b61dfd913c97b2a92a397f8b516251be92fa64a28e97741ca65fec9d7a0c21",
+    "docs/inteligencia/referentes-r1/revision-previa/REVISION-96-TITULOS.json": "8075c4f8312dd9dc4520468a3fad282860c458169fcabec2cadadf494b784b0a",
+    "docs/inteligencia/referentes-r1/revision-previa/VERIFICACION.json": "0f32b38ecaf52fe412b9b62c0aa6811c7f9abdc69d00ae10dab6f716c80a0b93",
+    "evals/auditoria-v784-generativa/complementario.ts": "f2d2b447107c7a22421c4fdbaf7e169b3c07f63c2fde74faa09ddf5a97001b6e",
+    "evals/referentes-r1/preparacion.eval.ts": "97bbb72e0cc873b1adbda8de2ff90df2b283a79a5f55260277c096e4e7fa658f",
+    "evals/referentes-r1/preparar.ts": "eb5c8f2962e5ab18f627da00cd6826de2b382a0c31f7ddb74dc9e01ad13ffcb3",
+    "evals/v784-estructural/diagnostico.ts": "0fee54c58442bc23e1c33327e29088f00e77fe6673f8f9267656e3fde975dbdd",
+    "evals/v784-estructural/roles.ts": "7b59208ba5f08b78873317e19564db95b477b3224abd931fdb94a2a6fe38dfc0",
+    "src/core/contracts/interpretacion-interna-v7-1.ts": "c1246492856aed917f175e60392a2110621f85188cdccbbc3732e9a66badf86f"
+  },
+  "etiquetasAplicadas": false,
+  "gemini": 0,
+  "countTokens": 0,
+  "gastoProveedorAdicional": 0,
+  "nuevasGeneraciones": 0,
+  "precisionR1": "NO VERIFICADO",
+  "nivelIndependencia": "sesión distinta, exposición declarada; no ciega ni independencia externa de modelo acreditada",
+  "avancePonderado": 15,
+  "hitosAceptados": "4/30",
+  "fase3": "0/11",
+  "nota": "Las 597 son reproducciones de suites previas, no pruebas nuevas. La integridad de archivos no valida por sí sola los juicios semánticos."
+}

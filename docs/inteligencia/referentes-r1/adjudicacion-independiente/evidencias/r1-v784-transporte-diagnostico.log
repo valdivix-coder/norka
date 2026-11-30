@@ -1,0 +1,9 @@
+
+ RUN  v5.1.1 /workspace/scratch/025c14262ed6/norka
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  10:35:25
+   Duration  2.04s (tests 56%, transform 32%, import 12%)
+

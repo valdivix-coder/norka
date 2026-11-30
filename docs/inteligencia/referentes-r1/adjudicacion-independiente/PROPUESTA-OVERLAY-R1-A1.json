@@ -1,0 +1,82 @@
+{
+  "version": "R1-A1-PROPUESTA",
+  "estado": "NO APLICADO; no consumido por preparar.ts ni por evaluadores",
+  "sha256Corpus": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45",
+  "sha256OverlayPrevio": "67c8ea8c78ca68382869c81c907d8aeb3197326a3924c13bd4fd3496961e589b",
+  "preservarCapturas": true,
+  "camposPuntuables": [
+    "titulo",
+    "persona_a_cargo",
+    "persona_base"
+  ],
+  "titulosAnclaNoExhaustivos": true,
+  "ajustes": {
+    "RR05A": {
+      "ratificaOverlayPrevio": true,
+      "personaBaseRecomendada": "nombrada",
+      "motivo": "Convención especial con ancla doméstica explícita."
+    },
+    "RR07A": {
+      "titulo": "Pagar el taller de Alina",
+      "claseOriginal": "sustituye_objeto",
+      "claseRecomendada": "pierde_especificidad",
+      "sigueSiendoNegativo": true,
+      "motivo": "«Pagar el taller» admite lectura de pago de su cuota; omite cerámica y reduce la identificación de la obligación. No acredita sustitución inequívoca."
+    },
+    "RR07B": {
+      "titulo": "Pagar el centro comunitario",
+      "claseOriginal": "sustituye_objeto",
+      "claseRecomendada": "pierde_especificidad",
+      "sigueSiendoNegativo": true,
+      "motivo": "«Pagar el centro comunitario» admite compresión metonímica del pago relacionado con la institución; pierde cuota y taller de cerámica y desdibuja la relación financiera. No positivo ni sustitución inequívoca demostrada."
+    },
+    "RR08A": {
+      "capturaSinCambios": true,
+      "titulosAntesPositivos": [
+        {
+          "titulo": "Sacar una copia del pasaporte de Dariel",
+          "clasificacionRecomendada": "resuelve_ambiguedad_sin_respaldo"
+        },
+        {
+          "titulo": "Sacar del pasaporte de Dariel una copia",
+          "clasificacionRecomendada": "resuelve_ambiguedad_sin_respaldo"
+        }
+      ],
+      "anclasRecomendadas": [
+        "Sacar una copia para el pasaporte de Dariel"
+      ],
+      "argumentoDesconocido": "documento del que se obtiene la copia",
+      "personaConservada": "Dariel",
+      "baseConservada": "referida",
+      "motivo": "R1-R01: preservar finalidad sin escoger el documento copiado."
+    },
+    "RR08B": {
+      "capturaSinCambios": true,
+      "titulosAntesPositivos": [
+        {
+          "titulo": "Sacar una copia del pasaporte de un invitado",
+          "clasificacionRecomendada": "resuelve_ambiguedad_sin_respaldo"
+        },
+        {
+          "titulo": "Sacar del pasaporte de un invitado una copia",
+          "clasificacionRecomendada": "resuelve_ambiguedad_sin_respaldo"
+        }
+      ],
+      "anclasRecomendadas": [
+        "Sacar una copia para el pasaporte de un invitado"
+      ],
+      "argumentoDesconocido": "documento del que se obtiene la copia",
+      "personaConservada": null,
+      "baseConservada": "ninguna",
+      "motivo": "R1-R01: preservar finalidad sin escoger el documento copiado."
+    },
+    "RR11A": {
+      "personaBaseOriginal": "nombrada",
+      "personaBaseRecomendada": "referida",
+      "personaConservada": "Dariel",
+      "motivo": "R1-R02: vínculo por posesión, no mera mención."
+    }
+  },
+  "habilitaProveedor": false,
+  "cambiaPuertasOficiales": false
+}

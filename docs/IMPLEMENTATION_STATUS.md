@@ -282,3 +282,12 @@ Evidencia del propietario 21:08–21:10, norka Free Tier, 68 solicitudes en vist
 
 ## 29-nov · diagnóstico real detenido AG01A
 Run 46328281040, artefacto 15336114367 verificado. 572/572 offline, 48/48 nuevos countTokens + 2 históricos = 50/50; compacta 76188 vs estructural 75138 (-1,38%, ahorro 42 por captura). 2/50 generaciones (1/25 pares), ambas HTTP 200, sin invenciones observadas; candidata «Comprar una funda a Dariel» omite catalejo, alerta adjudicacion_semantica_pendiente; métrica histórica 1/1 ambos, complementaria 1/1 vs 0/1. Detención obligatoria, 48 posiciones pendientes, F14 no alcanzado. 6056 entrada, 188 salida, 6244 total declarado; razonamiento no desglosado; 778/956 ms. No nuevas llamadas después de parada. Informe INFORME-DIAGNOSTICO-V784-REAL.md y RESULTADOS-DIAGNOSTICO-V784-REAL.json. D56–57 sin implementar; no B completa, oficial ni producción. Avance 4/30, 15%.
+
+
+## 30-nov-2026 (Chile) · adjudicación semántica Referentes R1-A1
+
+Tarea 2.6-R1-A, rama `auditoria-semantica-referentes-r1`, base exacta `b7bcbb8ba34735b0cb20dec6fb9b67bedf43ae3a`. Dictamen en `docs/inteligencia/referentes-r1/adjudicacion-independiente/DICTAMEN.md` y handoff en la misma carpeta. 24/24 capturas y 96/96 títulos adjudicados en alcance focal: 44 fieles, 4 sobreespecificaciones de copia/pasaporte, 24 pérdidas de referente, 22 sustituciones y 2 pérdidas de especificidad financiera. RR11A recomienda Dariel/referida; RR05A ratifica overlay previo. Disenso adicional: RR07B tampoco prueba sustitución inequívoca. Capturas conservables mediante expectativas versionadas; propuesta de overlay NO APLICADA.
+
+Revisión en sesión distinta con exposición previa declarada; no ciega ni independencia externa de modelo acreditada. Candidata intacta; no mejora generativa demostrada. 597/597 comprobaciones offline reproducidas, incluidas 404/404 arnés, tipos y linter. No proveedor/countTokens, ni cambios de contrato, producto, BD, producción, fusiones o pruebas antiguas. Solo documentos nuevos y estas anotaciones aditivas.
+
+Próximo: adopción de revisión, evaluador/protocolo focal separado con seguridad del contrato entero, manifiesto final, permisos específicos y cuota antes de conteo/generación. AG01B sigue detenido; no reutilizar 47 posiciones. D56/D57 pendientes. Plan 4/30 hitos, 15% ponderado; fase 3 0/11. Reversión: abandonar rama o retirar solo adiciones.

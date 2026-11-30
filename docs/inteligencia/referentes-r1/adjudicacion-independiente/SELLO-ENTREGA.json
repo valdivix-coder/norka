@@ -1,0 +1,35 @@
+{
+  "version": "R1-A1",
+  "baseCommit": "b7bcbb8ba34735b0cb20dec6fb9b67bedf43ae3a",
+  "fechaChile": "2026-11-30",
+  "naturaleza": "sello de dictamen previo a futura generación; no es sello pre-exposición a candidata",
+  "algoritmo": "SHA256 sobre bytes",
+  "exclusiones": [
+    "SELLO-ENTREGA.json: evita autorreferencia",
+    "HANDOFF.md: cierre posterior incorpora commit sellado",
+    "PUBLICACION.json: constancia posterior de publicación, si existe"
+  ],
+  "archivos": {
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/ADJUDICACION-96.json": "165afca05fbe7683667fc6376170658dd552bfefaa23dee5b7c0cdbc2d5231ff",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/CRITERIOS-Y-PROTOCOLO.md": "8da56fdb913e209fb0b201f3a5a0cc200cb59933e5ceab642a49ed30c172db44",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/DICTAMEN.md": "71c752923945e4baff31189ac353861daeea001a964846cbaa9657864447818a",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/PROPUESTA-OVERLAY-R1-A1.json": "7e9d258816870a4c1015e39cce053f615cf9cb89020292a27ca6c4effabd3438",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/VERIFICACION.json": "b7b0a2d1f8a2f39093247a2642b9ad964e2d33fe3bf0c7468f9bdf728ddadd82",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-arnes.log": "5ca4cb871a963a0842cd1bc899749f022e659b47816e03433dac7f323b8a3a37",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-auditoria-v7-8-3.log": "6e64424ddfc90fca711bc8554b06ea31e0e05ac2444d18945468892f0d429950",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-auditoria-v784-generativa.log": "7ca39de849d4756653ebf7849bc6d2f4d77b24afd131e93020932a114a03445b",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-congelacion-v7-8-3.log": "9a7cbcfdb54eb411a70c2ee35efad3045468a1cd26091c18130f3d1d49379393",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-continuacion-offline.log": "2dbcaab98fc1689d3de3221dd41c583fccc4babe15c15142e81a26d823ef8d51",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-preflight-b-compacta.log": "6fa7faead316cf37ba0dc7472baedce7bb988f23c5a524561c7313b473598e8a",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/base-v784-focal.log": "91a0f2c2847e6599fcfac26a4184bdf59aa48b585ec9b45ce6e243bbd9fc782b",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-adjudicacion-ag01a.log": "999fb06523f9a99e4fba74776486243c7fd6f8eb362f0fa00b592355364ee3f0",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-continuacion-ag01a.log": "3a53f9ab5bb81b335252b138ce8d27e1d074c2fc12d6f72132c64f5adc8b8ebd",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-referentes-r1.log": "e2125515c5aec3d4c690eec8abac268a78e5f79acfebdfce5c207f83ecd9efc6",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-resultado-continuacion-ag01a.log": "b61b616088523e2ac6786cb61bd010e5c68b97f37924e48aaa79a00fc301cdeb",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-v784-diagnostico.log": "b4f58dc78a830cf391ca4609fae967fd4cd2f2828294b61a9e44917f239fa724",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-v784-estructural-preparacion.log": "ae4258173e1874a8d5d936d7a6decb6dd7ad0785897e443045a07189bb05a054",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/evidencias/r1-v784-transporte-diagnostico.log": "021b99d602e8403a34f0a8ca31b41be6df521478e68324f89098b607086de3f1",
+    "docs/inteligencia/referentes-r1/adjudicacion-independiente/verificar_entrega.py": "a77acbe2fb4c8fa85abfc374dddbf39db5296e235ed3351ae7ae4323acb1307f"
+  },
+  "proveedorAutorizado": false
+}

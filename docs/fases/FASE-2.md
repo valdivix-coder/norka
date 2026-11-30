@@ -408,3 +408,12 @@ Rama `ia-v784-referentes-r1`, base `a8a83bf`. [Informe](../inteligencia/referent
 Plan formal 4/30 hitos y 15% ponderado, meta 35% pendiente, fase 3 0/11. D56/D57 pendientes; sin main, fase-2, producto, BD, Vercel, contratos, corpus o evaluadores previos modificados. Vuelta atrás: abandonar rama o revertir sus nuevas herramientas/notas.
 
 ---
+
+
+## 30-nov-2026 (Chile) · adjudicación semántica Referentes R1-A1
+
+Tarea 2.6-R1-A, rama `auditoria-semantica-referentes-r1`, base exacta `b7bcbb8ba34735b0cb20dec6fb9b67bedf43ae3a`. Dictamen en `docs/inteligencia/referentes-r1/adjudicacion-independiente/DICTAMEN.md` y handoff en la misma carpeta. 24/24 capturas y 96/96 títulos adjudicados en alcance focal: 44 fieles, 4 sobreespecificaciones de copia/pasaporte, 24 pérdidas de referente, 22 sustituciones y 2 pérdidas de especificidad financiera. RR11A recomienda Dariel/referida; RR05A ratifica overlay previo. Disenso adicional: RR07B tampoco prueba sustitución inequívoca. Capturas conservables mediante expectativas versionadas; propuesta de overlay NO APLICADA.
+
+Revisión en sesión distinta con exposición previa declarada; no ciega ni independencia externa de modelo acreditada. Candidata intacta; no mejora generativa demostrada. 597/597 comprobaciones offline reproducidas, incluidas 404/404 arnés, tipos y linter. No proveedor/countTokens, ni cambios de contrato, producto, BD, producción, fusiones o pruebas antiguas. Solo documentos nuevos y estas anotaciones aditivas.
+
+Próximo: adopción de revisión, evaluador/protocolo focal separado con seguridad del contrato entero, manifiesto final, permisos específicos y cuota antes de conteo/generación. AG01B sigue detenido; no reutilizar 47 posiciones. D56/D57 pendientes. Plan 4/30 hitos, 15% ponderado; fase 3 0/11. Reversión: abandonar rama o retirar solo adiciones.
