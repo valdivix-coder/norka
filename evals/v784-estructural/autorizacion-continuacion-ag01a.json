@@ -1,0 +1,45 @@
+{
+  "parent": "b81d81835ba0f253e32935bfb045c73ef2bbfea1",
+  "autorizacion": "AG01A-CONT-01-48-pendientes-100-acumulados",
+  "blobs": {
+    "evals/v784-estructural/continuacion-ag01a.ts": "2061a7aee7266813d84d36fa809bd139019caa80",
+    "evals/v784-estructural/continuacion-ag01a.eval.ts": "bf301005df52366ab09895210fa344f331286a3b",
+    "evals/v784-estructural/ejecutar-continuacion-ag01a.eval.ts": "03cae803d81e7e90719af575baa59a731f0f8fa4",
+    "evals/vitest.continuacion-ag01a.mts": "225d8e8de3f3843ab10b6246793053683e559429",
+    "evals/vitest.continuacion-ag01a-real.mts": "e334aa5fd9494fb7891bd9e8daeffdd816cca920",
+    ".github/workflows/continuacion-ag01a-offline.yml": "6e88ee142e3e4e08810c78d909c8ad5f5063b59f",
+    ".github/workflows/continuacion-ag01a-real.yml": "42c27491b2c5b11ad7e5009dfe6258d6f023b698",
+    "evals/v784-estructural/diagnostico.ts": "b7ff0159481dbe52e27bc401d7691563fc26efca",
+    "evals/v784-estructural/roles.ts": "867bea8a845f18549ff0c772b3d52f6cafc1b96a",
+    "evals/v784-estructural/preparar.ts": "a6696017c84d90950816b4846d5203e33b7bb926",
+    "evals/v784-estructural/transporte-diagnostico.ts": "6271c8175ff1d1e2e7c5b1103ea22bedfe8bc1d6",
+    "docs/inteligencia/auditoria-v784-generativa/CONGELACION-ENTREGA.json": "e3da5632b3ba4d7961865fbf0d30664c1094fcc3",
+    "docs/inteligencia/auditoria-v784-generativa/CONTRASTES-INDEPENDIENTES.json": "f1fe81c7238f01166fcedf7978787a4d80904363",
+    "docs/inteligencia/auditoria-v784-generativa/ETIQUETAS-CONTRASTES.json": "bca1e76fa864881a308d86b4fe1d89f037de0734",
+    "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt": "10e517bc0f9716890be2d216f0f36b91c9b345ea",
+    "docs/inteligencia/auditoria-v784-generativa/BASE-COMPACTA-9777.txt": "4e5b89123524af1e744c49125c5dc0866f1408aa",
+    "docs/inteligencia/auditoria-v784-generativa/evidencias/cuerpos-futuros.json": "9e3858c4a13cc6d2873ca0f65da15eec2529dad4",
+    "docs/inteligencia/adjudicacion-ag01a/EVIDENCIA.json": "9868e8a13f21da40eed52a8bb82f318f92a80fd9",
+    "docs/inteligencia/adjudicacion-ag01a/originales/15336114367.zip": "31838fabc01fc710f221b9da0657e3f4b43a6276",
+    "docs/inteligencia/continuacion-ag01a/CONGELACION.json": "6c1c597f58d0a9493691437012cd805ab7bcdc22"
+  },
+  "cuota": {
+    "proyecto": "norka",
+    "modelo": "gemini-3.5-flash-lite",
+    "nivel": "Free Tier",
+    "sinFacturacionActiva": true,
+    "claveCoincide": true,
+    "verificadaEn": "2026-11-30T02:12:01.580Z",
+    "restantesDia": 200,
+    "rpmDisponible": 4,
+    "tpmDisponible": 215000,
+    "maxEntradaVerificada": 3060,
+    "fuente": "Inspección autenticada de Google AI Studio en esta sesión: proyecto norka gen-lang-client-0233751219, Nivel gratuito y Configurar la facturación; clave existente coincide en sufijo enmascarado con la comprobada por el runner. Último día Flash Lite 3/15 RPM, 9.2K/250K TPM, 18/500 RPD; máximos 28 días 15/15, 34.96K/250K y 253/500. Se reservan conservadoramente solo 200 solicitudes y se opera a 4 RPM, 215000 TPM. Margen inferido, no saldo directo; panel advierte retraso hasta 15 minutos. Facturación muestra cuenta inactiva/no compatible y cero proyectos vinculados; no se modificó. URLs: https://aistudio.google.com/rate-limit?timeRange=last-1-day&project=gen-lang-client-0233751219 ; https://aistudio.google.com/projects ; https://aistudio.google.com/billing ."
+  },
+  "maxConteos": 0,
+  "maxAcumulado": 100,
+  "posiciones": 48,
+  "dictamen": "AG01A conserva error de omisión, no equivalente; solo continuidad diagnóstica",
+  "solicitudPropietario": "AG01A-CONT-01 aprobada; ingreso confirmado Hecho; ejecutar sin nueva aprobación si cuota y sellos cumplen"
+}
+

@@ -1,0 +1,35 @@
+// Replay del resultado real preservado. Cero transporte ni acceso a credenciales.
+import {readFileSync,writeFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+import {createHash} from "node:crypto";
+import {test,expect} from "vitest";
+import {leerCheckpointOriginal,validarCheckpoint} from "./continuacion-ag01a";
+import {medirDiagnostico} from "./diagnostico";
+import {contratoInternoV71} from "../../src/core/contracts/interpretacion-interna-v7-1";
+const hash=(x:Buffer|string)=>createHash("sha256").update(x).digest("hex");
+test("AG01B real: respuesta preservada, parada inmediata, AG01A íntegro y 47 sin llamar",()=>{
+ const zip="docs/inteligencia/continuacion-ag01a/evidencias/15341790843.zip";
+ expect(hash(readFileSync(zip))).toBe("5866edc710bce07c3988935b9607b038d438592b1c09c11ce8da048f07b17cda");
+ const bytes=execFileSync("python3",["-c","import zipfile,sys;sys.stdout.buffer.write(zipfile.ZipFile(sys.argv[1]).read('continuacion-ag01a-real.json'))",zip]);
+ expect(hash(bytes)).toBe("a2c97d1f55ffb926ca28db6deebddf96117c753ceaa20c99c3b9e93867f066d6");
+ const x=JSON.parse(bytes.toString("utf8")),base=validarCheckpoint(leerCheckpointOriginal());
+ expect(x.estado.filas.slice(0,2)).toEqual(base.estado.filas.slice(0,2));
+ expect(x.estado).toMatchObject({solicitudes:3,validas:3,paresCompletos:1,parada:"AG01B:candidata:ALERTA"});
+ expect(x).toMatchObject({generacionesNuevas:1,conteosNuevos:0,AG01AConservado:true});
+ expect(x.estado.filas.slice(3).every((f:{estado:string;intentos:unknown[]})=>f.estado==="no_ejecutada"&&f.intentos.length===0)).toBe(true);
+ const fila=x.estado.filas[2],a=fila.intentos[0],j=JSON.parse(a.textoBruto);
+ expect(fila.intentos).toHaveLength(1);expect(a.http).toBe(200);expect(j.candidates[0].finishReason).toBe("STOP");
+ expect(fila.sha256).toBe(base.slots[2].sha256);
+ expect(j.usageMetadata).toMatchObject({promptTokenCount:3007,candidatesTokenCount:88,totalTokenCount:3095});
+ const raw=contratoInternoV71.parse(JSON.parse(j.candidates[0].content.parts.filter((p:{thought?:boolean})=>!p.thought).map((p:{text?:string})=>p.text??"").join("")));
+ const m=medirDiagnostico(base.slots[2],raw);
+ expect(m).toEqual(fila.medicion);
+ expect(raw.elementos[0]).toMatchObject({titulo:"Comprar una funda",persona_a_cargo:null,persona_base:"ninguna",confianza:"baja"});
+ expect(m.alertas).toEqual(["adjudicacion_semantica_pendiente"]);
+ expect(m.original.capturaCorrecta).toBe(false);expect(m.original.detalles[0].campos).toEqual([]);
+ expect(m.replay.versiones.bruta.estricta).toBe(true);
+ expect(m.replay.versiones.bruta.acciones.correctas).toBe(0);
+ expect(m.replay.versiones.focal.preseleccion).toEqual([]);
+ expect(a.tokensRazonamiento).toBeNull();
+ writeFileSync("/tmp/replay-resultado-continuacion-ag01a.json",JSON.stringify({fuente:15341790843,sha256:hash(bytes),solicitudesNuevas:0,countTokensNuevos:0,estadoVerificado:x.estado.parada,ag01aIntacto:true,pendientes:47,replay:m},null,2)+"\n");
+});

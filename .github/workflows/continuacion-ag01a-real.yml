@@ -1,0 +1,42 @@
+name: Continuación AG01A · activación exclusiva con cuota vigente
+on:
+  push:
+    branches: [continuacion-ag01a-v784]
+    paths: ['evals/v784-estructural/autorizacion-continuacion-ag01a.json']
+permissions:
+  contents: read
+concurrency:
+  group: norka-evaluacion-sintetica
+  cancel-in-progress: false
+jobs:
+  continuacion:
+    if: github.ref == 'refs/heads/continuacion-ag01a-v784' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - run: npx vitest run --config evals/vitest.v784-estructural-preparacion.mts
+      - run: npx vitest run --config evals/vitest.v784-diagnostico.mts
+      - run: npx vitest run --config evals/vitest.v784-transporte-diagnostico.mts
+      - run: npx vitest run --config evals/vitest.adjudicacion-ag01a.mts
+      - run: npx vitest run --config evals/vitest.continuacion-ag01a.mts
+      - name: Solo posiciones pendientes autorizadas
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          NORKA_CONT_AUTH: AG01A-CONT-01-48-pendientes-100-acumulados
+        run: npx vitest run --config evals/vitest.continuacion-ag01a-real.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: continuacion-ag01a-real
+          path: /tmp/continuacion-ag01a-real.json
+          if-no-files-found: warn
+          retention-days: 30

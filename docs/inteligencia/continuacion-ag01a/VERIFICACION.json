@@ -1,0 +1,25 @@
+{
+  "base": "adf298b463a71b7e6345e0b759c66f09fca780eb",
+  "archivosPreviosIdenticos": 739,
+  "excepcionesEstado": [
+    "docs/AHORA.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/fases/FASE-2.md"
+  ],
+  "pruebasOffline": 584,
+  "arnes": 404,
+  "tipos": true,
+  "linter": true,
+  "checkpointFuente": 15336114367,
+  "generacionesNuevas": 0,
+  "conteosNuevos": 0,
+  "cuotaActual": "NO VERIFICADO; verificacion de acceso pendiente",
+  "pesosIntactos": true,
+  "avance": {
+    "hitos": 4,
+    "total": 30,
+    "ponderado": 15,
+    "meta": 35
+  },
+  "archivosSellados": 19
+}

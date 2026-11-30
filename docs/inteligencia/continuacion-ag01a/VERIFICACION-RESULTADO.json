@@ -1,0 +1,30 @@
+{
+  "base": "229f0b455161b7496a4383dcd568aae45d614efa",
+  "archivosPreviosIdenticos": 754,
+  "excepcionesEstado": [
+    "docs/AHORA.md",
+    "docs/IMPLEMENTATION_STATUS.md",
+    "docs/fases/FASE-2.md"
+  ],
+  "congelacionContinuidadIntacta": 19,
+  "artefacto": 15341790843,
+  "zipSha256": "5866edc710bce07c3988935b9607b038d438592b1c09c11ce8da048f07b17cda",
+  "jsonSha256": "a2c97d1f55ffb926ca28db6deebddf96117c753ceaa20c99c3b9e93867f066d6",
+  "pruebasOffline": 585,
+  "arnes": 404,
+  "replayRealNuevo": 1,
+  "generacionesNuevasReales": 1,
+  "generacionesDelReplay": 0,
+  "countTokensNuevos": 0,
+  "parada": "AG01B:candidata:ALERTA",
+  "ciPrevio": {
+    "offline": 46339478813,
+    "arnes": 46339478831,
+    "ambos": "success"
+  },
+  "generador": {
+    "run": 46339472737,
+    "conclusion": "failure_por_parada_semantica"
+  },
+  "noReejecutar": true
+}

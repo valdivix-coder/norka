@@ -365,3 +365,25 @@ Replay original reproducido; 573/573 comprobaciones offline (572 previas + 1 rep
 Siguiente decisión expresa: propuesta AG01A-CONT-01 para continuar únicamente como diagnóstico, conservar AG01A como error y mantener paradas nuevas. Aún no aplicada ni hay ejecutor de reanudación activado. Antes de transporte debe prepararse/validarse checkpoint, contador acumulado y cuota reciente; no repetir AG01A/conteos ni ejecutar F14 fuera de orden. D56/D57 pendientes, sin B completa, examen, fusión, activación o producción. Reversión: abandonar rama o revertir solo adiciones/anotaciones.
 
 ---
+
+## 29-nov-2026 (Chile) · continuidad AG01A autorizada y preparada
+
+El propietario aprobó AG01A-CONT-01 y pidió avanzar hacia datos generativos reales y meta de 35%. Rama `continuacion-ag01a-v784`, base `adf298b`. [Informe y ruta al 35%](../inteligencia/continuacion-ag01a/INFORME.md), [congelación](../inteligencia/continuacion-ag01a/CONGELACION.json). Nuevo ejecutor con checkpoint/ZIP y conteo exactos, solo 48 posiciones pendientes; AG01A y sus errores íntegros, 0 countTokens nuevos, 2 previos + hasta 96 nuevos = 98 acumulados bajo techo 100. Una alerta nueva detiene; no propagar excepción AG01A. Cuota se valida al inicio y por intento.
+
+584/584 comprobaciones offline, arnés 404/404, TypeScript/linter aprobados; simulaciones etiquetadas, no inferencia. Workflow offline preparado y activación real de uso único solo por manifiesto sellado con cuota vigente. Cuota actual NO VERIFICADA: Google AI Studio solicita verificación de acceso. No hay llamadas nuevas ni manifiesto activo. Autorización vigente: si la cuota queda acreditada y los controles pasan, ejecutar sin pedir otra aprobación. No repetir AG01A/conteos. Diagnóstico 2/50, conteo 50/50. Respuestas reales del proveedor sobre capturas sintéticas; no datos familiares reales.
+
+Avance formal 4/30 y 15% ponderado, fase 3 0/11. Ruta 35% exige completar L1 y L2 (10/30 hitos): resistencia, oficial, ciego, decisión, E2E y piloto/puerta. Preparación actual no se adjudica esos hitos. Examen oficial/B completa, fusión y producción no autorizados por esta continuidad; D56/D57 pendientes. Reversión: abandonar rama o revertir solo nuevas herramientas/notas.
+
+---
+
+## 29-nov-2026 (Chile) · continuidad real detenida en AG01B
+
+Ingreso Google y cuota gratuitos acreditados; ejecución autorizada en revisión `229f0b4`, run [46339472737](https://github.com/valdivix-coder/norka/actions/runs/46339472737). [Informe comparativo real](../inteligencia/continuacion-ag01a/INFORME-RESULTADO-REAL.md), [resultados](../inteligencia/continuacion-ag01a/RESULTADO-REAL.json). Artefacto 15341790843 descargado y SHA256 verificado, preservado íntegro. La conclusión failure es parada semántica deliberada, no fallo técnico del proveedor.
+
+Una generación nueva HTTP 200/STOP: AG01B estructural «Comprar una funda» omite el referente «catalejo del centro cultural». Persona null/base ninguna/baja correctos; ninguna persona inventada observada. Se detuvo antes del control compacta de AG01B. AG01A y sus dos salidas intactas. Diagnóstico acumulado 3/50 posiciones válidas (6%), 1/25 pares completos (4%), 47 pendientes, F14 no ejecutado. 3 intentos acumulados, cero reintentos/errores HTTP, cero countTokens nuevos. Nueva respuesta 3007 entrada + 88 salida = 3095 tokens; acumulado 9339, razonamiento null/no medido.
+
+Histórica estricta compacta 1/1 vs estructural 2/2; M2 acciones 1/1 vs 1/2; complemento 1/1 vs 0/2. Son denominadores pequeños y relacionados, no precisión global. Pérdida semántica revisada por ejecutor, no juez externo ciego. 584 comprobaciones previas del run aprobadas; replay real adicional 1/1 y arnés 404/404, tipos/linter aprobados: 585 offline, sin duplicar repeticiones.
+
+Mantener parada AG01B: la excepción AG01A no cubre nuevas alertas. No relanzar workflow ni repetir checkpoint original. No promover candidata ni mezclar prompt nuevo con las 47 posiciones residuales. Recomendación: corrección general de referentes y nuevo experimento con congelación propia; no generar sin decisión nueva. Plan 4/30 hitos y 15% ponderado, meta 35% pendiente, fase 3 0/11. Sin producción, fusiones, B completa, oficial ni datos familiares. Reversión: abandonar rama experimental o revertir nuevas adiciones, conservando evidencia.
+
+---

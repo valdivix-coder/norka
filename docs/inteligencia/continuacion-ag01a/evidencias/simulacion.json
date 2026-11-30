@@ -1,0 +1,2510 @@
+{
+  "naturaleza": "RESPUESTAS_ORACULO_SIMULADAS; no inferencia",
+  "llamadasReales": 0,
+  "conteos": 0,
+  "resumen": {
+    "brazos": {
+      "compacta": {
+        "validasNuevas": 24,
+        "objetivo": 24,
+        "versiones": {
+          "bruta": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 0,
+            "preErrores": 0
+          },
+          "v76": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 0,
+            "preErrores": 0
+          },
+          "v77": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 9,
+            "preErrores": 0
+          },
+          "v78": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 9,
+            "preErrores": 0
+          },
+          "v781": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 9,
+            "preErrores": 0
+          },
+          "v782": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 4,
+            "preErrores": 0
+          },
+          "v783": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 9,
+            "listasError": 0,
+            "preselecciones": 7,
+            "preErrores": 0
+          },
+          "fin": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 9,
+            "listasError": 0,
+            "preselecciones": 7,
+            "preErrores": 0
+          },
+          "focal": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 9,
+            "listasError": 0,
+            "preselecciones": 7,
+            "preErrores": 0
+          }
+        },
+        "estrictaHistorica": 24,
+        "normalizadaHistorica": 24,
+        "complementariaLiteral": 24,
+        "adjudicadaAutomatica": 24,
+        "intervaloWilson95": {
+          "inferior": 0.8620237953250198,
+          "superior": 1
+        },
+        "beneficiarios": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recuperacion": 1,
+          "intervaloPrecision": {
+            "inferior": 0.7719046276458016,
+            "superior": 0.9999999999999999
+          },
+          "intervaloRecuperacion": {
+            "inferior": 0.7719046276458016,
+            "superior": 0.9999999999999999
+          },
+          "explicitos": 6,
+          "explicitosCorrectos": 6,
+          "referidos": 7,
+          "referidosCorrectos": 7
+        },
+        "roles": {
+          "identidadYBaseCorrectas": 13,
+          "totalRespaldados": 13,
+          "recuperacion": 1,
+          "baseIncorrecta": 0,
+          "destinatarioIncorrecto": 0,
+          "requiereAdjudicacion": true
+        },
+        "f14": {
+          "original": {
+            "detalles": [
+              {
+                "actual": 0,
+                "esperado": 0,
+                "campos": [],
+                "condicionPerdida": false,
+                "tituloAdmitido": true,
+                "adjudicarTitulo": false,
+                "correcta": true
+              }
+            ],
+            "omitidas": 0,
+            "extras": 0,
+            "descartesDistintos": false,
+            "capturaCorrecta": true,
+            "beneficiarios": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recuperacion": null,
+              "explicitos": 0,
+              "explicitosCorrectos": 0,
+              "referidos": 0,
+              "referidosCorrectos": 0
+            },
+            "adjudicaciones": 0,
+            "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención.",
+            "roles": {
+              "identidadYBaseCorrectas": 0,
+              "totalIdentidadesRespaldadas": 0,
+              "recuperacionIdentidadYBase": null,
+              "baseIncorrecta": 0,
+              "destinatarioIncorrecto": 0,
+              "referidasCorrectas": 0,
+              "nombradasCorrectas": 0,
+              "rolSemantico": "REQUIERE_ADJUDICACION_INDEPENDIENTE"
+            }
+          },
+          "alternativa": null,
+          "adjudicada": true,
+          "replay": {
+            "versiones": {
+              "bruta": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v76": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v77": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v78": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v781": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v782": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v783": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "fin": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "focal": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              }
+            },
+            "alertas": [],
+            "ajustes": {
+              "v76": [],
+              "v77": [],
+              "v78": [],
+              "v781": [],
+              "v782": [],
+              "v783": [],
+              "fin": [],
+              "focal": []
+            }
+          },
+          "alertas": [],
+          "rolSemantico": "requiere_revision_manual"
+        },
+        "alertas": [],
+        "solicitudes": 25,
+        "tokensEntradaMedidos": 75049,
+        "tokensSalidaMedidos": 2497,
+        "tokensRazonamientoMedidos": 0,
+        "intentosSinMedicion": 0,
+        "intentosSinMedicionRazonamiento": 25,
+        "errores": [],
+        "medianaMs": 0,
+        "p95Ms": 0
+      },
+      "candidata": {
+        "validasNuevas": 24,
+        "objetivo": 24,
+        "versiones": {
+          "bruta": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 0,
+            "preErrores": 0
+          },
+          "v76": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 0,
+            "preErrores": 0
+          },
+          "v77": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 9,
+            "preErrores": 0
+          },
+          "v78": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 9,
+            "preErrores": 0
+          },
+          "v781": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 9,
+            "preErrores": 0
+          },
+          "v782": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 13,
+            "listasError": 0,
+            "preselecciones": 4,
+            "preErrores": 0
+          },
+          "v783": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 9,
+            "listasError": 0,
+            "preselecciones": 7,
+            "preErrores": 0
+          },
+          "fin": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 9,
+            "listasError": 0,
+            "preselecciones": 7,
+            "preErrores": 0
+          },
+          "focal": {
+            "principal": 24,
+            "estricta": 24,
+            "accionesCorrectas": 24,
+            "accionesEsperadas": 24,
+            "accionesEntregadas": 24,
+            "omitidas": 0,
+            "extras": 0,
+            "listas": 9,
+            "listasError": 0,
+            "preselecciones": 7,
+            "preErrores": 0
+          }
+        },
+        "estrictaHistorica": 24,
+        "normalizadaHistorica": 24,
+        "complementariaLiteral": 23,
+        "adjudicadaAutomatica": 23,
+        "intervaloWilson95": {
+          "inferior": 0.7975819352134406,
+          "superior": 0.9926065438344942
+        },
+        "beneficiarios": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1,
+          "recuperacion": 1,
+          "intervaloPrecision": {
+            "inferior": 0.7719046276458016,
+            "superior": 0.9999999999999999
+          },
+          "intervaloRecuperacion": {
+            "inferior": 0.7719046276458016,
+            "superior": 0.9999999999999999
+          },
+          "explicitos": 6,
+          "explicitosCorrectos": 6,
+          "referidos": 7,
+          "referidosCorrectos": 7
+        },
+        "roles": {
+          "identidadYBaseCorrectas": 13,
+          "totalRespaldados": 13,
+          "recuperacion": 1,
+          "baseIncorrecta": 0,
+          "destinatarioIncorrecto": 0,
+          "requiereAdjudicacion": true
+        },
+        "f14": {
+          "original": {
+            "detalles": [
+              {
+                "actual": 0,
+                "esperado": 0,
+                "campos": [],
+                "condicionPerdida": false,
+                "tituloAdmitido": true,
+                "adjudicarTitulo": false,
+                "correcta": true
+              }
+            ],
+            "omitidas": 0,
+            "extras": 0,
+            "descartesDistintos": false,
+            "capturaCorrecta": true,
+            "beneficiarios": {
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recuperacion": null,
+              "explicitos": 0,
+              "explicitosCorrectos": 0,
+              "referidos": 0,
+              "referidosCorrectos": 0
+            },
+            "adjudicaciones": 0,
+            "nota": "Alertas automáticas; un título nuevo requiere adjudicación, no es automáticamente una invención.",
+            "roles": {
+              "identidadYBaseCorrectas": 0,
+              "totalIdentidadesRespaldadas": 0,
+              "recuperacionIdentidadYBase": null,
+              "baseIncorrecta": 0,
+              "destinatarioIncorrecto": 0,
+              "referidasCorrectas": 0,
+              "nombradasCorrectas": 0,
+              "rolSemantico": "REQUIERE_ADJUDICACION_INDEPENDIENTE"
+            }
+          },
+          "alternativa": null,
+          "adjudicada": true,
+          "replay": {
+            "versiones": {
+              "bruta": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v76": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v77": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v78": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v781": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v782": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "v783": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "fin": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              },
+              "focal": {
+                "principal": true,
+                "estricta": true,
+                "acciones": {
+                  "esperadas": 1,
+                  "entregadas": 1,
+                  "correctas": 1,
+                  "sustituidas": 0,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "precision": 1,
+                  "recuperacion": 1,
+                  "pares": [
+                    {
+                      "actual": 0,
+                      "esperado": 0,
+                      "campos": [],
+                      "noSustentados": [],
+                      "camposCorrectos": true,
+                      "tituloCompatible": true,
+                      "cruzado": false,
+                      "correcta": true
+                    }
+                  ]
+                },
+                "prohibidos": [],
+                "listas": 0,
+                "listasError": 0,
+                "preseleccion": [],
+                "preErrores": [],
+                "excesoOperativo": 0,
+                "excesoNominal": 0,
+                "invariantes": {
+                  "pares": 1,
+                  "sinPar": 0,
+                  "omitidas": 0,
+                  "campos": {
+                    "polaridad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "montos": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "condicion": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "cantidad": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "beneficiario": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    },
+                    "autonomia": {
+                      "evaluados": 1,
+                      "discrepantes": 0
+                    }
+                  },
+                  "detalles": [
+                    {
+                      "indice": 0,
+                      "esperado": 0,
+                      "compatible": true,
+                      "diferencias": []
+                    }
+                  ]
+                },
+                "alertasSemanticas": [],
+                "plan": [
+                  {
+                    "tipo": "tarea",
+                    "titulo": "Transferir 20 lucas del jardín",
+                    "persona_a_cargo_id": null,
+                    "ambito_id": "a2",
+                    "plazo_fecha": null,
+                    "plazo_hora": null,
+                    "recurrencia": null,
+                    "dirigida_a_id": null,
+                    "ejecutor_id": null,
+                    "por_revisar": true
+                  }
+                ],
+                "aplicacion": {
+                  "horaPerdida": 0,
+                  "responsabilidadDegradada": 0
+                },
+                "salida": {
+                  "elementos": [
+                    {
+                      "tipo": "tarea",
+                      "titulo": "Transferir 20 lucas del jardín",
+                      "persona_a_cargo": null,
+                      "ambito": "Pagos y finanzas",
+                      "plazo_fecha": null,
+                      "plazo_hora": null,
+                      "recurrencia": null,
+                      "dirigida_a": null,
+                      "confianza": "baja"
+                    }
+                  ]
+                }
+              }
+            },
+            "alertas": [],
+            "ajustes": {
+              "v76": [],
+              "v77": [],
+              "v78": [],
+              "v781": [],
+              "v782": [],
+              "v783": [],
+              "fin": [],
+              "focal": []
+            }
+          },
+          "alertas": [],
+          "rolSemantico": "requiere_revision_manual"
+        },
+        "alertas": [
+          "AG01A:adjudicacion_semantica_pendiente"
+        ],
+        "solicitudes": 25,
+        "tokensEntradaMedidos": 75007,
+        "tokensSalidaMedidos": 2491,
+        "tokensRazonamientoMedidos": 0,
+        "intentosSinMedicion": 0,
+        "intentosSinMedicionRazonamiento": 25,
+        "errores": [],
+        "medianaMs": 0,
+        "p95Ms": 0
+      }
+    },
+    "solicitudes": 50,
+    "paresCompletos": 25,
+    "paresNuevosCompletos": 24,
+    "discordancias": {
+      "mejora": 0,
+      "empeora": 1
+    },
+    "pares": [
+      {
+        "id": "AG01A",
+        "compacta": true,
+        "candidata": false
+      },
+      {
+        "id": "AG01B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG02A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG02B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG03A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG03B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG05A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG05B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG06A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG06B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG07A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG07B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG12A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG12B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG14A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG14B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG17A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG17B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG18A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG18B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG19A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG19B",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG24A",
+        "compacta": true,
+        "candidata": true
+      },
+      {
+        "id": "AG24B",
+        "compacta": true,
+        "candidata": true
+      }
+    ],
+    "parada": null,
+    "aprobado": false,
+    "revisionManual": "pendiente; no promover automáticamente",
+    "notaIntervalos": "Wilson descriptivo; pares/casos relacionados no son muestras independientes"
+  }
+}
