@@ -1,5 +1,12 @@
 # Estado de la implementación
 
+## 30-nov-2026 · R1-A1: inspección de capas y congelación sin proveedor
+
+CI anterior 72d9f9f: arnés 46433243445, R1 46433243481, R1-A1 46433243648, todos success. Nueva inspección pura de bruta, normalizada, aplicable y preselección; no ejecuta ni afirma seguridad integral, exige adjudicación por posición. F14 separado con rúbrica histórica. Nuevo manifiesto experimental enlaza commit de código y cuerpos exactos, sin habilitar proveedor. Nueva CI pendiente; no se autoriza transporte ni se declara aceptación. 0 Gemini/countTokens; 4/30, 15%, fase 3 0/11. Reversión: revertir solo nuevos archivos/anotaciones en rama experimental. Siguiente: verificar CI final, solicitar autorización específica de conteo y cuota, luego autorización generativa y runner sellado.
+
+---
+
+
 ## 30-nov-2026 · preparación R1-A1 autorizada (offline, no habilita proveedor)
 
 Rama `preparacion-r1-a1-offline`, desde dictamen sellado `ffccb1c86ef76e2313b955c1e8f9ad29e39f1d1a`. El propietario autorizó adoptar recomendaciones justificadas. Nuevo oráculo focal en `docs/inteligencia/referentes-r1/preparacion-a1/ORACULO-R1-A1.json`, evaluador y pruebas separados. Se conservan 24 capturas, candidata y cuerpos históricos; las 96 etiquetas quedan en revisión versionada, no se sobrescriben. Parada conservadora ante toda respuesta sin inspección integral de capas; no existe todavía runner autorizado. CI y comprobación final de hashes pendientes, no se acredita nuevo hito. 0 countTokens/Gemini, 4/30 hitos, 15%, fase 3 0/11. Sin producción ni fusión. Reversión: abandonar rama. Siguiente: verificar CI, completar inspección de capas y congelación, solicitar permiso específico de conteo y cuota vigente.
