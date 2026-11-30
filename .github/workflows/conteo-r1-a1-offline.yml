@@ -6,6 +6,7 @@ on:
     paths: ['evals/referentes-r1/conteo-a1*','evals/vitest.conteo-r1-a1.mts','.github/workflows/conteo-r1-a1-offline.yml']
 permissions:
   contents: read
+  actions: read
 jobs:
   offline:
     runs-on: ubuntu-24.04
@@ -30,3 +31,25 @@ jobs:
       - run: npx vitest run --config evals/vitest.referentes-r1.mts
       - run: npx vitest run --config evals/vitest.referentes-r1-a1.mts
       - run: npx vitest run --config evals/vitest.conteo-r1-a1.mts
+
+  recuperar-evidencia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Consultar todas las ejecuciones del commit original, sin filtro pull_request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          sha=7b9454d85da9ea6d86f588f7b39dc343a1925d84
+          gh api --paginate "repos/$GH_REPO/actions/runs?head_sha=$sha&per_page=100" --jq '.workflow_runs[] | {id,name,path,event,head_sha,status,conclusion,run_attempt,html_url}' > /tmp/r1-a1-runs.jsonl
+          echo 'R1_A1_RUNS_INICIO'
+          cat /tmp/r1-a1-runs.jsonl
+          echo 'R1_A1_RUNS_FIN'
+          jq -s '[.[] | select(.event == "push" and .head_sha == "7b9454d85da9ea6d86f588f7b39dc343a1925d84" and (.path | startswith(".github/workflows/conteo-r1-a1-autorizado.yml")))]' /tmp/r1-a1-runs.jsonl > /tmp/r1-a1-live.json
+          echo "R1_A1_REAL_RUNS $(jq -c . /tmp/r1-a1-live.json)"
+          for id in $(jq -r '.[].id' /tmp/r1-a1-live.json); do
+            gh api "repos/$GH_REPO/actions/runs/$id/jobs?per_page=100" --jq '{jobs:[.jobs[] | {id,name,status,conclusion,steps:[.steps[] | {name,status,conclusion}]}]}' 
+            gh api "repos/$GH_REPO/actions/runs/$id/artifacts?per_page=100" --jq '{artifacts:[.artifacts[] | {id,name,expired,size_in_bytes}]}'
+          done
