@@ -1,5 +1,12 @@
 # Estado de la implementación
 
+## 30-nov-2026 · R2-P0 preparado desde estructural, no activo
+
+R1-A1 cerrado en e780085 (4/50 válidas, 2 pares; 003 fallo, 004 excepción agotada). Rama independiente preparacion-referentes-r2. Candidata P0 de 9849 caracteres, solo reglas 4 y 3, mismo orden; no aprobación ni tokens reales. Estrategia, 12 pares documentales abiertos y encargo avanzado en docs/inteligencia/referentes-r2/. Prueba histórica de checkpoint conserva rechazo después de archivo 004; sin cambios de guardas, oráculos ni producción. CI pendiente. 0 nuevas llamadas Gemini/countTokens, presupuesto adicional cero. 4/30, 15%, F3 0/11. Reversión: abandonar rama. Próximo: auditoría avanzada independiente de diseño (no ciega a casos conocidos), validar antes de autorizar proveedor.
+
+---
+
+
 ## 30-nov-2026 · R1-A1 cerrado con cuatro respuestas reales
 
 Excepción 004 completada, 4/50 válidas, 2/25 pares, 46 pendientes no autorizadas, 0 reintentos. Estructural 2/2 vs R1 1/2 conjunción; conserva fallo 003. 12502 tokens totales, $0 adicionales. [Cierre](inteligencia/referentes-r1/preparacion-a1/generativo-real/CIERRE-CUATRO-RESPUESTAS.md), originales archivados. Primer disparo 004 falló antes de transporte, cero solicitudes; recuperación exitosa 46451466923. No 005, no examen oficial, no fusión. Preparar R2 offline desde estructural, 4/30, 15%, fase 3 0/11. Reversión: abandonar R2, conservar evidencias.

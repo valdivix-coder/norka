@@ -1,0 +1,57 @@
+{
+  "version": "R2-P0",
+  "estado": "borrador no activo, no congelado para proveedor",
+  "baseCommit": "e780085ae2053a209f4c943006c9a032d47ba939",
+  "baseRuta": "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt",
+  "baseSha256": "6276100b88a569c1ed743dc35d03b5301220c37c658efd61ff144d73e4c64732",
+  "candidataSha256": "063cedad8b248ee703cb8a2200ba0ffe05aa45b264121e320eed59bbe010fe97",
+  "caracteresBaseJS": 9681,
+  "caracteresR2JS": 9849,
+  "topeCaracteres": 9864,
+  "reglasModificadas": [
+    4,
+    3
+  ],
+  "ordenConservado": true,
+  "modelo": "gemini-3.5-flash-lite",
+  "nuevasLlamadasAutorizadas": 0,
+  "conteosRealesR2": 0,
+  "generacionesR2": 0,
+  "costoEntradaR2": "NO VERIFICADO",
+  "presupuestoAdicional": 0,
+  "oraculoR1SinCambios": true,
+  "expedientes": [
+    {
+      "posicion": 1,
+      "hashResultado": "43cc2ba2b3579b345e87fe67ac111d242983c59277a83a44e95b2ae6f191501b",
+      "zipSha256": "8bc8a3d3d8b64dba99aedc7925e40ceb9d163c32cdc99835a4e6c3fc8b421b61",
+      "artifact": 15392200994,
+      "run": 46446199158,
+      "decision": "aprobada_sin_alertas"
+    },
+    {
+      "posicion": 2,
+      "hashResultado": "1a55255ab21305061627f987cc069ea9a265f9ec9429120fc9111deb1d70ab5c",
+      "zipSha256": "32bf4e224e760e2ccea282cd35b67e85812a88f582eaa51a0481790c1198e708",
+      "artifact": 15391849289,
+      "run": 46447886424,
+      "decision": "aprobada_sin_alertas"
+    },
+    {
+      "posicion": 3,
+      "hashResultado": "e3365b21240c5256314a1cd12b954537fca50c1f3f7b6f40c940eaebdc7e715a",
+      "zipSha256": "a9a214064758cdd466f1199d91facb693625c07ac9ee73167f29f8d138884a7c",
+      "artifact": 15393526130,
+      "run": 46448491819,
+      "decision": "detenida_error_semantico_confirmado"
+    },
+    {
+      "posicion": 4,
+      "hashResultado": "90906ab01b2a8d2089dce9f4207d5e3658369fb2ffb21a5a12b87e89f6b73328",
+      "zipSha256": "504e3eb51a71c33ca4d5d732e5af2322410223b7411390df3e37f6658404f0d4",
+      "artifact": 15394182405,
+      "run": 46451466923,
+      "decision": "comparador_excepcional_fiel_sin_continuidad"
+    }
+  ]
+}
