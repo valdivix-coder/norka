@@ -1,0 +1,72 @@
+name: R1-A1 generativo offline y recuperación
+on:
+  pull_request:
+    paths: ['evals/referentes-r1/**','evals/vitest.generativo-r1-a1*.mts','docs/inteligencia/referentes-r1/preparacion-a1/**','.github/workflows/generativo-r1-a1*.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run arnes
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - run: python3 evals/referentes-r1/verificar-conteo-real.py
+      - run: npx vitest run --config evals/vitest.referentes-r1-a1.mts
+      - run: npx vitest run --config evals/vitest.conteo-r1-a1.mts
+      - run: npx vitest run --config evals/vitest.generativo-r1-a1.mts
+      - run: npx vitest run --config evals/vitest.excepcion-g01.mts
+  recuperar:
+    if: github.event.pull_request.head.ref == 'diagnostico-r1-a1-real'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - name: Localizar ejecución push de solo lectura
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 30); do
+            gh api --paginate "repos/$GH_REPO/actions/runs?head_sha=$HEAD_SHA&per_page=100" --jq '.workflow_runs[] | {id,name,path,event,head_sha,status,conclusion,run_attempt,html_url}' > /tmp/runs.jsonl
+            jq -s '[.[] | select(.event == "push" and ((.path | startswith(".github/workflows/generativo-r1-a1-autorizado.yml")) or (.path | startswith(".github/workflows/generativo-r1-a1-excepcion.yml"))))]' /tmp/runs.jsonl > /tmp/live.json
+            echo "R1_A1_REAL_RUNS $(jq -c . /tmp/live.json)"
+            if [ "$(jq length /tmp/live.json)" -gt 0 ]; then
+              for id in $(jq -r '.[].id' /tmp/live.json); do
+                gh api "repos/$GH_REPO/actions/runs/$id/jobs?per_page=100" --jq '{jobs:[.jobs[] | {id,name,status,conclusion}]}'
+                gh api "repos/$GH_REPO/actions/runs/$id/artifacts?per_page=100" --jq '{artifacts:[.artifacts[] | {id,name,expired,digest,size_in_bytes}]}'
+              done
+              break
+            fi
+            # Preparation PR has no activation; don't poll indefinitely.
+            if ! gh api "repos/$GH_REPO/commits/$HEAD_SHA" --jq '.files[].filename' | grep -Eq '^evals/referentes-r1/(activaciones-generativas/|excepcion-g01/004-recuperacion.json)'; then break; fi
+            sleep 5
+          done
+
+  archivar-evidencia:
+    if: github.event.pull_request.head.ref == 'diagnostico-r1-a1-real'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verificar y recuperar expediente de posición 004
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/15394182405/zip" > /tmp/pos004.zip
+          echo "504e3eb51a71c33ca4d5d732e5af2322410223b7411390df3e37f6658404f0d4  /tmp/pos004.zip" | sha256sum -c -
+          echo "R1_ZIP_BASE64 $(base64 -w0 /tmp/pos004.zip)"
+          unzip -p /tmp/pos004.zip resultado.json > /tmp/pos004.json
+          echo "R1_RESULTADO_SHA $(sha256sum /tmp/pos004.json | cut -d' ' -f1)"
+          echo "R1_RESULTADO_BASE64 $(base64 -w0 /tmp/pos004.json)"

@@ -1,0 +1,11 @@
+{
+  "run": 46450841741,
+  "job": 141960632574,
+  "activacion": "a125299a28f90e28273054bb887320a24b4ba68a",
+  "pasoGenerativo": "skipped",
+  "pasoOffline": "failure",
+  "error": "ENOENT /tmp/medicion-compacta/count-tokens-compacta.json",
+  "solicitudes": 0,
+  "artefactos": 0,
+  "decision": "Restaurar archivo histórico antes del preflight; no relanzar la activación anterior. Una sola activación de recuperación para 004, sin ampliar autorización."
+}

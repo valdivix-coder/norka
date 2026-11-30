@@ -1,0 +1,5 @@
+# Diagnóstico real R1-A1 · preparación
+
+Autorización específica del propietario: 50 posiciones, hasta 100 intentos, un solo reintento técnico por posición ante 503 o timeout. Free Tier permanente, 0 presupuesto adicional. Se reutilizan 100 mediciones reales y F14 estructural, verificadas en 46444710758. No hay countTokens nuevo.
+
+Ejecución por posición: se reserva intento antes de llamar, se conserva respuesta HTTP y huellas, metadatos y latencia; campos desconocidos null. El ejecutor siempre se detiene después de una respuesta válida para revisión semántica completa, o antes ante alerta o fallo. Se exige registro de revisión por campo y comprobación del expediente precedente para avanzar sin alertas. Una alerta semántica nueva no se levanta automáticamente ni con este mecanismo. Sin modificación del oráculo ni de los cuerpos. F14 separado. Ritmo conservador máximo 4/min (15,1 s entre intentos); no se afirma saldo actual de cuota. Si hay señal de cuota/facturación/acceso, detener. No iniciar examen oficial ni producción. CI pendiente; no publicar activación hasta su aprobación.

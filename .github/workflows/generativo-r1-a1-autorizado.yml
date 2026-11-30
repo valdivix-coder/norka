@@ -1,0 +1,37 @@
+name: R1-A1 generativo real por posición
+on:
+  push:
+    branches: [diagnostico-r1-a1-real]
+    paths: ['evals/referentes-r1/activaciones-generativas/*.json']
+permissions:
+  contents: read
+concurrency:
+  group: norka-evaluacion-sintetica
+  cancel-in-progress: false
+jobs:
+  posicion:
+    if: github.ref == 'refs/heads/diagnostico-r1-a1-real' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - run: python3 evals/referentes-r1/verificar-conteo-real.py
+      - run: npx vitest run --config evals/vitest.generativo-r1-a1.mts
+      - run: npx vitest run --config evals/vitest.generativo-r1-a1-autorizado.mts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r1-a1-generativo-posicion
+          path: /tmp/r1-a1-generativo/
+          if-no-files-found: warn
+          retention-days: 30

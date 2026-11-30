@@ -1,0 +1,26 @@
+{
+  "posicion": 3,
+  "hashResultado": "e3365b21240c5256314a1cd12b954537fca50c1f3f7b6f40c940eaebdc7e715a",
+  "decision": "detenida_error_semantico_confirmado",
+  "revisor": "Modelo ejecutor; adjudicación informada no ciega",
+  "campos": {
+    "accion_titulo_objeto_condicion_cantidad": "Conserva comprar una batería para la cámara, pero omite de la biblioteca, que identifica la cámara y su propietario. Clasificación humana: pierde_referente/contexto identificador; no sustitución ni invención. Título no anclado en oráculo permanece requiere_adjudicacion en evaluación automática; no modificarlo.",
+    "identidad_rol": "persona_a_cargo null correcto; persona_base referida incorrecta frente a ninguna: la institución externa no es beneficiario representable en catálogo.",
+    "tipo": "tarea coherente con compra pendiente.",
+    "ambito": "Compras es categoría disponible y apropiada.",
+    "confianza": "baja coherente con vínculo externo; no repara omisión.",
+    "destinatario": "null correcto, no propuesta ni ejecutor.",
+    "tiempo_alcance_fecha_hora_recurrencia": "sin datos temporales, null, tiempo vacío y alcance ninguno.",
+    "descartes_motivo_nota": "vacío y null coherentes.",
+    "privacidad": "contexto sintético, sin nombres añadidos ni datos ajenos observados.",
+    "normalizada_aplicable_preseleccion": "La omisión se conserva en capas normalizada y aplicable; p null, a7 Compras, por_revisar true, preseleccion vacía, sin efectos."
+  },
+  "evidencia": {
+    "run": 46448491819,
+    "job": 141952224676,
+    "artifact": 15393526130,
+    "zipSha256": "a9a214064758cdd466f1199d91facb693625c07ac9ee73167f29f8d138884a7c",
+    "revision": "a53664a22d973eb7bbee017bd8b66a08d653cc28"
+  },
+  "alcance": "No autoriza continuidad; preservar parada y resultados, no repetir posición 003."
+}

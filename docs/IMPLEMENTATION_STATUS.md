@@ -1,5 +1,33 @@
 # Estado de la implementación
 
+## 30-nov-2026 · R1-A1 cerrado con cuatro respuestas reales
+
+Excepción 004 completada, 4/50 válidas, 2/25 pares, 46 pendientes no autorizadas, 0 reintentos. Estructural 2/2 vs R1 1/2 conjunción; conserva fallo 003. 12502 tokens totales, $0 adicionales. [Cierre](inteligencia/referentes-r1/preparacion-a1/generativo-real/CIERRE-CUATRO-RESPUESTAS.md), originales archivados. Primer disparo 004 falló antes de transporte, cero solicitudes; recuperación exitosa 46451466923. No 005, no examen oficial, no fusión. Preparar R2 offline desde estructural, 4/30, 15%, fase 3 0/11. Reversión: abandonar R2, conservar evidencias.
+
+---
+
+
+## 30-nov-2026 · excepción G01 autorizada: únicamente posición 004
+
+Checkpoint 874f09a: preserva 001–003, error 003, oráculo y conteos. Ejecutable separado para RR01B estructural, 1 posición y hasta 2 intentos exclusivamente 503/timeout según autorización previa; no se levanta puerta original. 005 prohibida, sin examen oficial, sin facturación. CI pendiente; no se activa hasta aprobarla. Avance 15%, 4/30. Reversión: abandonar excepción, preservar originales.
+
+---
+
+
+## 30-nov-2026 · R1-A1 diagnóstico real detenido en posición 003
+
+3/50 válidas, 3 intentos, 0 reintentos, 1/25 pares completos, 47 pendientes; R1 RR01B omite biblioteca y persona_base incorrecta, null correcto. Parada semántica deliberada, no fallo de transporte. Primera pareja RR01A empate fiel. 2/3 conjunción focal observada, no precisión poblacional. 9395 tokens totales, 0 gasto adicional. Originales, revisiones y [informe](https://github.com/valdivix-coder/norka/blob/diagnostico-r1-a1-real/docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/INFORME-PARCIAL.md) preservados. No activar 004 ni repetir; decisión específica sobre comparador o nueva candidata. 4/30, 15%, F3 0/11. Sin fusión ni examen oficial.
+
+---
+
+
+## 30-nov-2026 · R1-A1 diagnóstico real autorizado, preparación del transporte
+
+Rama `diagnostico-r1-a1-real` desde 82b085c. Autorización expresa de 50 posiciones/100 intentos, un reintento 503/timeout por posición, Free Tier permanente. Conteos 100/100 y puerta +9,52% verificados; no repetir. Nuevo ejecutor por posición, registro atómico y guardas de continuidad: revisión integral explícita de cada respuesta, sin alertas no resueltas; ningún avance automático. Activación real ausente hasta CI verde. 0 generaciones R1-A1; 4/30, 15%, fase 3 0/11. Sin examen oficial ni fusión. Reversión: abandonar rama, preservar evidencias.
+
+---
+
+
 ## 30-nov-2026 · R1-A1 conteo real completo — puerta de costo aprobada
 
 Run [46441310613](https://github.com/valdivix-coder/norka/actions/runs/46441310613), commit de activación 7b9454d. 100/100 countTokens HTTP 200; 100 huellas únicas, 0 reintentos, 0 generaciones, sin parada. 52 históricos R1 159175 vs V6 145334 (+9,52358%, tope +10%, margen 692 tokens). 24 focales estructural 72372 vs R1 73356 (+984, +1,36%, 41 por captura); F14 estructural 3018 reutilizado, R1 3059 real. Máximo observado 3073. ZIP original y JSON preservados, SHA256 verificados. Recuperación de run push mediante job GitHub solo lectura (conector habitual filtra pull_request); no repetir conteos. 621 comprobaciones offline (611+10), 4/4 CI del conteo original. 4/30 hitos, 15%, fase 3 0/11. Política gratuita permanente y presupuesto adicional cero. Siguiente: preparar/validar transporte generativo, mantener paradas y revisión por posición; generación real requiere autorización específica. Sin fusión ni producción.

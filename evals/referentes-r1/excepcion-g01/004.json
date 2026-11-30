@@ -1,0 +1,10 @@
+{
+  "permiso": "RR01B-estructural-004-unicamente",
+  "parent": "f8539fd3d86b854e74a02a6cca8892f03fde32a8",
+  "hashPlan": "6926413a77e896f4be96ec23517593bd187a4e3663bd5186ecf3cbc64e5a392f",
+  "posicion": 4,
+  "sha256": "a84aa529ad3a4fe825978953954f24e3dcaf1b85fc3988747e96d38be3f54556",
+  "maxNuevosIntentos": 2,
+  "maxPosicion": 4,
+  "presupuestoAdicional": 0
+}
