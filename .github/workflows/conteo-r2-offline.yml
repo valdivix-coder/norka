@@ -22,3 +22,5 @@ jobs:
       - run: npx vitest run --config evals/conteo-r2/vitest.offline.mts
       - run: npx tsc --noEmit -p tsconfig.json
       - run: npx eslint evals/conteo-r2
+      - if: hashFiles('docs/inteligencia/referentes-r2/diagnostico-real/e3/RESULTADOS-CONTEO-R2.json') != ''
+        run: python3 evals/conteo-r2/verificar-e3.py

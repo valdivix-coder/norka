@@ -1,5 +1,9 @@
 # Fase 2 — Captura
 
+## 30-nov-2026 · E3 R2 — puerta de coste aprobada
+
+Rama `diagnostico-r2-real`; CI [offline 46476751040](https://github.com/valdivix-coder/norka/actions/runs/46476751040) 7/7, tsc/lint y reproducción histórica aprobados; activación única `9a06b4b`, [CI real 46477011786](https://github.com/valdivix-coder/norka/actions/runs/46477011786) success. 52/52 HTTP 200, V6 145334 vs R2-B 159331 (+9,63%), límite 159867, margen 536; estimación 159237, desviación +0,059%; sin consulta auditor. Cero generación, cero reintentos, sin reserva. Original ZIP 15404858815 descargado, digest y Git blob verificados; transcripción cotejada con plan v3. [Informe E3](https://github.com/valdivix-coder/norka/blob/diagnostico-r2-real/docs/inteligencia/referentes-r2/diagnostico-real/e3/INFORME-E3.md). Free Tier confirmado por propietaria, clave coincidente sin exposición; presupuesto adicional cero. NO VERIFICADO: cargo en panel, saldo de inferencia, precisión y latencia generativa. E4 no iniciado; condicionado a «continúa» y CI de transporte inyectado aprobada; E5 no autorizado. Avance 4/30, 15% ponderado; fase 3 0/11. Reversión: conservar evidencia y activación consumida, volver a E1 sin repetir conteos. No main.
+
 ## 30-nov-2026 · E1 R2 — adjudicación offline
 
 [Adjudicación congelada](https://github.com/valdivix-coder/norka/commit/1f7e8cb17c97c05dd36558d06230ecec4170757c): 40 capturas (36 ratificadas, 2 corregidas, 2 ambiguas), 12 pares y 21 anclas condicionales; sin inversiones. Integración versionada y manifiesto E1; CI del commit de integración requerida antes de E3. No se toca R2-B, seguridad, históricos, puertas ni reserva. Cero proveedor. E3 condicionado a confirmación Free Tier y mensaje «continúa»; E4 a coste/CI; E5 no autorizado. NO VERIFICADO: cuota, tokens, latencia y desempeño. Reversión: 44a0916, preservando adjudicación. Sin cambio de avance formal.
