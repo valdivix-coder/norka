@@ -9,8 +9,8 @@
  },
  "archivos": {
   ".github/workflows/referentes-r2-offline.yml": {
-   "sha256": "109c09f000b27e7b49658ebf860c5c3b441de2e21f5c3835d7769de9367f0cd4",
-   "justificacion": "Ejecutar E0.1 intacta en su estado sellado y E1 sobre HEAD"
+   "sha256": "9344bd57d5f225a4b583ba39b952435690c7666ea9226db16af5747d953c0b0e",
+   "justificacion": "Ejecutar E0.1 intacta en su estado sellado; E1 en HEAD después de reproducir archivos históricos de coste en el mismo proceso de CI (corrige ENOENT sin alterar pruebas)."
   },
   "docs/AHORA.md": {
    "sha256": "58be0683e6f20c19f8f86d5deadd3c00613abd4e4893db503a5fb00fd53648ef",

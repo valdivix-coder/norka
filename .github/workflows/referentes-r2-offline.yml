@@ -22,6 +22,9 @@ jobs:
       - run: npm ci
       - run: npm run arnes
       - run: python3 evals/auditoria-v784-generativa/reproducir.py
+      - name: Adjudicación E1 sobre el estado actual (con archivos históricos reproducidos)
+        if: github.ref_name == 'revision-r2' || github.head_ref == 'revision-r2'
+        run: npx vitest run --config evals/referentes-r2/vitest.e1.mts --reporter=verbose
       - run: npx vitest run --config evals/vitest.v784-estructural-preparacion.mts
       - run: npx vitest run --config evals/vitest.v784-diagnostico.mts
       - run: npx vitest run --config evals/vitest.v784-transporte-diagnostico.mts
@@ -63,5 +66,3 @@ jobs:
           cd /tmp/norka-e01
           python3 evals/referentes-r2/verificar-e01.py
           npx vitest run --config evals/referentes-r2/vitest.e01.mts --reporter=verbose
-      - name: Adjudicación E1 sobre el estado actual
-        run: npx vitest run --config evals/referentes-r2/vitest.e1.mts --reporter=verbose
