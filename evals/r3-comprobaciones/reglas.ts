@@ -110,7 +110,7 @@ export function simularR3(raw0:SalidaInternaV71,c:Contexto,activar=true){
  if(fusion)derivada.elementos=[{...derivada.elementos[0],titulo:fusion.titulo,persona_a_cargo:null,persona_base:"ninguna",confianza:"baja"}];
  const r=fusion?validarV784Focal(structuredClone(derivada),c):base;
  if(fusion){r.publica.elementos[0].persona_a_cargo=null;r.publica.elementos[0].confianza="baja";r.publica.elementos[0].titulo=fusion.titulo;}
- const perdidas=activar?r.publica.elementos.flatMap((e,i)=>comprobarArgumentos(c.texto,{...derivada.elementos[i],...e,persona_base:derivada.elementos[i].persona_base}).map(a=>({indice:i,...a}))):[];
+ const perdidas=activar?r.publica.elementos.flatMap((e,i)=>comprobarArgumentos(c.texto,{...derivada.elementos[i],tipo:e.tipo,titulo:e.titulo,persona_a_cargo:e.persona_a_cargo}).map(a=>({indice:i,...a}))):[];
  for(const i of new Set(perdidas.map(x=>x.indice)))r.publica.elementos[i].confianza="baja";
  const normalizada=contratoInterpretacion.parse(r.publica);
  const ids=(xs:readonly string[],p:string)=>xs.map((nombre,i)=>({nombre,id:p+i}));
