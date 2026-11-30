@@ -1,0 +1,9 @@
+{
+ "estado": "no_adjudicado",
+ "overlayHistorico": "docs/inteligencia/referentes-r2/preparacion-ejecutor/OVERLAY-R2-PROPUESTO.json",
+ "overlayAdjudicado": "docs/inteligencia/referentes-r2/preparacion-ejecutor/OVERLAY-R2-ADJUDICADO-v2.json",
+ "controlesHistoricos": "docs/inteligencia/referentes-r2/auditoria/CONTROLES-METAMORFICOS-R2.json",
+ "controlesVersionados": "docs/inteligencia/referentes-r2/auditoria/CONTROLES-METAMORFICOS-R2-v2.json",
+ "verificadorHistorico": "evals/referentes-r2/verificar-auditoria.py",
+ "verificadorVersionado": "evals/referentes-r2/verificar-e01.py"
+}
