@@ -1,0 +1,13 @@
+{
+  "activa": false,
+  "frase": "Autorizo R3-D2-160",
+  "generaciones": 160,
+  "maxSolicitudes": 160,
+  "reintentos": 0,
+  "freeTier": false,
+  "presupuestoAdicional": 0,
+  "commitCongelacion": null,
+  "planSha256": null,
+  "selloD2": null,
+  "nota": "No autorización real. No ejecutar sin C1–C6, custodia y permiso literal de propietaria."
+}

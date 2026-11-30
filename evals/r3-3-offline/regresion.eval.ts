@@ -9,6 +9,7 @@ import {contextoE4} from "../generativo-r2/capas";
 import {contratoInternoV71} from "../../src/core/contracts/interpretacion-interna-v7-1";
 import {comprobarR33} from "./compuertas";
 import {capasR33,aplicarR33} from "./capas";
+import {cargarR1} from "../referentes-r1/preparar";
 const root="docs/inteligencia/referentes-r2/diagnostico-real/e4/",read=(p:string)=>JSON.parse(readFileSync(p,"utf8"));
 const p=prepararPaquete(),slots=prepararE4();
 const original=consolidar(read(root+"adjudicacion-v3/VOTOS-E4.3-JUEZ_A.json") as Entrega,read(root+"adjudicacion-v3/VOTOS-E4.3-JUEZ_B.json") as Entrega,p);
@@ -58,6 +59,6 @@ test("histórico 65: comparador focal actual, cero nuevas selecciones, fusiones 
   return {id,registros:r.registros,fusiones:r.fusiones,revisiones:r.revisiones,preAntes:b.preseleccion,preDespues:post.seleccionOriginal,retiradas:b.preseleccion.filter(i=>!post.seleccionOriginal.includes(i))};
  }
  for(const run of ["45922944781","45923853986","45928250323"]){const j=read("src/laboratorio/fixtures/replay-"+run+".json");for(const c of j.casos)for(const [v,b] of Object.entries(c.brazos) as [string,{estado:string;brutaInterna:unknown}][]){if(!v.startsWith("7.")||b.estado!=="valida")continue;filas.push(evaluar(run+"#"+c.id,c.texto,j.contexto,contratoInternoV71.parse(b.brutaInterna)));}}
- for(const i of [1,2,3,4]){const f=read("docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/posiciones/"+String(i).padStart(3,"0")+".json"),c=f.inspeccion.capas.revision.contexto;const nombre=(x:{nombre:string})=>x.nombre;const ctx={personas_a_cargo:c.personas.map(nombre),integrantes:c.integrantes.map(nombre),autor:c.integrantes.find((x:{id:string})=>x.id===c.autorId).nombre,ambitos:c.ambitos.map(nombre),fecha:"2027-02-24T10:00:00-03:00",zona_horaria:"America/Santiago"};filas.push(evaluar("R1-"+i,c.texto,ctx,contratoInternoV71.parse(f.bruta)));}
- expect(filas.length).toBe(65);writeFileSync(out+"/REGRESION-HISTORICA-R33.json",JSON.stringify(filas,null,2)+"\n");console.log("R33_HISTORICO",JSON.stringify({total:filas.length,revisiones:filas.filter(x=>x.revisiones.length).length,fusiones:filas.filter(x=>x.fusiones.length).length,nuevas:0,retiradas:filas.reduce((n,x)=>n+x.retiradas.length,0),comparador:"focal actual; fecha R1 provisional; no oráculo integral de selección histórico"}));
+ for(const i of [1,2,3,4]){const f=read("docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/posiciones/"+String(i).padStart(3,"0")+".json"),c=f.inspeccion.capas.revision.contexto;const nombre=(x:{nombre:string})=>x.nombre;const ctx={personas_a_cargo:c.personas.map(nombre),integrantes:c.integrantes.map(nombre),autor:c.integrantes.find((x:{id:string})=>x.id===c.autorId).nombre,ambitos:c.ambitos.map(nombre),fecha:cargarR1().contexto.fecha,zona_horaria:cargarR1().contexto.zona_horaria};filas.push(evaluar("R1-"+i,c.texto,ctx,contratoInternoV71.parse(f.bruta)));}
+ expect(filas.length).toBe(65);writeFileSync(out+"/REGRESION-HISTORICA-R33.json",JSON.stringify(filas,null,2)+"\n");console.log("R33_HISTORICO",JSON.stringify({total:filas.length,revisiones:filas.filter(x=>x.revisiones.length).length,fusiones:filas.filter(x=>x.fusiones.length).length,nuevas:0,retiradas:filas.reduce((n,x)=>n+x.retiradas.length,0),comparador:"focal actual; fecha R1 del corpus sellado; no oráculo integral de selección histórico"}));
 });
