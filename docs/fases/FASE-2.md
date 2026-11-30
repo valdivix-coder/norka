@@ -365,3 +365,13 @@ Replay original reproducido; 573/573 comprobaciones offline (572 previas + 1 rep
 Siguiente decisión expresa: propuesta AG01A-CONT-01 para continuar únicamente como diagnóstico, conservar AG01A como error y mantener paradas nuevas. Aún no aplicada ni hay ejecutor de reanudación activado. Antes de transporte debe prepararse/validarse checkpoint, contador acumulado y cuota reciente; no repetir AG01A/conteos ni ejecutar F14 fuera de orden. D56/D57 pendientes, sin B completa, examen, fusión, activación o producción. Reversión: abandonar rama o revertir solo adiciones/anotaciones.
 
 ---
+
+## 29-nov-2026 (Chile) · continuidad AG01A autorizada y preparada
+
+El propietario aprobó AG01A-CONT-01 y pidió avanzar hacia datos generativos reales y meta de 35%. Rama `continuacion-ag01a-v784`, base `adf298b`. [Informe y ruta al 35%](../inteligencia/continuacion-ag01a/INFORME.md), [congelación](../inteligencia/continuacion-ag01a/CONGELACION.json). Nuevo ejecutor con checkpoint/ZIP y conteo exactos, solo 48 posiciones pendientes; AG01A y sus errores íntegros, 0 countTokens nuevos, 2 previos + hasta 96 nuevos = 98 acumulados bajo techo 100. Una alerta nueva detiene; no propagar excepción AG01A. Cuota se valida al inicio y por intento.
+
+584/584 comprobaciones offline, arnés 404/404, TypeScript/linter aprobados; simulaciones etiquetadas, no inferencia. Workflow offline preparado y activación real de uso único solo por manifiesto sellado con cuota vigente. Cuota actual NO VERIFICADA: Google AI Studio solicita verificación de acceso. No hay llamadas nuevas ni manifiesto activo. Autorización vigente: si la cuota queda acreditada y los controles pasan, ejecutar sin pedir otra aprobación. No repetir AG01A/conteos. Diagnóstico 2/50, conteo 50/50. Respuestas reales del proveedor sobre capturas sintéticas; no datos familiares reales.
+
+Avance formal 4/30 y 15% ponderado, fase 3 0/11. Ruta 35% exige completar L1 y L2 (10/30 hitos): resistencia, oficial, ciego, decisión, E2E y piloto/puerta. Preparación actual no se adjudica esos hitos. Examen oficial/B completa, fusión y producción no autorizados por esta continuidad; D56/D57 pendientes. Reversión: abandonar rama o revertir solo nuevas herramientas/notas.
+
+---

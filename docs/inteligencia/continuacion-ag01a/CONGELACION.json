@@ -1,0 +1,33 @@
+{
+  "base": "adf298b463a71b7e6345e0b759c66f09fca780eb",
+  "archivos": {
+    "evals/v784-estructural/continuacion-ag01a.ts": "0d3a4da5e97312afabbf39bce1e92231792324373efb22f96b9adf52f057e9bf",
+    "evals/v784-estructural/continuacion-ag01a.eval.ts": "42805baf0bf14673f8c57c5c9fc59f9a322b1bb55f666277407924a0f21eb154",
+    "evals/v784-estructural/ejecutar-continuacion-ag01a.eval.ts": "d4f77b1664efcc6c76f8529d2834f2bb0d46a93bb4ebb5dfe391d887b75e2d31",
+    "evals/vitest.continuacion-ag01a.mts": "1a41079868dfe25c550c1ae10c5e634ddb32def9a44e26749423f41b176eb1da",
+    "evals/vitest.continuacion-ag01a-real.mts": "3be7b097bbf73c4d049a0bcdae3807038f8a4eebd61bb90bff6c2be1701bc5c3",
+    ".github/workflows/continuacion-ag01a-offline.yml": "f1819350eb8a96bc0dcd3b2d540614e8f03eb99226be572317f7722083089ec4",
+    ".github/workflows/continuacion-ag01a-real.yml": "edcac44594d9f503d8500397e56ac8fe919e69b2690d0663c6bbab2eb678cfbd",
+    "evals/v784-estructural/diagnostico.ts": "0fee54c58442bc23e1c33327e29088f00e77fe6673f8f9267656e3fde975dbdd",
+    "evals/v784-estructural/roles.ts": "7b59208ba5f08b78873317e19564db95b477b3224abd931fdb94a2a6fe38dfc0",
+    "evals/v784-estructural/preparar.ts": "bc329cb16004e26ea8d892138fa7845a27b6b430b1a14e622a861539ac0854d4",
+    "evals/v784-estructural/transporte-diagnostico.ts": "8bf9ef65e3e993cefd69203a75f8f338f5596aea7b55bed8be66b0254440ea7f",
+    "docs/inteligencia/auditoria-v784-generativa/CONGELACION-ENTREGA.json": "0e893a710663d7efc15649aa6c9be23c8716d950a4d9041745e789ba3a83ef03",
+    "docs/inteligencia/auditoria-v784-generativa/CONTRASTES-INDEPENDIENTES.json": "9dfd7c489cebf165f821ab9dbabff34ce0e9dd2e2c7308ecaaf7d79aac8a5f4a",
+    "docs/inteligencia/auditoria-v784-generativa/ETIQUETAS-CONTRASTES.json": "278f16645da9d2fd6997f276ae3296e4577e77a43bd59925d17fc52b815075bc",
+    "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt": "6276100b88a569c1ed743dc35d03b5301220c37c658efd61ff144d73e4c64732",
+    "docs/inteligencia/auditoria-v784-generativa/BASE-COMPACTA-9777.txt": "f81a8dcc8b9dc79ac496c05eefa8ae857b32dca2252097a72a65d82610946a31",
+    "docs/inteligencia/auditoria-v784-generativa/evidencias/cuerpos-futuros.json": "b9c191777a847ee8dea83f5cf9751182e2104f34330648378413fce4ae6e4c90",
+    "docs/inteligencia/adjudicacion-ag01a/EVIDENCIA.json": "a44f86350e6d680cb2b9f6dfdd8387c71411371a11155b6251ef9de485b828d5",
+    "docs/inteligencia/adjudicacion-ag01a/originales/15336114367.zip": "8160e8191fa2856a20c60e7a0100b57d9d1f710d365d2d753306fe57dcbd098f"
+  },
+  "autorizacion": "AG01A-CONT-01",
+  "countTokensNuevos": 0,
+  "posicionesPendientes": 48,
+  "intentosPrevios": 2,
+  "maxIntentosNuevosAlcanzable": 96,
+  "maxAcumuladoAlcanzable": 98,
+  "limiteAutorizadoAcumulado": 100,
+  "produccion": false,
+  "examenOficial": false
+}
