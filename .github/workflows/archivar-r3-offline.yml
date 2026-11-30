@@ -1,0 +1,39 @@
+name: R3 custodiar evidencia offline
+on:
+  push:
+    branches: [r3-comprobaciones-offline]
+    paths: ['.github/workflows/archivar-r3-offline.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archivar:
+    if: github.ref == 'refs/heads/r3-comprobaciones-offline' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Custodiar ZIP exactos y verificar congelación
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git hash-object evals/r3-comprobaciones/reglas.ts)" = f1b1b73360100358cb603310cc806b232de278a3
+          dest="docs/inteligencia/referentes-r2/diagnostico-real/e4/r3/originales"
+          mkdir -p "$dest"
+          test ! -e "$dest/15423506400.zip"
+          test ! -e "$dest/15423566481.zip"
+          gh api repos/valdivix-coder/norka/actions/artifacts/15423506400/zip > "$dest/15423506400.zip"
+          gh api repos/valdivix-coder/norka/actions/artifacts/15423566481/zip > "$dest/15423566481.zip"
+          echo "0e77c553cb162c3fa13b2f0415cb87a43f919813eb582f2a60cd6fe198be9efc  $dest/15423506400.zip" | sha256sum -c -
+          echo "08049543cdc7041c1a216cb13da45976016fa7c409b7cce753d05bede4b49bb4  $dest/15423566481.zip" | sha256sum -c -
+          unzip -p "$dest/15423506400.zip" CALIBRACION.json | sha256sum | grep '^cdae06dde330e1584409ec0a3b7438d1fbd912f9ba45c554858016f7421ee419 '
+          unzip -p "$dest/15423566481.zip" FACTORIAL-R3.json | sha256sum | grep '^99dbb29ea88a4c151cbdb108c3e9d3dd7ea473ef273256c542bd884cb9f6078c '
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$dest/15423506400.zip" "$dest/15423566481.zip"
+          git commit -m "E4.4: custodiar calibración y factorial originales R3"
+          git push origin HEAD:refs/heads/r3-comprobaciones-offline
