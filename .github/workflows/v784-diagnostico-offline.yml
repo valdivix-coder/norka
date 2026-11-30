@@ -2,7 +2,7 @@ name: V784 diagnóstico pareado · offline sin proveedor
 on:
   push:
     branches: [ia-v784-diagnostico-pareado]
-    paths: ['evals/v784-estructural/diagnostico*','evals/vitest.v784-diagnostico.mts','.github/workflows/v784-diagnostico-offline.yml']
+    paths: ['evals/v784-estructural/diagnostico*','evals/v784-estructural/transporte-diagnostico*','evals/vitest.v784-diagnostico.mts','evals/vitest.v784-transporte-diagnostico.mts','.github/workflows/v784-diagnostico-offline.yml']
 permissions:
   contents: read
 jobs:
@@ -19,6 +19,7 @@ jobs:
       - run: python3 evals/auditoria-v784-generativa/reproducir.py
       - run: npx vitest run --config evals/vitest.v784-estructural-preparacion.mts
       - run: npx vitest run --config evals/vitest.v784-diagnostico.mts
+      - run: npx vitest run --config evals/vitest.v784-transporte-diagnostico.mts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
