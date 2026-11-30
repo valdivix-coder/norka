@@ -51,3 +51,21 @@ jobs:
             if ! gh api "repos/$GH_REPO/commits/$HEAD_SHA" --jq '.files[].filename' | grep -q '^evals/referentes-r1/activaciones-generativas/'; then break; fi
             sleep 5
           done
+
+  archivar-evidencia:
+    if: github.event.pull_request.head.ref == 'diagnostico-r1-a1-real'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Verificar y recuperar expediente de posición 001
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/actions/artifacts/15392200994/zip" > /tmp/pos001.zip
+          echo "8bc8a3d3d8b64dba99aedc7925e40ceb9d163c32cdc99835a4e6c3fc8b421b61  /tmp/pos001.zip" | sha256sum -c -
+          echo "R1_ZIP_BASE64 $(base64 -w0 /tmp/pos001.zip)"
+          unzip -p /tmp/pos001.zip resultado.json > /tmp/pos001.json
+          echo "R1_RESULTADO_SHA $(sha256sum /tmp/pos001.json | cut -d' ' -f1)"
+          echo "R1_RESULTADO_BASE64 $(base64 -w0 /tmp/pos001.json)"
