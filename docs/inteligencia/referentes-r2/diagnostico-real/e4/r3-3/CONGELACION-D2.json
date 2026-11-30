@@ -1,0 +1,77 @@
+{
+  "version": "R3.3-D2-congelacion-offline",
+  "codigoCommit": "a5c86be101155832106069b40defdbb78ea0985e",
+  "CI": {
+    "regresion": 46527829726,
+    "arnes": 46527829760,
+    "sinteticasPreE4": 46526588874
+  },
+  "regresion": {
+    "originales": 130,
+    "historicas": 65,
+    "artefacto": 15430786325,
+    "sha256Zip": "8394389e03ee6e9b099e7762e89225a866cfeda46d48f14835ee5575ca47ee4d",
+    "shaE4": "922ada39865dc985396cc374bd4e87b2709bca1b5c0c304b4e9c60c25a7d3686",
+    "shaHistorica": "0f11535b1b4c7db306e813df1a7aa74f7c551341b618ea3c7218a35ff7701d22",
+    "shaV2": "c8374170f4949f9c440128369b8ef9f917dff749e168d53135b56f02fc64f5d3"
+  },
+  "blobs": {
+    ".github/workflows/r33-regresion.yml": "52876cc55ba976feb309c700d542fd7291025cec",
+    ".github/workflows/r33-sinteticas.yml": "684948b46bf0cec7d5f5860e3faada3181871e6b",
+    "docs/inteligencia/auditoria-v784-generativa/CANDIDATA-PROMPT.txt": "10e517bc0f9716890be2d216f0f36b91c9b345ea",
+    "docs/inteligencia/referentes-r2/CANDIDATA-R2-RECOMENDADA.txt": "1ba44496c494c851f0a2982656367993fbedd6f0",
+    "docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-2/ESPECIFICACION-D2.md": "7628b8ec219bbad273891890fd2dd0f853329d26",
+    "docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/AUTORIZACION-D2-INACTIVA.json": "6ddecc0d64ae9baee09ac46306d09aa502d065ec",
+    "docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/PRERREGISTRO-D2.md": "e07372a83235b5f416825316610f39687bd4a79a",
+    "docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/RUBRICA-D2-V2.md": "53adbc0318027e973eab14fe94aff89a2582f56b",
+    "evals/auditoria-v784-generativa/constructor.ts": "9c62c8a340161ccbfe28493e5fdf1fe03e1f9839",
+    "evals/r3-2-offline/consolidador-v2.ts": "7e44b01d69b711bb60c3464cad23031b5c28e1e7",
+    "evals/r3-3-offline/capas.ts": "6ba1e227b4499aedbd00466f9212a8076a9765fb",
+    "evals/r3-3-offline/compuertas.ts": "1d1a7c0c95df326e22a9dc843478062f12a7b379",
+    "evals/r3-3-offline/d2-ejecutor.eval.ts": "86770a3e6bc212e86f58cf452c156bc4d0fdc068",
+    "evals/r3-3-offline/d2-ejecutor.ts": "9803a888d913e320b2d699bd15ad9c98ec99b21c",
+    "evals/r3-3-offline/metricas-d2.eval.ts": "b4bbe32fe5ea24fb77c80eeb3e3151cdf0444257",
+    "evals/r3-3-offline/metricas-d2.ts": "36ff848a2dc19d224f87ceccdfefc1597cbb582c",
+    "evals/r3-3-offline/regresion.eval.ts": "c05000df20d0c1eceec43bf96edb4cc12cfde250",
+    "evals/r3-3-offline/sinteticas.eval.ts": "c96ff1ccb09797d67ea387839ac390945a7a453d",
+    "evals/r3-3-offline/vitest.regresion.mts": "7b25be2d9d0d6dab64569d196361f8003662ae9b",
+    "evals/r3-3-offline/vitest.sinteticas.mts": "b69eb4a2e5d0c7c128c89148026d5be8f99387d4",
+    "evals/r3-offline/comprobaciones.ts": "014f5f64dafa8847c2e8ac4f37dfca2979a9eca3",
+    "package-lock.json": "f38b3cbf169f94b8cf5e96cff5e1f2f7d833357b",
+    "package.json": "1d787834253bda47670b168000204d3fb5715562",
+    "src/core/usecases/interpretacion.ts": "c1fd2bb7c9b9ab5b04acbc73d2d3eeb225e94449",
+    "src/core/usecases/validar-interpretacion-v7-8-4-focal.ts": "cecbebba19cf48a3878f8287f54ce04b3e2b0095",
+    "src/laboratorio/preseleccion-v7-8-4-focal.ts": "91faf271df84ed34f3c63b99ac3333bfa81cc78e"
+  },
+  "puertas": {
+    "C1": "E4 conocido: 0 riesgos, 0 nuevas, 0/43 pérdidas correctas, 21/23 argumentos, 0/100 FP, 11/11 atribuciones cubiertas por identidad o fusión (10/11 identidad sola)",
+    "C2": "65 replay focal; 13 retiradas con evidencias, 0 nuevas; referencia histórica parcial",
+    "C3": "34 sintéticas antes de E4, 45 nuevas totales, arnés 404/404, tsc/eslint",
+    "C4": "fusión real normalizador + contrato + plan, null/revisión sin preselección",
+    "C5": "transporte inyectado simulado y métricas v2; autorización inactiva",
+    "C6": "este sello, verificación de huellas y CI de congelación"
+  },
+  "umbrales": {
+    "riesgos": 0,
+    "nuevas": 0,
+    "perdidaCorrectaMax": 0.1,
+    "sensibilidadArgumentosMin": 0.9,
+    "sensibilidadIdentidadMin": 1,
+    "fprArgumentosMax": 0.1
+  },
+  "eleccion": "B si fidelidad focal v2 con R3.3 >= estructural y riesgos <= estructural; si no estructural",
+  "D2": {
+    "estado": "NO CREADO/NO ABIERTO por ejecutor; falta custodia, contraseña y autorización literal",
+    "frase": "Autorizo R3-D2-160",
+    "generaciones": 160,
+    "maxSolicitudes": 160,
+    "reintentos": 0,
+    "countTokens": 0,
+    "pausaMs": 15100,
+    "presupuestoAdicional": 0,
+    "modelo": "gemini-3.5-flash-lite",
+    "activacion": false
+  },
+  "reservaR2": "intacta",
+  "candidata": false
+}

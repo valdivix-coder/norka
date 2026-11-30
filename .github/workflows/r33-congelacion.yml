@@ -1,0 +1,54 @@
+name: R3.3 congelación y custodia offline
+on:
+  push:
+    branches: [r3-3-offline]
+    paths: ['docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/CONGELACION-D2.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  sellar:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Verificar huellas de congelación y custodiar resultado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,subprocess
+          s=json.load(open("docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/CONGELACION-D2.json"))
+          for path,sha in s["blobs"].items():
+              assert subprocess.check_output(["git","hash-object",path],text=True).strip()==sha, path
+          assert not s["D2"]["activacion"] and s["D2"]["maxSolicitudes"]==160 and s["D2"]["reintentos"]==0
+          print("R33_CONGELACION_OK",len(s["blobs"]))
+          PY
+          dest="docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/originales"
+          mkdir -p "$dest"
+          for id in 15429997221 15429423318 15430786325; do
+            test ! -e "$dest/$id.zip"
+            gh api repos/valdivix-coder/norka/actions/artifacts/$id/zip > "$dest/$id.zip"
+          done
+          echo "bca4b7f519dc27aea105459eb90b88fc76a75a552b1e09ee8824144fc204f3fc  $dest/15429997221.zip" | sha256sum -c -
+          echo "edad08485d18d3b45981d7e71ba435bf602b767913effe6ff22bfd35267cd965  $dest/15429423318.zip" | sha256sum -c -
+          echo "8394389e03ee6e9b099e7762e89225a866cfeda46d48f14835ee5575ca47ee4d  $dest/15430786325.zip" | sha256sum -c -
+          python3 - "$dest/15430786325.zip" <<'PY'
+          import sys,zipfile,json,hashlib
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              for n,h in {"REGRESION-E4-R33.json":"922ada39865dc985396cc374bd4e87b2709bca1b5c0c304b4e9c60c25a7d3686","REGRESION-HISTORICA-R33.json":"0f11535b1b4c7db306e813df1a7aa74f7c551341b618ea3c7218a35ff7701d22","E4-CONSOLIDADOR-V2.json":"c8374170f4949f9c440128369b8ef9f917dff749e168d53135b56f02fc64f5d3"}.items():
+                  assert hashlib.sha256(z.read(n)).hexdigest()==h,n
+              r=json.loads(z.read("REGRESION-E4-R33.json"))
+              assert len(r["filas"])==130
+              for b in r["brazos"].values():
+                  assert not b["riesgoDespues"] and not b["nuevas"] and b["perdidasCorrectasEtiquetadas"]==0
+              h=json.loads(z.read("REGRESION-HISTORICA-R33.json"))
+              assert len(h)==65 and all(set(f["preDespues"])<=set(f["preAntes"]) for f in h)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$dest"
+          git commit -m "R3.3: custodiar regresiones originales bajo congelación D2"
+          git push origin HEAD:refs/heads/r3-3-offline
