@@ -11,3 +11,12 @@ test("cuota caduca durante pausa; no se inicia segunda solicitud",async()=>{let 
 test("puerta de costo detiene antes de exceder 100 intentos",async()=>{let n=0;const e=await ejecutarConteo({...env,transporte:async()=>{n++;return resp(5000);}});expect(e.parada).toBe("PUERTA_COSTO_SUPERADA");expect(n).toBeLessThanOrEqual(100);});
 test("transporte exclusivamente countTokens, orden estricto, cuerpo completo",async()=>{const p=await prepararPlanConteo();let n=0;const tr=await crearTransporteConteo({clave:"SIMULACION-pErg",cuota:q,ahora:()=>now,solicitar:async(url,init)=>{expect(url).toBe(ENDPOINT);expect(JSON.parse(String(init?.body)).generateContentRequest).toEqual({model:"models/gemini-3.5-flash-lite",...JSON.parse(p.plan[n++].body)});return resp();}});await expect(tr(p.plan[1].body)).rejects.toThrow();await tr(p.plan[0].body);await expect(tr(p.plan[0].body)).rejects.toThrow();expect(n).toBe(1);});
 test("callback no puede alterar registro ni borrar intentos",async()=>{let n=0;const e=await ejecutarConteo({...env,guardar:s=>{s.filas.splice(0);s.solicitudes=0;},transporte:async()=>++n===1?resp():new Response("",{status:429})});expect(e.filas).toHaveLength(100);expect(e.solicitudes).toBe(2);expect(e.validas).toBe(1);});
+
+import {ACTIVACION,validarActivacion,type ActivacionConteo} from "./activacion-conteo-a1";
+test("activación única: rechaza relanzamiento, cambio de padre, manifiesto, generación y archivos extra",()=>{
+ const m:ActivacionConteo={autorizacion:AUTORIZACION,parent:"parent",hashManifiesto:"hash",maxConteos:100,maxGeneraciones:0,cuota:q};
+ const c={ref:"refs/heads/conteo-r1-a1",intento:"1",parent:"parent",diff:[ACTIVACION],existia:false,hashManifiesto:"hash",ahora:now};
+ expect(()=>validarActivacion(m,c)).not.toThrow();
+ for(const x of [{...c,intento:"2"},{...c,existia:true},{...c,parent:"otro"},{...c,hashManifiesto:"otro"},{...c,diff:[ACTIVACION,"src/otro"]},{...c,ahora:now+1800001}])expect(()=>validarActivacion(m,x)).toThrow();
+ expect(()=>validarActivacion({...m,maxGeneraciones:1 as never},c)).toThrow();
+});
