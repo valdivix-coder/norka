@@ -30,7 +30,7 @@ function limpiarTiempo(s:string,e:ElementoInternoV71){
 }
 function partes(s:string){
  // Split new clauses, not nominal conjunctions. Conjoined infinitives signal separate actions.
- return canon(s).split(/(?:[;!?\n]+|\.\s+|,\s*|\s+(?:y|e)\s+(?=[\p{L}]+(?:ar|er|ir)(?:selo|sela|les|le|lo|la|se)?\b))/u).map(x=>x.trim()).filter(Boolean);
+ return canon(s).split(/(?:[;!?\n]+|\.\s+|,\s*|\s+(?:y|e)\s+(?=(?:(?:a las?|el|este|proximo|la proxima|antes del|despues del)\s+(?:[\p{L}\d:]+)\s+)?[\p{L}]+(?:ar|er|ir)(?:selo|sela|les|le|lo|la|se)?\b))/u).map(x=>x.trim()).filter(Boolean);
 }
 function buscarTramo(texto:string,e:ElementoInternoV71){
  const h=head(e.titulo);if(!h||e.tipo==="nota")return null;

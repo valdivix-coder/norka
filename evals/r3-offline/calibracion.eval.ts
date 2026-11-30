@@ -66,3 +66,10 @@ test("equivalencias, condiciones y alcance por acción",()=>{
  expect(conservarArgumentos("Comprar focos si cuesta menos de $4.000",{...a,titulo:"Comprar focos"},c.ctx).evidencias.map(x=>x.tipo)).toEqual(["monto","condicion"]);
  expect(conservarArgumentos("Comprar focos si cuesta menos de $4.000",{...a,titulo:"Comprar focos si cuesta menos de $4000"},c.ctx).evidencias).toEqual([]);
 });
+
+test("alcance histórico: la hora intercalada no mezcla dos acciones",()=>{
+ for(const id of ["45922944781#1","45923853986#3","45928250323#9"]){
+  const c=h.find(x=>x.id===id)!;
+  expect(c.raw.elementos.every(e=>conservarArgumentos(c.texto,e,c.ctx).evidencias.length===0)).toBe(true);
+ }
+});
