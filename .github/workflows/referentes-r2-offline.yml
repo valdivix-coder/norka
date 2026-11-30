@@ -1,7 +1,7 @@
 name: R2 preparación offline sin proveedor
 on:
   push:
-    branches: [preparacion-referentes-r2, auditoria-referentes-r2]
+    branches: [preparacion-referentes-r2, auditoria-referentes-r2, revision-r2]
   pull_request:
     paths: ['docs/inteligencia/referentes-r2/**','evals/referentes-r2/**','.github/workflows/referentes-r2-offline.yml']
 permissions:
@@ -38,3 +38,20 @@ jobs:
       - run: python3 evals/referentes-r2/alternativas.py
       - run: npx vitest run --config evals/referentes-r2/vitest.auditoria.mts
       - run: python3 evals/referentes-r2/verificar-auditoria.py
+      - run: npx tsc --noEmit -p tsconfig.json
+      - run: npx eslint evals/referentes-r2
+  regresion-e01:
+    if: github.ref_name == 'revision-r2' || github.head_ref == 'revision-r2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --config evals/referentes-r2/vitest.e01.mts --reporter=verbose
