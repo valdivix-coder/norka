@@ -57,15 +57,15 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
-      - name: Verificar y recuperar expediente de posición 001
+      - name: Verificar y recuperar expediente de posición 002
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          gh api "repos/$GH_REPO/actions/artifacts/15392200994/zip" > /tmp/pos001.zip
-          echo "8bc8a3d3d8b64dba99aedc7925e40ceb9d163c32cdc99835a4e6c3fc8b421b61  /tmp/pos001.zip" | sha256sum -c -
-          echo "R1_ZIP_BASE64 $(base64 -w0 /tmp/pos001.zip)"
-          unzip -p /tmp/pos001.zip resultado.json > /tmp/pos001.json
-          echo "R1_RESULTADO_SHA $(sha256sum /tmp/pos001.json | cut -d' ' -f1)"
-          echo "R1_RESULTADO_BASE64 $(base64 -w0 /tmp/pos001.json)"
+          gh api "repos/$GH_REPO/actions/artifacts/15391849289/zip" > /tmp/pos002.zip
+          echo "32bf4e224e760e2ccea282cd35b67e85812a88f582eaa51a0481790c1198e708  /tmp/pos002.zip" | sha256sum -c -
+          echo "R1_ZIP_BASE64 $(base64 -w0 /tmp/pos002.zip)"
+          unzip -p /tmp/pos002.zip resultado.json > /tmp/pos002.json
+          echo "R1_RESULTADO_SHA $(sha256sum /tmp/pos002.json | cut -d' ' -f1)"
+          echo "R1_RESULTADO_BASE64 $(base64 -w0 /tmp/pos002.json)"
