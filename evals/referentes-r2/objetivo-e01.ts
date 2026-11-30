@@ -1,2 +1,2 @@
-// Punto de enlace exclusivo de regresión E0.1. En la fase roja usa el original.
-export {evaluarR2 as evaluarObjetivo} from "./evaluador-r2";
+// Punto de enlace de regresión: mismas pruebas, ahora contra el evaluador v2.
+export {evaluarR2V2 as evaluarObjetivo} from "./evaluador-r2-v2";
