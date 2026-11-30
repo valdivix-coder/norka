@@ -1,0 +1,33 @@
+name: E4 archivar evidencia original sin proveedor
+on:
+  push:
+    branches: [diagnostico-r2-real]
+    paths: ['.github/workflows/archivar-e4-original.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archivar:
+    if: github.ref == 'refs/heads/diagnostico-r2-real' && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Descargar original exacto y verificar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          dest="docs/inteligencia/referentes-r2/diagnostico-real/e4/originales/15406674061.zip"
+          test ! -e "$dest"
+          mkdir -p "$(dirname "$dest")"
+          gh api repos/valdivix-coder/norka/actions/artifacts/15406674061/zip > "$dest"
+          python3 evals/generativo-r2/verificar-e4-original.py "$dest"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$dest"
+          git commit -m "E4: custodiar ZIP original de 36 posiciones, SHA256 verificado"
+          git push origin HEAD:refs/heads/diagnostico-r2-real
