@@ -1,0 +1,36 @@
+name: R1-A1 excepción comparador 004
+on:
+  push:
+    branches: [diagnostico-r1-a1-real]
+    paths: ['evals/referentes-r1/excepcion-g01/004.json']
+permissions:
+  contents: read
+concurrency:
+  group: norka-evaluacion-sintetica
+  cancel-in-progress: false
+jobs:
+  posicion:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: python3 evals/referentes-r1/verificar-conteo-real.py
+      - run: npx vitest run --config evals/vitest.excepcion-g01.mts
+      - run: npx vitest run --config evals/vitest.excepcion-g01-real.mts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r1-a1-excepcion-004
+          path: /tmp/r1-a1-excepcion/
+          if-no-files-found: warn
+          retention-days: 30

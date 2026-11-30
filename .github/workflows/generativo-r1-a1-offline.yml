@@ -24,6 +24,7 @@ jobs:
       - run: npx vitest run --config evals/vitest.referentes-r1-a1.mts
       - run: npx vitest run --config evals/vitest.conteo-r1-a1.mts
       - run: npx vitest run --config evals/vitest.generativo-r1-a1.mts
+      - run: npx vitest run --config evals/vitest.excepcion-g01.mts
   recuperar:
     if: github.event.pull_request.head.ref == 'diagnostico-r1-a1-real'
     runs-on: ubuntu-24.04
@@ -38,7 +39,7 @@ jobs:
           set -euo pipefail
           for i in $(seq 1 30); do
             gh api --paginate "repos/$GH_REPO/actions/runs?head_sha=$HEAD_SHA&per_page=100" --jq '.workflow_runs[] | {id,name,path,event,head_sha,status,conclusion,run_attempt,html_url}' > /tmp/runs.jsonl
-            jq -s '[.[] | select(.event == "push" and (.path | startswith(".github/workflows/generativo-r1-a1-autorizado.yml")))]' /tmp/runs.jsonl > /tmp/live.json
+            jq -s '[.[] | select(.event == "push" and ((.path | startswith(".github/workflows/generativo-r1-a1-autorizado.yml")) or (.path | startswith(".github/workflows/generativo-r1-a1-excepcion.yml"))))]' /tmp/runs.jsonl > /tmp/live.json
             echo "R1_A1_REAL_RUNS $(jq -c . /tmp/live.json)"
             if [ "$(jq length /tmp/live.json)" -gt 0 ]; then
               for id in $(jq -r '.[].id' /tmp/live.json); do
@@ -48,7 +49,7 @@ jobs:
               break
             fi
             # Preparation PR has no activation; don't poll indefinitely.
-            if ! gh api "repos/$GH_REPO/commits/$HEAD_SHA" --jq '.files[].filename' | grep -q '^evals/referentes-r1/activaciones-generativas/'; then break; fi
+            if ! gh api "repos/$GH_REPO/commits/$HEAD_SHA" --jq '.files[].filename' | grep -Eq '^evals/referentes-r1/(activaciones-generativas/|excepcion-g01/004.json)'; then break; fi
             sleep 5
           done
 

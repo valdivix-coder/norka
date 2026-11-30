@@ -1,5 +1,12 @@
 # Estado de la implementación
 
+## 30-nov-2026 · excepción G01 autorizada: únicamente posición 004
+
+Checkpoint 874f09a: preserva 001–003, error 003, oráculo y conteos. Ejecutable separado para RR01B estructural, 1 posición y hasta 2 intentos exclusivamente 503/timeout según autorización previa; no se levanta puerta original. 005 prohibida, sin examen oficial, sin facturación. CI pendiente; no se activa hasta aprobarla. Avance 15%, 4/30. Reversión: abandonar excepción, preservar originales.
+
+---
+
+
 ## 30-nov-2026 · R1-A1 diagnóstico real detenido en posición 003
 
 3/50 válidas, 3 intentos, 0 reintentos, 1/25 pares completos, 47 pendientes; R1 RR01B omite biblioteca y persona_base incorrecta, null correcto. Parada semántica deliberada, no fallo de transporte. Primera pareja RR01A empate fiel. 2/3 conjunción focal observada, no precisión poblacional. 9395 tokens totales, 0 gasto adicional. Originales, revisiones y [informe](https://github.com/valdivix-coder/norka/blob/diagnostico-r1-a1-real/docs/inteligencia/referentes-r1/preparacion-a1/generativo-real/INFORME-PARCIAL.md) preservados. No activar 004 ni repetir; decisión específica sobre comparador o nueva candidata. 4/30, 15%, F3 0/11. Sin fusión ni examen oficial.
