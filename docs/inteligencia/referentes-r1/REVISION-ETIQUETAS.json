@@ -1,0 +1,14 @@
+{
+  "naturaleza": "revisión del mismo autor, antes de candidata y de nuevas salidas; no juez externo",
+  "fuente": "CONTRASTES.json",
+  "sha256Fuente": "8cd2b656d1ac0ac68b1524fc0d0ede0bc1f6b0d6f82d072062326a97fd048d45",
+  "ajustes": {
+    "RR05A": {
+      "personaBaseEsperada": "nombrada",
+      "motivo": "La regla especial El hogar y sus ejemplos clasifican el bien doméstico explícito como nombrada, aunque no diga literalmente El hogar. Se conserva el sello original y se aplica este overlay antes de cualquier prueba futura."
+    }
+  },
+  "sinCambiosEnTitulos": true,
+  "restoDeCamposDelContrato": "NO ADJUDICADO; requiere completar y revisar antes de evaluación generativa",
+  "estado": "normativo no ciego; no habilita proveedor"
+}
