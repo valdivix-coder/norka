@@ -1,5 +1,9 @@
 # Ahora
 
+## 30-nov-2026 · E4.2 — ejecución completa, pendiente E4.3
+
+CI real [46487737239](https://github.com/valdivix-coder/norka/actions/runs/46487737239) success; activación ae04ae8, 94/94 nuevas en orden, 130/130 acumuladas HTTP200, cero reintentos, 65 pares, parada nueva null. 36 originales intactas salvo medición v3. Artefacto original 15412067536 SHA256 9c3c9806956926dee2a05ad4f2f0eebbed2a4f2dfdd09a99d31df7dedecda1e9; verificación 97 huellas y 130 respuestas; custodia Git offline. Estructural 29/64 vs B 35/64 conjunción focal automática; 6 vs 5 alertas, 14 vs 10 señales de pérdida, 39 pares determinados, p=0.7265625. Ambas inelegibles E5. F14 sin alertas en ambas, focal estricto correcto. 51 registros requieren revisión o sin oráculo de título; paquete y dos jueces E4.3 pendientes. Informe en docs/inteligencia/referentes-r2/diagnostico-real/e4/INFORME-E4.2.md. No relanzar, ni E5/reserva/proveedor. Formal 4/30, 15%. NO VERIFICADO: adjudicación, precisión generalizable, cargo/saldo.
+
 ## 30-nov-2026 · E4.2 — continuación única activada
 
 Autorización condicional R2-DESARROLLO-37-130 del propietario y mensaje «Continúa» posterior a E4.1. Congelación `911829dff85078498bcffa69995d6682c412f768`, CI 46486931255 verde; activación única `ae04ae8e71f5dd839b21744c98d5eb1c078c42e8`, [ejecución 46487737239](https://github.com/valdivix-coder/norka/actions/runs/46487737239). Solo posiciones 37–130 del plan sellado, máximo 104 nuevas solicitudes y 10 reintentos solo 503/timeout. 36 originales preservadas, D-R2-08-adenda, v3, F14 histórico. No repetir, no relanzar, no E5/reserva/countTokens/producción/main. Al cierre recuperar ZIP, verificar huellas y resultados; E4.3 y E4.4 por separado. Estado: ejecución activa, nuevas respuestas NO VERIFICADAS; avance formal 4/30, 15%; saldo/cargo efectivo NO VERIFICADO. Free Tier confirmado por propietario, presupuesto adicional cero.
