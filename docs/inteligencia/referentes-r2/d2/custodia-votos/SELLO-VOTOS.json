@@ -1,0 +1,15 @@
+{
+ "protocolo": "D2-custodia-votos-1",
+ "originales": {
+  "ORIG-A.json": "f21e900f0234b3634d78fde0826345cbe98534195601c966ac1632e566fa26e7",
+  "ORIG-B.json": "b8b7622570c162f047a1cd21e6fea7f399153b33fa12c9d21d06add41b874932"
+ },
+ "tarGz": "14dc11b12275c39b7e194682512b51b6ff172cfc35ecb0cdc109bb0ad875728c",
+ "cifradoUnido": "1ec1285b64e27ee6816041c9c140ca88e0446c7a0e7292d33f04e7a91614ac10",
+ "partes": {
+  "VOTOS-D2.enc.parte-00.b64": "1ec1285b64e27ee6816041c9c140ca88e0446c7a0e7292d33f04e7a91614ac10"
+ },
+ "claveEnvuelta": "5be885e348eb8041adf84fcb2e53fe0630f797bf349c545f15da0595ad3f75a3",
+ "clavePublica": "fc7e6735fd5507067b16c581205d073c7716773dd9f34359845670f6ec4ba9be",
+ "cifrado": "AES-256-CBC PBKDF2 600000 SHA-256 (clave aleatoria de 32 bytes) + RSA-3072 OAEP SHA-256"
+}
