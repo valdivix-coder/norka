@@ -55,6 +55,9 @@ jobs:
           umask 077
           npx --no-install vitest run --config evals/d2-auditoria/vitest.mts causa-primaria-r34.eval.ts 2>&1 | grep -E '^(C1_JSON|C1_SHA256) |Tests |Test Files |FAIL|AssertionError|^ *[-+] '
           test -s /tmp/CAUSA-PRIMARIA-CIEGA.json
+          echo "C1_AGREGADO $(jq -c 'del(.porAccion)' /tmp/CAUSA-PRIMARIA-CIEGA.json)"
+          jq -c '.porAccion[]' /tmp/CAUSA-PRIMARIA-CIEGA.json | sed 's/^/C1_ACCION /'
+          echo "C1_SHA256_ARCHIVO $(sha256sum /tmp/CAUSA-PRIMARIA-CIEGA.json | cut -d' ' -f1)"
       - uses: actions/upload-artifact@v4
         with:
           name: r34-causa-primaria-ciega
