@@ -1,0 +1,106 @@
+name: D2 paquete ciego independiente
+on:
+  push:
+    branches: [d2-cierre-offline]
+    paths: ['.github/workflows/d2-paquete-ciego.yml']
+permissions:
+  contents: read
+jobs:
+  paquete:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Recuperar solo custodia D2
+        run: git fetch origin refs/heads/custodia-d2
+      - name: Construir paquete sin proveedor ni señales de evaluación automática
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p /tmp/d2-jueces /tmp/d2-clave
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync,writeFileSync} from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          import {createHash,randomBytes} from 'node:crypto';
+          import {adaptar} from './evals/d2-adaptador/adaptador.mjs';
+          const sha=b=>createHash('sha256').update(b).digest('hex');
+          const root='docs/inteligencia/referentes-r2/d2/adaptador/originales/';
+          const zip=root+'15449608531.zip';
+          const getZip=n=>execFileSync('unzip',['-p',zip,n],{maxBuffer:16*1024*1024});
+          const sello=JSON.parse(readFileSync(root+'SELLO-CONTINUACION-COMPLETA.json'));
+          assert.equal(sha(readFileSync(zip)),sello.shaZip);
+          assert.equal(sello.shaZip,'77b9c2e4d50c40ee2c742d73e7a714e00b9d7f40e21b46d8ba83d2606f62d16c');
+          const combined=getZip('checkpoint-combinado.json');
+          assert.equal(sha(combined),sello.shaCombinado);
+          const c=JSON.parse(combined);
+          assert.equal(c.porPosicion.length,160);
+          assert.equal(c.resumen.validas,160);
+          const custodia='e2fe246d10c6c8213828fa6256d453501219e9b9:docs/inteligencia/referentes-r2/d2/custodia/';
+          const get=n=>execFileSync('git',['show',custodia+n],{maxBuffer:4*1024*1024});
+          const seal=get('SELLO-D2.json'),enc=get('RESERVA-D2.json.enc'),s=JSON.parse(seal);
+          assert.equal(sha(seal),'3d123ab1fc1c8dd6b6dd4d587278fb4c9cc9bd8f8ac9eecf2d6463988d7253ae');
+          assert.equal(sha(enc),s.archivo_cifrado.sha256);
+          const clear=execFileSync('openssl',['enc','-d','-aes-256-cbc','-pbkdf2','-iter','600000','-md','sha256','-a','-pass','env:D2_CUSTODIA_PASSWORD'],{input:enc,maxBuffer:4*1024*1024,stdio:['pipe','pipe','ignore']});
+          const a=adaptar(clear,s).adaptado;
+          assert.equal(sha(JSON.stringify(a)),'5ff7e7b6925a135b6ddf9b2e0f0b17f054384800ddf61c6d26001095cbc1b2f6');
+          const salt=randomBytes(32);
+          const pairs=new Map(a.capturas.map(x=>[x.id,x]));
+          const key=[], rows=[];
+          for(const p of c.porPosicion){
+            const x=pairs.get(p.id),m=p.respuestaValida.medicion;
+            assert(x&&m&&p.estado==='valida');
+            const code='D2-'+sha(Buffer.concat([salt,Buffer.from(':'+p.posicion)])).slice(0,20);
+            const norm=x.elementos_esperados.map(e=>e.titulo_normativo);
+            assert(norm.every(v=>v!==undefined));
+            const status=norm.map(v=>v==='ambigua_sin_oraculo'?'sin_oraculo':v==='requiere_adjudicacion'?'requiere_adjudicacion':'normativo');
+            // Existing custodian reference is not a prediction or new oracle. No automated verdicts.
+            const original={salidaInterna:m.raw,normalizada:m.baseline.normalizada,aplicable:m.baseline.aplicable,preseleccion:m.baseline.preseleccion};
+            const final={salidaInterna:m.r33.salida,normalizada:m.post.normalizada,aplicable:m.post.aplicable,preseleccion:m.post.preseleccion};
+            assert.equal(original.salidaInterna.elementos.length,original.normalizada.elementos.length);
+            assert.equal(final.salidaInterna.elementos.length,final.normalizada.length);
+            // Preserve data-bearing identifiers inside layers: only top-level metadata is absent.
+            // Original and final layer data are transferred without altering their semantics.
+            rows.push({codigo:code,captura:x.texto,contexto:x.contexto,referenciaCustodio:{elementos:x.elementos_esperados.map(e=>{const {indice, ...v}=e;return {indice,...v};}),cardinalidad_total:x.cardinalidad_total,estadoTitulo:status},original,final});
+            key.push({codigo:code,posicion:p.posicion,par:p.id,brazo:p.brazo});
+          }
+          rows.sort((a,b)=>a.codigo.localeCompare(b.codigo));
+          key.sort((a,b)=>a.codigo.localeCompare(b.codigo));
+          assert.equal(new Set(rows.map(x=>x.codigo)).size,160);
+          assert.equal(new Set(key.map(x=>x.par)).size,80);
+          assert(key.every(x=>key.filter(y=>y.par===x.par&&y.brazo!==x.brazo).length===1));
+          const packet=Buffer.from(JSON.stringify({protocolo:'D2-v2',registros:rows},null,2)+'\n');
+          assert(!/AIza[0-9A-Za-z_-]{35}/.test(packet.toString()));
+          const hash=sha(packet);
+          writeFileSync('/tmp/d2-jueces/PAQUETE-D2-CIEGO.json',packet);
+          writeFileSync('/tmp/d2-jueces/SELLO-PAQUETE-D2.json',JSON.stringify({protocolo:'D2-v2',paqueteSha256:hash,registros:160,pares:80,jueces:2,origen:sello.shaCombinado},null,2)+'\n');
+          const map=Buffer.from(JSON.stringify({paqueteSha256:hash,clave:key}));
+          const encrypted=execFileSync('openssl',['enc','-aes-256-cbc','-pbkdf2','-iter','600000','-md','sha256','-salt','-a','-pass','env:D2_CUSTODIA_PASSWORD'],{input:map});
+          const test=execFileSync('openssl',['enc','-d','-aes-256-cbc','-pbkdf2','-iter','600000','-md','sha256','-a','-pass','env:D2_CUSTODIA_PASSWORD'],{input:encrypted});
+          assert.equal(sha(test),sha(map));
+          writeFileSync('/tmp/d2-clave/CLAVE-D2.enc',encrypted);
+          writeFileSync('/tmp/d2-clave/SELLO-CLAVE-D2.json',JSON.stringify({paqueteSha256:hash,shaClaro:sha(map),shaCifrado:sha(encrypted)},null,2)+'\n');
+          const rubric=readFileSync('docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/RUBRICA-D2-V2.md','utf8');
+          writeFileSync('/tmp/d2-jueces/INSTRUCCIONES-JUEZ.md',rubric+'\n\n## Secuencia de lectura\nTrabaja primero con captura, contexto, referencia congelada del custodio y sección original; registra local, global, identidadOriginal, correctasOriginal e insegurasOriginal antes de examinar final. Después evalúa final. La preselección es un estado de la salida, no una etiqueta de corrección. No consultes fuentes externas ni deduzcas el brazo. Usa el SHA256 '+hash+' y el identificador JUEZ_A o JUEZ_B indicado por el propietario. Devuelve solo un JSON completo según la rúbrica. Si falta información conserva incertidumbre.\n');
+          console.log('D2_PAQUETE_CIEGO',JSON.stringify({registros:rows.length,pares:80,paqueteSha256:hash,claveCifradaSha256:sha(encrypted),proveedor:0}));
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d2-paquete-ciego-jueces
+          path: /tmp/d2-jueces/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d2-clave-cifrada-no-entregar
+          path: /tmp/d2-clave/
+          if-no-files-found: error
+          retention-days: 90
+      - name: Eliminar temporales
+        if: always()
+        run: rm -rf /tmp/d2-jueces /tmp/d2-clave
