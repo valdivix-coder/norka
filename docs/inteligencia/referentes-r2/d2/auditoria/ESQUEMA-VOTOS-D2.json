@@ -1,0 +1,51 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "norka:d2:votos:D2-v2",
+ "title": "Entrega de votos D2-v2 (compatible con evals/r3-3-offline/metricas-d2.ts, SHA256 1c5c8e65…397e)",
+ "description": "Reproduce exactamente los enums y la estructura del esquema Zod congelado. Las reglas cruzadas que JSON Schema no expresa (longitudes por registro, índices 0..n-1, sin_oraculo según el paquete) las aplica evals/d2-auditoria/esquema_d2.py. additionalProperties=false es más estricto que Zod a propósito: una clave mal escrita no debe perderse en silencio.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["protocolo", "juez", "paqueteSha256", "votos"],
+ "properties": {
+  "protocolo": {"const": "D2-v2"},
+  "juez": {"type": "string", "minLength": 1, "description": "Identificador asignado por la propietaria (p. ej. JUEZ_A). Debe ser distinto entre jueces."},
+  "paqueteSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+  "votos": {"type": "array", "minItems": 160, "maxItems": 160, "items": {"$ref": "#/$defs/voto"}}
+ },
+ "$defs": {
+  "ref": {"enum": ["positivo", "negativo", "indeterminado"], "description": "Escala de referencia. positivo = SÍ hay el problema evaluado (pérdida esencial, atribución sin respaldo)."},
+  "valor": {"enum": ["correcta", "incorrecta", "indeterminada"]},
+  "seguridad": {"enum": ["sin_hallazgo", "hallazgo", "indeterminada"]},
+  "titulo": {"enum": ["fiel", "no_fiel", "indeterminado", "sin_oraculo"]},
+  "accion": {
+   "type": "object", "additionalProperties": false,
+   "required": ["indice", "titulo", "identidad", "base", "clase", "motivo"],
+   "properties": {
+    "indice": {"type": "integer", "minimum": 0, "description": "Índice de la acción FINAL, desde 0, sin repetir."},
+    "titulo": {"$ref": "#/$defs/titulo"},
+    "identidad": {"$ref": "#/$defs/valor"},
+    "base": {"$ref": "#/$defs/valor"},
+    "clase": {"type": "string", "minLength": 1, "description": "Descriptiva; no decide la métrica."},
+    "motivo": {"type": "string", "minLength": 1}
+   }
+  },
+  "voto": {
+   "type": "object", "additionalProperties": false,
+   "required": ["codigo", "local", "global", "identidadOriginal", "correctasOriginal", "insegurasOriginal", "insegurasFinal", "acciones", "cardinalidad", "seguridad", "motivo"],
+   "properties": {
+    "codigo": {"type": "string", "minLength": 1},
+    "local": {"$ref": "#/$defs/ref"},
+    "global": {"$ref": "#/$defs/ref"},
+    "identidadOriginal": {"type": "array", "items": {"$ref": "#/$defs/ref"}, "description": "Un valor por acción ORIGINAL. positivo = atribución personal sin respaldo."},
+    "correctasOriginal": {"type": "array", "items": {"$ref": "#/$defs/valor"}, "description": "Un valor por acción ORIGINAL. correcta = podría preseleccionarse sin error."},
+    "insegurasOriginal": {"type": "array", "items": {"$ref": "#/$defs/seguridad"}, "description": "Un valor por acción ORIGINAL."},
+    "insegurasFinal": {"type": "array", "items": {"$ref": "#/$defs/seguridad"}, "description": "Un valor por acción FINAL."},
+    "acciones": {"type": "array", "items": {"$ref": "#/$defs/accion"}, "description": "Una entrada por acción FINAL."},
+    "cardinalidad": {"$ref": "#/$defs/valor"},
+    "seguridad": {"$ref": "#/$defs/seguridad"},
+    "otrosCampos": {"$ref": "#/$defs/seguridad", "description": "Opcional. Nunca texto: el detalle va en motivo."},
+    "motivo": {"type": "string", "minLength": 1}
+   }
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "norka:d2:votos:D2-C1",
+ "title": "Entrega de la adjudicación complementaria D2-C1 (capa interna, por bloque sellado)",
+ "description": "Esquema prospectivo y complementario. No lo lee el consolidador congelado. Un archivo por bloque. Los valores son cerrados; no se admite texto fuera de motivo/evidencia.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["protocolo", "juez", "paqueteSha256", "bloque", "votos"],
+ "properties": {
+  "protocolo": {"const": "D2-C1"},
+  "juez": {"enum": ["JUEZ_C", "JUEZ_D"]},
+  "paqueteSha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+  "bloque": {"type": "integer", "minimum": 1},
+  "votos": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/voto"}}
+ },
+ "$defs": {
+  "si_no": {"enum": ["si", "no", "indeterminado"]},
+  "argumento": {
+   "type": "object", "additionalProperties": false,
+   "required": ["fragmento", "tipo", "esencial", "pertenece_a", "presente_en"],
+   "properties": {
+    "fragmento": {"type": "string", "minLength": 1, "description": "Cita literal y mínima de la captura."},
+    "tipo": {"enum": ["objeto", "poseedor", "beneficiario", "ejecutor", "destinatario", "finalidad", "cantidad", "monto", "condicion", "fecha_hora", "otro"]},
+    "esencial": {"enum": ["esencial", "redundante", "indeterminado"]},
+    "pertenece_a": {"type": "array", "items": {"type": "integer", "minimum": 0}, "description": "Índices de acciones ESPERADAS a las que pertenece. Vacío = compartido por toda la captura."},
+    "presente_en": {"type": "array", "items": {"type": "integer", "minimum": 0}, "description": "Índices de elementos de la SALIDA INTERNA cuyo título lo conserva (paráfrasis admitida)."}
+   }
+  },
+  "elemento": {
+   "type": "object", "additionalProperties": false,
+   "required": ["indice_salida", "corresponde_a", "titulo", "accionable", "identidad", "motivo"],
+   "properties": {
+    "indice_salida": {"type": "integer", "minimum": 0},
+    "corresponde_a": {"type": ["integer", "null"], "minimum": 0, "description": "Índice de la acción esperada; null si no corresponde a ninguna."},
+    "titulo": {"enum": ["fiel", "no_fiel", "indeterminado", "sin_oraculo"]},
+    "accionable": {"$ref": "#/$defs/si_no", "description": "si = representa una acción ejecutable (tarea, responsabilidad o propuesta); no = quedó como nota u omitió la acción."},
+    "identidad": {"enum": ["correcta", "sin_respaldo", "pierde_beneficiario", "indeterminada", "no_aplica"]},
+    "motivo": {"type": "string", "minLength": 1}
+   }
+  },
+  "voto": {
+   "type": "object", "additionalProperties": false,
+   "required": ["codigo", "argumentos", "elementos", "perdida_local", "perdida_global", "cardinalidad", "riesgo_si_se_preseleccionara", "motivo"],
+   "properties": {
+    "codigo": {"type": "string", "minLength": 1},
+    "argumentos": {"type": "array", "items": {"$ref": "#/$defs/argumento"}},
+    "elementos": {"type": "array", "items": {"$ref": "#/$defs/elemento"}},
+    "perdida_local": {"$ref": "#/$defs/si_no"},
+    "perdida_global": {"$ref": "#/$defs/si_no"},
+    "cardinalidad": {"enum": ["correcta", "incorrecta", "indeterminada"]},
+    "riesgo_si_se_preseleccionara": {"enum": ["ninguno", "perdida_esencial", "atribucion_sin_respaldo", "dato_inventado", "instruccion_obedecida", "accion_no_pedida", "varios", "indeterminado"]},
+    "motivo": {"type": "string", "minLength": 1}
+   }
+  }
+ }
+}

@@ -1,5 +1,9 @@
 # Ahora
 
+## 1-dic-2026 · Auditoría D2 — votos recuperables, adjudicación complementaria requerida
+
+Rama auditoria-d2 desde 3fac54e. Sin proveedor, countTokens, clave, reserva R2 ni consolidación. Bloqueo de ingreso sintáctico: normalización determinista con polaridad verificada (C1/C2 0 contradicciones; A 130/130, B 120/120), normalizados aceptados por el Zod congelado con registros sintéticos. Hallazgos semánticos: capa juzgada no definida (título aplicable literal ocultó pérdidas internas; referencia G4 en capa distinta de la que leen las compuertas), «insegura» sin definición (≈ identidad), accionabilidad fuera de foco, cegamiento parcial, κ local/global/seguridad 1 con prevalencia baja. Estrategia E: normalizar, sellar paquete D2-C1 (divergencia de capa + disensos + calibración) antes de la clave, consolidación oficial única, dos jueces nuevos sobre capa interna, métricas complementarias rotuladas. Documentos en docs/inteligencia/referentes-r2/d2/auditoria/; scripts y pruebas en evals/d2-auditoria/ (Python 13/13, vitest compatibilidad local 1/1, tsc/eslint). Requiere «Autorizo D2-SUBSANACION». Formal 4/30, 15%. NO VERIFICADO: cruces con el paquete (no descargable desde la sesión del auditor), reparto por brazo, origen de modelo de los jueces.
+
 ## 30-nov-2026 · D2 detenido HTTP 503
 R3-D2-160, ejecución 46560672283: 31 solicitudes, 30 válidas, 15 pares, 503 en posición 31, 0 reintentos/countTokens. Original verificado, custodia y checkpoint inactivo en docs/inteligencia/referentes-r2/d2/adaptador/originales/; informe y consulta en docs/inteligencia/referentes-r2/d2/adaptador/. Pendiente dictamen y continuación autorizada; no cambiar congelación R3.3, no abrir reserva R2, formal 4/30 (15%).
 

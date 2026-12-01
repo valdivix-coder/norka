@@ -1,0 +1,32 @@
+name: D2 auditoría offline sin proveedor
+on:
+  push:
+    branches: [auditoria-d2]
+permissions:
+  contents: read
+jobs:
+  auditoria:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Pruebas Python (sintéticas, sin contenido D2)
+        run: python3 -I evals/d2-auditoria/test_auditoria_d2.py
+      - name: Compatibilidad Zod (se omite sin votos locales)
+        run: npx vitest run --config evals/d2-auditoria/vitest.mts
+      - run: npx tsc --noEmit -p tsconfig.json
+      - run: npx eslint evals/d2-auditoria
+      - name: Código congelado, oráculos y evidencias intactos
+        run: |
+          set -euo pipefail
+          cambios=$(git diff --name-only 3fac54e307ced3a9c30b865fb36f704f1692cf16 HEAD)
+          echo "$cambios"
+          echo "$cambios" | grep -vE '^(docs/inteligencia/referentes-r2/d2/auditoria/|evals/d2-auditoria/|\.github/workflows/d2-auditoria-offline\.yml$|docs/AHORA\.md$|docs/IMPLEMENTATION_STATUS\.md$|docs/fases/FASE-2\.md$)' && { echo "CAMBIO FUERA DE ALCANCE"; exit 1; } || true
+          ! grep -rnE 'generativelanguage|countTokens\(|GEMINI_API_KEY' evals/d2-auditoria

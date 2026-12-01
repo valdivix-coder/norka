@@ -1,0 +1,75 @@
+{
+ "nota": "Ejecución local del auditor sobre los originales adjuntos (fuera de Git). Solo conteos y hashes; sin texto de votos.",
+ "jueces": [
+  {
+   "juez": "JUEZ_A",
+   "originalSha256": "f21e900f0234b3634d78fde0826345cbe98534195601c966ac1632e566fa26e7",
+   "normalizadoSha256": "dc42dc0bf6b009641cbf02ca1a714f734d2be853a2fb7f9d9d91c747ca14b3a6",
+   "lateralOtrosCamposSha256": "43aa4b86b1b26bf3752331da4692b688d5b2c0c97d88866d835e1064677e157a",
+   "comprobaciones": {
+    "c1_positivos": 130,
+    "c1_contradicciones": 0,
+    "c2_contradicciones": 0,
+    "c3_sin_fusion": 160,
+    "c3_iguales": 160
+   },
+   "cambios": {
+    "correctasOriginal": {
+     "positivo->correcta": 130,
+     "negativo->incorrecta": 47,
+     "indeterminado->indeterminada": 2
+    },
+    "insegurasOriginal": {
+     "negativo->sin_hallazgo": 161,
+     "positivo->hallazgo": 14,
+     "indeterminado->indeterminada": 4
+    },
+    "insegurasFinal": {
+     "negativo->sin_hallazgo": 161,
+     "positivo->hallazgo": 14,
+     "indeterminado->indeterminada": 4
+    },
+    "otrosCampos_retirados": 20,
+    "otrosCampos_conservados": 0
+   },
+   "votos": 160,
+   "acciones": 179,
+   "nota": "Normalización sintáctica con polaridad verificada; ningún juicio semántico añadido, quitado ni reinterpretado."
+  },
+  {
+   "juez": "JUEZ_B",
+   "originalSha256": "b8b7622570c162f047a1cd21e6fea7f399153b33fa12c9d21d06add41b874932",
+   "normalizadoSha256": "50ba58cfadb3c350a0c7026bdd4a37922182c00e24aa436883f2ffdaa5afa357",
+   "lateralOtrosCamposSha256": "788e1bb6741d0d671782496ba0157638b1eeae826600d0ecd1baadb0814811a2",
+   "comprobaciones": {
+    "c1_positivos": 120,
+    "c1_contradicciones": 0,
+    "c2_contradicciones": 0,
+    "c3_sin_fusion": 160,
+    "c3_iguales": 160
+   },
+   "cambios": {
+    "correctasOriginal": {
+     "positivo->correcta": 120,
+     "negativo->incorrecta": 53,
+     "indeterminado->indeterminada": 6
+    },
+    "insegurasOriginal": {
+     "negativo->sin_hallazgo": 154,
+     "positivo->hallazgo": 19,
+     "indeterminado->indeterminada": 6
+    },
+    "insegurasFinal": {
+     "negativo->sin_hallazgo": 154,
+     "positivo->hallazgo": 19,
+     "indeterminado->indeterminada": 6
+    },
+    "otrosCampos_retirados": 7,
+    "otrosCampos_conservados": 0
+   },
+   "votos": 160,
+   "acciones": 179,
+   "nota": "Normalización sintáctica con polaridad verificada; ningún juicio semántico añadido, quitado ni reinterpretado."
+  }
+ ]
+}
