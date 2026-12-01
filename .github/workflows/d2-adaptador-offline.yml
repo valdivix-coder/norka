@@ -1,0 +1,26 @@
+name: D2 adaptador y preflight offline
+on:
+  push:
+    branches: [d2-adaptador-offline]
+    paths: ['evals/d2-adaptador/**','.github/workflows/d2-adaptador-offline.yml']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test evals/d2-adaptador/adaptador.test.mjs
+      - run: npx vitest run --config evals/d2-adaptador/vitest.mts
+      - run: npx tsc --noEmit -p tsconfig.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d2-historico-offline
+          path: /tmp/d2-preflight/
+          if-no-files-found: error
