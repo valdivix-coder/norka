@@ -1,5 +1,8 @@
 # Estado de la implementación
 
+## 30-nov-2026 · D2 detenido HTTP 503
+R3-D2-160, ejecución 46560672283: 31 solicitudes, 30 válidas, 15 pares, 503 en posición 31, 0 reintentos/countTokens. Original verificado, custodia y checkpoint inactivo en docs/inteligencia/referentes-r2/d2/adaptador/originales/; informe y consulta en docs/inteligencia/referentes-r2/d2/adaptador/. Pendiente dictamen y continuación autorizada; no cambiar congelación R3.3, no abrir reserva R2, formal 4/30 (15%).
+
 ## 30-nov-2026 · R3.3 offline — congelación D2, autorización pendiente
 
 Rama r3-3-offline. Dictamen aplicado sin ajustar compuertas después de E4. 34 pruebas sintéticas antes de E4; CI 46527829726 45/45, tsc/eslint, arnés 46527829760 verde. E4 conocido: 6 riesgos con selección a 0, 0 nuevas, 0/43 correctas perdidas, argumentos 21/23 (91,30%), 0/100 FP, identidad 11/11 cubierta por sistema incluida fusión (10/11 veto solo). Histórico 65, 13 retiradas trazables, 0 nuevas, no certificación semántica integral histórica. Fusión verificada en capas reales offline. Métricas D2 y transporte simulado 160, 0 reintentos, plantilla inactiva. Informe y sello en docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/; custodia original verificada por workflow. No abrir D2 hasta sello/CI y autorización explícita; D2 debe crearse por sesión independiente según ESPECIFICACION-D2.md. Sin proveedor, reserva R2 ni main. No E5, no candidata, formal 4/30, 15%. NO VERIFICADO: generalización, G2 histórico integral, alcance de pérdidas E4 por referencia independiente, D2 real y adapter vivo. 

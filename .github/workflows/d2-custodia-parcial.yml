@@ -1,0 +1,36 @@
+name: D2 custodia original parcial y checkpoint inactivo
+on:
+  push:
+    branches: [d2-adaptador-offline]
+    paths: ['docs/inteligencia/referentes-r2/d2/adaptador/INFORME-D2-PARCIAL.md']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  custodiar:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Recuperar original y verificar checkpoint sin proveedor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest="docs/inteligencia/referentes-r2/d2/adaptador/originales"
+          test ! -e "$dest/15446160773.zip"
+          gh api repos/valdivix-coder/norka/actions/artifacts/15446160773/zip > "$dest/15446160773.zip"
+          python3 evals/d2-adaptador/verificar-d2-parcial.py "$dest/15446160773.zip" "$dest/PLAN-D2-HUELLAS.json" "$dest/CHECKPOINT-CONTINUACION-INACTIVO.json"
+          python3 - <<'PY'
+          import json,subprocess
+          s=json.load(open("docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/CONGELACION-D2.json"))
+          for p,h in s["blobs"].items():
+              assert subprocess.check_output(["git","hash-object",p],text=True).strip()==h,p
+          print("R33_INTACTO",len(s["blobs"]))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$dest/15446160773.zip" "$dest/CHECKPOINT-CONTINUACION-INACTIVO.json"
+          git commit -m "D2: custodiar original parcial y checkpoint inactivo verificado"
+          git push origin HEAD:refs/heads/d2-adaptador-offline
