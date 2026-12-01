@@ -1,5 +1,9 @@
 # Ahora
 
+## 1-dic-2026 · D2 cerrado, consulta S7
+
+Consolidación única en [CI 46679049014](https://github.com/valdivix-coder/norka/actions/runs/46679049014). R3.3 pierde 19/47 preselecciones correctas y conserva 1 insegura. Fidelidad oficial 106/160 e interna 100/160. R3.3 inelegible para E5. [Consulta, evidencia y diseño R3.4/D3](/docs/inteligencia/referentes-r2/d2/auditoria/CONSULTA-AUDITOR-S7.md). Formal 4/30, 15 % ponderado. Siguiente: dictamen del auditor. Conservar esta medición y su activación consumida en cualquier reversión.
+
 ## 1-dic-2026 · Auditoría D2 v2 — con paquete ciego: sin jueces nuevos; R3.3 inelegible
 
 Paquete verificado (ZIP 752a8426…, JSON 800f8d42…). Votos normalizados válidos contra el paquete. Divergencia de capa: 12 acciones, resueltas de forma determinista con el oráculo previo (6 negativas del custodio, 5 fieles, 1 nota); ninguna preseleccionada. Validez de jueces 108/108 cada uno frente al oráculo exacto; 20 disensos, ninguno preseleccionado. Agregado ciego (sin clave): preselección 56→34, correctas 47, perdidas 19 (40,4 %) → G3 falla; 1 insegura de consenso sigue preseleccionada → G2 falla. R3.3 reproducida offline 56/56; causa raíz en emparejamiento y segmentación (coordinación, elipsis, autocorrección), sustantivos y números de otra acción, ancla doméstica, beneficiario externo con poseedor de catálogo. Sobreajuste a E4 demostrado (0/43 vs 19/47). Estrategia E′: normalizar, consolidación oficial, complementarias deterministas, causa raíz, después R3.4 + D3 antes de E5. Formal 4/30, 15%.
