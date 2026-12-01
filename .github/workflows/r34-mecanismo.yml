@@ -1,0 +1,35 @@
+name: R3.4 pruebas de mecanismo
+# DICTAMEN-S7 §6 R1: las pruebas se publican antes del código. Con FASE=pruebas el job registra el rojo
+# esperado (debe haber fallos y las invariantes deben pasar); con FASE=implementacion exige 100 % en verde.
+on:
+  push:
+    branches: [r3-4-offline]
+    paths:
+      - '.github/workflows/r34-mecanismo.yml'
+      - 'evals/r3-4-offline/**'
+permissions:
+  contents: read
+jobs:
+  mecanismo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npx --no-install tsc --noEmit -p . && npx --no-install eslint evals/r3-4-offline/
+      - name: Pruebas de mecanismo
+        run: |
+          set -uo pipefail
+          fase=$(cat evals/r3-4-offline/FASE)
+          npx --no-install vitest run --config evals/r3-4-offline/vitest.mecanismo.mts --reporter=json --outputFile=/tmp/m.json >/dev/null 2>&1
+          jq -r '.testResults[].assertionResults[] | "R34_PRUEBA \(.status) \(.ancestorTitles|join(" > ")) > \(.title)"' /tmp/m.json
+          total=$(jq '.numTotalTests' /tmp/m.json); fallan=$(jq '.numFailedTests' /tmp/m.json)
+          inv=$(jq '[.testResults[].assertionResults[] | select(.ancestorTitles[0]=="Invariantes" and .status!="passed")] | length' /tmp/m.json)
+          echo "R34_FASE $fase R34_TOTAL $total R34_FALLAN $fallan R34_INVARIANTES_FALLAN $inv"
+          test "$inv" -eq 0
+          if [ "$fase" = pruebas ]; then test "$fallan" -gt 0; else test "$fallan" -eq 0; fi

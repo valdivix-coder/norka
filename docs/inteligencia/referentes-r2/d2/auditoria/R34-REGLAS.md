@@ -6,7 +6,12 @@
 1. **Solo se toca `compuertas.ts` de R3.x.** Prompt, normalizador, consolidador, oráculos y votos quedan congelados.
 2. **Las compuertas solo degradan.** Ninguna regla crea preselecciones ni cambia títulos o personas.
 3. Cada regla queda detrás de una bandera en `R34_REGLAS` (todas activas por defecto) para la ablación R7 del dictamen.
-4. **Relajar no puede crear falsos negativos.** Cuando una regla deja de exigir algo localmente, la captura completa se comprueba con multiplicidad (C5): cada número, monto, condición y sustantivo de la fuente debe aparecer en la unión de los títulos tantas veces como aparece en la fuente.
+4. **Relajar no puede crear falsos negativos.** Cuando una regla deja de exigir algo localmente, la captura completa se comprueba con multiplicidad (C5). Unidad de multiplicidad (precisión del paso 3):
+   - cada par distinto *número o monto + núcleo nominal siguiente* de la fuente («dos tapices», «dos manteles») debe estar cubierto por algún título que contenga ambos;
+   - un número o monto sin núcleo siguiente solo exige su valor;
+   - condiciones y sustantivos exigen presencia en la unión de los títulos.
+
+   La mención repetida de la misma entidad («dos mosaicos … pulir los dos mosaicos») cuenta una vez. Contar apariciones crudas degradaría toda referencia anafórica (prueba B (+) número ajeno).
 5. Sin vocabulario de objetos o verbos concretos, como en R3.3. Las únicas listas cerradas son gramaticales (artículos, preposiciones, marcadores de negación o corrección) y las ya existentes.
 6. Pruebas de mecanismo con frases nuevas: no se copian ni parafrasean capturas de E4 o D2. Vocabulario sintético en la línea de las pruebas R3.3 (mosaico, mantel, Amaro, Zulema, Odette).
 
@@ -66,12 +71,13 @@ Las instancias citan códigos ciegos e índice de D2 (C1). Ninguna cita revela u
   - (mantener) poseedor igual a la persona asignada.
 
 ### R34-D · Ancla doméstica representada por El hogar (relaja)
+- **Ya cubierto en R3.3:** «hogar» no se exige porque forma parte del nombre de catálogo «El hogar». La regla afecta solo a «casa» y sus formas.
 - **Falla.** Con `persona_a_cargo = El hogar`, el sustantivo «casa» u «hogar» de la fuente se exige en el título aunque ya lo representa el campo de persona.
 - **Cambio.** Si la acción está asignada a El hogar, los núcleos `casa` y `hogar` (y sus plurales) no se exigen en el título. La identidad **sigue exigiendo** el ancla en la fuente (sin cambio en el veto «sin ancla doméstica»).
 - **Instancias D2 (5 acciones, 4 capturas):** 23182…[0], 2f0ad…[0], 2f0ad…[1], 856e…[0], c22f…[0].
 - **Pruebas:**
   - (+) «pulir el mosaico de la casa» asignado a El hogar, título sin «casa» → sin degradación;
-  - (+) la misma situación con «hogar»;
+  - (+) la misma situación con «de casa», sin artículo;
   - (+) la misma situación con «nuestra casa».
   - (−) mismo caso asignado a Amaro → se exige «casa»;
   - (−) El hogar sin ancla en la fuente → veto de identidad intacto;
