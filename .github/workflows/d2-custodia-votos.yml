@@ -1,0 +1,36 @@
+name: D2 custodia cifrada de votos (sin proveedor)
+on:
+  push:
+    branches: [auditoria-d2]
+    paths: ['docs/inteligencia/referentes-r2/d2/custodia-votos/**', '.github/workflows/d2-custodia-votos.yml']
+permissions:
+  contents: read
+jobs:
+  custodia:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      C: docs/inteligencia/referentes-r2/d2/custodia-votos
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Nada en claro en la carpeta de custodia
+        run: |
+          set -euo pipefail
+          for f in "$C"/*; do
+            case "$(basename "$f")" in
+              SOLICITUD-CLAVE.json|SELLO-VOTOS.json|CLAVE-PUBLICA.pem|CLAVE-PRIVADA.pem.enc|CLAVE-ENVUELTA.b64|VOTOS-D2.enc.parte-*.b64|LEEME.md) ;;
+              *) echo "ARCHIVO NO PERMITIDO: $f"; exit 1;;
+            esac
+          done
+          if grep -lE '"(correctasOriginal|insegurasOriginal|motivo)"' "$C"/*; then echo "VOTOS EN CLARO"; exit 1; fi
+          echo "sin votos en claro"
+      - name: Generar par de claves (solo si se solicitó y aún no existe la pública)
+        if: hashFiles('docs/inteligencia/referentes-r2/d2/custodia-votos/SOLICITUD-CLAVE.json') != '' && hashFiles('docs/inteligencia/referentes-r2/d2/custodia-votos/CLAVE-PUBLICA.pem') == ''
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+        run: bash evals/d2-auditoria/puente_cifrado.sh clave
+      - name: Verificar custodia (descifra solo en /tmp; imprime solo huellas)
+        if: hashFiles('docs/inteligencia/referentes-r2/d2/custodia-votos/SELLO-VOTOS.json') != '' && hashFiles('docs/inteligencia/referentes-r2/d2/custodia-votos/CLAVE-PRIVADA.pem.enc') != ''
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+        run: bash evals/d2-auditoria/puente_cifrado.sh verificar "$C" "$C/CLAVE-PRIVADA.pem.enc"

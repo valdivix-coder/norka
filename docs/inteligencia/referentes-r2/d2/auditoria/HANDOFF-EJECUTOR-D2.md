@@ -1,6 +1,6 @@
 # Handoff al ejecutor · Subsanación D2 (versión 2)
 
-Fuente de verdad: este archivo y `ESTRATEGIA-SUBSANACION-D2.md` (versión 2). No los reinterpretes. Si algo no está escrito, haz CONSULTA-AUDITOR. **Requisito:** «Autorizo D2-SUBSANACION».
+Fuente de verdad: este archivo, `ESTRATEGIA-SUBSANACION-D2.md` (versión 2), `ADENDA-01-HASH-A.md` y `ADENDA-02-CUSTODIA-VOTOS.md` (la custodia de votos sigue la adenda 02). No los reinterpretes. Si algo no está escrito, haz CONSULTA-AUDITOR. **Requisito:** «Autorizo D2-SUBSANACION».
 
 ## Paso 1 · Normalizar y validar (offline)
 ```
