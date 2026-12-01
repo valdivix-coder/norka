@@ -6,7 +6,8 @@ import {detectarDivision,type ContextoR3} from "../r3-offline/comprobaciones";
 import {compuertaFinal,type Evidencia} from "../r3-3-offline/compuertas";
 
 export type ReglasR34={A_modoCompartido:boolean;B_argumentoAjeno:boolean;C_poseedorAjeno:boolean;D_anclaDomestica:boolean;E_descarteProhibido:boolean;F_singular:boolean;G_beneficiarioMediado:boolean};
-export const R34_REGLAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:true,B_argumentoAjeno:true,C_poseedorAjeno:true,D_anclaDomestica:true,E_descarteProhibido:true,F_singular:true,G_beneficiarioMediado:true});
+export const R34_REGLAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:true,B_argumentoAjeno:true,C_poseedorAjeno:true,D_anclaDomestica:true,E_descarteProhibido:true,F_singular:true,G_beneficiarioMediado:false});
+// G desactivada desde el paso 5: en E4 retira 20/43 correctas («para el termo de P»: objeto, no persona). Pendiente de CONSULTA.
 export const R34_APAGADAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:false,B_argumentoAjeno:false,C_poseedorAjeno:false,D_anclaDomestica:false,E_descarteProhibido:false,F_singular:false,G_beneficiarioMediado:false});
 export type EvidenciaR34=Omit<Evidencia,"tipo">&{tipo:Evidencia["tipo"]|"descarte_en_titulo"};
 export type R34={salida:SalidaInternaV71;revisiones:{indice:number;origen:number[];fusion:boolean;evidencias:EvidenciaR34[]}[];registros:{indice:number;evidencias:EvidenciaR34[]}[];fusiones:number[][]};
@@ -86,6 +87,11 @@ function emparejar(segmentos:Segmento[],es:readonly ElementoInternoV71[],ctx:Con
  return mapa;
 }
 const expBenef=(s:string,e:ElementoInternoV71)=>!!e.persona_a_cargo&&new RegExp("\\b(?:para|a)\\s+"+esc(canon(e.persona_a_cargo))+"\\b").test(canon(s));
+
+// ---- R34-A (paso 5): respaldo verbal. Una acción cuyo verbo no aparece en la captura con morfología
+// verbal regular es una acción sin respaldo: no habilita el modo compartido ni cubre argumentos de otra.
+const finVerbal="(?:ar|er|ir|a|e|an|en|amos|emos|ad|ed|id|ando|iendo|ado|ada|ados|adas|ido|ida|idos|idas)(?:selo|sela|selos|selas|les|le|los|las|lo|la|se)?";
+const respaldoVerbal=(texto:string,e:ElementoInternoV71)=>{const vs=ws(e.titulo).filter(w=>infinitivo.test(w)).map(lemas),fuente=ws(texto);return vs.some(v=>{const raiz=v.slice(0,-2);return raiz.length>=2&&fuente.some(w=>new RegExp("^"+esc(raiz)+finVerbal+"$","u").test(w));});};
 
 // ---- R34-F: igualdad de sustantivos por formas candidatas ----
 const candidatos=(w:string)=>{const c=new Set([w]);if(w.endsWith("s"))c.add(w.slice(0,-1));if(w.endsWith("es"))c.add(w.slice(0,-2));if(w.endsWith("ces"))c.add(w.slice(0,-3)+"z");return c;};
@@ -195,7 +201,8 @@ export function comprobarR34(texto:string,raw:SalidaInternaV71,ctx:ContextoR3,re
  const sinSalida=segmentos.filter((_,i)=>!mapa.includes(i));
  const esFusion=(i:number)=>!!fusiones.find(x=>x[0]===origen[i]);
  // R34-A: emparejamiento inseguro si una tarea no fusionada no tiene segmento o sobra un segmento.
- const inseguro=R.A_modoCompartido&&(sinSalida.length>0||elementos.some((e,i)=>e.tipo!=="nota"&&!esFusion(i)&&mapa[i]===-1));
+ const sueltas=elementos.flatMap((e,i)=>e.tipo!=="nota"&&!esFusion(i)&&mapa[i]===-1?[e]:[]);
+ const inseguro=R.A_modoCompartido&&(sinSalida.length>0||sueltas.length>0)&&sueltas.every(e=>respaldoVerbal(texto,e));
  const cob=inseguro||R.B_argumentoAjeno?cobertura(s,elementos,ctx,R):[];
  const revisiones:R34["revisiones"]=[],registros:R34["registros"]=[];
  const global=!inseguro&&compartido?faltantes(compartido,{...elementos[0],titulo:elementos.map(e=>e.titulo).join("; "),tiempo:elementos.flatMap(e=>e.tiempo)},ctx,"global",R):[];
@@ -212,7 +219,8 @@ export function comprobarR34(texto:string,raw:SalidaInternaV71,ctx:ContextoR3,re
     // R34-B: lo que está en el título de otra acción no se exige localmente si la captura queda cubierta;
     // si no queda cubierta, no se descarta nada (las evidencias locales siguen degradando).
     if(R.B_argumentoAjeno&&cob.length===0){
-     const otros=elementos.filter((_,k)=>k!==i).map(x=>x.titulo);
+     // Solo cubren las acciones emparejadas a un segmento (paso 5).
+     const otros=elementos.filter((_,k)=>k!==i&&mapa[k]!==-1).map(x=>x.titulo);
      const enOtro=(x:Evidencia)=>x.tipo==="numero"?otros.some(t=>numeros(t).some(y=>y.v===(num[canon(x.fragmento)]??canon(x.fragmento)))):x.tipo==="monto"?otros.some(t=>montos(t).some(y=>y.v===valMonto(x.fragmento))):x.tipo==="condicion"?otros.some(t=>condiciones(t).some(y=>normCond(y)===normCond(x.fragmento))):x.tipo==="sustantivo"?otros.some(t=>sustEn(x.fragmento,t,R)):false;
      loc=loc.filter(x=>!enOtro(x));
     }

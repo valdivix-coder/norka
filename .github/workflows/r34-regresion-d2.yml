@@ -1,0 +1,85 @@
+name: R3.4 regresión D2 (ronda contada)
+# DICTAMEN-S7 §5 A3: como mucho 3 rondas sobre D2. Cada ronda se activa SOLO cambiando RONDA-D2, en el primer
+# intento. Replay de la salida interna original del paquete ciego; sin proveedor. Control: reglas apagadas =
+# resultado oficial (si falla, no se publica nada y la ronda no cuenta). La clave solo agrega por brazo.
+on:
+  push:
+    branches: [r3-4-offline]
+    paths:
+      - 'evals/r3-4-offline/RONDA-D2'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  regresion_d2:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Ronda válida (1 a 3) y pruebas de mecanismo en verde
+        run: |
+          set -euo pipefail
+          r=$(cat evals/r3-4-offline/RONDA-D2); echo "R34_RONDA $r"; [[ "$r" =~ ^[123]$ ]]
+          test "$(cat evals/r3-4-offline/FASE)" = implementacion
+          npx --no-install vitest run --config evals/r3-4-offline/vitest.mecanismo.mts
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46574202544
+          name: d2-paquete-ciego-jueces
+          path: /tmp/paquete
+      - name: Verificar paquete y recuperar votos en el runner
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+          D2_DESTINO: /tmp/v
+        run: |
+          set -euo pipefail
+          echo '800f8d42a030d89ad7b85e60a441e83315800cc3a7e3ee492cf21ed28ac01eea  /tmp/paquete/PAQUETE-D2-CIEGO.json' | sha256sum -c -
+          dir=docs/inteligencia/referentes-r2/d2/custodia-votos
+          bash evals/d2-auditoria/puente_cifrado.sh verificar "$dir" "$dir/CLAVE-PRIVADA.pem.enc"
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46574202544
+          name: d2-clave-cifrada-no-entregar
+          path: /tmp/k
+      - name: Clave sellada (solo para agregar por brazo)
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          cd /tmp/k
+          jq -r '.shaCifrado+"  CLAVE-D2.enc"' SELLO-CLAVE-D2.json | sha256sum -c -
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -a -pass env:D2_CUSTODIA_PASSWORD -in CLAVE-D2.enc -out /tmp/clave.json
+          jq -r '.shaClaro+"  /tmp/clave.json"' SELLO-CLAVE-D2.json | sha256sum -c -
+      - name: Regresión D2 con control contra el oficial
+        env:
+          D2_PAQUETE: /tmp/paquete/PAQUETE-D2-CIEGO.json
+          D2_VOTOS_A: /tmp/v/N-A.json
+          D2_VOTOS_B: /tmp/v/N-B.json
+          D2_CLAVE: /tmp/clave.json
+          D2_SALIDA_R34: /tmp/R34-D2.json
+        run: |
+          set -euo pipefail
+          umask 077
+          export D2_RONDA=$(cat evals/r3-4-offline/RONDA-D2)
+          npx --no-install vitest run --config evals/r3-4-offline/vitest.d2.mts > /tmp/d2.log 2>&1 || { grep -E 'AssertionError|Tests |FAIL|^ *[-+] ' /tmp/d2.log | head -40; exit 1; }
+          grep -E 'Tests ' /tmp/d2.log
+          test -s /tmp/R34-D2.json
+          echo "R34_D2 $(jq -c . /tmp/R34-D2.json)"
+          echo "R34_D2_SHA256 $(sha256sum /tmp/R34-D2.json | cut -d' ' -f1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34-regresion-d2
+          path: /tmp/R34-D2.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf /tmp/v /tmp/paquete /tmp/k /tmp/clave.json /tmp/d2.log
