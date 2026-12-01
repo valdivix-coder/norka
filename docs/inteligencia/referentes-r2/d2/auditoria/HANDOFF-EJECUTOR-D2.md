@@ -12,7 +12,7 @@ python3 -I evals/d2-auditoria/test_auditoria_d2.py
 ```
 Aceptación:
 - Originales A `f21e900f…26e7` y B `b8b76225…2874932`.
-- Normalizados A `dc42dc0b6b009641cbf02ca1a714f734d2be853a2fb7f9d9d91c747ca14b3a6` y B `50ba58cfadb3c350a0c7026bdd4a37922182c00e24aa436883f2ffdaa5afa357`.
+- Normalizados A `dc42dc0bf6b009641cbf02ca1a714f734d2be853a2fb7f9d9d91c747ca14b3a6` y B `50ba58cfadb3c350a0c7026bdd4a37922182c00e24aa436883f2ffdaa5afa357`.
 - C1 y C2 = 0.
 - Originales, normalizados y laterales custodiados **cifrados** en la rama `custodia-d2-votos`. En Git solo hashes y registros sin texto.
 
