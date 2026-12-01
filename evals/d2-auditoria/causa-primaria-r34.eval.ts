@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {comprobarR33} from "../r3-3-offline/compuertas";
 import type {ElementoInternoV71} from "../../src/core/contracts/interpretacion-interna-v7-1";
-import {diagnosticar,agregar,fallaSingular,singularR33} from "./causa_primaria";
+import {diagnosticar,agregar,fallaSingular,singularR33,subtipo} from "./causa_primaria";
 
 const ctx={personas_a_cargo:["Amaro","Zulema","El hogar"],integrantes:["Odette"]};
 const e=(titulo:string,p:string|null=null):ElementoInternoV71=>({tipo:"tarea",titulo,persona_a_cargo:p,persona_base:p?"nombrada":"ninguna",ambito:"Compras",tiempo:[],alcance:"ninguno",plazo_fecha:null,plazo_hora:null,recurrencia:null,dirigida_a:null,confianza:"alta",motivo_nota:null});
@@ -30,6 +30,13 @@ test("emparejamiento domina en la jerarquía",()=>{
 test("sin evidencias: residuo explícito, no se inventa causa",()=>{
  const d=diagnosticar("Pulir el mosaico",[e("Pulir el mosaico")],0,[],ctx);
  expect(d).toEqual({categorias:[],banderas:[],primaria:"argumento_propio"});
+});
+test("subtipos del residuo sin texto",()=>{
+ expect(subtipo("Pintar la reja de la casa",e("Pintar la reja","El hogar"),"casa")).toBe("ancla_domestica");
+ expect(subtipo("Lavar el auto (no la moto)",e("Lavar el auto"),"moto")).toBe("entre_parentesis");
+ expect(subtipo("Comprar cuadernos de colegio",{...e("Comprar cuadernos"),ambito:"Colegio"},"colegio")).toBe("campo_estructurado");
+ expect(subtipo("Ordenar la ropería",e("Ordenar el ropero"),"roperia")).toBe("raiz_compartida");
+ expect(subtipo("Regar el jardín",e("Regar"),"jardin")).toBe("otro");
 });
 test("agregado: coocurrencia simétrica y marginales por acción",()=>{
  const a=agregar([{categorias:["a","b"],banderas:["emparejamiento","alcance_otra_accion"],primaria:"emparejamiento"},{categorias:["b"],banderas:["identidad"],primaria:"identidad"}]);
