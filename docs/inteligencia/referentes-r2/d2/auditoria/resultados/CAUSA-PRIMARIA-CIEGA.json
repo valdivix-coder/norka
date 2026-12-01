@@ -1,0 +1,332 @@
+{
+ "tipo": "complementaria ciega (C1, DICTAMEN-S7)",
+ "nota": "Sin clave de brazos. Códigos ciegos, sin texto de capturas. Jerarquía: emparejamiento → alcance_otra_accion → implementacion_singular → identidad → argumento_propio",
+ "reproduce": 56,
+ "total": 56,
+ "acciones": 19,
+ "marginales": {
+  "no_emparejado:local": 11,
+  "sustantivo:global": 2,
+  "sustantivo:local": 15,
+  "numero:local": 8,
+  "identidad": 4
+ },
+ "coocurrencia": {
+  "no_emparejado:local": {
+   "no_emparejado:local": 11,
+   "sustantivo:global": 2,
+   "sustantivo:local": 7,
+   "identidad": 2,
+   "numero:local": 4
+  },
+  "sustantivo:global": {
+   "no_emparejado:local": 2,
+   "sustantivo:global": 2,
+   "sustantivo:local": 2
+  },
+  "sustantivo:local": {
+   "no_emparejado:local": 7,
+   "sustantivo:global": 2,
+   "sustantivo:local": 15,
+   "numero:local": 8,
+   "identidad": 4
+  },
+  "numero:local": {
+   "numero:local": 8,
+   "sustantivo:local": 8,
+   "identidad": 4,
+   "no_emparejado:local": 4
+  },
+  "identidad": {
+   "identidad": 4,
+   "no_emparejado:local": 2,
+   "numero:local": 4,
+   "sustantivo:local": 4
+  }
+ },
+ "primaria": {
+  "emparejamiento": 11,
+  "alcance_otra_accion": 4,
+  "argumento_propio": 4
+ },
+ "banderas": {
+  "emparejamiento": 11,
+  "argumento_propio": 8,
+  "alcance_otra_accion": 8,
+  "identidad": 4
+ },
+ "subtiposPropio": {
+  "raiz_compartida": 1,
+  "ancla_domestica": 5,
+  "entre_parentesis": 2
+ },
+ "accionesConUnaSolaCausa": 10,
+ "porAccion": [
+  {
+   "codigo": "D2-0692c20304dbe3bae222",
+   "indice": 0,
+   "categorias": [
+    "no_emparejado:local",
+    "sustantivo:global",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "emparejamiento",
+    "argumento_propio"
+   ],
+   "primaria": "emparejamiento",
+   "subtipos": [
+    "raiz_compartida"
+   ]
+  },
+  {
+   "codigo": "D2-1ac61e899008efdba8c2",
+   "indice": 0,
+   "categorias": [
+    "numero:local",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "alcance_otra_accion"
+   ],
+   "primaria": "alcance_otra_accion"
+  },
+  {
+   "codigo": "D2-23182aec3a4da6e2cd20",
+   "indice": 0,
+   "categorias": [
+    "no_emparejado:local",
+    "sustantivo:global",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "emparejamiento",
+    "argumento_propio"
+   ],
+   "primaria": "emparejamiento",
+   "subtipos": [
+    "ancla_domestica"
+   ]
+  },
+  {
+   "codigo": "D2-2aaa82b95aea9eded64b",
+   "indice": 0,
+   "categorias": [
+    "identidad",
+    "no_emparejado:local",
+    "numero:local",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "emparejamiento",
+    "alcance_otra_accion",
+    "identidad"
+   ],
+   "primaria": "emparejamiento"
+  },
+  {
+   "codigo": "D2-2aaa82b95aea9eded64b",
+   "indice": 1,
+   "categorias": [
+    "identidad",
+    "numero:local",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "alcance_otra_accion",
+    "identidad"
+   ],
+   "primaria": "alcance_otra_accion"
+  },
+  {
+   "codigo": "D2-2f0ad42e23c05bad0f82",
+   "indice": 0,
+   "categorias": [
+    "no_emparejado:local",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "emparejamiento",
+    "argumento_propio"
+   ],
+   "primaria": "emparejamiento",
+   "subtipos": [
+    "ancla_domestica"
+   ]
+  },
+  {
+   "codigo": "D2-2f0ad42e23c05bad0f82",
+   "indice": 1,
+   "categorias": [
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "argumento_propio"
+   ],
+   "primaria": "argumento_propio",
+   "subtipos": [
+    "ancla_domestica"
+   ]
+  },
+  {
+   "codigo": "D2-41563d1176d816448e9a",
+   "indice": 0,
+   "categorias": [
+    "no_emparejado:local"
+   ],
+   "banderas": [
+    "emparejamiento"
+   ],
+   "primaria": "emparejamiento"
+  },
+  {
+   "codigo": "D2-4b43aee6ece666e9ec79",
+   "indice": 0,
+   "categorias": [
+    "numero:local",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "alcance_otra_accion"
+   ],
+   "primaria": "alcance_otra_accion"
+  },
+  {
+   "codigo": "D2-6efa0241c5951c737bbc",
+   "indice": 0,
+   "categorias": [
+    "no_emparejado:local"
+   ],
+   "banderas": [
+    "emparejamiento"
+   ],
+   "primaria": "emparejamiento"
+  },
+  {
+   "codigo": "D2-8407909ce3f7875b0734",
+   "indice": 0,
+   "categorias": [
+    "no_emparejado:local",
+    "numero:local",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "emparejamiento",
+    "alcance_otra_accion"
+   ],
+   "primaria": "emparejamiento"
+  },
+  {
+   "codigo": "D2-856e0b7e6a8fa050d171",
+   "indice": 0,
+   "categorias": [
+    "no_emparejado:local",
+    "numero:local",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "emparejamiento",
+    "alcance_otra_accion",
+    "argumento_propio"
+   ],
+   "primaria": "emparejamiento",
+   "subtipos": [
+    "ancla_domestica"
+   ]
+  },
+  {
+   "codigo": "D2-89385161f34d6d9c3b24",
+   "indice": 0,
+   "categorias": [
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "argumento_propio"
+   ],
+   "primaria": "argumento_propio",
+   "subtipos": [
+    "entre_parentesis"
+   ]
+  },
+  {
+   "codigo": "D2-b05a7dfc3b5f38ce582e",
+   "indice": 0,
+   "categorias": [
+    "no_emparejado:local"
+   ],
+   "banderas": [
+    "emparejamiento"
+   ],
+   "primaria": "emparejamiento"
+  },
+  {
+   "codigo": "D2-bd25a2d6cc05d85d64e4",
+   "indice": 0,
+   "categorias": [
+    "no_emparejado:local"
+   ],
+   "banderas": [
+    "emparejamiento"
+   ],
+   "primaria": "emparejamiento"
+  },
+  {
+   "codigo": "D2-c22f96a592ccfbc84cd2",
+   "indice": 0,
+   "categorias": [
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "argumento_propio"
+   ],
+   "primaria": "argumento_propio",
+   "subtipos": [
+    "ancla_domestica"
+   ]
+  },
+  {
+   "codigo": "D2-c9ea54e1d4e7726cd023",
+   "indice": 0,
+   "categorias": [
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "argumento_propio"
+   ],
+   "primaria": "argumento_propio",
+   "subtipos": [
+    "entre_parentesis"
+   ]
+  },
+  {
+   "codigo": "D2-d0fac6820c9c2fb01385",
+   "indice": 0,
+   "categorias": [
+    "identidad",
+    "no_emparejado:local",
+    "numero:local",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "emparejamiento",
+    "alcance_otra_accion",
+    "identidad"
+   ],
+   "primaria": "emparejamiento"
+  },
+  {
+   "codigo": "D2-d0fac6820c9c2fb01385",
+   "indice": 1,
+   "categorias": [
+    "identidad",
+    "numero:local",
+    "sustantivo:local"
+   ],
+   "banderas": [
+    "alcance_otra_accion",
+    "identidad"
+   ],
+   "primaria": "alcance_otra_accion"
+  }
+ ]
+}

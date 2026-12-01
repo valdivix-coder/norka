@@ -1,5 +1,9 @@
 # Fase 2 — Captura
 
+## 1-dic-2026 · R3.4 paso 1 — C1 causa primaria ciega y C3 errata
+
+Rama `r3-4-offline` desde 8a9d478, según [DICTAMEN-S7](/docs/inteligencia/referentes-r2/d2/auditoria/DICTAMEN-S7.md). CI [46706458422](https://github.com/valdivix-coder/norka/actions/runs/46706458422) verde: replay 56/56, 19 correctas retiradas, marginales iguales al auditor. Causa primaria: emparejamiento 11 (11 capturas), argumento de otra acción 4, argumento propio 4 (ancla doméstica 5, paréntesis 2, raíz 1 como subtipos), singularización 0 e identidad 0 como primarias. [Informe](/docs/inteligencia/referentes-r2/d2/auditoria/INFORME-C1-CAUSA-PRIMARIA.md), resultado SHA256 6e8138fb…3155, idéntico al del runner. Errata C3: G4 también falla; 15 % = L1 1/5 + L2 3/5 del plan transversal; runs D2 verificados por API. Sin proveedor, clave ni consolidación. Formal 4/30, 15 % ponderado. Hoja post-D2: S1–S5 cerradas (5/12); S6 R3.4 en paso 1 de 6. Siguiente: R3.4 paso 2 (C2, `R34-REGLAS.md`). Vuelta atrás: borrar la rama.
+
 ## 1-dic-2026 · D2 cerrado, consulta S7
 
 Consolidación única en [CI 46679049014](https://github.com/valdivix-coder/norka/actions/runs/46679049014). R3.3 pierde 19/47 preselecciones correctas y conserva 1 insegura. Fidelidad oficial 106/160 e interna 100/160. R3.3 inelegible para E5. [Consulta, evidencia y diseño R3.4/D3](/docs/inteligencia/referentes-r2/d2/auditoria/CONSULTA-AUDITOR-S7.md). Formal 4/30, 15 % ponderado. Siguiente: dictamen del auditor. Conservar esta medición y su activación consumida en cualquier reversión.
