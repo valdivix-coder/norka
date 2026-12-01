@@ -1,0 +1,20 @@
+{
+  "activa": true,
+  "frase": "Autorizo R3-D2-CONTINUACIÓN",
+  "modelo": "gemini-3.5-flash-lite",
+  "desde": 31,
+  "hasta": 160,
+  "maxSolicitudesAdicionales": 138,
+  "maxSolicitudesAcumuladas": 169,
+  "maxReintentosTecnicos": 8,
+  "reintento31Cuenta": true,
+  "countTokens": 0,
+  "presupuestoAdicional": 0,
+  "freeTier": true,
+  "planSha256": "b336b6f82e726a48adb5f5013f0ee4dc14f31768e7a5bde6665facba36125e80",
+  "adaptadoSha256": "5ff7e7b6925a135b6ddf9b2e0f0b17f054384800ddf61c6d26001095cbc1b2f6",
+  "checkpointOriginalSha256": "d685758c8be2b6e7d386d89e6de246dbe7389ff94103493a2d1c28898aae7e09",
+  "commitCongelacion": "28d6f5fa67307c498b9ca3b058771e79c07dfc80",
+  "ciOffline": 46563482662,
+  "politica": "FREE-TIER-PERMANENTE"
+}
