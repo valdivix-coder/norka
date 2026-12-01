@@ -3,7 +3,7 @@
 // (+) la regla debe evitar una degradación injustificada; (−) la degradación debe mantenerse;
 // (mantener) un caso correcto sigue preseleccionable. Ver R34-REGLAS.md.
 import {test,expect,describe} from "vitest";
-import {comprobarR34,R34_APAGADAS,type R34} from "./compuertas";
+import {comprobarR34,R34_APAGADAS,R34_REGLAS,type R34} from "./compuertas";
 import {comprobarR33} from "../r3-3-offline/compuertas";
 import type {ElementoInternoV71} from "../../src/core/contracts/interpretacion-interna-v7-1";
 
@@ -22,6 +22,8 @@ describe("R34-A modo compartido",()=>{
  test("(−) segunda acción omitida",()=>degrada(run("Pulir el mosaico y el mantel doblarlo",e("Pulir el mosaico"))));
  test("(−) número perdido en modo compartido",()=>alguna(run("Comprar el tapiz y dos manteles",e("Comprar el tapiz"),e("Comprar manteles"))));
  test("(−) multiplicidad: mismo número para dos objetos distintos",()=>{const r=run("Comprar dos tapices y dos manteles",e("Comprar dos tapices"),e("Comprar manteles"));expect(r.registros.some(x=>x.evidencias.some(y=>y.degrada&&y.tipo==="numero"))).toBe(true);});
+ test("(−) paso 5: acción sin respaldo verbal no habilita el modo compartido",()=>degrada(run("El mosaico está sucio; doblar el mantel",e("Limpiar el mosaico"),e("Doblar el mantel")),0));
+ test("(−) paso 5: el título de una acción sin respaldo no cubre argumentos de otra",()=>expect(degr(run("Las cajas necesitan cinta; comprar dos rollos",e("Encintar las cajas"),e("Comprar dos rollos")),1,"sustantivo").map(x=>x.fragmento)).toContain("cajas"));
  test("(mantener) coordinación ordinaria emparejada",()=>{const r=run("Pulir el mosaico y doblar el mantel",e("Pulir el mosaico"),e("Doblar el mantel"));limpio(r,0);limpio(r,1);});
 });
 
@@ -75,7 +77,9 @@ describe("R34-F singularización (C6)",()=>{
  test("(mantener) manteles / mantel y flores / flor",()=>{limpio(run("Doblar los manteles",e("Doblar el mantel")));limpio(run("Regar las flores",e("Regar la flor")));});
 });
 
-describe("R34-G beneficiario mediado por poseedor",()=>{
+describe("R34-G beneficiario mediado por poseedor (desactivada por defecto desde el paso 5; mecanismo con G activada)",()=>{
+ const run=(t:string,...elementos:ElementoInternoV71[])=>comprobarR34(t,{elementos,descartes:[]},ctx,{...R34_REGLAS,G_beneficiarioMediado:true});
+ test("G desactivada por defecto",()=>expect(R34_REGLAS.G_beneficiarioMediado).toBe(false));
  test("(+) a la profesora de P asignada a P",()=>degrada(run("Llevar la carpeta a la profesora de Zulema",e("Llevar la carpeta a la profesora de Zulema","Zulema")),0,"identidad"));
  test("(+) para el vecino de P asignada a P",()=>degrada(run("Comprar el mantel para el vecino de Amaro",e("Comprar el mantel para el vecino de Amaro","Amaro")),0,"identidad"));
  test("(+) plural",()=>degrada(run("Llevar los mosaicos a los vecinos de Zulema",e("Llevar los mosaicos a los vecinos de Zulema","Zulema")),0,"identidad"));
