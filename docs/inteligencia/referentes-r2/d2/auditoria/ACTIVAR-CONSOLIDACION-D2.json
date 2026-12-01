@@ -1,0 +1,11 @@
+{
+  "frase": "ACTIVAR-CONSOLIDACION-D2",
+  "commitPreparacion": "6705a6c00dd4b88a9ad98ba6729d0509644f4d12",
+  "runCiego": 46678841880,
+  "conteoP1": {
+    "positivo": 4,
+    "negativo": 5,
+    "indeterminado": 2
+  },
+  "intentos": 1
+}
