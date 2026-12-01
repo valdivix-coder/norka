@@ -18,7 +18,8 @@ for campo in ("p1", "p1_resumen", "preseleccion", "validez_jueces", "accionabili
 
 ref = esperado["causa_raiz_ciega_R33"]
 assert causa["reproduce"] == ref["reproduce"] == causa["total"] == ref["total"] == 56
-motivos = Counter()
+acciones = set()
+evidencias = Counter()
 riesgos = 0
 for fila in causa["filas"]:
     if fila["correcta"] and fila["retirada"]:
@@ -26,15 +27,17 @@ for fila in causa["filas"]:
             clave = evidencia["tipo"]
             if evidencia["alcance"]:
                 clave += ":" + evidencia["alcance"]
-            motivos[clave] += 1
+            acciones.add((fila["codigo"], fila["indice"], clave))
+            evidencias[clave] += 1
     if fila["insegura"] and not fila["retirada"] and not fila["evidencias"]:
         riesgos += 1
+motivos = Counter(clave for _, _, clave in acciones)
 if motivos != ref["motivos"] or riesgos != ref["insegura_no_retirada_sin_evidencia_de_compuerta"]:
     print("Conteos observados", dict(motivos), "riesgos", riesgos)
     raise ValueError("Discrepancia en causa raíz ciega")
 
 resumen = {k: ciego[k] for k in ("p1_resumen", "preseleccion", "validez_jueces", "accionabilidad")}
-resumen.update(reproduce=causa["reproduce"], total=causa["total"], motivos=dict(motivos), riesgos=riesgos)
+resumen.update(reproduce=causa["reproduce"], total=causa["total"], acciones_por_categoria=dict(motivos), evidencias_por_categoria=dict(evidencias), riesgos=riesgos)
 salida = Path("/tmp/CONTRASTE-CIEGO.json")
 salida.write_text(json.dumps(resumen, sort_keys=True, ensure_ascii=False) + "\n")
 print(salida.read_text(), end="")

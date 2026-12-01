@@ -35,7 +35,7 @@ jobs:
           echo '800f8d42a030d89ad7b85e60a441e83315800cc3a7e3ee492cf21ed28ac01eea  /tmp/paquete/PAQUETE-D2-CIEGO.json' | sha256sum -c -
           dir=docs/inteligencia/referentes-r2/d2/custodia-votos
           bash evals/d2-auditoria/puente_cifrado.sh verificar "$dir" "$dir/CLAVE-PRIVADA.pem.enc"
-      - name: Reproducir y contrastar antes de la clave
+      - name: Contrastar acciones distintas por categoría (Adenda 04)
         env:
           D2_PAQUETE: /tmp/paquete/PAQUETE-D2-CIEGO.json
           D2_VOTOS_A: /tmp/v/N-A.json
