@@ -1,0 +1,48 @@
+name: D2 R3-D2-160 ejecución única
+on:
+  push:
+    branches: [d2-adaptador-offline]
+    paths: ['docs/inteligencia/referentes-r2/d2/adaptador/ACTIVAR-R3-D2-160.json']
+permissions:
+  contents: read
+concurrency:
+  group: norka-evaluacion-sintetica
+  cancel-in-progress: false
+jobs:
+  generativo:
+    if: github.run_attempt == 1 && github.ref == 'refs/heads/d2-adaptador-offline'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test evals/d2-adaptador/adaptador.check.mjs
+      - run: npx vitest run --config evals/d2-adaptador/vitest.transporte.mts
+      - run: npx vitest run --config evals/d2-adaptador/vitest.mts
+      - name: Obtener exclusivamente custodia D2
+        run: git fetch origin refs/heads/custodia-d2
+      - name: Revalidar D2 sin proveedor
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+        run: node evals/d2-adaptador/preflight-real.mjs
+      - name: Ejecutar únicamente plan congelado
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          D2_ADAPTADO_FILE: ${{ runner.temp }}/d2-privado/adaptado.json
+        run: npx vitest run --config evals/d2-adaptador/vitest.real.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-r3-160-original
+          path: /tmp/d2-real/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Eliminar temporales claros
+        if: always()
+        run: rm -rf "${RUNNER_TEMP}/d2-privado"

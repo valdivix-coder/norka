@@ -1,0 +1,61 @@
+name: D2 congelación adaptador y transporte simulado
+on:
+  push:
+    branches: [d2-adaptador-offline]
+    paths: ['docs/inteligencia/referentes-r2/d2/adaptador/CONGELACION-ADAPTADOR.json']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  sellar:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node --test evals/d2-adaptador/adaptador.check.mjs
+      - run: npx vitest run --config evals/d2-adaptador/vitest.transporte.mts
+      - run: npx vitest run --config evals/d2-adaptador/vitest.mts
+      - run: npx tsc --noEmit -p tsconfig.json
+      - name: Verificar y custodiar plan, validación y registro cifrado
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest="docs/inteligencia/referentes-r2/d2/adaptador/originales"
+          mkdir -p "$dest"
+          test ! -e "$dest/15446040953.zip"
+          gh api repos/valdivix-coder/norka/actions/artifacts/15446040953/zip > "$dest/15446040953.zip"
+          python3 - <<'PY'
+          import hashlib,json,zipfile,subprocess,pathlib
+          root=pathlib.Path("docs/inteligencia/referentes-r2/d2/adaptador/"); s=json.loads((root/"CONGELACION-ADAPTADOR.json").read_text()); dest=root/"originales"
+          h=lambda b:hashlib.sha256(b).hexdigest()
+          z=dest/"15446040953.zip"; assert h(z.read_bytes())==s["zipSha256"]
+          with zipfile.ZipFile(z) as f:
+              assert set(f.namelist())==set(s["archivos"])
+              for n,expected in s["archivos"].items():
+                  b=f.read(n); assert h(b)==expected,n
+                  (dest/n).write_bytes(b)
+          p=json.loads((dest/"PLAN-D2-HUELLAS.json").read_text())
+          a=p["posiciones"]; assert p["planSha256"]==s["planSha256"]==h(json.dumps(a,ensure_ascii=False,separators=(",",":")).encode())
+          assert len(a)==160 and len({x["sha256"] for x in a})==160 and len({x["id"] for x in a})==80
+          assert all(x["posicion"]==i+1 for i,x in enumerate(a))
+          assert all(a[i]["id"]==a[i+1]["id"] and {a[i]["brazo"],a[i+1]["brazo"]}=={"estructural","r2b"} for i in range(0,160,2))
+          assert sum(x["brazo"]=="estructural" for x in a[::2])==40
+          v=json.loads((dest/"VALIDACION-D2.json").read_text()); assert v["idaVuelta"] and v["elementos"]==90 and v["proveedor"]==0
+          assert not v["duplicados"]["excluirPrimario"] and v["duplicados"]["comparaciones"]==15200
+          frozen=json.load(open("docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/CONGELACION-D2.json"))
+          for path,blob in frozen["blobs"].items():
+              assert subprocess.check_output(["git","hash-object",path],text=True).strip()==blob,path
+          print("D2_CONGELACION_OK",len(a),len(frozen["blobs"]))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- "$dest"
+          git commit -m "D2: custodiar plan congelado de 160 posiciones y registro cifrado"
+          git push origin HEAD:refs/heads/d2-adaptador-offline

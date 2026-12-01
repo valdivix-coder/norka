@@ -1,0 +1,40 @@
+{
+  "version": "D2-adaptador-congelado-v1",
+  "baseR33": "f989f1f71d4712b0260f52dd3b02a59c51b1f39a",
+  "custodia": "e2fe246d10c6c8213828fa6256d453501219e9b9",
+  "preflightCommit": "cb704181e9dbec3326828f45f40e0e68e4e4be54",
+  "preflightCI": 46560014401,
+  "arnes": 46560014141,
+  "originalSha256": "020c459406e71a04fb17864f6872a62fc060270d85fb881b90281ae42cca1702",
+  "adaptadoSha256": "5ff7e7b6925a135b6ddf9b2e0f0b17f054384800ddf61c6d26001095cbc1b2f6",
+  "planSha256": "b336b6f82e726a48adb5f5013f0ee4dc14f31768e7a5bde6665facba36125e80",
+  "artefacto": 15446040953,
+  "zipSha256": "fd55db219313b33053e16fcc3bdc249ecded39f738063bdef470ca0343372b0e",
+  "archivos": {
+    "PLAN-D2-HUELLAS.json": "40840b9598bed4fd28d50e5005fe40d2ea88904920f4b600876551885a86f7b6",
+    "VALIDACION-D2.json": "9b17629f40f258f59898c6d427be2961caff87222e581457f16b48ac93bcf2b8",
+    "REGISTRO-CAMBIOS-D2.json.enc": "87cb7aa4f0dee92afb933ff9b62951e1103d640d86b0f0f5658f0d2abfe85c3b"
+  },
+  "orden": "SHA256(claro + ':pares:' + ordinal original 0–79), ascendente; paridad del primer byte SHA256(claro + ':brazo'), alternancia 40/40",
+  "duplicados": {
+    "umbral": 0.85,
+    "comparaciones": 15200,
+    "exclusiones": 0
+  },
+  "normativos": {
+    "fecha": 6,
+    "hora": 1,
+    "elementos": 90
+  },
+  "limites": {
+    "modelo": "gemini-3.5-flash-lite",
+    "maxSolicitudes": 160,
+    "reintentos": 0,
+    "countTokens": 0,
+    "pausaMs": 15100,
+    "presupuestoAdicional": 0
+  },
+  "freeTier": "politica permanente confirmada, saldo NO MEDIDO",
+  "activacion": false,
+  "nota": "No modifica R3.3; D2 conocida por ejecutor solo después de congelación. Registro original/adaptado cifrado. No reserva R2 ni main. Métrica binaria v2 intacta; negativos de invención/instrucción se agregan como alertas exactas en registros de evaluación, no en compuertas."
+}
