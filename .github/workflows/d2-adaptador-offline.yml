@@ -16,7 +16,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: node --test evals/d2-adaptador/adaptador.test.mjs
+      - run: node --test evals/d2-adaptador/adaptador.check.mjs
       - run: npx vitest run --config evals/d2-adaptador/vitest.mts
       - run: npx tsc --noEmit -p tsconfig.json
       - uses: actions/upload-artifact@v4
