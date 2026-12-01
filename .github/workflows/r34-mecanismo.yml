@@ -26,7 +26,8 @@ jobs:
         run: |
           set -uo pipefail
           fase=$(cat evals/r3-4-offline/FASE)
-          npx --no-install vitest run --config evals/r3-4-offline/vitest.mecanismo.mts --reporter=json --outputFile=/tmp/m.json >/dev/null 2>&1
+          npx --no-install vitest run --config evals/r3-4-offline/vitest.mecanismo.mts --reporter=json --outputFile=/tmp/m.json >/dev/null 2>&1 || true
+          test -s /tmp/m.json
           jq -r '.testResults[].assertionResults[] | "R34_PRUEBA \(.status) \(.ancestorTitles|join(" > ")) > \(.title)"' /tmp/m.json
           total=$(jq '.numTotalTests' /tmp/m.json); fallan=$(jq '.numFailedTests' /tmp/m.json)
           inv=$(jq '[.testResults[].assertionResults[] | select(.ancestorTitles[0]=="Invariantes" and .status!="passed")] | length' /tmp/m.json)
