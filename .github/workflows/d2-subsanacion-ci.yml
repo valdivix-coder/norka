@@ -4,18 +4,20 @@ on:
     branches: [auditoria-d2]
     paths:
       - '.github/workflows/d2-subsanacion-ci.yml'
+      - 'docs/inteligencia/referentes-r2/d2/auditoria/ACTIVAR-CONSOLIDACION-D2.json'
 permissions:
   contents: read
   actions: read
 jobs:
   ciego:
-    if: github.run_attempt == 1
+    if: github.run_attempt == 1 && github.event.head_commit.message != 'Activar una vez la consolidación D2 tras G4I_CIEGO_OK'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
       - uses: actions/setup-node@v7.1.0
         with:
           node-version: 24
@@ -47,6 +49,7 @@ jobs:
           python3 -I evals/d2-auditoria/complementarias_d2.py "$D2_PAQUETE" "$D2_VOTOS_A" "$D2_VOTOS_B" > /tmp/ciega.json
           npx --no-install vitest run --config evals/d2-auditoria/vitest.mts causa-raiz-r33.eval.ts > /tmp/replay.log 2>&1
           python3 -I evals/d2-auditoria/contrastar_ciego.py
+          python3 -I evals/d2-auditoria/internas_d2.py ciego
       - uses: actions/upload-artifact@v4
         with:
           name: d2-contraste-ciego
@@ -54,3 +57,93 @@ jobs:
           if-no-files-found: error
       - if: always()
         run: rm -rf /tmp/v /tmp/paquete /tmp/causa.json /tmp/ciega.json /tmp/replay.log
+  oficial_y_complementaria:
+    if: github.run_attempt == 1 && github.event.head_commit.message == 'Activar una vez la consolidación D2 tras G4I_CIEGO_OK'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46574202544
+          name: d2-paquete-ciego-jueces
+          path: /tmp/paquete
+      - name: Verificar paquete y recuperar votos en el runner
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+          D2_DESTINO: /tmp/v
+        run: |
+          set -euo pipefail
+          echo '800f8d42a030d89ad7b85e60a441e83315800cc3a7e3ee492cf21ed28ac01eea  /tmp/paquete/PAQUETE-D2-CIEGO.json' | sha256sum -c -
+          dir=docs/inteligencia/referentes-r2/d2/custodia-votos
+          bash evals/d2-auditoria/puente_cifrado.sh verificar "$dir" "$dir/CLAVE-PRIVADA.pem.enc"
+      - name: Verificar activación única y control ciego de G4 interna
+        env:
+          ACTIVACION: docs/inteligencia/referentes-r2/d2/auditoria/ACTIVAR-CONSOLIDACION-D2.json
+        run: |
+          set -euo pipefail
+          umask 077
+          test -f "$ACTIVACION"
+          test "$(git diff --name-only HEAD^ HEAD)" = "$ACTIVACION"
+          test "$(git diff --diff-filter=A --name-only HEAD^ HEAD)" = "$ACTIVACION"
+          test ! -e docs/inteligencia/referentes-r2/d2/auditoria/resultados/RESULTADO-D2-OFICIAL.json
+          test "$(jq -r .commitPreparacion "$ACTIVACION")" = "${{ github.event.before }}"
+          test "$(jq -r .frase "$ACTIVACION")" = "ACTIVAR-CONSOLIDACION-D2"
+          python3 -I evals/d2-auditoria/complementarias_d2.py /tmp/paquete/PAQUETE-D2-CIEGO.json /tmp/v/N-A.json /tmp/v/N-B.json > /tmp/ciega.json
+          python3 -I evals/d2-auditoria/internas_d2.py ciego
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46574202544
+          name: d2-clave-cifrada-no-entregar
+          path: /tmp/k
+      - name: Comprobar sellos y preparar entradas
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          cd /tmp/k
+          jq -r '.shaCifrado+"  CLAVE-D2.enc"' SELLO-CLAVE-D2.json | sha256sum -c -
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -a -pass env:D2_CUSTODIA_PASSWORD -in CLAVE-D2.enc -out /tmp/clave.json
+          jq -r '.shaClaro+"  /tmp/clave.json"' SELLO-CLAVE-D2.json | sha256sum -c -
+          cd "$GITHUB_WORKSPACE/docs/inteligencia/referentes-r2/d2/adaptador/originales"
+          echo '77b9c2e4d50c40ee2c742d73e7a714e00b9d7f40e21b46d8ba83d2606f62d16c  15449608531.zip' | sha256sum -c -
+          unzip -p 15449608531.zip checkpoint-combinado.json > /tmp/checkpoint.json
+          echo '1cc1ecfb5c1b7b38bf87e1665500c9849b14c5759feef43e9aaf7b9004170935  /tmp/checkpoint.json' | sha256sum -c -
+      - name: Consolidación oficial única
+        env:
+          D2_OFICIAL: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          npx --no-install vitest run --config evals/d2-auditoria/vitest.oficial.mts > /tmp/medir.log 2>&1
+          python3 -I evals/d2-auditoria/internas_d2.py oficial
+      - name: Complementarias y causa raíz por acciones distintas
+        env:
+          D2_PAQUETE: /tmp/paquete/PAQUETE-D2-CIEGO.json
+          D2_VOTOS_A: /tmp/v/N-A.json
+          D2_VOTOS_B: /tmp/v/N-B.json
+          D2_SALIDA: /tmp/causa.json
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -I evals/d2-auditoria/complementarias_d2.py "$D2_PAQUETE" "$D2_VOTOS_A" "$D2_VOTOS_B" /tmp/clave.json > /tmp/con-clave.json
+          npx --no-install vitest run --config evals/d2-auditoria/vitest.mts causa-raiz-r33.eval.ts > /tmp/replay.log 2>&1
+          python3 -I evals/d2-auditoria/internas_d2.py complementar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: d2-resultados-agregados
+          path: /tmp/publicar/*.json
+          if-no-files-found: ignore
+      - if: always()
+        run: rm -rf /tmp/k /tmp/clave.json /tmp/filas.json /tmp/oficial.json /tmp/checkpoint.json /tmp/v /tmp/paquete /tmp/con-clave.json /tmp/ciega.json /tmp/causa.json /tmp/replay.log /tmp/medir.log
