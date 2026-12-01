@@ -127,6 +127,14 @@ Las instancias citan códigos ciegos e índice de D2 (C1). Ninguna cita revela u
 ## Aceptación (resumen del dictamen §6; detalle allí)
 G2 = 0 y G3 ≤ 10 % en E4 y D2; criterio R3 de la tabla de arriba; ablación por regla; determinismo; p95 < 20 ms; hash del prompt, del normalizador y de `metricas-d2.ts` sin cambios. Como mucho 3 rondas de regresión sobre D2. Una regla sin efecto medible ni prueba que la justifique se retira.
 
+## Notas de implementación (paso 4)
+- **A:** el emparejamiento inseguro se decide solo con tareas no fusionadas (las notas no cuentan). En modo compartido, la cobertura sustituye a `no_emparejado`, a las evidencias locales y a la evidencia global del antecedente. La cobertura usa los títulos de todos los elementos, notas incluidas, porque una nota también conserva contenido.
+- **B:** en modo local, si la captura no queda cubierta, B no descarta nada y tampoco añade evidencias. Así no crea degradaciones que R3.3 no tenía.
+- **C:** cuentan las tareas no-nota de la salida ya fusionada.
+- **E:** la prohibición se aplica a todos los descartes: los declarados por el modelo, los de R3.3 y los nuevos de E. Solo mira núcleos nominales y números, nunca verbos.
+- **G:** el alcance es la captura original completa, igual que la comprobación literal de identidad.
+- Con `R34_APAGADAS` el resultado es idéntico a R3.3, comprobado en las 52 pruebas y en las 130 salidas reales de E4.
+
 ## Fuera de alcance
 - Perífrasis verbales («va a», «tiene que») como mejora de segmentación: no hay instancia D2 identificable sin texto. Solo se cubren mediante el modo compartido de A.
 - Pérdidas del modelo (R4), normalizador y evaluador (protocolo v3): fuera de R3.4.

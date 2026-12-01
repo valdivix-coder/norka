@@ -34,3 +34,5 @@ jobs:
           echo "R34_FASE $fase R34_TOTAL $total R34_FALLAN $fallan R34_INVARIANTES_FALLAN $inv"
           test "$inv" -eq 0
           if [ "$fase" = pruebas ]; then test "$fallan" -gt 0; else test "$fallan" -eq 0; fi
+      - name: Invariantes en E4 (130 salidas reales)
+        run: npx --no-install vitest run --config evals/r3-4-offline/vitest.equivalencia.mts
