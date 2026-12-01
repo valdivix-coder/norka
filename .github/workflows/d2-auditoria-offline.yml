@@ -28,5 +28,5 @@ jobs:
           set -euo pipefail
           cambios=$(git diff --name-only 3fac54e307ced3a9c30b865fb36f704f1692cf16 HEAD)
           echo "$cambios"
-          echo "$cambios" | grep -vE '^(docs/inteligencia/referentes-r2/d2/auditoria/|docs/inteligencia/referentes-r2/d2/custodia-votos/|evals/d2-auditoria/|\.github/workflows/d2-auditoria-offline\.yml$|\.github/workflows/d2-custodia-votos\.yml$|docs/AHORA\.md$|docs/IMPLEMENTATION_STATUS\.md$|docs/fases/FASE-2\.md$)' && { echo "CAMBIO FUERA DE ALCANCE"; exit 1; } || true
+          echo "$cambios" | grep -vE '^(docs/inteligencia/referentes-r2/d2/auditoria/|docs/inteligencia/referentes-r2/d2/custodia-votos/|evals/d2-auditoria/|\.github/workflows/d2-auditoria-offline\.yml$|\.github/workflows/d2-custodia-votos\.yml$|\.github/workflows/d2-subsanacion-ci\.yml$|docs/AHORA\.md$|docs/IMPLEMENTATION_STATUS\.md$|docs/fases/FASE-2\.md$)' && { echo "CAMBIO FUERA DE ALCANCE"; exit 1; } || true
           ! grep -rnE 'generativelanguage|countTokens\(|GEMINI_API_KEY' evals/d2-auditoria

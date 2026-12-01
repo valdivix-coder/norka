@@ -1,0 +1,56 @@
+name: D2 subsanación en CI
+on:
+  push:
+    branches: [auditoria-d2]
+    paths:
+      - '.github/workflows/d2-subsanacion-ci.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  ciego:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46574202544
+          name: d2-paquete-ciego-jueces
+          path: /tmp/paquete
+      - name: Verificar paquete y recuperar votos en el runner
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+          D2_DESTINO: /tmp/v
+        run: |
+          set -euo pipefail
+          echo '800f8d42a030d89ad7b85e60a441e83315800cc3a7e3ee492cf21ed28ac01eea  /tmp/paquete/PAQUETE-D2-CIEGO.json' | sha256sum -c -
+          dir=docs/inteligencia/referentes-r2/d2/custodia-votos
+          bash evals/d2-auditoria/puente_cifrado.sh verificar "$dir" "$dir/CLAVE-PRIVADA.pem.enc"
+      - name: Reproducir y contrastar antes de la clave
+        env:
+          D2_PAQUETE: /tmp/paquete/PAQUETE-D2-CIEGO.json
+          D2_VOTOS_A: /tmp/v/N-A.json
+          D2_VOTOS_B: /tmp/v/N-B.json
+          D2_SALIDA: /tmp/causa.json
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -I evals/d2-auditoria/complementarias_d2.py "$D2_PAQUETE" "$D2_VOTOS_A" "$D2_VOTOS_B" > /tmp/ciega.json
+          npx --no-install vitest run --config evals/d2-auditoria/vitest.mts causa-raiz-r33.eval.ts > /tmp/replay.log 2>&1
+          python3 -I evals/d2-auditoria/contrastar_ciego.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: d2-contraste-ciego
+          path: /tmp/CONTRASTE-CIEGO.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf /tmp/v /tmp/paquete /tmp/causa.json /tmp/ciega.json /tmp/replay.log
