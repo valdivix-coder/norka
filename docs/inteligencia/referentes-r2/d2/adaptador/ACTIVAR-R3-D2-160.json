@@ -1,0 +1,22 @@
+{
+  "activa": true,
+  "frase": "Autorizo R3-D2-160",
+  "frasePropietario": "Autorizo R3-D2-160",
+  "generaciones": 160,
+  "maxSolicitudes": 160,
+  "reintentos": 0,
+  "freeTier": true,
+  "presupuestoAdicional": 0,
+  "commitCongelacion": "d127a5f2d6f857a684be1e8967d1c744a2d94e82",
+  "planSha256": "b336b6f82e726a48adb5f5013f0ee4dc14f31768e7a5bde6665facba36125e80",
+  "selloD2": "5ff7e7b6925a135b6ddf9b2e0f0b17f054384800ddf61c6d26001095cbc1b2f6",
+  "modelo": "gemini-3.5-flash-lite",
+  "ciPreflight": 46560014401,
+  "ciArnes": 46560014141,
+  "ciCongelacion": 46560493183,
+  "countTokens": 0,
+  "politica": "FREE-TIER-PERMANENTE",
+  "saldo": "NO MEDIDO",
+  "reintentoSemantico": 0,
+  "nota": "Autorización vigente; secreto configurado por propietario; 80 pares, 160 solicitudes máximas, ninguna reserva R2."
+}
