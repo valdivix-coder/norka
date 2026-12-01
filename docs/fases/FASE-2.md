@@ -1,5 +1,14 @@
 # Fase 2 — Captura
 
+## 1-dic-2026 · R3.4 paso 5 — regresión: no cumple, no se congela
+
+Rama `r3-4-offline`. [REGRESION-R34](/docs/inteligencia/referentes-r2/d2/auditoria/REGRESION-R34.md).
+- **Ronda E4 1:** G retiraba 20/43 correctas (objetos poseídos) y A/B perdían la detección E4 43, que ambos jueces confirman como pérdida. Se ajustó con pruebas antes del código (b515239, 3 en rojo → 5d2c124, 55/55): respaldo verbal en A, B solo con acciones emparejadas, G desactivada.
+- **E4 final:** 0/43 perdidas, riesgos 6→0, TP 21/21 y 11/11, p95 0,23 ms.
+- **D2 ronda 1/3** ([run 46755410605](https://github.com/valdivix-coder/norka/actions/runs/46755410605)): el control (reglas apagadas = oficial) pasa. G3 4/47 = 8,5 % (R3.3: 19/47). **G2 oficial 1→1 y compuesta 2→1:** R2 incumplido. **Argumentos TP 7/8:** R3 incumplido, por A. FPR de argumentos 25,2 %. Ablación: A, C y D rescatan 22; B y F sin efecto; E retira 1 correcta; G no detecta el riesgo. Determinista; p95 0,19 ms. Resultado SHA256 1b9aef7a…, idéntico al del runner.
+
+No se usan las rondas 2 y 3: el riesgo G2 es el mismo que dejaba pasar R3.3, no se puede abordar sin sobreajuste. Sin proveedor. Formal 4/30, 15 %. Hoja post-D2 5/12; R3.4 paso 5 de 6. Siguiente: paso 6, `INFORME-R34` + `CONSULTA-AUDITOR-R34` para auditoría independiente. Vuelta atrás: revertir 5d2c124 y b515239.
+
 ## 1-dic-2026 · R3.4 paso 4 — implementación
 
 Rama `r3-4-offline`. `evals/r3-4-offline/compuertas.ts` implementa las reglas A–G de [R34-REGLAS](/docs/inteligencia/referentes-r2/d2/auditoria/R34-REGLAS.md), cada una con su bandera, sobre una copia de R3.3. Resultado: **52/52 pruebas de mecanismo en verde** al primer intento, frente a 22 en rojo en el paso 3. Nueva comprobación `equivalencia.eval.ts` sobre las 130 salidas reales de E4: con las reglas apagadas el resultado es idéntico a R3.3, con ellas activas solo baja la confianza, sin mutar la entrada, y es determinista (4/4). tsc y eslint limpios. CI con FASE=implementacion exige el 100 %: [run 46753089821](https://github.com/valdivix-coder/norka/actions/runs/46753089821) (commit 91952b7) `R34_TOTAL 52 R34_FALLAN 0 R34_INVARIANTES_FALLAN 0`, más invariantes E4 en verde; Arnés verde. Notas de implementación añadidas a R34-REGLAS. Todavía no se midieron G2, G3, G4 ni la latencia (paso 5). Sin proveedor ni clave. Formal 4/30, 15 %. Hoja post-D2 5/12; R3.4 paso 4 de 6. Siguiente: paso 5, regresión E4 + D2 (como mucho 3 rondas en D2), ablación, determinismo y latencia. Vuelta atrás: `git revert` del commit de implementación (vuelve al andamiaje).
