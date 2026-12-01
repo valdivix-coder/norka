@@ -1,5 +1,9 @@
 # Fase 2 — Captura
 
+## 1-dic-2026 · R3.4 paso 6 — informe final y consulta al auditor
+
+Rama `r3-4-offline`. [INFORME-R34](/docs/inteligencia/referentes-r2/d2/auditoria/INFORME-R34.md): recorrido de los pasos 1–5, estado de las reglas, archivos (solo agregados; ningún archivo congelado tocado desde 8a9d478) y desviaciones declaradas, entre ellas el conflicto de independencia entre quien escribió el dictamen S7 y quien ejecutó. [CONSULTA-AUDITOR-R34](/docs/inteligencia/referentes-r2/d2/auditoria/CONSULTA-AUDITOR-R34.md): autosuficiente, con las opciones (a) parada y riesgo de rol a otra capa, (b) ronda D2 2 de diagnóstico, (c) R3.4 sin E con riesgo declarado (no recomendada). [INSTRUCCIONES-AUDITORIA-R34](/docs/inteligencia/referentes-r2/d2/auditoria/INSTRUCCIONES-AUDITORIA-R34.md): auditor principal en una sesión Claude sin memoria, revisión cruzada en GPT y lista de control en el modelo menor, con los textos para pegar. Sin proveedor. Formal 4/30, 15 %. Hoja post-D2: S6 R3.4 6/6 entregado y **detenido a la espera de DICTAMEN-R34**. Vuelta atrás: borrar los tres documentos.
+
 ## 1-dic-2026 · R3.4 paso 5 — regresión: no cumple, no se congela
 
 Rama `r3-4-offline`. [REGRESION-R34](/docs/inteligencia/referentes-r2/d2/auditoria/REGRESION-R34.md).
