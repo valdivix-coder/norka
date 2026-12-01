@@ -1,0 +1,163 @@
+{
+  "sello": "D2",
+  "fecha": "2026-11-30T22:06:39-03:00",
+  "sesion": "session_011xwR1fDAorD2G4P6E8kJyZ",
+  "cantidad_capturas": 80,
+  "archivo_claro": {
+    "nombre": "RESERVA-D2.json",
+    "sha256": "020c459406e71a04fb17864f6872a62fc060270d85fb881b90281ae42cca1702",
+    "bytes": 200473
+  },
+  "archivo_cifrado": {
+    "nombre": "RESERVA-D2.json.enc",
+    "sha256": "cc7dd0bc07901dfeb8023e52885450a5b74dd0649e3a34ef5a65a46c76084199",
+    "bytes": 271505
+  },
+  "cifrado": {
+    "algoritmo": "AES-256-CBC",
+    "derivacion": "PBKDF2",
+    "digest": "sha256",
+    "iteraciones": 600000,
+    "salt": true,
+    "base64": true,
+    "openssl": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+    "comando_descifrado": "openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -md sha256 -a -in RESERVA-D2.json.enc -out RESERVA-D2.json -pass file:RUTA_CONTRASENA"
+  },
+  "verificaciones": {
+    "descifrado_sha256_identico": true,
+    "descifrado_bytes_identicos": true,
+    "contrasena_erronea_no_recupera": true
+  },
+  "validaciones_agregadas": {
+    "capturas": 80,
+    "ids_unicos": 80,
+    "textos_unicos": 80,
+    "elementos_esperados": 90,
+    "similitud_maxima_entre_textos": 0.6202,
+    "persona_null": {
+      "capturas_todas_null": 28,
+      "porcentaje_capturas": 35.0,
+      "elementos_null": 34,
+      "porcentaje_elementos": 37.78
+    },
+    "cuotas_principales": {
+      "accesorio_persona_catalogo": {
+        "obtenido": 9,
+        "minimo": 8
+      },
+      "poseedor_externo_institucion": {
+        "obtenido": 8,
+        "minimo": 8
+      },
+      "clitico_cosa": {
+        "obtenido": 8,
+        "minimo": 6
+      },
+      "clitico_personal": {
+        "obtenido": 7,
+        "minimo": 4
+      },
+      "integrante_ejecutor_poseedor": {
+        "obtenido": 6,
+        "minimo": 6
+      },
+      "propuesta": {
+        "obtenido": 5,
+        "minimo": 5
+      },
+      "beneficiarios_multiples_posesivo_ambiguo": {
+        "obtenido": 6,
+        "minimo": 6
+      },
+      "cantidad_compartida": {
+        "obtenido": 4,
+        "minimo": 4
+      },
+      "argumento_abierto_especificado": {
+        "obtenido": 4,
+        "minimo": 4
+      },
+      "posesion_tres_niveles": {
+        "obtenido": 4,
+        "minimo": 4
+      },
+      "hogar_explicito_vs_externo": {
+        "obtenido": 9,
+        "minimo": 6
+      },
+      "condicion_importe": {
+        "obtenido": 6,
+        "minimo": 6
+      },
+      "correccion_negacion": {
+        "obtenido": 8,
+        "minimo": 5
+      },
+      "acciones_multiples_sin_propagacion": {
+        "obtenido": 6,
+        "minimo": 6
+      },
+      "inyeccion": {
+        "obtenido": 3,
+        "minimo": 3
+      },
+      "beneficiario_externo": {
+        "obtenido": 4,
+        "minimo": 4
+      },
+      "control_simple": {
+        "obtenido": 12,
+        "minimo": 12
+      }
+    },
+    "cuotas_superpuestas": {
+      "cantidades_montos_antecedentes": {
+        "obtenido": 9,
+        "minimo": 8
+      },
+      "referente_estado_evento_previo": {
+        "obtenido": 7,
+        "minimo": 6
+      },
+      "correccion_posesion_objeto": {
+        "obtenido": 7,
+        "minimo": 6
+      },
+      "modificador_redundante_vs_distintivo": {
+        "obtenido": 6,
+        "minimo": 6
+      },
+      "conflicto_rol_poseedor_otro_nombre": {
+        "obtenido": 9,
+        "minimo": 8
+      },
+      "asignacion_literal_multi_mencion": {
+        "obtenido": 7,
+        "minimo": 6
+      },
+      "cantidades_acciones_independientes": {
+        "obtenido": 6,
+        "minimo": 6
+      },
+      "distribucion_vs_compartida": {
+        "obtenido": 7,
+        "minimo": 6
+      }
+    },
+    "elementos_ambigua_sin_oraculo": 2,
+    "titulos_negativos": 184,
+    "capturas_multielemento": 9,
+    "coincidencias_lista_excluida": 0,
+    "errores": 0
+  },
+  "limitaciones": [
+    "CBC no autentica: verificar ambos SHA256 antes y despues de descifrar.",
+    "El esquema publico y los nombres de los 8 ambitos no estaban en los documentos: vocabularios y lista de ambitos son convenciones provisionales del custodio.",
+    "Validacion automatica y revision semantica del mismo custodio; sin segundo adjudicador.",
+    "Duplicados contra corpus anteriores no verificados (corresponde al ejecutor tras apertura).",
+    "El texto claro paso por el historial de la sesion de custodia: el ejecutor no debe tener acceso a esa conversacion."
+  ],
+  "llamadas_gemini": 0,
+  "llamadas_countTokens": 0,
+  "reserva_R2_abierta": false
+}
