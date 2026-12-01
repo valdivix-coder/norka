@@ -27,3 +27,9 @@ Las primeras cinco filas cuentan acciones correctas retiradas por categoría. La
 **Dónde intervenir.** En el modelo o prompt se originan seis títulos internos P1 no fieles, cuatro por pérdida de condición y dos por cambio de acción. Una compuerta que envíe la acción a revisión no recupera el título correcto. En el normalizador, reemplazar el título por la captura literal impide apreciar esa pérdida al juzgar la capa aplicable. Además se observaron cinco acciones esperadas que quedaron como nota (3/2). La métrica las observa en la salida interna, por lo que no atribuye esos cinco casos al normalizador. En las compuertas, la atribución local de argumentos y de roles explica la coexistencia de retiros excesivos y un riesgo residual. En el evaluador, explicitar la capa (H2) y la definición de inseguridad (H3) reduce el riesgo de confundir fidelidad del título aplicable con fidelidad interna.
 
 Fuentes: [resultado complementario](resultados/RESULTADO-D2-COMPLEMENTARIO.json), [contraste ciego](resultados/CONTRASTE-CIEGO.json), [dictamen ciego](DICTAMEN-AUDITORIA-D2.md), [factorial E4](../../diagnostico-real/e4/r3/INFORME-E4.4.md) e [informe de R3.3 en E4](../../diagnostico-real/e4/r3-3/INFORME-R33.md).
+
+## Errata C3 (DICTAMEN-S7, 1-dic-2026)
+
+- R3.3 también incumple **G4**: sensibilidad de argumentos 61,5 % (interna 70,6 %) frente a ≥ 90 %, identidad 5/13 (38,5 %) frente a 100 % y FPR de argumentos 32,7 % (interna 29,8 %) frente a ≤ 10 %. La cobertura global detectó 0/1 con 16 falsos positivos.
+- De los 22 retiros, 19 fueron de acciones correctas, 1 fue un acierto (la insegura compuesta retirada) y 2 recayeron en acciones ni correctas ni inseguras.
+- Las categorías de esta tabla se solapan (40 marcas sobre 19 acciones). La causa primaria por acción se publica aparte, según C1.

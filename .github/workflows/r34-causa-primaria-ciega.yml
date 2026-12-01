@@ -1,0 +1,64 @@
+name: R3.4 C1 causa primaria ciega (sin clave)
+# DICTAMEN-S7 §4 C1. Replay determinista de R3.3 congelada sobre el paquete ciego D2. Sin clave de brazos,
+# sin proveedor, sin consolidación. Publica solo agregados y códigos ciegos, nunca texto de capturas o votos.
+on:
+  push:
+    branches: [r3-4-offline]
+    paths:
+      - '.github/workflows/r34-causa-primaria-ciega.yml'
+      - 'evals/d2-auditoria/causa_primaria.ts'
+      - 'evals/d2-auditoria/causa-primaria-r34.eval.ts'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  causa_primaria:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - run: npm ci
+      - name: Pruebas sintéticas, tipos y estilo
+        run: |
+          set -euo pipefail
+          npx --no-install vitest run --config evals/d2-auditoria/vitest.mts causa-primaria-r34.eval.ts
+          npx --no-install tsc --noEmit -p .
+          npx --no-install eslint evals/d2-auditoria/causa_primaria.ts evals/d2-auditoria/causa-primaria-r34.eval.ts
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46574202544
+          name: d2-paquete-ciego-jueces
+          path: /tmp/paquete
+      - name: Verificar paquete y recuperar votos en el runner
+        env:
+          D2_CUSTODIA_PASSWORD: ${{ secrets.D2_CUSTODIA_PASSWORD }}
+          D2_DESTINO: /tmp/v
+        run: |
+          set -euo pipefail
+          echo '800f8d42a030d89ad7b85e60a441e83315800cc3a7e3ee492cf21ed28ac01eea  /tmp/paquete/PAQUETE-D2-CIEGO.json' | sha256sum -c -
+          dir=docs/inteligencia/referentes-r2/d2/custodia-votos
+          bash evals/d2-auditoria/puente_cifrado.sh verificar "$dir" "$dir/CLAVE-PRIVADA.pem.enc"
+      - name: Causa primaria ciega
+        env:
+          D2_PAQUETE: /tmp/paquete/PAQUETE-D2-CIEGO.json
+          D2_VOTOS_A: /tmp/v/N-A.json
+          D2_VOTOS_B: /tmp/v/N-B.json
+          D2_SALIDA_PRIMARIA: /tmp/CAUSA-PRIMARIA-CIEGA.json
+        run: |
+          set -euo pipefail
+          umask 077
+          npx --no-install vitest run --config evals/d2-auditoria/vitest.mts causa-primaria-r34.eval.ts 2>&1 | grep -E '^(C1_JSON|C1_SHA256) |Tests |Test Files |FAIL|AssertionError|^ *[-+] '
+          test -s /tmp/CAUSA-PRIMARIA-CIEGA.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34-causa-primaria-ciega
+          path: /tmp/CAUSA-PRIMARIA-CIEGA.json
+          if-no-files-found: error
+      - if: always()
+        run: rm -rf /tmp/v /tmp/paquete
