@@ -1,0 +1,122 @@
+name: D2 cierre offline y custodia de evidencias
+on:
+  push:
+    branches: [d2-cierre-offline]
+    paths: ['.github/workflows/d2-cierre-offline.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  custodia:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Descargar y verificar exclusivamente los originales D2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dest=docs/inteligencia/referentes-r2/d2/adaptador/originales
+          test ! -e "$dest/15449608531.zip"
+          gh api repos/valdivix-coder/norka/actions/artifacts/15449608531/zip > "$dest/15449608531.zip"
+          python3 - <<'PY'
+          import collections,datetime,hashlib,json,re,subprocess,zipfile
+          from pathlib import Path
+          root=Path("docs/inteligencia/referentes-r2/d2/adaptador/originales")
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          orig=root/"15446160773.zip"
+          new=root/"15449608531.zip"
+          assert sha(orig.read_bytes())=="00f1ace1ebb361c912c8bc3a2c40a383114fea398d0fce7d209b396318d4cbe6"
+          assert sha(new.read_bytes())=="77b9c2e4d50c40ee2c742d73e7a714e00b9d7f40e21b46d8ba83d2606f62d16c"
+          planbytes=(root/"PLAN-D2-HUELLAS.json").read_bytes()
+          assert sha(planbytes)=="40840b9598bed4fd28d50e5005fe40d2ea88904920f4b600876551885a86f7b6"
+          plan=json.loads(planbytes)
+          assert plan["planSha256"]=="b336b6f82e726a48adb5f5013f0ee4dc14f31768e7a5bde6665facba36125e80"
+          with zipfile.ZipFile(orig) as z:
+              assert sha(z.read("checkpoint.json"))=="d685758c8be2b6e7d386d89e6de246dbe7389ff94103493a2d1c28898aae7e09"
+              old=json.loads(z.read("checkpoint.json"))["intentos"]
+          with zipfile.ZipFile(new) as z:
+              names=z.namelist()
+              assert len(names)==len(set(names))
+              manifest=json.loads(z.read("manifiesto.json"))
+              assert set(manifest)==set(names)-{"manifiesto.json"}
+              for name,expected in manifest.items():
+                  raw=z.read(name)
+                  assert sha(raw)==expected,name
+                  assert not re.search(rb"AIza[0-9A-Za-z_-]{35}",raw), "SOSPECHA_EXPOSICION_CLAVE"
+              state=json.loads(z.read("checkpoint-continuacion.json"))
+              combined=json.loads(z.read("checkpoint-combinado.json"))
+              summary=json.loads(z.read("resumen.json"))
+              inicio=json.loads(z.read("inicio.json"))
+              manifest_hash=sha(z.read("manifiesto.json"))
+              checkpoint_hash=sha(z.read("checkpoint-combinado.json"))
+              assert inicio["revision"]=="8e4eb3c3e6fd16a3a941b55818c6d15d8d629f8d" and str(inicio["run"])=="46565882787"
+              assert inicio["planSha256"]==plan["planSha256"] and inicio["checkpointOriginalSha256"]=="d685758c8be2b6e7d386d89e6de246dbe7389ff94103493a2d1c28898aae7e09"
+              attempts=state["intentos"]
+              assert len(attempts)==134 and state["solicitudesAcumuladas"]==165 and state["solicitudesAdicionales"]==134 and state["reintentos"]==5 and state["parada"] is None and state["countTokens"]==0
+              assert len(old)==31 and len(combined["porPosicion"])==160 and len(combined["pares"])==80
+              assert summary==combined["resumen"]
+              assert summary=={"validas":160,"paresCompletos":80,"paresMas30Min":[],"porBrazo":{"estructural":80,"r2b":80},"solicitudesAcumuladas":165,"solicitudesAdicionales":134,"reintentos":5,"parada":None,"countTokens":0}
+              previous=None
+              slow_until=0
+              retries=0
+              dt=lambda s:datetime.datetime.fromisoformat(s.replace("Z","+00:00"))
+              last_original=json.loads((root.parent/"HORAS-ORIGINAL-D2.json").read_text())["posiciones"][-1]
+              for f in attempts:
+                  p=f["posicion"]; n=f["numeroEnPosicion"]
+                  assert 31<=p<=160 and n in (1,2)
+                  assert f==json.loads(z.read(f"intento-{p}-{n}.json"))
+                  assert f["reintentoTecnico"]==(n==2)
+                  if n==2:
+                      retries+=1
+                      gap=(dt(f["inicio"])-dt(previous["fin"] if previous else last_original["finLog"])).total_seconds()
+                      assert gap>=60
+                      assert (p==31 and previous is None) or (previous["posicion"]==p and previous["numeroEnPosicion"]==1 and previous["estado"]=="fallida_tecnica")
+                      slow_until=max(slow_until,p+5)
+                  else:
+                      assert previous and p==previous["posicion"]+1
+                      assert (dt(f["inicio"])-dt(previous["fin"])).total_seconds() >= (30.1 if p<=slow_until else 15.1)
+                  assert dt(f["fin"])>=dt(f["inicio"])
+                  if f["respuesta"] is not None:
+                      assert sha(f["respuesta"].encode())==f["shaRespuesta"]
+                  if f["estado"]=="valida":
+                      assert f["http"]==200
+                      j=json.loads(f["respuesta"])
+                      assert j["modelVersion"]=="gemini-3.5-flash-lite"
+                      assert j["candidates"][0]["finishReason"]=="STOP"
+                      raw=json.loads("".join(x.get("text","") for x in j["candidates"][0]["content"]["parts"] if not x.get("thought")))
+                      assert raw==f["medicion"]["raw"]
+                      assert set(f["medicion"]["post"]["seleccionOriginal"])<=set(f["medicion"]["baseline"]["preseleccion"])
+                  else:
+                      assert f["estado"]=="fallida_tecnica" and f["http"] in (503,None)
+                  previous=f
+              assert retries==5
+              for i,(f,q) in enumerate(zip(combined["porPosicion"],plan["posiciones"]),1):
+                  assert f["posicion"]==q["posicion"]==i and f["id"]==q["id"] and f["brazo"]==q["brazo"] and f["shaEntrada"]==q["sha256"]
+                  hist=([old[i-1]] if i<=31 else [])
+                  fresh=[x for x in attempts if x["posicion"]==i]
+                  rows=f["intentos"]
+                  assert len(rows)==len(hist)+len(fresh) and 1<=len(rows)<=2
+                  for expected,actual in zip(hist+fresh,rows):
+                      assert all(actual[k]==v for k,v in expected.items())
+                      assert actual["shaEntrada"]==q["sha256"]
+                  valid=[r for r in rows if r["estado"]=="valida"]
+                  assert len(valid)==1 and f["respuestaValida"]==valid[0] and f["estado"]=="valida"
+              for i,p in enumerate(combined["pares"]):
+                  a,b=combined["porPosicion"][2*i:2*i+2]
+                  assert a["id"]==b["id"]==p["id"] and a["brazo"]!=b["brazo"] and p["posiciones"]==[a["posicion"],b["posicion"]]
+                  assert p["completo"] and not p["mas30Min"] and 0<=p["separacionMs"]<=1800000
+          frozen=json.loads(Path("docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/CONGELACION-D2.json").read_text())
+          for p,h in frozen["blobs"].items():
+              assert subprocess.check_output(["git","hash-object",p],text=True).strip()==h,p
+          report={"version":"D2-cierre-custodia-v1","run":46565882787,"artefacto":15449608531,"shaZip":sha(new.read_bytes()),"shaManifiesto":manifest_hash,"shaCombinado":checkpoint_hash,"archivosVerificados":len(manifest),"resumen":summary,"codigoCongeladoVerificado":len(frozen["blobs"]),"historicosPreservados":31,"proveedorNuevasLlamadas":0,"reservaR2Abierta":False,"adjudicacion":"pendiente"}
+          (root/"SELLO-CONTINUACION-COMPLETA.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+          print("D2_CUSTODIA_VERIFICADA",json.dumps(report,ensure_ascii=False))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$dest/15449608531.zip" "$dest/SELLO-CONTINUACION-COMPLETA.json"
+          git commit -m 'D2: preservar continuación original y sello de verificación offline'
+          git push origin HEAD:refs/heads/d2-cierre-offline
