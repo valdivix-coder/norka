@@ -1,0 +1,13 @@
+{
+  "fase": "preflight offline real D2",
+  "autorizacion": "R3-D2-160",
+  "custodia": "e2fe246d10c6c8213828fa6256d453501219e9b9",
+  "congelacion": "f989f1f71d4712b0260f52dd3b02a59c51b1f39a",
+  "baseAdaptador": "5a7ea79dc78a474f9113a8442f4ff2f4eb7b196d",
+  "ciOffline": 46558867179,
+  "arnes": 46558867177,
+  "proveedor": false,
+  "solicitudes": 0,
+  "reintentos": 0,
+  "countTokens": 0
+}
