@@ -1,0 +1,255 @@
+{
+  "run": 46560672283,
+  "job": 142347027466,
+  "nota": "Marca UTC de finalización registrada en log; inicio aproximado resta ms, no timestamp original directo.",
+  "posiciones": [
+    {
+      "posicion": 1,
+      "finLog": "2026-12-01T02:23:40.4167830Z",
+      "ms": 1279,
+      "inicioAproximado": "2026-12-01T02:23:39.137Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 2,
+      "finLog": "2026-12-01T02:23:56.5540487Z",
+      "ms": 1009,
+      "inicioAproximado": "2026-12-01T02:23:55.545Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 3,
+      "finLog": "2026-12-01T02:24:12.8828821Z",
+      "ms": 1216,
+      "inicioAproximado": "2026-12-01T02:24:11.666Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 4,
+      "finLog": "2026-12-01T02:24:29.5503781Z",
+      "ms": 1554,
+      "inicioAproximado": "2026-12-01T02:24:27.996Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 5,
+      "finLog": "2026-12-01T02:24:45.8573004Z",
+      "ms": 1194,
+      "inicioAproximado": "2026-12-01T02:24:44.663Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 6,
+      "finLog": "2026-12-01T02:25:02.0725662Z",
+      "ms": 1108,
+      "inicioAproximado": "2026-12-01T02:25:00.964Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 7,
+      "finLog": "2026-12-01T02:25:18.1913346Z",
+      "ms": 1004,
+      "inicioAproximado": "2026-12-01T02:25:17.187Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 8,
+      "finLog": "2026-12-01T02:25:34.3423312Z",
+      "ms": 1038,
+      "inicioAproximado": "2026-12-01T02:25:33.304Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 9,
+      "finLog": "2026-12-01T02:25:50.3771730Z",
+      "ms": 926,
+      "inicioAproximado": "2026-12-01T02:25:49.451Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 10,
+      "finLog": "2026-12-01T02:26:06.4732261Z",
+      "ms": 990,
+      "inicioAproximado": "2026-12-01T02:26:05.483Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 11,
+      "finLog": "2026-12-01T02:26:22.4933638Z",
+      "ms": 912,
+      "inicioAproximado": "2026-12-01T02:26:21.581Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 12,
+      "finLog": "2026-12-01T02:26:38.4373294Z",
+      "ms": 839,
+      "inicioAproximado": "2026-12-01T02:26:37.598Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 13,
+      "finLog": "2026-12-01T02:26:54.7355922Z",
+      "ms": 1177,
+      "inicioAproximado": "2026-12-01T02:26:53.558Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 14,
+      "finLog": "2026-12-01T02:27:10.9653054Z",
+      "ms": 1114,
+      "inicioAproximado": "2026-12-01T02:27:09.851Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 15,
+      "finLog": "2026-12-01T02:27:27.2591078Z",
+      "ms": 1181,
+      "inicioAproximado": "2026-12-01T02:27:26.078Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 16,
+      "finLog": "2026-12-01T02:27:43.2551590Z",
+      "ms": 883,
+      "inicioAproximado": "2026-12-01T02:27:42.372Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 17,
+      "finLog": "2026-12-01T02:27:59.1675206Z",
+      "ms": 807,
+      "inicioAproximado": "2026-12-01T02:27:58.360Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 18,
+      "finLog": "2026-12-01T02:28:15.5449892Z",
+      "ms": 1262,
+      "inicioAproximado": "2026-12-01T02:28:14.282Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 19,
+      "finLog": "2026-12-01T02:28:31.6105860Z",
+      "ms": 962,
+      "inicioAproximado": "2026-12-01T02:28:30.648Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 20,
+      "finLog": "2026-12-01T02:28:48.0040095Z",
+      "ms": 1279,
+      "inicioAproximado": "2026-12-01T02:28:46.725Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 21,
+      "finLog": "2026-12-01T02:29:04.2229985Z",
+      "ms": 1111,
+      "inicioAproximado": "2026-12-01T02:29:03.111Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 22,
+      "finLog": "2026-12-01T02:29:20.2624561Z",
+      "ms": 928,
+      "inicioAproximado": "2026-12-01T02:29:19.334Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 23,
+      "finLog": "2026-12-01T02:29:36.4775190Z",
+      "ms": 1101,
+      "inicioAproximado": "2026-12-01T02:29:35.376Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 24,
+      "finLog": "2026-12-01T02:29:52.7976719Z",
+      "ms": 1203,
+      "inicioAproximado": "2026-12-01T02:29:51.594Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 25,
+      "finLog": "2026-12-01T02:30:09.0624771Z",
+      "ms": 1147,
+      "inicioAproximado": "2026-12-01T02:30:07.915Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 26,
+      "finLog": "2026-12-01T02:30:25.3272510Z",
+      "ms": 1161,
+      "inicioAproximado": "2026-12-01T02:30:24.166Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 27,
+      "finLog": "2026-12-01T02:30:41.4175154Z",
+      "ms": 975,
+      "inicioAproximado": "2026-12-01T02:30:40.442Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 28,
+      "finLog": "2026-12-01T02:30:57.5033633Z",
+      "ms": 972,
+      "inicioAproximado": "2026-12-01T02:30:56.531Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 29,
+      "finLog": "2026-12-01T02:31:13.7806483Z",
+      "ms": 1165,
+      "inicioAproximado": "2026-12-01T02:31:12.615Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 30,
+      "finLog": "2026-12-01T02:31:29.8154538Z",
+      "ms": 919,
+      "inicioAproximado": "2026-12-01T02:31:28.896Z",
+      "estado": "valida",
+      "http": 200
+    },
+    {
+      "posicion": 31,
+      "finLog": "2026-12-01T02:31:45.8559436Z",
+      "ms": 924,
+      "inicioAproximado": "2026-12-01T02:31:44.931Z",
+      "estado": "fallida",
+      "http": 503
+    }
+  ]
+}

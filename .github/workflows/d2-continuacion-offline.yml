@@ -1,0 +1,31 @@
+name: D2 continuación preparación offline
+on:
+  push:
+    branches: [d2-adaptador-offline]
+    paths: ['evals/d2-continuacion/**','docs/inteligencia/referentes-r2/d2/adaptador/CONTINUACION-INACTIVA.json']
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --config evals/d2-continuacion/vitest.mts
+      - run: npx tsc --noEmit -p tsconfig.json
+      - run: npx eslint evals/d2-continuacion/
+      - name: Verificar original y código congelado
+        run: |
+          python3 evals/d2-adaptador/verificar-d2-parcial.py docs/inteligencia/referentes-r2/d2/adaptador/originales/15446160773.zip docs/inteligencia/referentes-r2/d2/adaptador/originales/PLAN-D2-HUELLAS.json /tmp/checkpoint-d2.json
+          cmp /tmp/checkpoint-d2.json docs/inteligencia/referentes-r2/d2/adaptador/originales/CHECKPOINT-CONTINUACION-INACTIVO.json
+          python3 - <<'PY'
+          import json,subprocess
+          s=json.load(open("docs/inteligencia/referentes-r2/diagnostico-real/e4/r3-3/CONGELACION-D2.json"))
+          for p,h in s["blobs"].items():
+              assert subprocess.check_output(["git","hash-object",p],text=True).strip()==h,p
+          print("R33_INTACTO",len(s["blobs"]))
+          PY

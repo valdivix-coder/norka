@@ -1,0 +1,22 @@
+{
+  "activa": false,
+  "frase": "Autorizo R3-D2-CONTINUACIÓN",
+  "modelo": "gemini-3.5-flash-lite",
+  "desde": 31,
+  "hasta": 160,
+  "maxSolicitudesAdicionales": 138,
+  "maxSolicitudesAcumuladas": 169,
+  "maxReintentosTecnicos": 8,
+  "reintento31Cuenta": true,
+  "maxReintentosPorPosicion": 1,
+  "esperaReintentoMs": 60000,
+  "pausaNormalMs": 15100,
+  "pausaLentaMs": 30100,
+  "posicionesLentas": 5,
+  "countTokens": 0,
+  "presupuestoAdicional": 0,
+  "freeTier": true,
+  "planSha256": "b336b6f82e726a48adb5f5013f0ee4dc14f31768e7a5bde6665facba36125e80",
+  "checkpointOriginalSha256": "d685758c8be2b6e7d386d89e6de246dbe7389ff94103493a2d1c28898aae7e09",
+  "nota": "Inactiva. Requiere autorización literal del propietario y CI aprobada. La repetición de 31 cuenta entre los ocho reintentos y no puede repetirse de nuevo. Por esta interpretación conservadora máximo efectivo de 137 nuevas solicitudes, 168 acumuladas; no se supera el techo del auditor."
+}
