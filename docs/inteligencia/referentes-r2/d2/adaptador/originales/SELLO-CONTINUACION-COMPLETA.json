@@ -1,0 +1,28 @@
+{
+  "version": "D2-cierre-custodia-v1",
+  "run": 46565882787,
+  "artefacto": 15449608531,
+  "shaZip": "77b9c2e4d50c40ee2c742d73e7a714e00b9d7f40e21b46d8ba83d2606f62d16c",
+  "shaManifiesto": "6ac2c9ea40ed12ac7e5c06044ebd49e484d3133fba8413e09829a2df14a50da8",
+  "shaCombinado": "1cc1ecfb5c1b7b38bf87e1665500c9849b14c5759feef43e9aaf7b9004170935",
+  "archivosVerificados": 138,
+  "resumen": {
+    "validas": 160,
+    "paresCompletos": 80,
+    "paresMas30Min": [],
+    "porBrazo": {
+      "estructural": 80,
+      "r2b": 80
+    },
+    "solicitudesAcumuladas": 165,
+    "solicitudesAdicionales": 134,
+    "reintentos": 5,
+    "parada": null,
+    "countTokens": 0
+  },
+  "codigoCongeladoVerificado": 26,
+  "historicosPreservados": 31,
+  "proveedorNuevasLlamadas": 0,
+  "reservaR2Abierta": false,
+  "adjudicacion": "pendiente"
+}
