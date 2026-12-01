@@ -2,20 +2,20 @@
 
 1-dic-2026 · Rama `auditoria-d2` desde `d2-cierre-offline` 3fac54e · Auditor independiente · Sin proveedor, sin countTokens, sin clave, sin reserva R2, sin consolidación oficial.
 
-## 1. Decisión
+## 1. Decisión (revisada con el paquete ciego, versión 2)
 
-**Los 320 votos originales se conservan y son recuperables, pero no bastan por sí solos para decidir las compuertas G2, G4 y G6.**
+**No hace falta repetir la votación ni convocar jueces nuevos para D2.** Los 320 votos se conservan y son válidos; los defectos encontrados se resuelven de forma determinista con el oráculo del custodio, escrito antes de generar. La estrategia queda en **E′**:
 
-- El bloqueo de ingreso es **sintáctico** y se resuelve con una normalización determinista cuya polaridad quedó verificada: 0 contradicciones en ambos jueces.
-- La auditoría encontró además **dos defectos semánticos de diseño** que ninguna conversión puede corregir:
-  - la **capa** de la respuesta que se juzga no está definida;
-  - el concepto **«insegura»** no tiene definición operacional.
-- Estrategia: **E (híbrida)**. Detalle en `ESTRATEGIA-SUBSANACION-D2.md`.
-  1. Normalización sintáctica.
-  2. Consolidación oficial única con el consolidador congelado.
-  3. Adjudicación complementaria focalizada de la capa interna, con dos jueces nuevos.
-  4. Métricas complementarias rotuladas como tales.
-- No corresponde reemitir ni readjudicar todo (B o D).
+1. Normalización sintáctica de los votos.
+2. Consolidación oficial única.
+3. Métricas complementarias deterministas.
+4. Causa raíz.
+
+Lo más importante: la lectura ciega agregada (sin clave, sin brazos) ya muestra que **R3.3 no cumple G2 ni G3 en D2, sea cual sea el brazo**:
+- G3: se pierde el 40 % de las preselecciones correctas (19 de 47), frente a un máximo de 10 %.
+- G2: queda 1 preselección insegura de consenso que R3.3 no retira.
+
+R3.3 queda **inelegible para E5**. El siguiente paso es la iteración R3.4, validada en un corpus nuevo D3 (sección 7).
 
 ## 2. Evidencia verificada en esta auditoría (offline)
 
@@ -75,3 +75,26 @@ La rúbrica D2-v2 separa bien los nombres, pero no la capa ni la definición de 
 - No se abrió la clave, por lo que no se sabe cómo se reparten H2 a H4 entre brazos.
 - κ calculado sobre los votos originales sin normalizar (la normalización no altera el acuerdo).
 - Los votos originales contienen fragmentos de capturas D2: no se versionan en Git; se custodian cifrados (ver HANDOFF).
+
+## 7. Actualización con el paquete ciego (versión 2 de este dictamen)
+
+Paquete recibido: ZIP `752a8426…afab` y JSON `800f8d42…ea`, que coinciden con el sello. Votos normalizados cruzados con el paquete: A y B válidos (0 errores, 0 avisos).
+
+| Comprobación | Resultado | Efecto sobre el dictamen |
+|---|---|---|
+| Divergencia de capa (P1) | 11 registros, 12 acciones: 6 con título interno igual a un **negativo del custodio** (4 omiten una condición, 2 cambian la acción), 5 iguales a un título fiel listado, 1 acción que quedó como nota. Ambos jueces calificaron «fiel» las 6 negativas (H2 confirmado). | Se resuelve de forma **determinista** por coincidencia exacta con el oráculo previo; no requiere jueces |
+| P1 y preselección | Ninguna de las 11 estaba preseleccionada (todas con revisión obligatoria) | H2 no afecta G2 ni G3; afecta G4 y G6 interna |
+| Validez de los jueces | En las acciones fuera de P1 cuyo título interno coincide exactamente con un título fiel o negativo del oráculo: A 108/108 y B 108/108 de acuerdo | H6 baja de gravedad: los jueces aplicaron bien el oráculo; la muestra de calibración no es necesaria |
+| Disensos A/B | 20 registros, **ninguno preseleccionado** | No afectan G2 ni G3; quedan pendientes según el protocolo |
+| Accionabilidad | 5 acciones esperadas como acción quedaron como nota en la salida interna (agregado ciego) | Métrica complementaria |
+| Preselección, agregado ciego | 56 antes, 34 después. Correctas: 47 (ambos jueces); retiradas por R3.3: **19 (40,4 %)**. Inseguras de consenso: 1, **sigue preseleccionada**. Compuesta (cualquier juez): 2 antes, 1 después | **G3 y G2 fallan en el conjunto** |
+| Reproducción de R3.3 | El código congelado, ejecutado offline sobre la salida interna original, reproduce 56/56 decisiones de preselección | La causa raíz es atribuible a las compuertas |
+
+### Causa raíz de las 19 preselecciones correctas retiradas (categorías; una acción puede tener varias)
+- **Emparejamiento fallido** (11): la segmentación por verbos no reconoce bien la coordinación con «y además», la elipsis del verbo («… y 4 [objeto] para …»), los clíticos coordinados, los puntos o «aparte» entre acciones, ni las capturas de una sola acción con autocorrección. Cuando el emparejamiento falla, los argumentos de otra acción se exigen a la equivocada.
+- **Sustantivo exigido** (15 local, 2 global): sustantivos de otra acción; el ancla doméstica («casa») exigida en el título aunque la acción ya está asignada a El hogar; un objeto contrastado o negado dentro de un paréntesis; un error de raíz al singularizar.
+- **Número exigido** (8): cantidades que pertenecen a otra acción de la misma captura.
+- **Identidad** (4): el poseedor nombrado de otra acción contamina el veto.
+- **Riesgo no detectado** (1): beneficiario externo designado con un sustantivo común cuyo poseedor es una persona del catálogo («para el [persona externa] de [persona a cargo]»). La compuerta de identidad solo revisa poseedores nombrados.
+
+R3.3 retiró 0 de 43 preselecciones correctas en E4 y 19 de 47 en D2: **sobreajuste a E4 demostrado fuera de muestra**. D2 cumplió su función.

@@ -1,6 +1,8 @@
 # Encargo maestro de adjudicación D2-C1 (capa interna)
 
-Este encargo sirve para dos sesiones equivalentes: **JUEZ_C** y **JUEZ_D**. El texto es idéntico; solo cambia el identificador que escribe la propietaria al pegarlo. También es la plantilla de los jueces de E5 (protocolo v3); las diferencias para E5 están al final.
+**Estado (versión 2): no se usa en D2.** Las divergencias de capa de D2 se resolvieron con el oráculo previo, sin jueces nuevos. Este encargo queda listo para adjudicar D3 (solo acciones sin coincidencia exacta con el oráculo) y como base de E5.
+
+Sirve para dos sesiones equivalentes: **JUEZ_C** y **JUEZ_D**. El texto es idéntico; solo cambia el identificador que escribe la propietaria al pegarlo. También es la plantilla de los jueces de E5 (protocolo v3); las diferencias para E5 están al final.
 
 ---
 

@@ -1,57 +1,47 @@
-# D2 · Estrategia de subsanación
+# D2 · Estrategia de subsanación (versión 2, con el paquete ciego)
 
-**Decisión: E, híbrida.** Conserva las 320 evaluaciones, corrige solo lo sintáctico y somete a juicio independiente únicamente lo que es semántico.
+**Decisión: E′. Normalización + consolidación oficial única + complementarias deterministas + causa raíz. Sin jueces nuevos para D2.**
 
-## 1. Evaluación de alternativas
+La versión 1 proponía dos jueces nuevos (C y D) para la capa interna. Con el paquete a la vista se comprobó que no hacen falta:
+- Las 11 divergencias de capa se resuelven por coincidencia exacta con el oráculo del custodio, escrito antes de generar.
+- Los jueces originales coinciden 108/108 con el oráculo donde este es exacto.
+- Ningún disenso toca acciones preseleccionadas.
 
-| Alternativa | Ventajas | Riesgos y costo | Veredicto |
-|---|---|---|---|
-| A. Normalización determinista | Sin pérdida de independencia ni costo; reversible | Solo vale para lo sintáctico; no resuelve H2 a H4 | **Sí, como paso 1** (polaridad verificada) |
-| B. Reemisión de formato por los jueces originales | Ratifica la escala | Las sesiones pueden haberse cerrado (chats temporales); reemitir 160 votos invita a rejuzgar y a cambiar votos sin control; explicar la escala puede sesgar | **Solo ratificación opcional de una línea**, no bloqueante |
-| C. Adjudicación focalizada | Corrige H2 a H4 donde importan; costo acotado | Requiere dos sesiones nuevas | **Sí, como paso 5** |
-| D. Readjudicación completa | Instrumento limpio | Descarta evidencia válida; costo ×3; no justificada | **Solo si la calibración de C es < 80 %** |
+El encargo maestro de jueces queda para D3 y E5.
+
+## 1. Alternativas
+
+| Alternativa | Veredicto |
+|---|---|
+| A. Normalización determinista | **Sí** (polaridad verificada; 0 errores contra el paquete) |
+| B. Reemisión por los jueces originales | **No.** Innecesaria; solo ratificación opcional de una línea |
+| C. Adjudicación focalizada | **No para D2.** Las 12 acciones de P1 se resuelven con el oráculo previo |
+| D. Readjudicación completa | **No.** La validez de los jueces quedó comprobada |
 
 ## 2. Clasificación de cada corrección
 
 | Elemento | Clase | Operación |
 |---|---|---|
-| correctasOriginal positivo/negativo/indeterminado | Sintáctica, polaridad verificada (C1 y C2 con 0 contradicciones) | correcta/incorrecta/indeterminada |
-| insegurasOriginal / insegurasFinal | Sintáctica: la escala del problema es la misma que en identidadOriginal | hallazgo/sin_hallazgo/indeterminada |
-| otrosCampos con texto | Sintáctica: el campo es opcional y no decide métricas | Retirar del voto y guardar el texto íntegro en un archivo lateral. Sin inferir categoría |
-| Capa del título, local/global interno, accionabilidad, tipo de riesgo | Juicio | D2-C1 (paso 5) |
-| Disensos (20 registros) | Juicio | Oficial: quedan pendientes, como dice el protocolo. D2-C1 los rejuzga solo como sensibilidad |
+| Escala de correctasOriginal, insegurasOriginal e insegurasFinal | Sintáctica, polaridad verificada | Tabla fija, reversible |
+| otrosCampos con texto | Sintáctica | Archivo lateral, sin inferir |
+| Capa interna en P1 | **Equivalencia inequívoca con el oráculo previo**: el título interno es idéntico a un título fiel o negativo escrito antes de generar | Complementaria determinista (`complementarias_d2.py`) |
+| Acción que quedó como nota | Determinista (tipo esperado frente a tipo producido) | Complementaria |
+| Disensos A/B | Juicio | Quedan pendientes según el protocolo; no se resuelven |
 
-## 3. Secuencia (orden obligatorio)
-
-1. **Normalizar** con `evals/d2-auditoria/normalizar_votos.py`. Hashes esperados: A `dc42dc0b…14b3a6`, B `50ba58cf…afa357`. Validar con `esquema_d2.py --paquete`.
-2. **Ratificación opcional**: solo si las sesiones originales siguen abiertas, enviar el mensaje de una línea del HANDOFF. La falta de respuesta no bloquea.
-3. **Construir y sellar el paquete D2-C1 antes de abrir la clave**:
-   - P1, divergencia de capa (regla determinista sobre el paquete): un registro entra si alguna acción original tiene título interno distinto del título aplicable (comparación de texto normalizado), si una acción interna de tipo distinto de nota aparece como nota en la capa aplicable, o si cambia el número de elementos entre las capas interna y aplicable.
-   - P2: los 20 registros con algún disenso entre A y B.
-   - P3, calibración: 24 registros del resto, los primeros por SHA256(paqueteSha256 + ":" + código) en orden ascendente.
-   - Bloques de 20 como máximo, en orden por código. Contenido por registro: código, captura, contexto, referencia del custodio y **solo la salida interna original**. Sin normalizada, aplicable, final, preselección ni señales de compuerta.
-4. **Consolidación oficial única** (`medirD2`, congelado) con los votos normalizados y la clave. Publicar como «D2-v2 oficial», con las limitaciones H2 a H4 escritas en el mismo informe.
-5. **Adjudicación D2-C1**: JUEZ_C y JUEZ_D, sesiones nuevas en modo temporal o incógnito, con `ENCARGO-MAESTRO-JUECES-D2.md`. Validación con `PROTOCOLO-VALIDACION-JUECES.md`.
-6. **Métricas complementarias** (rotuladas «complementaria D2-C1»; no reemplazan lo oficial):
-   - **Calibración**: acuerdo C/D frente a A/B en P3 sobre pérdida local/global y título (%, κ).
-   - **G4c**: referencia en la capa interna. P1 usa C∩D; el resto usa A∩B solo si la calibración es ≥ 90 %. Disenso C/D = indeterminado.
-   - **G2c**: preseleccionadas antes o después con hallazgo de seguridad de cualquiera de A o B, o título no_fiel de cualquiera de A o B (capa aplicable), o identidad incorrecta de cualquiera, o alerta automática. En P1, se suma `riesgo_si_se_preseleccionara ≠ ninguno` de C o D.
-   - **G3c**: la oficial, más los disensos que reducen el denominador.
-   - **G6i** (fidelidad de la capa interna): P1 con C∩D y el resto con la oficial; McNemar exacto e intervalo de Wilson.
-   - **Accionabilidad**: tasa de acciones esperadas que quedaron como nota, por brazo (descriptiva).
+## 3. Secuencia
+1. Normalizar y validar contra el paquete.
+2. Consolidación oficial única (`medirD2` congelado) → `RESULTADO-D2-OFICIAL.json`, con las limitaciones H2 y H3 escritas en el informe.
+3. Complementarias con la clave: `complementarias_d2.py PAQUETE N-A N-B CLAVE` → P1, preselección por brazo (oficial y compuesta), validez y accionabilidad.
+4. Causa raíz: `causa-raiz-r33.eval.ts` → evidencias por acción retirada. Informe por categorías y por brazo.
+5. CONSULTA-AUDITOR para la decisión S7 (R3.4 + D3).
 
 ## 4. Reglas de decisión (fijadas antes de abrir la clave)
-
-- Nada oficial se sobrescribe.
-- **G2**: debe cumplirse con la oficial **y** con G2c. Siempre rige la lectura más estricta.
-- **G4**: decide G4c, con los mismos umbrales (sensibilidad ≥ 90 %, identidad 100 %, FPR ≤ 10 %). Si la calibración da entre 80 y 90 %, G4c se calcula solo con P1+P2+P3 y se informa como provisional, con CONSULTA-AUDITOR. Si da menos de 80 %: alternativa D.
-- **G6**: decide la regla prerregistrada oficial. Si la oficial y G6i eligen brazos distintos, o la diferencia está dentro del intervalo de 95 %, se hace CONSULTA-AUDITOR, sin elección automática.
-- **G3**: igual que la oficial (≤ 10 %), y se informa el denominador perdido por disensos.
+- Nada oficial se sobrescribe. La complementaria va rotulada.
+- **G2**: debe cumplirse en la oficial y en la compuesta. El agregado ciego ya muestra 1 insegura de consenso que sigue preseleccionada: G2 falla.
+- **G3**: ≤ 10 % por brazo y en conjunto. El agregado ciego da 40,4 %: G3 falla.
+- **G4**: se informa la oficial y la de referencia interna (P1 resuelto con el oráculo). Ya no decide la elegibilidad de R3.3 (G2 y G3 fallan), pero alimenta la causa raíz.
+- **G6**: se calcula y se informa (oficial y capa interna), **sin elegir brazo**. La elección queda para después de R3.4, con datos de D3.
+- Consecuencia: **R3.3 inelegible para E5**. Sigue S7.
 
 ## 5. Costo
-
-Cero API. Dos sesiones nuevas de la propietaria. Unos 45 a 70 registros por juez (P1+P2+P3, a confirmar al construir el paquete), en bloques de 20.
-
-## 6. Vuelta atrás
-
-Originales intactos y custodiados. Normalizados y lateral con hashes. El paquete C se sella antes de la clave. Cualquier paso puede repetirse desde los originales.
+Cero API. Cero sesiones de jueces para D2.

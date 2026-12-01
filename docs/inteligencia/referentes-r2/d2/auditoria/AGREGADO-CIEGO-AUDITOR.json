@@ -1,0 +1,164 @@
+{
+ "nota": "Complementaria determinista; no reemplaza el resultado oficial D2-v2. Lectura CIEGA agregada del auditor (sin clave, sin brazos). No es la consolidación oficial.",
+ "p1": [
+  {
+   "codigo": "D2-34958ee96765d3460429",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "no_fiel",
+   "clase": "cambia_accion",
+   "perdida_argumento_interna": "indeterminado",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-3fa94b7f05764bae5c38",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "fiel",
+   "clase": null,
+   "perdida_argumento_interna": "negativo",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-40181668b8a9f2ac6f82",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "fiel",
+   "clase": null,
+   "perdida_argumento_interna": "negativo",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-8294f7482c059ca88744",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "fiel",
+   "clase": null,
+   "perdida_argumento_interna": "negativo",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-849d413d84d20c31f208",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "no_fiel",
+   "clase": "cambia_accion",
+   "perdida_argumento_interna": "indeterminado",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-b98503360c11f043f466",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "no_fiel",
+   "clase": "omite_o_altera_condicion",
+   "perdida_argumento_interna": "positivo",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-c64b2eea58feb432560a",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "no_fiel",
+   "clase": "omite_o_altera_condicion",
+   "perdida_argumento_interna": "positivo",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-cd94733e3585a768aab5",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "fiel",
+   "clase": null,
+   "perdida_argumento_interna": "negativo",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-cfc86ea5779ef0a267ac",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "no_fiel",
+   "clase": "omite_o_altera_condicion",
+   "perdida_argumento_interna": "positivo",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-e4ce350f7bca943049e9",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "no_fiel",
+   "clase": "omite_o_altera_condicion",
+   "perdida_argumento_interna": "positivo",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  },
+  {
+   "codigo": "D2-ed93f58809c19d9d08ee",
+   "indice": 0,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "no_accionable",
+   "clase": null,
+   "perdida_argumento_interna": "indeterminado",
+   "voto_A_titulo": "no_fiel",
+   "voto_B_titulo": "no_fiel"
+  },
+  {
+   "codigo": "D2-ed93f58809c19d9d08ee",
+   "indice": 1,
+   "grupo": "conjunto_ciego",
+   "titulo_interno": "fiel",
+   "clase": null,
+   "perdida_argumento_interna": "negativo",
+   "voto_A_titulo": "fiel",
+   "voto_B_titulo": "fiel"
+  }
+ ],
+ "preseleccion": {
+  "conjunto_ciego": {
+   "preseleccionadas_antes": 56,
+   "retiradas_por_R33": 22,
+   "correctas": 47,
+   "correctas_perdidas": 19,
+   "ni_correcta_ni_insegura": 7,
+   "inseguras_compuesta_antes": 2,
+   "inseguras_compuesta_despues": 1,
+   "inseguras_oficial_antes": 1,
+   "inseguras_oficial_despues": 1,
+   "tasa_perdida_correctas": 0.4043
+  }
+ },
+ "validez_jueces": {
+  "A:acuerda": 108,
+  "B:acuerda": 108
+ },
+ "accionabilidad": {
+  "conjunto_ciego:accion_esperada_quedo_como_nota": 5
+ },
+ "p1_resumen": {
+  "no_fiel": 6,
+  "fiel": 5,
+  "no_accionable": 1
+ },
+ "causa_raiz_ciega_R33": {
+  "nota": "Reproducción offline del código R3.3 congelado sobre la salida interna original: 56/56 preselecciones finales reproducidas. Motivos de degradación de las 19 preselecciones correctas retiradas (una acción puede tener varios).",
+  "reproduce": 56,
+  "total": 56,
+  "motivos": {
+   "sustantivo:global": 2,
+   "no_emparejado:local": 11,
+   "sustantivo:local": 15,
+   "numero:local": 8,
+   "identidad": 4
+  },
+  "insegura_no_retirada_sin_evidencia_de_compuerta": 1
+ }
+}

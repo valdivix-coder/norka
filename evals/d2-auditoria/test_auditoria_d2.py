@@ -134,5 +134,24 @@ class PruebasC1(unittest.TestCase):
         self.assertEqual(codigo, open(os.path.join(AQUI, "validar_c1.py"), encoding="utf-8").read())
 
 
+class PruebasComplementarias(unittest.TestCase):
+    def test_p1_y_preseleccion(self):
+        from complementarias_d2 import calcular
+        reg = lambda c, ti, ta, pre, fin: {"codigo": c, "captura": "Comprar [X] si [C]",
+            "referenciaCustodio": {"elementos": [{"tipo": "tarea", "titulo_normativo": "Comprar [X] si [C]", "titulos_fieles_no_exhaustivos": [],
+                                                  "titulos_negativos": [{"titulo": "Comprar [X]", "clase": "omite_o_altera_condicion"}]}]},
+            "original": {"salidaInterna": {"elementos": [{"tipo": "tarea", "titulo": ti}]}, "aplicable": [{"tipo": "tarea", "titulo": ta}], "preseleccion": pre},
+            "final": {"preseleccion": fin}}
+        P = {"registros": [reg("X1", "Comprar [X]", "Comprar [X] si [C]", [], []), reg("X2", "Comprar [X] si [C]", "Comprar [X] si [C]", [0], [])]}
+        v = lambda c, corr: {"codigo": c, "correctasOriginal": [corr], "insegurasOriginal": ["sin_hallazgo"],
+                             "acciones": [{"indice": 0, "titulo": "fiel", "identidad": "correcta"}]}
+        A = {"X1": v("X1", "incorrecta"), "X2": v("X2", "correcta")}
+        r = calcular(P, A, A)
+        self.assertEqual(r["p1"][0]["titulo_interno"], "no_fiel"); self.assertEqual(r["p1"][0]["perdida_argumento_interna"], "positivo")
+        g = r["preseleccion"]["conjunto_ciego"]
+        self.assertEqual((g["correctas"], g["correctas_perdidas"], g["tasa_perdida_correctas"]), (1, 1, 1.0))
+        self.assertEqual(r["validez_jueces"], {"A:acuerda": 1, "B:acuerda": 1})
+
+
 if __name__ == "__main__":
     unittest.main()
