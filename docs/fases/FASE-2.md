@@ -1,5 +1,11 @@
 # Fase 2 — Captura
 
+## 2-dic-2026 · R3.4b paso 2 (v2) — PR-ROL rechazado; v2 redactada
+
+Rama `r3-4-offline`. [APROBACION-PR-ROL](/docs/inteligencia/referentes-r2/d2/auditoria/APROBACION-PR-ROL.md) (auditor de sesión distinta, guardado literal, SHA256 1280d7c5…): **rechaza la v1**. Cumplía K9 en la forma, pero sin marco de destinatario retiraba correctas (9 de 10 frases sintéticas), no detectaba «de la Zulema» ni las capturas con dos acciones, y E4 no tiene exposición. [PR-ROL-v2](/docs/inteligencia/referentes-r2/d2/auditoria/PR-ROL-v2.md) aplica CO-1 a CO-8: marco «para», o «a/al» sin «que»; lista sin proveedores, sin *médico* y sin *tío/tía*; sin ranura de adjetivo; artículo ante el nombre; alcance del segmento (opción b); 18 pruebas prerregistradas; salidas medibles con exposición informada. La v1 se conserva.
+- **Límites:** solo documento. **Vuelta atrás:** revertir el commit.
+- **Siguiente:** la propietaria lleva la v2 al mismo auditor. Con su aprobación, paso 3 (pruebas en rojo).
+
 ## 2-dic-2026 · R3.4b paso 2 — PR-ROL redactado, en revisión
 
 Rama `r3-4-offline`. [PR-ROL](/docs/inteligencia/referentes-r2/d2/auditoria/PR-ROL.md) (K9): regla R34-H, que solo degrada cuando la persona asignada aparece únicamente como «*N* de *P*», con *N* sustantivo de persona de una lista cerrada (excepción al principio 5, justificada). Distingue lo que G no podía: objeto o evento de *P* (se conserva) frente a otra persona de *P* (se retira). Contraste E4 MF05B (cubierto por el veto de poseedor de R3.3, caso complementario). 11 pruebas prerregistradas (4 +, 5 −, 1 mantener, 1 invariante), condiciones de salida y 4 preguntas al auditor (entre ellas, si entran las mascotas). Sin mirar D2.
