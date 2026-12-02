@@ -5,10 +5,11 @@ import type {ElementoInternoV71,SalidaInternaV71} from "../../src/core/contracts
 import {detectarDivision,type ContextoR3} from "../r3-offline/comprobaciones";
 import {compuertaFinal,type Evidencia} from "../r3-3-offline/compuertas";
 
-export type ReglasR34={A_modoCompartido:boolean;B_argumentoAjeno:boolean;C_poseedorAjeno:boolean;D_anclaDomestica:boolean;E_descarteProhibido:boolean;F_singular:boolean;G_beneficiarioMediado:boolean};
-export const R34_REGLAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:true,B_argumentoAjeno:true,C_poseedorAjeno:true,D_anclaDomestica:true,E_descarteProhibido:true,F_singular:true,G_beneficiarioMediado:false});
-// G desactivada desde el paso 5: en E4 retira 20/43 correctas («para el termo de P»: objeto, no persona). Pendiente de CONSULTA.
-export const R34_APAGADAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:false,B_argumentoAjeno:false,C_poseedorAjeno:false,D_anclaDomestica:false,E_descarteProhibido:false,F_singular:false,G_beneficiarioMediado:false});
+export type ReglasR34={A_modoCompartido:boolean;B_argumentoAjeno:boolean;C_poseedorAjeno:boolean;D_anclaDomestica:boolean;E1_parentesis:boolean;E2_prohibicion:boolean;F_singular:boolean;G_beneficiarioMediado:boolean;H_rolPersona:boolean};
+// R3.4b (DICTAMEN-R34 K4): B desactivada por defecto (relaja sin efecto medible); G retirada (falla su condición
+// de salida: en E4 retira 20/43 correctas). Sus pruebas quedan como documentación del mecanismo. H: PR-ROL v2.
+export const R34_REGLAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:true,B_argumentoAjeno:false,C_poseedorAjeno:true,D_anclaDomestica:true,E1_parentesis:true,E2_prohibicion:true,F_singular:true,G_beneficiarioMediado:false,H_rolPersona:true});
+export const R34_APAGADAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:false,B_argumentoAjeno:false,C_poseedorAjeno:false,D_anclaDomestica:false,E1_parentesis:false,E2_prohibicion:false,F_singular:false,G_beneficiarioMediado:false,H_rolPersona:false});
 export type EvidenciaR34=Omit<Evidencia,"tipo">&{tipo:Evidencia["tipo"]|"descarte_en_titulo"};
 export type R34={salida:SalidaInternaV71;revisiones:{indice:number;origen:number[];fusion:boolean;evidencias:EvidenciaR34[]}[];registros:{indice:number;evidencias:EvidenciaR34[]}[];fusiones:number[][]};
 
@@ -106,7 +107,7 @@ const numPal="(?:\\d+|"+Object.keys(num).join("|")+")";
 function activa(texto:string,raw:SalidaInternaV71,R:ReglasR34){
  let s=texto.normalize('NFC');const descartes:string[]=[];
  for(const d of raw.descartes){const q=d.evidencia.normalize("NFC");if(q&&palabra(s,q)){s=s.replace(new RegExp("(?<![\\p{L}\\p{N}])"+esc(q)+"(?![\\p{L}\\p{N}])","giu")," ");descartes.push(q);}}
- if(R.E_descarteProhibido){
+ if(R.E1_parentesis&&R.E2_prohibicion){ // andamiaje paso 3: K3 se implementa en el paso 4
   // Paréntesis de contraste: «(no el tapiz)», «(en vez de …)».
   s=s.replace(new RegExp("\\(\\s*"+marcador+"(?![\\p{L}])[^)]*\\)","giu"),m=>{descartes.push(m);return " ";});
   // Número corregido: «dos, no, tres».
@@ -230,7 +231,7 @@ export function comprobarR34(texto:string,raw:SalidaInternaV71,ctx:ContextoR3,re
   }
   const alcanceIdent=seg?(expBenef(seg.texto,e)?seg.texto:seg.texto+(propio===j||seg.retoma?" "+antecedente:"")):s;
   evidencias.push(...identidad(texto,alcanceIdent,e,ctx,R,elementos));
-  if(R.E_descarteProhibido&&!g)evidencias.push(...prohibidos(descartes,s,e.titulo,ctx,R));
+  if(R.E1_parentesis&&R.E2_prohibicion&&!g)evidencias.push(...prohibidos(descartes,s,e.titulo,ctx,R));
   evidencias.push(...descartes.map(fragmento=>({tipo:"descarte" as const,fragmento,degrada:false})));
   if(g||evidencias.some(x=>x.degrada)){e.confianza="baja";revisiones.push({indice:i,origen:g??[origen[i]],fusion:!!g,evidencias});}
   registros.push({indice:i,evidencias});
