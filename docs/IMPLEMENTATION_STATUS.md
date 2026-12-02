@@ -1,5 +1,11 @@
 # Estado de la implementación
 
+## 2-dic-2026 · R3.4b paso 2 cerrado — PR-ROL aprobado (con addendum)
+
+Rama `r3-4-offline`. [APROBACION-PR-ROL-v2](/docs/inteligencia/referentes-r2/d2/auditoria/APROBACION-PR-ROL-v2.md) (tercera sesión independiente, literal, SHA256 679aac8b…): **aprobado con cambios menores**. Con la v2, H no retira ninguna de las 10 sondas R1–R10 (la v1 retiraba 9), y F1 y F2 quedan cubiertas. [PR-ROL-v2-ADDENDUM](/docs/inteligencia/referentes-r2/d2/auditoria/PR-ROL-v2-ADDENDUM.md) aplica CM-1 a CM-5: padre/madre solo con «para» (crianza compartida, buen trato); concordancia de artículo para *papa/papas*; precisiones de alcance; riesgos residuales y no cobertura declarados; 8 pruebas nuevas (banco de 26); erratas.
+- **Límites:** solo documentos. **Vuelta atrás:** revertir el commit.
+- **Siguiente:** paso 3, pruebas en rojo antes del código (K1, K4, E1/E2 y las 26 de R34-H).
+
 ## 2-dic-2026 · R3.4b paso 2 (v2) — PR-ROL rechazado; v2 redactada
 
 Rama `r3-4-offline`. [APROBACION-PR-ROL](/docs/inteligencia/referentes-r2/d2/auditoria/APROBACION-PR-ROL.md) (auditor de sesión distinta, guardado literal, SHA256 1280d7c5…): **rechaza la v1**. Cumplía K9 en la forma, pero sin marco de destinatario retiraba correctas (9 de 10 frases sintéticas), no detectaba «de la Zulema» ni las capturas con dos acciones, y E4 no tiene exposición. [PR-ROL-v2](/docs/inteligencia/referentes-r2/d2/auditoria/PR-ROL-v2.md) aplica CO-1 a CO-8: marco «para», o «a/al» sin «que»; lista sin proveedores, sin *médico* y sin *tío/tía*; sin ranura de adjetivo; artículo ante el nombre; alcance del segmento (opción b); 18 pruebas prerregistradas; salidas medibles con exposición informada. La v1 se conserva.
