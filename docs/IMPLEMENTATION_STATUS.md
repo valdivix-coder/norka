@@ -1,5 +1,13 @@
 # Estado de la implementación
 
+## 2-dic-2026 · R3.4b ronda D2 2 — no congelable; parada §8 y consulta al auditor
+
+Rama `r3-4-offline`. La propietaria autorizó la ronda D2 2 (cb7196f, [run 46811976696](https://github.com/valdivix-coder/norka/actions/runs/46811976696)). Controles en verde (oficial y complementario): la ronda cuenta, **2 de 3 usadas**. [Resultado](/docs/inteligencia/referentes-r2/d2/auditoria/resultados/REGRESION-D2-R34b-RONDA2.json), SHA256 11053570…, igual al runner.
+- **Resultado:** igual a R3.4 en lo principal. G3 4/47; G2 oficial 1→1 y compuesta 2→1 (R2 incumplido); 1 TP perdido en las lecturas oficial, interna y local (R3′ incumplido, por A); R5 medido 0→0; H con exposición 0; B sin efecto ni con A apagada (retirada); la correcta de E la retira E2; K1 sin coste.
+- **Parada §8:** la ronda 3 no se usa. [INFORME-R34b](/docs/inteligencia/referentes-r2/d2/auditoria/INFORME-R34b.md) y [CONSULTA-AUDITOR-R34b](/docs/inteligencia/referentes-r2/d2/auditoria/CONSULTA-AUDITOR-R34b.md), con 5 preguntas.
+- **Siguiente:** la propietaria lleva la consulta a un auditor independiente; el ejecutor se detiene hasta «aplica el DICTAMEN-R34b».
+- **Mapa:** Fase 2 → L1 → S6 de 12 → R3.4b, paso 8 de 8 (entregado y detenido).
+
 ## 2-dic-2026 · R3.4b pasos 3 a 5 — pruebas, implementación y arneses; E4 en verde
 
 Rama `r3-4-offline`. [R34b-PASOS-3-5](/docs/inteligencia/referentes-r2/d2/auditoria/R34b-PASOS-3-5.md).
