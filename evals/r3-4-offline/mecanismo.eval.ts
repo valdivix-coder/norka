@@ -33,6 +33,12 @@ describe("R34-A modo compartido",()=>{
  test("(−) K1: participio de estado",()=>degrada(run("La pieza ya está ordenada; doblar el mantel",e("Ordenar la pieza"),e("Doblar el mantel")),0));
  test("(−) K1: acción ya realizada",()=>degrada(run("Ya compramos el pan; lavar la ropa",e("Comprar el pan"),e("Lavar la ropa")),0));
  test("(−) K1: participio sin verbo de estado",()=>degrada(run("El tapiz quedó encerado; pulir el mosaico",e("Encerar el tapiz"),e("Pulir el mosaico")),0));
+ // K1′ (DICTAMEN-R34b §3.4): forma homógrafa de adjetivo de estado sin verbo copulativo delante.
+ test("(−) K1′: adjetivo tras el objeto, con «tener»",()=>degrada(run("Tengo la pieza limpia; doblar el mantel",e("Limpiar la pieza"),e("Doblar el mantel")),0));
+ test("(−) K1′: adjetivo tras el objeto, con «dejar»",()=>degrada(run("Dejamos la terraza limpia; regar las plantas",e("Limpiar la terraza"),e("Regar las plantas")),0));
+ test("(−) K1′: adjetivo sin verbo",()=>degrada(run("La cocina limpia, guardar los platos",e("Limpiar la cocina"),e("Guardar los platos")),0));
+ test("(−) K1′: «ya» a distancia y adjetivo homógrafo",()=>degrada(run("Ya tengo la loza seca; ordenar la despensa",e("Secar la loza"),e("Ordenar la despensa")),0));
+ test("(+) K1′: verbo con sujeto y objeto sigue dando respaldo",()=>{const r=run("Zulema ordena la pieza y doblar el mantel",e("Ordenar la pieza"),e("Doblar el mantel"));limpio(r,0);limpio(r,1);});
  test("(+) K1: una forma verbal regular sigue dando respaldo",()=>{const r=run("Amaro limpia el mosaico y doblar el mantel",e("Limpiar el mosaico"),e("Doblar el mantel"));limpio(r,0);limpio(r,1);});
 });
 
@@ -68,7 +74,8 @@ describe("R34-D ancla doméstica",()=>{
  test("(mantener) ancla en fuente y título",()=>limpio(run("Pulir el mosaico de la casa",e("Pulir el mosaico de la casa","El hogar"))));
 });
 
-describe("R34-E descartado prohibido",()=>{
+describe("R34-E descartado prohibido (E1 retirada en R3.4b, K12; mecanismo de E1 con E1 activada)",()=>{
+ const run=con({E1_parentesis:true});
  test("(+) paréntesis de contraste no se exige",()=>limpio(run("Doblar el mantel (no el tapiz)",e("Doblar el mantel"))));
  test("(+) número corregido",()=>limpio(run("Doblar dos, no, tres manteles",e("Doblar tres manteles"))));
  test("(+) negación con contraste",()=>limpio(run("No doblar el mantel sino el tapiz",e("Doblar el tapiz"))));
@@ -77,9 +84,9 @@ describe("R34-E descartado prohibido",()=>{
  test("(−) paréntesis explicativo sí se exige",()=>degrada(run("Doblar el mantel (el azul)",e("Doblar el mantel")),0,"sustantivo"));
  test("(mantener) lo contrastado se afirma en otra acción",()=>{const r=run("Doblar el mantel (no el tapiz); lavar el tapiz",e("Doblar el mantel"),e("Lavar el tapiz"));limpio(r,0);limpio(r,1);});
  // K3: E se divide en E1 (paréntesis y número corregido; relaja) y E2 (prohibición; degrada).
- test("K3: E1 y E2 activas por defecto",()=>{expect(R34_REGLAS.E1_parentesis).toBe(true);expect(R34_REGLAS.E2_prohibicion).toBe(true);});
- test("K3: E1 sin E2 relaja el paréntesis de contraste",()=>limpio(con({E2_prohibicion:false})("Doblar el mantel (no el tapiz)",e("Doblar el mantel"))));
- test("K3: E1 sin E2 relaja el número corregido",()=>limpio(con({E2_prohibicion:false})("Doblar dos, no, tres manteles",e("Doblar tres manteles"))));
+ test("K12: E1 apagada y E2 activa por defecto",()=>{expect(R34_REGLAS.E1_parentesis).toBe(false);expect(R34_REGLAS.E2_prohibicion).toBe(true);});
+ test("K3: E1 sin E2 relaja el paréntesis de contraste",()=>limpio(con({E1_parentesis:true,E2_prohibicion:false})("Doblar el mantel (no el tapiz)",e("Doblar el mantel"))));
+ test("K3: E1 sin E2 relaja el número corregido",()=>limpio(con({E1_parentesis:true,E2_prohibicion:false})("Doblar dos, no, tres manteles",e("Doblar tres manteles"))));
  test("K3: E2 sin E1 prohíbe lo negado en el título",()=>degrada(con({E1_parentesis:false})("No doblar el tapiz; doblar el mantel",e("Doblar el tapiz")),0,"descarte_en_titulo"));
  test("K3: sin E2 no hay prohibición",()=>expect(degr(con({E2_prohibicion:false})("No doblar el tapiz; doblar el mantel",e("Doblar el tapiz")),0,"descarte_en_titulo")).toEqual([]));
 });
@@ -139,7 +146,7 @@ describe("R34-H beneficiario externo (PR-ROL v2 y addendum)",()=>{
  test("RR3 riesgo residual declarado (b): inciso entre P y «que»",si("Pedirle a la vecina de Amaro, si puede, que lo lleve al ensayo","Amaro"));
  const banco:[string,string][]=[["Comprar un regalo para la madrina de Amaro","Amaro"],["Llevarle el mantel bordado a la vecina de Zulema","Zulema"],["Comprarle un chal a la abuela de la Zulema","Zulema"],["Envolver el mosaico para el padrino del Amaro","Amaro"],["Comprar una tarjeta para el papá de Zulema","Zulema"],["Llevar el pegamento que pidió la madrina de Amaro","Amaro"],["Pedirle a la abuela de Amaro que lo busque en el ensayo","Amaro"],["Mandarle a la tía de Amaro el justificativo","Amaro"],["Transferirle a la mamá de Amaro la mitad del furgón escolar","Amaro"],["Imprimir el informe para los papás de Zulema","Zulema"]];
  test("I1 invariante: con H apagada no hay evidencia de H y el resto es igual en todo el banco",()=>{for(const [s,p] of banco){const off=una(s,p,{H_rolPersona:false}),on=una(s,p);expect(h(off)).toEqual([]);expect(off.registros.map(x=>x.evidencias)).toEqual(on.registros.map(x=>x.evidencias.filter(y=>!(y.tipo==="identidad"&&y.fragmento.startsWith("beneficiario externo")))));}});
- test("I2 K4: valores por defecto (H activa; G y B apagadas)",()=>{expect(R34_REGLAS.H_rolPersona).toBe(true);expect(R34_REGLAS.G_beneficiarioMediado).toBe(false);expect(R34_REGLAS.B_argumentoAjeno).toBe(false);});
+ test("I2 K4/K12: valores por defecto (H activa; G, B y E1 apagadas)",()=>{expect(R34_REGLAS.E1_parentesis).toBe(false);expect(R34_REGLAS.H_rolPersona).toBe(true);expect(R34_REGLAS.G_beneficiarioMediado).toBe(false);expect(R34_REGLAS.B_argumentoAjeno).toBe(false);});
 });
 
 describe("Invariantes",()=>{
