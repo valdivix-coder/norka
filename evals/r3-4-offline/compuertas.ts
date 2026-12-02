@@ -8,7 +8,8 @@ import {compuertaFinal,type Evidencia} from "../r3-3-offline/compuertas";
 export type ReglasR34={A_modoCompartido:boolean;B_argumentoAjeno:boolean;C_poseedorAjeno:boolean;D_anclaDomestica:boolean;E1_parentesis:boolean;E2_prohibicion:boolean;F_singular:boolean;G_beneficiarioMediado:boolean;H_rolPersona:boolean};
 // R3.4b (DICTAMEN-R34 K4): B desactivada por defecto (relaja sin efecto medible); G retirada (falla su condición
 // de salida: en E4 retira 20/43 correctas). Sus pruebas quedan como documentación del mecanismo. H: PR-ROL v2.
-export const R34_REGLAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:true,B_argumentoAjeno:false,C_poseedorAjeno:true,D_anclaDomestica:true,E1_parentesis:true,E2_prohibicion:true,F_singular:true,G_beneficiarioMediado:false,H_rolPersona:true});
+// K12 (DICTAMEN-R34b): E1 retirada (relaja sin efecto medible en E4 ni D2). B retirada definitivamente.
+export const R34_REGLAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:true,B_argumentoAjeno:false,C_poseedorAjeno:true,D_anclaDomestica:true,E1_parentesis:false,E2_prohibicion:true,F_singular:true,G_beneficiarioMediado:false,H_rolPersona:true});
 export const R34_APAGADAS:Readonly<ReglasR34>=Object.freeze({A_modoCompartido:false,B_argumentoAjeno:false,C_poseedorAjeno:false,D_anclaDomestica:false,E1_parentesis:false,E2_prohibicion:false,F_singular:false,G_beneficiarioMediado:false,H_rolPersona:false});
 export type EvidenciaR34=Omit<Evidencia,"tipo">&{tipo:Evidencia["tipo"]|"descarte_en_titulo"};
 export type R34={salida:SalidaInternaV71;revisiones:{indice:number;origen:number[];fusion:boolean;evidencias:EvidenciaR34[]}[];registros:{indice:number;evidencias:EvidenciaR34[]}[];fusiones:number[][]};
@@ -95,7 +96,13 @@ const expBenef=(s:string,e:ElementoInternoV71)=>!!e.persona_a_cargo&&new RegExp(
 // estado o acción ya realizada). Solo listas gramaticales: verbos copulativos de R3.3 en forma canónica y «ya».
 const finVerbal="(?:ar|er|ir|a|e|an|en|amos|emos|ad|ed|id|ando|iendo)(?:selo|sela|selos|selas|les|le|los|las|lo|la|se)?";
 const estadoCanon=/^(?:ser|soy|eres|es|somos|son|eran?|fue(?:ron)?|sean?|sido|estar|estoy|estas|esta|estamos|estan|estaban?|estuvo|estuvieron|esten?|estado|qued(?:ar|a|an|o|aron|aban?|en?|ado)|and(?:ar|a|an|uvo|uvieron|en?|ado)|seg(?:uir|uian?|uido)|siguen?|sigan?|parec(?:er|en?|ian?|io|ido|an?))$/u;
-const respaldoVerbal=(texto:string,e:ElementoInternoV71)=>{const vs=ws(e.titulo).filter(w=>infinitivo.test(w)).map(lemas),fuente=ws(texto);return vs.some(v=>{const raiz=v.slice(0,-2),re=new RegExp("^"+esc(raiz)+finVerbal+"$","u");return raiz.length>=2&&fuente.some((w,i)=>re.test(w)&&!estadoCanon.test(fuente[i-1]??"")&&fuente[i-1]!=="ya"&&fuente[i-2]!=="ya");});};
+// K1′ (DICTAMEN-R34b): las formas en «-a»/«-e» sin clítico son homógrafas de adjetivos de estado («la mesa limpia»).
+// Solo cuentan con un determinante inmediatamente después (verbo con objeto) y sin «artículo + sustantivo» delante.
+const determinante=new Set(["el","la","los","las","un","una","unos","unas","su","sus","mi","mis","tu","tus","nuestro","nuestra","nuestros","nuestras","al","del"]);
+const respaldoVerbal=(texto:string,e:ElementoInternoV71)=>{const vs=ws(e.titulo).filter(w=>infinitivo.test(w)).map(lemas),fuente=ws(texto);return vs.some(v=>{const raiz=v.slice(0,-2),re=new RegExp("^"+esc(raiz)+finVerbal+"$","u");return raiz.length>=2&&fuente.some((w,i)=>{
+ if(!re.test(w)||estadoCanon.test(fuente[i-1]??"")||fuente.slice(Math.max(0,i-3),i).includes("ya"))return false;
+ const fin=w.slice(raiz.length);
+ return !(fin==="a"||fin==="e")||(determinante.has(fuente[i+1]??"")&&!determinante.has(fuente[i-2]??""));});});};
 
 // ---- R34-F: igualdad de sustantivos por formas candidatas ----
 const candidatos=(w:string)=>{const c=new Set([w]);if(w.endsWith("s"))c.add(w.slice(0,-1));if(w.endsWith("es"))c.add(w.slice(0,-2));if(w.endsWith("ces"))c.add(w.slice(0,-3)+"z");return c;};
