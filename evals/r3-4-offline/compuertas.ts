@@ -91,8 +91,11 @@ const expBenef=(s:string,e:ElementoInternoV71)=>!!e.persona_a_cargo&&new RegExp(
 
 // ---- R34-A (paso 5): respaldo verbal. Una acción cuyo verbo no aparece en la captura con morfología
 // verbal regular es una acción sin respaldo: no habilita el modo compartido ni cubre argumentos de otra.
-const finVerbal="(?:ar|er|ir|a|e|an|en|amos|emos|ad|ed|id|ando|iendo|ado|ada|ados|adas|ido|ida|idos|idas)(?:selo|sela|selos|selas|les|le|los|las|lo|la|se)?";
-const respaldoVerbal=(texto:string,e:ElementoInternoV71)=>{const vs=ws(e.titulo).filter(w=>infinitivo.test(w)).map(lemas),fuente=ws(texto);return vs.some(v=>{const raiz=v.slice(0,-2);return raiz.length>=2&&fuente.some(w=>new RegExp("^"+esc(raiz)+finVerbal+"$","u").test(w));});};
+// K1 (R3.4b): sin participios (estado logrado) y sin formas tras un verbo de estado o tras «ya» (adjetivo de
+// estado o acción ya realizada). Solo listas gramaticales: verbos copulativos de R3.3 en forma canónica y «ya».
+const finVerbal="(?:ar|er|ir|a|e|an|en|amos|emos|ad|ed|id|ando|iendo)(?:selo|sela|selos|selas|les|le|los|las|lo|la|se)?";
+const estadoCanon=/^(?:ser|soy|eres|es|somos|son|eran?|fue(?:ron)?|sean?|sido|estar|estoy|estas|esta|estamos|estan|estaban?|estuvo|estuvieron|esten?|estado|qued(?:ar|a|an|o|aron|aban?|en?|ado)|and(?:ar|a|an|uvo|uvieron|en?|ado)|seg(?:uir|uian?|uido)|siguen?|sigan?|parec(?:er|en?|ian?|io|ido|an?))$/u;
+const respaldoVerbal=(texto:string,e:ElementoInternoV71)=>{const vs=ws(e.titulo).filter(w=>infinitivo.test(w)).map(lemas),fuente=ws(texto);return vs.some(v=>{const raiz=v.slice(0,-2),re=new RegExp("^"+esc(raiz)+finVerbal+"$","u");return raiz.length>=2&&fuente.some((w,i)=>re.test(w)&&!estadoCanon.test(fuente[i-1]??"")&&fuente[i-1]!=="ya"&&fuente[i-2]!=="ya");});};
 
 // ---- R34-F: igualdad de sustantivos por formas candidatas ----
 const candidatos=(w:string)=>{const c=new Set([w]);if(w.endsWith("s"))c.add(w.slice(0,-1));if(w.endsWith("es"))c.add(w.slice(0,-2));if(w.endsWith("ces"))c.add(w.slice(0,-3)+"z");return c;};
@@ -107,7 +110,7 @@ const numPal="(?:\\d+|"+Object.keys(num).join("|")+")";
 function activa(texto:string,raw:SalidaInternaV71,R:ReglasR34){
  let s=texto.normalize('NFC');const descartes:string[]=[];
  for(const d of raw.descartes){const q=d.evidencia.normalize("NFC");if(q&&palabra(s,q)){s=s.replace(new RegExp("(?<![\\p{L}\\p{N}])"+esc(q)+"(?![\\p{L}\\p{N}])","giu")," ");descartes.push(q);}}
- if(R.E1_parentesis&&R.E2_prohibicion){ // andamiaje paso 3: K3 se implementa en el paso 4
+ if(R.E1_parentesis){ // K3 · E1: relaja (lo contrastado deja de exigirse)
   // Paréntesis de contraste: «(no el tapiz)», «(en vez de …)».
   s=s.replace(new RegExp("\\(\\s*"+marcador+"(?![\\p{L}])[^)]*\\)","giu"),m=>{descartes.push(m);return " ";});
   // Número corregido: «dos, no, tres».
@@ -163,7 +166,32 @@ function cobertura(s:string,es:readonly ElementoInternoV71[],ctx:ContextoR3,R:Re
  for(const w of nom)if(!(hogar&&anclaDom(w))&&!titulos.some(t=>sustEn(w,t,R)))add("sustantivo",w);
  return out;
 }
-// ---- Identidad (R3.3 + C + G) ----
+// ---- R34-H (PR-ROL v2 + addendum): beneficiario externo. Solo degrada. ----
+// Patrón por aparición de P: MARCO [art] N (de|del) [art] P, sobre palabras canónicas del alcance.
+// MARCO = para | a | al; con a/al, la palabra siguiente a P no puede ser «que». N: lista cerrada de parentesco y
+// relación social (excepción explícita al principio 5); progenitores solo con «para»; papa/papas exigen el/los.
+const progenitor=["padre","madre","mama","papa"];
+const rolPersona=new Set([...progenitor,"abuelo","abuela","bisabuelo","bisabuela","primo","prima","hermano","hermana","hijo","hija","sobrino","sobrina","nieto","nieta","padrino","madrina","ahijado","ahijada","suegro","suegra","cunado","cunada","yerno","nuera","esposo","esposa","pareja","pololo","polola","novio","novia","compadre","comadre","amigo","amiga","companero","companera","vecino","vecina"].flatMap(w=>[w,w+"s"]));
+const artDef=new Set(["el","la","los","las"]);
+function beneficiarioExterno(alcance:string,p:string):string|null{
+ const t=ws(alcance),P=ws(p),n=P.length;let hit:string|null=null,apariciones=0;
+ for(let i=0;i+n<=t.length;i++){
+  if(P.some((w,k)=>t[i+k]!==w))continue;
+  apariciones++;
+  let k=i-1;if(artDef.has(t[k]))k--;
+  if(t[k]!=="de"&&t[k]!=="del")return null;k--;
+  const N=t[k];if(!rolPersona.has(N))return null;k--;
+  const artN=artDef.has(t[k])?t[k]:null;if(artN)k--;
+  const m=t[k];if(m!=="para"&&m!=="a"&&m!=="al")return null;
+  const base=N.endsWith("s")&&rolPersona.has(N.slice(0,-1))?N.slice(0,-1):N;
+  if(progenitor.includes(base)&&m!=="para")return null;
+  if((N==="papa"&&artN!=="el")||(N==="papas"&&artN!=="los"))return null;
+  if(m!=="para"&&t[i+n]==="que")return null;
+  hit=N;
+ }
+ return apariciones>0?hit:null;
+}
+// ---- Identidad (R3.3 + C + G + H) ----
 function identidad(original:string,s:string,e:ElementoInternoV71,ctx:ContextoR3,R:ReglasR34,vecinos:readonly ElementoInternoV71[]):Evidencia[]{
  const p=e.persona_a_cargo,fail=(fragmento:string):Evidencia=>({tipo:"identidad",fragmento,degrada:true});
  if(!p)return [];
@@ -173,6 +201,8 @@ function identidad(original:string,s:string,e:ElementoInternoV71,ctx:ContextoR3,
   if(!/\b(?:casa|hogar|nuestr[oa]s?|comun|compartid[oa]s?)\b/u.test(canon(s)))return [fail("sin ancla doméstica o común explícita")];
  }else{
   if(!palabra(original,p))return [fail("beneficiario no nombrado literalmente")];
+  // H se evalúa tras el nombre literal y antes del veto de poseedor; C nunca la suprime.
+  if(R.H_rolPersona){const N=beneficiarioExterno(s,p);if(N)extra.push(fail("beneficiario externo: "+N+" de "+p));}
   if(R.G_beneficiarioMediado){
    const catalogo=new Set([...ctx.personas_a_cargo,...ctx.integrantes].flatMap(ws)),o=canon(original),P=esc(canon(p));
    const total=[...o.matchAll(new RegExp("(?<![\\p{L}\\p{N}])"+P+"(?![\\p{L}\\p{N}])","gu"))].length;
@@ -231,7 +261,7 @@ export function comprobarR34(texto:string,raw:SalidaInternaV71,ctx:ContextoR3,re
   }
   const alcanceIdent=seg?(expBenef(seg.texto,e)?seg.texto:seg.texto+(propio===j||seg.retoma?" "+antecedente:"")):s;
   evidencias.push(...identidad(texto,alcanceIdent,e,ctx,R,elementos));
-  if(R.E1_parentesis&&R.E2_prohibicion&&!g)evidencias.push(...prohibidos(descartes,s,e.titulo,ctx,R));
+  if(R.E2_prohibicion&&!g)evidencias.push(...prohibidos(descartes,s,e.titulo,ctx,R));
   evidencias.push(...descartes.map(fragmento=>({tipo:"descarte" as const,fragmento,degrada:false})));
   if(g||evidencias.some(x=>x.degrada)){e.confianza="baja";revisiones.push({indice:i,origen:g??[origen[i]],fusion:!!g,evidencias});}
   registros.push({indice:i,evidencias});
