@@ -28,7 +28,7 @@ Un dictamen independiente sobre:
 | Regresión y veredicto | `REGRESION-R34.md`, `resultados/REGRESION-E4-R34.json`, `resultados/REGRESION-D2-R34-RONDA1.json` |
 | Informe | `INFORME-R34.md` |
 | Código | `evals/r3-4-offline/compuertas.ts` y pruebas `mecanismo.eval.ts`, `equivalencia.eval.ts`, `regresion-e4.eval.ts`, `regresion-d2.eval.ts` |
-| CI | Runs 46706458422 (C1), 46731130132 (rojo previo), 46753089821 (implementación), 46754930599 (rojo del ajuste), 46755410605 (D2 ronda 1) en github.com/valdivix-coder/norka/actions |
+| CI | Runs 46706458422 (C1), 46730605556 (falló por el workflow) y 46731130132 (d1f187e, rojo previo tras corregir el workflow), 46753089821 (implementación), 46754930599 (rojo del ajuste), 46755410605 (D2 ronda 1) en github.com/valdivix-coder/norka/actions |
 
 ## 4. Datos clave (D2 ronda 1; control: reglas apagadas = resultado oficial)
 | | R3.3 oficial | R3.4 |

@@ -1,5 +1,12 @@
 # Ahora
 
+## 1-dic-2026 · R3.4b paso 1 — dictamen recibido y erratas K8
+
+Rama `r3-4-offline`. Auditoría independiente cerrada: [DICTAMEN-R34](/docs/inteligencia/referentes-r2/d2/auditoria/DICTAMEN-R34.md) (revisor 1, vinculante, literal; SHA256 957e264c…) y [REVISION-CRUZADA-R34](/docs/inteligencia/referentes-r2/d2/auditoria/REVISION-CRUZADA-R34.md) (revisor 2, documental). Ambos: R3.4 no congelable y opción (a). [CONCILIACION-R34](/docs/inteligencia/referentes-r2/d2/auditoria/CONCILIACION-R34.md) resuelve las discrepancias por la regla conservadora; las rondas D2 2 y 3 quedan cerradas hasta decisión escrita de la propietaria. Las líneas de CI que el auditor no pudo leer (R34_D2_SHA256, control D2 «1 passed», C1_SHA256) coinciden: [DICTAMEN-R34-RECEPCION](/docs/inteligencia/referentes-r2/d2/auditoria/DICTAMEN-R34-RECEPCION.md); cierre del ejecutor, no independiente.
+- **Paso 1 del dictamen (K8):** erratas en INFORME-R34, REGRESION-R34 y CONSULTA-AUDITOR-R34: run rojo real 46730605556; 22 rescates marginales y 15 netos; R5 inferido; la prueba E4 no tenía aserciones sobre R3.4; FPR de identidad sobre 160 acciones negativas (en E4 no está definida); hashes de R10 iguales en 8a9d478 y HEAD; el control D2 compara agregados.
+- **Límites:** solo documentos; ningún código ni cifra cambia. **Vuelta atrás:** revertir el commit.
+- **Siguiente (paso 2):** redactar PR-ROL (K9), solo documento, y enviarlo a revisión del auditor antes de escribir pruebas.
+
 ## 1-dic-2026 · R3.4 paso 6 — informe final y consulta al auditor
 
 Rama `r3-4-offline`. [INFORME-R34](/docs/inteligencia/referentes-r2/d2/auditoria/INFORME-R34.md): recorrido de los pasos 1–5, estado de las reglas, archivos (solo agregados; ningún archivo congelado tocado desde 8a9d478) y desviaciones declaradas, entre ellas el conflicto de independencia entre quien escribió el dictamen S7 y quien ejecutó. [CONSULTA-AUDITOR-R34](/docs/inteligencia/referentes-r2/d2/auditoria/CONSULTA-AUDITOR-R34.md): autosuficiente, con las opciones (a) parada y riesgo de rol a otra capa, (b) ronda D2 2 de diagnóstico, (c) R3.4 sin E con riesgo declarado (no recomendada). [INSTRUCCIONES-AUDITORIA-R34](/docs/inteligencia/referentes-r2/d2/auditoria/INSTRUCCIONES-AUDITORIA-R34.md): auditor principal en una sesión Claude sin memoria, revisión cruzada en GPT y lista de control en el modelo menor, con los textos para pegar. Sin proveedor. Formal 4/30, 15 %. Hoja post-D2: S6 R3.4 6/6 entregado y **detenido a la espera de DICTAMEN-R34**. Vuelta atrás: borrar los tres documentos.
