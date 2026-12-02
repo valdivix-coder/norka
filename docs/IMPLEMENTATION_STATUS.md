@@ -1,5 +1,14 @@
 # Estado de la implementación
 
+## 2-dic-2026 · DICTAMEN-R34b aplicado — línea R3.x cerrada
+
+Rama `r3-4-offline`. [DICTAMEN-R34b](/docs/inteligencia/referentes-r2/d2/auditoria/DICTAMEN-R34b.md) ratifica que R3.4b no es congelable, rechaza por segunda vez el diagnóstico por caso y declara el riesgo residual de D2 no tratable en compuertas. [INFORME-R34b-CIERRE](/docs/inteligencia/referentes-r2/d2/auditoria/INFORME-R34b-CIERRE.md):
+- K14 (literal + recepción), K10/K11/K13 (erratas, autorización de la ronda 2, [riesgo declarado](/docs/inteligencia/referentes-r2/d2/auditoria/RIESGO-DECLARADO-ROL-D2.md)).
+- K1′ y K12: pruebas en rojo (51141bc, 6 fallos) → código (d69c980, 97/97, equivalencia 4/4). E4 idéntico, con K5 en verde. B, E1 y G retiradas; H provisional hasta D3.
+- Sin D2 (RONDA-D2 = 2; queda 1 ronda, no autorizada). Ninguna compuerta ratificada; D3 sellado.
+- **Límite:** el dictamen declara que su sesión coincidiría con la del ejecutor (independencia por confirmar). **Vuelta atrás:** revertir d69c980 y 51141bc.
+- **Siguiente:** decisión de la propietaria sobre el camino del riesgo residual (hoja L2 sin coste, o R4 con presupuesto) y preparación de D3 (Z6).
+
 ## 2-dic-2026 · R3.4b ronda D2 2 — no congelable; parada §8 y consulta al auditor
 
 Rama `r3-4-offline`. La propietaria autorizó la ronda D2 2 (cb7196f, [run 46811976696](https://github.com/valdivix-coder/norka/actions/runs/46811976696)). Controles en verde (oficial y complementario): la ronda cuenta, **2 de 3 usadas**. [Resultado](/docs/inteligencia/referentes-r2/d2/auditoria/resultados/REGRESION-D2-R34b-RONDA2.json), SHA256 11053570…, igual al runner.
