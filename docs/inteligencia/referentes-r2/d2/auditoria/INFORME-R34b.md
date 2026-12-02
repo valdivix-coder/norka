@@ -82,3 +82,12 @@ Solo se añadieron o modificaron archivos de `evals/r3-4-offline/`, sus workflow
 ## 7. Vuelta atrás
 
 Revertir los commits de R3.4b. La ronda D2 2 no se puede deshacer: queda 1 ronda de las 3.
+
+## Errata K10 y registros K11/K13 (DICTAMEN-R34b)
+
+- **(i) Cotas de Clopper-Pearson por brazo (R4):** 2/25 → 26,0 % y 2/22 → 29,2 % (bilateral 95 %, límite superior). En conjunto, 4/47 → 20,4 %.
+- **(ii) FP de argumentos que faltaban en la tabla de configuraciones:** «con B» 37; «sin A, con B» 45.
+- **(iii) Las pruebas de valores por defecto de K4 nunca estuvieron en rojo:** los valores entraron en el mismo commit que sus pruebas (6a9108e, «andamiaje»). R1′ pedía rojo antes del código. Desde K12, el valor por defecto de E1 sí se prueba en rojo antes del cambio.
+- **K11:** la autorización literal de la ronda 2 está en [DICTAMEN-R34b-RECEPCION](DICTAMEN-R34b-RECEPCION.md).
+- **K13:** el riesgo residual queda registrado como no tratable en compuertas en [RIESGO-DECLARADO-ROL-D2](RIESGO-DECLARADO-ROL-D2.md).
+

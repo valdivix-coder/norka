@@ -43,3 +43,5 @@ Meta: un sistema (prompt + normalizador + compuertas) que interprete capturas fa
 
 ## Avance
 Formal: 4/30 (15 %), sin cambio. Experimental: D2 completo y diagnóstico; R3.3 descartada para E5 con evidencia fuera de muestra. E5 podría acreditar L1.4 si cumple el plan (NO VERIFICADO contra el plan transversal).
+
+> **2-dic-2026 · DICTAMEN-R34b:** la línea R3.x se cierra para el riesgo residual 7.4(a), declarado no tratable en compuertas ([RIESGO-DECLARADO-ROL-D2](RIESGO-DECLARADO-ROL-D2.md)). Ninguna compuerta está ratificada; D3 sigue sellado y su preparación continúa.
