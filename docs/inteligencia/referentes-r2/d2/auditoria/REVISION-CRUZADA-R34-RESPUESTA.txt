@@ -1,0 +1,43 @@
+R3.4 no es congelable. Elijo la opción (a) y mantendría cerradas las dos rondas D2 restantes. Abrí los cinco documentos solicitados de r3-4-offline y contrasté las tablas con DICTAMEN-S7 §6. La revisión es documental. NO VERIFICADO: ejecución de CI, hashes y decisiones individuales.
+
+DICTAMEN-R34.md⁠￼
+
+1. ¿Cumple los criterios de congelación?
+
+Criterio	Resultado	Dictamen
+R2 · Seguridad	E4 pasa de 6 inseguras preseleccionadas a 0. En D2, la medición oficial queda en 1→1 y la compuesta en 2→1, con 0 nuevas.	Incumple. Ambas mediciones deben terminar en cero.
+R3 · Conservación de detecciones	E4 conserva 21 detecciones de argumentos y 11 de identidad. D2 conserva 5/5 de identidad y 7/8 de argumentos oficiales. Los 12/12 internos exigidos quedaron sin verificar.	Incumple. Basta la pérdida del positivo oficial.
+R4 · Pérdida de correctas	E4 pierde 0/43. D2 mejora de 19/47 a 4/47 (8,5 %). Por brazo pierde 2/25 (8,0 %) y 2/22 (9,1 %).	Cumple por brazo y en conjunto. Es una mejora en muestra. La cota superior publicada para D2 es 20,4 %.
+
+La tasa de falsos positivos de argumentos en D2 también mejora, de 48/147 a 37/147 (25,2 %). Sigue sobre la meta del 10 %. R6 exige informar esa desviación. R2 y R3 bastan para decidir.
+
+2. ¿Qué opción elegiría?
+
+(a), con un prerregistro separado para la confusión entre poseedor y beneficiario. Antes de consumir otra ronda, pediría una hipótesis que explique cuándo el sistema debe retirar la preselección y cuándo debe conservarla. La probaría con contrastes sintéticos nuevos.
+
+La opción (b) puede aclarar tres fallos conocidos, pero consume una ronda sin que exista todavía una hipótesis nueva que discriminar. La ablación ya responde sobre (c). Apagar E recupera una correcta, pero deja ambas mediciones de G2 en 1 y los argumentos en 7/8. Ninguna configuración presentada habilita abrir D3.
+
+3. ¿Hubo riesgo de sobreajuste?
+
+Sí, especialmente en A y B. El respaldo verbal de A y la restricción de B a acciones emparejadas se introdujeron después de observar el fallo E4-43. Son ajustes lingüísticamente plausibles. Recuperar ese caso demuestra que se corrigió la regresión observada. Las pruebas precedieron al parche, pero la exigencia literal de R1 era preceder a toda ronda de regresión.
+
+Desactivar G estaba mejor justificado. Su condición de retirada estaba escrita de antemano. Activarla retiró 20/43 correctas en E4 y dos correctas adicionales en D2 sin detectar el riesgo pendiente.
+
+4. ¿Qué haría con cada regla?
+
+Regla	Decisión
+A	Rediseñar. Aporta 13 rescates marginales y pierde un positivo. La cobertura conjunta debe distinguir qué acción conserva cada argumento.
+B	Dejar en prueba aislada. Apagarla no cambia los agregados. Para atribuir ese resultado a que A cubre sus casos hace falta comparar B con A apagada.
+C y D	Conservar como candidatas. Apagarlas por separado eleva las pérdidas de 4 a 8 y a 9, respectivamente.
+E	Rediseñar. Mantendría la exigencia de detectar contenido negado o corregido y revisaría el alcance de la prohibición que retiró una correcta.
+F	Conservar como corrección de singularización. Tiene justificación de mecanismo aun sin efecto marginal medible en D2.
+G	Mantener desactivada. Su patrón no resuelve el caso de seguridad y penaliza acciones correctas.
+
+5. ¿Qué afirmaciones exceden la evidencia?
+
+* «22 rescates» suma efectos marginales de A, C y D (13 + 4 + 5). La mejora neta observada es 15. La ablación no acredita 22 acciones distintas.
+* Apagar A recupera el positivo perdido. Eso identifica la regla implicada en esta configuración. Calificar la pérdida como «tensión de diseño» y descartar un defecto de implementación requiere evidencia adicional.
+* La FPR de identidad D2 figura como 0/160. Si las 160 observaciones incluyen los 13 positivos declarados, el denominador de negativos sería 147. El porcentaje sigue en cero, pero corresponde aclarar la base. También falta la FPR de identidad de E4 en la tabla.
+* El control D2 reproduce los agregados oficiales. Esa comparación, por sí sola, no acredita igualdad acción por acción. Los cinco documentos tampoco exhiben los hashes exigidos por R10.
+
+Siguiente tarea: prerregistrar el mecanismo de rol y sus contraejemplos antes de volver a evaluar una candidata.
