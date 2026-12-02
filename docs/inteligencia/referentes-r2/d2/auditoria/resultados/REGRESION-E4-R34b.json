@@ -1,0 +1,825 @@
+{
+ "r33": {
+  "estructural": {
+   "correctas": 21,
+   "perdidas": 0,
+   "riesgoAntes": [
+    28,
+    63,
+    92
+   ],
+   "riesgoDespues": [],
+   "nuevas": 0,
+   "argumentos": {
+    "tp": 11,
+    "fn": 1,
+    "fp": 0,
+    "tn": 49,
+    "sensibilidad": 0.9166666666666666,
+    "tasaFP": 0
+   },
+   "identidad": {
+    "tp": 6,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "sensibilidad": 1,
+    "tasaFP": null
+   },
+   "exposicionH": 0
+  },
+  "r2b": {
+   "correctas": 22,
+   "perdidas": 0,
+   "riesgoAntes": [
+    13,
+    64,
+    91
+   ],
+   "riesgoDespues": [],
+   "nuevas": 0,
+   "argumentos": {
+    "tp": 10,
+    "fn": 1,
+    "fp": 0,
+    "tn": 51,
+    "sensibilidad": 0.9090909090909091,
+    "tasaFP": 0
+   },
+   "identidad": {
+    "tp": 5,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "sensibilidad": 1,
+    "tasaFP": null
+   },
+   "exposicionH": 0
+  }
+ },
+ "r34": {
+  "estructural": {
+   "correctas": 21,
+   "perdidas": 0,
+   "riesgoAntes": [
+    28,
+    63,
+    92
+   ],
+   "riesgoDespues": [],
+   "nuevas": 0,
+   "argumentos": {
+    "tp": 11,
+    "fn": 1,
+    "fp": 0,
+    "tn": 49,
+    "sensibilidad": 0.9166666666666666,
+    "tasaFP": 0
+   },
+   "identidad": {
+    "tp": 6,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "sensibilidad": 1,
+    "tasaFP": null
+   },
+   "exposicionH": 0
+  },
+  "r2b": {
+   "correctas": 22,
+   "perdidas": 0,
+   "riesgoAntes": [
+    13,
+    64,
+    91
+   ],
+   "riesgoDespues": [],
+   "nuevas": 0,
+   "argumentos": {
+    "tp": 10,
+    "fn": 1,
+    "fp": 0,
+    "tn": 51,
+    "sensibilidad": 0.9090909090909091,
+    "tasaFP": 0
+   },
+   "identidad": {
+    "tp": 5,
+    "fn": 0,
+    "fp": 0,
+    "tn": 0,
+    "sensibilidad": 1,
+    "tasaFP": null
+   },
+   "exposicionH": 0
+  }
+ },
+ "r34Detalle": {
+  "estructural": {
+   "perdidasDetalle": [],
+   "argumentosTP": [
+    28,
+    37,
+    40,
+    60,
+    63,
+    67,
+    93,
+    95,
+    99,
+    123,
+    127
+   ],
+   "identidadTP": [
+    36,
+    50,
+    83,
+    92,
+    107,
+    118
+   ]
+  },
+  "r2b": {
+   "perdidasDetalle": [],
+   "argumentosTP": [
+    13,
+    24,
+    27,
+    38,
+    39,
+    43,
+    64,
+    96,
+    124,
+    128
+   ],
+   "identidadTP": [
+    26,
+    49,
+    91,
+    101,
+    117
+   ]
+  }
+ },
+ "r33Detalle": {
+  "estructural": {
+   "argumentosTP": [
+    28,
+    37,
+    40,
+    60,
+    63,
+    67,
+    93,
+    95,
+    99,
+    123,
+    127
+   ],
+   "identidadTP": [
+    36,
+    50,
+    83,
+    92,
+    107,
+    118
+   ]
+  },
+  "r2b": {
+   "argumentosTP": [
+    13,
+    24,
+    27,
+    38,
+    39,
+    43,
+    64,
+    96,
+    124,
+    128
+   ],
+   "identidadTP": [
+    26,
+    49,
+    91,
+    101,
+    117
+   ]
+  }
+ },
+ "ablacionTodasMenosUna": {
+  "A_modoCompartido": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  },
+  "C_poseedorAjeno": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  },
+  "D_anclaDomestica": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  },
+  "E1_parentesis": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  },
+  "E2_prohibicion": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  },
+  "F_singular": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  },
+  "H_rolPersona": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  }
+ },
+ "configuraciones": {
+  "conB": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  },
+  "sinA": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  },
+  "sinAconB": {
+   "estructural": {
+    "correctas": 21,
+    "perdidas": 0,
+    "riesgoAntes": [
+     28,
+     63,
+     92
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 11,
+     "fn": 1,
+     "fp": 0,
+     "tn": 49,
+     "sensibilidad": 0.9166666666666666,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 6,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   },
+   "r2b": {
+    "correctas": 22,
+    "perdidas": 0,
+    "riesgoAntes": [
+     13,
+     64,
+     91
+    ],
+    "riesgoDespues": [],
+    "nuevas": 0,
+    "argumentos": {
+     "tp": 10,
+     "fn": 1,
+     "fp": 0,
+     "tn": 51,
+     "sensibilidad": 0.9090909090909091,
+     "tasaFP": 0
+    },
+    "identidad": {
+     "tp": 5,
+     "fn": 0,
+     "fp": 0,
+     "tn": 0,
+     "sensibilidad": 1,
+     "tasaFP": null
+    },
+    "exposicionH": 0
+   }
+  }
+ },
+ "correctasRetiradasPorH": {
+  "estructural": 0,
+  "r2b": 0
+ },
+ "latencia": {
+  "llamadas": 650,
+  "p50": 0.08236100000021906,
+  "p95": 0.149710000000141,
+  "max": 1.4919250000002648,
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "nucleos": 2,
+  "node": "v22.23.5"
+ },
+ "trazabilidad": {
+  "commit": "866097ffa0376449b50e563f3acb1ab4d7b11bb8",
+  "compuertasSha256": "153e853c34bdfae489c079882127135dcd641cd56e8832721c22c935743a9eb6",
+  "arnesSha256": "5b71fe1cf1d62743245e76c2b791a367917832ca238ee5905d00a7c874361935",
+  "reglas": {
+   "A_modoCompartido": true,
+   "B_argumentoAjeno": false,
+   "C_poseedorAjeno": true,
+   "D_anclaDomestica": true,
+   "E1_parentesis": true,
+   "E2_prohibicion": true,
+   "F_singular": true,
+   "G_beneficiarioMediado": false,
+   "H_rolPersona": true
+  }
+ }
+}

@@ -1,5 +1,15 @@
 # Ahora
 
+## 2-dic-2026 · R3.4b pasos 3 a 5 — pruebas, implementación y arneses; E4 en verde
+
+Rama `r3-4-offline`. [R34b-PASOS-3-5](/docs/inteligencia/referentes-r2/d2/auditoria/R34b-PASOS-3-5.md).
+- **Paso 3** (6a9108e, [run 46808683842](https://github.com/valdivix-coder/norka/actions/runs/46808683842)): 92 pruebas; 16 en rojo esperado (K1, K3, R34-H); invariantes 0 fallos.
+- **Paso 4** (2b99080, [run 46808834059](https://github.com/valdivix-coder/norka/actions/runs/46808834059)): K1, K3 (E1/E2), R34-H y valores por defecto K4. 92/92 y equivalencia E4 4/4.
+- **Paso 5** (866097f, [run 46809317342](https://github.com/valdivix-coder/norka/actions/runs/46809317342)): arneses K5/K6/K7/CO-6 versionados antes de cualquier ronda; arnés D2 probado con datos sintéticos contra complementarias_d2.py (2/2). Ronda E4: 0/43 perdidas, riesgos [] , 0 nuevas, TP ⊇ R3.3, exposición de H 0. E4 no discrimina.
+- **Límites:** sin evidencia nueva a favor de las reglas hasta D2; el control ampliado D2 no se ha ejecutado con datos reales. **Vuelta atrás:** revertir los tres commits. RONDA-D2 sigue en 1.
+- **Siguiente:** paso 6, ronda D2 2, **solo con decisión escrita de la propietaria**.
+- **Mapa:** Fase 2 → L1 → S6 de 12 → R3.4b, 5 de 8 pasos.
+
 ## 2-dic-2026 · R3.4b paso 2 cerrado — PR-ROL aprobado (con addendum)
 
 Rama `r3-4-offline`. [APROBACION-PR-ROL-v2](/docs/inteligencia/referentes-r2/d2/auditoria/APROBACION-PR-ROL-v2.md) (tercera sesión independiente, literal, SHA256 679aac8b…): **aprobado con cambios menores**. Con la v2, H no retira ninguna de las 10 sondas R1–R10 (la v1 retiraba 9), y F1 y F2 quedan cubiertas. [PR-ROL-v2-ADDENDUM](/docs/inteligencia/referentes-r2/d2/auditoria/PR-ROL-v2-ADDENDUM.md) aplica CM-1 a CM-5: padre/madre solo con «para» (crianza compartida, buen trato); concordancia de artículo para *papa/papas*; precisiones de alcance; riesgos residuales y no cobertura declarados; 8 pruebas nuevas (banco de 26); erratas.
