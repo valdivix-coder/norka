@@ -29,6 +29,7 @@ jobs:
           r=$(cat evals/r3-4-offline/RONDA-D2); echo "R34_RONDA $r"; [[ "$r" =~ ^[123]$ ]]
           test "$(cat evals/r3-4-offline/FASE)" = implementacion
           npx --no-install vitest run --config evals/r3-4-offline/vitest.mecanismo.mts
+          npx --no-install vitest run --config evals/r3-4-offline/vitest.harness.mts
       - uses: actions/download-artifact@v4
         with:
           github-token: ${{ github.token }}

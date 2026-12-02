@@ -36,3 +36,18 @@ jobs:
           if [ "$fase" = pruebas ]; then test "$fallan" -gt 0; else test "$fallan" -eq 0; fi
       - name: Invariantes en E4 (130 salidas reales)
         run: npx --no-install vitest run --config evals/r3-4-offline/vitest.equivalencia.mts
+      - name: Arnés D2 con datos sintéticos (d2-metricas, sin D2)
+        run: npx --no-install vitest run --config evals/r3-4-offline/vitest.harness.mts
+      - name: Regresión E4 con aserciones K5 (replay, sin proveedor)
+        run: |
+          set -euo pipefail
+          npx --no-install vitest run --config evals/r3-4-offline/vitest.regresion.mts > /tmp/e4.log 2>&1 || { grep -E 'AssertionError|Tests |FAIL|^ *[-+] ' /tmp/e4.log | head -40; exit 1; }
+          grep -E 'Tests ' /tmp/e4.log
+          test -s /tmp/r34/REGRESION-E4-R34.json
+          echo "R34_E4 $(jq -c '{r34,correctasRetiradasPorH,trazabilidad}' /tmp/r34/REGRESION-E4-R34.json)"
+          echo "R34_E4_SHA256 $(sha256sum /tmp/r34/REGRESION-E4-R34.json | cut -d' ' -f1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r34b-regresion-e4
+          path: /tmp/r34/REGRESION-E4-R34.json
+          if-no-files-found: error
