@@ -1,5 +1,12 @@
 # Estado de la implementación
 
+## 2-dic-2026 · R3.4b paso 2 — PR-ROL redactado, en revisión
+
+Rama `r3-4-offline`. [PR-ROL](/docs/inteligencia/referentes-r2/d2/auditoria/PR-ROL.md) (K9): regla R34-H, que solo degrada cuando la persona asignada aparece únicamente como «*N* de *P*», con *N* sustantivo de persona de una lista cerrada (excepción al principio 5, justificada). Distingue lo que G no podía: objeto o evento de *P* (se conserva) frente a otra persona de *P* (se retira). Contraste E4 MF05B (cubierto por el veto de poseedor de R3.3, caso complementario). 11 pruebas prerregistradas (4 +, 5 −, 1 mantener, 1 invariante), condiciones de salida y 4 preguntas al auditor (entre ellas, si entran las mascotas). Sin mirar D2.
+- **Límites:** solo documento; sin código ni pruebas. **Vuelta atrás:** revertir el commit.
+- **Siguiente:** la propietaria lleva PR-ROL al auditor (sesión nueva sin memoria). Con su aprobación, paso 3: pruebas en rojo.
+- **Mapa:** Fase 2 (captura por texto y voz) → tarea 2.6 (intérprete con Gemini) → plan transversal L1–L6 (4/30 hitos, 15 %) → L1 → hoja post-D2 S6 de 12 → R3.4b paso 2 de 8.
+
 ## 1-dic-2026 · R3.4b paso 1 — dictamen recibido y erratas K8
 
 Rama `r3-4-offline`. Auditoría independiente cerrada: [DICTAMEN-R34](/docs/inteligencia/referentes-r2/d2/auditoria/DICTAMEN-R34.md) (revisor 1, vinculante, literal; SHA256 957e264c…) y [REVISION-CRUZADA-R34](/docs/inteligencia/referentes-r2/d2/auditoria/REVISION-CRUZADA-R34.md) (revisor 2, documental). Ambos: R3.4 no congelable y opción (a). [CONCILIACION-R34](/docs/inteligencia/referentes-r2/d2/auditoria/CONCILIACION-R34.md) resuelve las discrepancias por la regla conservadora; las rondas D2 2 y 3 quedan cerradas hasta decisión escrita de la propietaria. Las líneas de CI que el auditor no pudo leer (R34_D2_SHA256, control D2 «1 passed», C1_SHA256) coinciden: [DICTAMEN-R34-RECEPCION](/docs/inteligencia/referentes-r2/d2/auditoria/DICTAMEN-R34-RECEPCION.md); cierre del ejecutor, no independiente.
