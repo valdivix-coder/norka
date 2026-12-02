@@ -1,5 +1,11 @@
 # Estado de la implementación
 
+## 2-dic-2026 · L2-R1 — propuesta «persona siempre visible» para aprobación
+
+[PROPUESTA-L2-PERSONA-VISIBLE](/docs/inteligencia/PROPUESTA-L2-PERSONA-VISIBLE.md): mitiga en la hoja de revisión (L2) el riesgo 7.4(a), declarado no tratable en compuertas. Hoy el motor permite editar la persona, pero si la IA asignó a alguien la acción queda «lista» y se confirma con un toque sin mirarla. Opción A (recomendada): etiqueta «Para: …» siempre visible y editable con un toque, sin paso extra. B: confirmación propia de la persona. C: no cambiar.
+- **Límites:** solo documento. **Siguiente:** «Apruebo L2-R1 opción A» → prueba en rojo, cambio en la hoja del laboratorio y escenario sintético nuevo; luego, el hito 4 de L2 (prueba E2E).
+- **Mapa:** Fase 2 → L1 (S6 cerrada sin compuerta ratificada; S7 preparación de D3 en espera) · L2 3/5 → R1 en aprobación.
+
 ## 2-dic-2026 · DICTAMEN-R34b aplicado — línea R3.x cerrada
 
 Rama `r3-4-offline`. [DICTAMEN-R34b](/docs/inteligencia/referentes-r2/d2/auditoria/DICTAMEN-R34b.md) ratifica que R3.4b no es congelable, rechaza por segunda vez el diagnóstico por caso y declara el riesgo residual de D2 no tratable en compuertas. [INFORME-R34b-CIERRE](/docs/inteligencia/referentes-r2/d2/auditoria/INFORME-R34b-CIERRE.md):
