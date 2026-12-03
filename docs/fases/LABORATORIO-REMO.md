@@ -1,0 +1,52 @@
+# Laboratorio de Remo · prueba real en familia con órdenes inventadas (propuesta)
+
+3-dic-2026 · Para decisión de la propietaria. Solo documento. Amplía [RUTA-PRUEBA-REAL](RUTA-PRUEBA-REAL.md), §2 ter.
+
+## 1. Lo que pidió la propietaria
+
+- Que prueben dos personas: la propietaria y **Belén**, que ya tiene acceso a la app y no conoce la construcción interna.
+- Probar **dentro de la familia real** que creó Belén y que la propietaria integra, con órdenes **inventadas** parecidas a las de todos los días.
+- Elegir la familia al entrar al laboratorio.
+- Un **mini tutorial** al entrar.
+- Que todo lo que se haga se envíe a un **centro de sistematización de errores**, que la IA **mejore** con esos datos y que haya un **indicador visible** de avance, fidelidad y confiabilidad.
+- Que se sienta como una experiencia de vanguardia.
+
+## 2. Evaluación del ejecutor
+
+| Idea | Valor | Riesgo o matiz | Cómo se resuelve |
+|---|---|---|---|
+| Probar con Belén | Muy alto: evaluadora sin sesgo de constructora | Necesita consentimiento propio y entender la tarea | Consentimiento en la app (ya existe) y tutorial |
+| Familia real, órdenes inventadas | Alto: catálogo real (nombres, roles, casas), uso natural | **(a)** Al confirmar se crearían tareas reales y se ensuciaría la familia. **(b)** Los nombres reales de la familia, incluidos los de niños, irían a Gemini en el plan gratuito, que puede usar lo que recibe | **(a)** En modo laboratorio, confirmar **no crea tareas reales**: solo se registra la evaluación. **(b) Seudonimización en el servidor:** antes de llamar a Gemini, cada nombre del catálogo y del texto se cambia por una clave (P1, P2…) y se restaura en la respuesta. **Ningún nombre real sale del servidor** |
+| Elegir familia | Necesario para quien está en varias | — | Selector con las familias en que la persona participa |
+| Mini tutorial | Alto: sin él, Belén no sabe qué evaluar | Si es largo, nadie lo lee | 3 pantallas, con opción de saltar, que se pueden volver a abrir |
+| Centro de errores | Alto: convierte el uso en aprendizaje | — | Clasificación automática de cada diferencia por habilidad y por origen |
+| «Que la IA mejore sola» | — | **Honestidad:** Gemini no aprende de nuestros datos (no hay entrenamiento propio con presupuesto cero), y cambiar el comportamiento sin control podría empeorarlo | **Mejora asistida y medida:** el centro agrupa los errores repetidos; el ejecutor propone **un** cambio por ciclo (instrucciones o ejemplos); la versión nueva solo entra si mejora los tres números sin errores graves; el panel muestra el antes y el después |
+| Indicador visible | Alto: motiva y orienta | Que se lea como verdad absoluta | Se muestra con tamaño de muestra («últimas 30 capturas») y por evaluador |
+
+## 3. Objetivos
+
+- **O1 · Uso real seguro:** familia real, voz y teléfono reales, sin ensuciar datos y sin que ningún nombre real llegue al proveedor.
+- **O2 · Medición humana:** dos evaluadores, uno ajeno a la construcción; indicadores y nivel de comprensión real 0–5 (RUTA §2 ter).
+- **O3 · Aprendizaje sistemático:** centro de errores → un cambio por ciclo → comparación → adopción solo si mejora.
+- **O4 · Experiencia de vanguardia:** entrar, entender y evaluar en segundos; un toque para evaluar; el progreso de Remo a la vista.
+- **O5 · Confianza:** consentimiento, acceso solo para invitados, sin secretos en el navegador, original siempre conservado.
+
+## 4. Ruta (una tarea por entrega, cada una con evidencia)
+
+| Paso | Qué | Evidencia de cierre |
+|---|---|---|
+| L-1 | **Remo en el servidor:** intérprete conectado, con **seudonimización** y acceso solo para cuentas invitadas | Pruebas: la solicitud a Gemini no contiene ningún nombre del catálogo; la respuesta restaura los nombres; una cuenta no invitada no tiene acceso |
+| L-2 | **Entrada al laboratorio:** botón «Laboratorio de Remo» solo para invitados, selector de familia y tutorial de 3 pantallas | Recorrido en la vista previa con capturas de pantalla, accesibilidad (lector, texto 200 %, 360 px) y textos sin palabras prohibidas |
+| L-3 | **Captura y hoja de revisión:** texto y voz con transcripción visible; varias tareas por frase con «Para…», quién la hace, fecha, monto y ámbito; editar y descartar; confirmación **simulada** (no crea tareas) | Prueba E2E con frases inventadas; 0 tareas reales creadas |
+| L-4 | **Evaluación y registro:** diferencias automáticas, «¿Entendió bien?», «Faltó algo». Requiere una tabla nueva | Migración probada en base aislada; **se aplica solo con autorización expresa** |
+| L-5 | **Centro de errores y panel:** clasificación por habilidad y origen; fidelidad, errores graves, esfuerzo, velocidad y nivel 0–5, por versión y por evaluador | Panel visible en el laboratorio, con cifras verificables contra el registro |
+| L-6 | **Piloto de una semana:** 30 o más capturas por evaluador; informe; primer ciclo de mejora con el método corto | Nivel real publicado y primera comparación de versiones |
+
+Ya está hecho: «Para…» en el resultado de la captura (L2-R1).
+
+## 5. Decisiones que se piden a la propietaria
+
+1. **Aprobar esta ruta** (reemplaza los pasos de RUTA-PRUEBA-REAL §2).
+2. **Privacidad:** seudonimización (recomendada), una familia de prueba con nombres inventados, o enviar los nombres reales.
+3. **Confirmación en el laboratorio:** simulada (recomendada) o crear tareas reales.
+4. **Correo exacto de Belén**, para darle acceso como invitada. El ejecutor no lo adivina.

@@ -8,6 +8,8 @@
 - **El intérprete** (prompts V7.x y compuertas R3.x) avanzó en unas 40 ramas de evaluación desde el 27-nov, **sin integrarse nunca a la app**. La última semana se fue en ciclos de auditoría sobre un solo caso de D2, que al final se declaró no tratable con compuertas.
 - **Conclusión:** lo que falta para probar norka de verdad es conectar el intérprete a la app, no otra ronda de evaluación. Las puertas D3 y E5 siguen siendo necesarias para afirmar que norka está lista para familias reales, pero no para un prototipo privado en el que nada se guarda sin confirmación.
 
+> **3-dic-2026:** los pasos de esta sección se reemplazan por la ruta del [Laboratorio de Remo](LABORATORIO-REMO.md) (prueba en la familia real con órdenes inventadas, dos evaluadores, seudonimización y confirmación simulada), si la propietaria la aprueba.
+
 ## 2. La ruta (4 pasos, cada uno con evidencia)
 
 | Paso | Qué | Resultado visible |
