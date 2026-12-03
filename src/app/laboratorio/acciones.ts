@@ -8,8 +8,9 @@ import { accesoLaboratorio } from "@/lib/familia/laboratorio";
 import { almacenFamilias } from "@/lib/familia/cuenta";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
 
+export type Catalogo = { personas: string[]; integrantes: string[]; ambitos: string[]; autor: string };
 export type RespuestaLaboratorio =
-  | { ok: true; filas: NonNullable<ReturnType<typeof filasDeLaboratorio>>; protegidos: number; modelo: string | null }
+  | { ok: true; filas: NonNullable<ReturnType<typeof filasDeLaboratorio>>; protegidos: number; modelo: string | null; catalogo: Catalogo }
   | { ok: false; motivo: "sin_clave" | "saturado" | "no_entendido" | "texto" | "sesion" | "fallo" };
 
 export async function interpretarLaboratorioAccion(familiaId: string, texto: unknown): Promise<RespuestaLaboratorio> {
@@ -37,8 +38,9 @@ export async function interpretarLaboratorioAccion(familiaId: string, texto: unk
       texto: limpio, familia, correo: acceso.correo, invitados: process.env.LABORATORIO_INVITADOS,
       crearCliente: (corpus) => { const c = crearCliente(corpus); cliente = c; return c; },
     });
-    const filas = filasDeLaboratorio(resultado);
-    return filas ? { ok: true, filas, protegidos: nombresProtegidos, modelo: cliente?.modeloUsado() ?? null } : { ok: false, motivo: "no_entendido" };
+    const filas = filasDeLaboratorio(resultado, limpio);
+    const catalogo: Catalogo = { personas: familia.personas_a_cargo, integrantes: familia.integrantes, ambitos: familia.ambitos, autor: familia.autor };
+    return filas ? { ok: true, filas, protegidos: nombresProtegidos, modelo: cliente?.modeloUsado() ?? null, catalogo } : { ok: false, motivo: "no_entendido" };
   } catch (e) {
     // Solo una categoría técnica: nunca la frase, los nombres ni la respuesta.
     console.warn("laboratorio_interpretar", e instanceof Error ? e.message.slice(0, 60) : "desconocido");

@@ -61,3 +61,21 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .accionesAbajo { display: grid; gap: var(--e-3); align-self: end; }
 .accionesAbajo > * { width: 100%; }
 .oculto { visibility: hidden; }
+
+.campo, .selector {
+  width: 100%; min-height: var(--alto-campo); padding: var(--e-2) var(--e-3);
+  border: var(--borde-control) solid var(--borde); border-radius: var(--radio-control);
+  background: var(--superficie-alta); color: var(--tinta); font: inherit;
+}
+.editor { display: grid; gap: var(--e-3); }
+.editor label { display: grid; gap: var(--e-1); color: var(--tinta-suave); font-size: var(--t-13); }
+.preguntas {
+  display: grid; gap: var(--e-3); padding: var(--e-4); border-radius: var(--radio-control);
+  border: var(--borde-fino) dashed var(--acento); background: var(--superficie-alta);
+}
+.pregunta { display: grid; gap: var(--e-2); }
+.pregunta > span { font-weight: var(--peso-secundario); color: var(--tinta); }
+.rapidas { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.etiquetaOk { color: var(--acento); border-color: var(--acento); }
+.datos { text-align: left; }
+.tarjeta { text-align: left; }
