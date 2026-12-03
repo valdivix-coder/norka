@@ -1,0 +1,45 @@
+"use server";
+// Laboratorio de Remo · L-3. Interpreta una frase con la IA. No crea tareas ni guarda la frase.
+import { esUuid } from "@/core/usecases/personas-reales";
+import { interpretarEnLaboratorio, type FamiliaLaboratorio } from "@/core/usecases/laboratorio-remo";
+import { fechaHoyChile, filasDeLaboratorio, validarTextoLaboratorio } from "@/core/usecases/laboratorio-filas";
+import { crearClienteLaboratorio } from "@/data/laboratorio-gemini";
+import { accesoLaboratorio } from "@/lib/familia/laboratorio";
+import { almacenFamilias } from "@/lib/familia/cuenta";
+import { almacenFamiliaActual } from "@/lib/familia/servidor";
+
+export type RespuestaLaboratorio =
+  | { ok: true; filas: NonNullable<ReturnType<typeof filasDeLaboratorio>>; protegidos: number }
+  | { ok: false; motivo: "sin_clave" | "no_entendido" | "texto" | "sesion" | "fallo" };
+
+export async function interpretarLaboratorioAccion(familiaId: string, texto: unknown): Promise<RespuestaLaboratorio> {
+  try {
+    const limpio = validarTextoLaboratorio(texto);
+    if (!limpio) return { ok: false, motivo: "texto" };
+    if (!esUuid(familiaId)) return { ok: false, motivo: "sesion" };
+    const acceso = await accesoLaboratorio();
+    if (acceso.estado !== "ok" || !acceso.familias.some((f) => f.id === familiaId)) return { ok: false, motivo: "sesion" };
+    const almacen = await almacenFamiliaActual(familiaId);
+    const [personas, ambitos, integrantes] = await Promise.all([
+      almacen.listar("personas_a_cargo"), almacen.listar("ambitos"), almacenFamilias().listarIntegrantes(familiaId),
+    ]);
+    const yo = integrantes.find((i) => i.cuenta_id === acceso.cuentaId);
+    const familia: FamiliaLaboratorio = {
+      fecha: fechaHoyChile(), zona_horaria: "America/Santiago",
+      personas_a_cargo: personas.filter((p) => !p.archivada_en).map((p) => p.nombre),
+      integrantes: integrantes.map((i) => i.nombre), autor: yo?.nombre ?? "", ambitos: ambitos.map((a) => a.nombre),
+    };
+    let crearCliente;
+    try { crearCliente = crearClienteLaboratorio(); }
+    catch (e) { if (e instanceof Error && e.message === "LABORATORIO_SIN_CLAVE") return { ok: false, motivo: "sin_clave" }; throw e; }
+    const { resultado, nombresProtegidos } = await interpretarEnLaboratorio({
+      texto: limpio, familia, correo: acceso.correo, invitados: process.env.LABORATORIO_INVITADOS, crearCliente,
+    });
+    const filas = filasDeLaboratorio(resultado);
+    return filas ? { ok: true, filas, protegidos: nombresProtegidos } : { ok: false, motivo: "no_entendido" };
+  } catch (e) {
+    // Solo una categoría técnica: nunca la frase, los nombres ni la respuesta.
+    console.warn("laboratorio_interpretar", e instanceof Error ? e.message.slice(0, 60) : "desconocido");
+    return { ok: false, motivo: "fallo" };
+  }
+}

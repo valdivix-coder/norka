@@ -1,9 +1,11 @@
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { EntradaLaboratorio } from "@/components/laboratorio/EntradaLaboratorio";
+import { MarcaDelTema } from "@/components/interfaz/MarcaDelTema";
 import { accesoLaboratorio } from "@/lib/familia/laboratorio";
 import { laboratorio as t, mensajes } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
+import l from "@/components/laboratorio/laboratorio.module.css";
 
 export const metadata = { title: `${t.titulo} · ${mensajes.marca}`, robots: { index: false, follow: false } };
 
@@ -12,14 +14,15 @@ export default async function Laboratorio(){
   const acceso=await accesoLaboratorio();
   if(acceso.estado==="sesion")redirect("/entrar");
   if(acceso.estado==="no")notFound();
-  return <main className={s.entrada}>
-    <div className={s.entradaSuperior}>
-      <h1 className={s.entradaFrase}>{t.titulo}</h1>
-      <p className={s.suave}>{t.invitacion}</p>
+  return <main className={`${s.entrada} ${l.pagina}`}>
+    <header className={l.cabecera}>
+      <div className={s.logoCabecera}><MarcaDelTema pieza="logotipo"/></div>
+      <Link className={l.insignia} href="/cuenta">{t.volver}</Link>
+    </header>
+    <div className={l.bloque}>
+      <p className={s.contexto}>{t.titulo}</p>
+      <h1 className={l.titulo}>{t.invitacion}</h1>
     </div>
-    <div className={s.entradaInferior}>
-      <EntradaLaboratorio familias={acceso.familias}/>
-      <Link className={`${s.boton} ${s.texto}`} href="/cuenta">{t.volver}</Link>
-    </div>
+    <EntradaLaboratorio familias={acceso.familias}/>
   </main>;
 }

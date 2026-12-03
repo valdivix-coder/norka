@@ -17,6 +17,6 @@ export async function accesoLaboratorio(){
     const cuenta=await almacen.buscarCuenta(cuenta_id);
     if(!cuenta)return {estado:"sesion" as const};
     const entrada=entradaLaboratorio(cuenta.correo,process.env.LABORATORIO_INVITADOS,await almacenFamilias().familiasDeCuenta(cuenta_id));
-    return entrada?{estado:"ok" as const,cuentaId:cuenta_id,...entrada}:{estado:"no" as const};
+    return entrada?{estado:"ok" as const,cuentaId:cuenta_id,correo:cuenta.correo,...entrada}:{estado:"no" as const};
   }catch{return {estado:"sesion" as const};}
 }

@@ -1,12 +1,15 @@
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
 import { accesoLaboratorio } from "@/lib/familia/laboratorio";
+import { CapturaLaboratorio } from "@/components/laboratorio/CapturaLaboratorio";
+import { MarcaDelTema } from "@/components/interfaz/MarcaDelTema";
 import { laboratorio as t, mensajes } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
+import l from "@/components/laboratorio/laboratorio.module.css";
 
 export const metadata = { title: `${t.titulo} · ${mensajes.marca}`, robots: { index: false, follow: false } };
 
-// L-2: comprueba invitación y pertenencia a la familia. La captura del laboratorio llega en L-3.
+// Comprueba invitación y pertenencia a la familia. Lo que se confirma aquí es simulado: no crea tareas reales.
 export default async function LaboratorioFamilia({params}:{params:Promise<{familiaId:string}>}){
   const {familiaId}=await params;
   const acceso=await accesoLaboratorio();
@@ -14,15 +17,15 @@ export default async function LaboratorioFamilia({params}:{params:Promise<{famil
   if(acceso.estado==="no")notFound();
   const familia=acceso.familias.find(f=>f.id===familiaId);
   if(!familia)notFound();
-  return <main className={s.entrada}>
-    <div className={s.entradaSuperior}>
+  return <main className={`${s.entrada} ${l.pagina}`}>
+    <header className={l.cabecera}>
+      <div className={s.logoCabecera}><MarcaDelTema pieza="logotipo"/></div>
+      <Link className={l.insignia} href="/laboratorio" aria-label={t.elegirFamilia}><span className={l.punto}/>{familia.nombre}</Link>
+    </header>
+    <div className={l.bloque}>
       <p className={s.contexto}>{t.titulo}</p>
-      <h1 className={s.entradaFrase}>{familia.nombre}</h1>
-      <p className={s.suave}>{t.capturaPronto}</p>
-      <p className={s.suave}>{t.simulado}</p>
+      <p className={l.bajada}>{t.simulado}</p>
     </div>
-    <div className={s.entradaInferior}>
-      <Link className={`${s.boton} ${s.texto}`} href="/laboratorio">{t.volver}</Link>
-    </div>
+    <CapturaLaboratorio familiaId={familiaId}/>
   </main>;
 }
