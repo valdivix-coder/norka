@@ -9,7 +9,7 @@ import type {ClienteInterprete,CorpusLaboratorio} from "../core/usecases/laborat
 
 export const VERSION_LABORATORIO:VersionCaptura="7.5";
 export const ESPERA_REINTENTO_MS=1500;
-export const MAXIMO_INTENTOS=4;
+export const MAXIMO_INTENTOS=6;
 
 export function esFalloTransitorio(error:unknown):boolean{
  if(error instanceof ErrorGemini)return [429,500,502,503,504].includes(error.estado);
@@ -20,23 +20,27 @@ export function modelosDeLaboratorio(principal:string=MODELOS_GEMINI[1]):string[
  const permitidos=MODELOS_GEMINI.filter(m=>!m.startsWith("gemma"));
  return [principal,...permitidos.filter(m=>m!==principal)];
 }
+// L-3d: primero una vuelta probando cada modelo una vez (un 503 es instantáneo, así se llega rápido al que sí
+// responde); si todos fallan por saturación, se espera y se hace una segunda vuelta.
 export async function evaluarConRespaldo({modelos,crear,esperar,id=1}:{
  modelos:readonly string[];crear:(modelo:string)=>{evaluar(id:number):Promise<unknown>};
  esperar:(ms:number)=>Promise<void>;id?:number;
 }):Promise<{resultado:unknown;modelo:string;intentos:number}>{
  let intentos=0,ultimo:unknown;
- for(const modelo of modelos){
-  for(let vez=0;vez<2;vez++){
+ for(let vuelta=0;vuelta<2;vuelta++){
+  if(vuelta===1)await esperar(ESPERA_REINTENTO_MS);
+  let algunoTransitorio=false;
+  for(const modelo of modelos){
    if(intentos>=MAXIMO_INTENTOS)throw ultimo;
    intentos++;
    try{return {resultado:await crear(modelo).evaluar(id),modelo,intentos};}
    catch(error){
     ultimo=error;
-    if(!esFalloTransitorio(error)&&error instanceof ErrorGemini)throw error; // clave o petición inválida: otro modelo no ayuda
-    if(!esFalloTransitorio(error))break; // fallo del contenido de este modelo: probar el siguiente
-    if(vez===0&&intentos<MAXIMO_INTENTOS)await esperar(ESPERA_REINTENTO_MS);
+    if(error instanceof ErrorGemini&&!esFalloTransitorio(error))throw error; // clave o petición inválida
+    if(esFalloTransitorio(error))algunoTransitorio=true;
    }
   }
+  if(!algunoTransitorio)break;
  }
  throw ultimo;
 }

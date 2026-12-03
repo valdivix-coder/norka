@@ -15,13 +15,13 @@ describe("L-3c respaldo de modelos",()=>{
   const t=armar({});const r=await evaluarConRespaldo(t.args);
   expect(r).toMatchObject({resultado:OK,modelo:"A",intentos:1});expect(t.esperas).toEqual([]);
  });
- it("un 503 se reintenta una vez en el mismo modelo, esperando antes",async()=>{
-  const t=armar({A:[new ErrorGemini(503),"ok"]});const r=await evaluarConRespaldo(t.args);
-  expect(t.llamadas).toEqual(["A","A"]);expect(t.esperas).toEqual([1500]);expect(r.modelo).toBe("A");expect(r.intentos).toBe(2);
+ it("un 503 pasa de inmediato al siguiente modelo, sin esperar",async()=>{
+  const t=armar({A:[new ErrorGemini(503)],B:[new ErrorGemini(503)]});const r=await evaluarConRespaldo(t.args);
+  expect(t.llamadas).toEqual(["A","B","C"]);expect(t.esperas).toEqual([]);expect(r.modelo).toBe("C");expect(r.intentos).toBe(3);
  });
- it("dos 503 seguidos pasan al siguiente modelo",async()=>{
-  const t=armar({A:[new ErrorGemini(503),new ErrorGemini(503)]});const r=await evaluarConRespaldo(t.args);
-  expect(t.llamadas).toEqual(["A","A","B"]);expect(r.modelo).toBe("B");
+ it("si todos están saturados, espera y hace una segunda vuelta",async()=>{
+  const t=armar({A:[new ErrorGemini(503),"ok"],B:[new ErrorGemini(503)],C:[new ErrorGemini(503)]});const r=await evaluarConRespaldo(t.args);
+  expect(t.llamadas).toEqual(["A","B","C","A"]);expect(t.esperas).toEqual([1500]);expect(r.modelo).toBe("A");
  });
  it("un error de configuración (401) corta de inmediato",async()=>{
   const t=armar({A:[new ErrorGemini(401)]});
@@ -31,7 +31,7 @@ describe("L-3c respaldo de modelos",()=>{
  it("si todo falla, lanza el último error y no pasa de 4 intentos",async()=>{
   const t=armar({A:[new ErrorGemini(503),new ErrorGemini(503)],B:[new ErrorGemini(503),new ErrorGemini(503)],C:[new ErrorGemini(503),new ErrorGemini(503)]});
   await expect(evaluarConRespaldo(t.args)).rejects.toMatchObject({estado:503});
-  expect(t.llamadas.length).toBeLessThanOrEqual(4);
+  expect(t.llamadas.length).toBe(6);
  });
  it("clasifica qué fallos son transitorios",()=>{
   for(const e of [429,500,502,503,504])expect(esFalloTransitorio(new ErrorGemini(e))).toBe(true);
