@@ -3,7 +3,6 @@ import asyncio
 import json
 import os
 from pathlib import Path
-from urllib.parse import urlsplit, parse_qs
 from playwright.async_api import async_playwright, expect
 from servidor_qa import FAMILIA
 
@@ -14,7 +13,7 @@ async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch()
         ctx = await browser.new_context(viewport={"width": 360, "height": 800}, is_mobile=True,
-                                        reduced_motion="reduce", has_touch=True)
+                                        reduced_motion="reduce", has_touch=True, ignore_https_errors=True)
         page = await ctx.new_page()
         errores = []
         page.on("pageerror", lambda e: errores.append(str(e)))
@@ -41,20 +40,13 @@ async def main():
 
         # Arranca por el botón real: el navegador usa el callback y la cookie PKCE
         # de la app. Solo se sustituye al proveedor externo por un retorno sintético.
-        destinos = []
-        async def proveedor_qa(route):
-            consulta = parse_qs(urlsplit(route.request.url).query)
-            retorno = consulta["redirect_to"][0]
-            assert retorno == URL + "/api/entrar/retorno"
-            assert consulta["provider"] == ["google"]
-            assert consulta["code_challenge_method"] == ["s256"]
-            destinos.append(retorno)
-            await route.fulfill(status=303, headers={"location": retorno + "?code=codigo-solo-qa"})
-        await page.route("https://127.0.0.1:3193/auth/v1/authorize?*", proveedor_qa)
+        autorizaciones = []
+        page.on("request", lambda r: autorizaciones.append(r.method)
+                if r.url.startswith("https://127.0.0.1:3193/auth/v1/authorize?") else None)
         await page.goto(URL + "/entrar")
         await boton.click()
         await expect(page).to_have_url(URL + "/cuenta")
-        assert len(destinos) == 1
+        assert autorizaciones == ["GET"]
         await expect(page.get_by_role("img", name="remo", exact=True)).to_be_visible()
         await expect(boton).to_have_count(0)
         await page.locator(f'a[href="/familia/{FAMILIA}/hoy"]').click()
@@ -74,6 +66,6 @@ async def main():
             await page.screenshot(path=str(OUT / f"remo-{nombre}.png"))
         assert not errores, errores
         await browser.close()
-    print(json.dumps({"marca": "remo", "retornos_sinteticos": len(destinos), "anchos": anchos, "errores_js": errores}, ensure_ascii=False))
+    print(json.dumps({"marca": "remo", "retornos_sinteticos": len(autorizaciones), "anchos": anchos, "errores_js": errores}, ensure_ascii=False))
 
 asyncio.run(main())

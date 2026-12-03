@@ -119,6 +119,18 @@ class REST(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path)
+        if u.path == "/auth/v1/authorize":
+            q = parse_qs(u.query)
+            retorno = "http://localhost:3191/api/entrar/retorno"
+            if (q.get("redirect_to") != [retorno] or q.get("provider") != ["google"]
+                    or q.get("code_challenge_method") != ["s256"] or not q.get("code_challenge")):
+                self.send_error(400)
+                return
+            self.send_response(303)
+            self.send_header("Location", retorno + "?code=codigo-solo-qa")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         tabla = u.path.removeprefix("/rest/v1/")
         if u.path != "/rest/v1/"+tabla or tabla not in tablas:
             self.send_error(404); return
