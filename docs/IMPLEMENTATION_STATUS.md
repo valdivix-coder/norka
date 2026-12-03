@@ -23,6 +23,8 @@ Tarea 1.6: entregada técnicamente; integración de acciones de creación/invita
 [Informe global por fases y tareas](INFORME-IMPLEMENTACION.md).
 
 
+**3-dic-2026 · L2-R1 hecho y ruta corta a prueba real propuesta.** La línea de compuertas (rama `r3-4-offline`, DICTAMEN-R34b) se cerró: el riesgo 7.4(a) pasa a la revisión humana. L2-R1 opción A (aprobada): el resultado de la captura muestra «Para …» o «Sin persona asignada» en cada tarea (prueba en rojo efdcf71 → código 56799f3; arnés 305/305 en local y en CI). Por ahora no cambia nada visible, porque la captura manual no asigna persona; se verá al conectar el intérprete. [RUTA-PRUEBA-REAL](fases/RUTA-PRUEBA-REAL.md): conectar el intérprete a la vista previa solo para la propietaria y con frases inventadas. **Espera «Apruebo la ruta de prueba real».** Vuelta atrás: revertir 56799f3 y efdcf71. Nota: el estado de la inteligencia está en `r3-4-offline` (docs/AHORA.md de esa rama); esta rama no lo tenía.
+
 ## V7.0 · Auditoría independiente — punto de parada
 
 Paquete de cinco documentos recibido en 78a37c6, V6 y corpus oficial intactos. Pruebas reproducidas en CI aislado: https://github.com/valdivix-coder/norka/actions/runs/45913820767 (69/69, 72/72, 20/22 mutaciones detectadas, oficial/desarrollo 50/50, contrato 50/50). Contraejemplo adicional confirmado en rojo: «mañana a las 09:30» produce 09:00, clase inequívoca. PUNTO DE PARADA: no integrar ni llamar a Gemini. Ver docs/inteligencia/AUDITORIA-RECEPCION-V7.md para hallazgos, decisiones y reversión. Esperar respuesta del propietario para corregir prototipo sin editar originales. V6 sigue operativa, fase 2 abierta.
