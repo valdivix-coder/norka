@@ -16,7 +16,7 @@ export default async function Laboratorio(){
   if(acceso.estado==="no")notFound();
   return <main className={`${s.entrada} ${l.pagina}`}>
     <header className={l.cabecera}>
-      <div className={s.logoCabecera}><MarcaDelTema pieza="logotipo"/></div>
+      <div className={l.logoLaboratorio}><MarcaDelTema pieza="logotipo"/></div>
       <Link className={l.insignia} href="/cuenta">{t.volver}</Link>
     </header>
     <div className={l.bloque}>

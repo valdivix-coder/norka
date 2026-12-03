@@ -1,5 +1,6 @@
 /* Solo recursos públicos de emergencia. Nunca cachear respuestas autenticadas. */
-const CACHE="norka-captura-offline-v3";
+const VERSION="norka-captura-offline-v3";
+const CACHE=VERSION+"-remo4";
 const RECURSOS=["/sin-conexion.html","/sin-conexion.css","/sin-conexion.js"];
 const FUENTES=["/fuentes/figtree.ttf","/fuentes/bricolage.ttf"];
 const PUBLICOS=[...RECURSOS,...FUENTES];
@@ -56,6 +57,6 @@ self.addEventListener("message",evento=>{
  evento.waitUntil((async()=>{
    const c=await caches.open(CACHE);
    const existe=await Promise.all(RECURSOS.map(r=>c.match(url(r))));
-   evento.ports[0].postMessage({version:CACHE,lista:existe.every(Boolean)});
+   evento.ports[0].postMessage({version:VERSION,lista:existe.every(Boolean)});
  })());
 });

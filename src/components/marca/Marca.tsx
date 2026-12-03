@@ -1,58 +1,44 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { useId } from "react";
 import { mensajes } from "@/mensajes/es-CL";
 import estilos from "./marca.module.css";
 
 const piezas = {
   logotipo: "logotipo.svg",
-  isotipo: "isotipo-orbita.svg",
+  isotipo: "isotipo-horizonte.svg",
   "isotipo-reducido": "isotipo-reducido.svg",
 } as const;
 
-type Pieza = keyof typeof piezas | "conjunto-vertical";
-type Fondo = "noche" | "lima" | "claro" | "una-tinta";
+type Pieza = keyof typeof piezas | "firma-horizontal" | "firma-vertical";
 
 const colores = {
   noche: ["#F4F2FF", "#A594FF", "#C8F135"],
+  claro: ["#0B0A1A", "#0B0A1A", "#6A4BFF"],
   lima: ["#0B0A1A", "#0B0A1A", "#6A4BFF"],
-  claro: ["#0B0A1A", "#6A4BFF", "#0B0A1A"],
-  "una-tinta": ["currentColor", "currentColor", "currentColor"],
+  violeta: ["#F4F2FF", "#0B0A1A", "#C8F135"],
+  "una-tinta-clara": ["#F4F2FF", "#F4F2FF", "#F4F2FF"],
+  "una-tinta-oscura": ["#0B0A1A", "#0B0A1A", "#0B0A1A"],
 } as const;
+type Fondo = keyof typeof colores;
 
-function dibujo(pieza: keyof typeof piezas, fondo: Fondo, id: string) {
+function dibujo(pieza: keyof typeof piezas, fondo: Fondo) {
   const [letras, trazo, punto] = colores[fondo];
-  const archivo = join(process.cwd(), "src/components/marca", piezas[pieza]);
-  return readFileSync(archivo, "utf8")
-    .replaceAll("LETRAS", letras)
-    .replaceAll("TRAZO", trazo)
-    .replaceAll("PUNTO", punto)
-    .replace(/norka-([kor])/g, `norka-$1-${id}`);
+  return readFileSync(join(process.cwd(), "src/components/marca", piezas[pieza]), "utf8")
+    .replaceAll("LETRAS", letras).replaceAll("TRAZO", trazo).replaceAll("PUNTO", punto)
+    .replaceAll("VELA", letras).replaceAll("CASCO", trazo).replaceAll("HORIZONTE", punto);
 }
 
-// Las consultas de contenedor eligen la pieza según su ancho real.
 export function Marca({ pieza, fondo }: { pieza: Pieza; fondo: Fondo }) {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "_");
-  const partes =
-    pieza === "conjunto-vertical" || pieza === "logotipo"
-      ? (["isotipo", "isotipo-reducido", "logotipo"] as const)
-      : pieza === "isotipo"
-        ? (["isotipo", "isotipo-reducido"] as const)
-        : (["isotipo-reducido"] as const);
+  const partes = pieza === "isotipo-reducido"
+    ? (["isotipo-reducido"] as const)
+    : pieza === "isotipo"
+      ? (["isotipo", "isotipo-reducido"] as const)
+      : (["isotipo", "isotipo-reducido", "logotipo"] as const);
   return (
-    <span
-      className={estilos.marca}
-      data-pieza={pieza}
-      role="img"
-      aria-label={mensajes.marca}
-    >
+    <span className={estilos.marca} data-pieza={pieza} role="img" aria-label={mensajes.marca}>
       <span className={estilos.piezas} aria-hidden="true">
         {partes.map((parte) => (
-          <span
-            key={parte}
-            data-dibujo={parte}
-            dangerouslySetInnerHTML={{ __html: dibujo(parte, fondo, id) }}
-          />
+          <span key={parte} data-dibujo={parte} dangerouslySetInnerHTML={{ __html: dibujo(parte, fondo) }} />
         ))}
       </span>
     </span>

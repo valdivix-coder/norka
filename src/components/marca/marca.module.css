@@ -1,54 +1,39 @@
-.marca {
-  display: block;
-  container-type: inline-size;
-  width: 100%;
-}
-
-.piezas {
-  display: grid;
-  justify-items: center;
-}
-
-.piezas > span,
-.piezas svg {
-  display: block;
-  width: 100%;
-}
-
+.marca { display: block; container-type: inline-size; width: 100%; }
+.piezas { display: grid; justify-items: center; }
+.piezas > span, .piezas svg { display: block; width: 100%; }
 .marca [data-dibujo="isotipo-reducido"],
-.marca[data-pieza="logotipo"] [data-dibujo="isotipo"] {
-  display: none;
+.marca[data-pieza="logotipo"] [data-dibujo="isotipo"] { display: none; }
+.marca[data-pieza="isotipo-reducido"] { max-width: var(--t-24); }
+.marca[data-pieza="isotipo-reducido"] [data-dibujo] { display: block; }
+
+/* §3.7: x = ancho × 60/288 en vertical; caja óptica de 77,28 × 56,12. */
+.marca[data-pieza="firma-vertical"] [data-dibujo="isotipo"] {
+  width: calc(100% * 60 / 288 * 2.6 / 77.28 * 96);
+  margin-bottom: calc(100% * 60 / 288 * (0.9 - 8 / 60 - (96 - 74.07) * 2.6 / 77.28));
+}
+.marca[data-pieza="firma-horizontal"] .piezas {
+  --iso-escala: calc(1.5 / 56.12);
+  --ancho-firma-x: calc(87.63 * var(--iso-escala) + 0.6 + 288 / 60);
+  grid-template-columns:
+    calc(100% / var(--ancho-firma-x) * 96 * var(--iso-escala))
+    minmax(0, 1fr);
+  column-gap: calc(100% / var(--ancho-firma-x) * (0.6 - (96 - 87.63) * var(--iso-escala)));
+  align-items: center;
+}
+.marca[data-pieza="firma-horizontal"] [data-dibujo="logotipo"] {
+  transform: translateY(calc(-100% * 1.99 * var(--iso-escala) * 60 / 76));
 }
 
-.marca[data-pieza="isotipo-reducido"] {
-  max-width: var(--t-24);
+@container (width < 190px) {
+  .marca[data-pieza="firma-horizontal"] .piezas { grid-template-columns: 1fr; }
+  .marca[data-pieza="firma-horizontal"] [data-dibujo="logotipo"] { display: none; }
 }
-
-.marca[data-pieza="isotipo-reducido"] [data-dibujo],
-.marca[data-pieza="conjunto-vertical"] [data-dibujo="isotipo"] {
-  display: block;
+@container (width < 120px) {
+  .marca [data-dibujo="logotipo"] { display: none; }
+  .marca[data-pieza="logotipo"] [data-dibujo="isotipo"] { display: block; }
+  .marca[data-pieza="firma-vertical"] [data-dibujo="isotipo"] { width: 100%; margin: 0; }
 }
-
-.marca[data-pieza="conjunto-vertical"] [data-dibujo="isotipo"] {
-  /* Guía 3.4: lado 2h y separación 0,5h; h = ancho × 90/308. */
-  width: calc(100% * 180 / 308);
-  margin-bottom: calc(100% * 45 / 308);
-}
-
-@container (width < 96px) {
-  .marca [data-dibujo="logotipo"] {
-    display: none;
-  }
-  .marca[data-pieza="logotipo"] [data-dibujo="isotipo"] {
-    display: block;
-  }
-}
-
 @container (width <= 24px) {
-  .marca[data-pieza] [data-dibujo="isotipo"] {
-    display: none;
-  }
-  .marca[data-pieza] [data-dibujo="isotipo-reducido"] {
-    display: block;
-  }
+  .marca[data-pieza] [data-dibujo="isotipo"] { display: none; }
+  .marca[data-pieza] [data-dibujo="isotipo-reducido"] { display: block; }
 }

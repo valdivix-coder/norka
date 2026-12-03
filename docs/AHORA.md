@@ -2,6 +2,8 @@
 
 **Actualizado:** 3 de diciembre de 2026.
 
+**Remo 4.0 · revisión visual en rama `remo-guia-4`.** Presentación, entrada, cabecera, laboratorio y catálogo adaptados al alcance visual actual. [Guía aplicada y límites](marca/APLICACION-REMO-4.md). No cambia la puerta de fase 2. Siguiente: revisión visual en teléfono.
+
 **3-dic-2026 17:30 · Laboratorio L-4.** La IA ya responde (gemini-3.5-flash-lite; los demás modelos con 503). Edición por tarea, preguntas por lo que falta, monto en pagos, «Por definir» y «Quién paga». Tabla `laboratorio_evaluaciones` aplicada con autorización; cada orden se califica y se guarda, y se muestra el porcentaje entendido a la primera. Siguiente: L-5 (centro de errores y panel) y acceso de Belén a la vista previa.
 
 **3-dic-2026 · Laboratorio L-3 y dos incidentes.** (1) El proyecto de Supabase «norka» estaba pausado por inactividad (plan gratuito, ~7 días): la dirección dejó de resolver (ERR_NAME_NOT_RESOLVED) y el ingreso con Google fallaba; se reactivó con `restore_project` y quedó ACTIVE_HEALTHY. Si se repite, botón «Restore project» en el panel de Supabase. (2) La entrada al laboratorio ya funciona. L-3: captura con la IA y hoja de revisión con confirmación simulada, y rediseño de la entrada con los tokens de la app. Arnés 321/321. **Falta:** `GEMINI_API_KEY` en Vercel (vista previa `fase-2`) para que la IA responda; el siguiente paso es L-4 (registro y evaluación, con migración que requiere su autorización).

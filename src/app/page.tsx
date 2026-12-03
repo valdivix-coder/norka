@@ -14,7 +14,7 @@ export default async function Entrada({searchParams}: {searchParams: Promise<{co
       <div className={s.entradaSuperior}>
         <p className={s.contexto}>{m.entradaRealPie}</p>
         <div className={s.entradaMarca}>
-          <MarcaDelTema pieza="conjunto-vertical" />
+          <MarcaDelTema pieza="firma-vertical" />
         </div>
         <h1 className={s.entradaFrase}>{m.descripcion}</h1>
       </div>

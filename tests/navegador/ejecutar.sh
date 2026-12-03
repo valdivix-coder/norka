@@ -3,6 +3,7 @@ set -euo pipefail
 # Solo REST de prueba local. Nunca se utilizan credenciales ni URL de producción.
 export SUPABASE_URL=https://127.0.0.1:3193 SUPABASE_PUBLISHABLE_KEY=qa-local SUPABASE_SECRET_KEY=qa-local
 export NORKA_URL=http://127.0.0.1:3191
+export ENTRADA_GOOGLE=activa LABORATORIO_INVITADOS=qa@example.invalid
 export NORKA_QA_OUT="${NORKA_QA_OUT:-/tmp/norka-evidencia}"
 : "${NORKA_AXE:?Configura NORKA_AXE con axe-core local}"
 test -f "$NORKA_AXE"
@@ -28,5 +29,6 @@ for i in $(seq 1 30); do if curl -fsS "$NORKA_URL/" >/dev/null 2>&1; then break;
 curl -fsS "$NORKA_URL/" >/dev/null
 "$PYTHON" tests/navegador/recorrido-autenticado.py
 "$PYTHON" tests/navegador/catalogo.py
+"$PYTHON" tests/navegador/marca-remo.py
 
 "$PYTHON" tests/navegador/captura.py

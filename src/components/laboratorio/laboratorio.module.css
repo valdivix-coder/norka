@@ -7,16 +7,16 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
   border: var(--borde-fino) solid var(--borde); background: var(--superficie);
   color: var(--tinta-suave); font-size: var(--t-13); white-space: nowrap;
 }
-.punto { width: var(--e-2); height: var(--e-2); border-radius: 50%; background: var(--acento); }
+.punto { width: var(--e-2); height: var(--e-2); border-radius: 50%; background: var(--marca-clara); }
 .bloque { display: grid; gap: var(--e-2); }
-.titulo { font: var(--peso-seccion) var(--t-24) / var(--interlinea-hoja) var(--fuente-titulos); margin: 0; }
+.titulo { font: var(--peso-titulo) var(--t-24) / var(--interlinea-hoja) var(--fuente-titulos); margin: 0; }
 .bajada { margin: 0; color: var(--tinta-suave); }
 .tarjeta {
   display: grid; gap: var(--e-4); padding: var(--e-5);
   border: var(--borde-fino) solid var(--borde); background: var(--superficie); border-radius: var(--radio-tarjeta);
 }
 .tarjeta p, .tarjeta h2 { margin: 0; }
-.paso { color: var(--acento); font-size: var(--t-13); letter-spacing: var(--espaciado-etiqueta); text-transform: uppercase; }
+.paso { color: var(--marca-clara); font-size: var(--t-13); letter-spacing: var(--espaciado-etiqueta); text-transform: uppercase; }
 .puntos { display: flex; gap: var(--e-2); }
 .puntoPaso { flex: 1; height: var(--e-1); border-radius: var(--radio-completo); background: var(--borde); }
 .puntoPaso[data-activo="true"] { background: var(--marca); }
@@ -30,7 +30,7 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .flecha { color: var(--tinta-suave); }
 .campoTexto {
   width: 100%; min-height: calc(var(--alto-campo) * 3); padding: var(--e-3) var(--e-4); resize: vertical;
-  border: var(--borde-control) solid var(--borde); border-radius: var(--radio-control);
+  border: var(--borde-fino) solid var(--borde-control); border-radius: var(--radio-control);
   background: var(--superficie-alta); color: var(--tinta); font: inherit; line-height: var(--interlinea-texto);
 }
 .campoTexto::placeholder { color: var(--tinta-suave); }
@@ -53,8 +53,8 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .nota { margin: 0; color: var(--tinta-suave); font-size: var(--t-13); }
 .cerrada { opacity: var(--deshabilitado); }
 
-/* Botón de avanzar en lima (--acento) con tinta oscura; la guía gráfica nueva puede reemplazar estos dos tokens. */
-.avanzar.avanzar { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
+/* Los botones propios del laboratorio no están en la lista cerrada de lima (§4.2). */
+.avanzar.avanzar { background: var(--marca); color: var(--sobre-marca); border-color: transparent; }
 /* Tarjeta del tutorial: alto fijo y acciones abajo, para que los botones no salten entre pasos. */
 .tarjetaPasos { min-height: calc(var(--alto-campo) * 9); grid-template-rows: auto auto 1fr auto; }
 .contenidoPaso { display: grid; gap: var(--e-3); align-content: start; }
@@ -64,23 +64,46 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 
 .campo, .selector {
   width: 100%; min-height: var(--alto-campo); padding: var(--e-2) var(--e-3);
-  border: var(--borde-control) solid var(--borde); border-radius: var(--radio-control);
+  border: var(--borde-fino) solid var(--borde-control); border-radius: var(--radio-control);
   background: var(--superficie-alta); color: var(--tinta); font: inherit;
 }
 .editor { display: grid; gap: var(--e-3); }
 .editor label { display: grid; gap: var(--e-1); color: var(--tinta-suave); font-size: var(--t-13); }
 .preguntas {
   display: grid; gap: var(--e-3); padding: var(--e-4); border-radius: var(--radio-control);
-  border: var(--borde-fino) dashed var(--acento); background: var(--superficie-alta);
+  border: var(--borde-fino) dashed var(--borde-control); background: var(--superficie-alta);
 }
 .pregunta { display: grid; gap: var(--e-2); }
 .pregunta > span { font-weight: var(--peso-secundario); color: var(--tinta); }
 .rapidas { display: flex; flex-wrap: wrap; gap: var(--e-2); }
-.etiquetaOk { color: var(--acento); border-color: var(--acento); }
+.etiquetaOk { color: var(--marca-clara); border-color: var(--marca-clara); }
 .datos { text-align: left; }
 .tarjeta { text-align: left; }
 
 .casilla { display: flex !important; align-items: center; gap: var(--e-2); min-height: var(--toque-minimo); color: var(--tinta) !important; font-size: var(--t-16) !important; }
-.casilla input { width: var(--e-5); height: var(--e-5); accent-color: var(--acento); }
-.calificacion { border-color: var(--acento); }
-.indicador { margin: 0; padding: var(--e-3) var(--e-4); border-radius: var(--radio-control); background: var(--superficie-alta); color: var(--acento); }
+.casilla input { width: var(--e-5); height: var(--e-5); accent-color: var(--marca-clara); }
+.calificacion { border-color: var(--marca-clara); }
+.indicador { margin: 0; padding: var(--e-3) var(--e-4); border-radius: var(--radio-control); background: var(--superficie-alta); color: var(--marca-clara); }
+
+.logoLaboratorio { flex: 0 0 var(--logo-ancho); }
+.cabecera { flex-wrap: wrap; }
+.cabecera .insignia { min-height: var(--toque-minimo); max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+/* §7.36: no se dibuja carga para esperas menores de 300 ms. */
+.silueta {
+  display: grid; gap: var(--e-2); overflow: hidden;
+  padding: var(--e-4); border-radius: var(--radio-tarjeta);
+  opacity: 0; animation: revelarSilueta 0ms 300ms forwards;
+}
+.silueta > span {
+  display: block; height: var(--t-16); border-radius: var(--radio-control);
+  background: linear-gradient(90deg, var(--superficie-alta) 35%, var(--borde) 50%, var(--superficie-alta) 65%) 100% / 250% 100%;
+  animation: brilloSilueta var(--mov-silueta) 300ms linear infinite;
+}
+.silueta > :nth-child(2) { width: 74%; }
+.silueta > :nth-child(3) { width: 54%; }
+@keyframes revelarSilueta { to { opacity: 1; } }
+@keyframes brilloSilueta { to { background-position: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .silueta > span { animation: none; background: var(--superficie-alta); }
+}

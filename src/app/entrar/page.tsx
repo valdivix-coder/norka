@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { entrada as m } from "@/mensajes/es-CL";
-import { MarcaDelTema } from "@/components/interfaz/MarcaDelTema";
+import { Marca } from "@/components/marca/Marca";
 import s from "@/components/interfaz/interfaz.module.css";
 import { proveedoresConfigurados } from "@/lib/entrada/proveedores";
 import { rutaSiguiente } from "@/lib/entrada/cookies";
@@ -19,20 +19,20 @@ export default async function Entrar({ searchParams }: Props) {
   // Solo Google tiene su recurso oficial en el proyecto; Apple y Facebook se suman con el suyo.
   const google = proveedoresConfigurados().includes("google");
   return (
-    <main className={s.entrada}>
+    <main className={`${s.entrada} ${s.entradaAcceso}`}>
       <div className={s.entradaSuperior}>
         <div className={s.entradaMarca}>
-          <MarcaDelTema pieza="conjunto-vertical" />
+          <Marca pieza="firma-vertical" fondo="noche" />
         </div>
-        <h1 className={s.entradaFrase}>{m.titulo}</h1>
-        <p className={s.suave}>{m.bajada}</p>
+        <h1 className={s.soloLector}>{m.titulo}</h1>
+        <p className={s.entradaFrase}>{m.fraseAncla}<br /><span>{m.fraseAnclaCierre}</span></p>
       </div>
       <div className={s.entradaInferior}>
         {mensajeError && <p role="alert">{mensajeError}</p>}
         {google ? (
           <form action="/api/entrar/google" method="get">
             {destino && <input type="hidden" name="siguiente" value={destino} />}
-            <button className={`${s.boton} ${s.principal} ${s.ancho}`} type="submit">
+            <button className={`${s.boton} ${s.entradaProveedor} ${s.ancho}`} type="submit">
               <Image src="/proveedores/google.svg" width={24} height={24} alt="" />
               {m.continuarCon("Google")}
             </button>
@@ -40,7 +40,9 @@ export default async function Entrar({ searchParams }: Props) {
         ) : (
           <p className={s.suave}>{m.ningunProveedor}</p>
         )}
+        <p className={s.entradaLegal}>{m.bajada}</p>
       </div>
+      <div className={s.entradaAgua} aria-hidden="true" />
     </main>
   );
 }

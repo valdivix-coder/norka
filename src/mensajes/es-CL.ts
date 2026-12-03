@@ -1,6 +1,6 @@
 // Nombres y orden de la guía gráfica, sección 7.18.
 export const mensajes = {
-  marca: "norka",
+  marca: "remo",
   reaccionar: "Reaccionar",
   comentar: "Comentar",
   reacciones: [
@@ -26,8 +26,8 @@ export const muestra = {
   tema: "Cambiar tema",
   guia: "Guía gráfica",
   marca: "Marca",
-  piezas: ["Logotipo", "Isotipo", "Isotipo reducido", "Conjunto vertical"],
-  fondos: ["Noche", "Lima", "Claro", "Una tinta"],
+  piezas: ["Logotipo", "Isotipo", "Isotipo reducido", "Firma horizontal", "Firma vertical"],
+  fondos: ["Noche", "Claro", "Lima", "Violeta", "Una tinta clara", "Una tinta oscura"],
   secciones: [
     "Botones",
     "Fila de tarea y lista",
@@ -374,7 +374,9 @@ export const interfaz = {
 
 // Entrada y cuenta (tarea 1.5).
 export const entrada = {
-  titulo: "Entrar a norka",
+  titulo: "Entrar a remo",
+  fraseAncla: "Con un remo, el bote da vueltas.",
+  fraseAnclaCierre: "Con varios, avanza.",
   bajada: "Usa tu cuenta de siempre. No guardamos tu contraseña.",
   continuarCon: (proveedor: string) => `Continuar con ${proveedor}`,
   ningunProveedor: "La entrada todavía no está disponible.",
@@ -384,7 +386,7 @@ export const entrada = {
     sin_correo_verificado:
       "Esta cuenta no tiene un correo confirmado, así que no pudimos entrar con ella.",
     otra_cuenta:
-      "Esa forma de entrar ya pertenece a otra cuenta de norka.",
+      "Esa forma de entrar ya pertenece a otra cuenta de remo.",
     fallo: "Algo salió mal de nuestro lado. Intenta de nuevo en un momento.",
   },
   cuenta: {
@@ -575,7 +577,7 @@ export const captura = {
   borradoresAsignar: "Guardar en esta familia",
   offlinePreparando: "Preparando la captura sin conexión…",
   offlineLista: "Captura sin conexión preparada.",
-  offlineNoDisponible: "No se pudo preparar la captura sin conexión. Abre norka directamente en Safari y vuelve a cargar.",
+  offlineNoDisponible: "No se pudo preparar la captura sin conexión. Abre remo directamente en Safari y vuelve a cargar.",
   ayudaSinConexion: "Puedes capturar ahora. Se enviará cuando vuelva la conexión.",
   pendientes: (n:number) => n === 1 ? "1 captura por enviar" : n+" capturas por enviar",
 } as const;

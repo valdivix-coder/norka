@@ -49,7 +49,7 @@
 .app :focus-visible,
 .entrada :focus-visible,
 .hoja :focus-visible {
-  outline: var(--borde-foco) solid var(--acento);
+  outline: var(--borde-foco) solid var(--foco);
   outline-offset: var(--separacion-foco);
 }
 .app :global(.icono),
@@ -63,7 +63,7 @@
   min-height: var(--toque-minimo);
   min-width: var(--toque-minimo);
   padding: var(--e-2) var(--boton-horizontal);
-  border: var(--borde-control) solid var(--marca-clara);
+  border: var(--borde-control-ancho) solid var(--marca-clara);
   border-radius: var(--radio-completo);
   background: transparent;
   color: var(--marca-clara);
@@ -926,3 +926,69 @@
 .avisoCaptura { pointer-events:none; }
 .capturaGuardada { display:grid; gap:var(--e-2); padding-block:var(--e-3); }
 .capturaTitulo { margin:0; overflow-wrap:anywhere; white-space:pre-wrap; }
+
+/* Guía 4.0 §7.24, §9.7, §10.8. La entrada real conserva noche en ambos temas. */
+.entradaAcceso {
+  background: radial-gradient(ellipse at center 26%, color-mix(in srgb, var(--marca-fondo-violeta) 40%, transparent), transparent 61%),
+    var(--marca-fondo-noche);
+  color: var(--marca-una-tinta);
+  --tinta-suave: #A7A3C2;
+  --foco: #C8F135;
+  --alto-agua-entrada: var(--e-3);
+  display: grid;
+  grid-template-rows: minmax(min-content, 2fr) minmax(min-content, 1fr);
+  justify-items: center;
+  gap: var(--e-4);
+}
+.entradaAcceso .entradaSuperior { align-self: center; }
+.entradaAcceso .entradaMarca { margin: 0; }
+.entradaAcceso .entradaFrase {
+  margin: var(--e-8) 0 0;
+  max-inline-size: 16ch;
+  font-weight: var(--peso-titulo);
+}
+.entradaAcceso .entradaFrase span { color: var(--foco); white-space: normal; }
+.entradaAcceso .entradaInferior { align-self: end; gap: 10px; }
+.entradaAcceso .entradaInferior .entradaLegal { color: var(--tinta-suave); font-size: var(--t-12); margin: 0; }
+.entradaProveedor.entradaProveedor {
+  min-height: var(--alto-campo);
+  border-radius: var(--radio-completo);
+  background: #FFFFFF;
+  color: #1F1F1F;
+  border-color: #747775;
+}
+.entradaAgua {
+  position: absolute;
+  inset: auto 0 env(safe-area-inset-bottom) 0;
+  height: var(--alto-agua-entrada);
+  pointer-events: none;
+  border-top: var(--borde-fino) solid #A594FF;
+  background: linear-gradient(180deg, #2A2170, #120F2E);
+  border-radius: 48% 52% 0 0 / 19% 22% 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .entradaAcceso [data-dibujo="isotipo"] svg > :nth-child(1) {
+    animation: entradaHorizonte var(--mov-marca-horizonte) var(--curva-salida) both;
+  }
+  .entradaAcceso [data-dibujo="isotipo"] svg > :nth-child(2) {
+    transform-origin: 54.86% 58.47%;
+    animation: entradaVela var(--mov-marca-vela) var(--mov-marca-horizonte) var(--curva-marca) both;
+  }
+  .entradaAcceso [data-dibujo="logotipo"] svg > :is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(5), :nth-child(6)) {
+    animation: entradaMarcaFundido var(--marca-entrada-letra) var(--curva-salida) both;
+  }
+  .entradaAcceso [data-dibujo="logotipo"] svg > :nth-child(3) { animation-delay: var(--marca-entrada-escalon); }
+  .entradaAcceso [data-dibujo="logotipo"] svg > :nth-child(5) { animation-delay: calc(2 * var(--marca-entrada-escalon)); }
+  .entradaAcceso [data-dibujo="logotipo"] svg > :nth-child(6) { animation-delay: calc(3 * var(--marca-entrada-escalon)); }
+  .entradaAcceso [data-dibujo="logotipo"] svg > :is(:nth-child(4), :nth-child(7)) {
+    transform-box: fill-box; transform-origin: center;
+    animation: entradaVela var(--mov-estandar) calc(var(--marca-entrada-letra) + 3 * var(--marca-entrada-escalon)) var(--curva-marca) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .entradaAcceso .entradaMarca { animation: entradaMarcaFundido var(--mov-micro) var(--curva-salida) both; }
+}
+@keyframes entradaHorizonte { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes entradaVela { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes entradaMarcaFundido { from { opacity: 0; } to { opacity: 1; } }

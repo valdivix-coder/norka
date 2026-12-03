@@ -22,7 +22,7 @@ export default async function LaboratorioFamilia({params}:{params:Promise<{famil
   if(!familia)notFound();
   return <main className={`${s.entrada} ${l.pagina}`}>
     <header className={l.cabecera}>
-      <div className={s.logoCabecera}><MarcaDelTema pieza="logotipo"/></div>
+      <div className={l.logoLaboratorio}><MarcaDelTema pieza="logotipo"/></div>
       <Link className={l.insignia} href="/laboratorio" aria-label={t.elegirFamilia}><span className={l.punto}/>{familia.nombre}</Link>
     </header>
     <div className={l.bloque}>

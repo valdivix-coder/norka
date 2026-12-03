@@ -550,14 +550,15 @@ body:has(.muestra) {
   background: var(--superficie);
 }
 .matriz [data-fondo="noche"],
-.matriz [data-fondo="una-tinta"] {
+.matriz [data-fondo="una-tinta-clara"] {
   background: var(--marca-fondo-noche);
   color: var(--marca-una-tinta);
 }
 .matriz [data-fondo="lima"] {
   background: var(--acento);
 }
-.matriz [data-fondo="claro"] {
+.matriz [data-fondo="claro"],
+.matriz [data-fondo="una-tinta-oscura"] {
   background: var(--marca-fondo-claro);
 }
 .solo-claro,
@@ -654,3 +655,7 @@ body:has(.muestra) {
     }
   }
 }
+
+.area-marca [data-forma="firma-horizontal"] { width: 190px; }
+.matriz figure:has([data-forma="firma-horizontal"]) { grid-column: 1 / -1; }
+.matriz [data-fondo="violeta"] { background: var(--marca-fondo-violeta); }

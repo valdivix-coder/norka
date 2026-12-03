@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="norka">
-  <mask id="norka-r">
-  <rect width="96" height="96" fill="#fff"/>
-  <circle cx="48" cy="21" r="14" fill="#000"/>
-  <circle cx="73.11" cy="64.5" r="14" fill="#000"/>
-  <circle cx="22.89" cy="64.5" r="14" fill="#000"/>
-  </mask>
-  <circle cx="48" cy="50" r="29" stroke="TRAZO" stroke-width="12" fill="none" mask="url(#norka-r)"/>
-  <circle cx="48" cy="21" r="9.5" fill="PUNTO"/>
-  <circle cx="73.11" cy="64.5" r="9.5" fill="PUNTO"/>
-  <circle cx="22.89" cy="64.5" r="9.5" fill="PUNTO"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="remo">
+  <path
+    d="M11.31 56.13A37.72 37.72 0 1 1 86.67 56.13L77.45 56.13A28.52 28.52 0 1 0 20.53 56.13Z"
+    fill="HORIZONTE"/>
+  <path d="M52.67 56.13V33.13A23.00 23.00 0 0 0 29.67 56.13Z" fill="VELA"/>
+  <path d="M10.35 64.41H87.63L72.91 79.13H25.07Z" fill="CASCO"/>
 </svg>
