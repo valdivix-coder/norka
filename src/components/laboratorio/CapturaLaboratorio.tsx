@@ -1,5 +1,5 @@
 "use client";
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { Boton } from "@/components/interfaz/Elementos";
 import { guardarEvaluacionAccion, interpretarLaboratorioAccion, type Catalogo } from "@/app/laboratorio/acciones";
@@ -8,6 +8,7 @@ import { faltantes, LARGO_MAXIMO_LABORATORIO, type FilaLaboratorio } from "@/cor
 import { laboratorio as t } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import l from "./laboratorio.module.css";
+import { mostrarFecha, mostrarMonto } from "./presentacion";
 
 type Estado = "abierta" | "confirmada" | "descartada";
 type Motivo = keyof typeof t.errores;
@@ -30,6 +31,9 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const [falto, setFalto] = useState("");
   const [envio, setEnvio] = useState<"no" | "enviando" | "ok" | "error">("no");
   const [indicador, setIndicador] = useState<{ total: number; fieles: number; porcentaje: number } | null>(null);
+
+  const tituloGuardado = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { if (envio === "ok") tituloGuardado.current?.focus(); }, [envio]);
 
   const interpretar = () => {
     setError(null);
@@ -98,21 +102,33 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
 
   return (
     <div className={s.pila}>
+      {envio === "ok" && (
+        <section className={`${l.tarjeta} ${l.calificacion}`} aria-labelledby="evaluacion-guardada">
+          <h2 id="evaluacion-guardada" ref={tituloGuardado} tabIndex={-1} className={l.titulo}>{t.enviada}</h2>
+          <p className={l.estado}>{t.resumenEnvio}</p>
+          {indicador && indicador.total > 0 && <p className={l.indicador}>{t.indicador(indicador.fieles, indicador.total, indicador.porcentaje)}</p>}
+          <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={reiniciar}>{t.otra}</Boton>
+        </section>
+      )}
       <div className={l.bloque}>
-        <h2 className={l.titulo}>{t.entendio(filas.length)}</h2>
+        <h2 className={l.titulo}>{envio === "ok" ? t.resultadoRevisado : t.entendio(filas.length)}</h2>
         <p className={l.bajada}>{t.protegidos(protegidos)}</p>
         {modelo && <p className={l.nota}>{t.modeloUsado(modelo)}</p>}
       </div>
       {filas.map((f) => {
         const e = estados[f.id];
         const abierta = e === "abierta";
-        const dato = (v: string | null) => (v === PENDIENTE ? <span className={l.vacioDato}>{t.pendiente}</span> : v ?? <span className={l.vacioDato}>{t.sinDato}</span>);
+        const dato = (v: string | null, mostrar?: (valor: string) => string) => v === PENDIENTE
+          ? <span className={l.vacioDato}>{t.pendiente}</span>
+          : v === null ? <span className={l.vacioDato}>{t.sinDato}</span> : mostrar?.(v) ?? v;
         const falta = abierta && editando !== f.id ? faltantes(f) : [];
         return (
           <article key={f.id} className={`${l.tarjeta} ${e === "descartada" ? l.cerrada : ""}`}>
             <div className={l.filaCabeza}>
               <span className={l.etiqueta}>{t.tipos[f.tipo]}</span>
-              {f.porRevisar && <span className={`${l.etiqueta} ${l.etiquetaAviso}`}>{t.porRevisar}</span>}
+              {abierta && f.porRevisar && <span className={`${l.etiqueta} ${l.etiquetaAviso}`}>{t.porRevisar}</span>}
+              {e === "confirmada" && <span className={`${l.etiqueta} ${l.etiquetaOk}`}>{t.confirmada}</span>}
+              {e === "descartada" && <span className={l.etiqueta}>{t.descartada}</span>}
               {corregida(f) && <span className={`${l.etiqueta} ${l.etiquetaOk}`}>{t.corregida}</span>}
             </div>
 
@@ -143,9 +159,9 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
                   <dt>{t.paraQuien}</dt><dd>{dato(f.persona)}</dd>
                   <dt>{f.esPago ? t.quienPaga : t.quienLaHace}</dt><dd>{dato(f.quien)}</dd>
                   <dt>{t.ambito}</dt><dd>{dato(f.ambito)}</dd>
-                  <dt>{t.cuando}</dt><dd>{dato(f.cuando)}</dd>
+                  <dt>{t.cuando}</dt><dd>{dato(f.cuando, mostrarFecha)}</dd>
                   {f.recurrencia && <><dt>{t.repite}</dt><dd>{f.recurrencia}</dd></>}
-                  {f.esPago && <><dt>{t.monto}</dt><dd>{dato(f.monto)}</dd></>}
+                  {f.esPago && <><dt>{t.monto}</dt><dd>{dato(f.monto, mostrarMonto)}</dd></>}
                 </dl>
               </>
             )}
@@ -181,48 +197,35 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
               </div>
             )}
 
-            {abierta ? (
-              editando !== f.id && (
-                <div className={l.acciones}>
-                  <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={() => marcar(f.id, "confirmada")}>{t.confirmar}</Boton>
-                  <Boton className={s.ancho} onClick={() => setEditando(f.id)}>{t.editar}</Boton>
-                  <Boton texto className={s.ancho} onClick={() => marcar(f.id, "descartada")}>{t.descartar}</Boton>
-                </div>
-              )
-            ) : (
-              <p className={l.estado}>{e === "confirmada" ? t.confirmada : t.descartada}</p>
+            {abierta && editando !== f.id && (
+              <div className={l.acciones}>
+                <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={() => marcar(f.id, "confirmada")}>{t.confirmar}</Boton>
+                <Boton className={s.ancho} onClick={() => setEditando(f.id)}>{t.editar}</Boton>
+                <Boton texto className={s.ancho} onClick={() => marcar(f.id, "descartada")}>{t.descartar}</Boton>
+              </div>
             )}
           </article>
         );
       })}
       {nCorregidas > 0 && <p className={l.estado}>{t.corregidas(nCorregidas)}</p>}
-      {todoRevisado ? (
+      {envio !== "ok" && (todoRevisado ? (
         <section className={`${l.tarjeta} ${l.calificacion}`} aria-label={t.calificar}>
           <p className={l.estado} role="status">{t.todoRevisado}</p>
-          {envio === "ok" ? (
-            <>
-              <p className={l.tituloFila}>{t.enviada}</p>
-              {indicador && indicador.total > 0 && <p className={l.indicador}>{t.indicador(indicador.fieles, indicador.total, indicador.porcentaje)}</p>}
-            </>
-          ) : (
-            <>
-              <h3 className={l.titulo}>{t.calificar}</h3>
-              <div className={l.rapidas}>
-                {(["bien", "en_parte", "no"] as const).map((v) =>
-                  <Boton key={v} className={veredicto === v ? l.avanzar : ""} aria-pressed={veredicto === v} onClick={() => setVeredicto(v)}>{t.veredictos[v]}</Boton>)}
-              </div>
-              <label className={l.editor}>{t.falto}
-                <textarea className={l.campoTexto} maxLength={500} value={falto} placeholder={t.faltoEjemplo} onChange={(ev) => setFalto(ev.target.value)} />
-              </label>
-              {envio === "error" && <p className={`${l.estado} ${l.error}`} role="alert">{t.errorEnviar}</p>}
-              <Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!veredicto || envio === "enviando"} onClick={enviar}>
-                {envio === "enviando" ? t.enviando : t.enviar}
-              </Boton>
-            </>
-          )}
+          <h3 className={l.titulo}>{t.calificar}</h3>
+          <div className={l.rapidas}>
+            {(["bien", "en_parte", "no"] as const).map((v) =>
+              <Boton key={v} className={veredicto === v ? l.avanzar : ""} aria-pressed={veredicto === v} onClick={() => setVeredicto(v)}>{t.veredictos[v]}</Boton>)}
+          </div>
+          <label className={l.editor}>{t.falto}
+            <textarea className={l.campoTexto} maxLength={500} value={falto} placeholder={t.faltoEjemplo} onChange={(ev) => setFalto(ev.target.value)} />
+          </label>
+          {envio === "error" && <p className={`${l.estado} ${l.error}`} role="alert">{t.errorEnviar}</p>}
+          <Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!veredicto || envio === "enviando"} onClick={enviar}>
+            {envio === "enviando" ? t.enviando : t.enviar}
+          </Boton>
         </section>
-      ) : <p className={l.nota}>{t.evaluacionPronto}</p>}
-      <Boton className={s.ancho} onClick={reiniciar}>{t.otra}</Boton>
+      ) : <p className={l.nota}>{t.evaluacionPronto}</p>)}
+      {envio !== "ok" && <Boton className={s.ancho} onClick={reiniciar}>{t.otra}</Boton>}
       <Link className={`${s.boton} ${s.texto} ${s.ancho}`} href="/laboratorio">{t.volver}</Link>
     </div>
   );

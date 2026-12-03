@@ -1,6 +1,7 @@
 # Ahora
 
 **Actualizado:** 3 de diciembre de 2026.
+**Remo 4.0 · instalación y envío.** En fase 2: icono Horizonte, nombre «Remo» en pantalla de inicio y comprobante de evaluación más visible. [Alcance y pruebas](marca/APLICACION-REMO-4.md).
 
 **Remo 4.0 · revisión visual en rama `remo-guia-4`.** Presentación, entrada, cabecera, laboratorio y catálogo adaptados al alcance visual actual. [Guía aplicada y límites](marca/APLICACION-REMO-4.md). No cambia la puerta de fase 2. Enlace para validar Google y Hoy: [entrada estable de fase 2](https://norka-git-fase-2-neuralia1.vercel.app/entrar). El enlace temporal anterior no es el de acceso.
 

@@ -51,7 +51,7 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .estado { color: var(--tinta-suave); font-size: var(--t-13); }
 .error { color: var(--error); }
 .nota { margin: 0; color: var(--tinta-suave); font-size: var(--t-13); }
-.cerrada { opacity: var(--deshabilitado); }
+.cerrada { border-style: dashed; }
 
 /* Los botones propios del laboratorio no están en la lista cerrada de lima (§4.2). */
 .avanzar.avanzar { background: var(--marca); color: var(--sobre-marca); border-color: transparent; }
@@ -83,6 +83,7 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .casilla { display: flex !important; align-items: center; gap: var(--e-2); min-height: var(--toque-minimo); color: var(--tinta) !important; font-size: var(--t-16) !important; }
 .casilla input { width: var(--e-5); height: var(--e-5); accent-color: var(--marca-clara); }
 .calificacion { border-color: var(--marca-clara); }
+.calificacion h2:focus { outline: none; }
 .indicador { margin: 0; padding: var(--e-3) var(--e-4); border-radius: var(--radio-control); background: var(--superficie-alta); color: var(--marca-clara); }
 
 .logoLaboratorio { flex: 0 0 var(--logo-ancho); }

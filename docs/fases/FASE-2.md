@@ -264,3 +264,7 @@ Paquete docs/inteligencia/auditoria-universal-2026-11-27/ (6 archivos) creado en
 ## Remo 4.0 · retorno del acceso y pantalla Hoy
 
 Se reproduce a partir de las capturas el salto de un despliegue temporal a producción; no se reutiliza el código de Google entre sitios. Reutilizar el alias de fase 2 ya configurado ([entrada](https://norka-git-fase-2-neuralia1.vercel.app/entrar)) para validar la marca y el laboratorio. [Evidencia y límites](../marca/APLICACION-REMO-4.md). No cambia la puerta de aceptación de fase 2.
+
+## Remo 4.0 · instalación y comprobante de evaluación
+
+[Enlace estable de instalación y evidencia](../marca/APLICACION-REMO-4.md#instalación-en-pantalla-de-inicio-y-cierre-del-laboratorio). El cambio de nombre afecta la etiqueta instalada, no los datos, el inicio de sesión, las reglas del laboratorio ni la puerta de fase 2.

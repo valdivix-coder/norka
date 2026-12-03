@@ -25,3 +25,11 @@ Usar [la entrada estable de fase 2](https://norka-git-fase-2-neuralia1.vercel.ap
 Validación aislada: 337/337, TypeScript y linter. El recorrido de marca comprueba retorno incompleto en Remo y una entrada con retorno simulado desde el botón real, sesión y navegación a Hoy y al laboratorio protegido. La aceptación final sigue siendo abrir el enlace estable en Safari/iPhone y verificar Google con una cuenta real. No se modifica Site URL, protección Vercel, datos, Gemini ni producción. Para revertir la vista previa, revertir los commits visuales en fase 2 sin reescribir su historia.
 
 La captura offline sí volvió a sincronizar y la primera recarga mostró el respaldo de Remo. El recorrido completo sigue pendiente: la prueba falla en la segunda recarga sin contexto local, en la misma comprobación que falló al probar `79b78eb` sin la guía. No se cambia ni se da por aprobada la recuperación offline.
+
+## Instalación en pantalla de inicio y cierre del laboratorio
+
+- [Entrada de instalación](https://norka-git-fase-2-neuralia1.vercel.app/): abrir en Safari o Chrome, no en el visor interno de otra app. El nombre instalado es **Remo**, sin cambiar el logotipo «remo» ni los nombres internos.
+- Safari recibe un PNG opaco de 180 × 180 y el título de app. Chrome recibe el manifiesto con modo independiente, iconos 192/512 y versión de 512 con margen contra recortes. Se generan desde el SVG vigente con `node scripts/iconos.mjs`.
+- En el laboratorio, el comprobante de evaluación queda arriba con una acción para otra prueba; se distinguen los estados y el formato de fechas/montos es de Chile. No se cambia lo que se guarda ni se crean tareas reales. La métrica histórica conserva el denominador.
+- Belén coincide con una cuenta autorizada del laboratorio. El acceso a la vista protegida por Vercel es independiente; no se cambia su protección.
+- Verificación: arnés, metadatos e iconos de instalación en Chromium emulado, recorrido de envío con datos ficticios. Falta comprobar el inicio desde el icono físico en iPhone/Android y la primera entrada de Belén. No se fusiona `main`.
