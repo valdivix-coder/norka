@@ -1,0 +1,24 @@
+// L-4: guarda una evaluación del laboratorio y lee el historial reciente de la cuenta. Solo en el servidor.
+type Config={url:string;claveServicio:string;solicitar?:typeof fetch};
+function base({url,claveServicio}:Config){
+ if(typeof window!=="undefined"||new URL(url).protocol!=="https:"||!claveServicio)throw new Error("CONFIGURACION_INVALIDA");
+ return {apikey:claveServicio,"Content-Type":"application/json"};
+}
+export type FilaEvaluacion={familia_id:string;cuenta_id:string;version_prompt:string;modelo:string|null;texto:string;
+ propuesta:unknown[];final:unknown[];veredicto:"bien"|"en_parte"|"no";falto:string|null;
+ tareas:number;tareas_corregidas:number;campos_corregidos:number;descartadas:number};
+export async function guardarEvaluacionLaboratorio(c:Config,fila:FilaEvaluacion){
+ const r=await (c.solicitar??fetch)(new URL("/rest/v1/laboratorio_evaluaciones",c.url),{
+  method:"POST",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),
+  headers:{...base(c),Prefer:"return=minimal"},body:JSON.stringify(fila)});
+ if(!r.ok)throw new Error("GUARDAR_EVALUACION_"+r.status);
+}
+// Últimas 30 evaluaciones de la cuenta (la ventana de los indicadores de RUTA-PRUEBA-REAL).
+export async function evaluacionesRecientes(c:Config,cuentaId:string){
+ const u=new URL("/rest/v1/laboratorio_evaluaciones",c.url);
+ u.searchParams.set("select","veredicto,campos_corregidos,descartadas");
+ u.searchParams.set("cuenta_id","eq."+cuentaId);u.searchParams.set("order","creada_en.desc");u.searchParams.set("limit","30");
+ const r=await (c.solicitar??fetch)(u,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:base(c)});
+ if(!r.ok)throw new Error("LEER_EVALUACIONES_"+r.status);
+ return await r.json() as {veredicto:string;campos_corregidos:number;descartadas:number}[];
+}

@@ -7,6 +7,10 @@ import { crearClienteLaboratorio, esFalloTransitorio } from "@/data/laboratorio-
 import { accesoLaboratorio } from "@/lib/familia/laboratorio";
 import { almacenFamilias } from "@/lib/familia/cuenta";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
+import { configuracion } from "@/lib/entrada/servidor";
+import { evaluacionLaboratorio, indicadores, resumirEvaluacion } from "@/core/usecases/laboratorio-evaluacion";
+import { evaluacionesRecientes, guardarEvaluacionLaboratorio } from "@/data/laboratorio-evaluaciones-supabase";
+import { VERSION_LABORATORIO } from "@/data/laboratorio-gemini";
 
 export type Catalogo = { personas: string[]; integrantes: string[]; ambitos: string[]; autor: string };
 export type RespuestaLaboratorio =
@@ -45,5 +49,28 @@ export async function interpretarLaboratorioAccion(familiaId: string, texto: unk
     // Solo una categoría técnica: nunca la frase, los nombres ni la respuesta.
     console.warn("laboratorio_interpretar", e instanceof Error ? e.message.slice(0, 60) : "desconocido");
     return { ok: false, motivo: esFalloTransitorio(e) ? "saturado" : "fallo" };
+  }
+}
+
+export type RespuestaGuardar = { ok: true; indicador: ReturnType<typeof indicadores> } | { ok: false };
+
+// L-4: guarda lo que entendió Remo, lo que quedó tras corregir y la calificación. No crea tareas reales.
+export async function guardarEvaluacionAccion(datos: unknown): Promise<RespuestaGuardar> {
+  try {
+    const e = evaluacionLaboratorio.parse(datos);
+    if (e.final.some((f) => !e.estados[f.id])) return { ok: false };
+    const acceso = await accesoLaboratorio();
+    if (acceso.estado !== "ok" || !acceso.familias.some((f) => f.id === e.familiaId)) return { ok: false };
+    const r = resumirEvaluacion(e.propuesta, e.final, e.estados);
+    const { url, claveServicio } = configuracion();
+    await guardarEvaluacionLaboratorio({ url, claveServicio }, {
+      familia_id: e.familiaId, cuenta_id: acceso.cuentaId, version_prompt: VERSION_LABORATORIO, modelo: e.modelo,
+      texto: e.texto, propuesta: e.propuesta, final: r.final, veredicto: e.veredicto, falto: e.falto.trim() || null,
+      tareas: r.tareas, tareas_corregidas: r.tareas_corregidas, campos_corregidos: r.campos_corregidos, descartadas: r.descartadas,
+    });
+    return { ok: true, indicador: indicadores(await evaluacionesRecientes({ url, claveServicio }, acceso.cuentaId)) };
+  } catch (error) {
+    console.warn("laboratorio_guardar", error instanceof Error ? error.message.slice(0, 60) : "desconocido");
+    return { ok: false };
   }
 }

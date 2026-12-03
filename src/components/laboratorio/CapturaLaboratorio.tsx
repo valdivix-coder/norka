@@ -2,7 +2,8 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { Boton } from "@/components/interfaz/Elementos";
-import { interpretarLaboratorioAccion, type Catalogo } from "@/app/laboratorio/acciones";
+import { guardarEvaluacionAccion, interpretarLaboratorioAccion, type Catalogo } from "@/app/laboratorio/acciones";
+import { PENDIENTE, POR_DEFINIR } from "@/core/usecases/laboratorio-evaluacion";
 import { faltantes, LARGO_MAXIMO_LABORATORIO, type FilaLaboratorio } from "@/core/usecases/laboratorio-filas";
 import { laboratorio as t } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
@@ -11,7 +12,6 @@ import l from "./laboratorio.module.css";
 type Estado = "abierta" | "confirmada" | "descartada";
 type Motivo = keyof typeof t.errores;
 type Campo = "titulo" | "persona" | "quien" | "ambito" | "cuando" | "monto";
-const PENDIENTE = "__pendiente__";
 
 // L-3/L-3e: escribir una orden inventada, ver lo que entendió Remo, completar lo que falta, corregir y confirmar
 // o descartar en simulación. Las correcciones quedan marcadas; L-4 las guardará para medir y mejorar.
@@ -26,6 +26,10 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const [modelo, setModelo] = useState<string | null>(null);
   const [error, setError] = useState<Motivo | null>(null);
   const [ocupada, iniciar] = useTransition();
+  const [veredicto, setVeredicto] = useState<"bien" | "en_parte" | "no" | null>(null);
+  const [falto, setFalto] = useState("");
+  const [envio, setEnvio] = useState<"no" | "enviando" | "ok" | "error">("no");
+  const [indicador, setIndicador] = useState<{ total: number; fieles: number; porcentaje: number } | null>(null);
 
   const interpretar = () => {
     setError(null);
@@ -34,13 +38,23 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       if (!r.ok) { setError(r.motivo); return; }
       setOriginales(r.filas); setFilas(r.filas.map((f) => ({ ...f }))); setCatalogo(r.catalogo);
       setProtegidos(r.protegidos); setModelo(r.modelo); setEditando(null);
+      setVeredicto(null); setFalto(""); setEnvio("no");
       setEstados(Object.fromEntries(r.filas.map((f) => [f.id, "abierta" as Estado])));
     });
   };
   const marcar = (id: string, e: Estado) => { setEstados((x) => ({ ...x, [id]: e })); setEditando(null); };
   const cambiar = (id: string, campo: Campo, valor: string | null) =>
     setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, [campo]: valor === "" ? null : valor } : f)));
-  const reiniciar = () => { setOriginales(null); setFilas([]); setTexto(""); setError(null); };
+  const alternarPago = (id: string) => setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, esPago: !f.esPago } : f)));
+  const enviar = () => {
+    if (!veredicto || !originales) return;
+    setEnvio("enviando");
+    iniciar(async () => {
+      const r = await guardarEvaluacionAccion({ familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto });
+      if (r.ok) { setEnvio("ok"); setIndicador(r.indicador); } else setEnvio("error");
+    });
+  };
+  const reiniciar = () => { setOriginales(null); setFilas([]); setTexto(""); setError(null); setEnvio("no"); };
   const corregida = (f: FilaLaboratorio) => {
     const o = originales?.find((x) => x.id === f.id);
     return !!o && (["titulo", "persona", "quien", "ambito", "cuando", "monto"] as Campo[]).some((c) => o[c] !== f[c]);
@@ -106,15 +120,18 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
                   <input className={l.campo} value={f.titulo} onChange={(ev) => cambiar(f.id, "titulo", ev.target.value || f.titulo)} />
                 </label>
                 {selector(f, "persona", [...c.personas, ...c.integrantes], t.paraQuien)}
-                {selector(f, "quien", c.integrantes, t.quienLaHace)}
+                {selector(f, "quien", [...c.integrantes, POR_DEFINIR], f.esPago ? t.quienPaga : t.quienLaHace)}
                 {selector(f, "ambito", c.ambitos, t.ambito)}
                 <label>{t.cuando}
                   <input className={l.campo} type="date" value={f.cuando?.slice(0, 10) ?? ""} onChange={(ev) => cambiar(f.id, "cuando", ev.target.value)} />
                 </label>
-                <label>{t.monto}
+                <label className={l.casilla}>
+                  <input type="checkbox" checked={f.esPago} onChange={() => alternarPago(f.id)} /> {t.esPago}
+                </label>
+                {f.esPago && <label>{t.monto}
                   <input className={l.campo} inputMode="numeric" placeholder={t.montoEjemplo} value={f.monto === PENDIENTE ? "" : f.monto ?? ""}
                     onChange={(ev) => cambiar(f.id, "monto", ev.target.value)} />
-                </label>
+                </label>}
                 <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={() => setEditando(null)}>{t.listo}</Boton>
               </div>
             ) : (
@@ -122,11 +139,11 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
                 <p className={l.tituloFila}>{f.titulo}</p>
                 <dl className={l.datos}>
                   <dt>{t.paraQuien}</dt><dd>{dato(f.persona)}</dd>
-                  <dt>{t.quienLaHace}</dt><dd>{dato(f.quien)}</dd>
+                  <dt>{f.esPago ? t.quienPaga : t.quienLaHace}</dt><dd>{dato(f.quien)}</dd>
                   <dt>{t.ambito}</dt><dd>{dato(f.ambito)}</dd>
                   <dt>{t.cuando}</dt><dd>{dato(f.cuando)}</dd>
                   {f.recurrencia && <><dt>{t.repite}</dt><dd>{f.recurrencia}</dd></>}
-                  {(f.esPago || f.monto) && <><dt>{t.monto}</dt><dd>{dato(f.monto)}</dd></>}
+                  {f.esPago && <><dt>{t.monto}</dt><dd>{dato(f.monto)}</dd></>}
                 </dl>
               </>
             )}
@@ -136,11 +153,12 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
                 <p className={l.paso}>{t.faltaSaber}</p>
                 {falta.includes("quien") && (
                   <div className={l.pregunta}>
-                    <span>{t.preguntas.quien}</span>
+                    <span>{f.esPago ? t.preguntaQuienPaga : t.preguntas.quien}</span>
                     <div className={l.rapidas}>
                       {c.autor && <Boton className={l.avanzar} onClick={() => cambiar(f.id, "quien", c.autor)}>{t.laHagoYo(c.autor)}</Boton>}
                       {c.integrantes.filter((n) => n !== c.autor).map((n) =>
                         <Boton key={n} onClick={() => cambiar(f.id, "quien", n)}>{n}</Boton>)}
+                      <Boton texto onClick={() => cambiar(f.id, "quien", POR_DEFINIR)}>{t.porDefinir}</Boton>
                     </div>
                   </div>
                 )}
@@ -176,8 +194,32 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
         );
       })}
       {nCorregidas > 0 && <p className={l.estado}>{t.corregidas(nCorregidas)}</p>}
-      {todoRevisado && <p className={l.estado} role="status">{t.todoRevisado}</p>}
-      <p className={l.nota}>{t.evaluacionPronto}</p>
+      {todoRevisado ? (
+        <section className={`${l.tarjeta} ${l.calificacion}`} aria-label={t.calificar}>
+          <p className={l.estado} role="status">{t.todoRevisado}</p>
+          {envio === "ok" ? (
+            <>
+              <p className={l.tituloFila}>{t.enviada}</p>
+              {indicador && indicador.total > 0 && <p className={l.indicador}>{t.indicador(indicador.fieles, indicador.total, indicador.porcentaje)}</p>}
+            </>
+          ) : (
+            <>
+              <h3 className={l.titulo}>{t.calificar}</h3>
+              <div className={l.rapidas}>
+                {(["bien", "en_parte", "no"] as const).map((v) =>
+                  <Boton key={v} className={veredicto === v ? l.avanzar : ""} aria-pressed={veredicto === v} onClick={() => setVeredicto(v)}>{t.veredictos[v]}</Boton>)}
+              </div>
+              <label className={l.editor}>{t.falto}
+                <textarea className={l.campoTexto} maxLength={500} value={falto} placeholder={t.faltoEjemplo} onChange={(ev) => setFalto(ev.target.value)} />
+              </label>
+              {envio === "error" && <p className={`${l.estado} ${l.error}`} role="alert">{t.errorEnviar}</p>}
+              <Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!veredicto || envio === "enviando"} onClick={enviar}>
+                {envio === "enviando" ? t.enviando : t.enviar}
+              </Boton>
+            </>
+          )}
+        </section>
+      ) : <p className={l.nota}>{t.evaluacionPronto}</p>}
       <Boton className={s.ancho} onClick={reiniciar}>{t.otra}</Boton>
       <Link className={`${s.boton} ${s.texto} ${s.ancho}`} href="/laboratorio">{t.volver}</Link>
     </div>

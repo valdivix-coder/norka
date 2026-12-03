@@ -79,3 +79,8 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .etiquetaOk { color: var(--acento); border-color: var(--acento); }
 .datos { text-align: left; }
 .tarjeta { text-align: left; }
+
+.casilla { display: flex !important; align-items: center; gap: var(--e-2); min-height: var(--toque-minimo); color: var(--tinta) !important; font-size: var(--t-16) !important; }
+.casilla input { width: var(--e-5); height: var(--e-5); accent-color: var(--acento); }
+.calificacion { border-color: var(--acento); }
+.indicador { margin: 0; padding: var(--e-3) var(--e-4); border-radius: var(--radio-control); background: var(--superficie-alta); color: var(--acento); }

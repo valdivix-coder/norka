@@ -13,4 +13,6 @@
 
 | 0007_interpretacion.sql | 20261126145358 | 26-nov-2026 | apply_migration con autorización expresa; pruebas aisladas y en transacción con rollback; RLS y funciones verificadas |
 
+| 0009_laboratorio_evaluaciones.sql | 20261203200738 | 3-dic-2026 | apply_migration con autorización expresa de Simón («te autorizo a implementar los cambios en Supabase», 17:06); probada antes en transacción con rollback (inserción, RLS activa, anon sin permiso) |
+
 La versión 20261121030000 de 0001 es una hora asignada al registrar (queda antes de 0002). Las migraciones nuevas se aplican con apply_migration y se guardan aquí con su versión.
