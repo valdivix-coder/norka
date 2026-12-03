@@ -12,18 +12,19 @@ export function EntradaLaboratorio({familias}:{familias:readonly {id:string;nomb
   const total=t.pasos.length;
   if(paso<total){
     const p=t.pasos[paso];
-    return <section className={l.tarjeta} aria-label={t.verTutorial}>
+    return <section className={`${l.tarjeta} ${l.tarjetaPasos}`} aria-label={t.verTutorial}>
       <div className={l.puntos} aria-hidden="true">{t.pasos.map((_,i)=><span key={i} className={l.puntoPaso} data-activo={i<=paso}/>)}</div>
       <p className={l.paso}>{t.pasoDe(paso+1,total)}</p>
-      <div className={l.bloque}>
+      <div className={l.contenidoPaso}>
         <h2 className={l.titulo}>{p.titulo}</h2>
         <p className={l.bajada}>{p.texto}</p>
+        {paso===0&&<p className={l.nota}>{t.ejemplo}</p>}
+        {paso===0&&<p className={l.nota}>{t.nombresAjenos}</p>}
       </div>
-      {paso===0&&<p className={l.nota}>{t.ejemplo}</p>}
-      {paso===0&&<p className={l.nota}>{t.nombresAjenos}</p>}
-      <div className={l.acciones}>
-        <Boton principal className={s.ancho} onClick={()=>setPaso(paso+1)}>{paso===total-1?t.empezar:t.siguiente}</Boton>
-        {paso<total-1&&<Boton texto className={s.ancho} onClick={()=>setPaso(total)}>{t.saltar}</Boton>}
+      <div className={l.accionesAbajo}>
+        <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={()=>setPaso(paso+1)}>{paso===total-1?t.empezar:t.siguiente}</Boton>
+        <Boton texto className={`${s.ancho} ${paso===total-1?l.oculto:""}`} onClick={()=>setPaso(total)}
+          disabled={paso===total-1} tabIndex={paso===total-1?-1:0} aria-hidden={paso===total-1}>{t.saltar}</Boton>
       </div>
     </section>;
   }

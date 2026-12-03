@@ -52,3 +52,12 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .error { color: var(--error); }
 .nota { margin: 0; color: var(--tinta-suave); font-size: var(--t-13); }
 .cerrada { opacity: var(--deshabilitado); }
+
+/* Botón de avanzar en lima (--acento) con tinta oscura; la guía gráfica nueva puede reemplazar estos dos tokens. */
+.avanzar.avanzar { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
+/* Tarjeta del tutorial: alto fijo y acciones abajo, para que los botones no salten entre pasos. */
+.tarjetaPasos { min-height: calc(var(--alto-campo) * 9); grid-template-rows: auto auto 1fr auto; }
+.contenidoPaso { display: grid; gap: var(--e-3); align-content: start; }
+.accionesAbajo { display: grid; gap: var(--e-3); align-self: end; }
+.accionesAbajo > * { width: 100%; }
+.oculto { visibility: hidden; }

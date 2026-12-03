@@ -46,7 +46,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
         <span>{t.contador(texto.length, LARGO_MAXIMO_LABORATORIO)}</span>
       </div>
       {error && <p className={`${l.estado} ${l.error}`} role="alert">{t.errores[error]}</p>}
-      <Boton principal className={s.ancho} onClick={interpretar} disabled={ocupada || !texto.trim()}>
+      <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={interpretar} disabled={ocupada || !texto.trim()}>
         {ocupada ? t.interpretando : t.interpretar}
       </Boton>
       <p className={l.nota}>{t.nombresAjenos}</p>
@@ -78,7 +78,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
             </dl>
             {e === "abierta" ? (
               <div className={l.acciones}>
-                <Boton principal className={s.ancho} onClick={() => marcar(f.id, "confirmada")}>{t.confirmar}</Boton>
+                <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={() => marcar(f.id, "confirmada")}>{t.confirmar}</Boton>
                 <Boton texto className={s.ancho} onClick={() => marcar(f.id, "descartada")}>{t.descartar}</Boton>
               </div>
             ) : (
