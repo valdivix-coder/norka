@@ -7,6 +7,8 @@ import s from "@/components/interfaz/interfaz.module.css";
 export type FilaResultadoCaptura={
   id:string;titulo:string;tipo:"tarea"|"responsabilidad"|"propuesta";
   porRevisar:boolean;detalle?:string;
+  // L2-R1: a quién va la tarea. undefined = no aplica (captura manual sin interpretar); null = sin persona.
+  persona?:string|null;
 };
 export function ResultadoCaptura({filas,ocupada,editar,deshacer,cerrar,error}:{
   filas:readonly FilaResultadoCaptura[];ocupada:boolean;editar:(id:string)=>void;
@@ -25,6 +27,7 @@ export function ResultadoCaptura({filas,ocupada,editar,deshacer,cerrar,error}:{
           {filas.length>1&&<span className={s.suave}>{textos.tipoResultado[fila.tipo]}</span>}
           {fila.porRevisar&&<span className={s.suave}>{textos.porRevisar}</span>}
           <p>{fila.titulo}</p>
+          {fila.persona!==undefined&&<p className={s.suave}>{textos.paraPersona(fila.persona)}</p>}
           {fila.detalle&&<p className={s.suave}>{fila.detalle}</p>}
         </div>
         <Boton disabled={ocupada} onClick={()=>editar(fila.id)} aria-label={filas.length>1?textos.editarResultado(fila.titulo):textos.editar}>{textos.editar}</Boton>

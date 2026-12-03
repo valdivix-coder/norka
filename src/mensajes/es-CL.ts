@@ -483,6 +483,7 @@ export const captura = {
   deshecha: "Captura deshecha",
   errorEdicion: "No se pudo aplicar el cambio. Revisa la conexión o vuelve a cargar.",
   porRevisar: "Por revisar",
+  paraPersona: (nombre:string|null) => nombre?"Para "+nombre:"Sin persona asignada",
   guardada: "Tu captura quedó guardada. Por revisar.",
   enCola: "Guardada en este teléfono. Se enviará cuando sea posible.",
   borradoresTitulo: "Borradores de este teléfono",
