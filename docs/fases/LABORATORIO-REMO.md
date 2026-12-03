@@ -1,4 +1,4 @@
-# Laboratorio de Remo · prueba real en familia con órdenes inventadas (propuesta)
+# Laboratorio de Remo · prueba real en familia con órdenes inventadas
 
 3-dic-2026 · Para decisión de la propietaria. Solo documento. Amplía [RUTA-PRUEBA-REAL](RUTA-PRUEBA-REAL.md), §2 ter.
 
@@ -50,3 +50,18 @@ Ya está hecho: «Para…» en el resultado de la captura (L2-R1).
 2. **Privacidad:** seudonimización (recomendada), una familia de prueba con nombres inventados, o enviar los nombres reales.
 3. **Confirmación en el laboratorio:** simulada (recomendada) o crear tareas reales.
 4. **Correo exacto de Belén**, para darle acceso como invitada. El ejecutor no lo adivina.
+
+## 6. Decisiones de la propietaria (3-dic-2026, 10:52)
+
+Texto literal: «Sí, apruebo las recomendaciones en las 3 preguntas». Queda aprobado:
+1. **La ruta L-1 a L-6.**
+2. **Seudonimización:** los nombres se cambian por claves en el servidor.
+3. **Confirmación simulada** en el laboratorio.
+4. **Segunda evaluadora:** Belén. Su correo se usa solo en la variable de entorno del servidor `LABORATORIO_INVITADOS`; no se guarda en el repositorio.
+
+También pidió que al entrar se pueda elegir la familia desde la que se trabaja y que los nombres de esa familia se cambien por claves según lo decidido.
+
+## 7. Avance
+
+- **L-1 (3-dic):** `src/core/usecases/seudonimizar.ts`, `src/core/usecases/laboratorio-remo.ts` y `src/data/laboratorio-gemini.ts` (prompt 7.5, solo en el servidor). Seis pruebas en `tests/arnes/laboratorio-remo.test.ts`, entre ellas que la solicitud HTTP a Gemini no contiene ningún nombre del catálogo, que los nombres se restauran en la respuesta y que una cuenta no invitada no llega al intérprete. Arnés 311/311. Hallazgo: las instrucciones fijas del prompt traen ejemplos con nombres inventados (por ejemplo, «Iván»). Por eso las claves se eligen de una reserva que no aparece en el prompt. **Límite:** solo se protegen los nombres del catálogo; otro nombre real escrito en la frase no se detecta, y el tutorial pedirá no usarlos. **Vuelta atrás:** revertir el commit de L-1.
+
