@@ -501,9 +501,11 @@ export const laboratorio = {
   todoRevisado: "Revisaste todo. Esto fue una prueba: no se creó ninguna tarea real.",
   otra: "Probar otra orden",
   protegidos: (n:number) => n===0?"Ningún nombre del catálogo iba en tu frase.":n===1?"1 nombre se cambió por una clave antes de llegar a la IA.":n+" nombres se cambiaron por claves antes de llegar a la IA.",
+  modeloUsado: (m:string) => "Respondió el modelo "+m+".",
   evaluacionPronto: "La evaluación con un toque llega en el próximo paso.",
   errores: {
     sin_clave: "El laboratorio aún no tiene la clave de la IA. Avisa a quien administra Remo.",
+    saturado: "Google está con mucha demanda y no respondió, ni después de reintentar con otros modelos. Prueba de nuevo en unos minutos.",
     no_entendido: "Remo no pudo armar una respuesta con esa frase. Prueba con otras palabras.",
     texto: "Escribe una frase de hasta 600 caracteres.",
     sesion: "Tu sesión cambió. Vuelve a entrar con tu cuenta.",

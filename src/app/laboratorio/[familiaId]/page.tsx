@@ -7,6 +7,9 @@ import { laboratorio as t, mensajes } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import l from "@/components/laboratorio/laboratorio.module.css";
 
+// Las acciones de esta página pueden reintentar con otros modelos de Gemini: se les da hasta 60 s.
+export const maxDuration = 60;
+
 export const metadata = { title: `${t.titulo} · ${mensajes.marca}`, robots: { index: false, follow: false } };
 
 // Comprueba invitación y pertenencia a la familia. Lo que se confirma aquí es simulado: no crea tareas reales.

@@ -17,6 +17,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const [filas, setFilas] = useState<readonly FilaLaboratorio[] | null>(null);
   const [estados, setEstados] = useState<Record<string, Estado>>({});
   const [protegidos, setProtegidos] = useState(0);
+  const [modelo, setModelo] = useState<string | null>(null);
   const [error, setError] = useState<Motivo | null>(null);
   const [ocupada, iniciar] = useTransition();
 
@@ -25,7 +26,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     iniciar(async () => {
       const r = await interpretarLaboratorioAccion(familiaId, texto);
       if (!r.ok) { setError(r.motivo); return; }
-      setFilas(r.filas); setProtegidos(r.protegidos);
+      setFilas(r.filas); setProtegidos(r.protegidos); setModelo(r.modelo);
       setEstados(Object.fromEntries(r.filas.map((f) => [f.id, "abierta" as Estado])));
     });
   };
@@ -58,6 +59,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       <div className={l.bloque}>
         <h2 className={l.titulo}>{t.entendio(filas.length)}</h2>
         <p className={l.bajada}>{t.protegidos(protegidos)}</p>
+        {modelo && <p className={l.nota}>{t.modeloUsado(modelo)}</p>}
       </div>
       {filas.map((f) => {
         const e = estados[f.id];

@@ -3,14 +3,14 @@
 import { esUuid } from "@/core/usecases/personas-reales";
 import { interpretarEnLaboratorio, type FamiliaLaboratorio } from "@/core/usecases/laboratorio-remo";
 import { fechaHoyChile, filasDeLaboratorio, validarTextoLaboratorio } from "@/core/usecases/laboratorio-filas";
-import { crearClienteLaboratorio } from "@/data/laboratorio-gemini";
+import { crearClienteLaboratorio, esFalloTransitorio } from "@/data/laboratorio-gemini";
 import { accesoLaboratorio } from "@/lib/familia/laboratorio";
 import { almacenFamilias } from "@/lib/familia/cuenta";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
 
 export type RespuestaLaboratorio =
-  | { ok: true; filas: NonNullable<ReturnType<typeof filasDeLaboratorio>>; protegidos: number }
-  | { ok: false; motivo: "sin_clave" | "no_entendido" | "texto" | "sesion" | "fallo" };
+  | { ok: true; filas: NonNullable<ReturnType<typeof filasDeLaboratorio>>; protegidos: number; modelo: string | null }
+  | { ok: false; motivo: "sin_clave" | "saturado" | "no_entendido" | "texto" | "sesion" | "fallo" };
 
 export async function interpretarLaboratorioAccion(familiaId: string, texto: unknown): Promise<RespuestaLaboratorio> {
   try {
@@ -32,14 +32,16 @@ export async function interpretarLaboratorioAccion(familiaId: string, texto: unk
     let crearCliente;
     try { crearCliente = crearClienteLaboratorio(); }
     catch (e) { if (e instanceof Error && e.message === "LABORATORIO_SIN_CLAVE") return { ok: false, motivo: "sin_clave" }; throw e; }
+    let cliente: { modeloUsado(): string | null } | undefined;
     const { resultado, nombresProtegidos } = await interpretarEnLaboratorio({
-      texto: limpio, familia, correo: acceso.correo, invitados: process.env.LABORATORIO_INVITADOS, crearCliente,
+      texto: limpio, familia, correo: acceso.correo, invitados: process.env.LABORATORIO_INVITADOS,
+      crearCliente: (corpus) => { const c = crearCliente(corpus); cliente = c; return c; },
     });
     const filas = filasDeLaboratorio(resultado);
-    return filas ? { ok: true, filas, protegidos: nombresProtegidos } : { ok: false, motivo: "no_entendido" };
+    return filas ? { ok: true, filas, protegidos: nombresProtegidos, modelo: cliente?.modeloUsado() ?? null } : { ok: false, motivo: "no_entendido" };
   } catch (e) {
     // Solo una categoría técnica: nunca la frase, los nombres ni la respuesta.
     console.warn("laboratorio_interpretar", e instanceof Error ? e.message.slice(0, 60) : "desconocido");
-    return { ok: false, motivo: "fallo" };
+    return { ok: false, motivo: esFalloTransitorio(e) ? "saturado" : "fallo" };
   }
 }
