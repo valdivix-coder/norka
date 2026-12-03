@@ -457,6 +457,30 @@ export const familia = {
   cuenta: { miFamilia: "Mi familia", crearFamilia: "Crear mi familia" },
 } as const;
 
+export const laboratorio = {
+  titulo: "Laboratorio de Remo",
+  invitacion: "Prueba con órdenes inventadas y ayuda a que Remo entienda mejor.",
+  entrar: "Entrar al laboratorio",
+  pasos: [
+    { titulo: "Dicta o escribe con tus palabras", texto: "Inventa una orden parecida a las de todos los días. Puede traer varias cosas a la vez." },
+    { titulo: "Revisa lo que entendió Remo", texto: "Mira cada tarea: a quién va, quién la hace, la fecha y el monto. Corrige lo que no esté bien." },
+    { titulo: "Califica con un toque", texto: "Di si entendió bien y marca si faltó algo. Con eso el equipo mejora a Remo y el nivel avanza." },
+  ],
+  ejemplo: "«El jueves hay que pagar 30 lucas del furgón, que lo haga Odette, y comprar la colación del viernes»",
+  pasoDe: (n:number,total:number) => "Paso "+n+" de "+total,
+  siguiente: "Siguiente",
+  saltar: "Saltar",
+  empezar: "Empezar",
+  verTutorial: "Ver cómo funciona",
+  elegirFamilia: "¿Desde qué familia pruebas?",
+  explicaFamilia: "Remo usará los nombres y ámbitos de esa familia. Antes de llegar a la IA, cada nombre se cambia por una clave.",
+  simulado: "Lo que confirmes aquí no crea tareas reales. Solo se guarda tu evaluación.",
+  nombresAjenos: "No escribas nombres reales de personas que no estén en la familia.",
+  sinFamilias: "Para probar necesitas ser parte de una familia.",
+  capturaPronto: "La captura del laboratorio llega en el próximo paso.",
+  volver: "Volver",
+} as const;
+
 export const captura = {
   vozEscuchando:"Escuchando…", vozCancelar:"Desliza hacia un lado para cancelar.", vozError:"Revisa el texto y guárdalo. El reconocimiento depende de tu navegador.",
   resultado: "Resultado de captura",

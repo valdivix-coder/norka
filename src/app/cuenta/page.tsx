@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { entrada as m, familia as mf, mensajes } from "@/mensajes/es-CL";
+import { entrada as m, familia as mf, laboratorio as ml, mensajes } from "@/mensajes/es-CL";
+import { esInvitado } from "@/core/usecases/laboratorio-remo";
 import { validarSesion } from "@/core/usecases/sesion";
 import { hashToken } from "@/lib/entrada/pkce";
 import { almacenes, reloj } from "@/lib/entrada/servidor";
@@ -51,6 +52,11 @@ export default async function Cuenta({ searchParams }: Props) {
         >
           {primera ? mf.cuenta.miFamilia : mf.cuenta.crearFamilia}
         </Link>
+        {esInvitado(cuenta.correo, process.env.LABORATORIO_INVITADOS) && (
+          <Link className={`${s.boton} ${s.ancho}`} href="/laboratorio">
+            {ml.entrar}
+          </Link>
+        )}
         <form action="/api/salir" method="post">
           <button className={`${s.boton} ${s.ancho}`} type="submit">
             {m.cuenta.salir}

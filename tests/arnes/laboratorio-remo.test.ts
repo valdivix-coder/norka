@@ -64,3 +64,21 @@ describe("L-1 seudonimización",()=>{
   expect(todo).toMatch(/dentista/);
  });
 });
+
+import {entradaLaboratorio} from "../../src/core/usecases/laboratorio-remo";
+import {laboratorio as textos} from "../../src/mensajes/es-CL";
+describe("L-2 entrada al laboratorio",()=>{
+ const familias=[{familia_id:"f1",nombre:"Familia uno",integrante_id:"i1"},{familia_id:"f2",nombre:"Familia dos",integrante_id:"i2"}];
+ it("una cuenta invitada ve todas sus familias para elegir",()=>{
+  expect(entradaLaboratorio("Invitada@example.com",invitados,familias)).toEqual({familias:[{id:"f1",nombre:"Familia uno"},{id:"f2",nombre:"Familia dos"}]});
+ });
+ it("una cuenta no invitada no ve nada",()=>{
+  expect(entradaLaboratorio("otra@example.com",invitados,familias)).toBeNull();
+  expect(entradaLaboratorio(null,invitados,familias)).toBeNull();
+ });
+ it("el tutorial tiene 3 pasos y avisa de la confirmación simulada y de los nombres",()=>{
+  expect(textos.pasos).toHaveLength(3);
+  expect(textos.simulado).toMatch(/no crea tareas reales/);
+  expect(textos.explicaFamilia).toMatch(/clave/);
+ });
+});

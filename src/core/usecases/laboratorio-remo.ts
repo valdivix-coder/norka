@@ -26,3 +26,9 @@ export async function interpretarEnLaboratorio({texto,familia,correo,invitados,c
  const respuesta=await crearCliente(corpus).evaluar(1);
  return {resultado:restaurar(respuesta,s),nombresProtegidos:s.pares.length};
 }
+
+// L-2: qué ve una cuenta al entrar al laboratorio. null = no invitada (la ruta responde como si no existiera).
+export function entradaLaboratorio(correo:string|null|undefined,invitados:string|null|undefined,familias:readonly {familia_id:string;nombre:string}[]){
+ if(!esInvitado(correo,invitados))return null;
+ return {familias:familias.map(({familia_id,nombre})=>({id:familia_id,nombre}))};
+}
