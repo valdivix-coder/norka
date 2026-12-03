@@ -17,6 +17,20 @@
 | 3 | **Prueba en el iPhone** de la propietaria con unas 20 frases inventadas (no datos reales de la familia), cronometrando texto y voz (§12) | Primera señal de uso real |
 | 4 | **Ajustes por lo observado** y decisión: seguir a D3 y E5 para validar, o corregir antes | Lista corta de problemas reales, no hipotéticos |
 
+## 2 bis. Método para mejorar el intérprete después de la prueba (propuesto)
+
+Recoge la revisión externa de GPT del 3-dic, con la que el ejecutor está de acuerdo:
+- **Un problema y un cambio por ciclo.** Antes de cambiar nada, separar dónde nació el error: en la respuesta de la IA (se trabaja el prompt) o en una transformación posterior (se trabaja esa transformación). Nunca las dos a la vez.
+- **Comparación corta:** versión de referencia frente a una sola candidata, con las mismas ~20 frases nuevas. Sirve para decidir si vale la pena seguir, no para aprobar producción.
+- **Tres números:**
+  1. capturas fieles completas (acciones, personas, fechas, montos y condiciones);
+  2. errores graves que quedaron listos para confirmar;
+  3. capturas que pidieron corrección o aclaración.
+
+  Si una candidata mejora la fidelidad pero agrega un error grave, no se adopta. Si empata, se conserva la versión más simple.
+- **Auditoría independiente solo para decisiones grandes:** abrir D3, iniciar E5 o cambiar los criterios de lanzamiento. No para cada documento.
+- **Las frases de prueba salen del uso real del prototipo** (paso 3), no de corpus ya usados. Primera hipótesis candidata: distinguir destinatario y responsable de la persona que solo se menciona («funda para el tablet de Amaro» frente a «regalo para la madrina de Amaro»).
+
 ## 3. Reglas que se mantienen
 
 - Gemini solo desde el servidor, con el plan gratuito y presupuesto cero. La clave queda solo como secreto, nunca en el navegador ni en los registros.
