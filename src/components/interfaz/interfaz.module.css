@@ -156,7 +156,11 @@
   height: var(--cabecera-alta);
   pointer-events: auto;
 }
+@media (max-width: 340px) {
+  .filaCabecera { padding-inline: var(--e-3); gap: var(--e-1); }
+}
 .marcaBoton {
+  container-type: inline-size;
   margin-right: auto;
   align-self: flex-start;
   min-height: var(--toque-minimo);
@@ -171,12 +175,30 @@
   min-width: 0;
 }
 .logoCabecera {
-  width: max(var(--logo-ancho), var(--logo-minimo));
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
   position: absolute;
+  inset-inline: 0;
   top: var(--e-3);
   opacity: calc(1 - var(--recogida, 0));
   transform: translateY(calc(var(--recogida, 0) * -1 * var(--e-1)));
+}
+.horizonteCabecera {
+  flex: 0 0 var(--isotipo-cabecera);
+  min-inline-size: 0;
+}
+.palabraCabecera {
+  inline-size: max(var(--logo-ancho), var(--logo-minimo));
+  min-inline-size: 0;
+}
+/* A 320 px se usa la pieza reducida oficial, sin reducir la palabra ni los controles. */
+@container (width < 156px) {
+  .logoCabecera { gap: calc(var(--e-1) * 1.5); }
+  .horizonteCabecera { flex-basis: var(--t-16); }
+}
+@container (width < 144px) {
+  .horizonteCabecera { display: none; }
 }
 .marcaRecogida {
   display: flex;

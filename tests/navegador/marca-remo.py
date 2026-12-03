@@ -12,11 +12,34 @@ OUT = Path(os.environ["NORKA_QA_OUT"])
 async def main():
     async with async_playwright() as p:
         browser = await p.chromium.launch()
-        ctx = await browser.new_context(viewport={"width": 360, "height": 800}, is_mobile=True,
+        ctx = await browser.new_context(viewport={"width": 360, "height": 640}, is_mobile=True,
                                         reduced_motion="reduce", has_touch=True, ignore_https_errors=True)
         page = await ctx.new_page()
         errores = []
         page.on("pageerror", lambda e: errores.append(str(e)))
+        await page.goto(URL + "/")
+        await expect(page.get_by_role("heading", name="Te damos la bienvenida")).to_be_visible()
+        await expect(page.get_by_text("avanzamos.", exact=True)).to_be_visible()
+        acceso = page.get_by_role("link", name="Entrar con mi cuenta", exact=True)
+        await expect(acceso).to_be_in_viewport(ratio=1)
+        assert (await acceso.bounding_box())["height"] >= 52
+        assert await page.evaluate("document.documentElement.scrollWidth") <= 360
+        await expect(page.get_by_role("link", name="Ir al laboratorio")).to_have_count(0)
+        await page.screenshot(path=str(OUT / "remo-bienvenida.png"))
+        axe = os.environ.get("NORKA_AXE")
+        async def sin_contraste_fallido():
+            if axe:
+                await page.add_script_tag(path=axe)
+                assert await page.evaluate("async () => (await axe.run({runOnly:['color-contrast']})).violations.map(v=>v.id)") == []
+        await sin_contraste_fallido()
+        await page.evaluate("document.documentElement.dataset.tema='claro'")
+        await sin_contraste_fallido()
+        await page.screenshot(path=str(OUT / "remo-bienvenida-claro.png"))
+        await acceso.click()
+        await expect(page).to_have_url(URL + "/entrar")
+        await expect(page.get_by_role("heading", name="Entrar a remo", exact=True)).to_be_visible()
+        await expect(page.get_by_role("button", name="Continuar con Google")).to_be_in_viewport(ratio=1)
+        await sin_contraste_fallido()
         invitacion = "/invitacion/" + "z" * 43
         await page.goto(URL + "/entrar?siguiente=" + invitacion)
         await expect(page.get_by_role("img", name="remo", exact=True)).to_be_visible()

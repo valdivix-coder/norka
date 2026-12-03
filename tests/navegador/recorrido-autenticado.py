@@ -42,6 +42,22 @@ async def main():
             await page.screenshot(path=str(OUT/(ruta+".png")),full_page=True)
 
         await pantalla("Hoy","hoy")
+        for ancho in (360, 320):
+            await page.set_viewport_size({"width": ancho, "height": 800})
+            marca = page.locator('[data-marca-cabecera="extendida"]')
+            pieza = "isotipo" if ancho == 360 else "isotipo-reducido"
+            bote = marca.locator(f'[data-dibujo="{pieza}"] svg:visible')
+            palabra = marca.locator('[data-dibujo="logotipo"] svg:visible')
+            buscar = page.get_by_role("link", name="Buscar", exact=True)
+            await expect(bote).to_be_visible()
+            await expect(palabra).to_be_visible()
+            a, b, c = [await x.bounding_box() for x in (bote, palabra, buscar)]
+            assert a["x"] + a["width"] <= b["x"], (ancho, a, b)
+            assert b["width"] >= 120 and b["x"] + b["width"] <= c["x"], (ancho, b, c)
+            assert abs(a["y"] + a["height"] / 2 - b["y"] - b["height"] / 2) < 1
+            assert c["width"] >= 44 and c["height"] >= 44, (ancho, c)
+        await page.set_viewport_size({"width": 360, "height": 800})
+        resultados["controles"].append("Cabecera: Horizonte y remo alineados a 320 y 360 px, sin perder área táctil")
         await nav.get_by_role("button",name="Capturar",exact=True).click()
         await expect(page.get_by_role("dialog")).to_be_visible()
         await page.keyboard.press("Escape")

@@ -236,8 +236,10 @@ export const interfaz = {
   capturaAyuda: "Escribe lo que quieres recordar.",
   capturaLimite:
     "Estás en la muestra visual. Para guardar tareas y probar el dictado, entra con tu cuenta.",
-  entradaRealPie: "Tu espacio familiar",
-  entradaRealAyuda: "Entra con tu cuenta para capturar tareas en tu familia. La muestra visual usa datos de ejemplo.",
+  bienvenida: "Te damos la bienvenida",
+  bienvenidaFrase: "Con varios remos,",
+  bienvenidaCierre: "avanzamos.",
+  bienvenidaAyuda: "Organiza el día a día en familia.",
   capturaCampo: "Escribe una tarea",
   enviara: "Enviar",
   nombre: "Nombre o apodo",
@@ -377,7 +379,8 @@ export const entrada = {
   titulo: "Entrar a remo",
   fraseAncla: "Con un remo, el bote da vueltas.",
   fraseAnclaCierre: "Con varios, avanza.",
-  bajada: "Usa tu cuenta de siempre. No guardamos tu contraseña.",
+  bajada: "No guardamos tu contraseña.",
+  pistaLaboratorio: "¿Te invitaron al laboratorio? Usa el correo de tu invitación.",
   continuarCon: (proveedor: string) => `Continuar con ${proveedor}`,
   ningunProveedor: "La entrada todavía no está disponible.",
   errores: {
@@ -463,6 +466,18 @@ export const laboratorio = {
   titulo: "Laboratorio de Remo",
   invitacion: "Prueba con órdenes inventadas y ayuda a que Remo entienda mejor.",
   entrar: "Entrar al laboratorio",
+  tarjetaInvitacion: {
+    etiqueta: "Invitación al laboratorio",
+    titulo: "Pon a prueba a Remo",
+    bajada: "¿Qué entiende Remo cuando le hablas como en casa?",
+    pasos: [
+      "Inventa una orden de todos los días.",
+      "Revisa y corrige lo que entendió.",
+      "Dinos qué acertó y qué le faltó.",
+    ],
+    nota: "Es una simulación: no crea tareas reales.",
+    accion: "Ir al laboratorio",
+  },
   pasos: [
     { titulo: "Dicta o escribe con tus palabras", texto: "Inventa una orden parecida a las de todos los días. Puede traer varias cosas a la vez." },
     { titulo: "Revisa lo que entendió Remo", texto: "Mira cada tarea: a quién va, quién la hace, el ámbito y la fecha. Descarta lo que no esté bien." },

@@ -153,8 +153,9 @@ export function Marco({
                 })
               }
             >
-              <span className={s.logoCabecera} aria-hidden="true">
-                {logotipo}
+              <span className={s.logoCabecera} aria-hidden="true" data-marca-cabecera="extendida">
+                <span className={s.horizonteCabecera}>{isotipo}</span>
+                <span className={s.palabraCabecera}>{logotipo}</span>
               </span>
               <span className={s.marcaRecogida} aria-hidden="true">
                 <span className={s.isotipo}>{isotipo}</span>

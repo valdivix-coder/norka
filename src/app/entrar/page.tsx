@@ -2,6 +2,7 @@ import Image from "next/image";
 import { entrada as m } from "@/mensajes/es-CL";
 import { Marca } from "@/components/marca/Marca";
 import s from "@/components/interfaz/interfaz.module.css";
+import bienvenida from "@/components/interfaz/bienvenida.module.css";
 import { proveedoresConfigurados } from "@/lib/entrada/proveedores";
 import { rutaSiguiente } from "@/lib/entrada/cookies";
 
@@ -19,15 +20,15 @@ export default async function Entrar({ searchParams }: Props) {
   // Solo Google tiene su recurso oficial en el proyecto; Apple y Facebook se suman con el suyo.
   const google = proveedoresConfigurados().includes("google");
   return (
-    <main className={`${s.entrada} ${s.entradaAcceso}`}>
+    <main className={`${s.entrada} ${s.entradaAcceso} ${bienvenida.login}`}>
       <div className={s.entradaSuperior}>
-        <div className={s.entradaMarca}>
+        <h1 className={bienvenida.saludo}>{m.titulo}</h1>
+        <div className={`${s.entradaMarca} ${bienvenida.firma}`}>
           <Marca pieza="firma-vertical" fondo="noche" />
         </div>
-        <h1 className={s.soloLector}>{m.titulo}</h1>
         <p className={s.entradaFrase}>{m.fraseAncla}<br /><span>{m.fraseAnclaCierre}</span></p>
       </div>
-      <div className={s.entradaInferior}>
+      <div className={`${s.entradaInferior} ${bienvenida.acciones}`}>
         {mensajeError && <p role="alert">{mensajeError}</p>}
         {google ? (
           <form action="/api/entrar/google" method="get">
@@ -40,6 +41,7 @@ export default async function Entrar({ searchParams }: Props) {
         ) : (
           <p className={s.suave}>{m.ningunProveedor}</p>
         )}
+        {google && <p className={bienvenida.pista}>{m.pistaLaboratorio}</p>}
         <p className={s.entradaLegal}>{m.bajada}</p>
       </div>
       <div className={s.entradaAgua} aria-hidden="true" />

@@ -268,3 +268,7 @@ Se reproduce a partir de las capturas el salto de un despliegue temporal a produ
 ## Remo 4.0 · instalación y comprobante de evaluación
 
 [Enlace estable de instalación y evidencia](../marca/APLICACION-REMO-4.md#instalación-en-pantalla-de-inicio-y-cierre-del-laboratorio). El cambio de nombre afecta la etiqueta instalada, no los datos, el inicio de sesión, las reglas del laboratorio ni la puerta de fase 2.
+
+## Remo 4.0 · bienvenida, cabecera e invitación
+
+[Diseño y excepciones acotadas](../marca/APLICACION-REMO-4.md#bienvenida-y-acceso-al-piloto). Solo cambia la presentación y el acceso visible tras iniciar sesión. El acceso real al laboratorio sigue restringido a invitados; no cambia la puerta de fase.

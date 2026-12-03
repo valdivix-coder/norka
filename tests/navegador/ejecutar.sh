@@ -31,5 +31,6 @@ curl -fsS "$NORKA_URL/" >/dev/null
 "$PYTHON" tests/navegador/catalogo.py
 NORKA_URL=http://localhost:3191 "$PYTHON" tests/navegador/marca-remo.py
 "$PYTHON" tests/navegador/instalacion-remo.py
+"$PYTHON" tests/navegador/invitacion-laboratorio.py
 
 "$PYTHON" tests/navegador/captura.py

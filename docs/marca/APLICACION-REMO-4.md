@@ -33,3 +33,9 @@ La captura offline sí volvió a sincronizar y la primera recarga mostró el res
 - En el laboratorio, el comprobante de evaluación queda arriba con una acción para otra prueba; se distinguen los estados y el formato de fechas/montos es de Chile. No se cambia lo que se guarda ni se crean tareas reales. La métrica histórica conserva el denominador.
 - Belén coincide con una cuenta autorizada del laboratorio. El acceso a la vista protegida por Vercel es independiente; no se cambia su protección.
 - Verificación: arnés, metadatos e iconos de instalación en Chromium emulado, recorrido de envío con datos ficticios. Falta comprobar el inicio desde el icono físico en iPhone/Android y la primera entrada de Belén. No se fusiona `main`.
+
+## Bienvenida y acceso al piloto
+
+La portada abre con «Te damos la bienvenida», firma oficial y la adaptación corta «Con varios remos, avanzamos». El acceso con Google mantiene la frase ancla completa, el fondo noche y el tratamiento del proveedor (§7.24, §9.7, §10.8); se compacta el espacio vertical y se indica qué cuenta usar si existe una invitación. Se mantienen navegación, retorno OAuth, instalación y acceso a la muestra.
+
+A petición del propietario, la cabecera extendida añade Horizonte a la izquierda de la palabra «remo». Es una excepción acotada a la composición de §7.16: usa las piezas originales, recurso reducido en espacios estrechos, y no cambia la cabecera recogida. En la cuenta de una persona invitada, el laboratorio tiene una tarjeta con ilustración geométrica y un botón lima prioritario. Es una excepción de color solicitada para este acceso de piloto, no una regla general para la app. No se modifica la lista de acceso, la protección Vercel, la simulación ni los datos. La familia y la salida siguen disponibles.
