@@ -1,5 +1,5 @@
 "use client";
-import { useLayoutEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useLayoutEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Link from "@/components/interfaz/Enlace";
 import { AvatarPersona, Boton, Vacio } from "@/components/interfaz/Elementos";
@@ -60,8 +60,8 @@ function BuscarReal({base, personas}: {base:string;personas:PersonaBusca[]}) {
     </div>
   </div>;
 }
-export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[] }: {
-  pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[];
+export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], calma }: {
+  pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[]; calma?:ReactNode;
 }) {
   const base="/familia/"+familiaId;
   const capturar=useCapturaReal();
@@ -90,7 +90,7 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[] }
             <Boton texto disabled={gestion.bloqueada} aria-label={textos.eliminarResultado(t.titulo)} onClick={()=>gestion.abrir(t,true)}>{textos.eliminar}</Boton>
           </div>}
         </div>)}</div>
-      </section>:<Vacio tipo="hoy" titulo={m.ayudaHoy}>
+      </section>:<Vacio tipo="hoy" titulo={m.ayudaHoy} ilustracion={calma}>
         <Boton principal onClick={()=>capturar?.()}>{m.capturarAlgo}</Boton>
       </Vacio>}
     </div> : <Vacio tipo={pantalla}

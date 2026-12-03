@@ -2,7 +2,7 @@
 
 **Actualizado:** 3 de diciembre de 2026.
 
-**Remo 4.0 · revisión visual en rama `remo-guia-4`.** Presentación, entrada, cabecera, laboratorio y catálogo adaptados al alcance visual actual. [Guía aplicada y límites](marca/APLICACION-REMO-4.md). No cambia la puerta de fase 2. Siguiente: revisión visual en teléfono.
+**Remo 4.0 · revisión visual en rama `remo-guia-4`.** Presentación, entrada, cabecera, laboratorio y catálogo adaptados al alcance visual actual. [Guía aplicada y límites](marca/APLICACION-REMO-4.md). No cambia la puerta de fase 2. Enlace para validar Google y Hoy: [entrada estable de fase 2](https://norka-git-fase-2-neuralia1.vercel.app/entrar). El enlace temporal anterior no es el de acceso.
 
 **3-dic-2026 17:30 · Laboratorio L-4.** La IA ya responde (gemini-3.5-flash-lite; los demás modelos con 503). Edición por tarea, preguntas por lo que falta, monto en pagos, «Por definir» y «Quién paga». Tabla `laboratorio_evaluaciones` aplicada con autorización; cada orden se califica y se guarda, y se muestra el porcentaje entendido a la primera. Siguiente: L-5 (centro de errores y panel) y acceso de Belén a la vista previa.
 

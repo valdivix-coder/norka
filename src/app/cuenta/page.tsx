@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { MarcaDelTema } from "@/components/interfaz/MarcaDelTema";
 import { entrada as m, familia as mf, laboratorio as ml, mensajes } from "@/mensajes/es-CL";
 import { esInvitado } from "@/core/usecases/laboratorio-remo";
 import { validarSesion } from "@/core/usecases/sesion";
@@ -37,6 +38,7 @@ export default async function Cuenta({ searchParams }: Props) {
   return (
     <main className={s.entrada}>
       <div className={s.entradaSuperior}>
+        <div className={s.firmaCuenta}><MarcaDelTema pieza="logotipo" /></div>
         <h1 className={s.entradaFrase}>{m.cuenta.titulo}</h1>
         <p>{cuenta.nombre}</p>
         <p className={s.suave}>{cuenta.correo}</p>

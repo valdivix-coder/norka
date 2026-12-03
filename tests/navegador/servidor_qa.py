@@ -1,4 +1,4 @@
-"""REST de prueba local. Datos sintéticos, solo GET, sin conexión a Supabase real."""
+"""REST de prueba local. Datos sintéticos en memoria, sin conexión a Supabase real."""
 import hashlib
 import uuid
 from threading import Lock
@@ -52,7 +52,35 @@ tablas = {
 }
 
 class REST(BaseHTTPRequestHandler):
+    def responder_json(self, estado, datos):
+        cuerpo = json.dumps(datos).encode()
+        self.send_response(estado)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(cuerpo)))
+        self.end_headers()
+        self.wfile.write(cuerpo)
+
     def do_POST(self):
+        ruta = urlparse(self.path)
+        if ruta.path == "/auth/v1/token" and ruta.query == "grant_type=pkce":
+            datos = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if datos.get("auth_code") != "codigo-solo-qa" or not datos.get("code_verifier"):
+                self.send_error(400)
+                return
+            self.responder_json(200, {"user": {
+                "email": "qa@example.invalid", "email_confirmed_at": ahora.isoformat(),
+                "identities": [{"provider": "google", "identity_data": {"sub": "solo-pruebas"}}],
+            }})
+            return
+        if ruta.path == "/rest/v1/sesiones":
+            datos = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if datos.get("cuenta_id") != CUENTA:
+                self.send_error(403)
+                return
+            with lock:
+                tablas["sesiones"].append(dict(datos, revocada_en=None))
+            self.responder_json(201, [datos])
+            return
         if self.path == "/rest/v1/rpc/editar_resultado_captura":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:

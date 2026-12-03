@@ -2,7 +2,7 @@
 
 Se actualiza al cerrar cada tarea, con evidencia. Estados: pendiente · en curso · entregada (espera aprobación) · aprobada.
 
-**Remo 4.0:** actualización visual de la interfaz implementada de fase 2, en rama de revisión. [Alcance y comprobaciones](marca/APLICACION-REMO-4.md).
+**Remo 4.0:** actualización visual de la interfaz implementada de fase 2, con enlace estable de validación para Google y Hoy. [Alcance y comprobaciones](marca/APLICACION-REMO-4.md).
 
 | Fase | Contenido | Estado | Evidencia | Documento |
 | --- | --- | --- | --- | --- |

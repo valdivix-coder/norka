@@ -52,6 +52,10 @@
   outline: var(--borde-foco) solid var(--foco);
   outline-offset: var(--separacion-foco);
 }
+.app h1.titulo[tabindex="-1"]:focus-visible {
+  /* Destino de lectura tras navegar, no un control de teclado. */
+  outline: none;
+}
 .app :global(.icono),
 .entrada :global(.icono),
 .hoja :global(.icono) {
@@ -904,7 +908,17 @@
 .personaAcciones { display:grid; gap:0; width:100%; margin-top:auto; }
 .personaAcciones .boton { padding-inline:var(--e-2); min-height:var(--toque-minimo); }
 .hoyReal .vacio { padding-block:var(--e-3); gap:var(--e-3); }
-.hoyReal .vacio .ilustracion { width:var(--e-12); height:var(--e-12); }
+.calmaVacia {
+  inline-size: min(100%, 240px);
+  min-block-size: 100px;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0;
+}
+.boteCalma { inline-size: 56px; transform: translateY(14px); }
+.aguaCalma { display: block; inline-size: 100%; block-size: auto; }
+.firmaCuenta { inline-size: calc(var(--logo-minimo) + var(--e-3)); }
 
 .resultadoCaptura { margin-bottom:var(--e-4); overflow-wrap:anywhere; }
 .resultadoCaptura p { white-space:pre-wrap; }

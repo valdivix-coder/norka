@@ -1,4 +1,5 @@
 import { notFound, redirect } from "next/navigation";
+import { CalmaVacia } from "@/components/interfaz/CalmaVacia";
 import { PantallaRealVacia, FichaReal, type PantallaReal } from "@/components/familia/PantallaReal";
 import { FueraDeFamilia, RegistroAusente, type PersonaACargo } from "@/core/domain/familia";
 import { SesionInvalida } from "@/core/domain/cuenta";
@@ -40,5 +41,6 @@ export default async function Page({params,searchParams}: {
     const {id,nombre,tipo,color,cumple_dia,cumple_mes}=ficha;
     return <FichaReal familiaId={familiaId} persona={{id,nombre,tipo,color,cumple_dia,cumple_mes}}/>;
   }
-  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas}/>;
+  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas}
+    calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;
 }

@@ -15,3 +15,11 @@ Fuente: `remo-guia-grafica-4.0.pdf`, 77 páginas, SHA-256 `19023e2799a51e8457914
 - Chromium móvil emulado, 360 px: 10 recorridos de la interfaz autenticada, 7 controles, 10 comprobaciones axe sin infracciones y sin error JS; Equilibrio al 200 %. Catálogo: 28 componentes existentes y 30 combinaciones por tema, en oscuro y claro, sin desbordamiento ni infracciones axe.
 - Entrada y laboratorio con REST sintético: formulario Google, solo proveedor habilitado, retorno de invitación preservado, redirección sin sesión y las dos pantallas del laboratorio accesibles con la cuenta ficticia invitada.
 - No verificado con iPhone físico, OAuth real ni Gemini en esta rama. Una vista previa con protección o configuración limitada no reemplaza la prueba del propietario.
+
+## Revisión en iPhone: acceso y Hoy
+
+Las capturas muestran la entrada Remo en un despliegue temporal y, después de Google, el acceso antiguo y Hoy en `norka-kappa.vercel.app` (producción). El salto cruza dos orígenes: la cookie de verificación PKCE no viaja, y la pantalla antigua exige empezar de nuevo. La causa más probable es el retorno no autorizado del despliegue temporal; no se leyó la lista de Supabase. No se añade una redirección de códigos entre sitios ni se cambian las cookies.
+
+Usar [la entrada estable de fase 2](https://norka-git-fase-2-neuralia1.vercel.app/entrar). Su origen de OAuth está fijado exactamente al alias y el propietario ya había confirmado su acceso. La misma rama conserva la configuración del laboratorio. La revisión incorpora la firma en Cuenta, agua en calma con el isotipo exacto en el vacío real de Hoy (§7.36 y §8.3) y quita el marco de foco solo al título no interactivo: mantiene el foco programático para anunciar la pantalla y el indicador de teclado en controles. El estado del mar calculado y la gestión de plazos no se simulan.
+
+Validación aislada: 337/337, TypeScript y linter. El recorrido de marca comprueba retorno incompleto en Remo y una entrada con retorno simulado desde el botón real, sesión y navegación a Hoy y al laboratorio protegido. La aceptación final sigue siendo abrir el enlace estable en Safari/iPhone y verificar Google con una cuenta real. No se modifica Site URL, protección Vercel, datos, Gemini ni producción. Para revertir la vista previa, revertir los commits visuales en fase 2 sin reescribir su historia.
