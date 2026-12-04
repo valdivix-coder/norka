@@ -237,8 +237,8 @@ export const interfaz = {
   capturaLimite:
     "Estás en la muestra visual. Para guardar tareas y probar el dictado, entra con tu cuenta.",
   bienvenida: "Te damos la bienvenida",
-  bienvenidaFrase: "Con varios remos,",
-  bienvenidaCierre: "avanzamos.",
+  bienvenidaFrase: "Con varias manos",
+  bienvenidaCierre: "avanzamos mejor.",
   bienvenidaAyuda: "Organiza el día a día en familia.",
   capturaCampo: "Escribe una tarea",
   enviara: "Enviar",
