@@ -23,7 +23,7 @@ export function resumirEvaluacion(propuesta:readonly FilaLaboratorio[],final:rea
 }
 
 // Indicador visible: «fiel» = la persona dijo «sí, entendió bien» y no tuvo que corregir ni descartar nada.
-export function indicadores(filas:readonly {veredicto:string;campos_corregidos:number;descartadas:number}[]){
- const fieles=filas.filter(f=>f.veredicto==="bien"&&f.campos_corregidos===0&&f.descartadas===0).length;
+export function indicadores(filas:readonly {veredicto:string;campos_corregidos:number;descartadas:number;falto?:string|null}[]){
+ const fieles=filas.filter(f=>f.veredicto==="bien"&&f.campos_corregidos===0&&f.descartadas===0&&!f.falto?.trim()).length;
  return {total:filas.length,fieles,porcentaje:filas.length?Math.round(fieles*100/filas.length):0};
 }

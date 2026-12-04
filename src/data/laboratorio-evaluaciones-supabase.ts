@@ -16,7 +16,7 @@ export async function guardarEvaluacionLaboratorio(c:Config,fila:FilaEvaluacion)
 // Últimas 30 evaluaciones de la cuenta (la ventana de los indicadores de RUTA-PRUEBA-REAL).
 export async function evaluacionesRecientes(c:Config,cuentaId:string,familiaId?:string){
  const u=new URL("/rest/v1/laboratorio_evaluaciones",c.url);
- u.searchParams.set("select","veredicto,campos_corregidos,descartadas");
+ u.searchParams.set("select","veredicto,campos_corregidos,descartadas,falto");
  u.searchParams.set("cuenta_id","eq."+cuentaId);if(familiaId)u.searchParams.set("familia_id","eq."+familiaId);u.searchParams.set("order","creada_en.desc");u.searchParams.set("limit","30");
  const r=await (c.solicitar??fetch)(u,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:base(c)});
  if(!r.ok)throw new Error("LEER_EVALUACIONES_"+r.status);
@@ -25,7 +25,7 @@ export async function evaluacionesRecientes(c:Config,cuentaId:string,familiaId?:
 
 export async function evaluacionesParaAprendizaje(c:Config,cuentaId:string,familiaId:string){
  const u=new URL("/rest/v1/laboratorio_evaluaciones",c.url);
- u.searchParams.set("select","version_prompt,modelo,veredicto,campos_corregidos,descartadas,final");
+ u.searchParams.set("select","version_prompt,modelo,veredicto,campos_corregidos,descartadas,final,falto");
  u.searchParams.set("cuenta_id","eq."+cuentaId);
  u.searchParams.set("familia_id","eq."+familiaId);
  u.searchParams.set("order","creada_en.desc");u.searchParams.set("limit","30");

@@ -1,7 +1,7 @@
 // L-5: agrega diferencias observadas, no atribuye causas sin evidencia.
 const CAMPOS=["titulo","persona","quien","ambito","cuando","monto","tipo","recurrencia","esPago"] as const;
 type Campo=typeof CAMPOS[number];
-type Grupo={version:string;modelo:string|null;total:number;fieles:number;conRevision:number;campos:number;descartadas:number;correcciones:Record<Campo,number>;graves:number;gravedadEvaluada:number;tiempos:number;interpretacionMs:number;revisionMs:number;origenes:Record<"comprension"|"presentacion"|"entrada"|"indeterminado",number>};
+export type Grupo={version:string;modelo:string|null;total:number;fieles:number;conRevision:number;campos:number;descartadas:number;correcciones:Record<Campo,number>;graves:number;gravedadEvaluada:number;tiempos:number;interpretacionMs:number;revisionMs:number;origenes:Record<"comprension"|"presentacion"|"entrada"|"indeterminado",number>};
 const objeto=(x:unknown):x is Record<string,unknown>=>typeof x==="object"&&x!==null&&!Array.isArray(x);
 export function resumirAprendizaje(datos:unknown):Grupo[]{
  if(!Array.isArray(datos))throw new Error("DATOS_INVALIDOS");
@@ -19,7 +19,7 @@ export function resumirAprendizaje(datos:unknown):Grupo[]{
    if(typeof m.interpretacionMs==="number"&&Number.isFinite(m.interpretacionMs)&&m.interpretacionMs>=0&&typeof m.revisionMs==="number"&&Number.isFinite(m.revisionMs)&&m.revisionMs>=0){g.tiempos++;g.interpretacionMs+=m.interpretacionMs;g.revisionMs+=m.revisionMs;}
    if(m.origen==="comprension"||m.origen==="presentacion"||m.origen==="entrada")g.origenes[m.origen]++;else g.origenes.indeterminado++;
   }else g.origenes.indeterminado++;
-  if(f.veredicto==="bien"&&f.campos_corregidos===0&&f.descartadas===0)g.fieles++;
+  if(f.veredicto==="bien"&&f.campos_corregidos===0&&f.descartadas===0&&!(typeof f.falto==="string"&&f.falto.trim()))g.fieles++;
   else g.conRevision++;
   g.campos+=f.campos_corregidos;g.descartadas+=f.descartadas;
   const vistos=new Set<Campo>();
@@ -29,4 +29,13 @@ export function resumirAprendizaje(datos:unknown):Grupo[]{
   for(const c of vistos)g.correcciones[c]++;
  }
  return [...grupos.values()];
+}
+
+// Nivel observado, nunca certificación. Los niveles 4/5 requieren evidencia aún no disponible.
+export function nivelObservado(g:Grupo):0|1|2|3 {
+ if(!g.modelo||g.total<30)return 0;
+ if(g.gravedadEvaluada!==g.total)return 1;
+ if(g.fieles/g.total>=.8&&g.graves===0&&g.conRevision/g.total<=.2)return 3;
+ if(g.fieles/g.total>=.6&&g.graves<=1)return 2;
+ return 1;
 }
