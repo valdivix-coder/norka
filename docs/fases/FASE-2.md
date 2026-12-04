@@ -1,5 +1,7 @@
 # Fase 2 — Captura
 
+**Entrada única y laboratorio:** portada animada compartida por `/` y `/entrar`; Google directo, sesión válida a Cuenta, invitaciones y errores preservados. Texto «Ayúdanos a entrenar la IA de remo», marca en minúsculas y aviso de nombres externos retirado del tutorial y captura; se mantiene la instrucción de órdenes inventadas. Sin cambios de OAuth, datos, IA ni producción. Pruebas de navegador actualizadas; ejecución y verificación física pendientes. Reversión: revertir el commit de esta revisión.
+
 ## Revisión de marca Remo 4.0
 **Oleaje de bienvenida:** tres capas del Anexo C, aro al fondo y bote sincronizado, sin usar el estado familiar.
 

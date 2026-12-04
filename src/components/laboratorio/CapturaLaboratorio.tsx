@@ -82,7 +82,6 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       </Boton>
       <span className={s.soloLector} role="status">{ocupada ? t.interpretando : ""}</span>
       {ocupada && <div className={l.silueta} aria-hidden="true"><span /><span /><span /></div>}
-      <p className={l.nota}>{t.nombresAjenos}</p>
     </section>
   );
 

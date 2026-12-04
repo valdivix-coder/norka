@@ -24,15 +24,15 @@ async def main():
         context = await browser.new_context(**p.devices["Pixel 7"])
         page = await context.new_page()
         await page.goto(URL)
-        await expect(page).to_have_title("Remo")
-        await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).to_have_attribute("content", "Remo")
+        await expect(page).to_have_title("remo")
+        await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).to_have_attribute("content", "remo")
         apple = await page.locator('link[rel="apple-touch-icon"]').get_attribute("href")
         await tamanos(context.request, apple, 180)
         url_manifest = await page.locator('link[rel="manifest"]').get_attribute("href")
         response = await context.request.get(urljoin(URL, url_manifest))
         assert response.ok and "json" in response.headers["content-type"]
         datos = await response.json()
-        assert datos["name"] == datos["short_name"] == "Remo"
+        assert datos["name"] == datos["short_name"] == "remo"
         assert datos["scope"] == datos["id"] == datos["start_url"] == "/"
         assert datos["display"] == "standalone"
         formatos = set()

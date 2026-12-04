@@ -19,8 +19,8 @@ async def main():
         page.on("pageerror", lambda e: errores.append(str(e)))
         await page.goto(URL + "/")
         await expect(page.get_by_role("heading", name="Te damos la bienvenida")).to_be_visible()
-        await expect(page.get_by_text("avanzamos.", exact=True)).to_be_visible()
-        acceso = page.get_by_role("link", name="Entrar con mi cuenta", exact=True)
+        await expect(page.get_by_text("avanzamos mejor.", exact=True)).to_be_visible()
+        acceso = page.get_by_role("button", name="Continuar con Google", exact=True)
         await expect(acceso).to_be_in_viewport(ratio=1)
         assert (await acceso.bounding_box())["height"] >= 52
         assert await page.evaluate("document.documentElement.scrollWidth") <= 360
@@ -35,15 +35,15 @@ async def main():
         await page.evaluate("document.documentElement.dataset.tema='claro'")
         await sin_contraste_fallido()
         await page.screenshot(path=str(OUT / "remo-bienvenida-claro.png"))
-        await acceso.click()
-        await expect(page).to_have_url(URL + "/entrar")
-        await expect(page.get_by_role("heading", name="Entrar a remo", exact=True)).to_be_visible()
+        await page.goto(URL + "/entrar")
+        await expect(page.get_by_role("heading", name="Te damos la bienvenida")).to_be_visible()
+        await expect(page.locator('[data-mar]')).to_be_visible()
         await expect(page.get_by_role("button", name="Continuar con Google")).to_be_in_viewport(ratio=1)
         await sin_contraste_fallido()
         invitacion = "/invitacion/" + "z" * 43
         await page.goto(URL + "/entrar?siguiente=" + invitacion)
         await expect(page.get_by_role("img", name="remo", exact=True)).to_be_visible()
-        await expect(page.get_by_text("Con varios, avanza.", exact=True)).to_be_visible()
+        await expect(page.get_by_text("avanzamos mejor.", exact=True)).to_be_visible()
         svg = page.locator('[data-pieza="firma-vertical"] [data-dibujo="isotipo"] svg')
         await expect(svg.locator("path").first).to_have_attribute("fill", "#C8F135")
         boton = page.get_by_role("button", name="Continuar con Google")
@@ -66,12 +66,16 @@ async def main():
         autorizaciones = []
         page.on("request", lambda r: autorizaciones.append(r.method)
                 if r.url.startswith("https://127.0.0.1:3193/auth/v1/authorize?") else None)
-        await page.goto(URL + "/entrar")
+        await page.goto(URL + "/")
         await boton.click()
         await expect(page).to_have_url(URL + "/cuenta")
         assert autorizaciones == ["GET"]
         await expect(page.get_by_role("img", name="remo", exact=True)).to_be_visible()
         await expect(boton).to_have_count(0)
+        await page.goto(URL + "/")
+        await expect(page).to_have_url(URL + "/cuenta")
+        await page.goto(URL + "/entrar")
+        await expect(page).to_have_url(URL + "/cuenta")
         await page.locator(f'a[href="/familia/{FAMILIA}/hoy"]').click()
         await expect(page).to_have_url(URL + f"/familia/{FAMILIA}/hoy")
         hoy = page.get_by_role("heading", name="Hoy", exact=True)
@@ -84,6 +88,7 @@ async def main():
         for ruta, nombre in [("/laboratorio", "laboratorio"), (f"/laboratorio/{FAMILIA}", "captura")]:
             await page.goto(URL + ruta)
             await expect(page.get_by_role("img", name="remo", exact=True)).to_be_visible()
+            await expect(page.get_by_text("No escribas nombres reales de personas que no estén en la familia.", exact=True)).to_have_count(0)
             anchos[nombre] = await page.evaluate("document.documentElement.scrollWidth")
             assert anchos[nombre] <= 360
             await page.screenshot(path=str(OUT / f"remo-{nombre}.png"))

@@ -19,7 +19,6 @@ export function EntradaLaboratorio({familias}:{familias:readonly {id:string;nomb
         <h2 className={l.titulo}>{p.titulo}</h2>
         <p className={l.bajada}>{p.texto}</p>
         {paso===0&&<p className={l.nota}>{t.ejemplo}</p>}
-        {paso===0&&<p className={l.nota}>{t.nombresAjenos}</p>}
       </div>
       <div className={l.accionesAbajo}>
         <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={()=>setPaso(paso+1)}>{paso===total-1?t.empezar:t.siguiente}</Boton>

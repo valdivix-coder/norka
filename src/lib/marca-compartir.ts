@@ -7,7 +7,7 @@ const imagen = {
   type: "image/jpeg",
   width: 1200,
   height: 630,
-  alt: "Remo. Lo que la familia tiene que hacer, en un solo lugar.",
+  alt: "remo. Lo que la familia tiene que hacer, en un solo lugar.",
 };
 
 export function metadatosDePortada(): Metadata {

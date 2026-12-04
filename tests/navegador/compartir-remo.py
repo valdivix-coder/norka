@@ -36,7 +36,7 @@ for agente in agentes:
         parser = Etiquetas()
         parser.feed(pagina.read().decode())
         og = parser.metadatos
-        assert og["og:title"] == og["og:site_name"] == "Remo", og
+        assert og["og:title"] == og["og:site_name"] == "remo", og
         assert og["og:url"].rstrip("/") == origen.rstrip("/"), og
         assert og["og:image"] == urljoin(origen, "/remo-compartir-v1.jpg"), og
         assert (og["og:image:width"], og["og:image:height"]) == ("1200", "630"), og
@@ -45,7 +45,7 @@ for agente in agentes:
             assert imagen.read(2) == b"\xff\xd8"
 with urlopen(urljoin(base, "/manifest.webmanifest"), timeout=20) as respuesta:
     manifiesto = json.load(respuesta)
-assert manifiesto["name"] == manifiesto["short_name"] == "Remo"
+assert manifiesto["name"] == manifiesto["short_name"] == "remo"
 assert manifiesto["display"] == "standalone"
 assert any(icono["purpose"] == "maskable" and icono["sizes"] == "512x512" for icono in manifiesto["icons"])
 

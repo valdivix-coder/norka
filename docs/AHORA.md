@@ -1,5 +1,7 @@
 # Ahora
 
+**Entrada única y laboratorio:** portada animada compartida por `/` y `/entrar`; Google directo, sesión válida a Cuenta, invitaciones y errores preservados. Texto «Ayúdanos a entrenar la IA de remo», marca en minúsculas y aviso de nombres externos retirado del tutorial y captura; se mantiene la instrucción de órdenes inventadas. Sin cambios de OAuth, datos, IA ni producción. Pruebas de navegador actualizadas; ejecución y verificación física pendientes. Reversión: revertir el commit de esta revisión.
+
 **Actualizado:** 4 de diciembre de 2026.
 **Mar de bienvenida:** oleaje del Anexo C con capas diferenciadas y aro lima al fondo. [Detalle](marca/APLICACION-REMO-4.md).
 

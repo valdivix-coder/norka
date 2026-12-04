@@ -21,7 +21,7 @@ async def main():
         familia = page.locator(f'a[href="/familia/{FAMILIA}/hoy"]')
         await expect(familia).to_be_visible()
         await expect(page.get_by_role("dialog")).to_have_count(0)
-        hoja = page.get_by_role("region", name="Pon a prueba a Remo")
+        hoja = page.get_by_role("region", name="Ayúdanos a entrenar la IA de remo")
         if INVITADA:
             enlace = hoja.get_by_role("link", name="Ir al laboratorio")
             await expect(hoja.get_by_role("listitem")).to_have_count(3)
