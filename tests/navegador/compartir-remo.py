@@ -75,10 +75,25 @@ with sync_playwright() as p:
           });
         }""")
         assert poses[0] == poses[-1] and poses[0] != poses[1] and poses[1] != poses[2], poses
+        assert pagina.locator("[data-ola]").count() == 3
+        olas = pagina.locator("[data-ola]").evaluate_all("""ns => ns.map(n => {
+          const [a] = n.getAnimations();
+          if (!a || a.effect.getTiming().iterations !== Infinity) return [];
+          a.pause();
+          const periodo = a.effect.getTiming().duration;
+          return [0, periodo / 2, periodo].map(t => {
+            a.currentTime = t;
+            return getComputedStyle(n).transform;
+          });
+        })""")
+        assert all(len(fases) == 3 and fases[0] == fases[2] and fases[0] != fases[1] for fases in olas), olas
         pagina.emulate_media(reduced_motion="reduce")
         pagina.reload(wait_until="load")
         assert isotipo.evaluate("""n => {
           return [n, n.querySelector("svg")].map(e => getComputedStyle(e).animationName);
         }""") == ["none", "none"]
+        assert pagina.locator("[data-ola]").evaluate_all(
+            "ns => ns.map(n => getComputedStyle(n).animationName)"
+        ) == ["none", "none", "none"]
     navegador.close()
 print("Remo: tarjeta OG sin sesión, manifest instalable y vaivén accesible verificados.")

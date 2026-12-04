@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { entrada, interfaz as m } from "@/mensajes/es-CL";
+import { MarDeBienvenida } from "@/components/interfaz/MarDeBienvenida";
 import { MarcaDelTema } from "@/components/interfaz/MarcaDelTema";
 import s from "@/components/interfaz/interfaz.module.css";
 import bienvenida from "@/components/interfaz/bienvenida.module.css";
@@ -17,6 +18,7 @@ export default async function Entrada({searchParams}: {searchParams: Promise<{co
         <h1 className={bienvenida.saludo}>{m.bienvenida}</h1>
         <div className={bienvenida.firma}>
           <MarcaDelTema pieza="firma-vertical" />
+          <MarDeBienvenida />
         </div>
         <p className={bienvenida.ancla}>{m.bienvenidaFrase}<br /><span>{m.bienvenidaCierre}</span></p>
         <p className={bienvenida.ayuda}>{m.bienvenidaAyuda}</p>

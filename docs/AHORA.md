@@ -1,6 +1,8 @@
 # Ahora
 
 **Actualizado:** 4 de diciembre de 2026.
+**Animación de bienvenida:** Horizonte navega entre tres capas de olas con más balanceo, sin mover el logotipo. [Detalle](marca/APLICACION-REMO-4.md).
+
 **Remo 4.0 · enlace del piloto.** Firma en la vista previa de enlaces y oleaje suave continuo en el isotipo de bienvenida. [Alcance y pruebas](marca/APLICACION-REMO-4.md).
 
 **Remo 4.0 · bienvenida y piloto.** Portada más breve, cabecera con Horizonte y acceso prioritario al laboratorio para las cuentas autorizadas. [Diseño y pruebas](marca/APLICACION-REMO-4.md).

@@ -1,6 +1,8 @@
 # Estado de la implementación
 
 Se actualiza al cerrar cada tarea, con evidencia. Estados: pendiente · en curso · entregada (espera aprobación) · aprobada.
+**Oleaje en la bienvenida:** tres capas animadas y más recorrido del bote; portada y reducción de movimiento probadas.
+
 **Compartir Remo:** tarjeta pública de portada, piloto con altas acotadas y movimiento accesible de Horizonte. [Evidencia y vuelta atrás](marca/APLICACION-REMO-4.md).
 
 

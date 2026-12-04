@@ -28,9 +28,49 @@
   inline-size: clamp(150px, 50vw, 220px);
   max-inline-size: 100%;
 }
-/* §8.4: oleaje suave en la firma de portada, sin mover el logotipo.
-   La escora lleva un cuarto de ciclo de desfase, con pivote en la cubierta. */
+/* La escena se ancla al casco original (y=74,07), no al logotipo. */
+.portada .firma {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.portada .firma :global([data-dibujo="isotipo"]) { position: relative; z-index: 1; }
+.mar {
+  position: absolute;
+  top: calc(100cqi * 60 / 288 * 2.6 / 77.28 * 74.07 - 13px);
+  left: 50%;
+  width: min(76vw, 280px);
+  height: 36px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, black 20%, black 80%, transparent);
+}
+.marFondo { z-index: 0; }
+.marFrente { z-index: 2; mask-image:
+  linear-gradient(90deg, transparent, black 20%, black 80%, transparent),
+  linear-gradient(black 40%, transparent); mask-composite: intersect;
+}
+.rellenoFondo { fill: var(--marca); opacity: .16; }
+.rellenoMedio { fill: var(--marca); opacity: .36; }
+.rellenoFrente { fill: var(--marca); opacity: .16; }
+.crestaFondo, .crestaMedia, .crestaFrente {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+  stroke: var(--acento-texto);
+}
+.crestaFondo { stroke: var(--marca); opacity: .26; stroke-width: 1; }
+.crestaMedia { stroke: var(--marca-clara); opacity: .74; stroke-width: 1.5; }
+.crestaFrente { stroke: var(--marca); opacity: .45; stroke-width: 1; }
+.capaFondo { --longitud-ola: -230px; --periodo-ola: 7.15s; }
+.capaMedia { --longitud-ola: -170px; --periodo-ola: 5s; }
+.capaFrente { --longitud-ola: -106px; --periodo-ola: 3.33s; }
+
+/* §8.4: oleaje suave, con más recorrido para la portada. La escora
+   se desfasa un cuarto de ciclo y pivota en la cubierta. */
+
 @media (prefers-reduced-motion: no-preference) {
+  .capaFondo, .capaMedia, .capaFrente { animation: correrOla var(--periodo-ola) linear infinite; }
   .portada .firma :global([data-dibujo="isotipo"]) {
     animation: vaivenAltura 5s ease-in-out infinite;
   }
@@ -40,13 +80,14 @@
   }
 }
 @keyframes vaivenAltura {
-  0%, 100% { transform: translateY(-4px); }
-  50% { transform: translateY(4px); }
+  0%, 100% { transform: translateY(-6px); }
+  50% { transform: translateY(6px); }
 }
 @keyframes vaivenEscora {
-  0%, 100% { transform: rotate(-3deg); }
-  50% { transform: rotate(3deg); }
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
 }
+@keyframes correrOla { to { transform: translateX(var(--longitud-ola)); } }
 .ancla {
   margin: var(--e-2) 0 0;
   font: var(--peso-titulo) clamp(var(--t-24), 8vw, var(--t-32)) / 1.12 var(--fuente-titulos);

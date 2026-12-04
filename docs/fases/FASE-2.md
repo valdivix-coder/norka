@@ -1,6 +1,8 @@
 # Fase 2 — Captura
 
 ## Revisión de marca Remo 4.0
+**Oleaje de bienvenida:** se incorporan las tres capas de agua de la guía sin cambiar lógica, acceso ni estado de la fase.
+
 **Portada del piloto:** vista previa de enlaces, icono instalable y oleaje suave continuo. [Ver alcance, restricciones y comprobaciones](../marca/APLICACION-REMO-4.md#portada-para-compartir-y-movimiento-de-horizonte).
 
 
