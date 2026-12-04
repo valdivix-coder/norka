@@ -28,7 +28,7 @@
   inline-size: clamp(150px, 50vw, 220px);
   max-inline-size: 100%;
 }
-/* La línea de flotación coincide con la quilla del isotipo oficial. */
+/* La línea de flotación corta el casco, no la quilla ni la cubierta. */
 .escenaMar {
   position: relative;
   isolation: isolate;
@@ -37,31 +37,37 @@
 .escenaMar :global([data-dibujo="isotipo"]) {
   position: relative;
   z-index: 1;
-  transform: translateY(var(--bote-altura, 0px));
 }
-.escenaMar :global([data-dibujo="isotipo"] > svg) {
+/* El SVG oficial no se altera: aro al fondo, vela y casco por delante. */
+.escenaMar :global([data-dibujo="isotipo"] > svg > path:first-child) {
+  transform: translate(var(--sol-x, 0px), var(--sol-y, 0px));
+}
+.escenaMar :global([data-dibujo="isotipo"] > svg > path:not(:first-child)) {
+  transform-box: view-box;
   transform-origin: 50% 64.5833%; /* Cubierta: y=62 de 96. */
-  transform: rotate(var(--bote-escora, 0deg));
+  transform: translateY(var(--bote-altura, 0px)) rotate(var(--bote-escora, 0deg));
 }
 .mar {
   position: absolute;
-  top: calc(100cqi * 60 / 288 * 2.6 / 77.28 * 74.07 - 29px);
+  top: calc(100cqi * 60 / 288 * 2.6 / 77.28 * 69 - 34.8px);
   left: 50%;
   width: min(76vw, 280px);
-  height: 50px;
+  height: 60px;
   transform: translateX(-50%);
   pointer-events: none;
   mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent),
-    linear-gradient(black 74%, transparent);
+    linear-gradient(black 88%, transparent);
   mask-composite: intersect;
 }
 .marFondo { z-index: 0; }
-.marFrente { z-index: 2; }
+.marMedio { z-index: 2; }
+.marFrente { z-index: 3; }
 .marCanvas { visibility: hidden; }
 .escenaMar[data-mar] .marCanvas { visibility: visible; }
 .escenaMar[data-mar] .marFijo { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .escenaMar :global([data-dibujo="isotipo"] > svg) { transform: none; }
+  .escenaMar :global([data-dibujo="isotipo"] > svg > path:first-child),
+  .escenaMar :global([data-dibujo="isotipo"] > svg > path:not(:first-child)) { transform: none; }
 }
 .ancla {
   margin: var(--e-2) 0 0;

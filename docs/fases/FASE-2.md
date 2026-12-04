@@ -1,7 +1,7 @@
 # Fase 2 — Captura
 
 ## Revisión de marca Remo 4.0
-**Oleaje de bienvenida:** sincronización con la ola principal según §8.4 y el Anexo C, sin usar el estado familiar.
+**Oleaje de bienvenida:** tres capas del Anexo C, aro al fondo y bote sincronizado, sin usar el estado familiar.
 
 **Portada del piloto:** vista previa de enlaces, icono instalable y oleaje suave continuo. [Ver alcance, restricciones y comprobaciones](../marca/APLICACION-REMO-4.md#portada-para-compartir-y-movimiento-de-horizonte).
 

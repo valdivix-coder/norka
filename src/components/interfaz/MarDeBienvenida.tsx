@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import s from "./bienvenida.module.css";
 
-const ALTO = 50;
+const ALTO = 60;
 const BASE = ALTO * 0.58;
 const PERIODO = 5000;
 const INERCIA = 180;
@@ -59,15 +59,18 @@ const frenteFijo = quieta(capas.frente);
 export function MarDeBienvenida({ children }: { children: ReactNode }) {
   const escena = useRef<HTMLDivElement>(null);
   const lienzoFondo = useRef<HTMLCanvasElement>(null);
+  const lienzoMedio = useRef<HTMLCanvasElement>(null);
   const lienzoFrente = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const nodo = escena.current!;
     const canvasA = lienzoFondo.current!;
-    const canvasB = lienzoFrente.current!;
+    const canvasB = lienzoMedio.current!;
+    const canvasC = lienzoFrente.current!;
     const fondo = canvasA.getContext("2d");
-    const frente = canvasB.getContext("2d");
-    if (!fondo || !frente) return;
+    const medio = canvasB.getContext("2d");
+    const frente = canvasC.getContext("2d");
+    if (!fondo || !medio || !frente) return;
 
     const menosMovimiento = matchMedia("(prefers-reduced-motion: reduce)");
     const menosDatos = matchMedia("(prefers-reduced-data: reduce)");
@@ -94,18 +97,24 @@ export function MarDeBienvenida({ children }: { children: ReactNode }) {
       angulo = inmovil ? 0 : angulo + (escora - angulo) * peso;
       nodo.style.setProperty("--bote-altura", `${y.toFixed(3)}px`);
       nodo.style.setProperty("--bote-escora", `${angulo.toFixed(3)}deg`);
+      // Paralaje del horizonte: casi fijo, sin escora. El desplazamiento
+      // diminuto en sentido contrario hace que la vela se mueva delante del sol.
+      nodo.style.setProperty("--sol-x", `${(inmovil ? 0 : -0.4 * angulo).toFixed(3)}px`);
+      nodo.style.setProperty("--sol-y", `${(inmovil ? 0 : 0.14 * y).toFixed(3)}px`);
 
       fondo.clearRect(0, 0, ancho, ALTO);
       trazar(fondo, ancho, fase, capas.fondo);
       rellenar(fondo, ancho, "rgba(42,33,112,.70)");
 
+      medio.clearRect(0, 0, ancho, ALTO);
+      trazar(medio, ancho, fase, capas.media);
+      rellenar(medio, ancho, gradiente);
+      trazar(medio, ancho, fase, capas.media);
+      medio.lineWidth = 1.5;
+      medio.strokeStyle = "rgba(165,148,255,.55)";
+      medio.stroke();
+
       frente.clearRect(0, 0, ancho, ALTO);
-      trazar(frente, ancho, fase, capas.media);
-      rellenar(frente, ancho, gradiente);
-      trazar(frente, ancho, fase, capas.media);
-      frente.lineWidth = 1.5;
-      frente.strokeStyle = "rgba(165,148,255,.55)";
-      frente.stroke();
       trazar(frente, ancho, fase, capas.frente);
       rellenar(frente, ancho, "rgba(18,15,46,.85)");
       nodo.dataset.mar = inmovil ? "quieto" : "activo";
@@ -116,12 +125,12 @@ export function MarDeBienvenida({ children }: { children: ReactNode }) {
       ancho = canvasB.clientWidth;
       if (!ancho) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      for (const [canvas, contexto] of [[canvasA, fondo], [canvasB, frente]] as const) {
+      for (const [canvas, contexto] of [[canvasA, fondo], [canvasB, medio], [canvasC, frente]] as const) {
         canvas.width = Math.round(ancho * dpr);
         canvas.height = Math.round(ALTO * dpr);
         contexto.setTransform(canvas.width / ancho, 0, 0, canvas.height / ALTO, 0, 0);
       }
-      gradiente = frente.createLinearGradient(0, BASE - 10, 0, ALTO);
+      gradiente = medio.createLinearGradient(0, BASE - 10, 0, ALTO);
       gradiente.addColorStop(0, "rgba(106,75,255,.55)");
       gradiente.addColorStop(1, "rgba(106,75,255,.08)");
       dibujar(0, fijo());
@@ -176,16 +185,19 @@ export function MarDeBienvenida({ children }: { children: ReactNode }) {
   return (
     <div ref={escena} className={`${s.firma} ${s.escenaMar}`}>
       {children}
-      <svg className={`${s.mar} ${s.marFondo} ${s.marFijo}`} viewBox="0 0 280 50" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <svg className={`${s.mar} ${s.marFondo} ${s.marFijo}`} viewBox="0 0 280 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={fondoFijo.area} fill="#2A2170" opacity=".7" />
       </svg>
-      <svg className={`${s.mar} ${s.marFrente} ${s.marFijo}`} viewBox="0 0 280 50" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <svg className={`${s.mar} ${s.marMedio} ${s.marFijo}`} viewBox="0 0 280 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={medioFijo.area} fill="#6A4BFF" opacity=".40" />
         <path d={medioFijo.curva} fill="none" stroke="#A594FF" strokeWidth="1.5" strokeOpacity=".55" />
+      </svg>
+      <svg className={`${s.mar} ${s.marFrente} ${s.marFijo}`} viewBox="0 0 280 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path d={frenteFijo.area} fill="#120F2E" opacity=".85" />
       </svg>
-      <canvas ref={lienzoFondo} className={`${s.mar} ${s.marFondo} ${s.marCanvas}`} aria-hidden="true" />
-      <canvas ref={lienzoFrente} className={`${s.mar} ${s.marFrente} ${s.marCanvas}`} aria-hidden="true" />
+      <canvas ref={lienzoFondo} data-ola="fondo" className={`${s.mar} ${s.marFondo} ${s.marCanvas}`} aria-hidden="true" />
+      <canvas ref={lienzoMedio} data-ola="media" className={`${s.mar} ${s.marMedio} ${s.marCanvas}`} aria-hidden="true" />
+      <canvas ref={lienzoFrente} data-ola="frente" className={`${s.mar} ${s.marFrente} ${s.marCanvas}`} aria-hidden="true" />
     </div>
   );
 }

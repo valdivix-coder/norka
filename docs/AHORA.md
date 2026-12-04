@@ -1,7 +1,7 @@
 # Ahora
 
 **Actualizado:** 4 de diciembre de 2026.
-**Mar de bienvenida:** oleaje y bote sincronizados según el Anexo C de la guía. [Detalle](marca/APLICACION-REMO-4.md).
+**Mar de bienvenida:** oleaje del Anexo C con capas diferenciadas y aro lima al fondo. [Detalle](marca/APLICACION-REMO-4.md).
 
 **Remo 4.0 · enlace del piloto.** Firma en la vista previa de enlaces y oleaje suave continuo en el isotipo de bienvenida. [Alcance y pruebas](marca/APLICACION-REMO-4.md).
 

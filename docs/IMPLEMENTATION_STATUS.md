@@ -1,7 +1,7 @@
 # Estado de la implementación
 
 Se actualiza al cerrar cada tarea, con evidencia. Estados: pendiente · en curso · entregada (espera aprobación) · aprobada.
-**Mar de bienvenida:** se integra el movimiento de la guía con pausa fuera de pantalla y cuadro fijo accesible.
+**Mar de bienvenida:** capas de agua separadas y aro lima con paralaje, sin mover el logotipo.
 
 **Compartir Remo:** tarjeta pública de portada, piloto con altas acotadas y movimiento accesible de Horizonte. [Evidencia y vuelta atrás](marca/APLICACION-REMO-4.md).
 
