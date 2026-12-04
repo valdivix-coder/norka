@@ -27,7 +27,7 @@ function superficie(x: number, fase: number, capa: Capa) {
 
 function trazar(ctx: CanvasRenderingContext2D, ancho: number, fase: number, capa: Capa) {
   ctx.beginPath();
-  const pasos = Math.ceil(ancho / 4);
+  const pasos = Math.ceil(ancho / 6);
   for (let i = 0; i <= pasos; i++) {
     const x = i * ancho / pasos;
     const y = superficie(x - ancho / 2, fase, capa);
@@ -95,12 +95,8 @@ export function MarDeBienvenida({ children }: { children: ReactNode }) {
       const peso = 1 - Math.exp(-dt / INERCIA);
       y = inmovil ? objetivo : y + (objetivo - y) * peso;
       angulo = inmovil ? 0 : angulo + (escora - angulo) * peso;
-      nodo.style.setProperty("--bote-altura", `${y.toFixed(3)}px`);
-      nodo.style.setProperty("--bote-escora", `${angulo.toFixed(3)}deg`);
-      // Paralaje del horizonte: casi fijo, sin escora. El desplazamiento
-      // diminuto en sentido contrario hace que la vela se mueva delante del sol.
-      nodo.style.setProperty("--sol-x", `${(inmovil ? 0 : -0.4 * angulo).toFixed(3)}px`);
-      nodo.style.setProperty("--sol-y", `${(inmovil ? 0 : 0.14 * y).toFixed(3)}px`);
+      nodo.style.setProperty("--bote-altura", `${(tiempo < 740 ? 0 : y * Math.min(1, (tiempo - 740) / INERCIA)).toFixed(3)}px`);
+      nodo.style.setProperty("--bote-escora", `${(tiempo < 740 ? 0 : angulo * Math.min(1, (tiempo - 740) / INERCIA)).toFixed(3)}deg`);
 
       fondo.clearRect(0, 0, ancho, ALTO);
       trazar(fondo, ancho, fase, capas.fondo);

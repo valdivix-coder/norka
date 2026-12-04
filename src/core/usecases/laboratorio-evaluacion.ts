@@ -4,7 +4,7 @@ export {evaluacionLaboratorio,type EvaluacionLaboratorio} from "../contracts/lab
 
 export const POR_DEFINIR="Por definir";
 export const PENDIENTE="__pendiente__";
-const CAMPOS=["titulo","persona","quien","ambito","cuando","monto"] as const;
+const CAMPOS=["titulo","persona","quien","ambito","cuando","monto","tipo","recurrencia","esPago"] as const;
 type Campo=typeof CAMPOS[number];
 type EstadoFinal="confirmada"|"descartada";
 

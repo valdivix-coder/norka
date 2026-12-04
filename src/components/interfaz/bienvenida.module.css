@@ -38,15 +38,32 @@
   position: relative;
   z-index: 1;
 }
-/* El SVG oficial no se altera: aro al fondo, vela y casco por delante. */
-.escenaMar :global([data-dibujo="isotipo"] > svg > path:first-child) {
-  transform: translate(var(--sol-x, 0px), var(--sol-y, 0px));
-}
-.escenaMar :global([data-dibujo="isotipo"] > svg > path:not(:first-child)) {
-  transform-box: view-box;
-  transform-origin: 50% 64.5833%; /* Cubierta: y=62 de 96. */
+/* §9.7: el casco está presente; horizonte 360 ms, vela 380 ms.
+   El movimiento del mar se aplica al conjunto, no a las piezas del SVG. */
+.escenaMar :global([data-dibujo="isotipo"]) {
+  transform-origin: 50% 64.5833%;
   transform: translateY(var(--bote-altura, 0px)) rotate(var(--bote-escora, 0deg));
 }
+.escenaMar :global([data-dibujo="isotipo"] > svg > path:first-child) {
+  animation: horizonteEntrada 360ms var(--curva-salida) both;
+}
+.escenaMar :global([data-dibujo="isotipo"] > svg > path:nth-child(2)) {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: velaEntrada 380ms var(--curva-marca) 360ms both;
+}
+.escenaMar :global([data-dibujo="logotipo"] > svg > :is(path:nth-child(1), path:nth-child(2))) { animation: letraEntrada 160ms var(--curva-salida) both; }
+.escenaMar :global([data-dibujo="logotipo"] > svg > path:nth-child(3)) { animation: letraEntrada 160ms var(--curva-salida) 40ms both; }
+.escenaMar :global([data-dibujo="logotipo"] > svg > path:nth-child(5)) { animation: letraEntrada 160ms var(--curva-salida) 80ms both; }
+.escenaMar :global([data-dibujo="logotipo"] > svg > circle:nth-child(6)) { animation: letraEntrada 160ms var(--curva-salida) 120ms both; }
+.escenaMar :global([data-dibujo="logotipo"] > svg > :is(path:nth-child(4), circle:nth-child(7))) {
+  transform-box: fill-box; transform-origin: center;
+  animation: acentoEntrada 220ms var(--curva-marca) 280ms both;
+}
+@keyframes horizonteEntrada { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes velaEntrada { from { scale: 1 0; } to { scale: 1; } }
+@keyframes letraEntrada { from { opacity: 0; } to { opacity: 1; } }
+@keyframes acentoEntrada { from { scale: 0; } to { scale: 1; } }
 .mar {
   position: absolute;
   top: calc(100cqi * 60 / 288 * 2.6 / 77.28 * 69 - 34.8px);
@@ -66,8 +83,9 @@
 .escenaMar[data-mar] .marCanvas { visibility: visible; }
 .escenaMar[data-mar] .marFijo { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) {
-  .escenaMar :global([data-dibujo="isotipo"] > svg > path:first-child),
-  .escenaMar :global([data-dibujo="isotipo"] > svg > path:not(:first-child)) { transform: none; }
+  .escenaMar :global([data-dibujo="isotipo"]) { transform: none; }
+  .escenaMar :global([data-dibujo] > svg > *) { animation: none !important; }
+  .escenaMar :global([data-pieza="firma-vertical"]) { animation: letraEntrada 120ms var(--curva-salida) both; }
 }
 .ancla {
   margin: var(--e-2) 0 0;
@@ -105,3 +123,8 @@
 }
 .login .saludo { margin-block-end: var(--e-4); }
 .login .firma + p { margin-block-start: var(--e-4); }
+
+/* Escritorio: compactar la vista, nunca recortar texto ni bloquear el desplazamiento. */
+@media (min-width: 768px) and (min-height: 640px) {
+  main.portada { padding-block: var(--e-5); gap: var(--e-5); }
+}

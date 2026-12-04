@@ -465,6 +465,15 @@ export const familia = {
 } as const;
 
 export const laboratorio = {
+  aprendizaje: {
+    titulo:"Cómo está aprendiendo remo", ventana:"Tus últimas 30 órdenes evaluadas en esta familia, separadas por versión y modelo.",
+    noDisponible:"No se pudieron leer tus evaluaciones.", sinDatos:"Todavía no hay órdenes evaluadas.",
+    version:(v:string,m:string|null)=>"Versión "+v+" · "+(m??"Modelo sin dato"),
+    ordenes:"Órdenes evaluadas", fieles:"Entendidas a la primera", revision:"Necesitaron revisión", campos:"Cambios por orden", descartadas:"Acciones descartadas",
+    diferencias:"Órdenes con cambios por habilidad",
+    habilidades:{titulo:"Acción",persona:"Para quién",quien:"Quién la hace",ambito:"Ámbito",cuando:"Fecha y hora",monto:"Monto",tipo:"Tipo",recurrencia:"Repetición",esPago:"Es un pago"},
+    limite:"Las correcciones orientan el próximo ciclo. No prueban por sí solas errores graves, su origen ni mejoras del modelo. Aún no se mide el nivel de comprensión completo.",
+  },
   titulo: "Laboratorio de remo",
   invitacion: "Prueba con órdenes inventadas y ayuda a que remo entienda mejor.",
   entrar: "Entrar al laboratorio",
@@ -533,7 +542,7 @@ export const laboratorio = {
   otra: "Probar otra orden",
   protegidos: (n:number) => n===0?"Ningún nombre del catálogo iba en tu frase.":n===1?"1 nombre se cambió por una clave antes de llegar a la IA.":n+" nombres se cambiaron por claves antes de llegar a la IA.",
   modeloUsado: (m:string) => "Respondió el modelo "+m+".",
-  evaluacionPronto: "Cuando revises todas, califica y envía: así remo aprende de tus correcciones.",
+  evaluacionPronto: "Cuando revises todas, califica y envía: así podemos usar tus correcciones para mejorar remo.",
   porDefinir: "Por definir",
   quienPaga: "Quién paga",
   preguntaQuienPaga: "¿Quién paga?",

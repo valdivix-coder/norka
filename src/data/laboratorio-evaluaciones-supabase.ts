@@ -22,3 +22,14 @@ export async function evaluacionesRecientes(c:Config,cuentaId:string){
  if(!r.ok)throw new Error("LEER_EVALUACIONES_"+r.status);
  return await r.json() as {veredicto:string;campos_corregidos:number;descartadas:number}[];
 }
+
+export async function evaluacionesParaAprendizaje(c:Config,cuentaId:string,familiaId:string){
+ const u=new URL("/rest/v1/laboratorio_evaluaciones",c.url);
+ u.searchParams.set("select","version_prompt,modelo,veredicto,campos_corregidos,descartadas,final");
+ u.searchParams.set("cuenta_id","eq."+cuentaId);
+ u.searchParams.set("familia_id","eq."+familiaId);
+ u.searchParams.set("order","creada_en.desc");u.searchParams.set("limit","30");
+ const r=await (c.solicitar??fetch)(u,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:base(c)});
+ if(!r.ok)throw new Error("LEER_APRENDIZAJE_"+r.status);
+ return await r.json() as unknown;
+}

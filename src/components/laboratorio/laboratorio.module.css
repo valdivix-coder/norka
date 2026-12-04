@@ -108,3 +108,17 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 @media (prefers-reduced-motion: reduce) {
   .silueta > span { animation: none; background: var(--superficie-alta); }
 }
+
+/* L-5: panel compacto; conserva el ancho de lectura y los tokens de la guía. */
+.metricas { display: grid; gap: var(--e-2); text-align: left; }
+.metricas dl { display: grid; grid-template-columns: 1fr auto; gap: var(--e-1) var(--e-3); margin: 0; }
+.metricas dd { margin: 0; font-variant-numeric: tabular-nums; }
+.metricas dt { color: var(--tinta-suave); }
+.metricas summary { cursor: pointer; min-height: var(--toque-minimo); color: var(--marca-clara); }
+.metricas h3 { margin: var(--e-2) 0; font-size: var(--t-16); }
+@media (min-width: 768px) and (min-height: 640px) {
+  main.pagina { gap: var(--e-3); padding-block: var(--e-4); }
+  .tarjetaPasos { min-height: calc(var(--alto-campo) * 7); }
+  .tarjeta { gap: var(--e-3); padding: var(--e-4); }
+  .campoTexto { min-height: calc(var(--alto-campo) * 2); }
+}

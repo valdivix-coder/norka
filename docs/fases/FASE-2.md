@@ -280,3 +280,6 @@ Se reproduce a partir de las capturas el salto de un despliegue temporal a produ
 ## Remo 4.0 · bienvenida, cabecera e invitación
 
 [Diseño y excepciones acotadas](../marca/APLICACION-REMO-4.md#bienvenida-y-acceso-al-piloto). Solo cambia la presentación y el acceso visible tras iniciar sesión. El acceso real al laboratorio sigue restringido a invitados; no cambia la puerta de fase.
+
+
+**4-dic-2026 · L-5 parcial y entrada §9.7.** Motor de agrupación por versión/modelo y panel privado por cuenta y familia (últimas 30 órdenes), diferencias por habilidad, fidelidad y esfuerzo; añade registro de tipo, recurrencia y clasificación de pago. Sin inferir origen, gravedad o nivel si faltan datos. Entrada con secuencia casco/horizonte/vela y letras/acentos, reducción de movimiento y oleaje posterior; compactación de escritorio sin recortar contenido. Sin cambios de prompt, Gemini, BD o main. Pendiente CI, navegador físico, métricas de gravedad/tiempo/origen y experimento L-6. Reversión: revertir este commit.
