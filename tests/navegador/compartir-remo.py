@@ -58,42 +58,59 @@ with sync_playwright() as p:
     for esquema in ("dark", "light"):
         pagina.emulate_media(color_scheme=esquema, reduced_motion="no-preference")
         pagina.goto(base, wait_until="load")
+        if esquema == "light":
+            pagina.evaluate("document.documentElement.dataset.tema = 'claro'")
         assert pagina.locator('link[rel="apple-touch-icon"]').count()
         assert pagina.context.new_cdp_session(pagina).send("Page.getInstallabilityErrors") == {"installabilityErrors": []}
+        escena = pagina.locator('[data-mar="activo"]')
+        escena.wait_for()
         isotipo = pagina.locator('[data-dibujo="isotipo"]:visible')
         logo = pagina.locator('[data-dibujo="logotipo"]:visible')
-        assert logo.evaluate("(n) => n.getAnimations({subtree: true}).length") == 0
-        poses = isotipo.evaluate("""n => {
-          const animaciones = n.getAnimations({subtree: true});
-          if (animaciones.length !== 2 || animaciones.some(a => a.effect.getTiming().iterations !== Infinity))
-            throw new Error('Solo el isotipo debe tener una animación continua');
-          animaciones.forEach(a => a.pause());
-          return [0, 1250, 2500, 4999, 5000].map(t => {
-            animaciones.forEach(a => a.currentTime = t);
-            const s = getComputedStyle(n);
-            return [s.transform, getComputedStyle(n.querySelector("svg")).transform];
-          });
+        assert logo.evaluate("(n) => getComputedStyle(n).transform") == "none"
+        assert escena.locator("canvas:visible").count() == 2
+        assert escena.locator("canvas:visible").first.evaluate("n => n.width > 150 && n.height >= 50")
+        poses = escena.evaluate("""async e => {
+          const frente = e.querySelectorAll('canvas')[1];
+          const c = frente.getContext('2d');
+          const resultado = [];
+          for (let i = 0; i < 6; i++) {
+            await new Promise(r => setTimeout(r, 135));
+            resultado.push([
+              e.style.getPropertyValue('--bote-altura'),
+              e.style.getPropertyValue('--bote-escora'),
+              [...c.getImageData(Math.floor(frente.width / 2), 0, 1, frente.height).data].join(',')
+            ]);
+          }
+          return resultado;
         }""")
-        assert poses[0] == poses[-1] and poses[0] != poses[1] and poses[1] != poses[2], poses
-        assert pagina.locator("[data-ola]").count() == 3
-        olas = pagina.locator("[data-ola]").evaluate_all("""ns => ns.map(n => {
-          const [a] = n.getAnimations();
-          if (!a || a.effect.getTiming().iterations !== Infinity) return [];
-          a.pause();
-          const periodo = a.effect.getTiming().duration;
-          return [0, periodo / 2, periodo].map(t => {
-            a.currentTime = t;
-            return getComputedStyle(n).transform;
-          });
-        })""")
-        assert all(len(fases) == 3 and fases[0] == fases[2] and fases[0] != fases[1] for fases in olas), olas
+        assert len({pose[0] for pose in poses}) > 2
+        assert all(abs(float(pose[1].removesuffix("deg"))) <= 3.001 for pose in poses)
+        assert len({pose[2] for pose in poses}) > 2
+        assert isotipo.evaluate("n => getComputedStyle(n.querySelector('svg')).transformOrigin").endswith("px")
+        if os.environ.get("REMO_QA_CAPTURAS"):
+            pagina.screenshot(path=f"{os.environ['REMO_QA_CAPTURAS']}/remo-mar-{esquema}.png")
+
+        # Al salir de la pantalla el cuadro queda quieto, incluso con sesión activa.
+        pagina.evaluate("""() => {
+          const espacio = document.createElement('div');
+          espacio.style.height = '200vh';
+          document.body.append(espacio);
+          window.scrollTo(0, document.body.scrollHeight);
+        }""")
+        pagina.wait_for_timeout(220)
+        antes = escena.evaluate("n => n.style.getPropertyValue('--bote-altura')")
+        pagina.wait_for_timeout(160)
+        assert escena.evaluate("n => n.style.getPropertyValue('--bote-altura')") == antes
+
         pagina.emulate_media(reduced_motion="reduce")
-        pagina.reload(wait_until="load")
-        assert isotipo.evaluate("""n => {
-          return [n, n.querySelector("svg")].map(e => getComputedStyle(e).animationName);
-        }""") == ["none", "none"]
-        assert pagina.locator("[data-ola]").evaluate_all(
-            "ns => ns.map(n => getComputedStyle(n).animationName)"
-        ) == ["none", "none", "none"]
+        pagina.goto(base, wait_until="load")
+        quieto = pagina.locator('[data-mar="quieto"]')
+        quieto.wait_for()
+        assert quieto.evaluate("n => n.style.getPropertyValue('--bote-escora')") == "0.000deg"
+        assert isotipo.evaluate("n => getComputedStyle(n.querySelector('svg')).transform") == "none"
+    respaldo = navegador.new_page(java_script_enabled=False, viewport={"width": 320, "height": 640})
+    respaldo.goto(base)
+    assert respaldo.locator("canvas:visible").count() == 0
+    assert respaldo.locator('svg[viewBox="0 0 280 50"]:visible').count() == 2
     navegador.close()
-print("Remo: tarjeta OG sin sesión, manifest instalable y vaivén accesible verificados.")
+print("Remo: tarjeta OG, instalación, tres capas coordinadas, pausa y respaldo sin JavaScript verificados.")

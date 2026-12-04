@@ -16,10 +16,9 @@ export default async function Entrada({searchParams}: {searchParams: Promise<{co
       <div className={bienvenida.resplandor} aria-hidden="true" />
       <div className={bienvenida.hero}>
         <h1 className={bienvenida.saludo}>{m.bienvenida}</h1>
-        <div className={bienvenida.firma}>
+        <MarDeBienvenida>
           <MarcaDelTema pieza="firma-vertical" />
-          <MarDeBienvenida />
-        </div>
+        </MarDeBienvenida>
         <p className={bienvenida.ancla}>{m.bienvenidaFrase}<br /><span>{m.bienvenidaCierre}</span></p>
         <p className={bienvenida.ayuda}>{m.bienvenidaAyuda}</p>
       </div>
