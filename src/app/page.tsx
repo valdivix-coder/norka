@@ -4,8 +4,8 @@ import { entrada, interfaz as m } from "@/mensajes/es-CL";
 import { MarcaDelTema } from "@/components/interfaz/MarcaDelTema";
 import s from "@/components/interfaz/interfaz.module.css";
 import bienvenida from "@/components/interfaz/bienvenida.module.css";
-import { nombreInstalado } from "@/lib/marca-instalacion";
-export const metadata = { title: nombreInstalado, description: m.descripcion };
+import { metadatosDePortada } from "@/lib/marca-compartir";
+export const metadata = metadatosDePortada();
 export default async function Entrada({searchParams}: {searchParams: Promise<{code?:string;error?:string}>}) {
   const retorno = await searchParams;
   // Si Auth cae en la raíz en vez de su callback, no se canjea ni reenvía el código.

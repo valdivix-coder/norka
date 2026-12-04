@@ -1,6 +1,8 @@
 # Ahora
 
-**Actualizado:** 3 de diciembre de 2026.
+**Actualizado:** 4 de diciembre de 2026.
+**Remo 4.0 · enlace del piloto.** Firma en la vista previa de enlaces y oleaje suave continuo en el isotipo de bienvenida. [Alcance y pruebas](marca/APLICACION-REMO-4.md).
+
 **Remo 4.0 · bienvenida y piloto.** Portada más breve, cabecera con Horizonte y acceso prioritario al laboratorio para las cuentas autorizadas. [Diseño y pruebas](marca/APLICACION-REMO-4.md).
 **Remo 4.0 · instalación y envío.** En fase 2: icono Horizonte, nombre «Remo» en pantalla de inicio y comprobante de evaluación más visible. [Alcance y pruebas](marca/APLICACION-REMO-4.md).
 

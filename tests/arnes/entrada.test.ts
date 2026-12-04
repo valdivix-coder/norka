@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { controlAltasPiloto } from "../../src/lib/entrada/altas-piloto";
+import { FamiliasMemoria } from "../../src/data/familias-memoria";
 import { CuentasMemoria } from "../../src/data/cuentas-memoria";
 import { crearAlmacenCuentasSupabase } from "../../src/data/cuentas-supabase";
 import { resolverEntrada, unirIdentidad } from "../../src/core/usecases/entrar";
@@ -301,6 +303,77 @@ describe("Retorno de la entrada", () => {
     expect(a.cuentas).toHaveLength(0);
     expect(a.sesiones).toHaveLength(0);
   });
+  describe("Altas nuevas en el piloto público", () => {
+    const origen = "https://norka-git-fase-2-neuralia1.vercel.app";
+    const token = "A".repeat(43);
+    const siguiente = `/invitacion/${token}`;
+    const reloj = { ahoraMs: () => 5_000 };
+    const sinConsulta = () => { throw new Error("lectura inesperada"); };
+    function control(extra: Partial<Parameters<typeof controlAltasPiloto>[0]> = {}) {
+      return controlAltasPiloto({ origen, invitados: undefined, siguiente: null, reloj, almacenFamilias: sinConsulta, ...extra });
+    }
+    async function ejecutar(p: PerfilProveedor, permitirNuevaCuenta = control(), a = new CuentasMemoria()) {
+      const r = await procesarRetorno(entrada(), { ...deps(a, p), permitirNuevaCuenta });
+      return { a, r };
+    }
+    it("rechaza al visitante externo sin cuenta, identidad o sesión", async () => {
+      const { a, r } = await ejecutar(perfil());
+      expect(r).toEqual({ tipo: "error", codigo: "requiere_invitacion" });
+      expect([a.cuentas.length, a.identidades.length, a.sesiones.length]).toEqual([0, 0, 0]);
+    });
+    it("admite a la invitada de laboratorio solo con el correo confirmado y exacto", async () => {
+      const lista = control({ invitados: "  ANA@Ejemplo.CL, otra@ejemplo.cl " });
+      expect((await ejecutar(perfil(), lista)).r.tipo).toBe("sesion");
+      const noVerificado = await ejecutar(perfil({ correoVerificado: false }), lista);
+      expect(noVerificado.r).toEqual({ tipo: "error", codigo: "sin_correo_verificado" });
+      expect(noVerificado.a.cuentas).toHaveLength(0);
+      expect((await ejecutar(perfil({ correo: "ana+inventada@ejemplo.cl" }), lista)).r).toEqual({
+        tipo: "error", codigo: "requiere_invitacion",
+      });
+    });
+    it("preserva una identidad conocida y una vinculación verificada a cuenta existente", async () => {
+      const a = new CuentasMemoria();
+      const anterior = await resolverEntrada(perfil(), a);
+      // No hay acceso a la política de altas (ni a la base de familias).
+      const rechazar = async () => { throw new Error("política consultada"); };
+      expect((await ejecutar(perfil({ correoVerificado: false }), rechazar, a)).r.tipo).toBe("sesion");
+      expect((await ejecutar(perfil({ sub: "g-2" }), rechazar, a)).r.tipo).toBe("sesion");
+      expect(a.cuentas.map(c => c.id)).toEqual([anterior.cuenta.id]);
+      expect(a.identidades).toHaveLength(2);
+    });
+    it.each(["vigente", "vencida", "usada", "ausente"] as const)("valida la invitación familiar %s por hash en el servidor", async (estado) => {
+      const aFamilia = new FamiliasMemoria();
+      const h = await hashToken(token);
+      aFamilia.vistaInvitacion = async (recibido) => {
+        expect(recibido).toBe(h);
+        return estado === "ausente" ? null : {
+          familia_nombre: "Ficticia",
+          rol_familiar: "cuidador",
+          participacion: "apoyo",
+          usada: estado === "usada",
+          caduca_en_ms: estado === "vencida" ? 5_000 : 5_001,
+        };
+      };
+      const { a, r } = await ejecutar(perfil(), control({ siguiente, almacenFamilias: () => aFamilia }));
+      const permitido = estado === "vigente";
+      expect(r.tipo).toBe(permitido ? "sesion" : "error");
+      expect([a.cuentas.length, a.identidades.length, a.sesiones.length]).toEqual(permitido ? [1, 1, 1] : [0, 0, 0]);
+    });
+    it("descarta una ruta manipulada y falla sin grabar si el almacén no responde", async () => {
+      const ruta = await ejecutar(perfil(), control({ siguiente: siguiente + "?externo=1" }));
+      expect(ruta.r).toEqual({ tipo: "error", codigo: "requiere_invitacion" });
+      const fallo = await ejecutar(perfil(), control({ siguiente }));
+      expect(fallo.r).toEqual({ tipo: "error", codigo: "fallo" });
+      expect([fallo.a.cuentas.length, fallo.a.identidades.length, fallo.a.sesiones.length]).toEqual([0, 0, 0]);
+    });
+    it("no activa el control en producción, localhost u otros despliegues", async () => {
+      for (const otro of ["https://norka-kappa.vercel.app", "http://localhost:3000", origen + ".example"]) {
+        expect(control({ origen: otro })).toBeUndefined();
+      }
+      expect((await procesarRetorno(entrada(), deps(new CuentasMemoria()))).tipo).toBe("sesion");
+    });
+  });
+
   it("modo unir: exige sesión y suma la identidad a esa cuenta", async () => {
     const a = new CuentasMemoria();
     const inicio = await procesarRetorno(entrada(), deps(a));

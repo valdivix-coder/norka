@@ -1,6 +1,8 @@
 # Estado de la implementación
 
 Se actualiza al cerrar cada tarea, con evidencia. Estados: pendiente · en curso · entregada (espera aprobación) · aprobada.
+**Compartir Remo:** tarjeta pública de portada, piloto con altas acotadas y movimiento accesible de Horizonte. [Evidencia y vuelta atrás](marca/APLICACION-REMO-4.md).
+
 
 **Remo 4.0:** actualización visual de la interfaz implementada de fase 2, con enlace estable de validación para Google y Hoy. [Alcance y comprobaciones](marca/APLICACION-REMO-4.md).
 **Bienvenida:** portada y acceso ajustados; cabecera con Horizonte y tarjeta de piloto solo en cuentas invitadas.

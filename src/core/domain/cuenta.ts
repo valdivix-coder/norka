@@ -39,6 +39,11 @@ export class CorreoNoVerificado extends Error {
     super("CORREO_NO_VERIFICADO");
   }
 }
+export class RequiereInvitacion extends Error {
+  constructor() {
+    super("REQUIERE_INVITACION");
+  }
+}
 export class IdentidadEnOtraCuenta extends Error {
   constructor() {
     super("IDENTIDAD_EN_OTRA_CUENTA");

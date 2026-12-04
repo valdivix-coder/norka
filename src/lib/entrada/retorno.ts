@@ -1,6 +1,7 @@
 import {
   CorreoNoVerificado,
   IdentidadEnOtraCuenta,
+  RequiereInvitacion,
   SesionInvalida,
   type PerfilProveedor,
   type Proveedor,
@@ -8,7 +9,7 @@ import {
 import type { AlmacenCuentas } from "../../core/ports/cuentas";
 import type { AlmacenSesiones } from "../../core/ports/sesiones";
 import type { Reloj } from "../../core/ports/reloj";
-import { resolverEntrada, unirIdentidad } from "../../core/usecases/entrar";
+import { resolverEntrada, unirIdentidad, type PermitirNuevaCuenta } from "../../core/usecases/entrar";
 import { abrirSesion, validarSesion } from "../../core/usecases/sesion";
 import { aleatorioUrl, hashToken } from "./pkce";
 
@@ -20,12 +21,14 @@ export type CodigoError =
   | "incompleto"
   | "sin_correo_verificado"
   | "otra_cuenta"
+  | "requiere_invitacion"
   | "fallo";
 
 export type Dependencias = {
   cuentas: AlmacenCuentas;
   sesiones: AlmacenSesiones;
   reloj: Reloj;
+  permitirNuevaCuenta?: PermitirNuevaCuenta;
   canjear: (
     proveedor: Proveedor,
     codigo: string,
@@ -68,7 +71,7 @@ export async function procesarRetorno(
       return { tipo: "unida" };
     }
 
-    const { cuenta } = await resolverEntrada(perfil, d.cuentas);
+    const { cuenta } = await resolverEntrada(perfil, d.cuentas, d.permitirNuevaCuenta);
     const tokenSesion = aleatorioUrl(32);
     const { caduca_en_ms } = await abrirSesion(
       cuenta.id,
@@ -80,6 +83,8 @@ export async function procesarRetorno(
   } catch (error) {
     if (error instanceof CorreoNoVerificado)
       return { tipo: "error", codigo: "sin_correo_verificado" };
+    if (error instanceof RequiereInvitacion)
+      return { tipo: "error", codigo: "requiere_invitacion" };
     if (error instanceof IdentidadEnOtraCuenta)
       return { tipo: "error", codigo: "otra_cuenta" };
     if (error instanceof SesionInvalida)

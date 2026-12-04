@@ -388,6 +388,8 @@ export const entrada = {
     incompleto: "La entrada se interrumpió. Empieza de nuevo desde aquí.",
     sin_correo_verificado:
       "Esta cuenta no tiene un correo confirmado, así que no pudimos entrar con ella.",
+    requiere_invitacion:
+      "Remo está en piloto. Entra con el correo invitado al laboratorio o abre un enlace de invitación familiar vigente.",
     otra_cuenta:
       "Esa forma de entrar ya pertenece a otra cuenta de remo.",
     fallo: "Algo salió mal de nuestro lado. Intenta de nuevo en un momento.",

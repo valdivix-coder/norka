@@ -1,6 +1,8 @@
 # Fase 2 — Captura
 
 ## Revisión de marca Remo 4.0
+**Portada del piloto:** vista previa de enlaces, icono instalable y oleaje suave continuo. [Ver alcance, restricciones y comprobaciones](../marca/APLICACION-REMO-4.md#portada-para-compartir-y-movimiento-de-horizonte).
+
 
 Esta entrega adapta lo ya implementado; no cambia el estado de captura ni habilita IA o fases nuevas. [Alcance, comprobaciones y vuelta atrás](../marca/APLICACION-REMO-4.md).
 

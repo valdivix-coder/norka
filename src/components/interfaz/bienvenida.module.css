@@ -28,6 +28,25 @@
   inline-size: clamp(150px, 50vw, 220px);
   max-inline-size: 100%;
 }
+/* §8.4: oleaje suave en la firma de portada, sin mover el logotipo.
+   La escora lleva un cuarto de ciclo de desfase, con pivote en la cubierta. */
+@media (prefers-reduced-motion: no-preference) {
+  .portada .firma :global([data-dibujo="isotipo"]) {
+    animation: vaivenAltura 5s ease-in-out infinite;
+  }
+  .portada .firma :global([data-dibujo="isotipo"] svg) {
+    transform-origin: 50% 64.5833%; /* y = 62/96 */
+    animation: vaivenEscora 5s -1.25s ease-in-out infinite;
+  }
+}
+@keyframes vaivenAltura {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(4px); }
+}
+@keyframes vaivenEscora {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
 .ancla {
   margin: var(--e-2) 0 0;
   font: var(--peso-titulo) clamp(var(--t-24), 8vw, var(--t-32)) / 1.12 var(--fuente-titulos);
