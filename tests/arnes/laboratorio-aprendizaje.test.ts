@@ -7,3 +7,5 @@ describe("L-5 métricas",()=>{
  it("distingue ausencia de datos y fidelidad",()=>{expect(resumirAprendizaje([])).toEqual([]);expect(resumirAprendizaje([{...fila,veredicto:"bien",campos_corregidos:0,final:[]}])[0].fieles).toBe(1);});
  it("rechaza datos inválidos",()=>{expect(()=>resumirAprendizaje(null)).toThrow();expect(()=>resumirAprendizaje([{}])).toThrow();});
 });
+
+ it("conserva incertidumbre histórica y mide solo registros con versión coincidente",()=>{const m={version:"7.5",interpretacionMs:1200,revisionMs:4000,grave:"si",origen:"comprension"};const [g]=resumirAprendizaje([fila,{...fila,final:[{cambios:[],medicion:m}]},{...fila,final:[{medicion:{...m,version:"8"}}]}]);expect(g).toMatchObject({total:3,graves:1,gravedadEvaluada:1,tiempos:1,interpretacionMs:1200,revisionMs:4000,origenes:{comprension:1,indeterminado:2}});});

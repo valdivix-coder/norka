@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, useTransition } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Boton } from "@/components/interfaz/Elementos";
 import { guardarEvaluacionAccion, interpretarLaboratorioAccion, type Catalogo } from "@/app/laboratorio/acciones";
 import { PENDIENTE, POR_DEFINIR } from "@/core/usecases/laboratorio-evaluacion";
@@ -17,6 +18,10 @@ type Campo = "titulo" | "persona" | "quien" | "ambito" | "cuando" | "monto";
 // L-3/L-3e: escribir una orden inventada, ver lo que entendió Remo, completar lo que falta, corregir y confirmar
 // o descartar en simulación. Las correcciones quedan marcadas; L-4 las guardará para medir y mejorar.
 export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
+  const router=useRouter();
+  const [medicion,setMedicion]=useState<{version:string;interpretacionMs:number;inicioRevision:number}|null>(null);
+  const [grave,setGrave]=useState<"si"|"no"|"indeterminado">("indeterminado");
+  const [origen,setOrigen]=useState<"comprension"|"presentacion"|"entrada"|"indeterminado">("indeterminado");
   const [texto, setTexto] = useState("");
   const [originales, setOriginales] = useState<readonly FilaLaboratorio[] | null>(null);
   const [filas, setFilas] = useState<FilaLaboratorio[]>([]);
@@ -40,6 +45,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     iniciar(async () => {
       const r = await interpretarLaboratorioAccion(familiaId, texto);
       if (!r.ok) { setError(r.motivo); return; }
+      setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now()});setGrave("indeterminado");setOrigen("indeterminado");
       setOriginales(r.filas); setFilas(r.filas.map((f) => ({ ...f }))); setCatalogo(r.catalogo);
       setProtegidos(r.protegidos); setModelo(r.modelo); setEditando(null);
       setVeredicto(null); setFalto(""); setEnvio("no");
@@ -54,14 +60,14 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     if (!veredicto || !originales) return;
     setEnvio("enviando");
     iniciar(async () => {
-      const r = await guardarEvaluacionAccion({ familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto });
-      if (r.ok) { setEnvio("ok"); setIndicador(r.indicador); } else setEnvio("error");
+      const r = await guardarEvaluacionAccion({ familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen}:undefined });
+      if (r.ok) { setEnvio("ok"); setIndicador(r.indicador); router.refresh(); } else setEnvio("error");
     });
   };
   const reiniciar = () => { setOriginales(null); setFilas([]); setTexto(""); setError(null); setEnvio("no"); };
   const corregida = (f: FilaLaboratorio) => {
     const o = originales?.find((x) => x.id === f.id);
-    return !!o && (["titulo", "persona", "quien", "ambito", "cuando", "monto"] as Campo[]).some((c) => o[c] !== f[c]);
+    return !!o && (["titulo", "persona", "quien", "ambito", "cuando", "monto", "tipo", "recurrencia", "esPago"] as const).some((c) => o[c] !== f[c]);
   };
 
   if (!originales) return (
@@ -218,6 +224,8 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
           <label className={l.editor}>{t.falto}
             <textarea className={l.campoTexto} maxLength={500} value={falto} placeholder={t.faltoEjemplo} onChange={(ev) => setFalto(ev.target.value)} />
           </label>
+          <label className={l.editor}>{t.aprendizaje.gravePregunta}<select className={l.selector} value={grave} onChange={e=>setGrave(e.target.value as typeof grave)}>{(["indeterminado","no","si"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.gravedad[v]}</option>)}</select></label>
+          {veredicto!==null&&veredicto!=="bien"&&<label className={l.editor}>{t.aprendizaje.origenPregunta}<select className={l.selector} value={origen} onChange={e=>setOrigen(e.target.value as typeof origen)}>{(["indeterminado","comprension","presentacion","entrada"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.origenes[v]}</option>)}</select></label>}
           {envio === "error" && <p className={`${l.estado} ${l.error}`} role="alert">{t.errorEnviar}</p>}
           <Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!veredicto || envio === "enviando"} onClick={enviar}>
             {envio === "enviando" ? t.enviando : t.enviar}

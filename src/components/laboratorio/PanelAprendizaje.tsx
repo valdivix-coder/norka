@@ -9,6 +9,8 @@ export function PanelAprendizaje({grupos}:{grupos:ReturnType<typeof resumirApren
   {grupos===null?<p>{p.noDisponible}</p>:grupos.length===0?<p>{p.sinDatos}</p>:grupos.map(g=><section key={JSON.stringify([g.version,g.modelo])}>
     <h3>{p.version(g.version,g.modelo)}</h3>
     <dl><dt>{p.ordenes}</dt><dd>{g.total}</dd><dt>{p.fieles}</dt><dd>{g.fieles}/{g.total}</dd><dt>{p.revision}</dt><dd>{g.conRevision}/{g.total}</dd><dt>{p.campos}</dt><dd>{(g.campos/g.total).toLocaleString("es-CL",{maximumFractionDigits:1})}</dd><dt>{p.descartadas}</dt><dd>{g.descartadas}</dd></dl>
+    <dl><dt>{p.graves}</dt><dd>{g.gravedadEvaluada?`${g.graves}/${g.gravedadEvaluada}`:p.sinMedicion}</dd><dt>{p.sinGravedad}</dt><dd>{g.total-g.gravedadEvaluada}</dd><dt>{p.velocidad}</dt><dd>{g.tiempos?`${(g.interpretacionMs/g.tiempos/1000).toFixed(1)} s · n=${g.tiempos}`:p.sinMedicion}</dd><dt>{p.tiempoRevision}</dt><dd>{g.tiempos?`${(g.revisionMs/g.tiempos/1000).toFixed(1)} s · n=${g.tiempos}`:p.sinMedicion}</dd></dl>
+    <h3>{p.origenPregunta}</h3><dl>{(Object.keys(g.origenes) as (keyof typeof g.origenes)[]).map(o=><div key={o} style={{display:"contents"}}><dt>{p.origenes[o]}</dt><dd>{g.origenes[o]}</dd></div>)}</dl>
     <h3>{p.diferencias}</h3><dl>{(Object.keys(g.correcciones) as (keyof typeof g.correcciones)[]).map(c=><div key={c} style={{display:"contents"}}><dt>{p.habilidades[c]}</dt><dd>{g.correcciones[c]}/{g.total}</dd></div>)}</dl>
   </section>)}
   <p className={l.nota}>{p.limite}</p>

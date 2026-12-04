@@ -14,10 +14,10 @@ export async function guardarEvaluacionLaboratorio(c:Config,fila:FilaEvaluacion)
  if(!r.ok)throw new Error("GUARDAR_EVALUACION_"+r.status);
 }
 // Últimas 30 evaluaciones de la cuenta (la ventana de los indicadores de RUTA-PRUEBA-REAL).
-export async function evaluacionesRecientes(c:Config,cuentaId:string){
+export async function evaluacionesRecientes(c:Config,cuentaId:string,familiaId?:string){
  const u=new URL("/rest/v1/laboratorio_evaluaciones",c.url);
  u.searchParams.set("select","veredicto,campos_corregidos,descartadas");
- u.searchParams.set("cuenta_id","eq."+cuentaId);u.searchParams.set("order","creada_en.desc");u.searchParams.set("limit","30");
+ u.searchParams.set("cuenta_id","eq."+cuentaId);if(familiaId)u.searchParams.set("familia_id","eq."+familiaId);u.searchParams.set("order","creada_en.desc");u.searchParams.set("limit","30");
  const r=await (c.solicitar??fetch)(u,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:base(c)});
  if(!r.ok)throw new Error("LEER_EVALUACIONES_"+r.status);
  return await r.json() as {veredicto:string;campos_corregidos:number;descartadas:number}[];

@@ -1,7 +1,7 @@
 // L-5: agrega diferencias observadas, no atribuye causas sin evidencia.
 const CAMPOS=["titulo","persona","quien","ambito","cuando","monto","tipo","recurrencia","esPago"] as const;
 type Campo=typeof CAMPOS[number];
-type Grupo={version:string;modelo:string|null;total:number;fieles:number;conRevision:number;campos:number;descartadas:number;correcciones:Record<Campo,number>};
+type Grupo={version:string;modelo:string|null;total:number;fieles:number;conRevision:number;campos:number;descartadas:number;correcciones:Record<Campo,number>;graves:number;gravedadEvaluada:number;tiempos:number;interpretacionMs:number;revisionMs:number;origenes:Record<"comprension"|"presentacion"|"entrada"|"indeterminado",number>};
 const objeto=(x:unknown):x is Record<string,unknown>=>typeof x==="object"&&x!==null&&!Array.isArray(x);
 export function resumirAprendizaje(datos:unknown):Grupo[]{
  if(!Array.isArray(datos))throw new Error("DATOS_INVALIDOS");
@@ -11,8 +11,14 @@ export function resumirAprendizaje(datos:unknown):Grupo[]{
   const modelo=typeof f.modelo==="string"?f.modelo:null;
   const clave=JSON.stringify([f.version_prompt,modelo]);
   let g=grupos.get(clave);
-  if(!g){g={version:f.version_prompt,modelo,total:0,fieles:0,conRevision:0,campos:0,descartadas:0,correcciones:Object.fromEntries(CAMPOS.map(c=>[c,0])) as Record<Campo,number>};grupos.set(clave,g);}
+  if(!g){g={version:f.version_prompt,modelo,total:0,fieles:0,conRevision:0,campos:0,descartadas:0,graves:0,gravedadEvaluada:0,tiempos:0,interpretacionMs:0,revisionMs:0,origenes:{comprension:0,presentacion:0,entrada:0,indeterminado:0},correcciones:Object.fromEntries(CAMPOS.map(c=>[c,0])) as Record<Campo,number>};grupos.set(clave,g);}
   g.total++;
+  const primera=f.final[0];const m=objeto(primera)&&objeto(primera.medicion)?primera.medicion:null;
+  if(m&&m.version===f.version_prompt){
+   if(m.grave==="si"||m.grave==="no"){g.gravedadEvaluada++;if(m.grave==="si")g.graves++;}
+   if(typeof m.interpretacionMs==="number"&&Number.isFinite(m.interpretacionMs)&&m.interpretacionMs>=0&&typeof m.revisionMs==="number"&&Number.isFinite(m.revisionMs)&&m.revisionMs>=0){g.tiempos++;g.interpretacionMs+=m.interpretacionMs;g.revisionMs+=m.revisionMs;}
+   if(m.origen==="comprension"||m.origen==="presentacion"||m.origen==="entrada")g.origenes[m.origen]++;else g.origenes.indeterminado++;
+  }else g.origenes.indeterminado++;
   if(f.veredicto==="bien"&&f.campos_corregidos===0&&f.descartadas===0)g.fieles++;
   else g.conRevision++;
   g.campos+=f.campos_corregidos;g.descartadas+=f.descartadas;

@@ -14,11 +14,12 @@ import { VERSION_LABORATORIO } from "@/data/laboratorio-gemini";
 
 export type Catalogo = { personas: string[]; integrantes: string[]; ambitos: string[]; autor: string };
 export type RespuestaLaboratorio =
-  | { ok: true; filas: NonNullable<ReturnType<typeof filasDeLaboratorio>>; protegidos: number; modelo: string | null; catalogo: Catalogo }
+  | { ok: true; filas: NonNullable<ReturnType<typeof filasDeLaboratorio>>; protegidos: number; modelo: string | null; catalogo: Catalogo; version: string; interpretacionMs: number }
   | { ok: false; motivo: "sin_clave" | "saturado" | "no_entendido" | "texto" | "sesion" | "fallo" };
 
 export async function interpretarLaboratorioAccion(familiaId: string, texto: unknown): Promise<RespuestaLaboratorio> {
   try {
+    const inicio = performance.now();
     const limpio = validarTextoLaboratorio(texto);
     if (!limpio) return { ok: false, motivo: "texto" };
     if (!esUuid(familiaId)) return { ok: false, motivo: "sesion" };
@@ -44,7 +45,7 @@ export async function interpretarLaboratorioAccion(familiaId: string, texto: unk
     });
     const filas = filasDeLaboratorio(resultado, limpio);
     const catalogo: Catalogo = { personas: familia.personas_a_cargo, integrantes: familia.integrantes, ambitos: familia.ambitos, autor: familia.autor };
-    return filas ? { ok: true, filas, protegidos: nombresProtegidos, modelo: cliente?.modeloUsado() ?? null, catalogo } : { ok: false, motivo: "no_entendido" };
+    return filas ? { ok: true, filas, protegidos: nombresProtegidos, modelo: cliente?.modeloUsado() ?? null, catalogo, version: VERSION_LABORATORIO, interpretacionMs: Math.round(performance.now()-inicio) } : { ok: false, motivo: "no_entendido" };
   } catch (e) {
     // Solo una categoría técnica: nunca la frase, los nombres ni la respuesta.
     console.warn("laboratorio_interpretar", e instanceof Error ? e.message.slice(0, 60) : "desconocido");
@@ -64,11 +65,11 @@ export async function guardarEvaluacionAccion(datos: unknown): Promise<Respuesta
     const r = resumirEvaluacion(e.propuesta, e.final, e.estados);
     const { url, claveServicio } = configuracion();
     await guardarEvaluacionLaboratorio({ url, claveServicio }, {
-      familia_id: e.familiaId, cuenta_id: acceso.cuentaId, version_prompt: VERSION_LABORATORIO, modelo: e.modelo,
-      texto: e.texto, propuesta: e.propuesta, final: r.final, veredicto: e.veredicto, falto: e.falto.trim() || null,
+      familia_id: e.familiaId, cuenta_id: acceso.cuentaId, version_prompt: e.medicion?.version ?? VERSION_LABORATORIO, modelo: e.modelo,
+      texto: e.texto, propuesta: e.propuesta, final: r.final.map((f,i)=>i===0&&e.medicion?{...f,medicion:e.medicion}:f), veredicto: e.veredicto, falto: e.falto.trim() || null,
       tareas: r.tareas, tareas_corregidas: r.tareas_corregidas, campos_corregidos: r.campos_corregidos, descartadas: r.descartadas,
     });
-    return { ok: true, indicador: indicadores(await evaluacionesRecientes({ url, claveServicio }, acceso.cuentaId)) };
+    return { ok: true, indicador: indicadores(await evaluacionesRecientes({ url, claveServicio }, acceso.cuentaId,e.familiaId)) };
   } catch (error) {
     console.warn("laboratorio_guardar", error instanceof Error ? error.message.slice(0, 60) : "desconocido");
     return { ok: false };
