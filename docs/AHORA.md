@@ -1,5 +1,7 @@
 # Ahora
 
+**Fase 2 · cierre técnico de captura manual.** Se evita esperar el reloj si llega otra captura mientras se sincroniza. La vista sin conexión vuelve a comprobar el destino antes de cada guardado y conserva como borrador si hay dos cuentas en conflicto. El recorrido simulado no usa Gemini. [Prueba física pendiente](fases/GUIA-PRUEBA-FASE-2-IPHONE.md).
+
 **Entrada única y laboratorio:** portada animada compartida por `/` y `/entrar`; Google directo, sesión válida a Cuenta, invitaciones y errores preservados. Texto «Ayúdanos a entrenar la IA de remo», marca en minúsculas y aviso de nombres externos retirado del tutorial y captura; se mantiene la instrucción de órdenes inventadas. Sin cambios de OAuth, datos, IA ni producción. Pruebas de navegador actualizadas; ejecución y verificación física pendientes. Reversión: revertir el commit de esta revisión.
 
 **Actualizado:** 4 de diciembre de 2026.

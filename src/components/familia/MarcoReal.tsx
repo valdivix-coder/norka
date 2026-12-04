@@ -1,5 +1,5 @@
 "use client";
-import { createContext,useContext,useState,useSyncExternalStore,useEffect,useRef,useCallback,type ReactNode } from "react";
+import { createContext,useContext,useState,useSyncExternalStore,useEffect,useRef,useCallback,useMemo,type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { vozWeb,vibracionWeb } from "@/data/voz-web";
 import type { SesionVoz } from "@/core/ports/voz";
@@ -11,6 +11,7 @@ import { interfaz as m, captura as textos } from "@/mensajes/es-CL";
 import { guardarCapturaAccion, editarCapturaAccion } from "@/app/familia/captura-acciones";
 import { prepararCapturaSinConexion, type EstadoCapturaOffline } from "@/data/captura-offline-web";
 import { colaCapturasWeb, listarBorradoresLocales, asignarBorradorLocal } from "@/data/cola-capturas-web";
+import { coordinarSincronizacionCaptura } from "@/lib/familia/coordinar-sincronizacion-captura";
 import { sincronizarCapturas } from "@/core/usecases/capturas";
 import type { CapturaPendiente, TareaCapturada } from "@/core/domain/captura";
 import s from "@/components/interfaz/interfaz.module.css";
@@ -58,7 +59,6 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   useEffect(()=>{let activa=true;const preparar=()=>{void prepararCapturaSinConexion(cuentaId,familiaId).then(e=>{if(activa)ponerEstadoOffline(e);});};preparar();window.addEventListener("online",preparar);return()=>{activa=false;window.removeEventListener("online",preparar);};},[cuentaId,familiaId]);
   const enLinea=useSyncExternalStore(escucharConexion,conectado,conectadoServidor);
   const router=useRouter();
-  const bloqueo=useRef(false);
   const enviando=useRef(false);
   const id=useRef<string|null>(null);
   const guardar=useCallback(async (entrada:unknown)=>{
@@ -66,9 +66,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     if(!r.ok) throw new Error("CAPTURA_NO_GUARDADA");
     return r.guardada;
   },[familiaId,cuentaId]);
-  const sincronizar=useCallback(async ()=>{
-    if(bloqueo.current) return;
-    bloqueo.current=true;
+  const sincronizar=useMemo(()=>coordinarSincronizacionCaptura(async ()=>{
     try{
       if(navigator.onLine){
         ponerBorradores(await listarBorradoresLocales().catch(()=>[]));
@@ -80,8 +78,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
         }
       }else ponerPendientes((await colaCapturasWeb.listar(cuentaId,familiaId)).length);
     }catch{/* La cola persistente se conserva; no se confirma un envío fallido. */}
-    finally{bloqueo.current=false;}
-  },[cuentaId,familiaId,guardar,router]);
+  }),[cuentaId,familiaId,guardar,router]);
   useEffect(()=>{
     const iniciar=()=>void sincronizar();
     const visible=()=>{if(document.visibilityState==="visible") iniciar();};

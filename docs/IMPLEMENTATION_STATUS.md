@@ -1,5 +1,7 @@
 # Estado de la implementación
 
+**Fase 2 · captura manual.** Sincronización consecutiva y recuperación offline reforzadas; entrada única probada con sesión sintética. Falta cronometraje físico, evidencia oficial de interpretación y aprobación de fase 2. Fase 3: [traspaso técnico](fases/PREPARACION-FASE-3.md), no iniciada.
+
 **Entrada única y laboratorio:** portada animada compartida por `/` y `/entrar`; Google directo, sesión válida a Cuenta, invitaciones y errores preservados. Texto «Ayúdanos a entrenar la IA de remo», marca en minúsculas y aviso de nombres externos retirado del tutorial y captura; se mantiene la instrucción de órdenes inventadas. Sin cambios de OAuth, datos, IA ni producción. Pruebas de navegador actualizadas; ejecución y verificación física pendientes. Reversión: revertir el commit de esta revisión.
 
 Se actualiza al cerrar cada tarea, con evidencia. Estados: pendiente · en curso · entregada (espera aprobación) · aprobada.

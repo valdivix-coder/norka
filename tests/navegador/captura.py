@@ -3,10 +3,11 @@ import asyncio, json, os
 from pathlib import Path
 from playwright.async_api import async_playwright, expect
 from servidor_qa import FAMILIA,TOKEN
-URL=os.environ["NORKA_URL"]
-BASE=f"{URL}/familia/{FAMILIA}"
+from red_qa import RedQA
 OUT=Path(os.environ["NORKA_QA_OUT"])
-async def main():
+async def main(red):
+    URL=red.url
+    BASE=f"{URL}/familia/{FAMILIA}"
     OUT.mkdir(parents=True,exist_ok=True)
     async with async_playwright() as p:
         browser=await p.chromium.launch()
@@ -17,7 +18,6 @@ async def main():
         page.on("pageerror",lambda e:errores.append(str(e)))
         # La entrada principal debe llevar a la familia real, no a la muestra.
         await page.goto(URL+"/")
-        await page.get_by_role("link",name="Entrar con mi cuenta",exact=True).click()
         await expect(page).to_have_url(URL+"/cuenta")
         await page.get_by_role("link",name="Mi familia",exact=True).click()
         await expect(page).to_have_url(BASE+"/hoy")
@@ -42,9 +42,11 @@ async def main():
             await captura("QA "+nombre)
             await expect(page.get_by_text("Tu captura quedó guardada. Por revisar.",exact=True)).to_be_visible(timeout=20000)
         await page.goto(BASE+"/hoy")
+        red.cortada.set()
         await ctx.set_offline(True)
         await captura("QA sin conexión")
         await expect(page.get_by_text("1 captura por enviar",exact=True)).to_be_visible()
+        red.cortada.clear()
         await ctx.set_offline(False)
         await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA sin conexión",exact=True)).to_be_visible(timeout=25000)
         resultado=page.get_by_role("region",name="Resultado de captura")
@@ -90,25 +92,47 @@ async def main():
         await page.wait_for_function("!!navigator.serviceWorker.controller")
         # Reproducir la pérdida de sessionStorage observada en el navegador iOS.
         await page.evaluate("sessionStorage.clear()")
+        red.cortada.set()
         await ctx.set_offline(True)
         respuesta=await page.reload()
-        print("Recarga offline",respuesta.status if respuesta else None, page.url,await page.title())
+        assert respuesta and respuesta.from_service_worker and respuesta.status == 200
+        print("Recarga desde el service worker", page.url, await page.title(), flush=True)
         await expect(page.get_by_role("heading",name="Sin conexión",exact=True)).to_be_visible(timeout=15000)
         await page.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill("QA recarga offline")
         await page.get_by_role("button",name="Guardar en este teléfono").click()
         await expect(page.get_by_text("1 captura por enviar",exact=True)).to_be_visible()
         await page.reload()
         await expect(page.get_by_text("1 captura por enviar",exact=True)).to_be_visible()
+        # Aun con red encendida en el dispositivo, el origen puede estar caído.
+        # El proxy sigue bloqueando la red del worker; no debe salir del shell.
+        await ctx.set_offline(False)
+        await expect(page.get_by_role("heading", name="Sin conexión")).to_be_visible()
+        # Con dos cuentas contradictorias, no se conoce con seguridad el destino.
+        await page.evaluate("""() => {
+            const clave = 'norka-contexto-captura-v1';
+            sessionStorage.setItem(clave, localStorage.getItem(clave));
+            const otro = JSON.parse(localStorage.getItem(clave));
+            otro.cuentaId = '00000000-0000-4000-8000-000000000099';
+            localStorage.setItem(clave, JSON.stringify(otro));
+        }""")
+        await page.reload()
+        await expect(page.get_by_text("Tus borradores quedan en este teléfono",exact=False)).to_be_visible()
+        await expect(page.get_by_text("0 capturas por enviar",exact=True)).to_be_visible()
         # Sin contexto de cuenta: sigue permitiendo capturar, pero no asigna ni envía.
         await page.evaluate("localStorage.removeItem('norka-contexto-captura-v1'); sessionStorage.clear()")
-        await page.reload()
+        respuesta=await page.reload()
+        assert respuesta and respuesta.from_service_worker and respuesta.status == 200
+        assert red.rechazos > 0
         await expect(page.get_by_text("Tus borradores quedan en este teléfono",exact=False)).to_be_visible()
         await page.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill("QA borrador sin destino")
         await page.get_by_role("button",name="Guardar en este teléfono").click()
         await expect(page.get_by_text("Borrador guardado en este teléfono.",exact=False)).to_be_visible()
+        await expect(page.get_by_text("1 captura por enviar",exact=True)).to_be_visible()
         await page.reload()
         await expect(page.get_by_text("1 captura por enviar",exact=True)).to_be_visible()
+        red.cortada.clear()
         await ctx.set_offline(False)
+        await page.get_by_role("button",name="Volver a mi familia").click()
         await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA recarga offline",exact=True)).to_have_count(1,timeout=25000)
         await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA borrador sin destino",exact=True)).to_have_count(0)
         await page.get_by_role("button",name="Revisar borradores",exact=True).click()
@@ -122,4 +146,5 @@ async def main():
         await browser.close()
     print("Captura: cinco destinos + desconexión + persistencia sin duplicados aprobadas")
     (OUT/"capturas-fase-2.json").write_text(json.dumps({"destinos":5,"offline":True,"persistencia":True,"errores":errores}))
-asyncio.run(main())
+with RedQA(os.environ["NORKA_URL"]) as red:
+    asyncio.run(main(red))

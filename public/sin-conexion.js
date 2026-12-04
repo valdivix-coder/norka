@@ -6,17 +6,25 @@
   const clave="norka-contexto-captura-v1";
   const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   const $=id=>document.getElementById(id);
-  let contexto=null,ocupada=false;
-  try{
-    let c=null;
-    // Si la pestaña se reconstruye, recuperar el destino persistente.
-    // Un destino explícito distinto no puede utilizar el de otra familia.
-    try{c=JSON.parse(localStorage.getItem(clave)||"null");}catch{/* usar alternativa */}
-    if(!c)try{c=JSON.parse(sessionStorage.getItem(clave)||"null");}catch{/* borrador sin destino */}
+  const ayudaConDestino=$("ayuda").textContent;
+  const ayudaSinDestino="Puedes capturar ahora. Tus borradores quedan en este teléfono hasta que confirmes su destino al volver a entrar.";
+  let ocupada=false,conteo=0,recuperacionPendiente=false;
+  function leer(almacen){
+    try{
+      const c=JSON.parse(window[almacen].getItem(clave)||"null");
+      return c&&uuid.test(c.cuentaId)&&uuid.test(c.familiaId)&&Number.isFinite(c.hasta)&&Date.now()<c.hasta?c:null;
+    }catch{return null;}
+  }
+  function actualizarDestino(){
+    const pestana=leer("sessionStorage"),persistente=leer("localStorage");
     const familia=location.pathname.split("/")[2];
     const entrada=["/","/cuenta","/cuenta/","/entrar","/entrar/"].includes(location.pathname);
-    if(c&&uuid.test(c.cuentaId)&&uuid.test(c.familiaId)&&(familia===c.familiaId||entrada)&&Date.now()<c.hasta)contexto=c;
-  }catch{/* Sin contexto: no guardar para una cuenta desconocida. */}
+    const coincide=c=>c&&(entrada||c.familiaId===familia);
+    const destino=pestana&&persistente&&pestana.cuentaId!==persistente.cuentaId?null:
+      (coincide(pestana)?pestana:coincide(persistente)?persistente:null);
+    $("ayuda").textContent=destino?ayudaConDestino:ayudaSinDestino;
+    return destino;
+  }
   function abrir(){
     return new Promise((resolve,reject)=>{
       const r=indexedDB.open("norka-capturas",1);
@@ -33,9 +41,11 @@
   }
   const sinDestino={cuentaId:"sin-contexto",familiaId:"sin-contexto"};
   async function contar(){
-    const destino=contexto??sinDestino;
+    const consulta=++conteo;
+    const destino=actualizarDestino()??sinDestino;
     const prefijo=destino.cuentaId+":"+destino.familiaId+":";
     const n=await operar("readonly",s=>s.count(IDBKeyRange.bound(prefijo,prefijo+"\uffff")));
+    if(consulta!==conteo)return;
     $("pendientes").textContent=n===1?"1 captura por enviar":n+" capturas por enviar";
   }
   function volver(){
@@ -43,28 +53,36 @@
       $("estado").textContent="Guarda el texto antes de volver.";return;
     }
     if(!navigator.onLine){$("estado").textContent="Todavía no hay conexión.";return;}
-    if(contexto&&location.pathname.split("/")[2]!==contexto.familiaId)location.replace("/familia/"+contexto.familiaId+"/hoy");else location.reload();
+    const destino=actualizarDestino();
+    if(destino&&location.pathname.split("/")[2]!==destino.familiaId)location.replace("/familia/"+destino.familiaId+"/hoy");else location.reload();
   }
   $("volver").addEventListener("click",volver);
-  window.addEventListener("online",()=>{$("estado").textContent="Volvió la conexión. Vuelve a tu familia para enviar las capturas.";if(!ocupada&&!$("texto").value.trim())volver();});
-  if(!contexto){
-    $("ayuda").textContent="Puedes capturar ahora. Tus borradores quedan en este teléfono hasta que confirmes su destino al volver a entrar.";
-  }
+  window.addEventListener("online",()=>{
+    recuperacionPendiente=true;
+    $("estado").textContent="Volvió la conexión. Vuelve a tu familia para enviar las capturas.";
+    if(!ocupada&&!$("texto").value.trim())volver();
+  });
+  window.addEventListener("storage",e=>{
+    if(e.key!==null&&e.key!==clave)return;
+    if(e.storageArea===localStorage&&(e.key===null||e.newValue===null)){
+      try{sessionStorage.removeItem(clave);}catch{/* no hay contexto de pestaña */}
+    }
+    void contar().catch(()=>{});
+  });
   $("captura").hidden=false;
   contar().catch(()=>{$("estado").textContent="No se pudo abrir el almacenamiento local.";});
   $("form").addEventListener("submit",async e=>{
     e.preventDefault();
     const texto=$("texto").value;
     if(ocupada||!texto.trim())return;
-    if(contexto&&Date.now()>=contexto.hasta)contexto=null;
-    const destino=contexto??sinDestino;
+    const destino=actualizarDestino()??sinDestino;
     ocupada=true;$("guardar").disabled=true;
     try{
       const id=crypto.randomUUID(),p={id,texto,origen:"texto",cuentaId:destino.cuentaId,familiaId:destino.familiaId};
       await operar("readwrite",s=>s.put({...p,llave:[p.cuentaId,p.familiaId,p.id].join(":")}));
-      $("texto").value="";$("estado").textContent=contexto?"Guardada en este teléfono. Se enviará cuando sea posible.":"Borrador guardado en este teléfono. Confirma su destino al entrar.";
-      await contar();
-      if(navigator.onLine){ocupada=false;volver();}
+      $("texto").value="";$("estado").textContent=destino===sinDestino?"Borrador guardado en este teléfono. Confirma su destino al entrar.":"Guardada en este teléfono. Se enviará cuando sea posible.";
+      await contar().catch(()=>{});
+      if(recuperacionPendiente&&navigator.onLine){ocupada=false;volver();}
     }catch{$("estado").textContent="No se pudo guardar. Conservamos el texto: vuelve a intentarlo.";}
     finally{ocupada=false;$("guardar").disabled=false;}
   });
