@@ -28,8 +28,26 @@ export async function evaluacionesParaAprendizaje(c:Config,cuentaId:string,famil
  u.searchParams.set("select","version_prompt,modelo,veredicto,campos_corregidos,descartadas,final,falto");
  u.searchParams.set("cuenta_id","eq."+cuentaId);
  u.searchParams.set("familia_id","eq."+familiaId);
- u.searchParams.set("order","creada_en.desc");u.searchParams.set("limit","30");
- const r=await (c.solicitar??fetch)(u,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:base(c)});
- if(!r.ok)throw new Error("LEER_APRENDIZAJE_"+r.status);
- return await r.json() as unknown;
+ u.searchParams.set("order","creada_en.desc,id.desc");
+ u.searchParams.set("limit","30");
+ type GrupoReciente = {version_prompt:string;modelo:string|null};
+ async function leer(url:URL):Promise<GrupoReciente[]> {
+   const r=await (c.solicitar??fetch)(url,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:base(c)});
+   if(!r.ok)throw new Error("LEER_APRENDIZAJE_"+r.status);
+   return r.json();
+ }
+ const recientes=await leer(u);
+ if(recientes.length<30)return recientes;
+ const grupos=new Map<string,GrupoReciente>();
+ for(const fila of recientes)grupos.set(JSON.stringify([fila.version_prompt,fila.modelo]),fila);
+ if(grupos.size===1)return recientes;
+
+ // Mantiene los grupos visibles del panel y completa su ventana por separado.
+ const ventanas=await Promise.all(Array.from(grupos.values(),grupo=>{
+   const url=new URL(u);
+   url.searchParams.set("version_prompt","eq."+grupo.version_prompt);
+   url.searchParams.set("modelo",grupo.modelo===null?"is.null":"eq."+grupo.modelo);
+   return leer(url);
+ }));
+ return ventanas.flat();
 }

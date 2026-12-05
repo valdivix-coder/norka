@@ -1,5 +1,7 @@
 # Ahora
 
+**5-dic · L5 y guía original.** La guía Remo 4.0 ya está en `docs/marca/remo-guia-grafica-4.0.pdf` (77 páginas, huella cotejada). El panel conserva los grupos presentes en las últimas 30 evaluaciones de la cuenta y familia y recupera hasta 30 por cada versión y modelo, con desempate por ID. Control sintético: 29 A y 1 B recientes más una A anterior producen 30 A y 1 B. Pendientes para L5: medir un toque y tiempo hasta guardado, y comprobar unicidad ante reintentos. L6 requiere piloto humano y contraste independiente. Fase 3 sigue en preparación. Para revertir esta entrega, revertir el commit en la rama de trabajo.
+
 ## 5 de diciembre · Laboratorio de voz y estado de L5/L6
 
 El tutorial tiene cuatro hojas. La tercera permite probar el permiso de reconocimiento del navegador y cerrar el micrófono inmediatamente. En la captura, mantener presionado el botón compartido con la app dicta en es-CL; soltar añade texto revisable y deslizar cancela. Interpretar sigue siendo una acción explícita. Botón, tarjeta, tokens y SVG de Remo 4.0 reutilizados. El navegador puede procesar voz en línea y volver a pedir permiso. Usar órdenes inventadas.

@@ -466,7 +466,7 @@ export const familia = {
 
 export const laboratorio = {
   aprendizaje: {
-    titulo:"Cómo está aprendiendo remo", ventana:"Tus últimas 30 órdenes evaluadas en esta familia, separadas por versión y modelo.",
+    titulo:"Cómo está aprendiendo remo", ventana:"Por cada versión y modelo usados en tus últimas 30 evaluaciones, se muestran hasta 30 órdenes de ese grupo en esta familia.",
     noDisponible:"No se pudieron leer tus evaluaciones.", sinDatos:"Todavía no hay órdenes evaluadas.",
     version:(v:string,m:string|null)=>"Versión "+v+" · "+(m??"Modelo sin dato"),
     ordenes:"Órdenes evaluadas", fieles:"Entendidas a la primera", revision:"Necesitaron revisión", campos:"Cambios por orden", descartadas:"Acciones descartadas",

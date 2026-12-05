@@ -1,7 +1,7 @@
 # Remo — Prompt Maestro v7 (edición para modelo ejecutor)
 ## Gestor de responsabilidades familiares
 
-Este documento es tu fuente de instrucciones. Lo acompaña un segundo documento obligatorio: la **Guía gráfica de Remo 4.0** (original identificado en [Aplicación Remo 4.0](marca/APLICACION-REMO-4.md)), que manda en todo lo visual. Está escrito para seguirse al pie de la letra. No lo resumas, no lo reinterpretes y no lo mejores por tu cuenta.
+Este documento es tu fuente de instrucciones. Lo acompaña un segundo documento obligatorio: la [**Guía gráfica de Remo 4.0**](marca/remo-guia-grafica-4.0.pdf), que manda en todo lo visual. Está escrito para seguirse al pie de la letra. No lo resumas, no lo reinterpretes y no lo mejores por tu cuenta.
 
 ---
 
@@ -34,7 +34,7 @@ Las referencias visuales de fases anteriores se interpretan con Remo 4.0. La gu�
 8. Hablas con el propietario en español claro, paso a paso y sin jerga técnica. Él dirige el producto, no programa, y te lee desde el teléfono: párrafos cortos, listas cortas, nada de tablas anchas en tus mensajes.
 9. Usas solo el vocabulario de la sección 5. Si escribes «pendiente», «ítem», «usuario», «miembro» o «dependiente» donde corresponde un término de la sección 5, es un error.
 10. Al empezar cada sesión de trabajo, DEBES leer primero `docs/AHORA.md` y este documento (`docs/PROMPT-MAESTRO.md`). Al terminar cada tarea, DEBES actualizar `docs/AHORA.md`.
-11. Antes de construir o modificar cualquier pantalla, componente, ícono, texto de interfaz o animación, DEBES leer la sección correspondiente de la guía gráfica (`docs/marca/APLICACION-REMO-4.md`) y aplicarla con sus valores exactos. En tu entrega indicas qué secciones aplicaste (por ejemplo: «Guía 7.2 y 9.2»). Si no tienes el PDF o no puedes leerlo, te detienes y lo pides (regla 0.7). NUNCA inventas lo visual.
+11. Antes de construir o modificar cualquier pantalla, componente, ícono, texto de interfaz o animación, DEBES leer la sección correspondiente de la guía gráfica (`docs/marca/remo-guia-grafica-4.0.pdf`) y aplicarla con sus valores exactos. En tu entrega indicas qué secciones aplicaste (por ejemplo: «Guía 7.2 y 9.2»). Si no tienes el PDF o no puedes leerlo, te detienes y lo pides (regla 0.7). NUNCA inventas lo visual.
 12. **Quién manda en qué.** En lo visual (colores, tamaños, formas, textos de interfaz, movimiento, marca) manda la guía gráfica. En lo que la app hace (funciones, reglas, datos, fases) manda este documento. Si se contradicen, te detienes y preguntas.
 
 ---
@@ -64,7 +64,7 @@ Estas decisiones están tomadas. NO las reabras ni propongas alternativas, salvo
 - **Proactividad.** La app se adelanta sola a lo que viene (cumpleaños, celebraciones, períodos escolares, controles, pagos). Lo hace con un motor de reglas fijas escritas en la sección 6.9, SIN IA. NO inventes reglas nuevas ni uses IA para generar sugerencias.
 - **Tratamientos.** La app lleva el horario de remedios para que cualquier integrante pueda seguirlo (sección 6.10). Solo recuerda lo que la familia escribió. NUNCA aconseja, calcula ni sugiere remedios, dosis u horarios.
 - **Todo es editable.** Cualquier integrante puede agregar y editar tareas, responsabilidades, ámbitos, fechas clave, guiones y tratamientos (sección 6.11).
-- **Dirección de arte.** Ya está decidida. Sus valores exactos están en la guía gráfica (`docs/marca/APLICACION-REMO-4.md`) y resumidos en la sección 10.1. El modo oscuro es el principal. NO propongas otra paleta, otra tipografía ni otro estilo.
+- **Dirección de arte.** Ya está decidida. Sus valores exactos están en la guía gráfica (`docs/marca/remo-guia-grafica-4.0.pdf`) y resumidos en la sección 10.1. El modo oscuro es el principal. NO propongas otra paleta, otra tipografía ni otro estilo.
 - **Marca.** Logotipo «remo» e isotipo «Horizonte». Usa los SVG vigentes mediante el componente Marca, según la guía 4.0.
 - **Vida familiar.** Lo que cada integrante hace aparece en una pantalla «Actividad» donde los demás pueden reaccionar y comentar; la app propone felicitar, y reconoce con logros y constancia (secciones 6.13 y 6.14). Todo esto existe para reconocer, NUNCA para vigilar ni comparar: los resguardos de la sección 6.14 son obligatorios.
 - **Buen trato.** remo existe para que los adultos de una familia colaboren, también cuando no se llevan bien. Nada en la app toma partido, sirve para discutir ni deja a una persona en evidencia frente a otra (sección 6.19). Por eso las reacciones son solo 5 y todas de apoyo: se eliminó «Tengo una duda» (la cara con monóculo). NO la repongas.
@@ -1009,7 +1009,7 @@ No se publica ni se integra en v1, pero DEBES dejarlo preparado así:
 
 ### 10.1 Dirección de arte (ya decidida: aplícala tal cual)
 
-**Fuente visual obligatoria.** Todo lo visual está definido con valores exactos en la guía gráfica (`docs/marca/APLICACION-REMO-4.md`). Lo que sigue en esta sección es un resumen para ubicarte; ante cualquier diferencia de detalle, vale la guía. Mapa de la guía:
+**Fuente visual obligatoria.** Todo lo visual está definido con valores exactos en la guía gráfica (`docs/marca/remo-guia-grafica-4.0.pdf`). Lo que sigue en esta sección es un resumen para ubicarte; ante cualquier diferencia de detalle, vale la guía. Mapa de la guía:
 
 | Para construir… | Lee en la guía |
 | --- | --- |
@@ -1228,7 +1228,7 @@ Entregas un solo documento con exactamente estos 9 apartados, en este orden:
 1. **Lo que entendí:** 5 líneas como máximo.
 2. **Preguntas al propietario:** 7 como máximo. La primera es SIEMPRE: «¿Apruebas la lista de palabras de pausa de la sección 6.19 tal como está o quieres cambiar alguna?». La marca NO se pregunta: ya está elegida. Cada pregunta con opciones y tu recomendación. Solo preguntas cuya respuesta cambie lo que construyes.
 3. **Verificación del nombre «remo»:** marca, dominio, tiendas, y si existe otra app o empresa con ese nombre. Con fuentes o NO VERIFICADO. NO opinas sobre el significado del nombre.
-4. **Marca y guía gráfica:** confirmación de que tienes y pudiste leer `docs/marca/APLICACION-REMO-4.md` completo (di cuántas páginas tiene y nombra sus 14 secciones), y de la licencia de las dos tipografías. NO propongas isotipos, logotipos, paletas ni estilos.
+4. **Marca y guía gráfica:** confirmación de que tienes y pudiste leer `docs/marca/remo-guia-grafica-4.0.pdf` completo (di cuántas páginas tiene y nombra sus 14 secciones), y de la licencia de las dos tipografías. NO propongas isotipos, logotipos, paletas ni estilos.
 5. **Mapa de pantallas:** lista de todas las pantallas, y para cada una: su acción principal y desde dónde se llega. Incluye Actividad, Avisos, Buscar, Perfil y las hojas de persona, comentarios y logro.
 6. **Investigación de pagos en Chile:** formato de la sección 9.3.
 7. **Investigación de proveedores de entrada** (sección 6.16): requisitos, costos y pautas de marca de Apple y Facebook. Y la **investigación de tiendas y de límites de voz, avisos y sonido en iOS y Android:** formato de la sección 9.3. Incluye: si los avisos al teléfono funcionan con la app web instalada en iPhone y con qué límites; y la verificación de la fecha del Día del Niño en Chile.
@@ -1241,7 +1241,7 @@ Si no tienes acceso a internet, lo dices en la primera línea y marcas NO VERIFI
 
 ### 13.1 Fase 1 — Base
 
-- **1.1** Crear el repositorio con la estructura de la sección 9.1. Guardar este documento completo en `docs/PROMPT-MAESTRO.md`. Crear `docs/AHORA.md` y `docs/GLOSARIO.md` (con la tabla 5.1). Guardar la guía gráfica que entrega el propietario en `docs/marca/APLICACION-REMO-4.md`. *Hecho cuando:* el proyecto arranca en local y los tres documentos existen.
+- **1.1** Crear el repositorio con la estructura de la sección 9.1. Guardar este documento completo en `docs/PROMPT-MAESTRO.md`. Crear `docs/AHORA.md` y `docs/GLOSARIO.md` (con la tabla 5.1). Guardar la guía gráfica que entrega el propietario en `docs/marca/remo-guia-grafica-4.0.pdf`. *Hecho cuando:* el proyecto arranca en local y los tres documentos existen.
 - **1.2** Arnés mínimo: tipos, linter, prueba de fronteras de capas, e integración continua que corre `npm run arnes`. *Hecho cuando:* el arnés pasa y falla a propósito si `src/core` importa React (muestra las dos salidas).
 - **1.3** Archivo de tokens copiado de la sección 13 de la guía gráfica; archivo de mensajes `src/mensajes/es-CL.ts`; componente `Marca` con sus cinco piezas y el comando `npm run iconos` (sección 10.1); y los 28 componentes de la sección 7 de la guía, en modo oscuro (principal) y claro. *Hecho cuando:* una página de muestra enseña los 28 componentes y la marca en sus cinco piezas y seis fondos, en oscuro y en claro, a 360 px, y cada componente indica la sección de la guía que aplica.
 - **1.4** Migración 0001: `cuentas`, `identidades`, `familias`, `integrantes`, `invitaciones`, `preferencias`, con RLS sin políticas. *Hecho cuando:* entregas la migración, sus consultas antes/después y la vuelta atrás, y el propietario confirma que la aplicó.

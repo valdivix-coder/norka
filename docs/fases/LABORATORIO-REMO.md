@@ -1,5 +1,7 @@
 # Laboratorio de Remo · prueba real en familia con órdenes inventadas
 
+**5-dic · L5 y guía original.** La guía Remo 4.0 ya está en `docs/marca/remo-guia-grafica-4.0.pdf` (77 páginas, huella cotejada). El panel conserva los grupos presentes en las últimas 30 evaluaciones de la cuenta y familia y recupera hasta 30 por cada versión y modelo, con desempate por ID. Control sintético: 29 A y 1 B recientes más una A anterior producen 30 A y 1 B. Pendientes para L5: medir un toque y tiempo hasta guardado, y comprobar unicidad ante reintentos. L6 requiere piloto humano y contraste independiente. Fase 3 sigue en preparación. Para revertir esta entrega, revertir el commit en la rama de trabajo.
+
 3-dic-2026 · Para decisión de la propietaria. Solo documento. Amplía [RUTA-PRUEBA-REAL](RUTA-PRUEBA-REAL.md), §2 ter.
 
 ## 1. Lo que pidió la propietaria
