@@ -20,3 +20,7 @@ Simón pidió avanzar con la implementación gráfica de las pantallas y delegó
 - La muestra identifica explícitamente los datos de ejemplo. Capturar y la invitación explican su disponibilidad; no muestran confirmaciones de guardado real ni generan invitaciones falsas.
 
 Pendiente antes de declarar fidelidad completa: revisión de valores sueltos del catálogo antiguo; gesto de volver desde el borde; transición compartida de tarjeta a detalle; medición de 60 fps en teléfono real. No se declara cerrada la revisión visual de toda la aplicación.
+
+## Ícono de la app · 5 de diciembre de 2026
+
+Simón aprobó el ícono definitivo de la guía gráfica 4.0 (sección 3.4): isotipo «Horizonte» sobre mar con tres capas de ola. Reemplaza al ícono de tienda con el isotipo «Órbita» (sección 3.6 de la guía anterior). Archivos y usos en `icono-app/LEEME.md`. El favicon de la pestaña no cambia. El `maskable` es el mismo archivo que el de 512 px: el horizonte queda a 401 de 410 px del centro (límite 40 % del lado), así que ya cabe en la zona segura de Android. El nombre del manifiesto es «remo».

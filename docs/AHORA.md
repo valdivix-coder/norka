@@ -35,3 +35,7 @@
 ## Revisión del recorrido físico y autorización de cierre
 
 El propietario autorizó explícitamente fusionar la fase 1 y continuar con la fase 2, y adjuntó una grabación física de 66,1 segundos (512×1108, vídeo nominal 30 fps). Se inspeccionó el recorrido: Hoy, Familia, Equilibrio, Actividad, perfil, Avisos, Buscar, ficha de hogar, desplazamiento y cabecera. Se observan varias siluetas de carga al cambiar de pantalla, tarjetas altas, repetición de etiquetas y acción de Hoy muy baja. No se publica el video ni fotogramas por contener datos personales. No se mide 60 fps a partir de un video de 30 fps. Se compactan tarjetas y estado vacío de Hoy, se elimina texto repetido, se evita tratar la silueta como destino de transición y se habilita precarga de pestañas de lectura no mutables; Familia conserva su carga normal. Pendiente comprobar CI y preview de esta revisión antes de fusionar. No se alteran los SVG ni los datos. Vuelta atrás: revertir el commit de ajustes.
+
+## Ícono de la app (rama `icono-remo`, sin fusionar)
+
+Ícono definitivo incorporado: `public/icons/*` (PWA, `any` y `maskable`), `src/app/apple-icon.png` (iPhone, 180 px), `public/icono-tienda.png` (1024 px) y `src/app/manifest.ts`. Comprobado: tipos, linter, compilación y arnés mínimo aprobados; el manifiesto y los cuatro PNG responden 200 y las etiquetas `manifest` y `apple-touch-icon` salen en el HTML. NO VERIFICADO: instalación en un teléfono real. Vuelta atrás: descartar la rama.
