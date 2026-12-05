@@ -1,5 +1,7 @@
 # Ahora
 
+**5-dic · Dictado del laboratorio, corrección en PR.** Se conserva el botón oficial Capturar y la tercera hoja de permiso. Se retira la segunda instancia accidental del botón en la evaluación para impedir que cambie la orden original después de interpretar. Se recupera el estado ante error inmediato de reconocimiento y se añaden regresiones de denegación/reintento y ausencia de Capturar en evaluación. Pruebas nuevas aún no verificadas; Safari/PWA físico pendiente. L5 sigue abierto por tiempo hasta guardado, un toque, abandonos y unicidad; L6 C01 sigue congelado y requiere contraste independiente. Fase 3: preparación 11 tareas, 0/11 implementadas; no abrir sin aprobación. Sin Gemini, migraciones, fusión ni facturación. Reversión: revertir los commits de esta rama.
+
 **5-dic · L5 y guía original.** La guía Remo 4.0 ya está en `docs/marca/remo-guia-grafica-4.0.pdf` (77 páginas, huella cotejada). El panel conserva los grupos presentes en las últimas 30 evaluaciones de la cuenta y familia y recupera hasta 30 por cada versión y modelo, con desempate por ID. Control sintético: 29 A y 1 B recientes más una A anterior producen 30 A y 1 B. Pendientes para L5: medir un toque y tiempo hasta guardado, y comprobar unicidad ante reintentos. L6 requiere piloto humano y contraste independiente. Fase 3 sigue en preparación. Para revertir esta entrega, revertir el commit en la rama de trabajo.
 
 ## 5 de diciembre · Laboratorio de voz y estado de L5/L6
