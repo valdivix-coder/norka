@@ -1,5 +1,12 @@
 # Ahora
 
+## 5 de diciembre · Laboratorio de voz y estado de L5/L6
+
+El tutorial tiene cuatro hojas. La tercera permite probar el permiso de reconocimiento del navegador y cerrar el micrófono inmediatamente. En la captura, mantener presionado el botón compartido con la app dicta en es-CL; soltar añade texto revisable y deslizar cancela. Interpretar sigue siendo una acción explícita. Botón, tarjeta, tokens y SVG de Remo 4.0 reutilizados. El navegador puede procesar voz en línea y volver a pedir permiso. Usar órdenes inventadas.
+
+Arnés 356/356, compilación ordinaria de Next.js y Chromium móvil emulado con reconocimiento y servicios simulados. Se comprobó denegación, reintento, activación, captura, conservación del texto previo, cancelación y evaluación simulada. Falta la prueba física de Safari y el PDF original 4.0. La rama experimental 6bc4afd conserva 10 respuestas nuevas del diagnóstico C01, con 4/10 frente a 9/10 en responsable y parada por 503. L5 parcial, L6 exploratorio y fase 3 pendiente de aprobación. Vuelta atrás mediante reversión del commit de laboratorio, sin migración.
+
+
 **L5/L6 C01 (4-dic):** nivel provisional 0–3 con muestra de 30 por grupo, gravedad completa para subir de 1; omisiones declaradas excluyen fidelidad. Niveles 4–5 bloqueados por evidencia de un toque, velocidad hasta guardado y auditorías. Base congelada 2fabbe608b517a578c17050d948cfc0952deeab9, V7.5. C01 separado del intérprete activo: hipótesis de agencia propia en proyección, sin usar dirigida_a (delegación). Microensayo sintético construido, no ciego ni evidencia generativa; no adopción automática. Pendiente CI y prueba con salidas reales nuevas. Sin Gemini, migración, main ni datos familiares. Revertir commit para retirar cambios.
 
 **4-dic-2026 · L-5 instrumentación adicional.** Registro opcional de versión capturada al interpretar, latencia de interpretación y revisión, gravedad y origen declarados por evaluador; datos antiguos quedan sin medición. Metadatos dentro del JSON final existente, sin migración. Panel actualizado al guardar; indicador personal acotado a familia. No se altera Gemini, prompt ni main. Pendiente CI y prueba de navegador; tiempos de guardado, autenticidad criptográfica de metadatos, nivel 0–5 y validación independiente L-6 no verificados. Reversión: revertir commit (datos previos permanecen).

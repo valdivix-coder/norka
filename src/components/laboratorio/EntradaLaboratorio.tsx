@@ -1,12 +1,25 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { prepararDictado } from "@/data/voz-web";
 import Link from "next/link";
 import { Boton } from "@/components/interfaz/Elementos";
 import { laboratorio as t } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import l from "./laboratorio.module.css";
 
-// L-2: tutorial de 3 pasos (se puede saltar y volver a abrir) y selector de familia.
+function PermisoMicrofono() {
+  const [estado, setEstado] = useState<"inicial" | "solicitando" | "listo" | "error">("inicial");
+  const cancelar = useRef<(() => void) | null>(null);
+  useEffect(() => () => cancelar.current?.(), []);
+  return <div>
+    <Boton disabled={estado === "solicitando" || estado === "listo"} onClick={() => {
+      setEstado("solicitando");
+      cancelar.current = prepararDictado(ok => setEstado(ok ? "listo" : "error"));
+    }}>{t.activarMicrofono}</Boton>
+    <p role="status" className={l.nota}>{t.permisoDictado[estado]}</p>
+  </div>;
+}
+
 export function EntradaLaboratorio({familias}:{familias:readonly {id:string;nombre:string}[]}){
   const [paso,setPaso]=useState(0);
   const total=t.pasos.length;
@@ -18,6 +31,7 @@ export function EntradaLaboratorio({familias}:{familias:readonly {id:string;nomb
       <div className={l.contenidoPaso}>
         <h2 className={l.titulo}>{p.titulo}</h2>
         <p className={l.bajada}>{p.texto}</p>
+        {paso===2&&<PermisoMicrofono/>}
         {paso===0&&<p className={l.nota}>{t.ejemplo}</p>}
       </div>
       <div className={l.accionesAbajo}>

@@ -1,5 +1,12 @@
 # Estado de la implementación
 
+## 5 de diciembre · Laboratorio de voz y estado de L5/L6
+
+El tutorial tiene cuatro hojas. La tercera permite probar el permiso de reconocimiento del navegador y cerrar el micrófono inmediatamente. En la captura, mantener presionado el botón compartido con la app dicta en es-CL; soltar añade texto revisable y deslizar cancela. Interpretar sigue siendo una acción explícita. Botón, tarjeta, tokens y SVG de Remo 4.0 reutilizados. El navegador puede procesar voz en línea y volver a pedir permiso. Usar órdenes inventadas.
+
+Arnés 356/356, compilación ordinaria de Next.js y Chromium móvil emulado con reconocimiento y servicios simulados. Se comprobó denegación, reintento, activación, captura, conservación del texto previo, cancelación y evaluación simulada. Falta la prueba física de Safari y el PDF original 4.0. La rama experimental 6bc4afd conserva 10 respuestas nuevas del diagnóstico C01, con 4/10 frente a 9/10 en responsable y parada por 503. L5 parcial, L6 exploratorio y fase 3 pendiente de aprobación. Vuelta atrás mediante reversión del commit de laboratorio, sin migración.
+
+
 **Fase 2 · captura manual.** Sincronización consecutiva y recuperación offline reforzadas; entrada única probada con sesión sintética. Falta cronometraje físico, evidencia oficial de interpretación y aprobación de fase 2. Fase 3: [traspaso técnico](fases/PREPARACION-FASE-3.md), no iniciada.
 
 **Entrada única y laboratorio:** portada animada compartida por `/` y `/entrar`; Google directo, sesión válida a Cuenta, invitaciones y errores preservados. Texto «Ayúdanos a entrenar la IA de remo», marca en minúsculas y aviso de nombres externos retirado del tutorial y captura; se mantiene la instrucción de órdenes inventadas. Sin cambios de OAuth, datos, IA ni producción. Pruebas de navegador actualizadas; ejecución y verificación física pendientes. Reversión: revertir el commit de esta revisión.

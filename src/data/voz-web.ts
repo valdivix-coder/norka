@@ -1,6 +1,7 @@
 import type { PuertoVoz, PuertoVibracion } from "@/core/ports/voz";
 type Resultado={0:{transcript:string};isFinal:boolean};
 type Reconocimiento={
+  onstart:(()=>void)|null;
   lang:string;continuous:boolean;interimResults:boolean;
   onresult:((e:{results:ArrayLike<Resultado>})=>void)|null;
   onend:(()=>void)|null;onerror:(()=>void)|null;
@@ -25,3 +26,29 @@ export const vozWeb:PuertoVoz={
   }
 };
 export const vibracionWeb:PuertoVibracion={corta(){try{navigator.vibrate?.(10);}catch{/* opcional */}}};
+
+// Comprueba el permiso con el mismo servicio de dictado que usará Capturar.
+// El tutorial termina la sesión en cuanto el navegador comunica que ha iniciado.
+export function prepararDictado(listo: (ok: boolean) => void): () => void {
+  const C = constructorVoz();
+  if (!C) { listo(false); return () => {}; }
+  let prueba: Reconocimiento;
+  try { prueba = new C(); } catch { listo(false); return () => {}; }
+  prueba.lang = "es-CL";
+  let activa = true;
+  const cerrar = () => {
+    if (!activa) return;
+    activa = false;
+    prueba.onstart = prueba.onerror = prueba.onend = null;
+    try { prueba.abort(); } catch { /* puede haber terminado */ }
+  };
+  const resolver = (ok: boolean) => {
+    if (!activa) return;
+    cerrar();
+    listo(ok);
+  };
+  prueba.onstart = () => resolver(true);
+  prueba.onerror = prueba.onend = () => resolver(false);
+  try { prueba.start(); } catch { resolver(false); }
+  return cerrar;
+}
