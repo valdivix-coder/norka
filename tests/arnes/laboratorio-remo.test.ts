@@ -76,8 +76,9 @@ describe("L-2 entrada al laboratorio",()=>{
   expect(entradaLaboratorio("otra@example.com",invitados,familias)).toBeNull();
   expect(entradaLaboratorio(null,invitados,familias)).toBeNull();
  });
- it("el tutorial tiene 3 pasos y avisa de la confirmación simulada y de los nombres",()=>{
-  expect(textos.pasos).toHaveLength(3);
+ it("el tutorial tiene 4 pasos y avisa de la confirmación simulada y de los nombres",()=>{
+  expect(textos.pasos).toHaveLength(4);
+  expect(textos.pasos[2].titulo).toMatch(/micrófono/);
   expect(textos.simulado).toMatch(/no crea tareas reales/);
   expect(textos.explicaFamilia).toMatch(/clave/);
  });

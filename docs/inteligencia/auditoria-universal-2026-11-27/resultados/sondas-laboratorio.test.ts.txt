@@ -1,0 +1,19 @@
+// Copiar a evals/sondas-laboratorio.test.ts en un checkout temporal de 0761f67.
+import { it, expect } from "vitest";
+import { filasDeLaboratorio } from "../src/core/usecases/laboratorio-filas";
+import type { ElementoInterpretado } from "../src/core/contracts/interpretacion";
+const tarea: ElementoInterpretado = {
+  tipo: "tarea", titulo: "Abonar la reserva", persona_a_cargo: null, ambito: null,
+  plazo_fecha: null, plazo_hora: null, recurrencia: null, dirigida_a: null, confianza: "baja"
+};
+it("el único monto de otra cláusula llega a la ficha de abono", () => {
+  const filas = filasDeLaboratorio({elementos: [{...tarea,titulo:"Cotizar una mochila"}, tarea]},
+    "Cotizar una mochila de 18 lucas y abonar la reserva");
+  expect(filas?.[1].monto).toBe("18 lucas");
+});
+it("cancelar una cita se proyecta como pago", () => {
+  expect(filasDeLaboratorio({elementos: [{...tarea,titulo:"Cancelar la cita"}]})?.[0].esPago).toBe(true);
+});
+it("la hora desaparece si aún falta fecha", () => {
+  expect(filasDeLaboratorio({elementos: [{...tarea,plazo_hora:"16:00"}]})?.[0].cuando).toBeNull();
+});

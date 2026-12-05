@@ -1,5 +1,8 @@
 "use client";
 import { useEffect, useRef, useState, useTransition } from "react";
+import { BotonCaptura } from "@/components/recorrido/BotonCaptura";
+import { vozWeb } from "@/data/voz-web";
+import type { SesionVoz } from "@/core/ports/voz";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Boton } from "@/components/interfaz/Elementos";
@@ -40,6 +43,53 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const tituloGuardado = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (envio === "ok") tituloGuardado.current?.focus(); }, [envio]);
 
+  const campo = useRef<HTMLTextAreaElement>(null);
+  const sesion = useRef<SesionVoz | null>(null);
+  const [dictando, setDictando] = useState(false);
+  const [estadoVoz, setEstadoVoz] = useState("");
+  const cancelarDictado = () => {
+    sesion.current?.cancelar();
+    sesion.current = null;
+    setDictando(false);
+    setEstadoVoz("");
+  };
+  useEffect(() => {
+    const alOcultar = () => { if (document.hidden) cancelarDictado(); };
+    document.addEventListener("visibilitychange", alOcultar);
+    return () => {
+      document.removeEventListener("visibilitychange", alOcultar);
+      sesion.current?.cancelar();
+    };
+  }, []);
+
+  const iniciarDictado = () => {
+    if (sesion.current || ocupada) return false;
+    let finalizada = false;
+    const finalizar = (frase: string, error: boolean) => {
+      if (finalizada) return;
+      finalizada = true;
+      sesion.current = null;
+      setDictando(false);
+      if (frase) setTexto(previo => [previo.trimEnd(), frase].filter(Boolean).join(" "));
+      setEstadoVoz(error ? t.errorDictado : "");
+    };
+    try {
+      const nuevaSesion = vozWeb.iniciar({
+        texto: setEstadoVoz,
+        fin: frase => finalizar(frase, false),
+        error: frase => finalizar(frase, true),
+      });
+      if (finalizada) return false;
+      sesion.current = nuevaSesion;
+      setEstadoVoz(t.dictando);
+      setDictando(true);
+      return true;
+    } catch {
+      setEstadoVoz(t.errorDictado);
+      return false;
+    }
+  };
+
   const interpretar = () => {
     setError(null);
     iniciar(async () => {
@@ -76,14 +126,24 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
         <h2 className={l.titulo}>{t.cabeza}</h2>
         <p className={l.bajada}>{t.ayuda}</p>
       </div>
-      <textarea className={l.campoTexto} value={texto} maxLength={LARGO_MAXIMO_LABORATORIO} placeholder={t.placeholder}
-        onChange={(e) => setTexto(e.target.value)} aria-label={t.cabeza} disabled={ocupada} />
+      {!ocupada && <>
+        <p className={l.nota}>{t.gestoDictado}</p>
+        <BotonCaptura abrir={() => {
+          campo.current?.focus();
+          if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado);
+        }} voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
+          terminar: () => sesion.current?.terminar(), cancelar: cancelarDictado, grabando: dictando, texto: estadoVoz }} />
+        <span role="status">{estadoVoz}</span>
+      </>}
+      {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}
+      <textarea ref={campo} className={l.campoTexto} value={texto} maxLength={LARGO_MAXIMO_LABORATORIO} placeholder={t.placeholder}
+        onChange={(e) => setTexto(e.target.value)} aria-label={t.cabeza} disabled={ocupada || dictando} />
       <div className={l.pie}>
-        <Boton texto onClick={() => setTexto(t.ejemplo.replace(/[«»]/g, ""))} disabled={ocupada}>{t.usarEjemplo}</Boton>
+        <Boton texto onClick={() => setTexto(t.ejemplo.replace(/[«»]/g, ""))} disabled={ocupada || dictando}>{t.usarEjemplo}</Boton>
         <span>{t.contador(texto.length, LARGO_MAXIMO_LABORATORIO)}</span>
       </div>
       {error && <p className={`${l.estado} ${l.error}`} role="alert">{t.errores[error]}</p>}
-      <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={interpretar} disabled={ocupada || !texto.trim()}>
+      <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={interpretar} disabled={ocupada || dictando || !texto.trim() || texto.length > LARGO_MAXIMO_LABORATORIO}>
         {ocupada ? t.interpretando : t.interpretar}
       </Boton>
       <span className={s.soloLector} role="status">{ocupada ? t.interpretando : ""}</span>
