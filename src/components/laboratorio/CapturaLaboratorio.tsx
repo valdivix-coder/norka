@@ -64,18 +64,23 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
 
   const iniciarDictado = () => {
     if (sesion.current || ocupada) return false;
+    let finalizada = false;
     const finalizar = (frase: string, error: boolean) => {
+      if (finalizada) return;
+      finalizada = true;
       sesion.current = null;
       setDictando(false);
-      if (frase) setTexto([texto.trimEnd(), frase].filter(Boolean).join(" "));
+      if (frase) setTexto(previo => [previo.trimEnd(), frase].filter(Boolean).join(" "));
       setEstadoVoz(error ? t.errorDictado : "");
     };
     try {
-      sesion.current = vozWeb.iniciar({
+      const nuevaSesion = vozWeb.iniciar({
         texto: setEstadoVoz,
         fin: frase => finalizar(frase, false),
         error: frase => finalizar(frase, true),
       });
+      if (finalizada) return false;
+      sesion.current = nuevaSesion;
       setEstadoVoz(t.dictando);
       setDictando(true);
       return true;
@@ -277,17 +282,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
               <Boton key={v} className={veredicto === v ? l.avanzar : ""} aria-pressed={veredicto === v} onClick={() => setVeredicto(v)}>{t.veredictos[v]}</Boton>)}
           </div>
           <label className={l.editor}>{t.falto}
-            {!ocupada && <>
-        <p className={l.nota}>{t.gestoDictado}</p>
-        <BotonCaptura abrir={() => {
-          campo.current?.focus();
-          if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado);
-        }} voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
-          terminar: () => sesion.current?.terminar(), cancelar: cancelarDictado, grabando: dictando, texto: estadoVoz }} />
-        <span role="status">{estadoVoz}</span>
-      </>}
-      {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}
-      <textarea ref={campo} className={l.campoTexto} maxLength={500} value={falto} placeholder={t.faltoEjemplo} onChange={(ev) => setFalto(ev.target.value)} />
+            <textarea className={l.campoTexto} maxLength={500} value={falto} placeholder={t.faltoEjemplo} onChange={(ev) => setFalto(ev.target.value)} />
           </label>
           <label className={l.editor}>{t.aprendizaje.gravePregunta}<select className={l.selector} value={grave} onChange={e=>setGrave(e.target.value as typeof grave)}>{(["indeterminado","no","si"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.gravedad[v]}</option>)}</select></label>
           {veredicto!==null&&veredicto!=="bien"&&<label className={l.editor}>{t.aprendizaje.origenPregunta}<select className={l.selector} value={origen} onChange={e=>setOrigen(e.target.value as typeof origen)}>{(["indeterminado","comprension","presentacion","entrada"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.origenes[v]}</option>)}</select></label>}
