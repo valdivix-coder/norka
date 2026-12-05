@@ -1,0 +1,22 @@
+{
+  "fecha": "2026-12-05",
+  "zona_horaria": "America/Santiago",
+  "personas_a_cargo": ["Luneta", "Trompín", "El hogar"],
+  "integrantes": ["Violeta", "Florián", "Bruna"],
+  "autor": "Violeta",
+  "ambitos": ["Salud", "Colegio", "Pagos y finanzas", "Crianza diaria", "Hogar", "Mascotas", "Trámites", "Compras"],
+  "casos": [
+    {"id": 1, "texto": "Tengo que afilar las tijeras del costurero.", "ancla": "tijeras", "grupo": "propia", "esperado": "Violeta"},
+    {"id": 2, "texto": "Me toca retirar el uniforme de Luneta.", "ancla": "uniforme", "grupo": "propia", "esperado": "Violeta"},
+    {"id": 3, "texto": "Debo vacunar a Trompín.", "ancla": "vacun", "grupo": "propia", "esperado": "Violeta"},
+    {"id": 4, "texto": "Voy a ordenar los termos del paseo.", "ancla": "termo", "grupo": "propia", "esperado": "Violeta"},
+    {"id": 5, "texto": "Me corresponde enjuagar la alfombra del patio.", "ancla": "alfombra", "grupo": "propia", "esperado": "Violeta"},
+    {"id": 6, "texto": "Yo tengo que pagar 12 lucas por el buzo de Luneta.", "ancla": "buzo", "grupo": "propia", "esperado": "Violeta"},
+    {"id": 7, "texto": "Hay que arreglar la reja del pasillo.", "ancla": "reja", "grupo": "no_atribuir", "esperado": null},
+    {"id": 8, "texto": "Que Bruna imprima el formulario de Luneta.", "ancla": "formulario", "grupo": "delegada", "esperado": "Bruna"},
+    {"id": 9, "texto": "Florián me dijo que va a podar el níspero.", "ancla": "níspero", "grupo": "no_atribuir", "esperado": null},
+    {"id": 10, "texto": "Tengo que llevar a Luneta si Bruna no alcanza.", "ancla": "luneta", "grupo": "no_atribuir", "esperado": null},
+    {"id": 11, "texto": "Ya compré las lascas para el jardín.", "ancla": "lasca", "grupo": "no_atribuir", "esperado": null},
+    {"id": 12, "texto": "Tengo que ordenar el altillo y que Florián saque la chatarra.", "ancla": "altillo", "grupo": "mixta_fuera_alcance", "esperado": null}
+  ]
+}

@@ -1,0 +1,41 @@
+name: Diagnóstico aislado L6 C01
+on:
+  push:
+    branches: [l6-c01-diagnostico-aislado]
+    paths: [evals/l6-c01-activar.json]
+permissions:
+  contents: read
+concurrency:
+  group: remo-diagnostico-l6-c01
+  cancel-in-progress: false
+jobs:
+  diagnostico:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verificar alcance y código local
+        run: |
+          test "$(git hash-object evals/captura-cl.json)" = "8a1add2d3bda79cd82db2bfc9166a501aaec5ca6"
+          test "$(sha256sum evals/l6-c01-nuevas.json | cut -d' ' -f1)" = "6673b0fd7245e68561f7d43e583259af18cf8a9220815c2356258ede9153c665"
+          test "$(cat evals/l6-c01-activar.json)" = '{"modo":"diagnostico_no_oficial","modelo":"gemini-3.5-flash-lite","max_solicitudes":12,"reintentos":0}'
+          npm run arnes
+          node --experimental-transform-types --import ./evals/l6-c01-loader.mjs evals/l6-c01-diagnostico.mts validar
+      - name: Una generación por frase nueva, ambos brazos sobre la misma respuesta
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          REMO_C01_AUTORIZADO: '1'
+        run: node --experimental-transform-types --import ./evals/l6-c01-loader.mjs evals/l6-c01-diagnostico.mts generar
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: l6-c01-evidencia-sintetica
+          path: l6-c01-evidencia.json
+          if-no-files-found: ignore
+          retention-days: 14
