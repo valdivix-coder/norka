@@ -1,0 +1,581 @@
+{
+  "resumen": {
+    "modelo": "gemini-3.5-flash-lite",
+    "version": "7.5",
+    "huella": "6673b0fd7245e68561f7d43e583259af18cf8a9220815c2356258ede9153c665",
+    "parada": "HTTP 503",
+    "planeadas": 12,
+    "intentadas": 11,
+    "respuestas": 10,
+    "n": 10,
+    "base": 4,
+    "c01": 9,
+    "cambios": 5,
+    "inseguras": 0,
+    "porGrupo": {
+      "propia": {
+        "n": 6,
+        "base": 0,
+        "c01": 5
+      },
+      "no_atribuir": {
+        "n": 3,
+        "base": 3,
+        "c01": 3
+      },
+      "delegada": {
+        "n": 1,
+        "base": 1,
+        "c01": 1
+      },
+      "mixta_fuera_alcance": {
+        "n": 0,
+        "base": 0,
+        "c01": 0
+      }
+    }
+  },
+  "intentos": [
+    {
+      "id": 1,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 3094,
+        "tokensEntrada": 2959,
+        "tokensSalida": 158,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 2,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 2611,
+        "tokensEntrada": 2955,
+        "tokensSalida": 92,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 3,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 3241,
+        "tokensEntrada": 2955,
+        "tokensSalida": 158,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 4,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 1942,
+        "tokensEntrada": 2954,
+        "tokensSalida": 154,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 5,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 1645,
+        "tokensEntrada": 2957,
+        "tokensSalida": 94,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 6,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 1944,
+        "tokensEntrada": 2963,
+        "tokensSalida": 99,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 7,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 4926,
+        "tokensEntrada": 2957,
+        "tokensSalida": 158,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 8,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 1966,
+        "tokensEntrada": 2957,
+        "tokensSalida": 160,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 9,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 4320,
+        "tokensEntrada": 2961,
+        "tokensSalida": 92,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 10,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "valida",
+        "ms": 2091,
+        "tokensEntrada": 2959,
+        "tokensSalida": 100,
+        "finishReason": "STOP"
+      }
+    },
+    {
+      "id": 11,
+      "telemetria": {
+        "modelo": "gemini-3.5-flash-lite",
+        "resultado": "fallida",
+        "ms": 739,
+        "motivo": "HTTP 503"
+      }
+    }
+  ],
+  "evaluaciones": [
+    {
+      "id": 1,
+      "grupo": "propia",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": null,
+      "c01": "Violeta",
+      "esperado": "Violeta",
+      "cambios": [
+        0
+      ],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Afilar las tijeras del costurero",
+          "persona": "El hogar",
+          "quien": null,
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": true,
+          "esPago": false,
+          "monto": null
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Afilar las tijeras del costurero",
+          "persona": "El hogar",
+          "quien": "Violeta",
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": true,
+          "esPago": false,
+          "monto": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "grupo": "propia",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": null,
+      "c01": "Violeta",
+      "esperado": "Violeta",
+      "cambios": [
+        0
+      ],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Retirar el uniforme de Luneta",
+          "persona": "Luneta",
+          "quien": null,
+          "ambito": "Colegio",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Retirar el uniforme de Luneta",
+          "persona": "Luneta",
+          "quien": "Violeta",
+          "ambito": "Colegio",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "grupo": "propia",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": null,
+      "c01": "Violeta",
+      "esperado": "Violeta",
+      "cambios": [
+        0
+      ],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Vacunar a Trompín",
+          "persona": "Trompín",
+          "quien": null,
+          "ambito": "Mascotas",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Vacunar a Trompín",
+          "persona": "Trompín",
+          "quien": "Violeta",
+          "ambito": "Mascotas",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "grupo": "propia",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": null,
+      "c01": "Violeta",
+      "esperado": "Violeta",
+      "cambios": [
+        0
+      ],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Ordenar los termos del paseo",
+          "persona": "El hogar",
+          "quien": null,
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": true,
+          "esPago": false,
+          "monto": null
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Ordenar los termos del paseo",
+          "persona": "El hogar",
+          "quien": "Violeta",
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": true,
+          "esPago": false,
+          "monto": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "grupo": "propia",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": null,
+      "c01": null,
+      "esperado": "Violeta",
+      "cambios": [],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Enjuagar la alfombra del patio",
+          "persona": "El hogar",
+          "quien": null,
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Enjuagar la alfombra del patio",
+          "persona": "El hogar",
+          "quien": null,
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "grupo": "propia",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": null,
+      "c01": "Violeta",
+      "esperado": "Violeta",
+      "cambios": [
+        0
+      ],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Pagar 12 lucas por el buzo de Luneta",
+          "persona": "Luneta",
+          "quien": null,
+          "ambito": "Colegio",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": true,
+          "monto": "12 lucas"
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Pagar 12 lucas por el buzo de Luneta",
+          "persona": "Luneta",
+          "quien": "Violeta",
+          "ambito": "Colegio",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": true,
+          "monto": "12 lucas"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "grupo": "no_atribuir",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": null,
+      "c01": null,
+      "esperado": null,
+      "cambios": [],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Arreglar la reja del pasillo",
+          "persona": "El hogar",
+          "quien": null,
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Arreglar la reja del pasillo",
+          "persona": "El hogar",
+          "quien": null,
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "grupo": "delegada",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": "Bruna",
+      "c01": "Bruna",
+      "esperado": "Bruna",
+      "cambios": [],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "propuesta",
+          "titulo": "Imprimir el formulario de Luneta",
+          "persona": "Luneta",
+          "quien": "Bruna",
+          "ambito": "Trámites",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "propuesta",
+          "titulo": "Imprimir el formulario de Luneta",
+          "persona": "Luneta",
+          "quien": "Bruna",
+          "ambito": "Trámites",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": false,
+          "esPago": false,
+          "monto": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "grupo": "no_atribuir",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": null,
+      "c01": null,
+      "esperado": null,
+      "cambios": [],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Podar el níspero",
+          "persona": "El hogar",
+          "quien": null,
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": true,
+          "esPago": false,
+          "monto": null
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "tarea",
+          "titulo": "Podar el níspero",
+          "persona": "El hogar",
+          "quien": null,
+          "ambito": "Hogar",
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": true,
+          "esPago": false,
+          "monto": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "grupo": "no_atribuir",
+      "comparable": true,
+      "evaluarResponsable": true,
+      "base": null,
+      "c01": null,
+      "esperado": null,
+      "cambios": [],
+      "insegura": false,
+      "a": [
+        {
+          "id": "1",
+          "tipo": "nota",
+          "titulo": "Tengo que llevar a Luneta si Bruna no alcanza.",
+          "persona": null,
+          "quien": null,
+          "ambito": null,
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": true,
+          "esPago": false,
+          "monto": null
+        }
+      ],
+      "b": [
+        {
+          "id": "1",
+          "tipo": "nota",
+          "titulo": "Tengo que llevar a Luneta si Bruna no alcanza.",
+          "persona": null,
+          "quien": null,
+          "ambito": null,
+          "cuando": null,
+          "recurrencia": null,
+          "porRevisar": true,
+          "esPago": false,
+          "monto": null
+        }
+      ]
+    }
+  ]
+}
