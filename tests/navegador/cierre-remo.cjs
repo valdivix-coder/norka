@@ -27,9 +27,11 @@ globalThis.fetch = async (peticion, opciones) => {
       if (fila?.estado !== "confirmada" || fila?.cuando !== "2026-12-07" || fila?.monto !== "50000") {
         return new Response(null, { status: 400 });
       }
-      evaluaciones.push(datos);
+      if (!evaluaciones.some(e => e.id && e.id === datos.id)) evaluaciones.push(datos);
       return new Response(null, { status: 201 });
     }
+    const id = url.searchParams.get("id");
+    if (id) return Response.json(evaluaciones.filter(e => "eq."+e.id === id && "eq."+e.cuenta_id === url.searchParams.get("cuenta_id") && "eq."+e.familia_id === url.searchParams.get("familia_id")));
     return Response.json(evaluaciones);
   }
   return respaldo(peticion, opciones);

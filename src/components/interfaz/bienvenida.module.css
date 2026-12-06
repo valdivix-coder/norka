@@ -128,3 +128,5 @@
 @media (min-width: 768px) and (min-height: 640px) {
   main.portada { padding-block: var(--e-5); gap: var(--e-5); }
 }
+
+.version { margin: 0; color: var(--tinta-suave); font-size: var(--t-13); text-align: center; }
