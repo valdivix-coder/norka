@@ -1,5 +1,7 @@
 # Ahora
 
+**5-dic · Consolidación de entrada y versión.** La configuración Vercel de Gemini, invitados y origen OAuth pertenece a fase-2; las ramas de PR no equivalen a un piloto operativo. Consolidar PR #10 en fase-2 tras CI, usar exclusivamente su alias estable para instalación y retorno. Etiqueta visible «remo v1.0 · 05/12/2026». No modificar producción main, cookies ni claves. Verificación de Google real y PWA física pendiente.
+
 **5-dic · PR 1.0 y actualización.** Número de entrega visible en portada y Cuenta (PR #10 → PR 1.0). Gesto descendente de 80 px, predominio vertical, solo al comienzo de portada/entrada/Cuenta sin campos activos ni parámetros ni conexión perdida; no recargar laboratorio o edición para evitar perder borradores. Reutiliza tokens §13 y composición existente. Se ajusta simulador QA al recibo idempotente. CI y prueba física de gesto pendientes. No cambia Gemini, datos ni puerta de fase 3.
 
 **5-dic · L5: recibos idempotentes.** Ensayo con UUID emitido al interpretar, reutilizado en reintentos de guardado mediante la PK existente, inserción sin sobrescritura y comprobación de cuenta/familia. Una lectura fallida del indicador no invalida el recibo. Prueba sintética de respuesta perdida y aislamiento; CI pendiente. No es autenticación criptográfica del ensayo; clientes antiguos sin ID no tienen esta garantía. Sin migración ni Gemini. Pendientes: medición hasta guardado, abandonos, un toque y contraste humano; L6 permanece congelado. Revertir el commit para retirar esta entrega.

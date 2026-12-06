@@ -51,7 +51,7 @@ export async function EntradaUnica({ searchParams, portada = false }: Props) {
           <Link className={`${s.boton} ${s.texto}`} href="/muestra">{m.verComponentes}</Link>
         </div>
       </div>
-      <footer className={bienvenida.version}>PR 1.0</footer>
+      <footer className={bienvenida.version}>remo v1.0 · 05/12/2026</footer>
     </main>
   );
 }

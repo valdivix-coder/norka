@@ -65,7 +65,7 @@ export default async function Cuenta({ searchParams }: Props) {
             {m.cuenta.salir}
           </button>
         </form>
-        <p className={s.suave}>PR 1.0</p>
+        <p className={s.suave}>remo v1.0 · 05/12/2026</p>
       </div>
     </main>
   );
