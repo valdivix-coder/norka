@@ -22,7 +22,7 @@ type Campo = "titulo" | "persona" | "quien" | "ambito" | "cuando" | "monto";
 // o descartar en simulación. Las correcciones quedan marcadas; L-4 las guardará para medir y mejorar.
 export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const router=useRouter();
-  const [medicion,setMedicion]=useState<{version:string;interpretacionMs:number;inicioRevision:number}|null>(null);
+  const [medicion,setMedicion]=useState<{version:string;interpretacionMs:number;inicioRevision:number;ensayoId:string}|null>(null);
   const [grave,setGrave]=useState<"si"|"no"|"indeterminado">("indeterminado");
   const [origen,setOrigen]=useState<"comprension"|"presentacion"|"entrada"|"indeterminado">("indeterminado");
   const [texto, setTexto] = useState("");
@@ -95,7 +95,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     iniciar(async () => {
       const r = await interpretarLaboratorioAccion(familiaId, texto);
       if (!r.ok) { setError(r.motivo); return; }
-      setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now()});setGrave("indeterminado");setOrigen("indeterminado");
+      setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now(),ensayoId:r.ensayoId});setGrave("indeterminado");setOrigen("indeterminado");
       setOriginales(r.filas); setFilas(r.filas.map((f) => ({ ...f }))); setCatalogo(r.catalogo);
       setProtegidos(r.protegidos); setModelo(r.modelo); setEditando(null);
       setVeredicto(null); setFalto(""); setEnvio("no");
@@ -106,12 +106,16 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const cambiar = (id: string, campo: Campo, valor: string | null) =>
     setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, [campo]: valor === "" ? null : valor } : f)));
   const alternarPago = (id: string) => setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, esPago: !f.esPago } : f)));
+  const enviando = useRef(false);
   const enviar = () => {
-    if (!veredicto || !originales) return;
+    if (!veredicto || !originales || enviando.current) return;
+    enviando.current = true;
     setEnvio("enviando");
     iniciar(async () => {
-      const r = await guardarEvaluacionAccion({ familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen}:undefined });
+      try {
+      const r = await guardarEvaluacionAccion({ ensayoId:medicion?.ensayoId, familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen}:undefined });
       if (r.ok) { setEnvio("ok"); setIndicador(r.indicador); router.refresh(); } else setEnvio("error");
+      } catch { setEnvio("error"); } finally { enviando.current = false; }
     });
   };
   const reiniciar = () => { setOriginales(null); setFilas([]); setTexto(""); setError(null); setEnvio("no"); };
@@ -292,7 +296,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
           </Boton>
         </section>
       ) : <p className={l.nota}>{t.evaluacionPronto}</p>)}
-      {envio !== "ok" && <Boton className={s.ancho} onClick={reiniciar}>{t.otra}</Boton>}
+      {envio !== "ok" && <Boton className={s.ancho} disabled={envio === "enviando"} onClick={reiniciar}>{t.otra}</Boton>}
       <Link className={`${s.boton} ${s.texto} ${s.ancho}`} href="/laboratorio">{t.volver}</Link>
     </div>
   );

@@ -8,7 +8,7 @@ const fila=z.object({
  porRevisar:z.boolean(),esPago:z.boolean(),monto:opcional,
 });
 export const evaluacionLaboratorio=z.object({
- familiaId:z.uuid(),texto:z.string().trim().min(1).max(600),modelo:z.string().max(60).nullable(),
+ ensayoId:z.uuid().optional(),familiaId:z.uuid(),texto:z.string().trim().min(1).max(600),modelo:z.string().max(60).nullable(),
  propuesta:z.array(fila).min(1).max(30),final:z.array(fila).min(1).max(30),
  estados:z.record(z.string(),z.enum(["confirmada","descartada"])),
  veredicto:z.enum(["bien","en_parte","no"]),falto:z.string().max(500),
