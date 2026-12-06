@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { BotonCaptura } from "@/components/recorrido/BotonCaptura";
+import { medirVoz } from "@/data/medir-voz";
 import { vozWeb } from "@/data/voz-web";
 import type { SesionVoz } from "@/core/ports/voz";
 import Link from "next/link";
@@ -46,8 +47,12 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const campo = useRef<HTMLTextAreaElement>(null);
   const sesion = useRef<SesionVoz | null>(null);
   const [dictando, setDictando] = useState(false);
+  const [nivel,setNivel]=useState<readonly number[]>([0,0,0,0,0]);
+  const cerrarMedidor=useRef<(()=>void)|null>(null);
+  const detenerMedidor=()=>{cerrarMedidor.current?.();cerrarMedidor.current=null;setNivel([0,0,0,0,0]);};
   const [estadoVoz, setEstadoVoz] = useState("");
   const cancelarDictado = () => {
+    detenerMedidor();
     sesion.current?.cancelar();
     sesion.current = null;
     setDictando(false);
@@ -58,6 +63,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     document.addEventListener("visibilitychange", alOcultar);
     return () => {
       document.removeEventListener("visibilitychange", alOcultar);
+      cerrarMedidor.current?.();
       sesion.current?.cancelar();
     };
   }, []);
@@ -68,6 +74,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     const finalizar = (frase: string, error: boolean) => {
       if (finalizada) return;
       finalizada = true;
+      detenerMedidor();
       sesion.current = null;
       setDictando(false);
       if (frase) setTexto(previo => [previo.trimEnd(), frase].filter(Boolean).join(" "));
@@ -83,6 +90,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       sesion.current = nuevaSesion;
       setEstadoVoz(t.dictando);
       setDictando(true);
+      cerrarMedidor.current=medirVoz(setNivel);
       return true;
     } catch {
       setEstadoVoz(t.errorDictado);
@@ -132,11 +140,11 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       </div>
       {!ocupada && <>
         <p className={l.nota}>{t.gestoDictado}</p>
-        <BotonCaptura abrir={() => {
+        <BotonCaptura microfono nivel={nivel} abrir={() => {
           campo.current?.focus();
           if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado);
         }} voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
-          terminar: () => sesion.current?.terminar(), cancelar: cancelarDictado, grabando: dictando, texto: estadoVoz }} />
+          terminar: () => { detenerMedidor(); sesion.current?.terminar(); }, cancelar: cancelarDictado, grabando: dictando, texto: estadoVoz }} />
         <span role="status">{estadoVoz}</span>
       </>}
       {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}

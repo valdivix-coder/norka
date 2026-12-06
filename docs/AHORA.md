@@ -1,5 +1,7 @@
 # Ahora
 
+**6-dic · Laboratorio y acceso canónico.** Botón específico de micrófono, onda local de amplitud (Web Audio, sin grabar ni enviar audio adicional), cierre de recursos al soltar/cancelar/ocultar, degradación a indicador de estado si no se puede medir. La entrada pública del piloto sigue siendo el alias de fase-2; no borrar ramas de auditoría ni datos. CI y prueba física pendientes.
+
 **5-dic · Consolidación de entrada y versión.** La configuración Vercel de Gemini, invitados y origen OAuth pertenece a fase-2; las ramas de PR no equivalen a un piloto operativo. Consolidar PR #10 en fase-2 tras CI, usar exclusivamente su alias estable para instalación y retorno. Etiqueta visible «remo v1.0 · 05/12/2026». No modificar producción main, cookies ni claves. Verificación de Google real y PWA física pendiente.
 
 **6-dic · Ícono definitivo y versión visible.** Ícono nuevo (guía 4.0, 3.4) en PWA (`remo-*-v2.png`), iPhone (`apple-icon.png`), tienda y exportaciones para iOS, Android y redes en `docs/marca/icono-app/` (se regeneran con `scripts/icono-app.py`). La línea final de la portada y de la cuenta pasa de «remo v1.0 · 05/12/2026» a «remo v1.0 · 5 dic 2026» (`EtiquetaVersion`, datos en `src/lib/version.ts`, con prueba). Comprobado: tipos, linter, arnés, compilación, manifiesto, íconos y captura a 360 y 320 px sin desbordamiento. NO VERIFICADO: instalación en teléfono real; en Android e iPhone ya instalados hay que quitar y volver a agregar el ícono para verlo. Vuelta atrás: revertir el commit.
