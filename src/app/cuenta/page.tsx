@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { MarcaDelTema } from "@/components/interfaz/MarcaDelTema";
+import { EtiquetaVersion } from "@/components/interfaz/EtiquetaVersion";
 import { InvitacionLaboratorio } from "@/components/laboratorio/InvitacionLaboratorio";
 import { entrada as m, familia as mf, mensajes } from "@/mensajes/es-CL";
 import { esInvitado } from "@/core/usecases/laboratorio-remo";
@@ -65,7 +66,7 @@ export default async function Cuenta({ searchParams }: Props) {
             {m.cuenta.salir}
           </button>
         </form>
-        <p className={s.suave}>remo v1.0 · 05/12/2026</p>
+        <EtiquetaVersion />
       </div>
     </main>
   );

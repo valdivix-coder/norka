@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { entrada, interfaz as m } from "@/mensajes/es-CL";
 import { MarDeBienvenida } from "@/components/interfaz/MarDeBienvenida";
 import { MarcaDelTema } from "@/components/interfaz/MarcaDelTema";
+import { EtiquetaVersion } from "@/components/interfaz/EtiquetaVersion";
 import s from "@/components/interfaz/interfaz.module.css";
 import bienvenida from "@/components/interfaz/bienvenida.module.css";
 import { proveedoresConfigurados } from "@/lib/entrada/proveedores";
@@ -51,7 +52,7 @@ export async function EntradaUnica({ searchParams, portada = false }: Props) {
           <Link className={`${s.boton} ${s.texto}`} href="/muestra">{m.verComponentes}</Link>
         </div>
       </div>
-      <footer className={bienvenida.version}>remo v1.0 · 05/12/2026</footer>
+      <footer><EtiquetaVersion /></footer>
     </main>
   );
 }

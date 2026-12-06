@@ -15,9 +15,9 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: colorDeInstalacion,
     theme_color: colorDeInstalacion,
     icons: [
-      { src: "/remo-192-v1.png", sizes: "192x192", type: "image/png", purpose: "any" },
-      { src: "/remo-512-v1.png", sizes: "512x512", type: "image/png", purpose: "any" },
-      { src: "/remo-maskable-512-v1.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+      { src: "/remo-192-v2.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/remo-512-v2.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      { src: "/remo-maskable-512-v2.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   };
 }
