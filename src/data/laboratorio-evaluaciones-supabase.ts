@@ -1,5 +1,5 @@
 // L-4: guarda una evaluación del laboratorio y lee el historial reciente de la cuenta. Solo en el servidor.
-type Config={url:string;claveServicio:string;solicitar?:typeof fetch};
+type Config={url:string;claveServicio:string;solicitar?:typeof fetch;reloj?:()=>number};
 function base({url,claveServicio}:Config){
  if(typeof window!=="undefined"||new URL(url).protocol!=="https:"||!claveServicio)throw new Error("CONFIGURACION_INVALIDA");
  return {apikey:claveServicio,"Content-Type":"application/json"};
@@ -8,6 +8,8 @@ export type FilaEvaluacion={id?:string;familia_id:string;cuenta_id:string;versio
  propuesta:unknown[];final:unknown[];veredicto:"bien"|"en_parte"|"no";falto:string|null;
  tareas:number;tareas_corregidas:number;campos_corregidos:number;descartadas:number};
 export async function guardarEvaluacionLaboratorio(c:Config,fila:FilaEvaluacion){
+ const reloj=c.reloj??(()=>performance.now());
+ const inicio=reloj();
  const url=new URL("/rest/v1/laboratorio_evaluaciones",c.url);
  if(fila.id)url.searchParams.set("on_conflict","id");
  const r=await (c.solicitar??fetch)(url,{
@@ -24,6 +26,10 @@ export async function guardarEvaluacionLaboratorio(c:Config,fila:FilaEvaluacion)
   const recibo=await (c.solicitar??fetch)(comprobacion,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:base(c)});
   if(!recibo.ok||!(await recibo.json() as {id:string}[]).some(x=>x.id===fila.id))throw new Error("RECIBO_NO_VERIFICADO");
  }
+ // Latencia de este intento hasta el recibo, no del primer intento perdido.
+ // No confundir con tiempo total de revisión, ni con una medida histórica.
+ const guardadoMs=Math.max(0,Math.round(reloj()-inicio));
+ return {guardadoMs,reciboVerificado:!!fila.id};
 }
 // Últimas 30 evaluaciones de la cuenta (la ventana de los indicadores de RUTA-PRUEBA-REAL).
 export async function evaluacionesRecientes(c:Config,cuentaId:string,familiaId?:string){
