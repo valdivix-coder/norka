@@ -1,6 +1,1 @@
-{
-  "modo": "desarrollo",
-  "corpus": "desarrollo-v7-4",
-  "semilla": 20261130,
-  "revision": "2a630c6d638a4f2fb93446224f9765989d3de0c4"
-}
+{"modo":"aceptacion","corpus":"oficial","semilla":20261130,"revision":"b0f2854e341adf1f6f78b4462805558644fb9313"}
