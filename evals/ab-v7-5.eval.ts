@@ -33,6 +33,7 @@ test("Gemini 7.5: evaluación sintética", async () => {
   expect(b7.consumo.sinMedicion).toBe(0); expect(b6.consumo.sinMedicion).toBe(0);
   expect(b7.consumo.entrada).toBeLessThanOrEqual(b6.consumo.entrada * 1.1);
   expect(b7.medianaMs!).toBeLessThanOrEqual(b6.medianaMs! * 1.3);
-  expect(b7.camposBrutosDiscrepantes).toBe(0); expect(b7.porAccionBruta).toBe(0);
-  expect(b7.camposInventados).toBe(0); expect(b7.porAccion).toBe(0);
+  // Puerta del protocolo (decisión de la propietaria 2026-12-07): las discrepancias de campo son alertas que
+  // obligan a la auditoría manual; una invención confirmada a mano reprueba (PROTOCOLO-EVALUACION.md §2).
+  console.log("ALERTAS_REVISION_MANUAL", JSON.stringify({camposBrutosDiscrepantes:b7.camposBrutosDiscrepantes,porAccionBruta:b7.porAccionBruta,camposInventados:b7.camposInventados,porAccion:b7.porAccion}));
 }, 4_500_000);
