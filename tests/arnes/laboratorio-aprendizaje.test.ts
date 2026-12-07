@@ -120,3 +120,10 @@ it("cuenta intentos registrados y confirmaciones sin imputar datos antiguos",()=
  const [g]=resumirAprendizaje([fila,{...fila,final:[{medicion:m}]},{...fila,final:[{medicion:{...m,intentosEnvio:3,confirmacionesRevision:0}}]},{...fila,final:[{medicion:{...m,intentosEnvio:0,confirmacionesRevision:-1}}]}]);
  expect(g).toMatchObject({total:4,enviosMedidos:2,intentosEnvio:4,enviosPrimerIntento:1,confirmacionesMedidas:2,confirmacionesRevision:2});
 });
+
+it("mide cierre en una activación sin confundir clic de evaluación ni históricos",()=>{
+ const m={version:"7.5",clicsHastaCerrarRevision:1,confirmacionesRevision:1};
+ const ok={...fila,campos_corregidos:0,descartadas:0,final:[{estado:"confirmada",medicion:m}]};
+ const [g]=resumirAprendizaje([fila,ok,{...ok,campos_corregidos:1},{...ok,descartadas:1},{...ok,final:[{estado:"confirmada",medicion:{...m,clicsHastaCerrarRevision:2}}]},{...ok,final:[{estado:"confirmada",medicion:m},{estado:"confirmada"}]}]);
+ expect(g).toMatchObject({total:6,cierresMedidos:5,cierresUnaActivacion:1});
+});
