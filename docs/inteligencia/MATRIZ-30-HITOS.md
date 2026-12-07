@@ -14,7 +14,7 @@
 | 2.1 | 4 | Especificación y aprobación guardar/revisar/confirmar | acreditado | PLAN-INTELIGENCIA-FAMILIAR-POR-VOZ.md: autorización de clasificación financiera y revisión universal |
 | 2.2 | 4 | Borrador tipado sandbox, evidencia y campos pendientes | acreditado | run 46042608442: 367/367 preservadas, 202 lotes locales |
 | 2.3 | 4 | Edición inline, recuperar/descartar/deshacer y lote local | acreditado | commits c3657dc y d317e54; runs 46070603308 y 46070603304 |
-| 2.4 | 4 | E2E voz/texto sintético, offline, recarga y accesibilidad móvil | parcial | PR #10, CI 47744552218; teléfono físico y recorrido conjunto pendientes |
+| 2.4 | 4 | E2E voz/texto sintético, offline, recarga y accesibilidad móvil | parcial | PR #10: navegador 47861050907 (voz sintética + captura familiar, recargas offline y sincronización), panel 200% en 47860299705; falta recorrido físico conjunto y lector de pantalla |
 | 2.5 | 4 | Piloto privado y puerta de fase 2 | parcial | laboratorio protegido; aprobación formal pendiente |
 | 3.1 | 4 | Aprobar fase 3 y catálogo tipado 3.1–3.11 | parcial | PREPARACION-FASE-3.md; no aprobación |
 | 3.2 | 4 | Servicios tareas/responsabilidades/plazos/recurrencias/búsqueda | pendiente | sin cierre de fase 3 |
