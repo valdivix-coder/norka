@@ -138,3 +138,29 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
 - F4 de nuevo (captura de familia en modo avión) y F5–F8.
 
 **Vuelta atrás:** «Promote» en Vercel del despliegue de dbf78b6 (v1.2), o revert en fase-2.
+
+
+## remo v1.4 · transición suave del botón de voz · 7-dic-2026
+
+**Observación de la propietaria (capturas en iPhone):** al tocar el micrófono, el botón bajaba una línea y el cambio de lima a violeta era brusco.
+
+**Causas:**
+- La indicación pasaba de una a dos líneas.
+- La línea de estado («Escuchando…»), vacía en reposo, ocupaba un espacio de la grilla que desaparecía al grabar.
+- El color cambiaba en 120 ms.
+
+**Corrección:**
+- Las dos indicaciones van superpuestas en la misma celda, con fundido.
+- Los estados pasajeros se anuncian solo al lector de pantalla; los errores siguen visibles.
+- El violeta (marca) crece desde el centro en 380 ms (`--mov-marca-vela`, curva ease-in-out).
+- Hay un fundido cruzado con giro entre el micrófono y el avión de papel.
+- El halo pasa del lima al violeta.
+- El latido es del 5 % y empieza después de la transición.
+- Con movimiento reducido, solo un fundido.
+
+**Evidencia:**
+- Arnés 413/413, lint limpio y `cierre-remo.py` aprobado.
+- Medición en iPhone 13 emulado a 390 y 320 px: el centro del botón, (620, 313) y (672, 245), y la parte superior de «Interpretar», 728 y 780, son idénticos en reposo, grabando y tras enviar.
+- La captura a 140 ms muestra el violeta creciendo y los íconos cruzándose.
+
+**Vuelta atrás:** «Promote» del despliegue de 15be2f5 (v1.3).

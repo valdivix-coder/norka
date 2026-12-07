@@ -142,11 +142,11 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .ondaGrabadora i { flex: 0 0 3px; border-radius: var(--radio-completo); background: var(--acento-texto); transition: height 70ms linear; }
 .escuchando { flex: 1; min-width: 0; text-align: right; color: var(--tinta); }
 .botonGrabadora.botonGrabadora { margin: 0; flex-shrink: 0; transition: transform var(--mov-micro) var(--curva-salida); }
-.botonGrabadora[data-grabando] { animation: latidoBoton 900ms ease-in-out infinite alternate; }
-@keyframes latidoBoton { from { scale: 1; } to { scale: 1.08; } }
+.botonGrabadora.botonGrabadora[data-grabando] { animation: latidoBoton 1100ms ease-in-out var(--mov-marca-vela) infinite alternate; }
+@keyframes latidoBoton { from { scale: 1; } to { scale: 1.05; } }
 @keyframes latidoVoz { from { opacity: .35; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .botonGrabadora[data-grabando], .puntoGrabando { animation: none; }
+  .botonGrabadora.botonGrabadora[data-grabando], .puntoGrabando { animation: none; }
   .ondaGrabadora i { transition: none; }
 }
 
@@ -156,13 +156,33 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
   border-radius: 18px; background: var(--superficie-alta); color: var(--tinta); font-size: var(--t-13); }
 .franjaSinConexion > span { flex: 0 0 8px; height: 8px; border-radius: var(--radio-completo); background: var(--tinta-suave); }
 
-/* Toque para grabar / toque para enviar: violeta (marca) mientras graba; el ícono cambia con un pulso breve. */
-.botonGrabadora.botonGrabadora { transition: background-color var(--mov-micro) linear, color var(--mov-micro) linear, transform var(--mov-micro) var(--curva-salida); }
-.botonGrabadora[data-grabando] { background: var(--marca); color: var(--sobre-marca); }
-.botonGrabadora :global(.icono) { animation: cambioIcono var(--mov-micro) var(--curva-salida); }
+/* Toque para grabar / toque para enviar (v1.4, pedido de la propietaria: «que se vaya transformando»).
+   El botón no cambia de golpe: el violeta (marca) lo tiñe desde el centro en 380 ms (--mov-marca-vela, suave)
+   y el micrófono gira y se desvanece mientras entra el avión de papel. El halo pasa del lima al violeta.
+   Al enviar ocurre lo mismo a la inversa. Sin movimiento reducido: solo un fundido de color. */
+.botonGrabadora.botonGrabadora { position: relative; isolation: isolate; overflow: hidden;
+  transition: transform var(--mov-micro) var(--curva-salida), box-shadow var(--mov-marca-vela) ease-in-out; }
+.botonGrabadora::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--marca);
+  transform: scale(0); opacity: .6; transition: transform var(--mov-marca-vela) ease-in-out, opacity var(--mov-marca-vela) ease-in-out; }
+.botonGrabadora[data-grabando]::before { transform: scale(1); opacity: 1; }
+.botonGrabadora[data-grabando] { box-shadow: 0 0 0 var(--capturar-anillo) var(--fondo),
+  var(--capturar-sombra) color-mix(in srgb, var(--marca) var(--capturar-luz), transparent); }
+.iconoMicrofono, .iconoEnviar { grid-area: 1 / 1; display: grid; place-items: center;
+  transition: opacity var(--mov-pantalla) ease-in-out, transform var(--mov-marca-vela) ease-in-out; }
+.iconoMicrofono { color: var(--sobre-acento); }
+.iconoEnviar { color: var(--sobre-marca); opacity: 0; transform: rotate(-45deg) scale(.6); }
+.botonGrabadora[data-grabando] .iconoMicrofono { opacity: 0; transform: rotate(45deg) scale(.6); }
+.botonGrabadora[data-grabando] .iconoEnviar { opacity: 1; transform: none; }
 .botonGrabadora:active { transform: scale(.94); }
+/* Las dos indicaciones comparten celda: altura fija, cambio por fundido. */
+.notaGrabadora { display: grid; }
+.notaGrabadora > span { grid-area: 1 / 1; transition: opacity var(--mov-estandar) var(--curva-salida); }
+.notaGrabadora > span[aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity var(--mov-estandar) var(--curva-salida), visibility 0s var(--mov-estandar); }
+@media (prefers-reduced-motion: reduce) {
+  .botonGrabadora::before { transform: scale(1); opacity: 0; transition: opacity var(--mov-estandar) linear; }
+  .botonGrabadora[data-grabando]::before { opacity: 1; }
+  .iconoMicrofono, .iconoEnviar, .botonGrabadora[data-grabando] .iconoMicrofono, .botonGrabadora[data-grabando] .iconoEnviar { transform: none; }
+}
 .descartarVoz { flex: 0 0 44px; height: 44px; margin-left: calc(-1 * var(--e-2)); display: grid; place-items: center; border: 0; border-radius: var(--radio-completo);
   background: transparent; color: var(--tinta-suave); cursor: pointer; }
 .descartarVoz:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
-@keyframes cambioIcono { from { scale: .6; opacity: .4; } to { scale: 1; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .botonGrabadora :global(.icono) { animation: none; } }

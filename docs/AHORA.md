@@ -1,5 +1,14 @@
 # Ahora
 
+**7-dic · remo v1.4: transición suave del botón de voz.**
+- **Antes:** al tocar el micrófono, el botón bajaba una línea, porque la indicación pasaba de una a dos líneas, y el color cambiaba de golpe.
+- **Ahora:**
+  - Las dos indicaciones comparten espacio fijo, así que el botón y lo que está debajo ya no se mueven. Medido a 390 y 320 px: el centro del botón y «Interpretar» quedan en el mismo lugar en reposo, grabando y después de enviar.
+  - El violeta tiñe el botón desde el centro en 380 ms; el micrófono gira y se desvanece mientras entra el avión de papel, y el halo pasa de lima a violeta. Al enviar ocurre lo mismo a la inversa.
+  - El latido es más suave (5 %) y empieza al terminar el cambio de color.
+  - «Escuchando…» ya no aparece bajo el botón; solo lo anuncia el lector de pantalla.
+- **Con movimiento reducido:** solo un fundido de color.
+
 **7-dic · remo v1.3: grabadora de un toque y «Interpretar» sin red.** F1–F3 OK (F2 y F3 en v1.2). F4 reveló que «Interpretar» en modo avión mostraba la pantalla genérica de Next.js; corregido con franja «Sin conexión», mensaje que conserva el texto y pantallas de error propias (§7.36). Grabadora como audio de mensajería: un toque graba (vibración, tono, botón violeta con avión de papel), otro toque envía, ✕ descarta. Pendiente: repaso de F2/F3 en v1.3, F4 de nuevo como captura de familia, F5–F8 → 19 %. Guía: `docs/fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md`.
 
 **7-dic · remo v1.2: dictado en iPhone corregido.** Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en iPhone deja sin audio al reconocimiento (onda plana, sin texto). Ahora el micrófono tiene un solo consumidor; la onda se mueve con la voz reconocida; los errores muestran su código. La vibración al iniciar no es posible en web iPhone. Informe: `docs/fases/INFORME-DICTADO-IPHONE.md`. Prueba: F2 en Safari y en la app instalada.

@@ -86,7 +86,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
 
   const iniciarDictado = () => {
     if (sesion.current || ocupada) return false;
-    setParcial("");setEstadoVoz("Preparando micrófono…");
+    setParcial("");setEstadoVoz(t.preparandoMicrofono);
     let finalizada = false;
     const finalizar = (frase: string, error: boolean, codigo?: CodigoErrorVoz) => {
       if (finalizada) return;
@@ -174,7 +174,9 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
         <GrabadoraVoz voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
           terminar: () => { setEscuchando(false); setEstadoVoz(t.terminandoDictado); sesion.current?.terminar(); }, cancelar: cancelarDictado }}
           grabando={escuchando} preparando={dictando && !escuchando} niveles={nivel.length ? nivel : actividad} segundos={segundos}
-          abrir={() => { campo.current?.focus(); if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado); }} /><span role="status">{estadoVoz || (dictando?t.dictando:"")}</span>
+          abrir={() => { campo.current?.focus(); if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado); }} />{/* Los estados pasajeros (preparando, escuchando, terminando) ya se ven en la pista de la grabadora:
+              se anuncian solo al lector de pantalla para que nada aparezca ni desaparezca bajo el botón. */}
+          <span role="status" className={dictando || !estadoVoz || ([t.dictando, t.terminandoDictado, t.preparandoMicrofono] as string[]).includes(estadoVoz) ? s.soloLector : undefined}>{estadoVoz || (dictando?t.dictando:"")}</span>
       </>}
       {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}
 

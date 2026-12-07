@@ -1,7 +1,7 @@
 "use client";
 // Grabación por voz como un mensaje de audio de WhatsApp (pedido de la propietaria, 7-dic-2026):
 // un toque en el micrófono empieza a grabar (vibración + sonido «voz-inicio», guía 4.0 §9.5 y §9.6);
-// el botón cambia a violeta (marca) con el ícono de enviar y late mientras graba; la onda avanza hacia la
+// el botón se tiñe de violeta desde el centro y el micrófono gira hacia el avión de papel; late mientras graba; la onda avanza hacia la
 // izquierda y el texto se transcribe en el campo; otro toque envía (vibración + «voz-fin») y vuelve al
 // micrófono. «Descartar» (botón visible, §9.3: todo gesto tiene un botón) cancela sin agregar texto.
 // Los toques son «click»: en iPhone es lo único que habilita la vibración del sistema y el audio.
@@ -27,7 +27,11 @@ export function GrabadoraVoz({ voz, grabando, preparando, niveles, segundos, abr
   };
   return (
     <div className={l.grabadoraBloque}>
-      <p className={l.nota} aria-live="polite">{activa ? t.tocarParaEnviar : t.gestoDictado}</p>
+      {/* Las dos indicaciones ocupan la misma celda: la altura es la de la más larga y el botón no se mueve. */}
+      <p className={`${l.nota} ${l.notaGrabadora}`} aria-live="polite">
+        <span aria-hidden={activa}>{t.gestoDictado}</span>
+        <span aria-hidden={!activa}>{t.tocarParaEnviar}</span>
+      </p>
       <div className={l.grabadora} data-grabando={activa || undefined}>
         <div className={l.pistaGrabadora}>
           {activa && (
@@ -46,7 +50,8 @@ export function GrabadoraVoz({ voz, grabando, preparando, niveles, segundos, abr
         <button type="button" className={`${s.capturar} ${l.botonGrabadora}`} data-grabando={activa || undefined}
           aria-label={activa ? t.enviarDictado : t.capturarPorVoz} aria-pressed={activa} disabled={bloqueada}
           onClick={alternar}>
-          <Icono tipo={activa ? "enviar" : "microfono"} />
+          <span className={l.iconoMicrofono} aria-hidden="true"><Icono tipo="microfono" /></span>
+          <span className={l.iconoEnviar} aria-hidden="true"><Icono tipo="enviar" /></span>
         </button>
       </div>
     </div>
