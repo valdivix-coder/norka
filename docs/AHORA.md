@@ -1,5 +1,18 @@
 # Ahora
 
+**7-dic · remo v1.6: tirar para actualizar en todas las pantallas y transiciones fluidas.**
+- **Causa de que no apareciera el isotipo en el laboratorio:** v1.5 bloqueaba el gesto entero si había texto en un campo (el de la captura de la propietaria) o si no había red.
+- **Ahora el isotipo aparece siempre:**
+  - Con texto escrito, actualiza suave (router.refresh): trae datos nuevos y conserva lo escrito.
+  - Sin red, avisa «Sin conexión · ves lo último que se cargó» y no recarga.
+  - Con una versión nueva y nada que perder, funde la pantalla y recarga.
+  - El resultado se lee bajo el isotipo antes de que el contenido vuelva a su lugar.
+- **Transiciones (§9.4):**
+  - Entre secciones: la pantalla saliente se funde y la entrante sube 8 px, sin encimarse.
+  - En los pasos del tutorial: entran desde la derecha.
+  - Al cargar: fundido de entrada.
+  - Antes de recargar: fundido de salida.
+
 **7-dic · remo v1.5: basurero, tirar para actualizar y prueba física casi completa.**
 - **Prueba física (iPhone 13, app instalada):** 7 de 8 controles OK; falta F7 (VoiceOver). Se oye el sonido, pero no se siente la vibración.
 - **Cambios:**

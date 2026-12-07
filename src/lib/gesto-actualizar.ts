@@ -7,7 +7,7 @@ export function esGestoActualizar(dx:number,dy:number):boolean{return Number.isF
 export function distanciaVisible(dy:number):number{return Number.isFinite(dy)&&dy>0?dy*FACTOR_ARRASTRE:0;}
 /** Avance del horizonte del isotipo (§9.7): 0 a 1 en proporción al arrastre visible. */
 export function progresoActualizar(dy:number):number{return Math.min(1,distanciaVisible(dy)/UMBRAL_ACTUALIZAR);}
-/** Pantallas donde la guía permite el gesto (tope de Hoy, Familia y sus subpantallas) más portada, entrada, cuenta y laboratorio. */
+/** Todas las pantallas de la app, salvo las muestras de diseño (catálogo estático sin datos que actualizar). */
 export function rutaPermiteActualizar(ruta:string):boolean{
-  return ["/","/entrar","/cuenta","/laboratorio"].includes(ruta)||/^\/familia\/(?!nueva$)[^/]+(\/[^/]+)?$/.test(ruta)||/^\/laboratorio\/[^/]+$/.test(ruta);
+  return ruta.startsWith("/")&&!/^\/muestra(\/|$)/.test(ruta);
 }

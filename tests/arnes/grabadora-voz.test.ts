@@ -53,8 +53,8 @@ describe("tirar para actualizar (guía §9.2 y §9.7)", () => {
     expect(progresoActualizar(80)).toBe(0.5);
     expect(progresoActualizar(400)).toBe(1);
   });
-  it("solo en pantallas permitidas", () => {
-    for (const r of ["/", "/cuenta", "/familia/abc", "/familia/abc/agenda", "/laboratorio/abc"]) expect(rutaPermiteActualizar(r)).toBe(true);
-    for (const r of ["/familia/nueva", "/invitacion/x", "/muestra", "/familia/abc/perfil/x"]) expect(rutaPermiteActualizar(r)).toBe(false);
+  it("en todas las pantallas salvo las muestras de diseño", () => {
+    for (const r of ["/", "/cuenta", "/familia/abc", "/familia/abc/agenda", "/familia/nueva", "/laboratorio", "/laboratorio/abc", "/invitacion/x"]) expect(rutaPermiteActualizar(r)).toBe(true);
+    for (const r of ["/muestra", "/muestra/pantallas/hoy"]) expect(rutaPermiteActualizar(r)).toBe(false);
   });
 });

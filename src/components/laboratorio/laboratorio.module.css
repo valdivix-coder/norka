@@ -18,7 +18,7 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .tarjeta p, .tarjeta h2 { margin: 0; }
 .paso { color: var(--marca-clara); font-size: var(--t-13); letter-spacing: var(--espaciado-etiqueta); text-transform: uppercase; }
 .puntos { display: flex; gap: var(--e-2); }
-.puntoPaso { flex: 1; height: var(--e-1); border-radius: var(--radio-completo); background: var(--borde); }
+.puntoPaso { flex: 1; height: var(--e-1); border-radius: var(--radio-completo); background: var(--borde); transition: background-color var(--mov-pantalla) var(--curva-salida); }
 .puntoPaso[data-activo="true"] { background: var(--marca); }
 .familias { display: grid; gap: var(--e-3); }
 .familia {

@@ -2,7 +2,7 @@
 
 Para la propietaria. Duración aproximada: 25 minutos. Usa **solo frases inventadas** y **no pulses «Interpretar» con red** durante esta prueba (consumiría Gemini). La única excepción es el extra de F4, en modo avión: sin red la orden no sale del teléfono. Esta prueba es la única condición pendiente del hito 2.4. Si los 8 controles salen bien, el avance acreditado pasa de 15 % a **19 %**.
 
-Versión que se prueba: **remo v1.5 · 7 dic 2026** (fase-2: grabadora «mensaje de audio» de un toque con transición suave y arreglo de «Interpretar» sin red). Si en la portada o en la cuenta ves una versión anterior (v1.0 a v1.4), no tienes la versión nueva: cierra la app y vuelve a abrirla (o borra la app de inicio y vuelve a agregarla).
+Versión que se prueba: **remo v1.6 · 7 dic 2026** (fase-2: grabadora «mensaje de audio» de un toque con transición suave y arreglo de «Interpretar» sin red). Si en la portada o en la cuenta ves una versión anterior (v1.0 a v1.5), no tienes la versión nueva: cierra la app y vuelve a abrirla (o borra la app de inicio y vuelve a agregarla).
 
 ## Estado al 7 dic 2026 (tercera ronda: iPhone 13, app instalada)
 
@@ -35,7 +35,7 @@ Resultados según lo informado por la propietaria. El hito 2.4 se acredita cuand
 1. Ten a mano un cronómetro (la app Reloj del iPhone) y una nota para anotar.
 2. Abre **Safari** y entra a: **https://norka-git-fase-2-neuralia1.vercel.app/entrar**
 3. Entra con Google con tu cuenta habitual.
-4. Comprueba al final de la portada o en tu cuenta: debe decir **remo v1.5 · 7 dic 2026**.
+4. Comprueba al final de la portada o en tu cuenta: debe decir **remo v1.6 · 7 dic 2026**.
 5. **Agregar a inicio (PWA):** toca el botón **Compartir** (cuadrado con flecha) → **Agregar a inicio** → **Agregar**. Desde ahora abre remo con el ícono nuevo (en F2 se compara con Safari).
 6. Abre remo desde el ícono. Si te pide entrar de nuevo, entra con Google (la app instalada guarda su propia sesión).
 7. **Familia de prueba:** para no dejar capturas inventadas en tu familia real, usa una familia de prueba. Si no tienes, créala desde tu **Cuenta › Crear familia** con el nombre «Prueba». Los controles F1, F4 y F6 se hacen ahí. Al terminar puedes descartar esas capturas con «Deshacer» o «Editar».
@@ -78,7 +78,7 @@ Ajustes › Pantalla y brillo › Tamaño del texto al máximo (o Accesibilidad 
 ## 2. Devolución (copia, completa y envíame)
 
 ```
-Revisión: remo v1.5 · 7 dic 2026 · Fecha: ___ · iPhone ___ / iOS ___ · PWA o Safari: ___
+Revisión: remo v1.6 · 7 dic 2026 · Fecha: ___ · iPhone ___ / iOS ___ · PWA o Safari: ___
 F1 OK · F2 ___ (repaso v1.3) · F3 ___ (✕) · F4 ___ · F5 ___ · F6 ___ · F7 ___ · F8 ___
 Texto ___ s · Voz ___ s
 Dictado en Safari: transcribe sí/no · código de error ___

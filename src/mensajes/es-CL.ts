@@ -165,6 +165,8 @@ export const ejemplos = {
 // Recorrido visual de la fase 1. Los ejemplos no son una familia real.
 export const interfaz = {
   actualizando: "Actualizando…",
+  actualizado: "Actualizado",
+  actualizarSinRed: "Sin conexión · ves lo último que se cargó.",
   errorPantalla: {
     titulo: "Algo no salió bien", texto: "Lo que escribiste no se pierde. Intenta de nuevo o vuelve al inicio.",
     tituloSinRed: "Sin conexión", textoSinRed: "Esta pantalla necesita red. Lo que guardaste sigue en el teléfono; vuelve a intentar cuando haya conexión.",

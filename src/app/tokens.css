@@ -159,3 +159,22 @@
 
 /* Guía 4.0 §9.2: se anula el «actualizar» del navegador; remo tiene el suyo (ActualizarTirando, §9.7). */
 html { overscroll-behavior-y: contain; }
+
+/* La entrante empieza cuando la saliente ya se fue (120 ms), para que los textos nunca se encimen.
+   Transiciones entre secciones y pasos del tutorial (guía 4.0 §9.4), con clases de React <ViewTransition>.
+   Dentro de la familia siguen las transiciones propias de src/lib/transicion.ts (pestañas y detalle). */
+::view-transition-old(.pantalla-sale) { animation: var(--mov-micro) var(--curva-entrada) both vt-fundido-sale; }
+::view-transition-new(.pantalla-entra) { animation: var(--mov-estandar) var(--curva-salida) var(--mov-micro) both vt-sube; }
+::view-transition-old(.paso-sale) { animation: var(--mov-micro) var(--curva-entrada) both vt-sale-izquierda; }
+::view-transition-new(.paso-entra) { animation: var(--mov-estandar) var(--curva-salida) var(--mov-micro) both vt-entra-derecha; }
+@keyframes vt-fundido-sale { to { opacity: 0; } }
+@keyframes vt-sube { from { opacity: 0; transform: translateY(8px); } }
+@keyframes vt-sale-izquierda { to { opacity: 0; transform: translateX(-24px); } }
+@keyframes vt-entra-derecha { from { opacity: 0; transform: translateX(24px); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(.pantalla-sale), ::view-transition-old(.paso-sale) { animation: var(--mov-micro) linear both vt-fundido-sale; }
+  ::view-transition-new(.pantalla-entra), ::view-transition-new(.paso-entra) { animation: var(--mov-micro) linear both vt-fundido-entra; }
+  @keyframes vt-fundido-entra { from { opacity: 0; } }
+}
+/* Navegación entre documentos (enlaces completos, vuelta de Google): fundido del navegador. */
+@view-transition { navigation: auto; }

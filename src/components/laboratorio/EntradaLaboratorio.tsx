@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { startTransition, useEffect, useRef, useState, ViewTransition } from "react";
 import { prepararDictado } from "@/data/voz-web";
 import Link from "next/link";
 import { Boton } from "@/components/interfaz/Elementos";
@@ -21,27 +21,32 @@ function PermisoMicrofono() {
 }
 
 export function EntradaLaboratorio({familias}:{familias:readonly {id:string;nombre:string}[]}){
-  const [paso,setPaso]=useState(0);
+  const [paso,setPasoDirecto]=useState(0);
+  // Cada cambio de paso es una transición: el paso saliente se va hacia la izquierda y el entrante llega
+  // desde la derecha (guía §9.4, 24 px, 320 ms). Sin soporte del navegador, cambia sin animar.
+  const setPaso=(n:number)=>startTransition(()=>setPasoDirecto(n));
   const total=t.pasos.length;
   if(paso<total){
     const p=t.pasos[paso];
-    return <section className={`${l.tarjeta} ${l.tarjetaPasos}`} aria-label={t.verTutorial}>
+    return <ViewTransition key="tutorial" enter="paso-entra" exit="paso-sale" default="none"><section className={`${l.tarjeta} ${l.tarjetaPasos}`} aria-label={t.verTutorial}>
       <div className={l.puntos} aria-hidden="true">{t.pasos.map((_,i)=><span key={i} className={l.puntoPaso} data-activo={i<=paso}/>)}</div>
       <p className={l.paso}>{t.pasoDe(paso+1,total)}</p>
-      <div className={l.contenidoPaso}>
-        <h2 className={l.titulo}>{p.titulo}</h2>
-        <p className={l.bajada}>{p.texto}</p>
-        {paso===2&&<PermisoMicrofono/>}
-        {paso===0&&<p className={l.nota}>{t.ejemplo}</p>}
-      </div>
+      <ViewTransition key={paso} enter="paso-entra" exit="paso-sale" default="none">
+        <div className={l.contenidoPaso}>
+          <h2 className={l.titulo}>{p.titulo}</h2>
+          <p className={l.bajada}>{p.texto}</p>
+          {paso===2&&<PermisoMicrofono/>}
+          {paso===0&&<p className={l.nota}>{t.ejemplo}</p>}
+        </div>
+      </ViewTransition>
       <div className={l.accionesAbajo}>
         <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={()=>setPaso(paso+1)}>{paso===total-1?t.empezar:t.siguiente}</Boton>
         <Boton texto className={`${s.ancho} ${paso===total-1?l.oculto:""}`} onClick={()=>setPaso(total)}
           disabled={paso===total-1} tabIndex={paso===total-1?-1:0} aria-hidden={paso===total-1}>{t.saltar}</Boton>
       </div>
-    </section>;
+    </section></ViewTransition>;
   }
-  return <section className={l.bloque} aria-label={t.elegirFamilia}>
+  return <ViewTransition key="familias" enter="paso-entra" exit="paso-sale" default="none"><section className={l.bloque} aria-label={t.elegirFamilia}>
     <h2 className={l.titulo}>{t.elegirFamilia}</h2>
     <p className={l.bajada}>{t.explicaFamilia}</p>
     <div className={l.familias}>
@@ -51,5 +56,5 @@ export function EntradaLaboratorio({familias}:{familias:readonly {id:string;nomb
     </div>
     <p className={l.nota}>{t.simulado}</p>
     <Boton texto className={s.ancho} onClick={()=>setPaso(0)}>{t.verTutorial}</Boton>
-  </section>;
+  </section></ViewTransition>;
 }

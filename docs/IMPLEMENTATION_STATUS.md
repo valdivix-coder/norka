@@ -263,3 +263,38 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
   - capturas a mitad del arrastre, en el umbral y cargando.
 
 **Vuelta atrás:** «Promote» del despliegue de 6faaae1 (v1.4).
+
+
+## remo v1.6 · tirar para actualizar en todas las pantallas y transiciones · 7-dic-2026
+
+**Observación de la propietaria:** en el laboratorio, al tirar hacia abajo, no aparecía el isotipo, ni con red ni sin red. Además, los cortes entre pantallas, entre los pasos del tutorial y al recargar eran bruscos.
+
+**Causa:** `ActualizarTirando` (v1.5) no iniciaba el gesto si había texto en un campo, como en su captura («Ya Belén tiene que comprar pan para mañana»), o si `navigator.onLine` era falso. Lo hacía para no perder borradores. Con el gesto bloqueado, el navegador hacía su rebote nativo sin indicador.
+
+**Corrección:**
+- **El gesto ya no se bloquea** por texto ni por falta de red. Solo se bloquea con una hoja abierta o durante una grabación. Funciona en todas las pantallas, salvo `/muestra`.
+- **Qué pasa al soltar:**
+  - Sin red: no recarga, porque el service worker mostraría la pantalla de emergencia. Avisa «Sin conexión · ves lo último que se cargó».
+  - Hay versión nueva (`/version` distinto de `REMO_COMPILACION`, fijado al compilar) y nada que perder: la pantalla se funde en 220 ms y recarga.
+  - En los demás casos: `router.refresh()` dentro de una transición. Trae datos nuevos del servidor y conserva lo escrito y el estado.
+- **Resultado visible:** «Actualizado» o «Sin conexión…» se lee 1,1 s bajo el isotipo, dentro de los 80 px, y luego el contenido vuelve con curva-salida en 320 ms.
+- **Transiciones, guía §9.4:**
+  - `template.tsx` en la raíz y en `/laboratorio` usa `<ViewTransition>` de React. La pantalla saliente se funde en 120 ms y la entrante sube 8 px en 220 ms tras la salida. Así no anima refrescos ni cambios internos.
+  - Dentro de la familia se mantienen sus transiciones propias, por pestaña y detalle.
+  - Pasos del tutorial: el saliente sale 24 px a la izquierda y el entrante llega desde la derecha, sin encimarse. Los puntos de avance cambian de color en 320 ms.
+  - Carga de la página: fundido y subida de 8 px.
+  - Navegación entre documentos: `@view-transition`.
+  - Con movimiento reducido: fundidos de 120 ms.
+
+**Evidencia:**
+- Arnés 416/416, lint, tipos y `cierre-remo.py` aprobados.
+- iPhone 13 emulado con toques reales (CDP):
+  1. Laboratorio con el texto de la captura: aparece el isotipo, no recarga, conserva el texto y muestra «Actualizado».
+  2. Sin red: aparece el isotipo, no recarga y avisa.
+  3. Versión nueva sin borrador: recarga.
+  4. Versión nueva con borrador: no recarga y conserva el texto.
+  5. Tutorial: capturas a 60 y 200 ms sin textos encimados.
+
+**NO VERIFICADO:** las transiciones en el iPhone real. Safari 18 soporta View Transitions; las clases de transición requieren Safari 18.2 o posterior. Sin soporte, la app funciona igual y no anima.
+
+**Vuelta atrás:** «Promote» del despliegue de a56a05e (v1.5).
