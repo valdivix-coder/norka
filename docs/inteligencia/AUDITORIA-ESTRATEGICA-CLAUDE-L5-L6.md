@@ -269,3 +269,9 @@ Nada de pantallas, migraciones ni aprobación de fase.
 - Mis cambios: revertir `a5209c3` o no fusionar `claude/auditoria-estrategica-l5-l6`.
 - La integración: no publicarla. Si se publica, «Promote» del despliegue anterior en Vercel o revertir la fusión en fase-2.
 - No se modificaron datos, migraciones ni configuración.
+
+
+## Anexo · 7-dic (tarde)
+
+- La propietaria autorizó la integración. fase-2 = `b32a85d` (avance rápido), despliegue READY y alias del piloto actualizado. PR #10 fusionado.
+- Continuación en `claude/ruta-fase3` (`84a9b14`): un toque real para lotes, «¿Faltó alguna acción?» explícito, gravedad de un toque y congelación V7.5. CI arnés 47878379955 y navegador 47878384723: verdes. Ruta completa en [RUTA-19-23-FASE-3.md](RUTA-19-23-FASE-3.md).

@@ -288,3 +288,8 @@ Se reproduce a partir de las capturas el salto de un despliegue temporal a produ
 ## Auditoría estratégica L5/L6 · 7-dic-2026
 
 Uso real: 7 evaluaciones en total, 0 fieles; el bloqueo es uso y autorizaciones, no instrumentación. Corregido sesgo «Por definir» y nivel por versión (a5209c3, arnés 404/404, CI 47872776368/47872801175). Alias de fase-2 sirve d54445d, fuera de la historia de fase-2. Integración PR #10 → fase-2 preparada con árbol idéntico al validado (b32a85d, CI 47872782835/47872806319); publicarla requiere autorización. 4/30, 15 %. Informe: `docs/inteligencia/AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md`. Vuelta atrás: revertir a5209c3; la integración no está publicada.
+
+
+## Integración PR #10 y ruta a fase 3 · 7-dic-2026
+
+fase-2 = b32a85d por avance rápido; Vercel dpl_96wKQqFB7B4pp9gJ8se515AvVhwF READY y alias del piloto en b32a85d; PR #10 marcado fusionado. Rama claude/ruta-fase3 (84a9b14, arnés 47878379955 y navegador 47878384723 verdes, 408/408): fidelidad sin sesgo «Por definir», nivel por versión, «Confirmar las N», «¿Faltó alguna acción?» y gravedad de un toque, y CONGELACION-V7.5.json, que faltaba para el examen oficial. Se integra después de la prueba física, con autorización. Ruta: 19 % = prueba física; 23 % (26 % con 1.3) = examen oficial autorizado + decisión sobre su puerta automática + «apruebo la fase 2»; fase 3 = mismo evento. Detalle: `docs/inteligencia/RUTA-19-23-FASE-3.md`. Vuelta atrás: en Vercel, «Promote» del despliegue anterior (dpl_699J6Ao6uWrXju3MzSZ66FxatkVF) o revert de la fusión en fase-2; la rama claude/ruta-fase3 no está integrada.
