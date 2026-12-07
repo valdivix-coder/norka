@@ -283,3 +283,8 @@ Se reproduce a partir de las capturas el salto de un despliegue temporal a produ
 
 
 **4-dic-2026 · L-5 parcial y entrada §9.7.** Motor de agrupación por versión/modelo y panel privado por cuenta y familia (últimas 30 órdenes), diferencias por habilidad, fidelidad y esfuerzo; añade registro de tipo, recurrencia y clasificación de pago. Sin inferir origen, gravedad o nivel si faltan datos. Entrada con secuencia casco/horizonte/vela y letras/acentos, reducción de movimiento y oleaje posterior; compactación de escritorio sin recortar contenido. Sin cambios de prompt, Gemini, BD o main. Pendiente CI, navegador físico, métricas de gravedad/tiempo/origen y experimento L-6. Reversión: revertir este commit.
+
+
+## Auditoría estratégica L5/L6 · 7-dic-2026
+
+Uso real: 7 evaluaciones en total, 0 fieles; el bloqueo es uso y autorizaciones, no instrumentación. Corregido sesgo «Por definir» y nivel por versión (a5209c3, arnés 404/404, CI 47872776368/47872801175). Alias de fase-2 sirve d54445d, fuera de la historia de fase-2. Integración PR #10 → fase-2 preparada con árbol idéntico al validado (b32a85d, CI 47872782835/47872806319); publicarla requiere autorización. 4/30, 15 %. Informe: `docs/inteligencia/AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md`. Vuelta atrás: revertir a5209c3; la integración no está publicada.
