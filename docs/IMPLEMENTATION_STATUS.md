@@ -318,3 +318,16 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
 - `recorrido` y `arnes` de la CI se registran al integrar.
 
 **Vuelta atrás:** «Promote» del despliegue de be184a9 (v1.6).
+
+
+## Examen oficial V7.5 · parada D-19 · 7-dic-2026
+
+**Autorización:** «Autorizo el examen oficial V7.5 con la puerta del protocolo». Se aplicó la puerta del protocolo (commit eff5dcd) y se publicó la solicitud (commit bd41583); el run 47947204660 duró 219 s.
+
+**Resultado:** parada D-19, regresión reproducida en la versión 7.5, caso 18. Se evaluaron 18 de 50 casos; 32 quedaron sin ejecutar y la comparación pareada no se completó. V7.5 inventó una fecha (2026-11-28) para una recurrencia sin fecha; V6 acertó (null).
+
+**Consecuencias:** hito 1.3 sigue pendiente, 5/30 = 19 %. No se relanza (D-38 exige autorización). El corpus oficial no se usa para ajustar el prompt.
+
+**Pendiente de decisión:** restaurar el disparador a «desarrollo» (dispararía una corrida con Gemini) y elegir el camino: V7.6 con corpus de desarrollo, examen de V6 sola (NO VERIFICADO que el flujo lo permita), o seguir sin examen.
+
+**Evidencia:** run 47947204660, job 147075671900, artefacto 16116343561, `docs/inteligencia/INFORME-EXAMEN-OFICIAL-V7.5-PARADA-D19.md`.

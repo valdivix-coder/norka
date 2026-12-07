@@ -1,5 +1,9 @@
 # Ahora
 
+**7-dic · Examen oficial V7.5: detenido por D-19 en el caso 18 (hito 1.3 NO acreditado; sigue 19 %).**
+- Con tu autorización (puerta del protocolo) se lanzó el run 47947204660. Evaluó 18 de 50 casos y se detuvo: V7.5 inventó `plazo_fecha` 2026-11-28 en «Cada dos semanas el sábado limpiar el patio» y lo repitió. V6 dio null (correcto).
+- No se relanzó. `evals/solicitud-v7-5.json` sigue en aceptación/oficial: restaurarlo dispara Gemini, y espera tu decisión. Informe: `docs/inteligencia/INFORME-EXAMEN-OFICIAL-V7.5-PARADA-D19.md`.
+
 **7-dic · remo v1.7: pantalla sin conexión, F7 OK y hito 2.4 acreditado (19 %).**
 - **Prueba física:** 8 de 8 OK (iPhone 13, app instalada; F7 VoiceOver OK). Hito 2.4 acreditado: 5/30 = 19 %.
 - **Pantalla de Safari sin red:** el service worker no atendía `/laboratorio`; ahora sí y se ve la pantalla de remo (isotipo, franja §7.36, entrada con fundido).

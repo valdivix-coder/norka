@@ -8,7 +8,7 @@
 |---|---:|---|---|---|---|
 | 1.1 | 3 | Auditoría reproducible de evidencia y pérdidas | acreditado | run 46037861623; auditoría de 367 acciones; scripts/auditar-aplicabilidad.mjs | — |
 | 1.2 | 3 | Resistencia V7.5 y temporal sin regresiones | pendiente | run 46039721333: regresión caso 10; replay V7.6 no sustituye resistencia generativa | A |
-| 1.3 | 3 | Congelación y A/B oficial 50/50 con puertas D19/D21 | pendiente | no examen oficial completado | A |
+| 1.3 | 3 | Congelación y A/B oficial 50/50 con puertas D19/D21 | pendiente | examen oficial V7.5 iniciado el 7-dic-2026 (run 47947204660) y detenido por D-19 en el caso 18 (18/50 evaluados); no completado | A |
 | 1.4 | 3 | Validación independiente ciega de 50 capturas nuevas preetiquetadas | pendiente | sin evidencia completa | H+A |
 | 1.5 | 3 | Informe comparativo y decisión de versión | pendiente | sin aceptación definitiva | A |
 | 2.1 | 4 | Especificación y aprobación guardar/revisar/confirmar | acreditado | PLAN-INTELIGENCIA-FAMILIAR-POR-VOZ.md: autorización de clasificación financiera y revisión universal | — |
