@@ -524,7 +524,6 @@ export const laboratorio = {
   gestoDictado: "Mantén presionado para hablar · Suelta para terminar · Desliza a la izquierda para cancelar.",
   capturarPorVoz: "Capturar por voz",
   terminandoDictado: "Terminando dictado…",
-  mantenerParaHablar: "Mantén presionado el micrófono para hablar",
   deslizarCancelar: "‹ Desliza para cancelar",
   soltarCancelar: "Suelta para cancelar",
   dictando: "Escuchando…",

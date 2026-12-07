@@ -40,20 +40,21 @@ export function GrabadoraVoz({ voz, grabando, niveles, segundos, abrir, bloquead
   };
   const tiempo = `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, "0")}`;
   return (
+    <div className={l.grabadoraBloque}>
+    <p className={l.nota} data-aviso-cancelar={grabando || undefined} aria-live="polite">
+      {grabando ? (cruzado ? t.soltarCancelar : t.deslizarCancelar) : t.gestoDictado}
+    </p>
     <div className={l.grabadora} data-grabando={grabando || undefined}>
-      <div className={l.pistaGrabadora} aria-hidden={!grabando}>
-        {grabando ? (
+      <div className={l.pistaGrabadora} aria-hidden="true">
+        {grabando && (
           <>
             <span className={l.puntoGrabando} />
             <span className={l.tiempoGrabando}>{tiempo}</span>
             {niveles.length > 0
               ? <span className={l.ondaGrabadora}>{niveles.map((v, i) => <i key={i} style={{ height: 3 + 25 * Math.max(0, Math.min(1, v)) }} />)}</span>
               : <span className={l.escuchando}>{t.dictando}</span>}
-            <span className={l.deslizarCancelar} style={{ opacity: cruzado ? 1 : Math.max(.35, 1 + dx / UMBRAL_CANCELAR) }}>
-              {cruzado ? t.soltarCancelar : t.deslizarCancelar}
-            </span>
           </>
-        ) : <span className={l.notaGrabadora}>{t.mantenerParaHablar}</span>}
+        )}
       </div>
       <button type="button" className={`${s.capturar} ${l.botonGrabadora}`} data-grabando={grabando || undefined} data-cancelar={cruzado || undefined}
         aria-label={t.capturarPorVoz} disabled={bloqueada}
@@ -74,6 +75,7 @@ export function GrabadoraVoz({ voz, grabando, niveles, segundos, abrir, bloquead
         onClick={e => { if (suprimir.current && e.detail !== 0) { suprimir.current = false; return; } abrir(); }}>
         <Icono tipo="microfono" />
       </button>
+    </div>
     </div>
   );
 }

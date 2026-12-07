@@ -152,7 +152,6 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       <textarea ref={campo} className={l.campoTexto} value={dictando?[texto.trimEnd(),parcial].filter(Boolean).join(" "):texto} maxLength={LARGO_MAXIMO_LABORATORIO} placeholder={t.placeholder}
         onChange={(e) => setTexto(e.target.value)} aria-label={t.cabeza} disabled={ocupada || dictando} />
       {!ocupada && <>
-        <p className={l.nota}>{t.gestoDictado}</p>
         <GrabadoraVoz voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
           terminar: () => { setEscuchando(false); setEstadoVoz(t.terminandoDictado); sesion.current?.terminar(); }, cancelar: cancelarDictado }}
           grabando={escuchando} niveles={nivel} segundos={segundos}

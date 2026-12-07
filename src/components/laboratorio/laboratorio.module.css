@@ -130,17 +130,17 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 
 /* Grabadora por voz (guía 4.0 §7.13, §9.2, §9.5): botón a la derecha, a más de 24 px del borde del sistema;
    la onda crece desde el botón hacia la izquierda; el botón late mientras graba. */
+.grabadoraBloque { display: grid; gap: var(--e-2); }
+.grabadoraBloque [data-aviso-cancelar] { color: var(--tinta); font-weight: var(--peso-secundario); }
 .grabadora { display: flex; align-items: center; gap: var(--e-3); min-width: 0; padding-right: var(--e-1); }
 .pistaGrabadora { flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: var(--e-2); padding: 0 var(--e-3);
   border-radius: var(--radio-completo); background: var(--superficie-alta); color: var(--tinta-suave); font-size: var(--t-13); overflow: hidden; }
 .grabadora:not([data-grabando]) .pistaGrabadora { background: transparent; padding-left: 0; }
-.notaGrabadora { color: var(--tinta-suave); }
 .puntoGrabando { flex: 0 0 8px; height: 8px; border-radius: var(--radio-completo); background: var(--acento-texto); animation: latidoVoz 900ms ease-in-out infinite alternate; }
 .tiempoGrabando { flex-shrink: 0; color: var(--tinta); font-variant-numeric: tabular-nums; }
 .ondaGrabadora { flex: 1; min-width: 0; height: 32px; display: flex; align-items: center; justify-content: flex-end; gap: 2px; overflow: hidden; }
 .ondaGrabadora i { flex: 0 0 3px; border-radius: var(--radio-completo); background: var(--acento-texto); transition: height 70ms linear; }
 .escuchando { flex: 1; min-width: 0; text-align: right; color: var(--tinta); }
-.deslizarCancelar { flex-shrink: 0; white-space: nowrap; transition: opacity var(--mov-micro) linear; }
 .botonGrabadora.botonGrabadora { margin: 0; flex-shrink: 0; transition: transform var(--mov-micro) var(--curva-salida); }
 .botonGrabadora[data-grabando] { animation: latidoBoton 900ms ease-in-out infinite alternate; }
 .botonGrabadora[data-cancelar] :global(.icono) { transform: scale(1.2); transition: transform var(--mov-micro) var(--curva-salida); }
