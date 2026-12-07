@@ -2,7 +2,7 @@
 import {describe,it,expect,vi,afterEach} from "vitest";
 import {vibrar,reiniciarHaptica} from "../../src/data/haptica";
 import {nivelRms,MUESTRAS_ONDA} from "../../src/data/medir-voz";
-import {medidorParaleloPermitido} from "../../src/data/voz-web";
+import {codigoErrorVoz} from "../../src/data/voz-web";
 import {desplazamientoCancelar,UMBRAL_CANCELAR} from "../../src/lib/gesto-voz";
 
 afterEach(()=>{vi.unstubAllGlobals();reiniciarHaptica();});
@@ -32,10 +32,10 @@ describe("medidor",()=>{
   expect(nivelRms(new Uint8Array(0))).toBe(0);
   expect(MUESTRAS_ONDA).toBeGreaterThanOrEqual(40);
  });
- it("el medidor paralelo se desactiva si la sesión anterior quedó abierta o fue incompatible",()=>{
-  expect(medidorParaleloPermitido(null)).toBe(true);
-  expect(medidorParaleloPermitido("ok")).toBe(true);
-  expect(medidorParaleloPermitido("en_curso")).toBe(false);
-  expect(medidorParaleloPermitido("incompatible")).toBe(false);
+ it("traduce los códigos de error del reconocimiento sin inventar otros",()=>{
+  expect(codigoErrorVoz({error:"service-not-allowed"})).toBe("service-not-allowed");
+  expect(codigoErrorVoz({error:"no-speech"})).toBe("no-speech");
+  expect(codigoErrorVoz({error:"algo-raro"})).toBe("desconocido");
+  expect(codigoErrorVoz()).toBe("desconocido");
  });
 });

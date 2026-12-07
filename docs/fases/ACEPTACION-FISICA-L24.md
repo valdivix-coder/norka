@@ -27,3 +27,7 @@ Una falla se documenta y corrige, sin cambiar el criterio. No afirmar que la ace
 - F2: el botón del micrófono está a la derecha. Al mantenerlo presionado debe sentirse una vibración breve (iPhone con iOS 18 o posterior), el botón late y la onda avanza hacia la izquierda siguiendo tu voz. Soltar termina con otra vibración.
 - F3: deslizar **a la izquierda** (≥ 96 px). Al cruzar el umbral, vibra y aparece «Suelta para cancelar»; soltar no agrega texto.
 - Anota también: si la onda no aparece (indica «Escuchando…» sin barras), si Safari pidió el micrófono una o dos veces y si apareció el aviso «Se volvió a cargar la página…». Con esos tres datos se decide si el medidor queda activo en iPhone.
+
+
+## Ajuste 7-dic (v1.2)
+F2 se hace en Safari y en la app instalada, y se registra el código de error si aparece. La onda en iPhone sigue a la voz reconocida; la amplitud solo se mide donde el navegador comparte la pista. La vibración en iPhone no es requisito (§9.5: solo si la plataforma lo permite). Detalle en INFORME-DICTADO-IPHONE.md.

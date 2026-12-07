@@ -102,3 +102,8 @@ Arnés 356/356, compilación ordinaria de Next.js y Chromium móvil emulado con 
 ## Grabadora por voz · 7-dic-2026
 
 Botón a la derecha; la onda de amplitud real avanza hacia la izquierda (también en Safari, con medidor paralelo protegido); cancelar = deslizar ≥ 96 px a la izquierda; latido del botón; háptica de 10 ms al iniciar, terminar y cruzar el umbral (iPhone con Safari 18+ mediante interruptor nativo, NO VERIFICADO en cada modelo); una sola sesión de reconocimiento a la vez. Verificado en iPhone 13 emulado. Rama claude/ruta-fase3 (22b1106; CI arnés 47882233656 y navegador 47882241014 verdes); no integrada. La caída de Safari reportada («se volvió a cargar la página…») no se reprodujo aquí: NO VERIFICADO; se agregaron protecciones. Vuelta atrás: revertir los commits 7fff0c1 y siguientes en la rama; fase-2 no cambió.
+
+
+## remo v1.2 · dictado iPhone · 7-dic-2026
+
+Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en iPhone deja sin audio al reconocimiento (onda plana, sin texto). Ahora el micrófono tiene un solo consumidor; la onda se mueve con la voz reconocida; los errores muestran su código. La vibración al iniciar no es posible en web iPhone. Informe: `docs/fases/INFORME-DICTADO-IPHONE.md`. Prueba: F2 en Safari y en la app instalada. Vuelta atrás: «Promote» del despliegue anterior en Vercel.

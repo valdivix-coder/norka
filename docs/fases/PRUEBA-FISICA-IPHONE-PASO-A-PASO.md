@@ -2,15 +2,15 @@
 
 Para la propietaria. Duración aproximada: 25 minutos. Usa **solo frases inventadas** y **no pulses «Interpretar»** durante esta prueba (no consume Gemini y no es parte del control). Esta prueba es la única condición pendiente del hito 2.4. Si los 8 controles salen bien, el avance acreditado pasa de 15 % a **19 %**.
 
-Versión que se prueba: **remo v1.1 · 7 dic 2026** (fase-2, revisión que contiene la grabadora nueva). Si en la portada o en la cuenta ves «v1.0», no tienes la versión nueva: cierra la app y vuelve a abrirla (o borra la app de inicio y vuelve a agregarla).
+Versión que se prueba: **remo v1.2 · 7 dic 2026** (fase-2, revisión que contiene la grabadora nueva). Si en la portada o en la cuenta ves una versión anterior (v1.0 o v1.1), no tienes la versión nueva: cierra la app y vuelve a abrirla (o borra la app de inicio y vuelve a agregarla).
 
 ## 0. Preparación (5 minutos)
 
 1. Ten a mano un cronómetro (la app Reloj del iPhone) y una nota para anotar.
 2. Abre **Safari** y entra a: **https://norka-git-fase-2-neuralia1.vercel.app/entrar**
 3. Entra con Google con tu cuenta habitual.
-4. Comprueba al final de la portada o en tu cuenta: debe decir **remo v1.1 · 7 dic 2026**.
-5. **Agregar a inicio (PWA):** toca el botón **Compartir** (cuadrado con flecha) → **Agregar a inicio** → **Agregar**. Desde ahora abre remo con el ícono nuevo de la pantalla de inicio.
+4. Comprueba al final de la portada o en tu cuenta: debe decir **remo v1.2 · 7 dic 2026**.
+5. **Agregar a inicio (PWA):** toca el botón **Compartir** (cuadrado con flecha) → **Agregar a inicio** → **Agregar**. Desde ahora abre remo con el ícono nuevo (en F2 se compara con Safari).
 6. Abre remo desde el ícono. Si te pide entrar de nuevo, entra con Google (la app instalada guarda su propia sesión).
 7. **Familia de prueba:** para no dejar capturas inventadas en tu familia real, usa una familia de prueba. Si no tienes, créala desde tu **Cuenta › Crear familia** con el nombre «Prueba». Los controles F1, F4 y F6 se hacen ahí. Al terminar puedes descartar esas capturas con «Deshacer» o «Editar».
 8. Revisa en Ajustes del iPhone › Sonidos y vibraciones que la **vibración del sistema** esté activada (si no, no sentirás la vibración).
@@ -20,15 +20,16 @@ Versión que se prueba: **remo v1.1 · 7 dic 2026** (fase-2, revisión que conti
 **F1 · Captura escrita y tiempo (§12: ≤ 5 s).**
 En la familia de prueba, toca **Capturar**, escribe «Comprar pan inventado» y guarda. Mide con el cronómetro **desde que tocas abrir hasta que aparece el recibo** («guardado»). Debe aparecer una sola captura con tu texto original.
 
-**F2 · Dictado con la grabadora nueva y tiempo (§12: ≤ 8 s).**
-Entra al **Laboratorio** (desde tu Cuenta › Entrar al laboratorio) y elige la familia.
-- El botón del micrófono está **a la derecha**.
-- **Mantén presionado** el micrófono: debes sentir una **vibración breve**, el botón **late** y aparece el tiempo «0:01, 0:02…».
+**F2 · Dictado (§12: ≤ 8 s). Hazlo dos veces: primero en Safari y después en la app instalada.**
+Antes: en Ajustes › Safari › Micrófono elige «Permitir», y en Ajustes › General › Teclado deja **Dictado** activado. Abre el Laboratorio (Cuenta › Entrar al laboratorio) y elige la familia.
+- La primera vez, Safari pide permiso para el reconocimiento de voz: acéptalo y vuelve a intentar. Desde v1.2 se pide **un solo** permiso.
+- **Mantén presionado** el micrófono, que está a la derecha: el botón **late** y corre el tiempo «0:01, 0:02…».
 - Di una frase inventada de unos 5 segundos (por ejemplo «el jueves hay que pagar el furgón y comprar la colación del viernes»).
-- Debe verse una **onda que avanza hacia la izquierda** siguiendo tu voz.
-- **Suelta**: otra vibración breve; el texto queda en el campo y lo puedes editar.
+- Mientras hablas, el texto aparece en el campo y **la onda se mueve con cada palabra** que remo reconoce, avanzando hacia la izquierda.
+- **Suelta**: el texto queda en el campo y lo puedes editar.
 - Mide desde que presionas hasta que el texto queda en el campo.
-- Anota: ¿apareció la onda (sí/no)? ¿Safari pidió permiso del micrófono una o dos veces? ¿apareció el aviso «Se volvió a cargar la página…»?
+- Si aparece un mensaje de error, **copia el código entre paréntesis** (por ejemplo «(service-not-allowed)»).
+- Vibración: en iPhone solo puede ocurrir **al soltar** y solo con iOS 18 o posterior. Anota si la sientes; no es requisito para aprobar.
 
 **F3 · Cancelar deslizando a la izquierda.**
 Mantén presionado el micrófono, habla algo y, **sin soltar, desliza el dedo hacia la izquierda**. Al pasar el umbral debe **vibrar** y aparecer «**Suelta para cancelar**». Suelta: no debe agregarse texto. Prueba también arrepentirte: desliza a la izquierda, vuelve hacia la derecha y suelta: en ese caso sí se guarda.
@@ -51,10 +52,12 @@ Ajustes › Pantalla y brillo › Tamaño del texto al máximo (o Accesibilidad 
 ## 2. Devolución (copia, completa y envíame)
 
 ```
-Revisión: remo v1.1 · 7 dic 2026 · Fecha: ___ · iPhone ___ / iOS ___ · PWA o Safari: ___
+Revisión: remo v1.2 · 7 dic 2026 · Fecha: ___ · iPhone ___ / iOS ___ · PWA o Safari: ___
 F1 ___ · F2 ___ · F3 ___ · F4 ___ · F5 ___ · F6 ___ · F7 ___ · F8 ___
 Texto ___ s · Voz ___ s
-Onda visible: sí/no · Permisos de micrófono: 1/2 · Vibración: sí/no · Aviso de recarga: sí/no
+Dictado en Safari: transcribe sí/no · código de error ___
+Dictado en app instalada: transcribe sí/no · código de error ___
+Onda se mueve con la voz: sí/no · Vibración al soltar: sí/no · Aviso de recarga: sí/no
 Observaciones: ___
 ```
 

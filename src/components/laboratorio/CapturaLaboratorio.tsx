@@ -1,6 +1,8 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { GrabadoraVoz } from "./GrabadoraVoz";
+import { MUESTRAS_ONDA } from "@/data/medir-voz";
+import type { CodigoErrorVoz } from "@/core/ports/voz";
 import { vozWeb } from "@/data/voz-web";
 import type { SesionVoz } from "@/core/ports/voz";
 import Link from "next/link";
@@ -54,6 +56,15 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const detenerMedidor=useCallback(()=>{setEscuchando(false);setNivel([]);setSegundos(0);},[]);
   const [estadoVoz, setEstadoVoz] = useState("");
   const [parcial,setParcial]=useState("");
+  // Sin medidor de amplitud (iPhone: el reconocimiento tiene el micrófono en exclusiva), la onda se mueve con la
+  // voz reconocida: cada palabra nueva levanta barras y el resto avanza hacia la izquierda. No es amplitud inventada.
+  const [actividad,setActividad]=useState<readonly number[]>([]);
+  const largoParcial=useRef(0);
+  useEffect(()=>{if(!escuchando)return;
+    const reloj=setInterval(()=>setActividad(xs=>[...xs,0.04].slice(-MUESTRAS_ONDA)),90);return ()=>clearInterval(reloj);},[escuchando]);
+  const registrarParcial=(frase:string)=>{setParcial(frase);const d=frase.length-largoParcial.current;largoParcial.current=frase.length;if(d<=0)return;
+    const barras=Array.from({length:Math.min(6,1+Math.floor(d/4))},(_,i)=>Math.min(1,0.35+d/18-i*0.08));
+    setActividad(xs=>[...xs,...barras].slice(-MUESTRAS_ONDA));};
   const cancelarDictado = useCallback(() => {
     detenerMedidor();
     sesion.current?.cancelar();
@@ -74,22 +85,22 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     if (sesion.current || ocupada) return false;
     setParcial("");setEstadoVoz("Preparando micrófono…");
     let finalizada = false;
-    const finalizar = (frase: string, error: boolean) => {
+    const finalizar = (frase: string, error: boolean, codigo?: CodigoErrorVoz) => {
       if (finalizada) return;
       finalizada = true;
       detenerMedidor();
       sesion.current = null;
       setDictando(false);setParcial("");
       if (frase) setTexto(previo => [previo.trimEnd(), frase].filter(Boolean).join(" "));
-      setEstadoVoz(error ? t.errorDictado : "");
+      setEstadoVoz(error ? (codigo ? t.erroresDictado[codigo] ?? t.errorDictado : t.errorDictado) + (codigo ? ` (${codigo})` : "") : "");
     };
     try {
       const nuevaSesion = vozWeb.iniciar({
-        inicio:()=>{setEscuchando(true);setEstadoVoz(t.dictando);},
+        inicio:()=>{setActividad([]);largoParcial.current=0;setEscuchando(true);setEstadoVoz(t.dictando);},
         niveles:setNivel,
-        texto: setParcial,
+        texto: registrarParcial,
         fin: frase => finalizar(frase, false),
-        error: frase => finalizar(frase, true),
+        error: (frase, codigo) => finalizar(frase, true, codigo),
       });
       if (finalizada) return false;
       sesion.current = nuevaSesion;
@@ -154,7 +165,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       {!ocupada && <>
         <GrabadoraVoz voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
           terminar: () => { setEscuchando(false); setEstadoVoz(t.terminandoDictado); sesion.current?.terminar(); }, cancelar: cancelarDictado }}
-          grabando={escuchando} niveles={nivel} segundos={segundos}
+          grabando={escuchando} niveles={nivel.length ? nivel : actividad} segundos={segundos}
           abrir={() => { campo.current?.focus(); if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado); }} /><span role="status">{estadoVoz || (dictando?t.dictando:"")}</span>
       </>}
       {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}

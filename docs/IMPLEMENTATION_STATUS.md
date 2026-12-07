@@ -173,3 +173,8 @@ Botón a la derecha; la onda de amplitud real avanza hacia la izquierda (tambié
 ## remo v1.1 en fase-2 · 7-dic-2026
 
 Integrado en fase-2 por autorización (avance rápido): grabadora estilo mensajería (onda real, cancelar a la izquierda, háptica), «Confirmar las N», «¿Faltó alguna acción?», gravedad de un toque, fidelidad sin «Por definir», nivel por versión y congelación V7.5. PWA: https://norka-git-fase-2-neuralia1.vercel.app/entrar. Avance 4/30 = 15 %. Siguiente: prueba física (`docs/fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md`) → 19 %. Ejecutor: `docs/inteligencia/ENCARGO-EJECUTOR-RUTA-23.md`. Vuelta atrás: «Promote» en Vercel del despliegue dpl_96wKQqFB7B4pp9gJ8se515AvVhwF (b32a85d) o revert en fase-2.
+
+
+## remo v1.2 · dictado iPhone · 7-dic-2026
+
+Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en iPhone deja sin audio al reconocimiento (onda plana, sin texto). Ahora el micrófono tiene un solo consumidor; la onda se mueve con la voz reconocida; los errores muestran su código. La vibración al iniciar no es posible en web iPhone. Informe: `docs/fases/INFORME-DICTADO-IPHONE.md`. Prueba: F2 en Safari y en la app instalada. Vuelta atrás: «Promote» del despliegue anterior en Vercel.

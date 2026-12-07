@@ -7,7 +7,7 @@ Redactado el 7-dic-2026 por el auditor y arquitecto, para un modelo ejecutor. S�
 1. Lee completo `AGENTS.md`, luego `docs/AHORA.md`, luego este encargo, luego [RUTA-19-23-FASE-3.md](RUTA-19-23-FASE-3.md) y [AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md](AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md).
 2. Habla con la propietaria **en español**, claro y paso a paso. Ella no programa.
 3. Estado de partida:
-   - `fase-2` es la versión del piloto: remo v1.1 · 7 dic 2026, con la grabadora nueva.
+   - `fase-2` es la versión del piloto: remo v1.2 · 7 dic 2026, con la grabadora nueva y el dictado de iPhone corregido (ver `docs/fases/INFORME-DICTADO-IPHONE.md`).
    - Alias: `https://norka-git-fase-2-neuralia1.vercel.app`.
    - Avance acreditado: **4/30 hitos = 15 %**. Fase 3: 0/11.
 4. Prepara el entorno:
@@ -77,15 +77,15 @@ Redactado el 7-dic-2026 por el auditor y arquitecto, para un modelo ejecutor. S�
 - Corrige el código en tu rama, corre `npm run arnes` y la prueba de navegador (§2).
 - Pide autorización para integrar en fase-2. Después pide a la propietaria que repita **solo** el control fallado.
 
-**A3. Decisiones según lo que informe la propietaria sobre la grabadora:**
+**A3. Decisiones según lo que informe la propietaria sobre el dictado (F2):**
 
 | Lo que informa | Qué haces |
 | --- | --- |
-| Onda visible, 1 o 2 permisos, sin aviso de recarga | Nada. Anota «medidor paralelo OK en iPhone <modelo>» en `docs/fases/LABORATORIO-REMO.md` |
-| No aparece la onda y no hubo aviso | Anótalo. No inventes una onda. El medidor puede estar bloqueado por el navegador; así queda |
-| Aparece «Se volvió a cargar la página…» | En `src/data/voz-web.ts`, haz que `medidorParaleloPermitido` devuelva `false` cuando `navigator.userAgent` contenga `iPhone` o `iPad` (sin tocar el resto). Agrega una prueba en `tests/arnes/grabadora-voz.test.ts` con un userAgent de iPhone. Corre arnés y navegador. Pide autorización para integrar. Pide repetir F2 y F3 |
-| No siente la vibración (iOS 18 o posterior, vibración del sistema activada) | Anota «háptica no disponible en <modelo/iOS>». No cambies código: la guía §9.5 dice «solo si la plataforma lo permite» |
-| Pide permiso de micrófono dos veces y le molesta | Pregunta a la propietaria si prefiere quitar la onda en iPhone (un solo permiso) o mantenerla. No decidas tú |
+| Transcribe en Safari y en la app instalada | Anota «dictado OK en iPhone <modelo>/iOS» en `docs/fases/LABORATORIO-REMO.md` |
+| Transcribe en Safari, pero no en la app instalada (código `service-not-allowed`, `sin-texto` o `sin-inicio`) | Es un límite de iOS para apps instaladas. Agrega en `src/mensajes/es-CL.ts` un aviso visible en la grabadora cuando `window.matchMedia('(display-mode: standalone)').matches` y el userAgent es de iPhone: «En la app instalada del iPhone el dictado puede no estar disponible: usa el micrófono del teclado o abre remo en Safari». Pruebas, arnés, navegador. Pide autorización para integrar. F2 se acredita con Safari si la propietaria lo acepta: pregúntale |
+| No transcribe en ninguno | Pide el código. Con `not-allowed`, guía a la propietaria por Ajustes › Safari › Micrófono y Ajustes › General › Teclado › Dictado. Con otro código, repórtalo y detente |
+| Vibración | No es requisito (§9.5). Anota si ocurrió. No cambies código |
+| Aparece «Se volvió a cargar la página…» | Anota modelo e iOS, y en qué paso. No cambies código sin diagnóstico; pregunta |
 
 ## 4. Tarea B · Cotejo L-5 del panel (sin Gemini)
 
