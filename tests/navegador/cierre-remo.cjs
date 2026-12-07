@@ -31,7 +31,16 @@ globalThis.fetch = async (peticion, opciones) => {
       return new Response(null, { status: 201 });
     }
     const id = url.searchParams.get("id");
-    if (id) return Response.json(evaluaciones.filter(e => "eq."+e.id === id && "eq."+e.cuenta_id === url.searchParams.get("cuenta_id") && "eq."+e.familia_id === url.searchParams.get("familia_id")));
+    if (id) {
+      const filas = evaluaciones.filter(e => "eq."+e.id === id && "eq."+e.cuenta_id === url.searchParams.get("cuenta_id") && "eq."+e.familia_id === url.searchParams.get("familia_id"));
+      if (opciones?.method === "PATCH") {
+        if (url.searchParams.get("final->0->medicion->>guardadoMs") !== "is.null") return new Response(null,{status:400});
+        const modificadas = filas.filter(e=>e.final[0]?.medicion?.guardadoMs == null);
+        for (const e of modificadas) e.final=JSON.parse(opciones.body).final;
+        return Response.json(modificadas.map(e=>({id:e.id})));
+      }
+      return Response.json(filas);
+    }
     return Response.json(evaluaciones);
   }
   return respaldo(peticion, opciones);
