@@ -1,5 +1,7 @@
 # Ahora
 
+**7-dic · remo v1.3: grabadora de un toque y «Interpretar» sin red.** F1–F3 OK (F2 y F3 en v1.2). F4 reveló que «Interpretar» en modo avión mostraba la pantalla genérica de Next.js; corregido con franja «Sin conexión», mensaje que conserva el texto y pantallas de error propias (§7.36). Grabadora como audio de mensajería: un toque graba (vibración, tono, botón violeta con avión de papel), otro toque envía, ✕ descarta. Pendiente: repaso de F2/F3 en v1.3, F4 de nuevo como captura de familia, F5–F8 → 19 %. Guía: `docs/fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md`.
+
 **7-dic · remo v1.2: dictado en iPhone corregido.** Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en iPhone deja sin audio al reconocimiento (onda plana, sin texto). Ahora el micrófono tiene un solo consumidor; la onda se mueve con la voz reconocida; los errores muestran su código. La vibración al iniciar no es posible en web iPhone. Informe: `docs/fases/INFORME-DICTADO-IPHONE.md`. Prueba: F2 en Safari y en la app instalada.
 
 **7-dic · remo v1.1 en el piloto.** Integrado en fase-2 por autorización (avance rápido): grabadora estilo mensajería (onda real, cancelar a la izquierda, háptica), «Confirmar las N», «¿Faltó alguna acción?», gravedad de un toque, fidelidad sin «Por definir», nivel por versión y congelación V7.5. PWA: https://norka-git-fase-2-neuralia1.vercel.app/entrar. Avance 4/30 = 15 %. Siguiente: prueba física (`docs/fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md`) → 19 %. Ejecutor: `docs/inteligencia/ENCARGO-EJECUTOR-RUTA-23.md`.

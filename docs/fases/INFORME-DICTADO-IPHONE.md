@@ -32,3 +32,12 @@
 ## Si en el iPhone sigue sin transcribir
 - **Funciona en Safari pero no en la app instalada:** es un límite de iOS para apps instaladas. Usa remo desde Safari para dictar, o el **micrófono del teclado** del iPhone (siempre funciona dentro del campo de texto). Más adelante, una app nativa resolvería esto.
 - **No funciona tampoco en Safari:** envía el código que aparece entre paréntesis. Lo más común es que falten permisos: Ajustes › Safari › Micrófono = Permitir, y Ajustes › General › Teclado › Dictado activado.
+
+## Actualización v1.3 (7-dic-2026)
+
+**Grabadora de un toque.** Un toque graba y otro toque envía; la ✕ descarta. Como el toque es un «click», cuenta como activación del usuario en iPhone, así que la vibración (iOS 18+, interruptor nativo) y el tono de la guía §9.6 pueden ocurrir al iniciar y al terminar. Con el iPhone en silencio, el tono no suena: es el comportamiento del sistema.
+
+**«Interpretar» sin red.** Antes mostraba la pantalla genérica de Next.js en inglés. Causa: la acción de servidor lanza una excepción sin red y no había un manejador de errores. Ahora hay:
+- una franja «Sin conexión»;
+- un mensaje que conserva el texto;
+- pantallas de error propias (`src/app/error.tsx` y `global-error.tsx`), según la guía §7.36.

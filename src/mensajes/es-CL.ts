@@ -164,6 +164,11 @@ export const ejemplos = {
 
 // Recorrido visual de la fase 1. Los ejemplos no son una familia real.
 export const interfaz = {
+  errorPantalla: {
+    titulo: "Algo no salió bien", texto: "Lo que escribiste no se pierde. Intenta de nuevo o vuelve al inicio.",
+    tituloSinRed: "Sin conexión", textoSinRed: "Esta pantalla necesita red. Lo que guardaste sigue en el teléfono; vuelve a intentar cuando haya conexión.",
+    reintentar: "Reintentar", inicio: "Ir al inicio",
+  },
   capturaRealLimite: "Abre tu familia con tu cuenta para usar la captura.",
   ayudaConexionReal: "Cuando vuelva la conexión, puedes volver a cargar la pantalla.",
   busquedaReal: "Por ahora puedes buscar a las personas a cargo por su nombre.",
@@ -521,11 +526,14 @@ export const laboratorio = {
     listo: "Micrófono probado. Ya puedes continuar.",
     error: "El dictado no está disponible. Revisa el permiso del navegador o continúa por escrito.",
   },
-  gestoDictado: "Mantén presionado para hablar · Suelta para terminar · Desliza a la izquierda para cancelar.",
+  gestoDictado: "Toca el micrófono para dictar.",
   capturarPorVoz: "Capturar por voz",
+  sinConexionInterpretar: "Sin conexión · puedes dictar y escribir; para interpretar se necesita red.",
   terminandoDictado: "Terminando dictado…",
-  deslizarCancelar: "‹ Desliza para cancelar",
-  soltarCancelar: "Suelta para cancelar",
+  tocarParaEnviar: "Grabando · toca enviar cuando termines, o la ✕ para descartar.",
+  enviarDictado: "Enviar dictado",
+  descartarGrabacion: "Descartar grabación",
+  preparandoMicrofono: "Preparando micrófono…",
   dictando: "Escuchando…",
   errorDictado: "No se pudo terminar el dictado. Revisa el texto o continúa escribiendo.",
   erroresDictado: {
@@ -605,6 +613,7 @@ export const laboratorio = {
     texto: "Escribe una frase de hasta 600 caracteres.",
     sesion: "Tu sesión cambió. Vuelve a entrar con tu cuenta.",
     fallo: "No se pudo consultar a remo. Intenta de nuevo en un momento.",
+    sin_conexion: "Sin conexión. Tu orden quedó escrita aquí; cuando vuelva la red, toca Interpretar.",
   },
   volver: "Volver",
 } as const;

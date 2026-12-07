@@ -1032,3 +1032,11 @@
 /* La onda del laboratorio representa amplitud local; el pulso solo indica estado. */
 .ondaVoz i{transition:height var(--mov-micro) linear;}
 @media(prefers-reduced-motion:reduce){.ondaVoz i{transition:none}}
+
+/* Guía 4.0 §7.36 · Error */
+.pantallaError { min-height: 100dvh; display: grid; place-items: center; padding: var(--e-4); background: var(--fondo); color: var(--tinta); }
+.tarjetaError { width: 100%; max-width: var(--ancho-columna); display: grid; gap: var(--e-3); }
+.iconoError { color: var(--error); }
+.iconoError :global(.icono) { width: 28px; height: 28px; }
+.tituloError { margin: 0; font-size: var(--t-20, 1.25rem); }
+.accionesError { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; }

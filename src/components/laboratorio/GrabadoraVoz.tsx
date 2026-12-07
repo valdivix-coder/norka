@@ -1,81 +1,54 @@
 "use client";
-// Grabación por voz al estilo de mensajería (guía 4.0 §7.13, §9.2, §9.5 y prompt maestro §6.2):
-// botón a la derecha, mantener presionado graba, el botón late y la onda avanza hacia la izquierda con la
-// amplitud real del micrófono; soltar termina; arrastrar 96 px a la izquierda y soltar cancela.
-// Al cruzar el umbral el ícono crece y vibra; si el dedo vuelve, deja de mostrarse sin vibrar.
-// Decide la posición al soltar, no la máxima alcanzada. Sin medidor disponible no se dibuja una onda inventada.
-import { useEffect, useRef, useState } from "react";
+// Grabación por voz como un mensaje de audio de WhatsApp (pedido de la propietaria, 7-dic-2026):
+// un toque en el micrófono empieza a grabar (vibración + sonido «voz-inicio», guía 4.0 §9.5 y §9.6);
+// el botón cambia a violeta (marca) con el ícono de enviar y late mientras graba; la onda avanza hacia la
+// izquierda y el texto se transcribe en el campo; otro toque envía (vibración + «voz-fin») y vuelve al
+// micrófono. «Descartar» (botón visible, §9.3: todo gesto tiene un botón) cancela sin agregar texto.
+// Los toques son «click»: en iPhone es lo único que habilita la vibración del sistema y el audio.
 import { Icono } from "@/components/Icono";
 import { vibrar } from "@/data/haptica";
-import { UMBRAL_CANCELAR, desplazamientoCancelar } from "@/lib/gesto-voz";
+import { sonar } from "@/data/sonidos";
 import { laboratorio as t } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import l from "./laboratorio.module.css";
 
 export type ControlesGrabadora = { disponible: () => boolean; iniciar: () => boolean; terminar: () => void; cancelar: () => void };
 
-export function GrabadoraVoz({ voz, grabando, niveles, segundos, abrir, bloqueada }: {
-  voz: ControlesGrabadora; grabando: boolean; niveles: readonly number[]; segundos: number; abrir: () => void; bloqueada?: boolean;
+export function GrabadoraVoz({ voz, grabando, preparando, niveles, segundos, abrir, bloqueada }: {
+  voz: ControlesGrabadora; grabando: boolean; preparando?: boolean; niveles: readonly number[]; segundos: number; abrir: () => void; bloqueada?: boolean;
 }) {
-  const gesto = useRef<{ x: number; id: number; activo: boolean } | null>(null);
-  const suprimir = useRef(false);
-  const [dx, setDx] = useState(0);
-  const dxActual = useRef(0);
-  const cruzado = dx <= -UMBRAL_CANCELAR;
-  const cruzadoAntes = useRef(false);
-  useEffect(() => {
-    // Háptica solo al cruzar hacia el umbral (no al volver ni al soltar).
-    if (cruzado && !cruzadoAntes.current) vibrar();
-    cruzadoAntes.current = cruzado;
-  }, [cruzado]);
-  const terminarGesto = (cancelar: boolean) => {
-    const g = gesto.current;
-    if (!g) return;
-    gesto.current = null;
-    dxActual.current = 0;
-    setDx(0);
-    if (!g.activo) return;
-    if (cancelar) voz.cancelar();
-    else { vibrar(); voz.terminar(); }
-  };
+  const activa = grabando || !!preparando;
   const tiempo = `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, "0")}`;
+  const alternar = () => {
+    if (activa) { vibrar(); sonar("voz-fin"); voz.terminar(); return; }
+    if (!voz.disponible()) { abrir(); return; }
+    vibrar(); sonar("voz-inicio");
+    if (!voz.iniciar()) abrir();
+  };
   return (
     <div className={l.grabadoraBloque}>
-    <p className={l.nota} data-aviso-cancelar={grabando || undefined} aria-live="polite">
-      {grabando ? (cruzado ? t.soltarCancelar : t.deslizarCancelar) : t.gestoDictado}
-    </p>
-    <div className={l.grabadora} data-grabando={grabando || undefined}>
-      <div className={l.pistaGrabadora} aria-hidden="true">
-        {grabando && (
-          <>
-            <span className={l.puntoGrabando} />
-            <span className={l.tiempoGrabando}>{tiempo}</span>
-            {niveles.length > 0
-              ? <span className={l.ondaGrabadora}>{niveles.map((v, i) => <i key={i} style={{ height: 3 + 25 * Math.max(0, Math.min(1, v)) }} />)}</span>
-              : <span className={l.escuchando}>{t.dictando}</span>}
-          </>
-        )}
+      <p className={l.nota} aria-live="polite">{activa ? t.tocarParaEnviar : t.gestoDictado}</p>
+      <div className={l.grabadora} data-grabando={activa || undefined}>
+        <div className={l.pistaGrabadora}>
+          {activa && (
+            <>
+              <button type="button" className={l.descartarVoz} onClick={() => { vibrar(); voz.cancelar(); }} aria-label={t.descartarGrabacion}>
+                <Icono tipo="cerrar" />
+              </button>
+              <span className={l.puntoGrabando} aria-hidden="true" />
+              <span className={l.tiempoGrabando} aria-hidden="true">{tiempo}</span>
+              {niveles.length > 0
+                ? <span className={l.ondaGrabadora} aria-hidden="true">{niveles.map((v, i) => <i key={i} style={{ height: 3 + 25 * Math.max(0, Math.min(1, v)) }} />)}</span>
+                : <span className={l.escuchando}>{preparando && !grabando ? t.preparandoMicrofono : t.dictando}</span>}
+            </>
+          )}
+        </div>
+        <button type="button" className={`${s.capturar} ${l.botonGrabadora}`} data-grabando={activa || undefined}
+          aria-label={activa ? t.enviarDictado : t.capturarPorVoz} aria-pressed={activa} disabled={bloqueada}
+          onClick={alternar}>
+          <Icono tipo={activa ? "enviar" : "microfono"} />
+        </button>
       </div>
-      <button type="button" className={`${s.capturar} ${l.botonGrabadora}`} data-grabando={grabando || undefined} data-cancelar={cruzado || undefined}
-        aria-label={t.capturarPorVoz} disabled={bloqueada}
-        style={dx ? { transform: `translateX(${dx}px)` } : undefined}
-        onPointerDown={e => {
-          suprimir.current = false;
-          if (!voz.disponible() || e.button !== 0 || !e.isPrimary || gesto.current) return;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          vibrar();
-          gesto.current = { x: e.clientX, id: e.pointerId, activo: voz.iniciar() };
-          suprimir.current = true;
-        }}
-        onPointerMove={e => { const g = gesto.current; if (g && g.id === e.pointerId) { dxActual.current = desplazamientoCancelar(g.x, e.clientX); setDx(dxActual.current); } }}
-        onPointerUp={() => terminarGesto(dxActual.current <= -UMBRAL_CANCELAR)}
-        onPointerCancel={() => terminarGesto(true)}
-        onLostPointerCapture={() => { if (gesto.current) terminarGesto(true); }}
-        onContextMenu={e => { if (voz.disponible()) e.preventDefault(); }}
-        onClick={e => { if (suprimir.current && e.detail !== 0) { suprimir.current = false; return; } abrir(); }}>
-        <Icono tipo="microfono" />
-      </button>
-    </div>
     </div>
   );
 }

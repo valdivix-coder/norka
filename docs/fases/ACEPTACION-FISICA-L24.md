@@ -31,3 +31,10 @@ Una falla se documenta y corrige, sin cambiar el criterio. No afirmar que la ace
 
 ## Ajuste 7-dic (v1.2)
 F2 se hace en Safari y en la app instalada, y se registra el código de error si aparece. La onda en iPhone sigue a la voz reconocida; la amplitud solo se mide donde el navegador comparte la pista. La vibración en iPhone no es requisito (§9.5: solo si la plataforma lo permite). Detalle en INFORME-DICTADO-IPHONE.md.
+
+## Ajuste 7-dic (v1.3)
+- F1–F3 OK según la propietaria; F2 y F3 se hicieron en v1.2.
+- F2 y F3 se repasan en v1.3:
+  - F2: tocar para grabar y tocar el avión de papel para enviar.
+  - F3: descartar con la ✕, que reemplaza deslizar a la izquierda.
+- F4 se rehace como captura de la familia en modo avión. Como extra, se comprueba que «Interpretar» sin red muestre el mensaje propio y no la pantalla de Next.js.

@@ -7,7 +7,7 @@ Redactado el 7-dic-2026 por el auditor y arquitecto, para un modelo ejecutor. S�
 1. Lee completo `AGENTS.md`, luego `docs/AHORA.md`, luego este encargo, luego [RUTA-19-23-FASE-3.md](RUTA-19-23-FASE-3.md) y [AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md](AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md).
 2. Habla con la propietaria **en español**, claro y paso a paso. Ella no programa.
 3. Estado de partida:
-   - `fase-2` es la versión del piloto: remo v1.2 · 7 dic 2026, con la grabadora nueva y el dictado de iPhone corregido (ver `docs/fases/INFORME-DICTADO-IPHONE.md`).
+   - `fase-2` es la versión del piloto: remo v1.3 · 7 dic 2026: grabadora de un toque (toca para grabar, toca el avión de papel para enviar, ✕ descarta) e «Interpretar» sin red corregido (ver `docs/fases/INFORME-DICTADO-IPHONE.md`). Estado de la prueba física: F1–F3 OK (F2 y F3 en v1.2, falta un repaso de 1 minuto en v1.3); F4 hay que rehacerlo como captura de familia; F5–F8 pendientes.
    - Alias: `https://norka-git-fase-2-neuralia1.vercel.app`.
    - Avance acreditado: **4/30 hitos = 15 %**. Fase 3: 0/11.
 4. Prepara el entorno:
@@ -84,7 +84,8 @@ Redactado el 7-dic-2026 por el auditor y arquitecto, para un modelo ejecutor. S�
 | Transcribe en Safari y en la app instalada | Anota «dictado OK en iPhone <modelo>/iOS» en `docs/fases/LABORATORIO-REMO.md` |
 | Transcribe en Safari, pero no en la app instalada (código `service-not-allowed`, `sin-texto` o `sin-inicio`) | Es un límite de iOS para apps instaladas. Agrega en `src/mensajes/es-CL.ts` un aviso visible en la grabadora cuando `window.matchMedia('(display-mode: standalone)').matches` y el userAgent es de iPhone: «En la app instalada del iPhone el dictado puede no estar disponible: usa el micrófono del teclado o abre remo en Safari». Pruebas, arnés, navegador. Pide autorización para integrar. F2 se acredita con Safari si la propietaria lo acepta: pregúntale |
 | No transcribe en ninguno | Pide el código. Con `not-allowed`, guía a la propietaria por Ajustes › Safari › Micrófono y Ajustes › General › Teclado › Dictado. Con otro código, repórtalo y detente |
-| Vibración | No es requisito (§9.5). Anota si ocurrió. No cambies código |
+| Vibración o tono | No son requisito (§9.5 y §9.6). Anota si ocurrieron al tocar para grabar y al enviar. No cambies código |
+| «Interpretar» sin red muestra la pantalla en inglés «This page couldn't load» | No debería ocurrir desde v1.3. Anota la versión que se ve en la cuenta; si no es v1.3, pide que cierre y vuelva a abrir la app |
 | Aparece «Se volvió a cargar la página…» | Anota modelo e iOS, y en qué paso. No cambies código sin diagnóstico; pregunta |
 
 ## 4. Tarea B · Cotejo L-5 del panel (sin Gemini)

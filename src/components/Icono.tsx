@@ -30,6 +30,7 @@ const trazos = {
   compras: "M4 7h16l1 14H3z M8 7V5a4 4 0 0 1 8 0v2",
   conexion: "M2 7q10-8 20 0 M5 11q7-6 14 0 M9 15q3-2 6 0 M12 19h.01 M3 3l18 18",
   aviso: "M12 3 2 21h20z M12 9v5 M12 17h.01",
+  enviar: "M21 3 10 14 M21 3l-6.5 18-4.5-7-7-4.5z",
   sol: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1 1 M18 18l1 1 M19 5l-1 1 M6 18l-1 1",
 } as const;
 export function Icono({ tipo }: { tipo: keyof typeof trazos }) {

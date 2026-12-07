@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { GrabadoraVoz } from "./GrabadoraVoz";
 import { MUESTRAS_ONDA } from "@/data/medir-voz";
 import type { CodigoErrorVoz } from "@/core/ports/voz";
@@ -41,6 +41,9 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const [veredicto, setVeredicto] = useState<"bien" | "en_parte" | "no" | null>(null);
   const [falto, setFalto] = useState("");
   const [envio, setEnvio] = useState<"no" | "enviando" | "ok" | "error">("no");
+  const enLinea = useSyncExternalStore(
+    (avisar) => { window.addEventListener("online", avisar); window.addEventListener("offline", avisar); return () => { window.removeEventListener("online", avisar); window.removeEventListener("offline", avisar); }; },
+    () => navigator.onLine, () => true);
   const [indicador, setIndicador] = useState<{ total: number; fieles: number; porcentaje: number } | null>(null);
 
   const tituloGuardado = useRef<HTMLHeadingElement>(null);
@@ -114,8 +117,13 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
 
   const interpretar = () => {
     setError(null);
+    // Sin conexión no se llama al servidor: la orden queda escrita y se avisa (antes, la falla de red
+    // escapaba como excepción y Next mostraba su pantalla genérica en inglés).
+    if (!enLinea) { setError("sin_conexion"); return; }
     iniciar(async () => {
-      const r = await interpretarLaboratorioAccion(familiaId, texto);
+      let r: Awaited<ReturnType<typeof interpretarLaboratorioAccion>>;
+      try { r = await interpretarLaboratorioAccion(familiaId, texto); }
+      catch { setError(typeof navigator !== "undefined" && !navigator.onLine ? "sin_conexion" : "fallo"); return; }
       if (!r.ok) { setError(r.motivo); return; }
       setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now(),ensayoId:r.ensayoId});setGrave(null);setFaltoAccion(null);setOrigen("indeterminado");
       interaccionesRevision.current=0;intentosEnvio.current=0;confirmacionesRevision.current=0;clicsHastaCerrarRevision.current=undefined;
@@ -165,7 +173,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       {!ocupada && <>
         <GrabadoraVoz voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
           terminar: () => { setEscuchando(false); setEstadoVoz(t.terminandoDictado); sesion.current?.terminar(); }, cancelar: cancelarDictado }}
-          grabando={escuchando} niveles={nivel.length ? nivel : actividad} segundos={segundos}
+          grabando={escuchando} preparando={dictando && !escuchando} niveles={nivel.length ? nivel : actividad} segundos={segundos}
           abrir={() => { campo.current?.focus(); if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado); }} /><span role="status">{estadoVoz || (dictando?t.dictando:"")}</span>
       </>}
       {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}
@@ -174,6 +182,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
         <Boton texto onClick={() => setTexto(t.ejemplo.replace(/[«»]/g, ""))} disabled={ocupada || dictando}>{t.usarEjemplo}</Boton>
         <span>{t.contador(texto.length, LARGO_MAXIMO_LABORATORIO)}</span>
       </div>
+      {!enLinea && <p className={l.franjaSinConexion} role="status"><span aria-hidden="true" />{t.sinConexionInterpretar}</p>}
       {error && <p className={`${l.estado} ${l.error}`} role="alert">{t.errores[error]}</p>}
       <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={interpretar} disabled={ocupada || dictando || !texto.trim() || texto.length > LARGO_MAXIMO_LABORATORIO}>
         {ocupada ? t.interpretando : t.interpretar}
