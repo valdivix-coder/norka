@@ -82,7 +82,9 @@ export async function registrarLatenciaRecibo(c:Config,identidad:{id:string;cuen
  url.searchParams.set("familia_id","eq."+identidad.familia_id);
  url.searchParams.set("select","final");
  const solicitar=c.solicitar??fetch;
- const r=await solicitar(url,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:base(c)});
+ // Una sola ventana de tiempo auxiliar para ambas operaciones.
+ const signal=AbortSignal.timeout(2000);
+ const r=await solicitar(url,{cache:"no-store",redirect:"error",signal,headers:base(c)});
  if(!r.ok)return false;
  const filas:unknown=await r.json();
  if(!Array.isArray(filas)||filas.length!==1)return false;
@@ -92,9 +94,9 @@ export async function registrarLatenciaRecibo(c:Config,identidad:{id:string;cuen
  if(!primera||typeof primera!=="object"||Array.isArray(primera)||!primera.medicion||typeof primera.medicion!=="object"||Array.isArray(primera.medicion))return false;
  if(primera.medicion.guardadoMs!==undefined&&primera.medicion.guardadoMs!==null)return false;
  const actualizado=[{...primera,medicion:{...primera.medicion,guardadoMs}},...final.slice(1)];
- url.searchParams.delete("select");
+ url.searchParams.set("select","id");
  url.searchParams.set("final->0->medicion->>guardadoMs","is.null");
- const p=await solicitar(url,{method:"PATCH",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:{...base(c),Prefer:"return=representation"},body:JSON.stringify({final:actualizado})});
+ const p=await solicitar(url,{method:"PATCH",cache:"no-store",redirect:"error",signal,headers:{...base(c),Prefer:"return=representation"},body:JSON.stringify({final:actualizado})});
  if(!p.ok)return false;
  const modificadas:unknown=await p.json();
  return Array.isArray(modificadas)&&modificadas.length===1;
