@@ -8,7 +8,7 @@
   const $=id=>document.getElementById(id);
   const ayudaConDestino=$("ayuda").textContent;
   const ayudaSinDestino="Puedes capturar ahora. Tus borradores quedan en este teléfono hasta que confirmes su destino al volver a entrar.";
-  let ocupada=false,conteo=0,recuperacionPendiente=false;
+  let ocupada=false,conteo=0;
   function leer(almacen){
     try{
       const c=JSON.parse(window[almacen].getItem(clave)||"null");
@@ -58,9 +58,9 @@
   }
   $("volver").addEventListener("click",volver);
   window.addEventListener("online",()=>{
-    recuperacionPendiente=true;
+    // El evento online solo indica conectividad del dispositivo, no del origen.
+    // No provocar una recarga automática mientras se reconcilian contextos o borradores.
     $("estado").textContent="Volvió la conexión. Vuelve a tu familia para enviar las capturas.";
-    if(!ocupada&&!$("texto").value.trim())volver();
   });
   window.addEventListener("storage",e=>{
     if(e.key!==null&&e.key!==clave)return;
@@ -82,7 +82,6 @@
       await operar("readwrite",s=>s.put({...p,llave:[p.cuentaId,p.familiaId,p.id].join(":")}));
       $("texto").value="";$("estado").textContent=destino===sinDestino?"Borrador guardado en este teléfono. Confirma su destino al entrar.":"Guardada en este teléfono. Se enviará cuando sea posible.";
       await contar().catch(()=>{});
-      if(recuperacionPendiente&&navigator.onLine){ocupada=false;volver();}
     }catch{$("estado").textContent="No se pudo guardar. Conservamos el texto: vuelve a intentarlo.";}
     finally{ocupada=false;$("guardar").disabled=false;}
   });
