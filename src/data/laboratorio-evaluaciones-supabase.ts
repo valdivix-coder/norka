@@ -69,3 +69,33 @@ export async function evaluacionesParaAprendizaje(c:Config,cuentaId:string,famil
  }));
  return ventanas.flat();
 }
+
+// Guarda solo la primera medición de un recibo observado, después de verificarlo.
+// Lee el JSON ya persistido: jamás sustituye una evaluación por el payload de un reintento.
+// El filtro condicional evita que dos recibos concurrentes sobrescriban la primera medida.
+// Fallar aquí no invalida el guardado original. No requiere migración.
+export async function registrarLatenciaRecibo(c:Config,identidad:{id:string;cuenta_id:string;familia_id:string},guardadoMs:number):Promise<boolean>{
+ if(!Number.isSafeInteger(guardadoMs)||guardadoMs<0||guardadoMs>120000)return false;
+ const url=new URL("/rest/v1/laboratorio_evaluaciones",c.url);
+ url.searchParams.set("id","eq."+identidad.id);
+ url.searchParams.set("cuenta_id","eq."+identidad.cuenta_id);
+ url.searchParams.set("familia_id","eq."+identidad.familia_id);
+ url.searchParams.set("select","final");
+ const solicitar=c.solicitar??fetch;
+ const r=await solicitar(url,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:base(c)});
+ if(!r.ok)return false;
+ const filas:unknown=await r.json();
+ if(!Array.isArray(filas)||filas.length!==1)return false;
+ const final:unknown=filas[0]?.final;
+ if(!Array.isArray(final)||final.length===0)return false;
+ const primera=final[0];
+ if(!primera||typeof primera!=="object"||Array.isArray(primera)||!primera.medicion||typeof primera.medicion!=="object"||Array.isArray(primera.medicion))return false;
+ if(primera.medicion.guardadoMs!==undefined&&primera.medicion.guardadoMs!==null)return false;
+ const actualizado=[{...primera,medicion:{...primera.medicion,guardadoMs}},...final.slice(1)];
+ url.searchParams.delete("select");
+ url.searchParams.set("final->0->medicion->>guardadoMs","is.null");
+ const p=await solicitar(url,{method:"PATCH",cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:{...base(c),Prefer:"return=representation"},body:JSON.stringify({final:actualizado})});
+ if(!p.ok)return false;
+ const modificadas:unknown=await p.json();
+ return Array.isArray(modificadas)&&modificadas.length===1;
+}
