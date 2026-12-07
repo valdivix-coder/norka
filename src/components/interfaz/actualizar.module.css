@@ -1,0 +1,39 @@
+/* «Tirar para actualizar» con el isotipo Horizonte (guía 4.0 §9.7). Las piezas del SVG original no se redibujan:
+   solo se recortan y desplazan. Orden de los trazados en isotipo-horizonte.svg: 1 horizonte, 2 vela, 3 casco. */
+.indicador { position: fixed; z-index: 40; top: env(safe-area-inset-top); left: 50%; width: 40px; height: 40px;
+  margin-left: -20px; pointer-events: none; opacity: 0;
+  transform: translateY(calc(var(--visible, 0px) / 2 - 20px)); }
+.indicador[data-estado="tirando"], .indicador[data-estado="cargando"] { opacity: 1; }
+.indicador[data-estado="reposo"] { transition: opacity var(--mov-micro) linear, transform var(--mov-estandar) var(--curva-salida); }
+.indicador[data-estado="cargando"] { transition: transform var(--mov-estandar) var(--curva-salida); }
+
+.isotipo { display: block; width: 40px; transition: scale var(--mov-micro) var(--curva-salida); }
+.indicador[data-listo] .isotipo { scale: 1.2; }
+.indicador[data-estado="cargando"] .isotipo { scale: 1; }
+
+.isotipo svg path { transform-box: fill-box; }
+/* Horizonte: se dibuja de izquierda a derecha en proporción al arrastre. */
+.isotipo svg path:nth-of-type(1) { clip-path: inset(0 calc((1 - var(--progreso, 0)) * 100%) 0 0); }
+/* Vela: oculta mientras se tira; al soltar sube desde el casco, anclada en el pie del mástil (380 ms, curva-marca). */
+.isotipo svg path:nth-of-type(2) { transform-origin: 100% 100%; transform: scaleY(0); }
+.indicador[data-estado="cargando"] .isotipo svg path:nth-of-type(2) { transform: scaleY(1);
+  transition: transform var(--mov-marca-vela) var(--curva-marca); }
+/* Casco: mientras carga avanza 3 unidades y vuelve, ciclo de 1200 ms. */
+.indicador[data-estado="cargando"] .isotipo svg path:nth-of-type(3) {
+  animation: avanceCasco var(--mov-silueta) ease-in-out var(--mov-marca-vela) infinite; }
+@keyframes avanceCasco { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(3px); } }
+
+/* El contenido se mueve al 50 % del dedo; sin transformación en reposo (no crea bloque contenedor). */
+.contenido[data-estado="tirando"], .contenido[data-estado="cargando"] { transform: translateY(var(--visible, 0px)); clip-path: inset(0); }
+.contenido[data-estado="cargando"] { transition: transform var(--mov-estandar) var(--curva-salida); }
+
+.soloLector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .indicador { transform: translateY(20px); transition: opacity var(--mov-micro) linear !important; }
+  .indicador[data-estado="tirando"] { opacity: var(--progreso, 0); }
+  .isotipo, .indicador[data-listo] .isotipo { scale: 1; transition: none; }
+  .isotipo svg path:nth-of-type(1), .isotipo svg path:nth-of-type(2) { clip-path: none; transform: none; transition: none; }
+  .indicador[data-estado="cargando"] .isotipo svg path:nth-of-type(3) { animation: none; }
+  .contenido[data-estado="tirando"], .contenido[data-estado="cargando"] { transform: none; }
+}

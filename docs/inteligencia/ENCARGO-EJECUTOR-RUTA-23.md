@@ -7,7 +7,7 @@ Redactado el 7-dic-2026 por el auditor y arquitecto, para un modelo ejecutor. S�
 1. Lee completo `AGENTS.md`, luego `docs/AHORA.md`, luego este encargo, luego [RUTA-19-23-FASE-3.md](RUTA-19-23-FASE-3.md) y [AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md](AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md).
 2. Habla con la propietaria **en español**, claro y paso a paso. Ella no programa.
 3. Estado de partida:
-   - `fase-2` es la versión del piloto: remo v1.3 · 7 dic 2026: grabadora de un toque (toca para grabar, toca el avión de papel para enviar, ✕ descarta) e «Interpretar» sin red corregido (ver `docs/fases/INFORME-DICTADO-IPHONE.md`). Estado de la prueba física: F1–F3 OK (F2 y F3 en v1.2, falta un repaso de 1 minuto en v1.3); F4 hay que rehacerlo como captura de familia; F5–F8 pendientes.
+   - `fase-2` es la versión del piloto: remo v1.3 · 7 dic 2026: grabadora de un toque (toca para grabar, toca el avión de papel para enviar, ✕ descarta) e «Interpretar» sin red corregido (ver `docs/fases/INFORME-DICTADO-IPHONE.md`). Estado de la prueba física (v1.4, iPhone 13, app instalada): F1–F6 y F8 OK; **solo falta F7 (VoiceOver)**. Al recibir «F7 OK», acredita 2.4 en `docs/inteligencia/MATRIZ-30-HITOS.md` (5/30, 19 %) y actualiza AHORA e IMPLEMENTATION_STATUS. Versión vigente: v1.5 (basurero y tirar para actualizar).
    - Alias: `https://norka-git-fase-2-neuralia1.vercel.app`.
    - Avance acreditado: **4/30 hitos = 15 %**. Fase 3: 0/11.
 4. Prepara el entorno:

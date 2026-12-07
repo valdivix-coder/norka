@@ -3,7 +3,7 @@
 // un toque en el micrófono empieza a grabar (vibración + sonido «voz-inicio», guía 4.0 §9.5 y §9.6);
 // el botón se tiñe de violeta desde el centro y el micrófono gira hacia el avión de papel; late mientras graba; la onda avanza hacia la
 // izquierda y el texto se transcribe en el campo; otro toque envía (vibración + «voz-fin») y vuelve al
-// micrófono. «Descartar» (botón visible, §9.3: todo gesto tiene un botón) cancela sin agregar texto.
+// micrófono. El basurero (como en WhatsApp; botón visible, §9.3) descarta sin agregar texto.
 // Los toques son «click»: en iPhone es lo único que habilita la vibración del sistema y el audio.
 import { Icono } from "@/components/Icono";
 import { vibrar } from "@/data/haptica";
@@ -32,12 +32,12 @@ export function GrabadoraVoz({ voz, grabando, preparando, niveles, segundos, abr
         <span aria-hidden={activa}>{t.gestoDictado}</span>
         <span aria-hidden={!activa}>{t.tocarParaEnviar}</span>
       </p>
-      <div className={l.grabadora} data-grabando={activa || undefined}>
+      <div className={l.grabadora} data-grabando={activa || undefined} data-sin-actualizar={activa || undefined}>
         <div className={l.pistaGrabadora}>
           {activa && (
             <>
               <button type="button" className={l.descartarVoz} onClick={() => { vibrar(); voz.cancelar(); }} aria-label={t.descartarGrabacion}>
-                <Icono tipo="cerrar" />
+                <Icono tipo="basurero" />
               </button>
               <span className={l.puntoGrabando} aria-hidden="true" />
               <span className={l.tiempoGrabando} aria-hidden="true">{tiempo}</span>

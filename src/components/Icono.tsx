@@ -19,6 +19,7 @@ const trazos = {
   comentar: "M3 4h18v13H9l-6 4z",
   volver: "M15 5l-7 7 7 7 M8 12h13",
   cerrar: "M6 6l12 12 M18 6 6 18",
+  basurero: "M4 7h16 M10 4h4 M6 7l1 13h10l1-13 M10 11v5 M14 11v5",
   siguiente: "M9 5l7 7-7 7",
   persona: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2",
   editar: "M4 16 16 4l4 4L8 20H4z M13 7l4 4",

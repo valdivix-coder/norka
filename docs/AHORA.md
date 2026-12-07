@@ -1,5 +1,13 @@
 # Ahora
 
+**7-dic · remo v1.5: basurero, tirar para actualizar y prueba física casi completa.**
+- **Prueba física (iPhone 13, app instalada):** 7 de 8 controles OK; falta F7 (VoiceOver). Se oye el sonido, pero no se siente la vibración.
+- **Cambios:**
+  - La ✕ para descartar pasa a ser un basurero.
+  - Tirar para actualizar con el isotipo (guía §9.7): el horizonte se dibuja al tirar, a los 80 px visibles el ícono crece, y al soltar la vela sube y el casco va y vuelve mientras recarga. Funciona en la familia, la portada, la cuenta y el laboratorio, nunca con un borrador abierto.
+  - Háptica de iPhone con la técnica de interruptor nuevo en cada toque. Sigue NO VERIFICADA.
+- **Avance:** 15 %. Con F7 OK pasa a 19 % (hito 2.4).
+
 **7-dic · remo v1.4: transición suave del botón de voz.**
 - **Antes:** al tocar el micrófono, el botón bajaba una línea, porque la indicación pasaba de una a dos líneas, y el color cambiaba de golpe.
 - **Ahora:**

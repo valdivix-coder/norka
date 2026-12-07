@@ -215,7 +215,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const listoParaEnviar = !!veredicto && faltoAccion !== null && graveFinal !== null;
 
   return (
-    <div className={s.pila} onClickCapture={e=>{if(envio!=="ok"&&e.target instanceof Element&&e.target.closest("button,input,select,textarea")&&!e.target.closest("[data-enviar-evaluacion]"))interaccionesRevision.current++;}}>
+    <div className={s.pila} data-sin-actualizar onClickCapture={e=>{if(envio!=="ok"&&e.target instanceof Element&&e.target.closest("button,input,select,textarea")&&!e.target.closest("[data-enviar-evaluacion]"))interaccionesRevision.current++;}}>
       {envio === "ok" && (
         <section className={`${l.tarjeta} ${l.calificacion}`} aria-labelledby="evaluacion-guardada">
           <h2 id="evaluacion-guardada" ref={tituloGuardado} tabIndex={-1} className={l.titulo}>{t.enviada}</h2>

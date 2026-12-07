@@ -2,20 +2,31 @@
 
 Para la propietaria. Duración aproximada: 25 minutos. Usa **solo frases inventadas** y **no pulses «Interpretar» con red** durante esta prueba (consumiría Gemini). La única excepción es el extra de F4, en modo avión: sin red la orden no sale del teléfono. Esta prueba es la única condición pendiente del hito 2.4. Si los 8 controles salen bien, el avance acreditado pasa de 15 % a **19 %**.
 
-Versión que se prueba: **remo v1.4 · 7 dic 2026** (fase-2: grabadora «mensaje de audio» de un toque con transición suave y arreglo de «Interpretar» sin red). Si en la portada o en la cuenta ves una versión anterior (v1.0 a v1.3), no tienes la versión nueva: cierra la app y vuelve a abrirla (o borra la app de inicio y vuelve a agregarla).
+Versión que se prueba: **remo v1.5 · 7 dic 2026** (fase-2: grabadora «mensaje de audio» de un toque con transición suave y arreglo de «Interpretar» sin red). Si en la portada o en la cuenta ves una versión anterior (v1.0 a v1.4), no tienes la versión nueva: cierra la app y vuelve a abrirla (o borra la app de inicio y vuelve a agregarla).
 
-## Estado al 7 dic 2026 (después de tu segunda ronda)
+## Estado al 7 dic 2026 (tercera ronda: iPhone 13, app instalada)
 
 | Control | Estado | Qué falta |
 |---|---|---|
-| F1 · Captura escrita | **OK** (informado por la propietaria) | Nada. |
-| F2 · Dictado | **OK en v1.2** (mantener presionado) | **Repaso de 1 minuto en v1.3**: el gesto cambió a «toca para grabar, toca para enviar». |
-| F3 · Cancelar | **OK en v1.2** (deslizar) | **Repaso de 1 minuto en v1.3**: ahora se cancela con la **✕**. |
-| F4 · Guardar sin conexión | **Hacer de nuevo** | Se probó «Interpretar» del laboratorio en modo avión (eso **falló** y quedó corregido en v1.3), pero F4 es la **captura de la familia** en modo avión. |
-| F5 · Recargar sin red | Pendiente | — |
-| F6 · Reconectar sin duplicados | Pendiente | — |
-| F7 · VoiceOver | Pendiente | — |
-| F8 · Texto 200 % y temas | Pendiente | — |
+| F1 · Captura escrita | **OK** | — |
+| F2 · Dictado | **OK** en v1.4: toque para grabar y toque para enviar; transcribe, la onda se mueve, hay sonido y la transición es fluida | Vibración: **no se sintió** (no es requisito, §9.5). v1.5 cambia la técnica; anota si ahora vibra. |
+| F3 · Descartar | **OK** | En v1.5 la ✕ pasa a ser un **basurero**. |
+| F4 · Guardar sin conexión | **OK** | — |
+| F5 · Recargar sin red | **OK** | — |
+| F6 · Reconectar sin duplicados | **OK** | — |
+| F7 · VoiceOver | **Pendiente**: único control que falta | Pasos detallados abajo. |
+| F8 · Texto 200 % y temas | **OK** | — |
+
+Resultados según lo informado por la propietaria. El hito 2.4 se acredita cuando F7 esté OK; entonces el avance pasa de 15 % a **19 %**.
+
+**F7 paso a paso (10 minutos):**
+1. Actívalo con «Oye Siri, activa VoiceOver», o en Ajustes › Accesibilidad › VoiceOver.
+2. Con VoiceOver, **un toque** lee un elemento, **doble toque** lo activa, y **deslizar a la derecha o a la izquierda** pasa al siguiente o al anterior. Para desplazarte, usa tres dedos hacia arriba o hacia abajo.
+3. Abre remo, entra a la familia de prueba y desliza a la derecha varias veces. Cada botón debe decir un nombre que se entienda (por ejemplo «Capturar», «Buscar» o «Avisos»), en un orden lógico de arriba hacia abajo.
+4. Escribe y guarda una captura sin usar gestos: llega a «Capturar», doble toque, doble toque en el campo, escribe «Prueba voz inventada», llega a «Guardar» y doble toque. Debe anunciarse el guardado.
+5. Laboratorio: llega a «Capturar por voz» y haz doble toque. Debe anunciar «Enviar dictado» y «Descartar grabación». Haz doble toque en «Descartar grabación».
+6. Desactívalo con «Oye Siri, desactiva VoiceOver».
+7. Anota «F7 OK», o el nombre de cada botón que se leyó mal o no se pudo alcanzar.
 
 **Fallo encontrado en F4 y corregido (v1.3).** En modo avión, «Interpretar» llamaba al servidor sin red; la llamada lanzaba un error que nadie atrapaba y Next.js mostraba su pantalla genérica en inglés («This page couldn't load»). Ahora: (1) sin red aparece la franja «Sin conexión · puedes dictar y escribir; para interpretar se necesita red» (guía §7.36); (2) si tocas «Interpretar» sin red, el texto queda intacto y aparece «Sin conexión. Tu orden quedó escrita aquí; cuando vuelva la red, toca Interpretar.»; (3) si cualquier otra pantalla fallara, remo muestra su propia pantalla de error (tarjeta con aviso, «Reintentar» e «Ir al inicio»), nunca la de Next.js. Evidencia: `tests/navegador/cierre-remo.py` toca «Interpretar» sin red y comprueba el mensaje y el texto.
 
@@ -24,7 +35,7 @@ Versión que se prueba: **remo v1.4 · 7 dic 2026** (fase-2: grabadora «mensaje
 1. Ten a mano un cronómetro (la app Reloj del iPhone) y una nota para anotar.
 2. Abre **Safari** y entra a: **https://norka-git-fase-2-neuralia1.vercel.app/entrar**
 3. Entra con Google con tu cuenta habitual.
-4. Comprueba al final de la portada o en tu cuenta: debe decir **remo v1.4 · 7 dic 2026**.
+4. Comprueba al final de la portada o en tu cuenta: debe decir **remo v1.5 · 7 dic 2026**.
 5. **Agregar a inicio (PWA):** toca el botón **Compartir** (cuadrado con flecha) → **Agregar a inicio** → **Agregar**. Desde ahora abre remo con el ícono nuevo (en F2 se compara con Safari).
 6. Abre remo desde el ícono. Si te pide entrar de nuevo, entra con Google (la app instalada guarda su propia sesión).
 7. **Familia de prueba:** para no dejar capturas inventadas en tu familia real, usa una familia de prueba. Si no tienes, créala desde tu **Cuenta › Crear familia** con el nombre «Prueba». Los controles F1, F4 y F6 se hacen ahí. Al terminar puedes descartar esas capturas con «Deshacer» o «Editar».
@@ -47,7 +58,7 @@ Antes: en Ajustes › Safari › Micrófono elige «Permitir», y en Ajustes ›
 - Vibración y sonido: anota si los sientes y oyes. Con el iPhone en silencio (interruptor lateral) el tono no suena; es normal. No son requisito para aprobar (guía §9.5: siempre van junto a una señal visual).
 
 **F3 · Descartar una grabación.**
-Toca el micrófono, habla algo y toca la **✕** que aparece a la izquierda de la onda. No debe agregarse texto y el botón vuelve al micrófono.
+Toca el micrófono, habla algo y toca el **basurero** que aparece a la izquierda de la onda. No debe agregarse texto y el botón vuelve al micrófono.
 
 **F4 · Guardar sin conexión.**
 **En la familia de prueba (no en el laboratorio)**, espera el aviso «Captura sin conexión preparada». Activa **modo avión** y apaga el Wi-Fi. Captura «Revisar la bicicleta inventada» y guarda. Debe aparecer un recibo local y una captura pendiente. Extra (v1.3): abre el laboratorio aún en modo avión, dicta o escribe y toca «Interpretar»: debe aparecer el mensaje «Sin conexión. Tu orden quedó escrita aquí…» y **no** la pantalla en inglés.
@@ -67,7 +78,7 @@ Ajustes › Pantalla y brillo › Tamaño del texto al máximo (o Accesibilidad 
 ## 2. Devolución (copia, completa y envíame)
 
 ```
-Revisión: remo v1.4 · 7 dic 2026 · Fecha: ___ · iPhone ___ / iOS ___ · PWA o Safari: ___
+Revisión: remo v1.5 · 7 dic 2026 · Fecha: ___ · iPhone ___ / iOS ___ · PWA o Safari: ___
 F1 OK · F2 ___ (repaso v1.3) · F3 ___ (✕) · F4 ___ · F5 ___ · F6 ___ · F7 ___ · F8 ___
 Texto ___ s · Voz ___ s
 Dictado en Safari: transcribe sí/no · código de error ___

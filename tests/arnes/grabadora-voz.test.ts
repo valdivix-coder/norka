@@ -39,3 +39,22 @@ describe("medidor",()=>{
   expect(codigoErrorVoz()).toBe("desconocido");
  });
 });
+
+import { distanciaVisible, progresoActualizar, rutaPermiteActualizar, esGestoActualizar as gesto } from "../../src/lib/gesto-actualizar";
+describe("tirar para actualizar (guía §9.2 y §9.7)", () => {
+  it("el contenido se mueve al 50 % del dedo y el umbral es de 80 px visibles", () => {
+    expect(distanciaVisible(160)).toBe(80);
+    expect(distanciaVisible(-20)).toBe(0);
+    expect(gesto(0, distanciaVisible(159))).toBe(false);
+    expect(gesto(0, distanciaVisible(160))).toBe(true);
+  });
+  it("el horizonte avanza en proporción al arrastre y se detiene en 100 %", () => {
+    expect(progresoActualizar(0)).toBe(0);
+    expect(progresoActualizar(80)).toBe(0.5);
+    expect(progresoActualizar(400)).toBe(1);
+  });
+  it("solo en pantallas permitidas", () => {
+    for (const r of ["/", "/cuenta", "/familia/abc", "/familia/abc/agenda", "/laboratorio/abc"]) expect(rutaPermiteActualizar(r)).toBe(true);
+    for (const r of ["/familia/nueva", "/invitacion/x", "/muestra", "/familia/abc/perfil/x"]) expect(rutaPermiteActualizar(r)).toBe(false);
+  });
+});

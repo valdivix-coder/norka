@@ -164,3 +164,31 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
 - La captura a 140 ms muestra el violeta creciendo y los íconos cruzándose.
 
 **Vuelta atrás:** «Promote» del despliegue de 15be2f5 (v1.3).
+
+
+## remo v1.5 · basurero, tirar para actualizar y háptica · 7-dic-2026
+
+**Prueba física (propietaria, iPhone 13, app instalada, v1.4):**
+- OK: F1, F2, F3, F4, F5, F6 y F8. Pendiente: F7 (VoiceOver).
+- Hay sonido y la transición del botón es fluida. No se siente la vibración.
+
+**Cambios:**
+- **Basurero.** El ícono de descartar pasa a ser un basurero de trazo de 2 px (§8.1, como en WhatsApp sin relleno).
+- **Tirar para actualizar** (`ActualizarTirando`, guía §9.2 y §9.7):
+  - Arrastre con bloqueo de eje a los 10 px; el contenido se mueve al 50 % del dedo y se activa a los 80 px visibles.
+  - El horizonte del isotipo se dibuja de izquierda a derecha en proporción al arrastre, y el ícono escala a 1,2 al cruzar el umbral.
+  - Al soltar, la vela sube (380 ms, curva-marca) y el casco avanza 3 unidades y vuelve (1200 ms). Luego se busca una versión nueva del service worker y se recarga.
+  - Sin giro: la guía prohíbe que la marca gire. Por eso no se usó la idea de la «o» cargando en círculo; la versión de la guía hace lo mismo con el bote.
+  - Pantallas: portada, entrada, cuenta, familia y sus subpantallas, y laboratorio. Nunca con una hoja abierta, un campo con texto, una grabación o una evaluación en curso (`data-sin-actualizar`).
+  - Se anula el «actualizar» del navegador (`overscroll-behavior-y: contain`).
+  - Con movimiento reducido, solo un fundido.
+- **Háptica iOS.** Se crea un interruptor nuevo en cada toque, oculto con `display:none` en `<head>`, y se quita enseguida, como lo hacen las bibliotecas de háptica para iOS. NO VERIFICADO en el iPhone de la propietaria.
+
+**Evidencia:**
+- Arnés 416/416, con 3 pruebas nuevas del gesto. Lint limpio y `cierre-remo.py` aprobado.
+- iPhone 13 emulado con toques reales (CDP):
+  - en familia y laboratorio, tirar recarga;
+  - con texto en el campo no recarga y el texto se conserva;
+  - capturas a mitad del arrastre, en el umbral y cargando.
+
+**Vuelta atrás:** «Promote» del despliegue de 6faaae1 (v1.4).

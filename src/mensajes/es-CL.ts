@@ -164,6 +164,7 @@ export const ejemplos = {
 
 // Recorrido visual de la fase 1. Los ejemplos no son una familia real.
 export const interfaz = {
+  actualizando: "Actualizando…",
   errorPantalla: {
     titulo: "Algo no salió bien", texto: "Lo que escribiste no se pierde. Intenta de nuevo o vuelve al inicio.",
     tituloSinRed: "Sin conexión", textoSinRed: "Esta pantalla necesita red. Lo que guardaste sigue en el teléfono; vuelve a intentar cuando haya conexión.",
@@ -530,7 +531,7 @@ export const laboratorio = {
   capturarPorVoz: "Capturar por voz",
   sinConexionInterpretar: "Sin conexión · puedes dictar y escribir; para interpretar se necesita red.",
   terminandoDictado: "Terminando dictado…",
-  tocarParaEnviar: "Grabando · toca enviar cuando termines, o la ✕ para descartar.",
+  tocarParaEnviar: "Grabando · toca enviar cuando termines, o el basurero para descartar.",
   enviarDictado: "Enviar dictado",
   descartarGrabacion: "Descartar grabación",
   preparandoMicrofono: "Preparando micrófono…",
