@@ -1,5 +1,7 @@
 # Ahora
 
+**6-dic · Auditoría de dictado.** Se elimina la segunda apertura concurrente del micrófono; reconocimiento del navegador desde pointerdown directo, evento onstart para estado efectivo, espera acotada del resultado al soltar, gesto hacia arriba 96 px, texto revisable y cronómetro. Medidor temporal solo si reconocimiento admite pista compartida; en Safari/otros sin soporte se mantiene animación de estado sin amplitud ficticia. No se almacena audio en remo; servicio del navegador puede procesar fuera del dispositivo. Pruebas físicas iOS/Android y CI pendientes; no certificar fidelidad ni onda universal. No fusionar sin aceptación.
+
 **6-dic · Laboratorio y acceso canónico.** Botón específico de micrófono, onda local de amplitud (Web Audio, sin grabar ni enviar audio adicional), cierre de recursos al soltar/cancelar/ocultar, degradación a indicador de estado si no se puede medir. La entrada pública del piloto sigue siendo el alias de fase-2; no borrar ramas de auditoría ni datos. CI y prueba física pendientes.
 
 **5-dic · Consolidación de entrada y versión.** La configuración Vercel de Gemini, invitados y origen OAuth pertenece a fase-2; las ramas de PR no equivalen a un piloto operativo. Consolidar PR #10 en fase-2 tras CI, usar exclusivamente su alias estable para instalación y retorno. Etiqueta visible «remo v1.0 · 05/12/2026». No modificar producción main, cookies ni claves. Verificación de Google real y PWA física pendiente.
