@@ -46,5 +46,26 @@ export function evaluarFidelidad(referencia:readonly AccionSemantica[],candidata
 }
 export function compararFidelidad(referencia:readonly AccionSemantica[],base:readonly AccionSemantica[],candidata:readonly AccionSemantica[],parejasBase:readonly Pareja[],parejasCandidata:readonly Pareja[]){
  const a=evaluarFidelidad(referencia,base,parejasBase),b=evaluarFidelidad(referencia,candidata,parejasCandidata);
- return {base:a,candidata:b,mejora:!a.fiel&&b.fiel,regresion:a.fiel&&!b.fiel,alertaCritica:b.criticos>0};
+ // Comparar cada referencia contra ambos brazos; no compensar una pérdida
+ // con una mejora distinta. Las acciones sin pareja se contabilizan aparte.
+ const mapaA=new Map(parejasBase),mapaB=new Map(parejasCandidata);
+ const cambiosCampo:{referencia:number;campo:CampoSemantico|"pendiente";direccion:"mejora"|"regresion"}[]=[];
+ const cobertura:{referencia:number;direccion:"mejora"|"regresion"}[]=[];
+ for(let i=0;i<referencia.length;i++){
+  const ia=mapaA.get(i),ib=mapaB.get(i);
+  if(ia===undefined||ib===undefined){
+   if(ia!==ib)cobertura.push({referencia:i,direccion:ia===undefined?"mejora":"regresion"});
+   continue;
+  }
+  for(const campo of [...CAMPOS_SEMANTICOS,"pendiente"] as const){
+   const antes=base[ia][campo]===referencia[i][campo],despues=candidata[ib][campo]===referencia[i][campo];
+   if(antes!==despues)cambiosCampo.push({referencia:i,campo,direccion:despues?"mejora":"regresion"});
+  }
+ }
+ const regresionParcial=cambiosCampo.some(x=>x.direccion==="regresion")||cobertura.some(x=>x.direccion==="regresion")||b.extras.length>a.extras.length;
+ const mejoraParcial=cambiosCampo.some(x=>x.direccion==="mejora")||cobertura.some(x=>x.direccion==="mejora")||b.extras.length<a.extras.length;
+ return {base:a,candidata:b,mejora:!a.fiel&&b.fiel,regresion:a.fiel&&!b.fiel,alertaCritica:b.criticos>0,cambiosCampo,cobertura,regresionParcial,mejoraParcial,
+  // Las acciones adicionales sin referencia no son identificables entre brazos:
+  // igualdad de conteo no acredita que sean las mismas.
+  extrasDelta:b.extras.length-a.extras.length};
 }
