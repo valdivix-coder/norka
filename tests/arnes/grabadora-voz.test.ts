@@ -58,3 +58,16 @@ describe("tirar para actualizar (guía §9.2 y §9.7)", () => {
     for (const r of ["/muestra", "/muestra/pantallas/hoy"]) expect(rutaPermiteActualizar(r)).toBe(false);
   });
 });
+
+import { readFileSync } from "node:fs";
+describe("service worker: pantallas con emergencia de remo", () => {
+  const fuente = readFileSync("public/norka-sw.js", "utf8");
+  const esPagina = new Function(`${fuente.match(/function esPagina\(p\)\{[^\n]*\}/)![0]}; return esPagina;`)() as (p: string) => boolean;
+  const id = "00000000-0000-4000-8000-000000000001";
+  it("cubre la portada, la cuenta, la familia y el laboratorio (con o sin familia)", () => {
+    for (const r of ["/", "/entrar", "/cuenta", `/familia/${id}/hoy`, "/laboratorio", `/laboratorio/${id}`]) expect(esPagina(r)).toBe(true);
+  });
+  it("no intercepta recursos ni rutas de datos", () => {
+    for (const r of ["/_next/static/a.js", "/version", "/laboratorio/acciones", "/api/x", "/sin-conexion.css"]) expect(esPagina(r)).toBe(false);
+  });
+});

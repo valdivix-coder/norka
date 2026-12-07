@@ -1,5 +1,11 @@
 # Ahora
 
+**7-dic · remo v1.7: pantalla sin conexión, F7 OK y hito 2.4 acreditado (19 %).**
+- **Prueba física:** 8 de 8 OK (iPhone 13, app instalada; F7 VoiceOver OK). Hito 2.4 acreditado: 5/30 = 19 %.
+- **Pantalla de Safari sin red:** el service worker no atendía `/laboratorio`; ahora sí y se ve la pantalla de remo (isotipo, franja §7.36, entrada con fundido).
+- **Límite:** en una vista de Safari abierta desde otra app no hay service worker y Safari muestra su pantalla.
+- **Siguiente:** examen oficial V7.5 (hito 1.3, 22 %) y puerta de fase 2 (hito 2.5, 26 %): requieren tu autorización.
+
 **7-dic · remo v1.6: tirar para actualizar en todas las pantallas y transiciones fluidas.**
 - **Causa de que no apareciera el isotipo en el laboratorio:** v1.5 bloqueaba el gesto entero si había texto en un campo (el de la captura de la propietaria) o si no había red.
 - **Ahora el isotipo aparece siempre:**

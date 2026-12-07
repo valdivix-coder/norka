@@ -38,3 +38,6 @@ F2 se hace en Safari y en la app instalada, y se registra el código de error si
   - F2: tocar para grabar y tocar el avión de papel para enviar.
   - F3: descartar con la ✕, que reemplaza deslizar a la izquierda.
 - F4 se rehace como captura de la familia en modo avión. Como extra, se comprueba que «Interpretar» sin red muestre el mensaje propio y no la pantalla de Next.js.
+
+## Cierre 7-dic (v1.7)
+F1–F8 OK según la propietaria (iPhone 13, app instalada, incluido VoiceOver). Hito 2.4 acreditado; ver MATRIZ-30-HITOS.md.

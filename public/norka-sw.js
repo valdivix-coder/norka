@@ -1,6 +1,6 @@
 /* Solo recursos públicos de emergencia. Nunca cachear respuestas autenticadas. */
 const VERSION="norka-captura-offline-v3";
-const CACHE=VERSION+"-remo4-r3";
+const CACHE=VERSION+"-remo4-r4";
 const RECURSOS=["/sin-conexion.html","/sin-conexion.css","/sin-conexion.js"];
 const FUENTES=["/fuentes/figtree.ttf","/fuentes/bricolage.ttf"];
 const PUBLICOS=[...RECURSOS,...FUENTES];
@@ -25,7 +25,8 @@ self.addEventListener("activate",evento=>{
     await Promise.all((await caches.keys()).filter(k=>k.startsWith("norka-captura-offline-")&&k!==CACHE).map(k=>caches.delete(k)));
   })());
 });
-function esPagina(p){return p==="/"||p==="/cuenta"||p==="/cuenta/"||p==="/entrar"||p==="/entrar/"||/^\/familia\/[0-9a-f-]{36}(?:\/|$)/i.test(p);}
+// Páginas de la app que, sin red, muestran la pantalla de emergencia de remo y no la de Safari (guía §7.36).
+function esPagina(p){return p==="/"||p==="/cuenta"||p==="/cuenta/"||p==="/entrar"||p==="/entrar/"||/^\/laboratorio(?:\/[0-9a-f-]{36})?\/?$/i.test(p)||/^\/familia\/[0-9a-f-]{36}(?:\/|$)/i.test(p);}
 async function emergencia(){
   const c=await caches.open(CACHE),r=await c.match(url("/sin-conexion.html"));
   // Una respuesta nueva no cambia la URL de navegación al recurso precacheado.

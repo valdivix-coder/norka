@@ -196,3 +196,15 @@ form{display:grid;gap:var(--e-3)}textarea{width:100%;min-height:var(--alto-campo
 button{min-height:var(--toque-minimo);width:100%;font:var(--peso-boton) var(--t-16)/var(--interlinea-boton) var(--fuente-texto);border:0;border-radius:var(--radio-completo);padding:var(--e-3) var(--boton-horizontal);background:var(--acento);color:var(--sobre-acento)}
 button.secundario{background:var(--superficie-alta);color:var(--tinta)}button:disabled{opacity:var(--deshabilitado)}:focus-visible{outline:var(--borde-foco) solid var(--acento);outline-offset:var(--separacion-foco)}
 [hidden]{display:none!important}
+
+/* Guía 4.0 §7.36 (Sin conexión) y §9.7: isotipo Horizonte con su entrada, franja de 36 px, fundido de entrada de §9.4. */
+.isotipo{display:block;width:48px;margin-bottom:var(--e-4)}.isotipo svg{display:block;width:100%}
+.franja{display:flex;align-items:center;gap:var(--e-2);min-height:36px;margin:0 0 var(--e-2);padding:8px 14px;border-radius:18px;background:var(--superficie-alta);color:var(--tinta);font-size:var(--t-13)}
+.franja span{flex:0 0 8px;height:8px;border-radius:var(--radio-completo);background:var(--tinta-suave)}
+main{animation:entrada var(--mov-estandar) var(--curva-salida) backwards}
+.isotipo path:nth-of-type(1){animation:horizonte 360ms var(--curva-salida) backwards}
+.isotipo path:nth-of-type(2){transform-box:fill-box;transform-origin:100% 100%;animation:vela 380ms cubic-bezier(.34,1.56,.64,1) 360ms backwards}
+@keyframes entrada{from{opacity:0;transform:translateY(8px)}}
+@keyframes horizonte{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes vela{from{transform:scaleY(0)}}
+@media(prefers-reduced-motion:reduce){main{animation:fundido var(--mov-micro) linear backwards}.isotipo path{animation:none!important}@keyframes fundido{from{opacity:0}}}

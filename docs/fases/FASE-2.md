@@ -428,3 +428,23 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
 **NO VERIFICADO:** las transiciones en el iPhone real. Safari 18 soporta View Transitions; las clases de transición requieren Safari 18.2 o posterior. Sin soporte, la app funciona igual y no anima.
 
 **Vuelta atrás:** «Promote» del despliegue de a56a05e (v1.5).
+
+
+## remo v1.7 · pantalla sin conexión del laboratorio y hito 2.4 acreditado · 7-dic-2026
+
+**Prueba física:** F1–F8 OK (informe de la propietaria, iPhone 13, app instalada). Hito 2.4 acreditado; avance 5/30 = 19 %. Matriz actualizada.
+
+**Observación (captura):** actualizando sin red, Safari mostró su pantalla nativa.
+
+**Causa y corrección:**
+- `esPagina` del service worker no incluía `/laboratorio`. Se agregan `/laboratorio` y `/laboratorio/<uuid>`, y el cache pasa a `-remo4-r4`.
+- La pantalla de emergencia ahora lleva el isotipo Horizonte (paths originales, animación de §9.7), la franja de §7.36 (36 px, punto de 8 px) y fundido de entrada de §9.4 (con movimiento reducido, solo fundido).
+
+**Límite:** una vista de Safari abierta desde otra app (WhatsApp, correo) no ejecuta service workers; ahí la pantalla es la de Safari. NO VERIFICADO en el iPhone real.
+
+**Evidencia:**
+- Nueva prueba del arnés sobre `esPagina` (rutas cubiertas y no cubiertas).
+- Chromium emulando iPhone 13: sin red y recargando, `/laboratorio` y `/laboratorio/<id>` se sirven desde el service worker (estado 200, «Sin conexión · remo»).
+- `recorrido` y `arnes` de la CI se registran al integrar.
+
+**Vuelta atrás:** «Promote» del despliegue de be184a9 (v1.6).
