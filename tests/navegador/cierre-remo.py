@@ -94,6 +94,7 @@ async def prueba():
         await expect(panel.get_by_text("Tiempo hasta recibo (servidor)", exact=True)).to_be_visible()
         await expect(panel.get_by_text("Envíos al primer intento registrado", exact=True)).to_be_visible()
         await expect(panel.locator("dt").filter(has_text="Envíos al primer intento registrado").locator("xpath=following-sibling::dd[1]")).to_have_text("1/1")
+        await expect(panel.locator("dt").filter(has_text="Revisión confirmada con una activación").locator("xpath=following-sibling::dd[1]")).to_have_text("0/1")
         await page.add_style_tag(content="html { font-size: 200% !important; }")
         assert await page.evaluate("document.documentElement.scrollWidth") <= 360
         await browser.close()
