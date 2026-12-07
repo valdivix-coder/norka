@@ -17,7 +17,7 @@ async def prueba():
         await ctx.add_cookies([{"name": "norka_sesion", "value": TOKEN, "url": URL, "httpOnly": True}])
         page = await ctx.new_page()
         await page.add_init_script("""window.SpeechRecognition = class {
-          start() { if (window.denegar) this.onerror(); else this.onstart?.(); }
+          start() { if (window.denegar) this.onerror(); else { this.onstart?.(); setTimeout(()=>this.onresult?.({results:[[{transcript:'orden provisional'}]]}),50); } }
           abort() { window.microCerrado = true; }
           stop() { this.onresult({results: [[{transcript: 'orden de prueba'}]]}); this.onend(); }
         }""")
@@ -49,6 +49,7 @@ async def prueba():
         await page.evaluate("window.denegar = false")
         await page.mouse.down()
         await expect(boton).to_have_attribute("data-grabando", "true")
+        await expect(escribir).to_have_value("Primera orden provisional")
         await page.mouse.up()
         await expect(escribir).to_have_value("Primera orden de prueba")
         await page.mouse.down()

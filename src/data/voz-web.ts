@@ -19,15 +19,16 @@ export const vozWeb:PuertoVoz={
     const C=constructorVoz();if(!C)throw new Error("VOZ_NO_DISPONIBLE");
     const r=new C();r.lang="es-CL";r.continuous=true;r.interimResults=true;
     let texto="",cerrada=false,soltada=false,iniciada=false;
-    let limpiar=()=>{}; let reloj:ReturnType<typeof setTimeout>|undefined;
-    const cerrar=(error:boolean)=>{if(cerrada)return;cerrada=true;clearTimeout(reloj);limpiar();if(error)eventos.error(texto);else eventos.fin(texto);};
-    r.onstart=()=>{if(cerrada)return;iniciada=true;eventos.inicio?.();if(soltada)try{r.stop();}catch{cerrar(true);}};
+    let limpiar=()=>{}; let reloj:ReturnType<typeof setTimeout>|undefined; let inicioLimite:ReturnType<typeof setTimeout>|undefined;
+    const cerrar=(error:boolean)=>{if(cerrada)return;cerrada=true;clearTimeout(reloj);clearTimeout(inicioLimite);limpiar();if(error)eventos.error(texto);else eventos.fin(texto);};
+    r.onstart=()=>{if(cerrada)return;iniciada=true;clearTimeout(inicioLimite);eventos.inicio?.();if(soltada)try{r.stop();}catch{cerrar(true);}};
     r.onresult=e=>{if(cerrada)return;texto=Array.from(e.results).map(x=>x[0].transcript).join(" ").trim();eventos.texto(texto);};
     r.onend=()=>cerrar(!texto);
     r.onerror=()=>cerrar(true);
     // Solo Chrome con soporte explícito de pista comparte el micrófono.
     // Safari/otros: reconocimiento nativo exclusivo, sin segunda apertura.
     const admitePista=!!eventos.niveles&&typeof r.start==="function"&&r.start.length>=1&&!!navigator.mediaDevices?.getUserMedia;
+    inicioLimite=setTimeout(()=>{cerrar(true);try{r.abort();}catch{}},12000);
     const iniciar=(pista?:MediaStreamTrack)=>{if(cerrada)return;try{if(pista)r.start(pista);else r.start();}catch{cerrar(true);}};
     if(admitePista){
       void navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{

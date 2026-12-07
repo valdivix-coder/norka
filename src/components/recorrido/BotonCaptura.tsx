@@ -10,7 +10,7 @@ export function BotonCaptura({abrir,voz,microfono=false,nivel}:{abrir:()=>void;v
  useEffect(()=>()=>{if(gesto.current)clearTimeout(gesto.current.reloj);},[]);
  return <button className={s.capturar} data-microfono={microfono||undefined} data-grabando={voz?.grabando||undefined} aria-label={microfono?"Capturar por voz":m.capturar}
  onPointerDown={e=>{
-   suprimir.current=false;if(!voz?.disponible()||e.button!==0)return;
+   suprimir.current=false;if(!voz?.disponible()||e.button!==0||!e.isPrimary||gesto.current)return;
    e.currentTarget.setPointerCapture(e.pointerId);
    if(microfono){const activo=voz.iniciar();gesto.current={x:e.clientX,y:e.clientY,activo,reloj:setTimeout(()=>{},0)};suprimir.current=true;return;}
    gesto.current={x:e.clientX,y:e.clientY,activo:false,reloj:setTimeout(()=>{
@@ -23,6 +23,7 @@ export function BotonCaptura({abrir,voz,microfono=false,nivel}:{abrir:()=>void;v
    }
  }}
  onPointerUp={()=>{const g=gesto.current;if(!g)return;clearTimeout(g.reloj);gesto.current=null;if(g.activo)voz?.terminar();}}
+ onLostPointerCapture={()=>{const g=gesto.current;if(!g)return;clearTimeout(g.reloj);gesto.current=null;if(g.activo)voz?.cancelar();suprimir.current=true;}}
  onPointerCancel={()=>{const g=gesto.current;if(!g)return;clearTimeout(g.reloj);gesto.current=null;if(g.activo)voz?.cancelar();suprimir.current=true;}}
  onContextMenu={e=>{if(voz?.disponible())e.preventDefault();}}
  onClick={e=>{if(suprimir.current&&e.detail!==0){suprimir.current=false;return;}abrir();}}>

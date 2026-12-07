@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { BotonCaptura } from "@/components/recorrido/BotonCaptura";
 import { vozWeb } from "@/data/voz-web";
 import type { SesionVoz } from "@/core/ports/voz";
@@ -50,15 +50,16 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const [segundos,setSegundos]=useState(0);
   const [escuchando,setEscuchando]=useState(false);
   useEffect(()=>{if(!escuchando)return;const inicio=performance.now();const reloj=setInterval(()=>setSegundos(Math.floor((performance.now()-inicio)/1000)),200);return ()=>clearInterval(reloj);},[escuchando]);
-  const detenerMedidor=()=>{setEscuchando(false);setNivel([]);setSegundos(0);};
+  const detenerMedidor=useCallback(()=>{setEscuchando(false);setNivel([]);setSegundos(0);},[]);
   const [estadoVoz, setEstadoVoz] = useState("");
-  const cancelarDictado = () => {
+  const [parcial,setParcial]=useState("");
+  const cancelarDictado = useCallback(() => {
     detenerMedidor();
     sesion.current?.cancelar();
     sesion.current = null;
     setDictando(false);
-    setEstadoVoz("");
-  };
+    setEstadoVoz("");setParcial("");
+  },[detenerMedidor]);
   useEffect(() => {
     const alOcultar = () => { if (document.hidden) cancelarDictado(); };
     document.addEventListener("visibilitychange", alOcultar);
@@ -66,17 +67,18 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       document.removeEventListener("visibilitychange", alOcultar);
       sesion.current?.cancelar();
     };
-  }, []);
+  }, [cancelarDictado]);
 
   const iniciarDictado = () => {
     if (sesion.current || ocupada) return false;
+    setParcial("");setEstadoVoz("Preparando micrófono…");
     let finalizada = false;
     const finalizar = (frase: string, error: boolean) => {
       if (finalizada) return;
       finalizada = true;
       detenerMedidor();
       sesion.current = null;
-      setDictando(false);
+      setDictando(false);setParcial("");
       if (frase) setTexto(previo => [previo.trimEnd(), frase].filter(Boolean).join(" "));
       setEstadoVoz(error ? t.errorDictado : "");
     };
@@ -84,7 +86,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       const nuevaSesion = vozWeb.iniciar({
         inicio:()=>{setEscuchando(true);setEstadoVoz(t.dictando);},
         niveles:setNivel,
-        texto: setEstadoVoz,
+        texto: setParcial,
         fin: frase => finalizar(frase, false),
         error: frase => finalizar(frase, true),
       });
@@ -138,19 +140,20 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
         <h2 className={l.titulo}>{t.cabeza}</h2>
         <p className={l.bajada}>{t.ayuda}</p>
       </div>
+      <textarea ref={campo} className={l.campoTexto} value={dictando?[texto.trimEnd(),parcial].filter(Boolean).join(" "):texto} maxLength={LARGO_MAXIMO_LABORATORIO} placeholder={t.placeholder}
+        onChange={(e) => setTexto(e.target.value)} aria-label={t.cabeza} disabled={ocupada || dictando} />
       {!ocupada && <>
         <p className={l.nota}>{t.gestoDictado}</p>
-        <BotonCaptura microfono nivel={nivel} abrir={() => {
+        <div className={l.controlesVoz}><BotonCaptura microfono abrir={() => {
           campo.current?.focus();
           if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado);
         }} voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
-          terminar: () => { detenerMedidor(); sesion.current?.terminar(); }, cancelar: cancelarDictado, grabando: escuchando, texto: estadoVoz }} />
-        {dictando && <div className={l.visorVoz}><span>{Math.floor(segundos/60)}:{String(segundos%60).padStart(2,"0")}</span><div className={l.ondaTemporal} aria-hidden="true">{nivel.map((v,i)=><i key={i} style={{height:4+24*v}}/>)}</div><span>{nivel.length?"":"↑ Desliza hacia arriba para cancelar"}</span></div>}
-        <span role="status">{estadoVoz || (dictando?t.dictando:"")}</span>
+          terminar: () => { setEscuchando(false);setEstadoVoz("Terminando dictado…"); sesion.current?.terminar(); }, cancelar: cancelarDictado, grabando: escuchando, texto: estadoVoz }} />
+        {dictando && <div className={l.visorVoz}><span>{Math.floor(segundos/60)}:{String(segundos%60).padStart(2,"0")}</span><div className={l.ondaTemporal} aria-hidden="true">{nivel.map((v,i)=><i key={i} style={{height:4+24*v}}/>)}</div><span>{nivel.length?"":"Sin medidor de amplitud"}</span></div>}
+        </div><span role="status">{estadoVoz || (dictando?t.dictando:"")}</span>
       </>}
       {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}
-      <textarea ref={campo} className={l.campoTexto} value={texto} maxLength={LARGO_MAXIMO_LABORATORIO} placeholder={t.placeholder}
-        onChange={(e) => setTexto(e.target.value)} aria-label={t.cabeza} disabled={ocupada || dictando} />
+
       <div className={l.pie}>
         <Boton texto onClick={() => setTexto(t.ejemplo.replace(/[«»]/g, ""))} disabled={ocupada || dictando}>{t.usarEjemplo}</Boton>
         <span>{t.contador(texto.length, LARGO_MAXIMO_LABORATORIO)}</span>

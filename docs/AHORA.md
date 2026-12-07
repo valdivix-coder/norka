@@ -1,5 +1,7 @@
 # Ahora
 
+**6-dic · Dictado: corrección CI y experiencia de composición.** Callbacks estables y limpieza de reconocimiento; parcial visible dentro del campo sin incorporarlo hasta finalizar, controles junto al campo, cancelación vertical, protección contra punteros secundarios y límite de inicio 12 s (no meta de latencia). Pruebas sintéticas de parcial y cancelación; CI de navegador aislado añadido. No se toca Gemini/Supabase ni corpus. Fusión y comprobación física pendientes.
+
 **6-dic · Auditoría de dictado.** Se elimina la segunda apertura concurrente del micrófono; reconocimiento del navegador desde pointerdown directo, evento onstart para estado efectivo, espera acotada del resultado al soltar, gesto hacia arriba 96 px, texto revisable y cronómetro. Medidor temporal solo si reconocimiento admite pista compartida; en Safari/otros sin soporte se mantiene animación de estado sin amplitud ficticia. No se almacena audio en remo; servicio del navegador puede procesar fuera del dispositivo. Pruebas físicas iOS/Android y CI pendientes; no certificar fidelidad ni onda universal. No fusionar sin aceptación.
 
 **6-dic · Laboratorio y acceso canónico.** Botón específico de micrófono, onda local de amplitud (Web Audio, sin grabar ni enviar audio adicional), cierre de recursos al soltar/cancelar/ocultar, degradación a indicador de estado si no se puede medir. La entrada pública del piloto sigue siendo el alias de fase-2; no borrar ramas de auditoría ni datos. CI y prueba física pendientes.
