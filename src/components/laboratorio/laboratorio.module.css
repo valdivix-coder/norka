@@ -122,3 +122,8 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
   .tarjeta { gap: var(--e-3); padding: var(--e-4); }
   .campoTexto { min-height: calc(var(--alto-campo) * 2); }
 }
+
+.visorVoz{display:flex;align-items:center;gap:var(--e-2);color:var(--tinta-suave);font-variant-numeric:tabular-nums;min-height:var(--alto-campo);font-size:var(--t-13)}
+.ondaTemporal{display:flex;align-items:center;justify-content:flex-end;gap:3px;height:32px;flex:1;overflow:hidden}.ondaTemporal i{flex:0 0 3px;background:var(--acento-texto);border-radius:var(--radio-completo)}
+
+.controlesVoz{display:flex;align-items:center;gap:var(--e-3);min-width:0}.controlesVoz>button{margin:0;flex-shrink:0}.controlesVoz .visorVoz{flex:1;min-width:0}.visorVoz>span{flex-shrink:0}.ondaTemporal{min-width:0}

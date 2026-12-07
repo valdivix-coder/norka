@@ -101,12 +101,17 @@ async def main(red):
         await page.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill("QA recarga offline")
         await page.get_by_role("button",name="Guardar en este teléfono").click()
         await expect(page.get_by_text("1 captura por enviar",exact=True)).to_be_visible()
-        await page.reload()
-        await expect(page.get_by_text("1 captura por enviar",exact=True)).to_be_visible()
+        for _ in range(2):
+            respuesta=await page.reload()
+            assert respuesta and respuesta.from_service_worker and respuesta.status == 200
+            await expect(page.get_by_text("1 captura por enviar",exact=True)).to_be_visible()
         # Aun con red encendida en el dispositivo, el origen puede estar caído.
         # El proxy sigue bloqueando la red del worker; no debe salir del shell.
         await ctx.set_offline(False)
         await expect(page.get_by_role("heading", name="Sin conexión")).to_be_visible()
+        await expect(page.get_by_text("Volvió la conexión.",exact=False)).to_be_visible()
+        await expect(page.get_by_text("1 captura por enviar",exact=True)).to_be_visible()
+        # No salir del shell automáticamente si la conectividad del origen aún no vuelve.
         # Con dos cuentas contradictorias, no se conoce con seguridad el destino.
         await page.evaluate("""() => {
             const clave = 'norka-contexto-captura-v1';
@@ -140,6 +145,9 @@ async def main(red):
         await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA borrador sin destino",exact=True)).to_have_count(1,timeout=25000)
         await page.reload()
         await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA recarga offline",exact=True)).to_have_count(1,timeout=20000)
+        await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA borrador sin destino",exact=True)).to_have_count(1)
+        await page.reload()
+        await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA recarga offline",exact=True)).to_have_count(1)
         await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA borrador sin destino",exact=True)).to_have_count(1)
         await page.screenshot(path=str(OUT/"capturas-fase-2.png"),full_page=True)
         assert not errores,errores

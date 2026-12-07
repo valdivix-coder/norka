@@ -128,3 +128,19 @@
 @media (min-width: 768px) and (min-height: 640px) {
   main.portada { padding-block: var(--e-5); gap: var(--e-5); }
 }
+
+.version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 var(--e-1);
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: var(--t-13);
+  line-height: var(--interlinea-texto);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.versionNombre { font-weight: 600; margin-inline-end: var(--e-1); }
+.versionPunto { opacity: 0.7; }

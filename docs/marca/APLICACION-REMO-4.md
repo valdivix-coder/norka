@@ -2,7 +2,7 @@
 
 **Entrada única y laboratorio:** portada animada compartida por `/` y `/entrar`; Google directo, sesión válida a Cuenta, invitaciones y errores preservados. Texto «Ayúdanos a entrenar la IA de remo», marca en minúsculas y aviso de nombres externos retirado del tutorial y captura; se mantiene la instrucción de órdenes inventadas. Sin cambios de OAuth, datos, IA ni producción. Pruebas de navegador actualizadas; ejecución y verificación física pendientes. Reversión: revertir el commit de esta revisión.
 
-Fuente: `remo-guia-grafica-4.0.pdf`, 77 páginas, SHA-256 `19023e2799a51e8457914ad7b69a4640edfb1b865dd966551f937184771312e9`. Es la fuente visual vigente para este cambio. `GUIA-GRAFICA.pdf` es el documento histórico de norka; no se alteró. El PDF 4.0 se recibió por separado; no se copia a este repositorio.
+Fuente: [Guía gráfica original Remo 4.0](remo-guia-grafica-4.0.pdf), 77 páginas, SHA-256 `19023e2799a51e8457914ad7b69a4640edfb1b865dd966551f937184771312e9`. Es la fuente visual vigente para este cambio. `GUIA-GRAFICA.pdf` es el documento histórico de norka; no se alteró. El original se incorporó el 5 de diciembre tras verificar su huella.
 
 - §§3.4–3.10: SVG exactos, cinco piezas, seis fondos, mínimos/firmas, cabecera de 32 px y favicon de 16/32/64. El violeta como fondo aparece solo en la tabla de marca del catálogo, no en pantallas operativas.
 - §§4.1–4.2, 7.24, 7.36 y 13: tokens vigentes, estados del laboratorio, foco y menos lima en controles no incluidos en la lista permitida. Google conserva su imagen de proveedor y formulario; no se habilitan otros proveedores.

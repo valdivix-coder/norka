@@ -1,0 +1,6 @@
+# Decisiones que requieren a la propietaria
+
+1. **Fuente de marca.** Aportar el PDF original de Remo 4.0 o su enlace de archivo. El repositorio identifica 77 páginas y SHA-256 19023e2799a51e8457914ad7b69a4640edfb1b865dd966551f937184771312e9. Incorporarlo tras comprobar ambos datos, preservando el PDF histórico. Se utilizó la marca ya decidida, Remo y logotipo «remo». Si «cambiar el nombre» significaba otra marca, hace falta su nombre exacto.
+2. **Pilotaje.** Designar custodio independiente y realizar con Belén la semana acordada en entorno ficticio. Cada persona conserva sus frases privadas. Compartir solo métricas agregadas y el resultado físico de permisos/primer dictado. Para datos familiares reales harían falta otra autorización y garantías de privacidad del dictado y del proveedor.
+3. **Cambio funcional de §6.2.** Antes de sustituir la creación manual actual, decidir si el recibo de guardado del original precede a la confirmación y aplicación de las acciones seleccionadas. Conservar ambas mediciones y los límites §12.
+4. **Apertura de fase 3.** Resolverla por escrito tras la puerta oficial y el piloto; si una cuota impide una prueba autorizada, elegir entre esperar cuota gratuita o mantenerla como pendiente. Este encargo conserva presupuesto adicional cero.

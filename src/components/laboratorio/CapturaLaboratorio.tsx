@@ -1,5 +1,8 @@
 "use client";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { BotonCaptura } from "@/components/recorrido/BotonCaptura";
+import { vozWeb } from "@/data/voz-web";
+import type { SesionVoz } from "@/core/ports/voz";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Boton } from "@/components/interfaz/Elementos";
@@ -19,7 +22,7 @@ type Campo = "titulo" | "persona" | "quien" | "ambito" | "cuando" | "monto";
 // o descartar en simulación. Las correcciones quedan marcadas; L-4 las guardará para medir y mejorar.
 export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const router=useRouter();
-  const [medicion,setMedicion]=useState<{version:string;interpretacionMs:number;inicioRevision:number}|null>(null);
+  const [medicion,setMedicion]=useState<{version:string;interpretacionMs:number;inicioRevision:number;ensayoId:string}|null>(null);
   const [grave,setGrave]=useState<"si"|"no"|"indeterminado">("indeterminado");
   const [origen,setOrigen]=useState<"comprension"|"presentacion"|"entrada"|"indeterminado">("indeterminado");
   const [texto, setTexto] = useState("");
@@ -40,28 +43,95 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const tituloGuardado = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (envio === "ok") tituloGuardado.current?.focus(); }, [envio]);
 
+  const campo = useRef<HTMLTextAreaElement>(null);
+  const sesion = useRef<SesionVoz | null>(null);
+  const [dictando, setDictando] = useState(false);
+  const [nivel,setNivel]=useState<readonly number[]>([]);
+  const [segundos,setSegundos]=useState(0);
+  const [escuchando,setEscuchando]=useState(false);
+  useEffect(()=>{if(!escuchando)return;const inicio=performance.now();const reloj=setInterval(()=>setSegundos(Math.floor((performance.now()-inicio)/1000)),200);return ()=>clearInterval(reloj);},[escuchando]);
+  const detenerMedidor=useCallback(()=>{setEscuchando(false);setNivel([]);setSegundos(0);},[]);
+  const [estadoVoz, setEstadoVoz] = useState("");
+  const [parcial,setParcial]=useState("");
+  const cancelarDictado = useCallback(() => {
+    detenerMedidor();
+    sesion.current?.cancelar();
+    sesion.current = null;
+    setDictando(false);
+    setEstadoVoz("");setParcial("");
+  },[detenerMedidor]);
+  useEffect(() => {
+    const alOcultar = () => { if (document.hidden) cancelarDictado(); };
+    document.addEventListener("visibilitychange", alOcultar);
+    return () => {
+      document.removeEventListener("visibilitychange", alOcultar);
+      sesion.current?.cancelar();
+    };
+  }, [cancelarDictado]);
+
+  const iniciarDictado = () => {
+    if (sesion.current || ocupada) return false;
+    setParcial("");setEstadoVoz("Preparando micrófono…");
+    let finalizada = false;
+    const finalizar = (frase: string, error: boolean) => {
+      if (finalizada) return;
+      finalizada = true;
+      detenerMedidor();
+      sesion.current = null;
+      setDictando(false);setParcial("");
+      if (frase) setTexto(previo => [previo.trimEnd(), frase].filter(Boolean).join(" "));
+      setEstadoVoz(error ? t.errorDictado : "");
+    };
+    try {
+      const nuevaSesion = vozWeb.iniciar({
+        inicio:()=>{setEscuchando(true);setEstadoVoz(t.dictando);},
+        niveles:setNivel,
+        texto: setParcial,
+        fin: frase => finalizar(frase, false),
+        error: frase => finalizar(frase, true),
+      });
+      if (finalizada) return false;
+      sesion.current = nuevaSesion;
+      setDictando(true);
+      return true;
+    } catch {
+      setEstadoVoz(t.errorDictado);
+      return false;
+    }
+  };
+
   const interpretar = () => {
     setError(null);
     iniciar(async () => {
       const r = await interpretarLaboratorioAccion(familiaId, texto);
       if (!r.ok) { setError(r.motivo); return; }
-      setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now()});setGrave("indeterminado");setOrigen("indeterminado");
+      setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now(),ensayoId:r.ensayoId});setGrave("indeterminado");setOrigen("indeterminado");
+      interaccionesRevision.current=0;intentosEnvio.current=0;confirmacionesRevision.current=0;clicsHastaCerrarRevision.current=undefined;
       setOriginales(r.filas); setFilas(r.filas.map((f) => ({ ...f }))); setCatalogo(r.catalogo);
       setProtegidos(r.protegidos); setModelo(r.modelo); setEditando(null);
       setVeredicto(null); setFalto(""); setEnvio("no");
       setEstados(Object.fromEntries(r.filas.map((f) => [f.id, "abierta" as Estado])));
     });
   };
-  const marcar = (id: string, e: Estado) => { setEstados((x) => ({ ...x, [id]: e })); setEditando(null); };
+  const marcar = (id: string, e: Estado) => { if(e==="confirmada")confirmacionesRevision.current++; if(filas.every(f=>f.id===id||estados[f.id]!=="abierta"))clicsHastaCerrarRevision.current=Math.max(1,Math.min(10000,interaccionesRevision.current)); setEstados((x) => ({ ...x, [id]: e })); setEditando(null); };
   const cambiar = (id: string, campo: Campo, valor: string | null) =>
     setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, [campo]: valor === "" ? null : valor } : f)));
   const alternarPago = (id: string) => setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, esPago: !f.esPago } : f)));
+  const interaccionesRevision=useRef(0);
+  const intentosEnvio=useRef(0);
+  const confirmacionesRevision=useRef(0);
+  const clicsHastaCerrarRevision=useRef<number|undefined>(undefined);
+  const enviando = useRef(false);
   const enviar = () => {
-    if (!veredicto || !originales) return;
+    if (!veredicto || !originales || enviando.current) return;
+    enviando.current = true;
+    intentosEnvio.current++;
     setEnvio("enviando");
     iniciar(async () => {
-      const r = await guardarEvaluacionAccion({ familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen}:undefined });
+      try {
+      const r = await guardarEvaluacionAccion({ ensayoId:medicion?.ensayoId, familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen,interaccionesRevision:Math.min(10000,interaccionesRevision.current),intentosEnvio:Math.min(10000,intentosEnvio.current),confirmacionesRevision:Math.min(10000,confirmacionesRevision.current),clicsHastaCerrarRevision:clicsHastaCerrarRevision.current}:undefined });
       if (r.ok) { setEnvio("ok"); setIndicador(r.indicador); router.refresh(); } else setEnvio("error");
+      } catch { setEnvio("error"); } finally { enviando.current = false; }
     });
   };
   const reiniciar = () => { setOriginales(null); setFilas([]); setTexto(""); setError(null); setEnvio("no"); };
@@ -76,14 +146,26 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
         <h2 className={l.titulo}>{t.cabeza}</h2>
         <p className={l.bajada}>{t.ayuda}</p>
       </div>
-      <textarea className={l.campoTexto} value={texto} maxLength={LARGO_MAXIMO_LABORATORIO} placeholder={t.placeholder}
-        onChange={(e) => setTexto(e.target.value)} aria-label={t.cabeza} disabled={ocupada} />
+      <textarea ref={campo} className={l.campoTexto} value={dictando?[texto.trimEnd(),parcial].filter(Boolean).join(" "):texto} maxLength={LARGO_MAXIMO_LABORATORIO} placeholder={t.placeholder}
+        onChange={(e) => setTexto(e.target.value)} aria-label={t.cabeza} disabled={ocupada || dictando} />
+      {!ocupada && <>
+        <p className={l.nota}>{t.gestoDictado}</p>
+        <div className={l.controlesVoz}><BotonCaptura microfono abrir={() => {
+          campo.current?.focus();
+          if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado);
+        }} voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
+          terminar: () => { setEscuchando(false);setEstadoVoz("Terminando dictado…"); sesion.current?.terminar(); }, cancelar: cancelarDictado, grabando: escuchando, texto: estadoVoz }} />
+        {dictando && <div className={l.visorVoz}><span>{Math.floor(segundos/60)}:{String(segundos%60).padStart(2,"0")}</span><div className={l.ondaTemporal} aria-hidden="true">{nivel.map((v,i)=><i key={i} style={{height:4+24*v}}/>)}</div><span>{nivel.length?"":"Sin medidor de amplitud"}</span></div>}
+        </div><span role="status">{estadoVoz || (dictando?t.dictando:"")}</span>
+      </>}
+      {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}
+
       <div className={l.pie}>
-        <Boton texto onClick={() => setTexto(t.ejemplo.replace(/[«»]/g, ""))} disabled={ocupada}>{t.usarEjemplo}</Boton>
+        <Boton texto onClick={() => setTexto(t.ejemplo.replace(/[«»]/g, ""))} disabled={ocupada || dictando}>{t.usarEjemplo}</Boton>
         <span>{t.contador(texto.length, LARGO_MAXIMO_LABORATORIO)}</span>
       </div>
       {error && <p className={`${l.estado} ${l.error}`} role="alert">{t.errores[error]}</p>}
-      <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={interpretar} disabled={ocupada || !texto.trim()}>
+      <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={interpretar} disabled={ocupada || dictando || !texto.trim() || texto.length > LARGO_MAXIMO_LABORATORIO}>
         {ocupada ? t.interpretando : t.interpretar}
       </Boton>
       <span className={s.soloLector} role="status">{ocupada ? t.interpretando : ""}</span>
@@ -106,7 +188,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const todoRevisado = filas.every((f) => estados[f.id] !== "abierta");
 
   return (
-    <div className={s.pila}>
+    <div className={s.pila} onClickCapture={e=>{if(envio!=="ok"&&e.target instanceof Element&&e.target.closest("button,input,select,textarea")&&!e.target.closest("[data-enviar-evaluacion]"))interaccionesRevision.current++;}}>
       {envio === "ok" && (
         <section className={`${l.tarjeta} ${l.calificacion}`} aria-labelledby="evaluacion-guardada">
           <h2 id="evaluacion-guardada" ref={tituloGuardado} tabIndex={-1} className={l.titulo}>{t.enviada}</h2>
@@ -227,12 +309,12 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
           <label className={l.editor}>{t.aprendizaje.gravePregunta}<select className={l.selector} value={grave} onChange={e=>setGrave(e.target.value as typeof grave)}>{(["indeterminado","no","si"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.gravedad[v]}</option>)}</select></label>
           {veredicto!==null&&veredicto!=="bien"&&<label className={l.editor}>{t.aprendizaje.origenPregunta}<select className={l.selector} value={origen} onChange={e=>setOrigen(e.target.value as typeof origen)}>{(["indeterminado","comprension","presentacion","entrada"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.origenes[v]}</option>)}</select></label>}
           {envio === "error" && <p className={`${l.estado} ${l.error}`} role="alert">{t.errorEnviar}</p>}
-          <Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!veredicto || envio === "enviando"} onClick={enviar}>
+          <div data-enviar-evaluacion><Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!veredicto || envio === "enviando"} onClick={enviar}>
             {envio === "enviando" ? t.enviando : t.enviar}
-          </Boton>
+          </Boton></div>
         </section>
       ) : <p className={l.nota}>{t.evaluacionPronto}</p>)}
-      {envio !== "ok" && <Boton className={s.ancho} onClick={reiniciar}>{t.otra}</Boton>}
+      {envio !== "ok" && <Boton className={s.ancho} disabled={envio === "enviando"} onClick={reiniciar}>{t.otra}</Boton>}
       <Link className={`${s.boton} ${s.texto} ${s.ancho}`} href="/laboratorio">{t.volver}</Link>
     </div>
   );

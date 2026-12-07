@@ -9,12 +9,12 @@ import { almacenFamilias } from "@/lib/familia/cuenta";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { configuracion } from "@/lib/entrada/servidor";
 import { evaluacionLaboratorio, indicadores, resumirEvaluacion } from "@/core/usecases/laboratorio-evaluacion";
-import { evaluacionesRecientes, guardarEvaluacionLaboratorio } from "@/data/laboratorio-evaluaciones-supabase";
+import { evaluacionesRecientes, guardarEvaluacionLaboratorio, registrarLatenciaRecibo } from "@/data/laboratorio-evaluaciones-supabase";
 import { VERSION_LABORATORIO } from "@/data/laboratorio-gemini";
 
 export type Catalogo = { personas: string[]; integrantes: string[]; ambitos: string[]; autor: string };
 export type RespuestaLaboratorio =
-  | { ok: true; filas: NonNullable<ReturnType<typeof filasDeLaboratorio>>; protegidos: number; modelo: string | null; catalogo: Catalogo; version: string; interpretacionMs: number }
+  | { ok: true; filas: NonNullable<ReturnType<typeof filasDeLaboratorio>>; protegidos: number; modelo: string | null; catalogo: Catalogo; version: string; interpretacionMs: number; ensayoId: string }
   | { ok: false; motivo: "sin_clave" | "saturado" | "no_entendido" | "texto" | "sesion" | "fallo" };
 
 export async function interpretarLaboratorioAccion(familiaId: string, texto: unknown): Promise<RespuestaLaboratorio> {
@@ -45,7 +45,7 @@ export async function interpretarLaboratorioAccion(familiaId: string, texto: unk
     });
     const filas = filasDeLaboratorio(resultado, limpio);
     const catalogo: Catalogo = { personas: familia.personas_a_cargo, integrantes: familia.integrantes, ambitos: familia.ambitos, autor: familia.autor };
-    return filas ? { ok: true, filas, protegidos: nombresProtegidos, modelo: cliente?.modeloUsado() ?? null, catalogo, version: VERSION_LABORATORIO, interpretacionMs: Math.round(performance.now()-inicio) } : { ok: false, motivo: "no_entendido" };
+    return filas ? { ok: true, filas, protegidos: nombresProtegidos, modelo: cliente?.modeloUsado() ?? null, catalogo, version: VERSION_LABORATORIO, ensayoId: crypto.randomUUID(), interpretacionMs: Math.round(performance.now()-inicio) } : { ok: false, motivo: "no_entendido" };
   } catch (e) {
     // Solo una categoría técnica: nunca la frase, los nombres ni la respuesta.
     console.warn("laboratorio_interpretar", e instanceof Error ? e.message.slice(0, 60) : "desconocido");
@@ -53,7 +53,7 @@ export async function interpretarLaboratorioAccion(familiaId: string, texto: unk
   }
 }
 
-export type RespuestaGuardar = { ok: true; indicador: ReturnType<typeof indicadores> } | { ok: false };
+export type RespuestaGuardar = { ok: true; indicador: ReturnType<typeof indicadores> | null; guardadoMs: number; reciboVerificado: boolean } | { ok: false };
 
 // L-4: guarda lo que entendió Remo, lo que quedó tras corregir y la calificación. No crea tareas reales.
 export async function guardarEvaluacionAccion(datos: unknown): Promise<RespuestaGuardar> {
@@ -64,12 +64,19 @@ export async function guardarEvaluacionAccion(datos: unknown): Promise<Respuesta
     if (acceso.estado !== "ok" || !acceso.familias.some((f) => f.id === e.familiaId)) return { ok: false };
     const r = resumirEvaluacion(e.propuesta, e.final, e.estados);
     const { url, claveServicio } = configuracion();
-    await guardarEvaluacionLaboratorio({ url, claveServicio }, {
-      familia_id: e.familiaId, cuenta_id: acceso.cuentaId, version_prompt: e.medicion?.version ?? VERSION_LABORATORIO, modelo: e.modelo,
+    const recibo = await guardarEvaluacionLaboratorio({ url, claveServicio }, {
+      id: e.ensayoId, familia_id: e.familiaId, cuenta_id: acceso.cuentaId, version_prompt: e.medicion?.version ?? VERSION_LABORATORIO, modelo: e.modelo,
       texto: e.texto, propuesta: e.propuesta, final: r.final.map((f,i)=>i===0&&e.medicion?{...f,medicion:e.medicion}:f), veredicto: e.veredicto, falto: e.falto.trim() || null,
       tareas: r.tareas, tareas_corregidas: r.tareas_corregidas, campos_corregidos: r.campos_corregidos, descartadas: r.descartadas,
     });
-    return { ok: true, indicador: indicadores(await evaluacionesRecientes({ url, claveServicio }, acceso.cuentaId,e.familiaId)) };
+    // La telemetría posterior al recibo es auxiliar; no convierte un guardado válido en error.
+    if(e.ensayoId&&recibo.reciboVerificado){
+      try { await registrarLatenciaRecibo({url,claveServicio},{id:e.ensayoId,cuenta_id:acceso.cuentaId,familia_id:e.familiaId},recibo.guardadoMs); }
+      catch { /* la evaluación ya está guardada */ }
+    }
+    // Una lectura fallida no invalida un guardado confirmado.
+    try { return { ok: true, ...recibo, indicador: indicadores(await evaluacionesRecientes({ url, claveServicio }, acceso.cuentaId,e.familiaId)) }; }
+    catch { return { ok: true, ...recibo, indicador: null }; }
   } catch (error) {
     console.warn("laboratorio_guardar", error instanceof Error ? error.message.slice(0, 60) : "desconocido");
     return { ok: false };

@@ -466,7 +466,7 @@ export const familia = {
 
 export const laboratorio = {
   aprendizaje: {
-    titulo:"Cómo está aprendiendo remo", ventana:"Tus últimas 30 órdenes evaluadas en esta familia, separadas por versión y modelo.",
+    titulo:"Cómo está aprendiendo remo", ventana:"Por cada versión y modelo usados en tus últimas 30 evaluaciones, se muestran hasta 30 órdenes de ese grupo en esta familia.",
     noDisponible:"No se pudieron leer tus evaluaciones.", sinDatos:"Todavía no hay órdenes evaluadas.",
     version:(v:string,m:string|null)=>"Versión "+v+" · "+(m??"Modelo sin dato"),
     ordenes:"Órdenes evaluadas", fieles:"Entendidas a la primera", revision:"Necesitaron revisión", campos:"Cambios por orden", descartadas:"Acciones descartadas",
@@ -496,6 +496,7 @@ export const laboratorio = {
   pasos: [
     { titulo: "Dicta o escribe con tus palabras", texto: "Inventa una orden parecida a las de todos los días. Puede traer varias cosas a la vez." },
     { titulo: "Revisa lo que entendió remo", texto: "Mira cada tarea: a quién va, quién la hace, el ámbito y la fecha. Descarta lo que no esté bien." },
+    { titulo: "Prepara el micrófono", texto: "Actívalo ahora para dictar después. El navegador puede procesar la voz en línea. Usa frases inventadas." },
     { titulo: "Califica con un toque", texto: "Di si entendió bien y marca si faltó algo. Con eso el equipo mejora a remo y el nivel avanza." },
   ],
   ejemplo: "«El jueves hay que pagar 30 lucas del furgón, que lo haga Odette, y comprar la colación del viernes»",
@@ -508,9 +509,20 @@ export const laboratorio = {
   explicaFamilia: "remo usará los nombres y ámbitos de esa familia. Antes de llegar a la IA, cada nombre se cambia por una clave.",
   simulado: "Lo que confirmes aquí no crea tareas reales. Solo se guarda tu evaluación.",
   sinFamilias: "Para probar necesitas ser parte de una familia.",
+  activarMicrofono: "Activar micrófono",
+  permisoDictado: {
+    inicial: "También puedes continuar y escribir.",
+    solicitando: "Esperando permiso del navegador…",
+    listo: "Micrófono probado. Ya puedes continuar.",
+    error: "El dictado no está disponible. Revisa el permiso del navegador o continúa por escrito.",
+  },
+  gestoDictado: "Mantén presionado para hablar · Suelta para terminar · Desliza hacia arriba para cancelar.",
+  dictando: "Escuchando…",
+  errorDictado: "No se pudo terminar el dictado. Revisa el texto o continúa escribiendo.",
+  ordenLarga: "La orden supera el límite. Acórtala antes de interpretar.",
   capturaPronto: "La captura del laboratorio llega en el próximo paso.",
-  cabeza: "Escribe una orden inventada",
-  ayuda: "Puede traer varias cosas a la vez. remo te mostrará cada una por separado.",
+  cabeza: "¿Qué tienes en mente?",
+  ayuda: "Dicta o escribe algo que necesites hacer o recordar. Para practicar, usa ejemplos inventados.",
   placeholder: "Por ejemplo: el jueves hay que pagar el furgón y comprar la colación del viernes",
   usarEjemplo: "Usar el ejemplo",
   interpretar: "Interpretar",

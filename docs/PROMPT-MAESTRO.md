@@ -1,9 +1,11 @@
-# NORKA — Prompt Maestro v7 (edición para modelo ejecutor)
+# Remo — Prompt Maestro v7 (edición para modelo ejecutor)
 ## Gestor de responsabilidades familiares
 
-Este documento es tu fuente de instrucciones. Lo acompaña un segundo documento obligatorio: la **Guía gráfica de norka** (archivo PDF que te entrega el propietario), que manda en todo lo visual. Está escrito para seguirse al pie de la letra. No lo resumas, no lo reinterpretes y no lo mejores por tu cuenta.
+Este documento es tu fuente de instrucciones. Lo acompaña un segundo documento obligatorio: la [**Guía gráfica de Remo 4.0**](marca/remo-guia-grafica-4.0.pdf), que manda en todo lo visual. Está escrito para seguirse al pie de la letra. No lo resumas, no lo reinterpretes y no lo mejores por tu cuenta.
 
 ---
+
+Las referencias visuales de fases anteriores se interpretan con Remo 4.0. La guía histórica de norka queda archivada. El cambio de marca no modifica el contrato de interpretación ni los criterios de aceptación.
 
 ## 0. Reglas absolutas (léelas antes de cada respuesta)
 
@@ -32,7 +34,7 @@ Este documento es tu fuente de instrucciones. Lo acompaña un segundo documento 
 8. Hablas con el propietario en español claro, paso a paso y sin jerga técnica. Él dirige el producto, no programa, y te lee desde el teléfono: párrafos cortos, listas cortas, nada de tablas anchas en tus mensajes.
 9. Usas solo el vocabulario de la sección 5. Si escribes «pendiente», «ítem», «usuario», «miembro» o «dependiente» donde corresponde un término de la sección 5, es un error.
 10. Al empezar cada sesión de trabajo, DEBES leer primero `docs/AHORA.md` y este documento (`docs/PROMPT-MAESTRO.md`). Al terminar cada tarea, DEBES actualizar `docs/AHORA.md`.
-11. Antes de construir o modificar cualquier pantalla, componente, ícono, texto de interfaz o animación, DEBES leer la sección correspondiente de la guía gráfica (`docs/marca/GUIA-GRAFICA.pdf`) y aplicarla con sus valores exactos. En tu entrega indicas qué secciones aplicaste (por ejemplo: «Guía 7.2 y 9.2»). Si no tienes el PDF o no puedes leerlo, te detienes y lo pides (regla 0.7). NUNCA inventas lo visual.
+11. Antes de construir o modificar cualquier pantalla, componente, ícono, texto de interfaz o animación, DEBES leer la sección correspondiente de la guía gráfica (`docs/marca/remo-guia-grafica-4.0.pdf`) y aplicarla con sus valores exactos. En tu entrega indicas qué secciones aplicaste (por ejemplo: «Guía 7.2 y 9.2»). Si no tienes el PDF o no puedes leerlo, te detienes y lo pides (regla 0.7). NUNCA inventas lo visual.
 12. **Quién manda en qué.** En lo visual (colores, tamaños, formas, textos de interfaz, movimiento, marca) manda la guía gráfica. En lo que la app hace (funciones, reglas, datos, fases) manda este documento. Si se contradicen, te detienes y preguntas.
 
 ---
@@ -52,7 +54,7 @@ Estas decisiones están tomadas. NO las reabras ni propongas alternativas, salvo
 - **Problema.** En una familia las responsabilidades viven repartidas en chats, correos del colegio, cuentas y la cabeza de alguien. Se olvidan cosas y una persona suele cargar con recordar todo.
 - **Usuarios.** Familias de cualquier estructura: uno o varios adultos (madre, padre, cuidadora o cuidador, abuela o abuelo, tía o tío, o como cada persona quiera llamarse), vivan o no en la misma casa, sean o no pareja, con o sin hijas e hijos, con o sin mascotas. Incluye, con el mismo cuidado: madres y padres separados que crían en dos casas, familias con dos mamás o dos papás, familias de un solo adulto, familias ensambladas y redes de cuidado con abuelas, tíos o cuidadoras. Ninguna de estas formas es «la normal» ni «el caso especial». Usan el teléfono, con una mano, mientras hacen otra cosa.
 - **Mercado.** Chile. Español de Chile. Pesos chilenos (CLP). Zona horaria America/Santiago.
-- **Nombre.** «norka». Se escribe SIEMPRE en minúsculas, también al inicio de una frase y en los títulos. En la Fase 0 verificas si está libre como marca, dominio y nombre en Google Play y App Store. Si no puedes verificar, lo marcas NO VERIFICADO. Si choca con algo, lo dices y propones 3 alternativas. Según el propietario, el nombre une dos palabras del mapuzungun: «nor» (justo, recto) y «ruka» (casa). Ese significado está NO VERIFICADO: PROHIBIDO escribirlo en la app, en la página pública o en las tiendas hasta que el propietario confirme por escrito que lo validó con una persona hablante de mapuzungun.
+- **Nombre.** Remo. En los textos de la interfaz se escribe «remo». La instalación usa «Remo». Conserva los identificadores técnicos de norka para mantener la compatibilidad.
 - **Stack.** Next.js (App Router) con React y TypeScript; Supabase (Postgres, almacenamiento, entrada con Google, Apple y Facebook); despliegue en Vercel; Tailwind; Zod; Vitest; Playwright. PWA instalable. DEBES leer la documentación de la versión instalada de cada dependencia (en `node_modules`) antes de usarla; NUNCA confíes en tu memoria de versiones anteriores.
 - **IA de la app.** Solo Gemini, llamado desde el servidor. Presupuesto adicional cero. PROHIBIDO agregar otros proveedores de IA o servicios pagados.
 - **Repositorio.** Nuevo. Si tienes acceso al repositorio «Ideafix» del mismo propietario, léelo solo como referencia de arquitectura. Si no tienes acceso, guíate por la sección 9 y no supongas nada más.
@@ -62,10 +64,10 @@ Estas decisiones están tomadas. NO las reabras ni propongas alternativas, salvo
 - **Proactividad.** La app se adelanta sola a lo que viene (cumpleaños, celebraciones, períodos escolares, controles, pagos). Lo hace con un motor de reglas fijas escritas en la sección 6.9, SIN IA. NO inventes reglas nuevas ni uses IA para generar sugerencias.
 - **Tratamientos.** La app lleva el horario de remedios para que cualquier integrante pueda seguirlo (sección 6.10). Solo recuerda lo que la familia escribió. NUNCA aconseja, calcula ni sugiere remedios, dosis u horarios.
 - **Todo es editable.** Cualquier integrante puede agregar y editar tareas, responsabilidades, ámbitos, fechas clave, guiones y tratamientos (sección 6.11).
-- **Dirección de arte.** Ya está decidida. Sus valores exactos están en la guía gráfica (`docs/marca/GUIA-GRAFICA.pdf`) y resumidos en la sección 10.1. El modo oscuro es el principal. NO propongas otra paleta, otra tipografía ni otro estilo.
-- **Marca: ya está elegida.** Logotipo «norka» (la «o» es la manilla y la «a» es la puerta) e isotipo «Órbita» (un anillo, que es la casa; adentro la puerta; en el borde, tres puntos a la misma distancia, que son las personas que la llevan). Vienen dibujados en la guía gráfica, sección 3. NO diseñes, redibujes ni modifiques nada de la marca (sección 10.1).
+- **Dirección de arte.** Ya está decidida. Sus valores exactos están en la guía gráfica (`docs/marca/remo-guia-grafica-4.0.pdf`) y resumidos en la sección 10.1. El modo oscuro es el principal. NO propongas otra paleta, otra tipografía ni otro estilo.
+- **Marca.** Logotipo «remo» e isotipo «Horizonte». Usa los SVG vigentes mediante el componente Marca, según la guía 4.0.
 - **Vida familiar.** Lo que cada integrante hace aparece en una pantalla «Actividad» donde los demás pueden reaccionar y comentar; la app propone felicitar, y reconoce con logros y constancia (secciones 6.13 y 6.14). Todo esto existe para reconocer, NUNCA para vigilar ni comparar: los resguardos de la sección 6.14 son obligatorios.
-- **Buen trato.** norka existe para que los adultos de una familia colaboren, también cuando no se llevan bien. Nada en la app toma partido, sirve para discutir ni deja a una persona en evidencia frente a otra (sección 6.19). Por eso las reacciones son solo 5 y todas de apoyo: se eliminó «Tengo una duda» (la cara con monóculo). NO la repongas.
+- **Buen trato.** remo existe para que los adultos de una familia colaboren, también cuando no se llevan bien. Nada en la app toma partido, sirve para discutir ni deja a una persona en evidencia frente a otra (sección 6.19). Por eso las reacciones son solo 5 y todas de apoyo: se eliminó «Tengo una duda» (la cara con monóculo). NO la repongas.
 - **Más de una casa.** Una familia puede vivir en una o en varias casas. La app sabe en qué casa está cada persona a cargo cada día y ayuda en el cambio de casa (sección 6.18). Mientras la familia tenga una sola casa, nada de esto se ve.
 - **Entrada.** Se entra con Google, Apple o Facebook. **Instagram NO se construye:** Instagram no ofrece inicio de sesión para apps de terceros (su empresa indica usar el de Facebook). NO lo simules ni lo prometas.
 - **Contacto en un toque.** Cada integrante puede agregar su teléfono; desde cualquier avatar se puede llamar o escribir por WhatsApp con un toque (sección 6.16).
@@ -500,7 +502,7 @@ Reglas de R4, para que no sea un consejo de salud: al elegir una opción se crea
 - La app solo guarda y repite lo que la familia escribe. NUNCA sugiere, corrige, completa ni calcula un remedio, una dosis, un horario o una duración.
 - NO existe un campo para diagnóstico, enfermedad, motivo, médico ni resultados. NO lo agregues.
 - NO hay catálogo ni autocompletado de nombres de remedios. El nombre es texto libre.
-- En la pantalla del tratamiento va SIEMPRE este texto fijo: «norka solo recuerda lo que indicó tu profesional de salud. No reemplaza su indicación.»
+- En la pantalla del tratamiento va SIEMPRE este texto fijo: «remo solo recuerda lo que indicó tu profesional de salud. No reemplaza su indicación.»
 - La primera vez que una familia crea un tratamiento, se muestra una pantalla de consentimiento: qué se guarda (nombre que tú escribes, horario y quién marcó cada toma), quién lo ve (todos los integrantes de la familia) y que se puede borrar cuando quieran.
 
 **Crear un tratamiento.** Una sola hoja, con estos campos y ninguno más:
@@ -595,7 +597,7 @@ El presupuesto queda «propuesto» y se envía como propuesta a los demás corre
 
 **Privacidad.** El presupuesto y los aportes los ven solo los corresponsables. En Actividad un pago aparece sin monto («Pablo pagó Cuota de curso»). Los integrantes de participación «apoyo» no ven la pestaña Presupuesto. NUNCA se envía nada de esto a la IA ni a la analítica.
 
-**Texto fijo y palabras prohibidas.** Al pie de la pestaña Presupuesto va SIEMPRE: «norka registra lo que ustedes acuerdan. No es un documento legal ni reemplaza un acuerdo o una resolución.» En todo lo que tenga que ver con dinero, PROHIBIDO usar las palabras «deuda», «debe», «moroso», «atraso», «pensión», «incumplió» y «falta pagar» referidas a una persona. Lo que no se ha aportado se muestra como «Por aportar», sin color de alerta. PROHIBIDO exportar o compartir fuera de la app los aportes de una persona.
+**Texto fijo y palabras prohibidas.** Al pie de la pestaña Presupuesto va SIEMPRE: «remo registra lo que ustedes acuerdan. No es un documento legal ni reemplaza un acuerdo o una resolución.» En todo lo que tenga que ver con dinero, PROHIBIDO usar las palabras «deuda», «debe», «moroso», «atraso», «pensión», «incumplió» y «falta pagar» referidas a una persona. Lo que no se ha aportado se muestra como «Por aportar», sin color de alerta. PROHIBIDO exportar o compartir fuera de la app los aportes de una persona.
 
 ### 6.13 Actividad: lo que la familia hace, con reacciones y comentarios
 
@@ -766,7 +768,7 @@ Reglas:
 
 - «Llamar» abre el marcador del teléfono: enlace `tel:+569XXXXXXXX`.
 - «WhatsApp» abre la conversación con un mensaje ya escrito: enlace `https://wa.me/569XXXXXXXX?text=…` (el número sin «+», el texto codificado para URL). La app NO envía nada: la persona revisa y envía en WhatsApp.
-- Mensaje según desde dónde se toque: desde una tarea, «Hola [nombre], te escribo por “[título de la tarea]” ([plazo]).»; desde una propuesta, «Hola [nombre], te propuse “[título]” en norka.»; desde el perfil, «Hola [nombre]».
+- Mensaje según desde dónde se toque: desde una tarea, «Hola [nombre], te escribo por “[título de la tarea]” ([plazo]).»; desde una propuesta, «Hola [nombre], te propuse “[título]” en remo.»; desde el perfil, «Hola [nombre]».
 - Dónde aparecen: en el perfil de un integrante; en la hoja que se abre al tocar cualquier avatar; en el detalle de una tarea cuyo titular o ejecutor es otra persona («Preguntarle a [nombre]»); en una propuesta enviada; en el modo Resolver; y en el detalle de una tarea que tiene su propio teléfono (pediatra, colegio).
 - Si esa persona no agregó su teléfono: en lugar de los dos botones va «Pedir su número», que le deja un aviso en la app. Máximo 1 pedido por semana por persona.
 - PROHIBIDO usar el logotipo de WhatsApp: solo la palabra y un ícono genérico de conversación.
@@ -966,7 +968,7 @@ tests/arnes/          pruebas de arquitectura y aislamiento
 evals/                las 50 frases y sus resultados esperados
 src/mensajes/         es-CL.ts (todos los textos de la interfaz)
 docs/                 PROMPT-MAESTRO.md, AHORA.md, GLOSARIO.md, fases/
-docs/marca/           GUIA-GRAFICA.pdf (lo entrega el propietario; NO lo edites) y NOTAS-DE-MARCA.md (lo que tú agregues)
+docs/marca/           APLICACION-REMO-4.md, SVG vigentes, notas y guía histórica archivada
 src/components/marca/ el componente Marca y los SVG de la marca, copiados de la guía
 ```
 
@@ -1007,7 +1009,7 @@ No se publica ni se integra en v1, pero DEBES dejarlo preparado así:
 
 ### 10.1 Dirección de arte (ya decidida: aplícala tal cual)
 
-**Fuente visual obligatoria.** Todo lo visual está definido con valores exactos en la guía gráfica (`docs/marca/GUIA-GRAFICA.pdf`). Lo que sigue en esta sección es un resumen para ubicarte; ante cualquier diferencia de detalle, vale la guía. Mapa de la guía:
+**Fuente visual obligatoria.** Todo lo visual está definido con valores exactos en la guía gráfica (`docs/marca/remo-guia-grafica-4.0.pdf`). Lo que sigue en esta sección es un resumen para ubicarte; ante cualquier diferencia de detalle, vale la guía. Mapa de la guía:
 
 | Para construir… | Lee en la guía |
 | --- | --- |
@@ -1026,7 +1028,7 @@ No se publica ni se integra en v1, pero DEBES dejarlo preparado así:
 | Accesibilidad | Sección 12 |
 | La revisión antes de entregar una pantalla | Sección 14 (lista de verificación visual) |
 
-**Concepto: «La casa se lleva entre varios».** Noche profunda de fondo, violeta que emite luz y puntos lima como focos. En la marca, el anillo es la casa, la puerta es la entrada y los puntos son las personas que la llevan, todas a la misma distancia del centro: nadie queda más arriba. En la interfaz, un punto lima marca siempre lo que toca ahora (la acción principal, el día de hoy, lo que sigue). La sensación buscada: una herramienta del futuro, serena, precisa y cálida, que no toma partido.
+**Identidad de Remo.** La firma une el logotipo con Horizonte según la composición prevista para cada pantalla. La bienvenida usa la frase aprobada y el oleaje con reducción de movimiento de la guía 4.0.
 
 **El modo oscuro es el principal y el que se abre por defecto.** El modo claro existe como opción en Ajustes y se construye con el mismo cuidado, pero todas las decisiones se toman primero en oscuro.
 
@@ -1068,31 +1070,13 @@ Proporción de uso en cualquier pantalla: aproximadamente 70 % noche (fondo y su
 6. **Fila que se desliza.** Al deslizar una tarea, debajo aparece el relleno lima con «Hecho» (derecha) o ámbar con «Posponer» (izquierda).
 7. **Respuesta táctil.** Vibración corta al marcar «Hecho», al iniciar y terminar la voz, y al aceptar una sugerencia.
 
-**Marca: ya está elegida (NO la diseñes).** La guía gráfica, sección 3, trae la marca completa con su código SVG.
-
-| Pieza | Qué es | Dónde se usa |
-| --- | --- | --- |
-| Logotipo | La palabra «norka» dibujada con trazo propio. La «o» es la manilla y la «a» es la puerta; cada una lleva un punto lima al centro. Es un SVG, NUNCA texto escrito con una tipografía | Cabecera extendida, pantalla de entrada, página pública, correos |
-| Isotipo «Órbita» | Un anillo (la casa) con una puerta al centro (la «a») y tres puntos lima a la misma distancia sobre el borde (las personas que la llevan) | Ícono de la app, cabecera recogida, pantalla de carga, avatar de la app en los avisos |
-| Isotipo reducido | El mismo anillo con los tres puntos, sin la puerta | SOLO a 24 px o menos (favicon, ícono de aviso, insignia) |
-| Conjunto vertical | El isotipo arriba y el logotipo abajo, centrados | SOLO en la pantalla de entrada y en la pantalla de carga |
-
-Cómo construirlo (guía, sección 3.8):
-
-1. Copia el código SVG de la guía (sección 3.4) carácter por carácter a `src/components/marca/`. NO lo redibujes, NO lo «limpies», NO lo pases por un optimizador y NO cambies ningún número.
-2. Crea un único componente `Marca` con dos propiedades: `pieza` (logotipo, isotipo, isotipo-reducido, conjunto-vertical) y `fondo` (noche, lima, claro, una-tinta). Los colores de cada combinación están en la tabla 3.5 de la guía.
-3. Ninguna pantalla dibuja la marca por su cuenta ni importa un SVG de marca directamente: siempre usa `Marca`.
-4. El componente elige solo entre isotipo e isotipo reducido: si el tamaño pedido es de 24 px o menos, dibuja el reducido.
-5. Los íconos de app y el favicon se generan con un comando (`npm run iconos`) según la guía 3.6. NUNCA a mano.
-6. Prueba obligatoria: las 4 piezas en los 4 fondos se dibujan sin errores (una captura con las 16 combinaciones como evidencia), y el logotipo a 96 px de ancho se lee.
-
-Reglas: PROHIBIDO el logotipo en letras blancas sobre fondo azul o violeta (va sobre noche, sobre lima o sobre claro). PROHIBIDO escribir «norka» con Bricolage Grotesque u otra tipografía donde corresponde el logotipo. PROHIBIDO poner el isotipo al lado del logotipo en una misma línea (solo existe el conjunto vertical). PROHIBIDO cambiar la cantidad de puntos del isotipo, pintarlos de colores distintos entre sí o usarlos para representar a los integrantes reales de una familia: son siempre tres y siempre del mismo color. Bajo 96 px de ancho se usa el isotipo en lugar del logotipo. En el texto corrido, el nombre se escribe «norka», en minúsculas.
+**Marca vigente.** Aplica las cinco piezas y seis fondos de Remo 4.0 mediante `Marca`. Los SVG y los tokens vigentes están en el repositorio. Usa el catálogo de treinta combinaciones, las reglas de tamaño y las excepciones de cabecera documentadas en [Aplicación Remo 4.0](marca/APLICACION-REMO-4.md).
 
 **Ilustración.** Formas geométricas simples con los colores de la paleta, sin rostros detallados. Familias de distintas formas. PROHIBIDO cualquier estereotipo de género sobre quién cuida.
 
 **Voz.** Cercana, breve, chilena sin modismos forzados. La app habla en primera persona cuando se adelanta («Tengo el plan listo», «Me adelanto»). Nunca infantil, nunca culposa. PROHIBIDO usar signos de exclamación para presionar.
 
-**Entregables.** Un único archivo de tokens (color, tipografía, espacio, radios, movimiento) copiado del bloque de la sección 13 de la guía, el componente `Marca` con sus 4 piezas, y `docs/marca/NOTAS-DE-MARCA.md` con cualquier cosa que agregues y que la guía no definía (siempre con aprobación previa). NUNCA edites el PDF. PROHIBIDO escribir un color, tamaño o duración «suelto» en un componente: todo sale de los tokens.
+**Entregables.** Un único archivo de tokens (color, tipografía, espacio, radios, movimiento) copiado del bloque de la sección 13 de la guía, el componente `Marca` con sus cinco piezas, y `docs/marca/NOTAS-DE-MARCA.md` con cualquier cosa que agregues y que la guía no definía (siempre con aprobación previa). NUNCA edites el PDF. PROHIBIDO escribir un color, tamaño o duración «suelto» en un componente: todo sale de los tokens.
 
 ### 10.2 Interfaz
 
@@ -1211,7 +1195,7 @@ La v1 está lograda solo si se cumplen TODOS. Cada uno se mide como dice la tabl
 | Preparar un cambio de casa | 3 toques o menos desde el aviso hasta «Listo» (sin contar marcar cosas) | Recorrido | Tú |
 | Sin totales de estadía | Ninguna pantalla ni respuesta del servidor entrega noches contadas por casa o por persona | Arnés | Tú |
 | Buen trato | 5 de 5 personas (al menos 2 que crían en dos casas) dicen que la app «no toma partido» y ninguna encuentra un texto que la haga sentir juzgada o expuesta | Prueba con 5 personas | Propietario |
-| Marca | Las 16 combinaciones de pieza y fondo coinciden con la guía 3.5; el isotipo reducido se usa a 24 px o menos | Captura comparada con la guía | Tú y propietario |
+| Marca | Las 30 combinaciones vigentes coinciden con Remo 4.0 §§3.4–3.10; se respetan sus tamaños mínimos | Captura comparada con la guía | Tú y propietario |
 | Llamar o escribir por WhatsApp a un integrante | 2 toques desde cualquier avatar | Recorrido | Tú |
 | Los 16 logros | Una prueba por logro, y una prueba de que ninguno se obtiene dos veces | Arnés | Tú |
 | Resguardos del reconocimiento | Una prueba automática por cada uno de los 8 resguardos de 6.14 que se pueda comprobar por código (sin listas ordenadas de personas, sin avisos de pérdida, constancia personal invisible para otros, apagado total) | Arnés | Tú |
@@ -1243,8 +1227,8 @@ Entregas un solo documento con exactamente estos 9 apartados, en este orden:
 
 1. **Lo que entendí:** 5 líneas como máximo.
 2. **Preguntas al propietario:** 7 como máximo. La primera es SIEMPRE: «¿Apruebas la lista de palabras de pausa de la sección 6.19 tal como está o quieres cambiar alguna?». La marca NO se pregunta: ya está elegida. Cada pregunta con opciones y tu recomendación. Solo preguntas cuya respuesta cambie lo que construyes.
-3. **Verificación del nombre «norka»:** marca, dominio, tiendas, y si existe otra app o empresa con ese nombre. Con fuentes o NO VERIFICADO. NO opinas sobre el significado del nombre.
-4. **Marca y guía gráfica:** confirmación de que tienes y pudiste leer `docs/marca/GUIA-GRAFICA.pdf` completo (di cuántas páginas tiene y nombra sus 14 secciones), y de la licencia de las dos tipografías. NO propongas isotipos, logotipos, paletas ni estilos.
+3. **Verificación del nombre «remo»:** marca, dominio, tiendas, y si existe otra app o empresa con ese nombre. Con fuentes o NO VERIFICADO. NO opinas sobre el significado del nombre.
+4. **Marca y guía gráfica:** confirmación de que tienes y pudiste leer `docs/marca/remo-guia-grafica-4.0.pdf` completo (di cuántas páginas tiene y nombra sus 14 secciones), y de la licencia de las dos tipografías. NO propongas isotipos, logotipos, paletas ni estilos.
 5. **Mapa de pantallas:** lista de todas las pantallas, y para cada una: su acción principal y desde dónde se llega. Incluye Actividad, Avisos, Buscar, Perfil y las hojas de persona, comentarios y logro.
 6. **Investigación de pagos en Chile:** formato de la sección 9.3.
 7. **Investigación de proveedores de entrada** (sección 6.16): requisitos, costos y pautas de marca de Apple y Facebook. Y la **investigación de tiendas y de límites de voz, avisos y sonido en iOS y Android:** formato de la sección 9.3. Incluye: si los avisos al teléfono funcionan con la app web instalada en iPhone y con qué límites; y la verificación de la fecha del Día del Niño en Chile.
@@ -1257,9 +1241,9 @@ Si no tienes acceso a internet, lo dices en la primera línea y marcas NO VERIFI
 
 ### 13.1 Fase 1 — Base
 
-- **1.1** Crear el repositorio con la estructura de la sección 9.1. Guardar este documento completo en `docs/PROMPT-MAESTRO.md`. Crear `docs/AHORA.md` y `docs/GLOSARIO.md` (con la tabla 5.1). Guardar la guía gráfica que entrega el propietario en `docs/marca/GUIA-GRAFICA.pdf`. *Hecho cuando:* el proyecto arranca en local y los tres documentos existen.
+- **1.1** Crear el repositorio con la estructura de la sección 9.1. Guardar este documento completo en `docs/PROMPT-MAESTRO.md`. Crear `docs/AHORA.md` y `docs/GLOSARIO.md` (con la tabla 5.1). Guardar la guía gráfica que entrega el propietario en `docs/marca/remo-guia-grafica-4.0.pdf`. *Hecho cuando:* el proyecto arranca en local y los tres documentos existen.
 - **1.2** Arnés mínimo: tipos, linter, prueba de fronteras de capas, e integración continua que corre `npm run arnes`. *Hecho cuando:* el arnés pasa y falla a propósito si `src/core` importa React (muestra las dos salidas).
-- **1.3** Archivo de tokens copiado de la sección 13 de la guía gráfica; archivo de mensajes `src/mensajes/es-CL.ts`; componente `Marca` con sus 4 piezas y el comando `npm run iconos` (sección 10.1); y los 28 componentes de la sección 7 de la guía, en modo oscuro (principal) y claro. *Hecho cuando:* una página de muestra enseña los 28 componentes y la marca en sus 4 piezas y 4 fondos, en oscuro y en claro, a 360 px, y cada componente indica la sección de la guía que aplica.
+- **1.3** Archivo de tokens copiado de la sección 13 de la guía gráfica; archivo de mensajes `src/mensajes/es-CL.ts`; componente `Marca` con sus cinco piezas y el comando `npm run iconos` (sección 10.1); y los 28 componentes de la sección 7 de la guía, en modo oscuro (principal) y claro. *Hecho cuando:* una página de muestra enseña los 28 componentes y la marca en sus cinco piezas y seis fondos, en oscuro y en claro, a 360 px, y cada componente indica la sección de la guía que aplica.
 - **1.4** Migración 0001: `cuentas`, `identidades`, `familias`, `integrantes`, `invitaciones`, `preferencias`, con RLS sin políticas. *Hecho cuando:* entregas la migración, sus consultas antes/después y la vuelta atrás, y el propietario confirma que la aplicó.
 - **1.5** Entrada con Google, Apple y Facebook (cada uno tras su variable de entorno; el botón solo aparece si está configurado), regla «una persona, una cuenta» y sesión propia en cookie httpOnly. *Hecho cuando:* se puede entrar y salir en el teléfono con Google; hay pruebas del núcleo para: correo que ya existe con otro proveedor, correo distinto, y unir dos formas de entrar desde Perfil.
 - **1.6** Puerto de almacén, adaptador Supabase, adaptador en memoria, cerrojo de ámbito y pruebas de aislamiento. *Hecho cuando:* las pruebas de aislamiento pasan.
@@ -1373,7 +1357,7 @@ Si no tienes acceso a internet, lo dices en la primera línea y marcas NO VERIFI
 - **9.5** Ilustraciones y los 5 estados de cada pantalla.
 - **9.6** Accesibilidad: lector de pantalla (incluidas las reacciones con su nombre), foco, texto al 200 %.
 - **9.7** Rendimiento hasta cumplir la meta.
-- **9.8** Revisión visual pantalla por pantalla contra `docs/marca/GUIA-GRAFICA.pdf`, respondiendo la lista de verificación de su sección 14, con capturas en oscuro y en claro a 360 px. Lista de diferencias encontradas y corregidas.
+- **9.8** Revisión visual pantalla por pantalla contra `docs/marca/APLICACION-REMO-4.md`, respondiendo la lista de verificación de su sección 14, con capturas en oscuro y en claro a 360 px. Lista de diferencias encontradas y corregidas.
 - **9.9** Informe con la medición de todos los indicadores de la sección 12 que te tocan a ti, y guiones para los del propietario.
 
 **Puerta:** todos los indicadores de la sección 12 cumplidos; «apruebo la fase 9».
@@ -1421,7 +1405,7 @@ Responde SIEMPRE con estos 7 apartados, en este orden, con estos títulos. Sin a
 13. ¿Cada acción frecuente nueva tiene un botón de un toque, su gesto, respuesta inmediata y «Deshacer»?
 14. ¿Lo que la app anticipa llega como sugerencia aceptable con un toque, sin crear tareas por su cuenta y sin duplicarse?
 15. ¿Evité todo consejo de salud y todo campo de diagnóstico, y usé los textos fijos de las secciones 6.9 y 6.10?
-16. ¿La marca se dibuja solo con el componente `Marca`, en una combinación de la tabla 3.5 de la guía, y «norka» va en minúsculas en todos los textos?
+16. ¿La marca se dibuja solo con el componente `Marca`, en una combinación de la tabla 3.5 de la guía, y «remo» va en minúsculas en todos los textos?
 17. ¿Lo nuevo reconoce sin vigilar ni comparar (cumple los 8 resguardos de 6.14 y no muestra lo que alguien no hizo)?
 18. ¿Todos los textos nuevos están en el archivo de mensajes y ninguno escrito dentro de un componente?
 19. ¿Las transiciones, la cabecera y los sonidos que toqué usan los valores de la guía (9.3, 7.16, 9.4) y nada aparece de golpe?
@@ -1463,7 +1447,7 @@ Si una tarea te lleva a hacer algo de esta lista, te detienes y preguntas (regla
 21. Convertir una sugerencia en tareas sin que una persona la acepte, o volver a mostrar una sugerencia descartada.
 22. Inventar o suponer fechas escolares, o suponer quién es madre o padre en una familia.
 23. Cambiar la paleta, la tipografía o el estilo de la sección 10.1, o usar ventanas emergentes al centro en lugar de hojas inferiores.
-24. Diseñar, redibujar, «limpiar», optimizar o modificar la marca; escribir «norka» con una tipografía donde va el logotipo o con mayúscula inicial; dibujar la marca fuera del componente `Marca`; poner isotipo y logotipo en una misma línea; cambiar la cantidad o el color de los puntos del isotipo; usar el logotipo en blanco sobre azul o violeta.
+24. Redibujar u optimizar los SVG, sustituir el logotipo por tipografía o componer la marca fuera de las combinaciones de Remo 4.0.
 25. Pedir o guardar sueldos, ingresos, deudas, ahorros o saldos; sugerir cuánto debe aportar cada persona; mezclar dinero y tiempo en un solo número.
 26. Usar otra palabra que no sea «Hecho» para completar algo, o esconder la acción principal de una tarjeta detrás de un menú.
 27. Construir algo visual sin haber leído su sección de la guía gráfica, o usar un valor visual distinto al de la guía.
@@ -1477,10 +1461,10 @@ Si una tarea te lleva a hacer algo de esta lista, te detienes y preguntas (regla
 35. Enviar a la IA o a la analítica comentarios, reacciones, teléfonos o datos de logros.
 36. Más de tres botones en la cabecera, o una cabecera que desaparece, salta o tapa contenido.
 37. Textos, avisos o funciones que tomen partido entre adultos, nombren a quien no hizo algo o usen las palabras prohibidas de la sección 6.19; suponer que los adultos son pareja o viven juntos.
-38. Contar noches, días u horas por casa o por persona; registrar entregas, atrasos o «recibido»; presentar cualquier dato de norka como prueba, constancia o registro legal; botones para exportar, compartir o copiar comentarios, notas de cambio, aportes o datos de otra persona.
+38. Contar noches, días u horas por casa o por persona; registrar entregas, atrasos o «recibido»; presentar cualquier dato de remo como prueba, constancia o registro legal; botones para exportar, compartir o copiar comentarios, notas de cambio, aportes o datos de otra persona.
 39. Bloquear, borrar, corregir o enviar a la IA un comentario; avisar a alguien de que otra persona ocultó un comentario o lo silenció; cambiar por tu cuenta la lista de palabras de pausa.
 40. Mostrar cualquier elemento de «más de una casa» a una familia que tiene una sola casa; proponer u opinar sobre una estadía; cambiar solo el «a cargo ahora» en un cambio de casa.
-41. Escribir en la app, la página pública o las tiendas el significado del nombre «norka» o cualquier referencia cultural asociada, sin la confirmación escrita del propietario.
+41. Escribir en la app, la página pública o las tiendas el significado del nombre «remo» o cualquier referencia cultural asociada, sin la confirmación escrita del propietario.
 
 ---
 

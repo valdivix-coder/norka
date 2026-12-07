@@ -1,0 +1,27 @@
+// Copiar a evals/sondas.test.ts en un checkout temporal de bdccc7c.
+import { expect, it } from "vitest";
+import { pagoLiteral } from "../src/core/usecases/validar-interpretacion-v7-6";
+import { resolverExpresionTemporal } from "../src/core/usecases/calendario-captura";
+import { capa } from "./comparacion-v7-2";
+import type { ElementoInterpretado } from "../src/core/contracts/interpretacion";
+
+it("el normalizador confunde una afirmación acentuada con una condición", () => {
+  expect(pagoLiteral("Pagar el pasaje", "Pagar el pasaje")).toBe(true);
+  expect(pagoLiteral("Sí, pagar el pasaje", "Pagar el pasaje")).toBe(false);
+});
+it("la regla toma evidencia de una transferencia para un título de pago", () => {
+  expect(pagoLiteral("Transferir garantía", "Pagar garantía")).toBe(true);
+});
+it("la negación de otra acción inhibe el ajuste financiero", () => {
+  expect(pagoLiteral("Pagar el pasaje y no reservar asiento", "Pagar el pasaje")).toBe(false);
+});
+it("este sábado en sábado comparte el resultado con próximo sábado", () => {
+  expect(resolverExpresionTemporal("2026-12-05", "este sábado")).toBe("2026-12-12");
+  expect(resolverExpresionTemporal("2026-12-05", "próximo sábado")).toBe("2026-12-12");
+});
+it("sustituir el objeto conserva la métrica estricta", () => {
+  const e:ElementoInterpretado = {tipo:"tarea", titulo:"Devolver la llave", persona_a_cargo:null, ambito:null, plazo_fecha:null, plazo_hora:null, dirigida_a:null, recurrencia:null, confianza:"alta"};
+  const m = capa({elementos:[{...e,titulo:"Recoger el abrigo"}]}, {elementos:[e]});
+  expect(m.estricta).toBe(true);
+  expect(m.audit).toMatchObject({omitidas:0,extras:0});
+});

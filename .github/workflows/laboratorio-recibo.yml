@@ -1,0 +1,54 @@
+name: Laboratorio persistencia aislada
+on:
+  pull_request:
+    branches: [fase-2]
+    paths:
+      - 'src/data/laboratorio-evaluaciones-supabase.ts'
+      - 'tests/integracion/laboratorio-recibo.mjs'
+      - '.github/workflows/laboratorio-recibo.yml'
+permissions:
+  contents: read
+jobs:
+  recibo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+      - name: PostgreSQL y PostgREST locales, sin secretos
+        run: |
+          set -euo pipefail
+          docker network create qa-recibo
+          docker run -d --name qa-db --network qa-recibo -e POSTGRES_PASSWORD=qa-local postgres:17.6
+          for i in $(seq 1 30); do
+            if docker exec qa-db pg_isready -U postgres; then break; fi
+            sleep 1
+          done
+          docker exec -i qa-db psql -v ON_ERROR_STOP=1 -U postgres <<'SQL'
+          create role qa_api nologin;
+          create table public.laboratorio_evaluaciones (
+            id uuid primary key, cuenta_id text not null, familia_id text not null,
+            version_prompt text not null, modelo text, texto text not null,
+            propuesta jsonb not null, final jsonb not null, veredicto text not null,
+            falto text, tareas integer, tareas_corregidas integer, campos_corregidos integer,
+            descartadas integer, creada_en timestamptz default now()
+          );
+          alter table public.laboratorio_evaluaciones enable row level security;
+          grant usage on schema public to qa_api;
+          grant select,insert,update on public.laboratorio_evaluaciones to qa_api;
+          create policy qa_solo_fixture on public.laboratorio_evaluaciones to qa_api using (true) with check (true);
+          SQL
+          docker run -d --name qa-api --network qa-recibo -p 127.0.0.1:3009:3000 -e PGRST_DB_URI=postgres://postgres:qa-local@qa-db:5432/postgres -e PGRST_DB_ANON_ROLE=qa_api -e PGRST_DB_SCHEMAS=public postgrest/postgrest:v12.2.3
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3009/laboratorio_evaluaciones >/dev/null; then break; fi
+            sleep 1
+          done
+          curl -fsS http://127.0.0.1:3009/laboratorio_evaluaciones >/dev/null
+          node tests/integracion/laboratorio-recibo.mjs
+      - name: Limpiar contenedores
+        if: always()
+        run: |
+          docker rm -f qa-api qa-db || true
+          docker network rm qa-recibo || true

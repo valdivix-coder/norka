@@ -4,6 +4,7 @@ const trazos = {
   familia:
     "M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M2 20v-2a6 6 0 0 1 12 0v2 M16 5a3 3 0 0 1 0 6 M17 14q5 0 5 6",
   capturar: "M12 4v16 M4 12h16",
+  microfono: "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11v1a7 7 0 0 0 14 0v-1 M12 19v3 M8 22h8",
   equilibrio: "M3 7h18 M12 3v18 M5 8l-3 7h6z M19 8l-3 7h6z",
   actividad: "M2 12h5l3-8 4 16 3-8h5",
   colegio: "M2 9l10-5 10 5-10 5z M6 12v4q6 5 12 0v-4",

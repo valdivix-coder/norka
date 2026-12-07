@@ -35,7 +35,7 @@ for _ in $(seq 1 30); do
   if curl --max-time 8 -fsS "$NORKA_URL/" >/dev/null 2>&1; then break; fi
   sleep 1
 done
-if ! curl --max-time 8 -fsS "$NORKA_URL/" >/dev/null || ! "$PYTHON" tests/navegador/cierre-remo.py; then
+if ! curl --max-time 8 -fsS "$NORKA_URL/" >/dev/null || ! "$PYTHON" tests/navegador/cierre-remo.py || ! "$PYTHON" tests/navegador/captura.py; then
   cat "$tmp/next.log" "$tmp/rest.log" >&2
   exit 1
 fi

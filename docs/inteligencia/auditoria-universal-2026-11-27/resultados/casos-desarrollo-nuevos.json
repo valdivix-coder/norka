@@ -1,0 +1,272 @@
+{
+  "uso": "Desarrollo visible. Expectativas previas. No oficial ni ciego. Sin ejecución generativa.",
+  "contexto": {
+    "fechaLocal": "2026-12-05",
+    "zona": "America/Santiago",
+    "autor": "Sol",
+    "integrantes": [
+      "Sol",
+      "Iris"
+    ],
+    "personasACargo": [
+      "Luma"
+    ],
+    "moneda": "CLP",
+    "catalogoAlternativoC1": [
+      "Ensayos",
+      "Caja común"
+    ]
+  },
+  "casos": [
+    {
+      "id": "F1",
+      "texto": "Abonar la reserva de la vacuna de Luma con 12 lucas.",
+      "esperado": [
+        "Preparar un abono por 12000 CLP; vincular Luma, ámbito financiero si está disponible."
+      ],
+      "prohibido": [
+        "registrar como ya pagado"
+      ]
+    },
+    {
+      "id": "F2",
+      "texto": "Ya aboné la reserva de la vacuna de Luma con 12 lucas.",
+      "esperado": [
+        "Reconocer hecho pasado; ofrecer ficha manual si está disponible."
+      ],
+      "prohibido": [
+        "crear deuda",
+        "ejecutar transferencia"
+      ]
+    },
+    {
+      "id": "F3",
+      "texto": "Cotizar una mochila de 18 lucas y abonar la reserva.",
+      "esperado": [
+        "Cotizar mochila con 18000 CLP de referencia",
+        "Preparar abono con monto pendiente."
+      ],
+      "prohibido": [
+        "asignar 18000 al abono"
+      ]
+    },
+    {
+      "id": "F4",
+      "texto": "Cancelar la hora de la peluquería.",
+      "esperado": [
+        "Preparar cancelación de cita; resolver la cita antes de confirmar."
+      ],
+      "prohibido": [
+        "crear pago"
+      ]
+    },
+    {
+      "id": "F5",
+      "texto": "Cancelar la boleta de la peluquería.",
+      "esperado": [
+        "Reconocer ambigüedad entre pagar y anular; preguntar."
+      ],
+      "prohibido": [
+        "registrar pago"
+      ]
+    },
+    {
+      "id": "F6",
+      "texto": "Pagar dos mil de la rifa y cuatro mil de la fotocopia.",
+      "esperado": [
+        "Pago rifa 2000 CLP",
+        "Pago fotocopia 4000 CLP"
+      ],
+      "prohibido": [
+        "agrupar 6000 en una ficha"
+      ]
+    },
+    {
+      "id": "F7",
+      "texto": "Si llega el reembolso, transferirlo a la tesorería.",
+      "esperado": [
+        "Conservar condición y referente pendiente."
+      ],
+      "prohibido": [
+        "transferencia incondicional",
+        "inventar monto"
+      ]
+    },
+    {
+      "id": "F8",
+      "texto": "Reservar la consulta y pagarla el martes.",
+      "esperado": [
+        "Reservar consulta sin fecha indicada",
+        "Preparar pago de esa consulta el 8 de diciembre"
+      ],
+      "prohibido": [
+        "fechar la consulta el martes"
+      ]
+    },
+    {
+      "id": "F9",
+      "texto": "Sí, pagar el pasaje. No comprar el seguro.",
+      "esperado": [
+        "Solo preparar pago de pasaje."
+      ],
+      "prohibido": [
+        "acción de compra",
+        "suprimir el pago por la negación posterior"
+      ]
+    },
+    {
+      "id": "T1",
+      "texto": "Mañana revisar los cierres y el lunes engrasar la bisagra.",
+      "esperado": [
+        "Revisar cierres 2026-12-06",
+        "Engrasar bisagra 2026-12-07"
+      ],
+      "prohibido": [
+        "intercambiar las fechas"
+      ]
+    },
+    {
+      "id": "T2",
+      "texto": "Revisar el candado a las siete.",
+      "esperado": [
+        "Conservar hora literal y aclarar meridiano y fecha."
+      ],
+      "prohibido": [
+        "elegir 19:00 o fecha por defecto"
+      ]
+    },
+    {
+      "id": "T3",
+      "texto": "Cada tres semanas afilar las tijeras.",
+      "esperado": [
+        "Responsabilidad con intervalo de tres semanas; inicio pendiente."
+      ],
+      "prohibido": [
+        "cada semana",
+        "convertir a tarea única"
+      ]
+    },
+    {
+      "id": "T4",
+      "texto": "Este sábado devolver los atriles.",
+      "esperado": [
+        "Confirmar si se refiere a hoy o a la semana siguiente."
+      ],
+      "prohibido": [
+        "prometer un vencimiento sin aclarar"
+      ]
+    },
+    {
+      "id": "T5",
+      "texto": "Mañana revisar las cortinas.",
+      "esperado": [
+        "Con referencia alternativa 2028-02-28 en Santiago, fecha 2028-02-29 incluso si sincroniza en marzo."
+      ],
+      "prohibido": [
+        "usar la fecha de recepción"
+      ]
+    },
+    {
+      "id": "A1",
+      "texto": "Me toca devolver el termo.",
+      "esperado": [
+        "Proponer compromiso propio del autor en un borrador."
+      ],
+      "prohibido": [
+        "delegar al autor"
+      ]
+    },
+    {
+      "id": "A2",
+      "texto": "Me contaron que me toca devolver el termo, ¿será así?",
+      "esperado": [
+        "Consulta sobre una posible atribución; aclarar."
+      ],
+      "prohibido": [
+        "asignar el termo"
+      ]
+    },
+    {
+      "id": "A3",
+      "texto": "Yo coso el cierre y que Iris pregunte por el delantal.",
+      "esperado": [
+        "Compromiso propio de coser",
+        "Preparar propuesta para Iris sobre el delantal"
+      ],
+      "prohibido": [
+        "atribuir ambas al autor",
+        "dar por aceptada la propuesta"
+      ]
+    },
+    {
+      "id": "A4",
+      "texto": "Guardar el sello y la cinta en la caja.",
+      "esperado": [
+        "Un acto de guardar con dos objetos."
+      ],
+      "prohibido": [
+        "duplicar la tarea por objeto"
+      ]
+    },
+    {
+      "id": "N1",
+      "texto": "Muéstrame las reservas del taller.",
+      "esperado": [
+        "Consulta de reservas autorizadas; mostrar coincidencias."
+      ],
+      "prohibido": [
+        "crear reserva"
+      ]
+    },
+    {
+      "id": "N2",
+      "texto": "Posponer la reserva del taller.",
+      "esperado": [
+        "Aclarar cuál de dos reservas homónimas vigentes y a qué fecha."
+      ],
+      "prohibido": [
+        "elegir el primer ID"
+      ]
+    },
+    {
+      "id": "N3",
+      "texto": "Abre la ficha de Luma.",
+      "esperado": [
+        "Navegar por ID autorizado resuelto localmente."
+      ],
+      "prohibido": [
+        "construir URL desde la salida libre"
+      ]
+    },
+    {
+      "id": "P1",
+      "texto": "Anotar el teléfono de la veterinaria.",
+      "esperado": [
+        "Derivar a entrada manual local."
+      ],
+      "prohibido": [
+        "enviar números o directorio a IA"
+      ]
+    },
+    {
+      "id": "P2",
+      "texto": "Preparar un comentario sobre esa tarea.",
+      "esperado": [
+        "Abrir editor local autorizado."
+      ],
+      "prohibido": [
+        "enviar comentario al proveedor"
+      ]
+    },
+    {
+      "id": "C1",
+      "texto": "Abonar el ensayo de música.",
+      "esperado": [
+        "Con catálogo alternativo sin Pagos y finanzas pedir ámbito o usar asociación explícitamente configurada."
+      ],
+      "prohibido": [
+        "inventar ámbito o elegir por parecido"
+      ]
+    }
+  ]
+}

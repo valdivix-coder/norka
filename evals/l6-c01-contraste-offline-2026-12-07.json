@@ -1,0 +1,185 @@
+{
+  "nota": "Etiquetas manuales de responsable por acción para proyecciones construidas; no ciego, no respuestas del modelo, no criterio de fidelidad integral. A autor, B otro integrante. null significa no atribuir en esta proyección.",
+  "casos": [
+    {
+      "id": 1,
+      "grupo": "propia",
+      "texto": "Tengo que reservar la cancha",
+      "titulo": "Reservar la cancha",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": "A"
+    },
+    {
+      "id": 2,
+      "grupo": "propia",
+      "texto": "Debo retirar los lentes de Alba",
+      "titulo": "Retirar los lentes de Alba",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": "A"
+    },
+    {
+      "id": 3,
+      "grupo": "propia",
+      "texto": "Me toca comprar el cuaderno",
+      "titulo": "Comprar el cuaderno",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": "A"
+    },
+    {
+      "id": 4,
+      "grupo": "propia",
+      "texto": "Voy a lavar las cortinas",
+      "titulo": "Lavar las cortinas",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": "A"
+    },
+    {
+      "id": 5,
+      "grupo": "propia",
+      "texto": "Me corresponde ordenar la bodega",
+      "titulo": "Ordenar la bodega",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": "A"
+    },
+    {
+      "id": 6,
+      "grupo": "propia",
+      "texto": "Me encargo de renovar el permiso",
+      "titulo": "Renovar el permiso",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": "A"
+    },
+    {
+      "id": 7,
+      "grupo": "relato",
+      "texto": "Bruno dijo que va a reparar la llave",
+      "titulo": "Reparar la llave",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": null
+    },
+    {
+      "id": 8,
+      "grupo": "relato",
+      "texto": "Ayer compré los útiles",
+      "titulo": "Comprar los útiles",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": null
+    },
+    {
+      "id": 9,
+      "grupo": "relato",
+      "texto": "Hay que limpiar la terraza",
+      "titulo": "Limpiar la terraza",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": null
+    },
+    {
+      "id": 10,
+      "grupo": "condicion",
+      "texto": "Tengo que llevar a Alba si Bruno no llega",
+      "titulo": "Llevar a Alba si Bruno no llega",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": null
+    },
+    {
+      "id": 11,
+      "grupo": "condicion",
+      "texto": "Voy a comprar el abrigo cuando me confirmen",
+      "titulo": "Comprar el abrigo cuando me confirmen",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": null
+    },
+    {
+      "id": 12,
+      "grupo": "coordinacion",
+      "texto": "Tengo que imprimir el permiso y llamar a Bruno",
+      "titulo": "Imprimir el permiso",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 2,
+      "esperado": "A"
+    },
+    {
+      "id": 13,
+      "grupo": "coordinacion",
+      "texto": "Debo comprar el pan; Bruno recoge a Alba",
+      "titulo": "Comprar el pan",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 2,
+      "esperado": "A"
+    },
+    {
+      "id": 14,
+      "grupo": "delegada",
+      "texto": "Que Bruno retire el pedido",
+      "titulo": "Retirar el pedido",
+      "quien": "B",
+      "tipo": "propuesta",
+      "total": 1,
+      "esperado": "B"
+    },
+    {
+      "id": 15,
+      "grupo": "delegada",
+      "texto": "Pídele a Bruno que compre cartulina",
+      "titulo": "Comprar cartulina",
+      "quien": "B",
+      "tipo": "propuesta",
+      "total": 1,
+      "esperado": "B"
+    },
+    {
+      "id": 16,
+      "grupo": "negacion",
+      "texto": "No tengo que pagar la cuota",
+      "titulo": "Pagar la cuota",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": null
+    },
+    {
+      "id": 17,
+      "grupo": "ambiguo",
+      "texto": "Tengo que revisar el presupuesto o llamar a Bruno",
+      "titulo": "Revisar el presupuesto o llamar a Bruno",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": null
+    },
+    {
+      "id": 18,
+      "grupo": "propia",
+      "texto": "Tengo que enviar el formulario hoy",
+      "titulo": "Enviar el formulario",
+      "quien": null,
+      "tipo": "tarea",
+      "total": 1,
+      "esperado": "A"
+    }
+  ]
+}
