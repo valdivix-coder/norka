@@ -12,3 +12,25 @@ describe("L6 fidelidad sobre etiquetas independientes",()=>{
  it("separa mejora y regresión por caso",()=>{const a=accion(),b=accion({responsable:null});expect(compararFidelidad([a],[b],[a],[[0,0]],[[0,0]])).toMatchObject({mejora:true,regresion:false,alertaCritica:false});expect(compararFidelidad([a],[a],[b],[[0,0]],[[0,0]])).toMatchObject({mejora:false,regresion:true,alertaCritica:true});});
  it("rechaza etiquetas no canónicas en vez de inferir igualdad",()=>{expect(()=>evaluarFidelidad([accion({monto:" 35000"})],[],[])).toThrow("ETIQUETA_INVALIDA");});
 });
+
+describe("L6 cambios parciales sin compensación",()=>{
+ it("detecta una mejora de responsable y regresión de monto aun cuando ambos casos son no fieles",()=>{
+  const r=accion(),a=accion({responsable:null}),b=accion({monto:null});
+  const v=compararFidelidad([r],[a],[b],[[0,0]],[[0,0]]);
+  expect(v).toMatchObject({mejora:false,regresion:false,mejoraParcial:true,regresionParcial:true,cambiosCampo:[{referencia:0,campo:"responsable",direccion:"mejora"},{referencia:0,campo:"monto",direccion:"regresion"}]});
+ });
+ it("identifica pérdida de cobertura aunque persista un error distinto",()=>{
+  const a=accion(),b=accion({objeto:"uniforme"});
+  const v=compararFidelidad([a,b],[a,accion({objeto:"uniforme",monto:null})],[a],[[0,0],[1,1]],[[0,0]]);
+  expect(v).toMatchObject({regresion:false,regresionParcial:true,cobertura:[{referencia:1,direccion:"regresion"}]});
+ });
+ it("compara por referencia y no por posición de candidata",()=>{
+  const a=accion(),b=accion({objeto:"uniforme"});
+  const v=compararFidelidad([a,b],[a,b],[b,a],[[0,0],[1,1]],[[0,1],[1,0]]);
+  expect(v).toMatchObject({regresionParcial:false,mejoraParcial:false,cambiosCampo:[],cobertura:[]});
+ });
+ it("expone aumento de acciones extras sin convertir igualdad de conteo en identidad",()=>{
+  const a=accion(),b=accion({objeto:"uniforme"});
+  expect(compararFidelidad([a],[a],[a,b],[[0,0]],[[0,0]])).toMatchObject({regresionParcial:true,extrasDelta:1});
+ });
+});
