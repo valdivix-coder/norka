@@ -114,3 +114,9 @@ it("agrega latencias válidas sin transformar históricos desconocidos en cero",
  const [g]=resumirAprendizaje([fila,{...fila,final:[{medicion:m}]},{...fila,final:[{medicion:{...m,guardadoMs:0}}]},{...fila,final:[{medicion:{...m,guardadoMs:-1}}]},{...fila,final:[{medicion:{...m,version:"otra"}}]}]);
  expect(g).toMatchObject({total:5,guardadosMedidos:2,guardadoMs:170});
 });
+
+it("cuenta intentos registrados y confirmaciones sin imputar datos antiguos",()=>{
+ const m={version:"7.5",intentosEnvio:1,confirmacionesRevision:2};
+ const [g]=resumirAprendizaje([fila,{...fila,final:[{medicion:m}]},{...fila,final:[{medicion:{...m,intentosEnvio:3,confirmacionesRevision:0}}]},{...fila,final:[{medicion:{...m,intentosEnvio:0,confirmacionesRevision:-1}}]}]);
+ expect(g).toMatchObject({total:4,enviosMedidos:2,intentosEnvio:4,enviosPrimerIntento:1,confirmacionesMedidas:2,confirmacionesRevision:2});
+});
