@@ -80,3 +80,37 @@ it("dos envíos concurrentes con el mismo ensayo producen una sola fila en el si
  const recibos=await Promise.all([guardarEvaluacionLaboratorio(c,datos),guardarEvaluacionLaboratorio(c,datos)]);
  expect(ids.size).toBe(1);expect(recibos.every(r=>r.reciboVerificado)).toBe(true);
 });
+
+import {registrarLatenciaRecibo} from "../../src/data/laboratorio-evaluaciones-supabase";
+it("persiste primera latencia sobre el JSON almacenado y no altera la evaluación",async()=>{
+ const identidad={id:"ensayo",cuenta_id:"cuenta",familia_id:"familia"};
+ let final=[{titulo:"texto ficticio",cambios:[],medicion:{version:"7.5",revisionMs:12,guardadoMs:undefined as number|undefined}}];
+ const solicitar:typeof fetch=async(input,init)=>{
+  const q=new URL(String(input)).searchParams;
+  expect(q.get("id")).toBe("eq.ensayo");expect(q.get("cuenta_id")).toBe("eq.cuenta");expect(q.get("familia_id")).toBe("eq.familia");
+  if(init?.method==="PATCH"){
+   expect(q.get("final->0->medicion->>guardadoMs")).toBe("is.null");
+   final=(JSON.parse(String(init.body)) as {final:typeof final}).final;
+   return Response.json([{id:"ensayo"}]);
+  }
+  return Response.json([{final}]);
+ };
+ const config={url:"https://ejemplo.invalid",claveServicio:"prueba",solicitar};
+ expect(await registrarLatenciaRecibo(config,identidad,170)).toBe(true);
+ expect(await registrarLatenciaRecibo(config,identidad,999)).toBe(false);
+ expect(final).toEqual([{titulo:"texto ficticio",cambios:[],medicion:{version:"7.5",revisionMs:12,guardadoMs:170}}]);
+});
+it("no escribe si no hay medición previa o recibo visible",async()=>{
+ let llamadas=0;
+ const solicitar:typeof fetch=async()=>{llamadas++;return Response.json([{final:[{cambios:[]}]}]);};
+ const c={url:"https://ejemplo.invalid",claveServicio:"prueba",solicitar};
+ const id={id:"x",cuenta_id:"c",familia_id:"f"};
+ expect(await registrarLatenciaRecibo(c,id,-1)).toBe(false);
+ expect(await registrarLatenciaRecibo(c,id,100)).toBe(false);
+ expect(llamadas).toBe(1);
+});
+it("agrega latencias válidas sin transformar históricos desconocidos en cero",()=>{
+ const m={version:"7.5",guardadoMs:170};
+ const [g]=resumirAprendizaje([fila,{...fila,final:[{medicion:m}]},{...fila,final:[{medicion:{...m,guardadoMs:0}}]},{...fila,final:[{medicion:{...m,guardadoMs:-1}}]},{...fila,final:[{medicion:{...m,version:"otra"}}]}]);
+ expect(g).toMatchObject({total:5,guardadosMedidos:2,guardadoMs:170});
+});
