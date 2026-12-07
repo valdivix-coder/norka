@@ -106,20 +106,21 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       const r = await interpretarLaboratorioAccion(familiaId, texto);
       if (!r.ok) { setError(r.motivo); return; }
       setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now(),ensayoId:r.ensayoId});setGrave("indeterminado");setOrigen("indeterminado");
-      interaccionesRevision.current=0;intentosEnvio.current=0;confirmacionesRevision.current=0;
+      interaccionesRevision.current=0;intentosEnvio.current=0;confirmacionesRevision.current=0;clicsHastaCerrarRevision.current=undefined;
       setOriginales(r.filas); setFilas(r.filas.map((f) => ({ ...f }))); setCatalogo(r.catalogo);
       setProtegidos(r.protegidos); setModelo(r.modelo); setEditando(null);
       setVeredicto(null); setFalto(""); setEnvio("no");
       setEstados(Object.fromEntries(r.filas.map((f) => [f.id, "abierta" as Estado])));
     });
   };
-  const marcar = (id: string, e: Estado) => { if(e==="confirmada")confirmacionesRevision.current++; setEstados((x) => ({ ...x, [id]: e })); setEditando(null); };
+  const marcar = (id: string, e: Estado) => { if(e==="confirmada")confirmacionesRevision.current++; if(filas.every(f=>f.id===id||estados[f.id]!=="abierta"))clicsHastaCerrarRevision.current=Math.max(1,Math.min(10000,interaccionesRevision.current)); setEstados((x) => ({ ...x, [id]: e })); setEditando(null); };
   const cambiar = (id: string, campo: Campo, valor: string | null) =>
     setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, [campo]: valor === "" ? null : valor } : f)));
   const alternarPago = (id: string) => setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, esPago: !f.esPago } : f)));
   const interaccionesRevision=useRef(0);
   const intentosEnvio=useRef(0);
   const confirmacionesRevision=useRef(0);
+  const clicsHastaCerrarRevision=useRef<number|undefined>(undefined);
   const enviando = useRef(false);
   const enviar = () => {
     if (!veredicto || !originales || enviando.current) return;
@@ -128,7 +129,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     setEnvio("enviando");
     iniciar(async () => {
       try {
-      const r = await guardarEvaluacionAccion({ ensayoId:medicion?.ensayoId, familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen,interaccionesRevision:Math.min(10000,interaccionesRevision.current),intentosEnvio:Math.min(10000,intentosEnvio.current),confirmacionesRevision:Math.min(10000,confirmacionesRevision.current)}:undefined });
+      const r = await guardarEvaluacionAccion({ ensayoId:medicion?.ensayoId, familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen,interaccionesRevision:Math.min(10000,interaccionesRevision.current),intentosEnvio:Math.min(10000,intentosEnvio.current),confirmacionesRevision:Math.min(10000,confirmacionesRevision.current),clicsHastaCerrarRevision:clicsHastaCerrarRevision.current}:undefined });
       if (r.ok) { setEnvio("ok"); setIndicador(r.indicador); router.refresh(); } else setEnvio("error");
       } catch { setEnvio("error"); } finally { enviando.current = false; }
     });
