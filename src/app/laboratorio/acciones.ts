@@ -9,7 +9,7 @@ import { almacenFamilias } from "@/lib/familia/cuenta";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { configuracion } from "@/lib/entrada/servidor";
 import { evaluacionLaboratorio, indicadores, resumirEvaluacion } from "@/core/usecases/laboratorio-evaluacion";
-import { evaluacionesRecientes, guardarEvaluacionLaboratorio } from "@/data/laboratorio-evaluaciones-supabase";
+import { evaluacionesRecientes, guardarEvaluacionLaboratorio, registrarLatenciaRecibo } from "@/data/laboratorio-evaluaciones-supabase";
 import { VERSION_LABORATORIO } from "@/data/laboratorio-gemini";
 
 export type Catalogo = { personas: string[]; integrantes: string[]; ambitos: string[]; autor: string };
@@ -69,6 +69,11 @@ export async function guardarEvaluacionAccion(datos: unknown): Promise<Respuesta
       texto: e.texto, propuesta: e.propuesta, final: r.final.map((f,i)=>i===0&&e.medicion?{...f,medicion:e.medicion}:f), veredicto: e.veredicto, falto: e.falto.trim() || null,
       tareas: r.tareas, tareas_corregidas: r.tareas_corregidas, campos_corregidos: r.campos_corregidos, descartadas: r.descartadas,
     });
+    // La telemetría posterior al recibo es auxiliar; no convierte un guardado válido en error.
+    if(e.ensayoId&&recibo.reciboVerificado){
+      try { await registrarLatenciaRecibo({url,claveServicio},{id:e.ensayoId,cuenta_id:acceso.cuentaId,familia_id:e.familiaId},recibo.guardadoMs); }
+      catch { /* la evaluación ya está guardada */ }
+    }
     // Una lectura fallida no invalida un guardado confirmado.
     try { return { ok: true, ...recibo, indicador: indicadores(await evaluacionesRecientes({ url, claveServicio }, acceso.cuentaId,e.familiaId)) }; }
     catch { return { ok: true, ...recibo, indicador: null }; }
