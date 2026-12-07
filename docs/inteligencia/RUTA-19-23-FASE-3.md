@@ -111,6 +111,14 @@ Al terminar la fase 3: **49 %** (29 % de los pasos 1 y 2 más 20 pp de L3). Lleg
 4. **«¿Faltó alguna acción?»** con dos opciones de un toque (§7.10), como pide la especificación. El comentario queda opcional.
 5. **Gravedad de un toque**, obligatoria solo si hubo cambios. Antes quedaba «sin evaluar» por defecto (2 de 7 registradas) y bloqueaba para siempre el nivel 2.
 6. **Congelación V7.5** para que el examen oficial pueda correr cuando lo autorices.
+7. **Grabadora por voz como en WhatsApp**, según la guía 4.0 (§7.13, §9.2 y §9.5):
+   - el botón queda a la derecha;
+   - la onda real avanza hacia la izquierda;
+   - se cancela deslizando a la izquierda;
+   - el botón late mientras graba;
+   - vibra al iniciar, al terminar y al cruzar el umbral de cancelar.
+
+**Recomendación:** integrar esta rama en fase-2 **antes** de la prueba física. Los controles F2 y F3 prueban justamente la grabación; si se prueban con la versión anterior, habría que repetirlos.
 
 Evidencia: commit `84a9b14`, arnés local 408/408, CI arnés 47878379955 y navegador 47878384723 verdes. No los publiqué en fase-2 para no cambiar la aplicación mientras haces la prueba física. Al terminarla, te pido autorización para integrarlos: son cambios del laboratorio, sin migración, sin Gemini y con pruebas.
 

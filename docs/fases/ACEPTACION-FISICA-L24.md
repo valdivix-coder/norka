@@ -21,3 +21,9 @@ Revisión: ___ · Fecha: ___ · iPhone/iOS: ___ · Safari/PWA: ___
 F1 ___; F2 ___; F3 ___; F4 ___; F5 ___; F6 ___; F7 ___; F8 ___ (OK / FALLO / NO PROBADO).
 Texto ___ s; voz ___ s; observaciones ___.
 Una falla se documenta y corrige, sin cambiar el criterio. No afirmar que la aceptación física se realizó con la aprobación histórica de 2.3. Este protocolo complementa, no sustituye, los requisitos completos del plan transversal, el examen oficial ni la aprobación de fase 2.
+
+
+## Ajuste 7-dic: grabadora estilo mensajería (si se integra antes de la prueba)
+- F2: el botón del micrófono está a la derecha. Al mantenerlo presionado debe sentirse una vibración breve (iPhone con iOS 18 o posterior), el botón late y la onda avanza hacia la izquierda siguiendo tu voz. Soltar termina con otra vibración.
+- F3: deslizar **a la izquierda** (≥ 96 px). Al cruzar el umbral, vibra y aparece «Suelta para cancelar»; soltar no agrega texto.
+- Anota también: si la onda no aparece (indica «Escuchando…» sin barras), si Safari pidió el micrófono una o dos veces y si apareció el aviso «Se volvió a cargar la página…». Con esos tres datos se decide si el medidor queda activo en iPhone.
