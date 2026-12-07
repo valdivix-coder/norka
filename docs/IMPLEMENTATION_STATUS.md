@@ -1,5 +1,7 @@
 # Estado de la implementación
 
+**7-dic · Corte L5/L6.** Evaluador offline de etiquetas semánticas y nueve controles; arnés 47852408859 y navegador 47852408873 aprobados. Latencia del intento hasta recibo en servidor, no histórica ni E2E; nuevas pruebas sintéticas de doble envío y latencia pendientes de CI al registrar. C01 recontada 4/10 vs 9/10, sin adopción. Matriz 4/30, 15% ponderado; no nuevos hitos transversales. L5 parcial, L6 piloto humano y contraste independiente pendientes; fase 3 0/11. Sin Gemini, migración ni fusión. Evidencia y reversión: `docs/inteligencia/INFORME-L5-L6-2026-12-07.md`.
+
 **5-dic · L5 y guía original.** La guía Remo 4.0 ya está en `docs/marca/remo-guia-grafica-4.0.pdf` (77 páginas, huella cotejada). El panel conserva los grupos presentes en las últimas 30 evaluaciones de la cuenta y familia y recupera hasta 30 por cada versión y modelo, con desempate por ID. Control sintético: 29 A y 1 B recientes más una A anterior producen 30 A y 1 B. Pendientes para L5: medir un toque y tiempo hasta guardado, y comprobar unicidad ante reintentos. L6 requiere piloto humano y contraste independiente. Fase 3 sigue en preparación. Para revertir esta entrega, revertir el commit en la rama de trabajo.
 
 ## 5 de diciembre · Laboratorio de voz y estado de L5/L6
