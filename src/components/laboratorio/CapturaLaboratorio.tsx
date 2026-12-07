@@ -106,6 +106,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       const r = await interpretarLaboratorioAccion(familiaId, texto);
       if (!r.ok) { setError(r.motivo); return; }
       setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now(),ensayoId:r.ensayoId});setGrave("indeterminado");setOrigen("indeterminado");
+      interaccionesRevision.current=0;
       setOriginales(r.filas); setFilas(r.filas.map((f) => ({ ...f }))); setCatalogo(r.catalogo);
       setProtegidos(r.protegidos); setModelo(r.modelo); setEditando(null);
       setVeredicto(null); setFalto(""); setEnvio("no");
@@ -116,6 +117,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const cambiar = (id: string, campo: Campo, valor: string | null) =>
     setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, [campo]: valor === "" ? null : valor } : f)));
   const alternarPago = (id: string) => setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, esPago: !f.esPago } : f)));
+  const interaccionesRevision=useRef(0);
   const enviando = useRef(false);
   const enviar = () => {
     if (!veredicto || !originales || enviando.current) return;
@@ -123,7 +125,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     setEnvio("enviando");
     iniciar(async () => {
       try {
-      const r = await guardarEvaluacionAccion({ ensayoId:medicion?.ensayoId, familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen}:undefined });
+      const r = await guardarEvaluacionAccion({ ensayoId:medicion?.ensayoId, familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen,interaccionesRevision:interaccionesRevision.current}:undefined });
       if (r.ok) { setEnvio("ok"); setIndicador(r.indicador); router.refresh(); } else setEnvio("error");
       } catch { setEnvio("error"); } finally { enviando.current = false; }
     });
@@ -182,7 +184,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const todoRevisado = filas.every((f) => estados[f.id] !== "abierta");
 
   return (
-    <div className={s.pila}>
+    <div className={s.pila} onClickCapture={e=>{if(envio!=="ok"&&e.target instanceof Element&&e.target.closest("button,input,select,textarea")&&!e.target.closest("[data-enviar-evaluacion]"))interaccionesRevision.current++;}}>
       {envio === "ok" && (
         <section className={`${l.tarjeta} ${l.calificacion}`} aria-labelledby="evaluacion-guardada">
           <h2 id="evaluacion-guardada" ref={tituloGuardado} tabIndex={-1} className={l.titulo}>{t.enviada}</h2>
@@ -303,9 +305,9 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
           <label className={l.editor}>{t.aprendizaje.gravePregunta}<select className={l.selector} value={grave} onChange={e=>setGrave(e.target.value as typeof grave)}>{(["indeterminado","no","si"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.gravedad[v]}</option>)}</select></label>
           {veredicto!==null&&veredicto!=="bien"&&<label className={l.editor}>{t.aprendizaje.origenPregunta}<select className={l.selector} value={origen} onChange={e=>setOrigen(e.target.value as typeof origen)}>{(["indeterminado","comprension","presentacion","entrada"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.origenes[v]}</option>)}</select></label>}
           {envio === "error" && <p className={`${l.estado} ${l.error}`} role="alert">{t.errorEnviar}</p>}
-          <Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!veredicto || envio === "enviando"} onClick={enviar}>
+          <div data-enviar-evaluacion><Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!veredicto || envio === "enviando"} onClick={enviar}>
             {envio === "enviando" ? t.enviando : t.enviar}
-          </Boton>
+          </Boton></div>
         </section>
       ) : <p className={l.nota}>{t.evaluacionPronto}</p>)}
       {envio !== "ok" && <Boton className={s.ancho} disabled={envio === "enviando"} onClick={reiniciar}>{t.otra}</Boton>}

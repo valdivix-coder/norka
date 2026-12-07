@@ -19,7 +19,7 @@ export const vozWeb:PuertoVoz={
     const C=constructorVoz();if(!C)throw new Error("VOZ_NO_DISPONIBLE");
     const r=new C();r.lang="es-CL";r.continuous=true;r.interimResults=true;
     let texto="",cerrada=false,soltada=false,iniciada=false;
-    let limpiar=()=>{}; let reloj:ReturnType<typeof setTimeout>|undefined; let inicioLimite:ReturnType<typeof setTimeout>|undefined;
+    let limpiar=()=>{}; let reloj:ReturnType<typeof setTimeout>|undefined;
     const cerrar=(error:boolean)=>{if(cerrada)return;cerrada=true;clearTimeout(reloj);clearTimeout(inicioLimite);limpiar();if(error)eventos.error(texto);else eventos.fin(texto);};
     r.onstart=()=>{if(cerrada)return;iniciada=true;clearTimeout(inicioLimite);eventos.inicio?.();if(soltada)try{r.stop();}catch{cerrar(true);}};
     r.onresult=e=>{if(cerrada)return;texto=Array.from(e.results).map(x=>x[0].transcript).join(" ").trim();eventos.texto(texto);};
@@ -28,7 +28,7 @@ export const vozWeb:PuertoVoz={
     // Solo Chrome con soporte explícito de pista comparte el micrófono.
     // Safari/otros: reconocimiento nativo exclusivo, sin segunda apertura.
     const admitePista=!!eventos.niveles&&typeof r.start==="function"&&r.start.length>=1&&!!navigator.mediaDevices?.getUserMedia;
-    inicioLimite=setTimeout(()=>{cerrar(true);try{r.abort();}catch{}},12000);
+    const inicioLimite=setTimeout(()=>{cerrar(true);try{r.abort();}catch{}},12000);
     const iniciar=(pista?:MediaStreamTrack)=>{if(cerrada)return;try{if(pista)r.start(pista);else r.start();}catch{cerrar(true);}};
     if(admitePista){
       void navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
@@ -37,7 +37,7 @@ export const vozWeb:PuertoVoz={
         iniciar(stream.getAudioTracks()[0]);
       }).catch(()=>{if(!soltada)iniciar();else cerrar(true);});
     }else iniciar();
-    return {terminar(){if(cerrada)return;soltada=true;reloj=setTimeout(()=>{cerrar(!texto);try{r.abort();}catch{}},2500);if(iniciada)try{r.stop();}catch{cerrar(true);}},cancelar(){if(!cerrada){cerrada=true;clearTimeout(reloj);limpiar();try{r.abort();}catch{/* ya terminó */}}}};
+    return {terminar(){if(cerrada)return;soltada=true;reloj=setTimeout(()=>{cerrar(!texto);try{r.abort();}catch{}},2500);if(iniciada)try{r.stop();}catch{cerrar(true);}},cancelar(){if(!cerrada){cerrada=true;clearTimeout(reloj);clearTimeout(inicioLimite);limpiar();try{r.abort();}catch{/* ya terminó */}}}};
   }
 };
 export const vibracionWeb:PuertoVibracion={corta(){try{navigator.vibrate?.(10);}catch{/* opcional */}}};

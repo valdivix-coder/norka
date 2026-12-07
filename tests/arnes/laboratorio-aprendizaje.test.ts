@@ -48,3 +48,5 @@ it("reintenta con el mismo id, sin duplicar, y comprueba cuenta y familia",async
  await guardarEvaluacionLaboratorio(config,datos);expect(guardadas.size).toBe(1);
  await expect(guardarEvaluacionLaboratorio(config,{...datos,cuenta_id:"otra"})).rejects.toThrow("RECIBO_NO_VERIFICADO");
 });
+
+it("separa esfuerzo medido de históricos sin medición",()=>{const m={version:"7.5",interpretacionMs:100,revisionMs:200,interaccionesRevision:3};const [g]=resumirAprendizaje([fila,{...fila,final:[{medicion:m}]},{...fila,final:[{medicion:{...m,interaccionesRevision:-1}}]}]);expect(g).toMatchObject({total:3,interaccionesMedidas:1,interaccionesRevision:3});});
