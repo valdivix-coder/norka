@@ -76,3 +76,26 @@ Paquete docs/inteligencia/auditoria-universal-2026-11-27/ con encargo, manifiest
 
 ## Cierre preparación de auditoría universal · 27-nov-2026
 Paquete docs/inteligencia/auditoria-universal-2026-11-27/ (6 archivos) creado en 1dda9d2, precisión de revisión/privacidad en 95d2687. Base de código a auditar bdccc7c, modelo avanzado trabaja en rama independiente desde 1dda9d2, leer actualización de paquete en fase-2. Catálogo diseño 26 operaciones: 5 manuales existentes en código, 4 borradores sintéticos, 15 futuras y 2 reservadas al tratamiento local; ninguna habilitada para IA. Dos controles de integridad aprobados: arnés 303/303, 34 archivos, run 46074550110. Navegador completo pendiente 46074550120; anterior 46070603317 aprobado. 286 archivos técnicos previos comparados, 0 modificados. Main 75f8600545dc6a7bc5a920a840146f33b880b21c intacta. Laboratorio descargado de nuevo y ZIP/HTML verificados (15232343591); ninguna ruta integrada, acceso de Belén y revisión desplegada NO VERIFICADO. Web Speech puede procesar voz fuera del dispositivo: solo frases ficticias. No nueva generación Gemini, no datos reales, no cambios de código de producto, contrato ni BD. L1 1/5, L2 3/5, 4/30 hitos, 15% ponderado; preparación de catálogo/encargo no cumple nuevo hito, fase 3 0/11. Próximo: recibir auditoría independiente y resultados humanos; definir corrección financiera bruta/temporal y acceso protegido solo con autorización. Informe: docs/inteligencia/INFORME-PREPARACION-AUDITORIA-UNIVERSAL.md. Reversión: retirar paquete y test nuevo, sin efecto en app.
+
+
+## Plan operativo vigente (7-dic-2026)
+
+Diagnóstico de la auditoría estratégica:
+- Ninguno de los 26 hitos pendientes depende solo de desarrollo. Todos requieren una autorización de la propietaria (A), una prueba humana o física (H) o una fase posterior (F). Los ciclos se planifican por bloqueo, no por hito (columna «Bloqueo» en MATRIZ-30-HITOS.md).
+- El laboratorio tiene 7 evaluaciones reales: el cuello de botella es el uso (piloto L-6), no la instrumentación. No se agrega más instrumentación hasta tener 30 por versión.
+
+Ruta crítica:
+1. Prueba física (H) → 2.4 → 19 %.
+2. Examen oficial autorizado (A) → 1.3 → 22 %.
+3. «apruebo la fase 2» (A) → 2.5 → 26 %.
+4. Informe de decisión de versión → 1.5 → 29 %.
+5. Fase 3 → hasta 49 %.
+
+En paralelo, piloto L-6 (H): 30 órdenes por versión.
+
+Documentos operativos:
+- [RUTA-19-23-FASE-3.md](RUTA-19-23-FASE-3.md): qué falta para cada meta.
+- [ENCARGO-EJECUTOR-RUTA-23.md](ENCARGO-EJECUTOR-RUTA-23.md): instrucciones al pie de la letra para un modelo ejecutor.
+- [../fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md](../fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md): guía de la propietaria.
+
+Inteligencia comprensiva: la brecha principal observada en uso real es el responsable («quién la hace»), que el contrato de interpretación no representa (guía 4.0 §7.33 «Titular»). Es la próxima decisión de producto antes de cualquier candidata nueva.

@@ -1,5 +1,7 @@
 # Ruta al 19 %, al 23 % y a la fase 3 · remo
 
+> **Actualización 7-dic (tarde):** la propietaria autorizó integrar `claude/ruta-fase3` en fase-2. Publicado por avance rápido; versión visible **remo v1.1 · 7 dic 2026**. Las mejoras de la sección «Qué optimicé» ya están en el piloto. Próximo paso: la prueba física ([guía paso a paso](../fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md)). El ejecutor sigue [ENCARGO-EJECUTOR-RUTA-23.md](ENCARGO-EJECUTOR-RUTA-23.md).
+
 7-dic-2026. Complementa [AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md](AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md). Usa los pesos de [MATRIZ-30-HITOS.md](MATRIZ-30-HITOS.md) y las puertas del prompt maestro (§12, §13.2 y §13.3). No es un calendario prometido: cada paso se cuenta solo con evidencia.
 
 ## Dónde estamos

@@ -168,3 +168,8 @@ fase-2 = b32a85d por avance rápido; Vercel dpl_96wKQqFB7B4pp9gJ8se515AvVhwF REA
 ## Grabadora por voz · 7-dic-2026
 
 Botón a la derecha; la onda de amplitud real avanza hacia la izquierda (también en Safari, con medidor paralelo protegido); cancelar = deslizar ≥ 96 px a la izquierda; latido del botón; háptica de 10 ms al iniciar, terminar y cruzar el umbral (iPhone con Safari 18+ mediante interruptor nativo, NO VERIFICADO en cada modelo); una sola sesión de reconocimiento a la vez. Verificado en iPhone 13 emulado. Rama claude/ruta-fase3 (22b1106; CI arnés 47882233656 y navegador 47882241014 verdes); no integrada. La caída de Safari reportada («se volvió a cargar la página…») no se reprodujo aquí: NO VERIFICADO; se agregaron protecciones. Vuelta atrás: revertir los commits 7fff0c1 y siguientes en la rama; fase-2 no cambió.
+
+
+## remo v1.1 en fase-2 · 7-dic-2026
+
+Integrado en fase-2 por autorización (avance rápido): grabadora estilo mensajería (onda real, cancelar a la izquierda, háptica), «Confirmar las N», «¿Faltó alguna acción?», gravedad de un toque, fidelidad sin «Por definir», nivel por versión y congelación V7.5. PWA: https://norka-git-fase-2-neuralia1.vercel.app/entrar. Avance 4/30 = 15 %. Siguiente: prueba física (`docs/fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md`) → 19 %. Ejecutor: `docs/inteligencia/ENCARGO-EJECUTOR-RUTA-23.md`. Vuelta atrás: «Promote» en Vercel del despliegue dpl_96wKQqFB7B4pp9gJ8se515AvVhwF (b32a85d) o revert en fase-2.
