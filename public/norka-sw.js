@@ -1,6 +1,6 @@
 /* Solo recursos públicos de emergencia. Nunca cachear respuestas autenticadas. */
 const VERSION="norka-captura-offline-v3";
-const CACHE=VERSION+"-remo4-r2";
+const CACHE=VERSION+"-remo4-r3";
 const RECURSOS=["/sin-conexion.html","/sin-conexion.css","/sin-conexion.js"];
 const FUENTES=["/fuentes/figtree.ttf","/fuentes/bricolage.ttf"];
 const PUBLICOS=[...RECURSOS,...FUENTES];
