@@ -1,0 +1,13 @@
+# L6 — protocolo de contraste independiente (preparación, no activación)
+
+7-dic-2026. No abrir corpus oficial ni reserva, no reanudar Gemini, no adoptar C01. Base V7.5 y C01 congeladas; blob C01 991069ec49eeaf322d32389956168d2fccabd531. La evidencia de 10 salidas generativas y 18 proyecciones construidas es desarrollo, no reserva independiente.
+
+1. Custodio distinto del ejecutor prepara al menos 30 capturas inéditas por evaluador para el piloto y un conjunto sintético ciego separado. No usar datos familiares ni nombres reales; incluir compromiso propio, relato, condición, coordinación, delegación y negación, al menos 5 casos por estrato en el conjunto sintético. Esta cifra es propuesta diagnóstica, no sustituye los 50 casos oficiales o los criterios históricos.
+2. Dos adjudicadores, sin salidas de A/B, etiquetan intención, objeto, responsable, beneficiario, ámbito, fecha, hora, monto, recurrencia, condición, pendiente y acciones esperadas; documentan alternativas legítimas. Resolver desacuerdos antes de revelar brazos. Conservar huellas SHA-256 de entradas y referencias y fijar fecha/zona.
+3. Custodio conserva referencias fuera de acceso del ejecutor; asigna IDs opacos y orden aleatorio a brazos. No derivar referencia de corrección posterior ni presentar proyecciones construidas como respuestas generativas.
+4. Adjudicar salidas sin conocer brazo. Emparejar acciones por objetivo y evidencia, no por índice ni por maximizar score. Registrar desacuerdo, no evaluable y alternativas; no imputar acierto. Si hay ambigüedad irresoluble, declarar indeterminado.
+5. Aplicar evaluarFidelidad y compararFidelidad a etiquetas adjudicadas; reportar casos completos, cobertura, precisión por campo, omisiones/extras, errores críticos, regresiones parciales por referencia, denominadores y estratos. No sumar campos ausentes en ambos brazos como aciertos. Conservar registros no evaluables y reportar pérdidas de cobertura por separado.
+6. Abrir brazos solo tras congelar adjudicación; comparar base y candidata sobre mismas salidas. Una regresión de seguridad, atribución injustificada o cobertura detiene adopción según puertas vigentes. No cambiar los umbrales del prompt maestro. Cero observados no implica riesgo cero.
+7. Entregar informe con manifiesto de hashes, acuerdos, métricas, fallos, decisión explícita y rollback. Una nueva variante se desarrolla en corpus separado; no ajustar sobre esta reserva. Requerir piloto humano y aprobación antes de adopción.
+
+Estado: protocolo preparado; custodio/adjudicadores, reserva ciega, salidas nuevas, evaluación y aprobación todavía no acreditados.
