@@ -1,5 +1,6 @@
 """Confirma, envía y vuelve a probar, usando servidor_qa y el preload cierre-remo.cjs."""
 import asyncio
+import re
 import os
 from pathlib import Path
 from playwright.async_api import async_playwright, expect
@@ -78,6 +79,11 @@ async def prueba():
         await expect(fila.get_by_text("Corregida", exact=True)).to_be_visible()
         await expect(page.get_by_role("button", name="Capturar por voz", exact=True)).to_have_count(0)
         await page.get_by_role("button", name="En parte", exact=True).click()
+        # Con correcciones, la evaluación exige responder «¿Faltó alguna acción?» y la gravedad (opciones de un toque).
+        await expect(page.get_by_role("button", name="Enviar evaluación", exact=True)).to_be_disabled()
+        await page.get_by_role("button", name="No faltó nada", exact=True).click()
+        await expect(page.get_by_role("button", name="Enviar evaluación", exact=True)).to_be_disabled()
+        await page.get_by_role("group", name=re.compile("error grave")).get_by_role("button", name="No", exact=True).click()
         await page.get_by_role("button", name="Enviar evaluación", exact=True).click()
         resumen = page.get_by_role("region", name="Evaluación guardada")
         await expect(resumen.get_by_role("heading", name="Evaluación guardada")).to_be_focused()

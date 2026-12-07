@@ -1,6 +1,6 @@
 // Validez de la medición L5 (auditoría 7-dic-2026). Sin datos reales ni proveedor.
 import {describe,it,expect} from "vitest";
-import {resumirEvaluacion,sinDatoRespondido,POR_DEFINIR,PENDIENTE} from "../../src/core/usecases/laboratorio-evaluacion";
+import {resumirEvaluacion,sinDatoRespondido,indicadores,POR_DEFINIR,PENDIENTE} from "../../src/core/usecases/laboratorio-evaluacion";
 import {resumirAprendizaje,agruparPorVersion,nivelObservado} from "../../src/core/usecases/laboratorio-aprendizaje";
 
 const f=(o:Record<string,unknown>={})=>({id:"1",tipo:"tarea" as const,titulo:"Pagar el furgón",persona:"Lía",quien:null,ambito:"Pagos y finanzas",cuando:null,recurrencia:null,porRevisar:false,esPago:true,monto:null,...o});
@@ -51,5 +51,29 @@ describe("nivel por versión del intérprete",()=>{
   expect(v[0]).toMatchObject({version:"7.5",total:30,fieles:30,gravedadEvaluada:30,modelo:"hydrogen + lite"});
   expect(nivelObservado(v[0])).toBe(3);
   expect(grupos[0].total).toBe(20);
+ });
+});
+
+describe("«¿Faltó alguna acción?» explícito y un toque para lotes",()=>{
+ const m=(o:Record<string,unknown>)=>({version:"7.5",interpretacionMs:1,revisionMs:1,grave:"no",origen:"indeterminado",...o});
+ const fila=(o:Record<string,unknown>,med:Record<string,unknown>,n=1)=>({version_prompt:"7.5",modelo:"lite",veredicto:"bien",campos_corregidos:0,descartadas:0,falto:"comentario general",final:Array.from({length:n},(_,i)=>({id:String(i),estado:"confirmada",cambios:[],...(i===0?{medicion:m(med)}:{})})),...o});
+ it("con «No faltó nada», un comentario no anula la fidelidad; con «Sí, faltó algo», sí",()=>{
+  expect(resumirAprendizaje([fila({},{faltoAccion:"no"})])[0].fieles).toBe(1);
+  expect(resumirAprendizaje([fila({},{faltoAccion:"si"})])[0].fieles).toBe(0);
+  expect(resumirAprendizaje([fila({falto:""},{faltoAccion:"si"})])[0].fieles).toBe(0);
+ });
+ it("sin respuesta explícita (registros previos) se conserva la regla anterior",()=>{
+  expect(resumirAprendizaje([fila({},{})])[0].fieles).toBe(0);
+  expect(resumirAprendizaje([fila({falto:""},{})])[0].fieles).toBe(1);
+ });
+ it("«Confirmar las N» en una activación cuenta como un toque; confirmar de a una no",()=>{
+  const lote=fila({},{clicsHastaCerrarRevision:1,confirmacionesRevision:3},3);
+  const deAUna=fila({},{clicsHastaCerrarRevision:3,confirmacionesRevision:3},3);
+  const incompleto=fila({},{clicsHastaCerrarRevision:1,confirmacionesRevision:1},3);
+  expect(resumirAprendizaje([lote,deAUna,incompleto])[0]).toMatchObject({cierresMedidos:3,cierresUnaActivacion:1});
+ });
+ it("el indicador inmediato usa la respuesta explícita cuando existe",()=>{
+  const base={veredicto:"bien",campos_corregidos:0,descartadas:0,falto:"nota"};
+  expect(indicadores([{...base,final:[{medicion:{faltoAccion:"no"}}]},base])).toMatchObject({total:2,fieles:1});
  });
 });

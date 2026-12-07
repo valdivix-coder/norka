@@ -23,7 +23,8 @@ type Campo = "titulo" | "persona" | "quien" | "ambito" | "cuando" | "monto";
 export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const router=useRouter();
   const [medicion,setMedicion]=useState<{version:string;interpretacionMs:number;inicioRevision:number;ensayoId:string}|null>(null);
-  const [grave,setGrave]=useState<"si"|"no"|"indeterminado">("indeterminado");
+  const [grave,setGrave]=useState<"si"|"no"|"indeterminado"|null>(null);
+  const [faltoAccion,setFaltoAccion]=useState<"si"|"no"|null>(null);
   const [origen,setOrigen]=useState<"comprension"|"presentacion"|"entrada"|"indeterminado">("indeterminado");
   const [texto, setTexto] = useState("");
   const [originales, setOriginales] = useState<readonly FilaLaboratorio[] | null>(null);
@@ -105,7 +106,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     iniciar(async () => {
       const r = await interpretarLaboratorioAccion(familiaId, texto);
       if (!r.ok) { setError(r.motivo); return; }
-      setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now(),ensayoId:r.ensayoId});setGrave("indeterminado");setOrigen("indeterminado");
+      setMedicion({version:r.version,interpretacionMs:r.interpretacionMs,inicioRevision:performance.now(),ensayoId:r.ensayoId});setGrave(null);setFaltoAccion(null);setOrigen("indeterminado");
       interaccionesRevision.current=0;intentosEnvio.current=0;confirmacionesRevision.current=0;clicsHastaCerrarRevision.current=undefined;
       setOriginales(r.filas); setFilas(r.filas.map((f) => ({ ...f }))); setCatalogo(r.catalogo);
       setProtegidos(r.protegidos); setModelo(r.modelo); setEditando(null);
@@ -114,6 +115,8 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
     });
   };
   const marcar = (id: string, e: Estado) => { if(e==="confirmada")confirmacionesRevision.current++; if(filas.every(f=>f.id===id||estados[f.id]!=="abierta"))clicsHastaCerrarRevision.current=Math.max(1,Math.min(10000,interaccionesRevision.current)); setEstados((x) => ({ ...x, [id]: e })); setEditando(null); };
+  // Un solo toque para aceptar todas las propuestas abiertas (guía 4.0 §7.1: un principal por pantalla).
+  const confirmarTodas = () => { const abiertas=filas.filter(f=>estados[f.id]==="abierta"); confirmacionesRevision.current+=abiertas.length; clicsHastaCerrarRevision.current=Math.max(1,Math.min(10000,interaccionesRevision.current)); setEstados((x)=>({...x,...Object.fromEntries(abiertas.map(f=>[f.id,"confirmada" as Estado]))})); setEditando(null); };
   const cambiar = (id: string, campo: Campo, valor: string | null) =>
     setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, [campo]: valor === "" ? null : valor } : f)));
   const alternarPago = (id: string) => setFilas((xs) => xs.map((f) => (f.id === id ? { ...f, esPago: !f.esPago } : f)));
@@ -123,13 +126,13 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   const clicsHastaCerrarRevision=useRef<number|undefined>(undefined);
   const enviando = useRef(false);
   const enviar = () => {
-    if (!veredicto || !originales || enviando.current) return;
+    if (!veredicto || !originales || enviando.current || !listoParaEnviar) return;
     enviando.current = true;
     intentosEnvio.current++;
     setEnvio("enviando");
     iniciar(async () => {
       try {
-      const r = await guardarEvaluacionAccion({ ensayoId:medicion?.ensayoId, familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave,origen,interaccionesRevision:Math.min(10000,interaccionesRevision.current),intentosEnvio:Math.min(10000,intentosEnvio.current),confirmacionesRevision:Math.min(10000,confirmacionesRevision.current),clicsHastaCerrarRevision:clicsHastaCerrarRevision.current}:undefined });
+      const r = await guardarEvaluacionAccion({ ensayoId:medicion?.ensayoId, familiaId, texto, modelo, propuesta: originales, final: filas, estados, veredicto, falto, medicion:medicion?{version:medicion.version,interpretacionMs:medicion.interpretacionMs,revisionMs:Math.min(86400000,Math.round(performance.now()-medicion.inicioRevision)),grave:graveFinal??"indeterminado",origen,faltoAccion:faltoAccion??undefined,interaccionesRevision:Math.min(10000,interaccionesRevision.current),intentosEnvio:Math.min(10000,intentosEnvio.current),confirmacionesRevision:Math.min(10000,confirmacionesRevision.current),clicsHastaCerrarRevision:clicsHastaCerrarRevision.current}:undefined });
       if (r.ok) { setEnvio("ok"); setIndicador(r.indicador); router.refresh(); } else setEnvio("error");
       } catch { setEnvio("error"); } finally { enviando.current = false; }
     });
@@ -186,6 +189,12 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   );
   const nCorregidas = filas.filter(corregida).length;
   const todoRevisado = filas.every((f) => estados[f.id] !== "abierta");
+  const abiertas = filas.filter((f) => estados[f.id] === "abierta");
+  const confirmablesJuntas = abiertas.length > 1 && abiertas.every((f) => !f.porRevisar && faltantes(f).length === 0);
+  // Sin cambios, sin descartes y «Sí»: no hubo dato equivocado listo para confirmar, luego no hubo error grave.
+  const sinProblemas = veredicto === "bien" && nCorregidas === 0 && filas.every((f) => estados[f.id] !== "descartada");
+  const graveFinal = grave ?? (sinProblemas ? "no" : null);
+  const listoParaEnviar = !!veredicto && faltoAccion !== null && graveFinal !== null;
 
   return (
     <div className={s.pila} onClickCapture={e=>{if(envio!=="ok"&&e.target instanceof Element&&e.target.closest("button,input,select,textarea")&&!e.target.closest("[data-enviar-evaluacion]"))interaccionesRevision.current++;}}>
@@ -286,7 +295,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
 
             {abierta && editando !== f.id && (
               <div className={l.acciones}>
-                <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={() => marcar(f.id, "confirmada")}>{t.confirmar}</Boton>
+                <Boton principal={abiertas.length < 2} className={`${s.ancho} ${abiertas.length < 2 ? l.avanzar : ""}`} onClick={() => marcar(f.id, "confirmada")}>{t.confirmar}</Boton>
                 <Boton className={s.ancho} onClick={() => setEditando(f.id)}>{t.editar}</Boton>
                 <Boton texto className={s.ancho} onClick={() => marcar(f.id, "descartada")}>{t.descartar}</Boton>
               </div>
@@ -294,6 +303,7 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
           </article>
         );
       })}
+      {confirmablesJuntas && editando === null && <Boton principal className={`${s.ancho} ${l.avanzar}`} onClick={confirmarTodas}>{t.confirmarTodas(abiertas.length)}</Boton>}
       {nCorregidas > 0 && <p className={l.estado}>{t.corregidas(nCorregidas)}</p>}
       {envio !== "ok" && (todoRevisado ? (
         <section className={`${l.tarjeta} ${l.calificacion}`} aria-label={t.calificar}>
@@ -303,13 +313,22 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
             {(["bien", "en_parte", "no"] as const).map((v) =>
               <Boton key={v} className={veredicto === v ? l.avanzar : ""} aria-pressed={veredicto === v} onClick={() => setVeredicto(v)}>{t.veredictos[v]}</Boton>)}
           </div>
+          <div className={l.pregunta} role="group" aria-label={t.faltoAccion}>
+            <span>{t.faltoAccion}</span>
+            <div className={l.rapidas}>{(["no","si"] as const).map(v=>
+              <Boton key={v} className={faltoAccion === v ? l.avanzar : ""} aria-pressed={faltoAccion === v} onClick={() => setFaltoAccion(v)}>{t.faltoAccionOpciones[v]}</Boton>)}</div>
+          </div>
           <label className={l.editor}>{t.falto}
             <textarea className={l.campoTexto} maxLength={500} value={falto} placeholder={t.faltoEjemplo} onChange={(ev) => setFalto(ev.target.value)} />
           </label>
-          <label className={l.editor}>{t.aprendizaje.gravePregunta}<select className={l.selector} value={grave} onChange={e=>setGrave(e.target.value as typeof grave)}>{(["indeterminado","no","si"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.gravedad[v]}</option>)}</select></label>
+          {!sinProblemas && <div className={l.pregunta} role="group" aria-label={t.aprendizaje.gravePregunta}>
+            <span>{t.aprendizaje.gravePregunta}</span>
+            <div className={l.rapidas}>{(["no","si","indeterminado"] as const).map(v=>
+              <Boton key={v} className={grave === v ? l.avanzar : ""} aria-pressed={grave === v} onClick={() => setGrave(v)}>{t.aprendizaje.gravedad[v]}</Boton>)}</div>
+          </div>}
           {veredicto!==null&&veredicto!=="bien"&&<label className={l.editor}>{t.aprendizaje.origenPregunta}<select className={l.selector} value={origen} onChange={e=>setOrigen(e.target.value as typeof origen)}>{(["indeterminado","comprension","presentacion","entrada"] as const).map(v=><option key={v} value={v}>{t.aprendizaje.origenes[v]}</option>)}</select></label>}
           {envio === "error" && <p className={`${l.estado} ${l.error}`} role="alert">{t.errorEnviar}</p>}
-          <div data-enviar-evaluacion><Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!veredicto || envio === "enviando"} onClick={enviar}>
+          <div data-enviar-evaluacion><Boton principal className={`${s.ancho} ${l.avanzar}`} disabled={!listoParaEnviar || envio === "enviando"} onClick={enviar}>
             {envio === "enviando" ? t.enviando : t.enviar}
           </Boton></div>
         </section>

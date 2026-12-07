@@ -23,12 +23,15 @@ export function resumirAprendizaje(datos:unknown):Grupo[]{
    if(typeof m.confirmacionesRevision==="number"&&Number.isSafeInteger(m.confirmacionesRevision)&&m.confirmacionesRevision>=0&&m.confirmacionesRevision<=10000){g.confirmacionesMedidas++;g.confirmacionesRevision+=m.confirmacionesRevision;}
    if(typeof m.clicsHastaCerrarRevision==="number"&&Number.isSafeInteger(m.clicsHastaCerrarRevision)&&m.clicsHastaCerrarRevision>=1&&m.clicsHastaCerrarRevision<=10000){
     g.cierresMedidos++;
-    if(m.clicsHastaCerrarRevision===1&&m.confirmacionesRevision===1&&f.campos_corregidos===0&&f.descartadas===0&&f.final.length===1&&objeto(f.final[0])&&f.final[0].estado==="confirmada")g.cierresUnaActivacion++;
+    // Un toque: una sola activación confirmó todas las acciones (una o un lote con «Confirmar las N»), sin cambios ni descartes.
+    if(m.clicsHastaCerrarRevision===1&&m.confirmacionesRevision===f.final.length&&f.campos_corregidos===0&&f.descartadas===0&&f.final.length>=1&&f.final.every(x=>objeto(x)&&x.estado==="confirmada"))g.cierresUnaActivacion++;
    }
    if(typeof m.guardadoMs==="number"&&Number.isSafeInteger(m.guardadoMs)&&m.guardadoMs>=0&&m.guardadoMs<=120000){g.guardadosMedidos++;g.guardadoMs+=m.guardadoMs;}
    if(m.origen==="comprension"||m.origen==="presentacion"||m.origen==="entrada")g.origenes[m.origen]++;else g.origenes.indeterminado++;
   }else g.origenes.indeterminado++;
-  const sinFalto=!(typeof f.falto==="string"&&f.falto.trim());
+  // «¿Faltó alguna acción?» explícito (RUTA §2 ter pide un botón); en registros previos, cualquier texto cuenta.
+  const faltoExplicito=m&&m.version===f.version_prompt&&(m.faltoAccion==="si"||m.faltoAccion==="no")?m.faltoAccion:null;
+  const sinFalto=faltoExplicito?faltoExplicito==="no":!(typeof f.falto==="string"&&f.falto.trim());
   if(f.veredicto==="bien"&&f.campos_corregidos===0&&f.descartadas===0&&sinFalto)g.fieles++;
   else g.conRevision++;
   // Misma regla estricta, pero sin contar «Por definir»/«Dejar pendiente» sobre un campo que la IA dejó vacío.
