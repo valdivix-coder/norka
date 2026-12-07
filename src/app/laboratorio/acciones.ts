@@ -53,7 +53,7 @@ export async function interpretarLaboratorioAccion(familiaId: string, texto: unk
   }
 }
 
-export type RespuestaGuardar = { ok: true; indicador: ReturnType<typeof indicadores> | null } | { ok: false };
+export type RespuestaGuardar = { ok: true; indicador: ReturnType<typeof indicadores> | null; guardadoMs: number; reciboVerificado: boolean } | { ok: false };
 
 // L-4: guarda lo que entendió Remo, lo que quedó tras corregir y la calificación. No crea tareas reales.
 export async function guardarEvaluacionAccion(datos: unknown): Promise<RespuestaGuardar> {
@@ -64,14 +64,14 @@ export async function guardarEvaluacionAccion(datos: unknown): Promise<Respuesta
     if (acceso.estado !== "ok" || !acceso.familias.some((f) => f.id === e.familiaId)) return { ok: false };
     const r = resumirEvaluacion(e.propuesta, e.final, e.estados);
     const { url, claveServicio } = configuracion();
-    await guardarEvaluacionLaboratorio({ url, claveServicio }, {
+    const recibo = await guardarEvaluacionLaboratorio({ url, claveServicio }, {
       id: e.ensayoId, familia_id: e.familiaId, cuenta_id: acceso.cuentaId, version_prompt: e.medicion?.version ?? VERSION_LABORATORIO, modelo: e.modelo,
       texto: e.texto, propuesta: e.propuesta, final: r.final.map((f,i)=>i===0&&e.medicion?{...f,medicion:e.medicion}:f), veredicto: e.veredicto, falto: e.falto.trim() || null,
       tareas: r.tareas, tareas_corregidas: r.tareas_corregidas, campos_corregidos: r.campos_corregidos, descartadas: r.descartadas,
     });
     // Una lectura fallida no invalida un guardado confirmado.
-    try { return { ok: true, indicador: indicadores(await evaluacionesRecientes({ url, claveServicio }, acceso.cuentaId,e.familiaId)) }; }
-    catch { return { ok: true, indicador: null }; }
+    try { return { ok: true, ...recibo, indicador: indicadores(await evaluacionesRecientes({ url, claveServicio }, acceso.cuentaId,e.familiaId)) }; }
+    catch { return { ok: true, ...recibo, indicador: null }; }
   } catch (error) {
     console.warn("laboratorio_guardar", error instanceof Error ? error.message.slice(0, 60) : "desconocido");
     return { ok: false };
