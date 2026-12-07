@@ -50,3 +50,33 @@ it("reintenta con el mismo id, sin duplicar, y comprueba cuenta y familia",async
 });
 
 it("separa esfuerzo medido de históricos sin medición",()=>{const m={version:"7.5",interpretacionMs:100,revisionMs:200,interaccionesRevision:3};const [g]=resumirAprendizaje([fila,{...fila,final:[{medicion:m}]},{...fila,final:[{medicion:{...m,interaccionesRevision:-1}}]}]);expect(g).toMatchObject({total:3,interaccionesMedidas:1,interaccionesRevision:3});});
+
+it("mide el intento hasta recibo comprobado y no hasta el envío solamente",async()=>{
+ const id="00000000-0000-4000-8000-000000000002";
+ const datos={id,familia_id:"f",cuenta_id:"c",version_prompt:"7.5",modelo:"lite",texto:"orden ficticia",propuesta:[],final:[],veredicto:"bien" as const,falto:null,tareas:1,tareas_corregidas:0,campos_corregidos:0,descartadas:0};
+ let reloj=0;
+ const solicitar:typeof fetch=async(_input,init)=>{
+  if(init?.method==="POST"){reloj+=100;return new Response(null,{status:201});}
+  reloj+=70;return Response.json([{id}]);
+ };
+ const config={url:"https://ejemplo.invalid",claveServicio:"prueba",solicitar,reloj:()=>reloj};
+ expect(await guardarEvaluacionLaboratorio(config,datos)).toEqual({guardadoMs:170,reciboVerificado:true});
+ expect(await guardarEvaluacionLaboratorio(config,{...datos,id:undefined})).toEqual({guardadoMs:100,reciboVerificado:false});
+});
+it("dos envíos concurrentes con el mismo ensayo producen una sola fila en el simulador",async()=>{
+ const id="00000000-0000-4000-8000-000000000003";
+ const datos={id,familia_id:"f",cuenta_id:"c",version_prompt:"7.5",modelo:"lite",texto:"orden ficticia",propuesta:[],final:[],veredicto:"bien" as const,falto:null,tareas:1,tareas_corregidas:0,campos_corregidos:0,descartadas:0};
+ const ids=new Set<string>();
+ const solicitar:typeof fetch=async(input,init)=>{
+  if(init?.method==="POST"){
+   expect(new URL(String(input)).searchParams.get("on_conflict")).toBe("id");
+   expect(new Headers(init.headers).get("Prefer")).toContain("ignore-duplicates");
+   ids.add((JSON.parse(String(init.body)) as {id:string}).id);
+   return new Response(null,{status:201});
+  }
+  return Response.json(ids.has(id)?[{id}]:[]);
+ };
+ const c={url:"https://ejemplo.invalid",claveServicio:"prueba",solicitar};
+ const recibos=await Promise.all([guardarEvaluacionLaboratorio(c,datos),guardarEvaluacionLaboratorio(c,datos)]);
+ expect(ids.size).toBe(1);expect(recibos.every(r=>r.reciboVerificado)).toBe(true);
+});
