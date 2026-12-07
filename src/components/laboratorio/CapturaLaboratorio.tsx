@@ -1,6 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
-import { BotonCaptura } from "@/components/recorrido/BotonCaptura";
+import { GrabadoraVoz } from "./GrabadoraVoz";
 import { vozWeb } from "@/data/voz-web";
 import type { SesionVoz } from "@/core/ports/voz";
 import Link from "next/link";
@@ -153,13 +153,10 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
         onChange={(e) => setTexto(e.target.value)} aria-label={t.cabeza} disabled={ocupada || dictando} />
       {!ocupada && <>
         <p className={l.nota}>{t.gestoDictado}</p>
-        <div className={l.controlesVoz}><BotonCaptura microfono abrir={() => {
-          campo.current?.focus();
-          if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado);
-        }} voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
-          terminar: () => { setEscuchando(false);setEstadoVoz("Terminando dictado…"); sesion.current?.terminar(); }, cancelar: cancelarDictado, grabando: escuchando, texto: estadoVoz }} />
-        {dictando && <div className={l.visorVoz}><span>{Math.floor(segundos/60)}:{String(segundos%60).padStart(2,"0")}</span><div className={l.ondaTemporal} aria-hidden="true">{nivel.map((v,i)=><i key={i} style={{height:4+24*v}}/>)}</div><span>{nivel.length?"":"Sin medidor de amplitud"}</span></div>}
-        </div><span role="status">{estadoVoz || (dictando?t.dictando:"")}</span>
+        <GrabadoraVoz voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
+          terminar: () => { setEscuchando(false); setEstadoVoz(t.terminandoDictado); sesion.current?.terminar(); }, cancelar: cancelarDictado }}
+          grabando={escuchando} niveles={nivel} segundos={segundos}
+          abrir={() => { campo.current?.focus(); if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado); }} /><span role="status">{estadoVoz || (dictando?t.dictando:"")}</span>
       </>}
       {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}
 

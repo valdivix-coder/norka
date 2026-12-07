@@ -55,7 +55,11 @@ async def prueba():
         await expect(escribir).to_have_value("Primera orden de prueba")
         await page.mouse.down()
         await expect(boton).to_have_attribute("data-grabando", "true")
-        await page.mouse.move(rect["x"] + rect["width"]/2, rect["y"] - 110)
+        # Guía 4.0 §9.2: cancelar la voz es deslizar ≥ 96 px a la izquierda y soltar.
+        await page.mouse.move(rect["x"] + rect["width"]/2 - 60, rect["y"] + rect["height"]/2, steps=4)
+        await expect(page.get_by_text("‹ Desliza para cancelar")).to_be_visible()
+        await page.mouse.move(rect["x"] + rect["width"]/2 - 120, rect["y"] + rect["height"]/2, steps=4)
+        await expect(page.get_by_text("Suelta para cancelar")).to_be_visible()
         await page.mouse.up()
         await expect(escribir).to_have_value("Primera orden de prueba")
         await ctx.set_offline(True)
