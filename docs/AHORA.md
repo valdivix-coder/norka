@@ -1,5 +1,7 @@
 # Ahora
 
+**7-dic · Corte L5/L6.** Evaluador offline de etiquetas semánticas y nueve controles; arnés 47852408859 y navegador 47852408873 aprobados. Latencia del intento hasta recibo en servidor, no histórica ni E2E; nuevas pruebas sintéticas de doble envío y latencia pendientes de CI al registrar. C01 recontada 4/10 vs 9/10, sin adopción. Matriz 4/30, 15% ponderado; no nuevos hitos transversales. L5 parcial, L6 piloto humano y contraste independiente pendientes; fase 3 0/11. Sin Gemini, migración ni fusión. Evidencia y reversión: `docs/inteligencia/INFORME-L5-L6-2026-12-07.md`.
+
 **7-dic · L5 esfuerzo observado.** Se añade recuento opcional de clics sobre controles de revisión antes de enviar (no equivale a un toque ni incluye teclado, abandonos o latencia hasta recibo). Panel por versión/modelo muestra promedio y n medido; históricos sin dato permanecen desconocidos. Sin migración. Se corrige prefer-const del dictado y limpieza del temporizador al cancelar. Navegador sintético anterior aprobado, arnés anterior falló por lint; nueva CI pendiente. L6 C01 congelada, no adopción ni Gemini.
 
 **6-dic · Dictado: corrección CI y experiencia de composición.** Callbacks estables y limpieza de reconocimiento; parcial visible dentro del campo sin incorporarlo hasta finalizar, controles junto al campo, cancelación vertical, protección contra punteros secundarios y límite de inicio 12 s (no meta de latencia). Pruebas sintéticas de parcial y cancelación; CI de navegador aislado añadido. No se toca Gemini/Supabase ni corpus. Fusión y comprobación física pendientes.
