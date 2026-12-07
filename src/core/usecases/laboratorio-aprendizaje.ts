@@ -1,7 +1,8 @@
 // L-5: agrega diferencias observadas, no atribuye causas sin evidencia.
+import {sinDatoRespondido} from "./laboratorio-evaluacion";
 const CAMPOS=["titulo","persona","quien","ambito","cuando","monto","tipo","recurrencia","esPago"] as const;
 type Campo=typeof CAMPOS[number];
-export type Grupo={version:string;modelo:string|null;total:number;fieles:number;conRevision:number;campos:number;descartadas:number;correcciones:Record<Campo,number>;graves:number;gravedadEvaluada:number;interaccionesMedidas:number;interaccionesRevision:number;enviosMedidos:number;intentosEnvio:number;enviosPrimerIntento:number;confirmacionesMedidas:number;confirmacionesRevision:number;cierresMedidos:number;cierresUnaActivacion:number;guardadosMedidos:number;guardadoMs:number;tiempos:number;interpretacionMs:number;revisionMs:number;origenes:Record<"comprension"|"presentacion"|"entrada"|"indeterminado",number>};
+export type Grupo={version:string;modelo:string|null;total:number;fieles:number;fielesSinPendientes:number;conRevision:number;campos:number;descartadas:number;correcciones:Record<Campo,number>;graves:number;gravedadEvaluada:number;interaccionesMedidas:number;interaccionesRevision:number;enviosMedidos:number;intentosEnvio:number;enviosPrimerIntento:number;confirmacionesMedidas:number;confirmacionesRevision:number;cierresMedidos:number;cierresUnaActivacion:number;guardadosMedidos:number;guardadoMs:number;tiempos:number;interpretacionMs:number;revisionMs:number;origenes:Record<"comprension"|"presentacion"|"entrada"|"indeterminado",number>};
 const objeto=(x:unknown):x is Record<string,unknown>=>typeof x==="object"&&x!==null&&!Array.isArray(x);
 export function resumirAprendizaje(datos:unknown):Grupo[]{
  if(!Array.isArray(datos))throw new Error("DATOS_INVALIDOS");
@@ -11,7 +12,7 @@ export function resumirAprendizaje(datos:unknown):Grupo[]{
   const modelo=typeof f.modelo==="string"?f.modelo:null;
   const clave=JSON.stringify([f.version_prompt,modelo]);
   let g=grupos.get(clave);
-  if(!g){g={version:f.version_prompt,modelo,total:0,fieles:0,conRevision:0,campos:0,descartadas:0,graves:0,gravedadEvaluada:0,interaccionesMedidas:0,interaccionesRevision:0,enviosMedidos:0,intentosEnvio:0,enviosPrimerIntento:0,confirmacionesMedidas:0,confirmacionesRevision:0,cierresMedidos:0,cierresUnaActivacion:0,guardadosMedidos:0,guardadoMs:0,tiempos:0,interpretacionMs:0,revisionMs:0,origenes:{comprension:0,presentacion:0,entrada:0,indeterminado:0},correcciones:Object.fromEntries(CAMPOS.map(c=>[c,0])) as Record<Campo,number>};grupos.set(clave,g);}
+  if(!g){g={version:f.version_prompt,modelo,total:0,fieles:0,fielesSinPendientes:0,conRevision:0,campos:0,descartadas:0,graves:0,gravedadEvaluada:0,interaccionesMedidas:0,interaccionesRevision:0,enviosMedidos:0,intentosEnvio:0,enviosPrimerIntento:0,confirmacionesMedidas:0,confirmacionesRevision:0,cierresMedidos:0,cierresUnaActivacion:0,guardadosMedidos:0,guardadoMs:0,tiempos:0,interpretacionMs:0,revisionMs:0,origenes:{comprension:0,presentacion:0,entrada:0,indeterminado:0},correcciones:Object.fromEntries(CAMPOS.map(c=>[c,0])) as Record<Campo,number>};grupos.set(clave,g);}
   g.total++;
   const primera=f.final[0];const m=objeto(primera)&&objeto(primera.medicion)?primera.medicion:null;
   if(m&&m.version===f.version_prompt){
@@ -27,8 +28,11 @@ export function resumirAprendizaje(datos:unknown):Grupo[]{
    if(typeof m.guardadoMs==="number"&&Number.isSafeInteger(m.guardadoMs)&&m.guardadoMs>=0&&m.guardadoMs<=120000){g.guardadosMedidos++;g.guardadoMs+=m.guardadoMs;}
    if(m.origen==="comprension"||m.origen==="presentacion"||m.origen==="entrada")g.origenes[m.origen]++;else g.origenes.indeterminado++;
   }else g.origenes.indeterminado++;
-  if(f.veredicto==="bien"&&f.campos_corregidos===0&&f.descartadas===0&&!(typeof f.falto==="string"&&f.falto.trim()))g.fieles++;
+  const sinFalto=!(typeof f.falto==="string"&&f.falto.trim());
+  if(f.veredicto==="bien"&&f.campos_corregidos===0&&f.descartadas===0&&sinFalto)g.fieles++;
   else g.conRevision++;
+  // Misma regla estricta, pero sin contar «Por definir»/«Dejar pendiente» sobre un campo que la IA dejó vacío.
+  if(f.veredicto==="bien"&&f.descartadas===0&&sinFalto&&cambiosDeSignificado(f)===0)g.fielesSinPendientes++;
   g.campos+=f.campos_corregidos;g.descartadas+=f.descartadas;
   const vistos=new Set<Campo>();
   for(const tarea of f.final){if(!objeto(tarea)||!Array.isArray(tarea.cambios))continue;
@@ -37,6 +41,42 @@ export function resumirAprendizaje(datos:unknown):Grupo[]{
   for(const c of vistos)g.correcciones[c]++;
  }
  return [...grupos.values()];
+}
+
+// Cambios que alteran el significado. Usa `sinDato` guardado o, en registros previos, la propuesta original;
+// si no hay cómo saberlo, conserva el conteo estricto (no imputa).
+function cambiosDeSignificado(f:Record<string,unknown>):number{
+ if(!Array.isArray(f.final))return Number(f.campos_corregidos)||0;
+ const propuesta=Array.isArray(f.propuesta)?f.propuesta:null;
+ let n=0;
+ for(const t of f.final){
+  if(!objeto(t)||!Array.isArray(t.cambios))continue;
+  let neutros:unknown[]=Array.isArray(t.sinDato)?t.sinDato:[];
+  if(!Array.isArray(t.sinDato)&&propuesta){
+   const o=propuesta.find(x=>objeto(x)&&x.id===t.id);
+   if(objeto(o))neutros=sinDatoRespondido({quien:o.quien as string|null,monto:o.monto as string|null},{quien:t.quien as string|null,monto:t.monto as string|null});
+  }
+  n+=t.cambios.filter(c=>!neutros.includes(c)).length;
+ }
+ return f.final.some(t=>objeto(t)&&Array.isArray(t.cambios))?n:Number(f.campos_corregidos)||0;
+}
+
+// La especificación (RUTA-PRUEBA-REAL §2 ter) calcula el nivel «por versión del intérprete».
+// El respaldo automático entre modelos reparte la muestra; aquí se suman los modelos de una misma versión.
+export function agruparPorVersion(grupos:readonly Grupo[]):Grupo[]{
+ const porVersion=new Map<string,Grupo>();
+ for(const g of grupos){
+  const a=porVersion.get(g.version);
+  if(!a){porVersion.set(g.version,{...g,origenes:{...g.origenes},correcciones:{...g.correcciones}});continue;}
+  for(const k of Object.keys(g) as (keyof Grupo)[]){
+   const v=g[k];
+   if(typeof v==="number")(a as Record<string,unknown>)[k]=(a[k] as number)+v;
+  }
+  for(const o of Object.keys(g.origenes) as (keyof Grupo["origenes"])[])a.origenes[o]+=g.origenes[o];
+  for(const c of Object.keys(g.correcciones) as Campo[])a.correcciones[c]+=g.correcciones[c];
+  a.modelo=[...new Set([...(a.modelo??"").split(" + ").filter(Boolean),...(g.modelo?[g.modelo]:[])])].sort().join(" + ")||null;
+ }
+ return [...porVersion.values()];
 }
 
 // Nivel observado, nunca certificación. Los niveles 4/5 requieren evidencia aún no disponible.

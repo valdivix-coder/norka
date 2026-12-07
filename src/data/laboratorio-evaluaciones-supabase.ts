@@ -43,7 +43,7 @@ export async function evaluacionesRecientes(c:Config,cuentaId:string,familiaId?:
 
 export async function evaluacionesParaAprendizaje(c:Config,cuentaId:string,familiaId:string){
  const u=new URL("/rest/v1/laboratorio_evaluaciones",c.url);
- u.searchParams.set("select","version_prompt,modelo,veredicto,campos_corregidos,descartadas,final,falto");
+ u.searchParams.set("select","version_prompt,modelo,veredicto,campos_corregidos,descartadas,propuesta,final,falto");
  u.searchParams.set("cuenta_id","eq."+cuentaId);
  u.searchParams.set("familia_id","eq."+familiaId);
  u.searchParams.set("order","creada_en.desc,id.desc");
