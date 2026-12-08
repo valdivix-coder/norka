@@ -1,5 +1,8 @@
 # Ahora
 
+**8-dic-2026 · S-5, CI general del ensayo emulado.** c0f63a8: arnés 48157163513 success (470), navegador 48157163603 failure en captura.py:57 al esperar encabezado Set-Cookie de una respuesta Server Action. El filtro acepta cualquier acción; se propone al auditor aislar la primera visita en contexto nuevo conservando las aserciones. Consulta registrada arriba en inteligencia/CONSULTAS-AUDITOR.md. El nuevo ensayo local completó 9/9; aceptación A1 física pendiente. Rama de ensayo no integrada; fase-2 conserva 88ca9a2, última entrega verde. No se alteran pruebas existentes mientras se resuelve S-5. Reversión del ensayo por su commit; avance 19 %.
+
+
 **8-dic-2026 · Ensayo A1 emulado suplementario.** Se automatizaron nueve recorridos en perfil iPhone 13 con Chromium, backend local ficticio y voz inyectada: 9/9 completados; medianas sintéticas 1,4 / 2,0 / 5,8 s. Fuente de aplicación 88ca9a2, v1.12. Escritura 100 ms/tecla, regreso visible generado y nueva pestaña como sustituto técnico de frío; no mide iOS ni la red de gru1. WebKit no ejecutable por librerías de sistema ausentes. Informe y paso a paso: fases/ENSAYO-A1-EMULADO-2026-12-08.md; script tests/navegador/medicion-sintetica.py, solo loopback. No acredita A1: MEDICION-2-9 v2 exige tiempos de iPhone físico. La propietaria solo realiza acciones y envía valores o recortes de la línea Medición; el ejecutor calcula las medianas. Avance acreditado 19 %, A1 físico y A2 autorizado pendientes. Reversión: retirar el ensayo suplementario; no cambia la app ni el protocolo.
 
 

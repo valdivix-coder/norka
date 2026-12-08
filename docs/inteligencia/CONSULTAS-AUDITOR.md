@@ -1,5 +1,20 @@
 # Consultas al auditor
 
+## 8-dic-2026 · S-5 · Comprobación de cookie en CI general del ensayo emulado
+
+```text
+CONSULTA AL AUDITOR · 2026-12-08 · señal S-5
+Rama y commit: ejecutor/ensayo-a1-emulado @ c0f63a8
+Contexto: la propietaria pidió ejecutar nueve recorridos con iPhone 13 emulado y explicar el mínimo físico. El nuevo script solo usa fixtures y loopback. Los nueve recorridos locales completaron; MEDICION-2-9 v2 se conserva como puerta física.
+Qué pasó: arnés CI 48157163513 success (470 pruebas). Navegador 48157163603 failure en tests/navegador/captura.py:57: assert "remo-ultima-familia=" in ((await (await recordada.value).all_headers()).get("set-cookie", "")).
+Observación: la espera de respuesta de las líneas 53–57 filtra cualquier POST con next-action. Se ejecuta después de capturas/voz y de borrar la cookie en un contexto que ya ha enviado acciones. Hipótesis: puede coincidir con otra acción pendiente o una visita que ya recuerda la familia, sin Set-Cookie. La corrida anterior del mismo código de app sí pasó en 48068841412.
+Qué propongo y por qué: aislar la primera visita del control de cookie en un contexto nuevo con sesión ficticia, sin acciones previas, conservar la comprobación del encabezado y del valor/HttpOnly/SameSite en el navegador. Esto preserva la exigencia funcional de la prueba.
+Alternativas: 1) esperar la respuesta específica de recordarFamiliaAccion; 2) controlar el establecimiento inicial en un contexto independiente. Prefiero 2 por evitar depender del ID compilado de la Server Action.
+Qué no se ejecutó: no se alteró la prueba fallida, no se repitió para buscar verde, no se integró c0f63a8 en fase-2, no hubo Gemini ni datos reales.
+Pregunta: ¿Apruebas aislar esta comprobación existente en contexto nuevo manteniendo sus aserciones, o debe corregirse antes otro comportamiento de la aplicación?
+```
+
+
 Registro de las consultas del modelo ejecutor al modelo auditor (formato y señales en `docs/ENCARGO-EJECUTOR.md`, secciones 5 y 6). La más nueva va arriba. Debajo de cada consulta se copia la respuesta del auditor y lo que se hizo con ella.
 
 ---

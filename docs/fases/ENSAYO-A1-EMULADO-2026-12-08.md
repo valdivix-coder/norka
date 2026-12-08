@@ -47,3 +47,7 @@ Si Playwright ya tiene Chromium instalado se omite REMO_QA_CHROMIUM. El script r
 El cronómetro ya está integrado: no hace falta operar otro cronómetro durante las acciones. Después de recibir las cifras se aplica S-1. A2, examen oficial V6, conserva su autorización específica pendiente. Avance acreditado 19 %.
 
 Reversión de esta entrega: retirar el script y este informe. La captura de la aplicación y el protocolo permanecen disponibles.
+
+## CI general y publicación
+
+Arnés local y CI 48157163513: 470/470 aprobadas. La CI de navegador 48157163603 falló en una prueba existente de captura.py:57 al comprobar Set-Cookie tras esperar cualquier Server Action. El nuevo ensayo de nueve recorridos se ejecutó por separado y sus nueve resultados se conservan. La causa de la intermitencia del control de cookie queda como hipótesis; consulta S-5 en CONSULTAS-AUDITOR.md. No se modificó la aserción para obtener verde ni se integró la rama roja en fase-2. El piloto permanece en 88ca9a2.
