@@ -518,3 +518,6 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
 - **Encargo:** nunca proponer un commit en rojo; usar la fecha real.
 
 **Vuelta atrás:** solo documentos y dos frases de desarrollo.
+
+
+**8-dic-2026 · A1-bis M · remo 1.8.** Rama ejecutor/c2-recurrencias avanzada sin fusión de acc8d66 a ad3a2e8 (CI base arnés 47970188892 y recorrido 47970188891, success). Cronómetro opcional local: ?medir=1 activa remo-medir en localStorage; ?medir=0 lo apaga. Conserva en memoria inicio frío o regreso visible, Capturar/pointerdown, primera y última edición, Guardar y recibo visible. Texto desglosa total/app/escritura; voz mide pointerdown→recibo. Solo el interruptor persiste; las marcas no se incorporan a capturas, servidor ni IndexedDB. Se reutiliza el texto secundario de la guía 4.0 §§7.13, 7.33 y 12. Núcleo con controles de tramos y marcas inválidas; recorrido de captura con screenshots 390 oscuro y 360 claro, permiso de dictado simulado. Avance acreditado 19 %. Falta decidir modalidad §12 de texto, autorización del examen V6 y autorización de integración de M; no se encontró autorización permanente registrada. Reversión: revertir el commit M; apagar con ?medir=0. O1 es el paso siguiente.

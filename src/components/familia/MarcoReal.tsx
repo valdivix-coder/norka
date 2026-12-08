@@ -1,4 +1,5 @@
 "use client";
+import {MedicionRecibo,tocarCapturaMedida,teclaCapturaMedida,guardarCapturaMedida} from "@/lib/medicion-captura-web";
 import { createContext,useContext,useState,useSyncExternalStore,useEffect,useRef,useCallback,useMemo,type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { vozWeb,vibracionWeb } from "@/data/voz-web";
@@ -39,6 +40,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   useEffect(()=>()=>sesionVoz.current?.cancelar(),[]);
   const [texto,escribir]=useState("");
   const [ocupada,ocupar]=useState(false);
+  const [reciboMedido,ponerReciboMedido]=useState<{numero:number;origen:"texto"|"voz"}|null>(null);
   const [aviso,avisar]=useState("");
   useEffect(()=>{
     if(!aviso||aviso===m.errorGuardar||aviso===textos.vozError)return;
@@ -90,6 +92,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   },[sincronizar]);
   async function enviar(valor=texto,fuente=origen.current){
     if(enviando.current||!valor.trim()) return;
+    guardarCapturaMedida();
     enviando.current=true;ocupar(true);avisar("");
     const entrada:CapturaPendiente={id:id.current??crypto.randomUUID(),texto:valor,origen:fuente,familiaId,cuentaId};
     id.current=entrada.id;
@@ -100,6 +103,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
       try{await colaCapturasWeb.guardar(entrada);local=true;}catch{/* alternativa en línea */}
       if(!local){const r=await guardar(entrada);ponerResultado({id:r.tarea_id,captura_id:r.captura_id,familia_id:familiaId,titulo:entrada.texto,revision:0});avisar(textos.guardada);router.refresh();}
       else {ponerPendientes((await colaCapturasWeb.listar(cuentaId,familiaId)).length);avisar(textos.enCola);}
+      ponerReciboMedido(r=>({numero:(r?.numero??0)+1,origen:fuente}));
       escribir("");id.current=null;origen.current="texto";abrir(false);
       if(fuente==="voz")vibracionWeb.corta();
       if(local) void sincronizar();
@@ -147,10 +151,11 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     }catch{ponerErrorEdicion(textos.errorEdicion);}
     finally{cambiando.current=false;ocupar(false);}
   }
-  return <captura.Provider value={()=>abrir(true)}>
+  function abrirCaptura(){tocarCapturaMedida();ponerReciboMedido(null);abrir(true);}
+  return <captura.Provider value={abrirCaptura}>
     <gestionCaptura.Provider value={{abrir:abrirGestion,bloqueada:ocupada||!enLinea||editando||abierta||grabando}}>
     <Marco baseRuta={`/familia/${familiaId}`} nombrePerfil={nombre} colorPerfil={color}
-      logotipo={logotipo} isotipo={isotipo} abrirCaptura={()=>abrir(true)}
+      logotipo={logotipo} isotipo={isotipo} abrirCaptura={abrirCaptura}
       voz={{disponible:vozWeb.disponible,iniciar:iniciarVoz,terminar:terminarVoz,cancelar:cancelarVoz,grabando,texto:dictado}}
       extra={objetivo?<HojaInferior titulo={objetivo.descartar?textos.eliminar:textos.editar} cerrar={()=>{if(!cambiando.current){ponerObjetivo(null);ponerErrorEdicion("");}}}>
         {objetivo.descartar?<div className={s.pila}>
@@ -167,7 +172,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
         <form className={s.pila} onSubmit={e=>{e.preventDefault();void enviar();}}>
           <label className={s.campo}><span>{m.capturaAyuda}</span>
             <textarea className={s.entradaCampo} data-enfoque-inicial="" rows={4} value={texto} disabled={ocupada}
-              onChange={e=>{escribir(e.target.value);id.current=null;}} placeholder={m.capturaCampo}/>
+              onChange={e=>{teclaCapturaMedida();escribir(e.target.value);id.current=null;}} placeholder={m.capturaCampo}/>
           </label>
           {aviso&&<p role="status">{aviso}</p>}
           <Boton principal type="submit" disabled={ocupada||!texto.trim()}>{ocupada?m.guardando:m.enviara}</Boton>
@@ -186,6 +191,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
         <Boton texto disabled={!enLinea} onClick={()=>void sincronizar()}>{m.reintentar}</Boton>
       </section>}
       {!abierta&&!editando&&aviso&&<p role="status" className={`${s.aviso} ${s.avisoCaptura}`}>{aviso}</p>}
+      {!abierta&&!editando&&(aviso===textos.guardada||aviso===textos.enCola)&&reciboMedido&&<MedicionRecibo key={reciboMedido.numero} origen={reciboMedido.origen}/>}
       {resultado&&<ResultadoCaptura filas={[{id:resultado.id,titulo:resultado.titulo,tipo:"tarea",porRevisar:true}]}
         ocupada={ocupada||!enLinea} editar={id=>{if(id===resultado.id)abrirGestion(resultado);}}
         deshacer={()=>void cambiar(true,resultado)} cerrar={()=>{ponerResultado(null);ponerErrorEdicion("");}}

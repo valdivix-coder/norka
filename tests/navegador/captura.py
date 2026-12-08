@@ -16,6 +16,34 @@ async def main(red):
         page=await ctx.new_page()
         errores=[]
         page.on("pageerror",lambda e:errores.append(str(e)))
+        # M: recibos locales, activación persistente y apagado en otra URL.
+        await page.add_init_script("""window.SpeechRecognition = class {
+            start() {}
+            stop() { this.onresult({results: [[{transcript: 'Guardar idea ficticia'}]]}); this.onend(); }
+            abort() {}
+        }""")
+        for ancho,tema in [(390,"oscuro"),(360,"claro")]:
+            await page.set_viewport_size({"width":ancho,"height":800})
+            await page.goto(BASE+"/hoy?medir=1")
+            await page.evaluate("(t)=>document.documentElement.dataset.tema=t",tema)
+            boton=page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True)
+            await boton.click()
+            await page.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill("Idea ficticia medida")
+            await page.get_by_role("button",name="Enviar",exact=True).click()
+            medida=page.get_by_text("Medición: total",exact=False)
+            await expect(medida).to_be_visible()
+            await page.screenshot(path=str(OUT/f"medicion-{ancho}-{tema}.png"),full_page=True)
+            assert await page.evaluate('localStorage.getItem("remo-medir")')=="1"
+        await page.goto(BASE+"/hoy")
+        boton=page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True)
+        await boton.hover()
+        await page.mouse.down()
+        await expect(boton).to_have_attribute("data-grabando","true")
+        await page.mouse.up()
+        await expect(page.get_by_text("Medición: presionar",exact=False)).to_be_visible()
+        await page.goto(BASE+"/hoy?medir=0")
+        assert await page.evaluate('localStorage.getItem("remo-medir")')=="0"
+        await page.set_viewport_size({"width":360,"height":800})
         # La entrada principal debe llevar a la familia real, no a la muestra.
         await page.goto(URL+"/")
         await expect(page).to_have_url(URL+"/cuenta")
