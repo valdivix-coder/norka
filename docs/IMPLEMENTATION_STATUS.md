@@ -1,5 +1,8 @@
 # Estado de la implementación
 
+**8-dic · C2 V7.7: corpus sintético de 30 casos (20 sin fecha y 10 con fecha explícita), controles de hora y prueba anticopia de cinco palabras normalizadas. Sin Gemini, sin cambio de validador ni corpus oficial; CI pendiente de verificar. Reversión: revertir el commit C2. Avance acreditado sin cambios: 19 %. Próximo C3 tras CI verde; A1 espera 9 tiempos y A2 autorización de integración.**
+
+
 **7-dic · Quinto ciclo L5/L6.** CI de cierre del ciclo 4 aprobada 3/3 (47861742539, 47861742526, 47861742475). Auditoría de cobertura L5 sin telemetría nueva y consolidador L6 de casos adjudicados, siete controles nuevos aprobados en arnés. Protocolo físico L2.4 de ocho controles preparado; requiere revisión exacta disponible y prueba humana. 4/30, 15% ponderado, fase 3 0/11; no fusión, migración, Gemini ni reserva oficial. Evidencia: `docs/inteligencia/INFORME-L5-L6-CICLO-5-2026-12-07.md`.
 
 **7-dic · Cuarto ciclo L5/L6.** Recorrido familiar completo incorporado a CI, recarga offline y sincronización sin duplicados aprobadas (47861050907). Retorno explícito desde shell ante evento online, caché pública renovada sin tocar IndexedDB. Panel mide cierre de revisión en una activación sin cambios (arnés 47861271997 aprobado); abandonos y toque físico no acreditados. Preflight de custodia L6, sin reserva ni Gemini. Matriz actualizada, 4/30 y 15% ponderado; 2.4 parcial por validación física/accesibilidad. Fase 3 0/11. Sin fusión ni migración. Evidencia y reversión: `docs/inteligencia/INFORME-L5-L6-CICLO-4-2026-12-07.md`.

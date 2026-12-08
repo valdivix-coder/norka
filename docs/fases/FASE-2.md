@@ -1,5 +1,8 @@
 # Fase 2 — Captura
 
+**8-dic · C2 V7.7: corpus sintético de 30 casos (20 sin fecha y 10 con fecha explícita), controles de hora y prueba anticopia de cinco palabras normalizadas. Sin Gemini, sin cambio de validador ni corpus oficial; CI pendiente de verificar. Reversión: revertir el commit C2. Avance acreditado sin cambios: 19 %. Próximo C3 tras CI verde; A1 espera 9 tiempos y A2 autorización de integración.**
+
+
 **4-dic · 2.2, 2.3, 2.7 y 2.9.** Si llega otra captura mientras se sincroniza, se solicita otra pasada serial sin esperar 30 s. La vista de emergencia revalida cuenta y familia al guardar; el contexto ambiguo queda como borrador sin destino. El arnés simula también caída del origen con red del navegador encendida y no envía ese borrador hasta confirmación. [Guion de iPhone](GUIA-PRUEBA-FASE-2-IPHONE.md). Sin cambios de OAuth, Supabase, laboratorio o Gemini. Reversión: revertir esta revisión, conservar IndexedDB y volver a publicar la versión pública anterior del worker.
 
 **Entrada única y laboratorio:** portada animada compartida por `/` y `/entrar`; Google directo, sesión válida a Cuenta, invitaciones y errores preservados. Texto «Ayúdanos a entrenar la IA de remo», marca en minúsculas y aviso de nombres externos retirado del tutorial y captura; se mantiene la instrucción de órdenes inventadas. Sin cambios de OAuth, datos, IA ni producción. Pruebas de navegador actualizadas; ejecución y verificación física pendientes. Reversión: revertir el commit de esta revisión.

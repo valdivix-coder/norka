@@ -1,5 +1,8 @@
 # Ahora
 
+**8-dic · C2 V7.7: corpus sintético de 30 casos (20 sin fecha y 10 con fecha explícita), controles de hora y prueba anticopia de cinco palabras normalizadas. Sin Gemini, sin cambio de validador ni corpus oficial; CI pendiente de verificar. Reversión: revertir el commit C2. Avance acreditado sin cambios: 19 %. Próximo C3 tras CI verde; A1 espera 9 tiempos y A2 autorización de integración.**
+
+
 **8-dic · Encargo del ejecutor, revisión 2 (tras su primera respuesta).**
 - **Niveles de capacidad:** el ejecutor declara N1, N2 o N3 con una prueba. Sin terminal, la CI es su arnés.
 - **Base determinista:** el 404 en `fase-2` es lo esperado.
