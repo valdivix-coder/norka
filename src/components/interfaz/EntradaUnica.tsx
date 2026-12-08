@@ -1,3 +1,5 @@
+import {cookies} from "next/headers";
+import {destinoInicial,COOKIE_ULTIMA_FAMILIA} from "@/lib/familia/destino-inicial";
 import Link from "next/link";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -9,7 +11,7 @@ import s from "@/components/interfaz/interfaz.module.css";
 import bienvenida from "@/components/interfaz/bienvenida.module.css";
 import { proveedoresConfigurados } from "@/lib/entrada/proveedores";
 import { rutaSiguiente } from "@/lib/entrada/cookies";
-import { cuentaActual } from "@/lib/familia/cuenta";
+import { cuentaActual,almacenFamilias } from "@/lib/familia/cuenta";
 type Props = { searchParams: Promise<{ code?: string; error?: string; siguiente?: string }>; portada?: boolean };
 
 export async function EntradaUnica({ searchParams, portada = false }: Props) {
@@ -21,7 +23,13 @@ export async function EntradaUnica({ searchParams, portada = false }: Props) {
     ? entrada.errores[error as keyof typeof entrada.errores]
     : error ? entrada.errores.incompleto : null;
   // Una sesión válida no necesita pasar de nuevo por Google.
-  if (!mensajeError && await cuentaActual()) redirect(destino ?? "/cuenta");
+  const cuenta = !mensajeError ? await cuentaActual() : null;
+  if (cuenta) {
+    if (destino) redirect(destino);
+    const familias=await almacenFamilias().familiasDeCuenta(cuenta);
+    const ultima=(await cookies()).get(COOKIE_ULTIMA_FAMILIA)?.value;
+    redirect(destinoInicial(familias,ultima));
+  }
   const google = proveedoresConfigurados().includes("google");
   return (
     <main className={`${s.entrada} ${bienvenida.portada}`}>

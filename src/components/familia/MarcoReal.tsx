@@ -1,4 +1,5 @@
 "use client";
+import {recordarFamiliaAccion} from "@/app/familia/ultima-acciones";
 import {MedicionRecibo,tocarCapturaMedida,teclaCapturaMedida,guardarCapturaMedida} from "@/lib/medicion-captura-web";
 import { createContext,useContext,useState,useSyncExternalStore,useEffect,useRef,useCallback,useMemo,type ReactNode } from "react";
 import { useRouter } from "next/navigation";
@@ -31,6 +32,7 @@ const conectadoServidor = () => true;
 export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logotipo, isotipo }: {
   children:ReactNode;familiaId:string;cuentaId:string;nombre:string;color:string;logotipo:ReactNode;isotipo:ReactNode;
 }) {
+  useEffect(()=>{void recordarFamiliaAccion(familiaId,cuentaId).catch(()=>{});},[familiaId,cuentaId]);
   const [abierta,abrir]=useState(false);
   const [grabando,ponerGrabando]=useState(false);
   const [dictado,ponerDictado]=useState("");

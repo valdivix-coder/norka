@@ -41,13 +41,16 @@ async def main(red):
         await expect(boton).to_have_attribute("data-grabando","true")
         await page.mouse.up()
         await expect(page.get_by_text("Medición: presionar",exact=False)).to_be_visible()
-        await page.goto(BASE+"/hoy?medir=0")
+        async with page.expect_response(lambda r: r.request.method == "POST" and "next-action" in r.request.headers) as recordada:
+            await page.goto(BASE+"/hoy?medir=0")
+        await (await recordada.value).finished()
+        ultima=next(c for c in await ctx.cookies() if c["name"]=="remo-ultima-familia")
+        assert ultima["value"]==FAMILIA and ultima["httpOnly"] and ultima["sameSite"]=="Lax"
         assert await page.evaluate('localStorage.getItem("remo-medir")')=="0"
         await page.set_viewport_size({"width":360,"height":800})
         # La entrada principal debe llevar a la familia real, no a la muestra.
         await page.goto(URL+"/")
-        await expect(page).to_have_url(URL+"/cuenta")
-        await page.get_by_role("link",name="Mi familia",exact=True).click()
+        await expect(page).to_have_url(BASE+"/hoy")
         await expect(page).to_have_url(BASE+"/hoy")
         # La muestra también ofrece acceso explícito a la cuenta real.
         await page.goto(URL+"/muestra/pantallas/hoy")
