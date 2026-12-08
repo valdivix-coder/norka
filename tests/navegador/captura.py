@@ -18,7 +18,7 @@ async def main(red):
         page.on("pageerror",lambda e:errores.append(str(e)))
         # M: recibos locales, activación persistente y apagado en otra URL.
         await page.add_init_script("""window.SpeechRecognition = class {
-            start() {}
+            start() { this.onstart?.(); }
             stop() { this.onresult({results: [[{transcript: 'Guardar idea ficticia'}]]}); this.onend(); }
             abort() {}
         }""")
