@@ -1,5 +1,14 @@
 # Ahora
 
+**8-dic · Encargo del ejecutor, revisión 2 (tras su primera respuesta).**
+- **Niveles de capacidad:** el ejecutor declara N1, N2 o N3 con una prueba. Sin terminal, la CI es su arnés.
+- **Base determinista:** el 404 en `fase-2` es lo esperado.
+- **Señal S-3:** no aplica al examen de V6, que el auditor ya aprobó.
+- **Lectura y formato:** lectura del prompt maestro por secciones y lista de control compacta.
+- **Pasos ya hechos:** A1, guion `docs/fases/MEDICION-2-9.md` (falta que envíes 9 tiempos), y C1, convención de fechas resuelta. El ejecutor empieza en C2.
+- **CI:** navegador y SQL ahora también corren en `ejecutor/**`, `claude/**` y `fase-3`.
+- **Detalle:** `docs/inteligencia/CONSULTAS-AUDITOR.md`.
+
 **8-dic · Plan de avance a la fase 3 y encargo del modelo ejecutor.**
 - Desde ahora avanza el **modelo ejecutor**, con `docs/ENCARGO-EJECUTOR.md`, que reemplaza a `ENCARGO-EJECUTOR-RUTA-23`, y `docs/PLAN-AVANCE-FASE-3.md`.
 - **Cuatro vías:** A puerta de fase 2, B fase 3, C inteligencia en paralelo y D laboratorio y arreglos. Hay 17 señales que obligan a consultar al auditor; las consultas quedan en `docs/inteligencia/CONSULTAS-AUDITOR.md`.

@@ -1,7 +1,7 @@
 name: Navegador fase 1
 on:
   push:
-    branches: [fase-1, fase-2]
+    branches: [fase-1, fase-2, fase-3, 'ejecutor/**', 'claude/**']
     paths:
       - 'src/**'
       - 'public/**'

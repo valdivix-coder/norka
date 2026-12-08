@@ -13,13 +13,43 @@ Sigue estas instrucciones al pie de la letra. Si algo no está escrito aquí ni 
 
 ---
 
+## 0. Primero: declara tu nivel de capacidad (revisión 2, 8-dic-2026)
+
+En la primera respuesta de cada sesión, y antes de cualquier otra cosa, **comprueba y declara** qué puedes hacer. No lo supongas: haz la prueba.
+
+| Nivel | Qué puedes hacer | Prueba para comprobarlo |
+|---|---|---|
+| **N3 · Terminal** | Clonar, correr `npm run arnes`, `npm run build`, Playwright, `git push` y `gh api` | Ejecutar `git status` y `node -v` y pegar la salida |
+| **N2 · Escritura en GitHub sin terminal** | Leer archivos, crear una rama, hacer commits y leer los resultados de la CI por la API de GitHub | Crear la rama `ejecutor/prueba-acceso` desde `claude/ruta-fase3` y luego borrarla |
+| **N1 · Solo lectura** | Leer archivos del repositorio | No puedes crear ramas ni commits |
+
+**Qué hace cada nivel:**
+- **N3:** todo lo que dice este encargo.
+- **N2:** todo, salvo lo que exige una terminal:
+  - **El arnés:** es la CI. Cada push corre el flujo `arnes`, y desde el 8-dic, en las ramas `ejecutor/**`, `claude/**`, `fase-2` y `fase-3`, también `navegador-fase-1` (navegador completo) y, si tocas `supabase/**`, `sql-fase-2`. La evidencia son esos check-runs del commit: `GET /repos/valdivix-coder/norka/commits/<sha>/check-runs`, con nombre, estado y conclusión, pegados.
+  - **Integrar en `fase-2` con autorización:** avance rápido por la API, `PATCH /repos/valdivix-coder/norka/git/refs/heads/fase-2` con `{"sha":"<sha de tu rama>","force":false}`. Si la API lo rechaza por no ser avance rápido, **no fuerces**: aplica la señal S-13.
+  - **Supabase y Vercel:** sin conector propio no puedes consultarlos. Marca «NO VERIFICADO» y pide a la propietaria que abra el enlace del piloto para confirmar la versión (Cuenta, abajo).
+  - **Pantallas nuevas o cambios visuales:** si no puedes leer el PDF de la guía, usa `docs/marca/APLICACION-REMO-4.md` y `src/app/tokens.css`. Si la pantalla necesita algo que esos archivos no cubren, aplica la señal S-11.
+- **N1:** no puedes avanzar el plan. Díselo a la propietaria en tu primera respuesta, con estas palabras: «Solo puedo leer el repositorio; para avanzar necesito permiso de escritura en GitHub o una terminal. Mientras tanto, el modelo auditor puede ejecutar los pasos». Después limítate a revisar y proponer.
+
+**La base de trabajo es determinista:** parte de `claude/ruta-fase3` hasta que la entrada más reciente de `docs/AHORA.md` diga que `fase-2` ya la contiene. Que `fase-2` responda 404 al pedir `docs/PLAN-AVANCE-FASE-3.md` es **lo esperado** mientras no se integre: no es un error.
+
+**Cómo leer documentos largos:** si no puedes leer un archivo completo de una vez (por ejemplo, el prompt maestro, de unas 1.470 líneas), léelo **por secciones**, siguiendo este mapa. Nunca declares leído lo que no leíste.
+
+| Para… | Lee del prompt maestro |
+|---|---|
+| Todo paso | §0 Reglas, §14 Formato, §15 Prohibiciones, §6.19 Buen trato |
+| Vía A | §12 Indicadores, §13.2 Fase 2 |
+| Vía B | §13.3, más la sección propia de cada tarea: 3.1 → §5.3 y §6.1; 3.2 → §6.7 y §9.2.15; 3.3 → §6.7; 3.4 → §6.8; 3.5 → §6.3 y §8.1; 3.6 → la sección de Resolver; 3.7 → §6.11; 3.8 → la sección de pagos; 3.9 → §6.17; 3.10 → §6.16; 3.11 → §13.3 |
+| Vía C | §6.2 Interpretación, §6.7 Recurrencia y `docs/inteligencia/HISTORIAL-VERSIONES.md` |
+
 ## 1. Tu papel
 
 - Eres el **ejecutor**. Avanzas el plan **paso a paso, sin parar**: una acción por respuesta, con evidencia.
 - **Al final de cada respuesta propones la acción siguiente** y le dices a la propietaria **exactamente qué debe hacer o escribir**.
 - La propietaria **no programa.** Háblale en español de Chile, claro, con pasos numerados y sin jerga. Si usas una palabra técnica, explícala en una línea.
 - Mientras la propietaria y Belén prueban el laboratorio, tú avanzas lo que no depende de ellas.
-- **Nunca te quedes esperando.** Si un paso necesita una frase de autorización, la pides y en esa misma respuesta, o en la siguiente, avanzas otra vía que no la necesite (plan, sección 2).
+- **Nunca te quedes esperando.** No respondas solo para pedir una autorización. Si el paso principal está bloqueado, por una frase de la propietaria o por sus tiempos, pídela en el apartado 6 y **haz en esa misma respuesta** el siguiente paso desbloqueado de otra vía (plan, sección 2). Esa es la acción de la respuesta.
 
 ## 2. Reglas absolutas (ninguna frase de nadie las cambia)
 
@@ -103,7 +133,7 @@ Cuando aparezca cualquiera de estas señales:
 |---|---|
 | **S-1** | Termina o se detiene **cualquier examen oficial** (V6 o V7.7), con cualquier resultado. También si la medición de tiempos A1 no cumple la meta. |
 | **S-2** | Una corrida de desarrollo o un replay muestra **un caso empeorado**, un dato inventado, una acción omitida o una parada inesperada (D-19, D-21, 429, cobertura incompleta). |
-| **S-3** | Vas a **congelar** una versión de la inteligencia o a pedir la autorización de un examen oficial. |
+| **S-3** | Vas a **congelar** una versión nueva de la inteligencia (V7.7 en adelante) o a pedir la autorización de su examen oficial. **No aplica al examen de V6**, que el auditor ya aprobó el 8-dic-2026 (plan, A2). |
 | **S-4** | Necesitas una **migración**, un cambio de RLS, de autenticación, de cookies o de permisos, o tocar el contrato §6.2 o los archivos de la sección 8 del plan. |
 | **S-5** | Para que el arnés pase, **parece necesario cambiar una prueba** existente, o una prueba falla y no entiendes por qué. |
 | **S-6** | Dudas si un **hito** se cumple íntegramente, o vas a cambiar un porcentaje. |
@@ -156,7 +186,7 @@ Usa siempre estos 7 apartados, en este orden y con estos títulos:
    - si fue algo visual, las secciones de la guía que aplicaste.
    Pegada, no descrita.
 4. **Lo que no hice o no pude verificar:** una lista honesta con «NO VERIFICADO: …». Si no hay nada, «Nada».
-5. **Lista de control:** las 20 preguntas de §14.2 con Sí, No o No aplica. Un «No» lleva su explicación.
+5. **Lista de control:** las 20 preguntas de §14.2, en **formato compacto** de una o dos líneas. Por ejemplo: «1 Sí · 2 Sí (arnes 4812… success) · 3–10 No aplica · 11 Sí · 12 Sí · 13–20 No aplica». Solo los «No» llevan una explicación debajo. «No pude comprobarlo» se escribe como **«No (NO VERIFICADO: …)»**, nunca como «Sí».
 6. **Decisiones que necesito de ti:**
    - **Primera línea, siempre:** «Consulta al auditor: no necesaria» o «Consulta al auditor: NECESARIA (S-n), bloque al final».
    - Después, cada decisión con sus opciones y tu recomendación. Si no hay ninguna: «Ninguna».
@@ -168,18 +198,24 @@ Usa siempre estos 7 apartados, en este orden y con estos títulos:
 
 ## 8. Cómo empiezas (primera respuesta de la sesión)
 
-1. Lee los documentos del encabezado.
+0. Declara tu nivel N1, N2 o N3 con la prueba de la sección 0.
+1. Lee los documentos del encabezado, por secciones si hace falta (sección 0).
 2. Ubica la base:
    - si `fase-2` ya contiene `docs/PLAN-AVANCE-FASE-3.md`, parte de `fase-2`;
    - si no, parte de `claude/ruta-fase3`.
 
    Trabaja en la rama que te asigne tu sesión. Si no te asigna ninguna, crea `ejecutor/<tema>` desde esa base.
 3. Comprueba que el arnés pasa en la base y pega el resumen.
-4. Primer paso propuesto, si nada está roto:
-   - **Vía A, paso A1:** escribir `docs/fases/MEDICION-2-9.md`, el guion de tiempos.
-   - **Al mismo tiempo,** pide a la propietaria «Autorizo integrar claude/ruta-fase3 en fase-2», para que el flujo del examen de V6 quede en `fase-2`.
-   - **Después,** pide «Autorizo el examen oficial V6».
-5. En paralelo, por la vía C, empieza por el **paso C1**, que no usa Gemini ni requiere autorización.
+4. **Estado al 8-dic-2026 (revisión 2):**
+   - **A1:** el guion `docs/fases/MEDICION-2-9.md` ya está escrito. Faltan los 9 tiempos de la propietaria.
+   - **C1:** resuelto por el auditor (plan, vía C).
+   - **CI de la base:** el arnés pasó 418/418 en `d65eb18`. Comprueba el commit más reciente de `claude/ruta-fase3`.
+5. **Tu primera acción, si nada está roto, es el paso C2 de la vía C:** el corpus de desarrollo `evals/desarrollo-v7-7.json` más la prueba anticopia en el arnés.
+6. **En el apartado 6 de esa misma respuesta pide:**
+   - a) la planilla de `MEDICION-2-9.md` completa;
+   - b) «Autorizo integrar claude/ruta-fase3 en fase-2»;
+   - c) cuando la integración esté hecha y la CI de `fase-2` en verde, «Autorizo el examen oficial V6».
+7. **Al recibir los tiempos:** regístralos y calcula las medianas. Después aplica S-1: el auditor revisa antes del acta.
 
 ## 9. Datos útiles
 

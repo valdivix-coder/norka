@@ -1,7 +1,7 @@
 name: SQL de fase 2 (aislado)
 on:
   push:
-    branches: [fase-2]
+    branches: [fase-2, fase-3, 'ejecutor/**', 'claude/**']
     paths: ['supabase/**','.github/workflows/sql-fase-2.yml']
 permissions:
   contents: read

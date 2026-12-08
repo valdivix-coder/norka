@@ -1,6 +1,8 @@
 # Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
 
-**Autor:** modelo auditor, 8-dic-2026. **Base:** `claude/ruta-fase3` en `bfa119c`. **Avance de partida:** 5/30 hitos, 19 % ponderado.
+**Autor:** modelo auditor, 8-dic-2026 (revisión 2, tras la primera respuesta del ejecutor). **Base:** `claude/ruta-fase3`. **Avance de partida:** 5/30 hitos, 19 % ponderado.
+
+**Qué mide el porcentaje:** los 30 hitos del objetivo transversal «inteligencia familiar por voz» (`docs/inteligencia/MATRIZ-30-HITOS.md`). No es el avance total de la aplicación; ese se mide por fases (§13) y tareas cerradas.
 
 **Quién lo usa:** el modelo ejecutor, siguiendo `docs/ENCARGO-EJECUTOR.md`. Este plan dice **qué** hacer y en qué orden; el encargo dice **cómo** trabajar y **cuándo detenerse a consultar al auditor**.
 
@@ -48,6 +50,10 @@ Cumplido eso, la propietaria escribe «apruebo la fase 2».
 
 ### A1 · Tiempos de captura (lo hace la propietaria; el ejecutor prepara)
 
+**Estado (8-dic):** guion y planilla listos en `docs/fases/MEDICION-2-9.md`; escritos por el auditor. Falta que la propietaria envíe los 9 tiempos. El ejecutor solo los registra, calcula las medianas y consulta al auditor (S-1). La captura de la familia todavía no tiene grabadora propia, así que se mide la voz de dos formas (V1 laboratorio, V2 dictado del teclado); el auditor decide en el acta cuál vale para §12.
+
+Texto original del paso, como referencia:
+
 - **El ejecutor:**
   - Escribe `docs/fases/MEDICION-2-9.md`: el guion de §13.2, tarea 2.9, con una planilla de 3 intentos por captura.
   - F1 es texto: se cronometra desde abrir la app hasta ver la tarea guardada.
@@ -60,7 +66,7 @@ Cumplido eso, la propietaria escribe «apruebo la fase 2».
 ### A2 · Examen oficial de V6 sola
 
 1. **Integrar.** El ejecutor pide: «Autorizo integrar claude/ruta-fase3 en fase-2». Con esa frase, hace un avance rápido (sin fusión) de `fase-2` hasta la rama y comprueba la CI y Vercel. Así llega a `fase-2` el flujo `.github/workflows/evaluacion-v6-oficial.yml`. Ese flujo **no consulta a Gemini** mientras no exista el archivo de solicitud.
-2. **Pedir la autorización:** «Autorizo el examen oficial V6».
+2. **Pedir la autorización:** «Autorizo el examen oficial V6». **El auditor ya revisó y aprobó este examen el 8-dic-2026**, así que la señal S-3 no aplica aquí: el ejecutor pide la frase directamente, sin consulta previa. S-3 se mantiene para congelar y examinar versiones nuevas (V7.7 en adelante).
 3. **Lanzar.** Con esa frase exacta, el ejecutor crea `evals/solicitud-v6-oficial.json` con este contenido, en un commit propio, y lo publica en `fase-2`:
    ```json
    {"autorizacion":"Autorizo el examen oficial V6","corpus":"oficial","version":"6.0","semilla":20261208}
@@ -149,7 +155,7 @@ El orden se aparta del número de tarea **solo** en un punto: 3.9 (Buscar) va de
 
 | Paso | Qué | ¿Gemini? | ¿Autorización? |
 |---|---|---|---|
-| C1 | **Convención.** Confirmar en §6.2, §6.7 y en los corpus de desarrollo (`evals/desarrollo-*.json`) qué se espera en `plazo_fecha` cuando hay recurrencia sin fecha explícita: hoy, `null`. Comprobar también si alguna frase con fecha de inicio explícita («desde el lunes 5 de enero, cada lunes…») conserva la fecha. Si hay contradicción, S-10. | No | No |
+| C1 | **HECHO por el auditor, 8-dic.** Los 19 elementos con recurrencia de los corpus de desarrollo (`desarrollo-cl-v6`, `-v7-1`, `-v7-1-catalogo`, `-v7-2`, `-v7-3`) tienen `plazo_fecha: null`, y ninguno trae fecha de inicio explícita. **Convención:** una recurrencia sin fecha explícita lleva `plazo_fecha: null`. Con una fecha explícita en la frase, la fecha se conserva, porque no es inventada. La regla de V7.7 solo borra fechas sin evidencia. Texto original: **Convención.** Confirmar en §6.2, §6.7 y en los corpus de desarrollo (`evals/desarrollo-*.json`) qué se espera en `plazo_fecha` cuando hay recurrencia sin fecha explícita: hoy, `null`. Comprobar también si alguna frase con fecha de inicio explícita («desde el lunes 5 de enero, cada lunes…») conserva la fecha. Si hay contradicción, S-10. | No | No |
 | C2 | **Corpus de desarrollo** `evals/desarrollo-v7-7.json`: ≥ 20 frases nuevas de la clase (recurrencias con día de semana, quincenales, mensuales, «todos los días», con y sin hora) y ≥ 10 controles con fecha explícita que deben conservarla. Agregar al arnés una prueba anticopia: ninguna frase de desarrollo comparte 5 o más palabras seguidas con una frase del corpus oficial. | No | No |
 | C3 | **Validador V7.7** `src/core/usecases/validar-interpretacion-v7-7.ts` = `validarV76` + una sola regla. Si un elemento tiene recurrencia y el texto no trae evidencia explícita de fecha (número de día, mes, «hoy», «mañana», «pasado mañana», fecha escrita), entonces `plazo_fecha = null` y se registra el ajuste `fecha_sin_evidencia_en_recurrencia`. La hora explícita se conserva. Las versiones anteriores no se tocan. | No | No |
 | C4 | **Pruebas del núcleo** de la regla, con las frases de C2 (en positivo y en control), en el arnés. | No | No |

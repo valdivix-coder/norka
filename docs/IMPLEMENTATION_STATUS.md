@@ -351,3 +351,22 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
 **Estado:** 5/30 hitos, 19 %; la fase 3 sigue en 0/11.
 
 **Vuelta atrás:** borrar los tres documentos y el flujo, sin efecto en la app.
+
+
+## Encargo del ejecutor, revisión 2 · 8-dic-2026
+
+**Cambios en el encargo:**
+- niveles de capacidad N1, N2 y N3;
+- la CI como arnés sin terminal;
+- integración por la API de referencias sin forzar;
+- lectura del prompt maestro por secciones;
+- S-3 aclarada (el examen de V6 ya está aprobado por el auditor);
+- formato compacto de la lista de control.
+
+**Pasos y flujos:**
+- A1 (`docs/fases/MEDICION-2-9.md`) y C1 (convención de recurrencias: 19/19 con `plazo_fecha` null en desarrollo) quedan hechos por el auditor.
+- Los flujos `navegador-fase-1` y `sql-fase-2` ahora también corren en `fase-3`, `ejecutor/**` y `claude/**`, sin secretos ni Gemini.
+
+**Hallazgo:** la captura de la familia no tiene grabadora propia; la voz se mide de dos formas (V1 y V2) y el auditor decide en el acta.
+
+**Vuelta atrás:** revertir los dos disparadores y los documentos.
