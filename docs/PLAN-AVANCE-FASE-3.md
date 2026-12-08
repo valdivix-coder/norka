@@ -1,0 +1,222 @@
+# Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
+
+**Autor:** modelo auditor, 8-dic-2026. **Base:** `claude/ruta-fase3` en `bfa119c`. **Avance de partida:** 5/30 hitos, 19 % ponderado.
+
+**Quién lo usa:** el modelo ejecutor, siguiendo `docs/ENCARGO-EJECUTOR.md`. Este plan dice **qué** hacer y en qué orden; el encargo dice **cómo** trabajar y **cuándo detenerse a consultar al auditor**.
+
+**Jerarquía:** prompt maestro y guía gráfica 4.0, después este plan, después el encargo. Ante un choque entre ellos, el ejecutor se detiene y consulta (señal S-10 del encargo).
+
+---
+
+## 1. Objetivos
+
+1. **Abrir la fase 3** con evidencia: cumplir la puerta de §13.2 y obtener «apruebo la fase 2».
+2. **Construir la infraestructura de la fase 3** (tareas 3.1 a 3.11 de §13.3), una por respuesta, hasta «apruebo la fase 3».
+3. **Mejorar la inteligencia familiar universal en paralelo**, sin bloquear 1 ni 2. Se trabaja solo con frases de desarrollo; el corpus oficial nunca sirve para ajustar.
+4. **Mantener vivo el laboratorio** con la propietaria y Belén: corregir lo que reporten, con la guía 4.0.
+
+## 2. Las cuatro vías y su prioridad
+
+En cada respuesta, el ejecutor elige la primera vía de esta lista que tenga un paso posible:
+
+| Prioridad | Vía | Cuándo |
+|---|---|---|
+| 1 | **Arreglos (vía D)** | La CI está en rojo, falla un despliegue o la propietaria reportó una falla en el laboratorio. |
+| 2 | **Puerta de fase 2 (vía A)** | Hasta que la propietaria escriba «apruebo la fase 2». |
+| 3 | **Fase 3 (vía B)** | Solo después de «apruebo la fase 2». |
+| 4 | **Inteligencia (vía C)** | Siempre en paralelo, en los pasos que no requieren autorización. |
+
+Si el paso siguiente de una vía espera una frase de la propietaria, el ejecutor **no espera de brazos cruzados**: la pide, la deja escrita en la sección 6 de su respuesta y avanza en otra vía que sí tenga un paso posible.
+
+---
+
+## 3. Vía A · Puerta de fase 2 (camino crítico)
+
+**Qué exige §13.2 y §12:**
+- Captura por texto en 5 s o menos.
+- Captura por voz en 8 s o menos, con una frase de 5 s.
+- Interpretación correcta de persona a cargo, ámbito y plazo en ≥ 90 % de las 50 frases.
+- 0 datos inventados.
+
+Cumplido eso, la propietaria escribe «apruebo la fase 2».
+
+**Decisión del auditor (8-dic-2026).** La puerta se intenta con **V6**, la versión vigente del laboratorio y de la aplicación:
+- **V7.5 queda descartada:** inventó una fecha y la reprodujo (D-19, caso 18).
+- **V6 no cambió desde su congelación:** sus instrucciones, contrato y corpus coinciden por blob con `3030411`.
+- **El examen de V6 no queda contaminado:** el flujo V6 nunca se ajustó con el corpus oficial. Que los casos 1 a 18 se hayan visto en la corrida de V7.5 no cambia V6.
+- **Si V6 aprueba,** la fase 3 se abre con ella. V7.7 (vía C) solo la reemplaza más adelante, si gana un A/B oficial.
+
+### A1 · Tiempos de captura (lo hace la propietaria; el ejecutor prepara)
+
+- **El ejecutor:**
+  - Escribe `docs/fases/MEDICION-2-9.md`: el guion de §13.2, tarea 2.9, con una planilla de 3 intentos por captura.
+  - F1 es texto: se cronometra desde abrir la app hasta ver la tarea guardada.
+  - F2 es voz: desde tocar el micrófono hasta ver la tarea guardada, con una frase de unos 5 s.
+  - Pide a la propietaria que anote los segundos de cada intento.
+- **La propietaria:** cronometra con el reloj del iPhone y responde con los 6 tiempos.
+- **Aprueba:** la mediana de F1 es ≤ 5 s y la mediana de F2 es ≤ 8 s.
+- **No aprueba:** el ejecutor consulta al auditor (S-1). No ajusta nada por su cuenta.
+
+### A2 · Examen oficial de V6 sola
+
+1. **Integrar.** El ejecutor pide: «Autorizo integrar claude/ruta-fase3 en fase-2». Con esa frase, hace un avance rápido (sin fusión) de `fase-2` hasta la rama y comprueba la CI y Vercel. Así llega a `fase-2` el flujo `.github/workflows/evaluacion-v6-oficial.yml`. Ese flujo **no consulta a Gemini** mientras no exista el archivo de solicitud.
+2. **Pedir la autorización:** «Autorizo el examen oficial V6».
+3. **Lanzar.** Con esa frase exacta, el ejecutor crea `evals/solicitud-v6-oficial.json` con este contenido, en un commit propio, y lo publica en `fase-2`:
+   ```json
+   {"autorizacion":"Autorizo el examen oficial V6","corpus":"oficial","version":"6.0","semilla":20261208}
+   ```
+   Son 50 consultas individuales a `gemini-3.5-flash-lite`, en la cuota gratuita y sin respaldos.
+4. **Seguir el run** por `gh api`. Del registro copia la línea `PUERTA_FASE2_IA` y descarga el artefacto `examen-oficial-v6`.
+5. **Detenerse y consultar al auditor (S-1), siempre, con cualquier resultado.** El job puede quedar en rojo aunque se cumpla §12: el evaluador también exige cero discrepancias brutas. Interpretar eso le corresponde al auditor.
+6. **Prohibido:**
+   - repetir el examen;
+   - cambiar la semilla;
+   - tocar `evals/captura-cl.json` o `src/data/prompt-captura.ts`;
+   - usar las frases oficiales en cualquier otro archivo.
+
+### A3 · Acta de la puerta
+
+Con A1 y A2 aprobados, y con el visto bueno del auditor, el ejecutor escribe `docs/fases/ACTA-PUERTA-FASE-2.md`. El acta trae:
+- los 4 indicadores de la puerta, con su evidencia: tiempos, run, artefacto y revisión manual del auditor;
+- los indicadores de §12 que NO aplican a la fase 2;
+- los límites conocidos.
+
+Después pide a la propietaria: «apruebo la fase 2».
+
+**Al recibir la frase:**
+- se acredita el hito **2.5** (+4): **23 %**;
+- se crea la rama `fase-3` desde `fase-2`.
+
+`main` **no se toca:** la fusión en `main` es una decisión aparte de la propietaria (S-9).
+
+**Si V6 no aprueba.** El auditor decide entre:
+- esperar a V7.7 (vía C) y examinarla;
+- revisar con la propietaria si la meta se mide con la capa normalizada o con la bruta.
+
+El ejecutor no elige.
+
+---
+
+## 4. Vía B · Fase 3, centro de control (solo después de «apruebo la fase 2»)
+
+**Fuentes:**
+- §13.3 del prompt maestro;
+- `docs/fases/PREPARACION-FASE-3.md` (orden, riesgos y contrato de 3.5);
+- secciones §6.1, §6.3–6.8, §6.11, §6.16–6.17 y §8.1;
+- guía 4.0 completa antes de cada pantalla.
+
+**Rama:** `fase-3`. Una tarea por respuesta, en este orden:
+
+| Tarea | Qué | «Hecho cuando» (resumen; manda §13.3) | Consulta obligatoria al auditor | Hito al cerrar el grupo |
+|---|---|---|---|---|
+| 3.1 | Catálogo de 60 plantillas y activación con titular | 60 plantillas validadas por prueba; con 1 integrante no se pregunta titular; aislamiento | Antes de su migración (S-4) | **3.1** (+4) → 27 % |
+| 3.2 | Recurrencia a 14 días y proceso diario 06:00 America/Santiago | Pruebas del núcleo por tipo, fin de mes, bisiesto, reejecución sin duplicados | Antes de configurar cualquier cron (S-7: límites gratuitos de Vercel NO VERIFICADOS) | |
+| 3.3 | Plazos obligatorios por ámbito y recordatorios listados | Pruebas; sin Web Push (es 4.3) | — | |
+| 3.4 | Cálculo de avance (§6.8) | Prueba de cuadratura y ejemplo de Emilia | — | |
+| 3.9 | Buscar (§6.17) | Búsqueda acotada a la familia, con prueba de aislamiento | — | **3.2** (+4) → 31 % tras 3.2, 3.3, 3.4 y 3.9 |
+| 3.5 | Pantalla Hoy, con gestos, respuesta inmediata y «Deshacer» | ≤ 2 toques hasta «Hecho»; 5 estados; 360 px; claro y oscuro | Antes de la primera pantalla nueva, si la guía no trae el componente (S-11) | |
+| 3.6 | Modo Resolver | Recorrido de la sección correspondiente; no inventar estados | — | |
+| 3.7 | Familia y ficha de persona a cargo, con anillos y edición | Cambios de titular por propuesta, nunca por asignación directa | — | **3.3** (+4) → 35 % tras 3.5, 3.6 y 3.7 |
+| 3.8 | Fichas de pago y pagos manuales | Montos CLP enteros; migración aditiva con antes/después y vuelta atrás | Antes de su migración (S-4) | |
+| 3.10 | Contacto en un toque | Prueba de los enlaces `tel:` y `wa.me` por contexto | — | **3.4** (+4) → 39 % tras 3.8 y 3.10 |
+| 3.11 | Semana simulada | 3 integrantes, 2 personas a cargo, 7 días; recorrido automático verde | Antes de pedir «apruebo la fase 3» (S-8) | **3.5** (+4) → **43 %** con «apruebo la fase 3» |
+
+El orden se aparta del número de tarea **solo** en un punto: 3.9 (Buscar) va después de 3.4, porque sus objetos dependen de 3.1 a 3.4. El ejecutor puede seguir la numeración estricta de §13.3 si lo prefiere; **no** puede adelantar trabajo de la fase 4.
+
+**Reglas fijas de cada tarea de la fase 3:**
+- **Migraciones:**
+  - cada una lleva su archivo, sus consultas antes y después, y su vuelta atrás;
+  - RLS sin políticas abiertas;
+  - `familia_id` en cada fila;
+  - se aplican solo con «Autorizo aplicar la migración NNNN», y antes las revisa el auditor;
+  - el número es el siguiente libre según el historial real de Supabase (`list_migrations`), no el número histórico del prompt.
+- **Arnés:** `npm run arnes` en verde. Si una prueba se pone en rojo, se arregla el código, nunca la prueba.
+- **Pantallas:** leer antes la guía 4.0 y `node_modules/next/dist/docs/`. Usar los tokens, el componente `Marca` y el vocabulario de §5 y §6.19.
+- **IA:** ninguna tarea de la fase 3 llama a Gemini. La captura sin IA sigue funcionando.
+
+---
+
+## 5. Vía C · Inteligencia familiar universal (en paralelo, siempre)
+
+**Meta:** una candidata **V7.7** que mantenga lo bueno de V7.5 y V7.6 y **elimine la clase de error del caso 18**: fechas que el modelo calcula cuando la frase solo trae una recurrencia («cada N semanas el sábado»). El nombre es V7.7 porque V7.6 ya existe como validador experimental financiero. El ejecutor confirma el número en `docs/inteligencia/HISTORIAL-VERSIONES.md`.
+
+**Regla de oro:** el corpus oficial (`evals/captura-cl.json`) **no se abre para diseñar**:
+- no se copian, parafrasean ni adaptan sus frases;
+- la clase de error se conoce por el informe de la parada D-19, y basta;
+- las frases nuevas se inventan con otra redacción, otros quehaceres y otras personas.
+
+### Pasos
+
+| Paso | Qué | ¿Gemini? | ¿Autorización? |
+|---|---|---|---|
+| C1 | **Convención.** Confirmar en §6.2, §6.7 y en los corpus de desarrollo (`evals/desarrollo-*.json`) qué se espera en `plazo_fecha` cuando hay recurrencia sin fecha explícita: hoy, `null`. Comprobar también si alguna frase con fecha de inicio explícita («desde el lunes 5 de enero, cada lunes…») conserva la fecha. Si hay contradicción, S-10. | No | No |
+| C2 | **Corpus de desarrollo** `evals/desarrollo-v7-7.json`: ≥ 20 frases nuevas de la clase (recurrencias con día de semana, quincenales, mensuales, «todos los días», con y sin hora) y ≥ 10 controles con fecha explícita que deben conservarla. Agregar al arnés una prueba anticopia: ninguna frase de desarrollo comparte 5 o más palabras seguidas con una frase del corpus oficial. | No | No |
+| C3 | **Validador V7.7** `src/core/usecases/validar-interpretacion-v7-7.ts` = `validarV76` + una sola regla. Si un elemento tiene recurrencia y el texto no trae evidencia explícita de fecha (número de día, mes, «hoy», «mañana», «pasado mañana», fecha escrita), entonces `plazo_fecha = null` y se registra el ajuste `fecha_sin_evidencia_en_recurrencia`. La hora explícita se conserva. Las versiones anteriores no se tocan. | No | No |
+| C4 | **Pruebas del núcleo** de la regla, con las frases de C2 (en positivo y en control), en el arnés. | No | No |
+| C5 | **Replay sin red:** comparar el validador V7.7 con el V7.6 sobre las salidas ya guardadas, como hace `replay-v7-6.yml`. El replay no puede tener ningún caso empeorado. Si alguno empeora, S-2. | No | No |
+| C6 | **Corrida de desarrollo con Gemini** (solo el corpus de C2). | Sí | «Autorizo N consultas a Gemini con corpus de desarrollo para V7.7» (N lo propone el ejecutor; suele ser 30) |
+| C7 | **Congelar** V7.7: `docs/inteligencia/CONGELACION-V7.7.json` con huellas, `CAMBIOS-V7.7.md` y una fila en `HISTORIAL-VERSIONES.md`. | No | **Revisión del auditor antes de congelar (S-3)** |
+| C8 | **Examen oficial A/B V6 vs V7.7**, con un flujo y una solicitud nuevos (`solicitud-v7-7.json`). `solicitud-v7-5.json` **no se toca nunca más**. | Sí | «Autorizo el examen oficial V7.7 con la puerta del protocolo». Si pasa: hito **1.3** (+3) |
+| C9 | **Informe y decisión de versión.** El ejecutor redacta y el auditor revisa. Solo con «Autorizo adoptar V7.7» cambia la versión por defecto. | No | Sí. Hito **1.5** (+3) |
+
+**Antes del paso C8, el auditor decide** si el corpus oficial sigue siendo válido para un A/B nuevo, porque sus casos 1 a 18 ya se vieron. Puede pedir otro corpus de 50 frases preetiquetadas (hito 1.4, +3).
+
+### Entrada desde el laboratorio (vía D → vía C)
+
+- El ejecutor solo lee **agregados** por SQL de solo lectura: conteos por clase de error, por versión y por gravedad. **Nunca** copia al repositorio el texto de una captura real, nombres ni datos de una familia.
+- Si una clase de error aparece 3 o más veces en el laboratorio, la convierte en frases **sintéticas nuevas** para el corpus de desarrollo y avisa al auditor (S-12).
+
+---
+
+## 6. Vía D · Laboratorio y arreglos (la propietaria y Belén prueban; el ejecutor corrige)
+
+- **Meta de uso:** 30 evaluaciones por versión en el laboratorio, entre la propietaria y Belén. El ejecutor recuerda la meta y su conteo, con un agregado SQL, una vez por semana. No presiona.
+- **Cada falla reportada:**
+  1. reproducirla, en local o con Playwright;
+  2. corregir la causa;
+  3. agregar una prueba;
+  4. cumplir la guía 4.0;
+  5. subir la versión de remo (`src/lib/version.ts`: 1.8, 1.9…);
+  6. integrar en `fase-2` (con la autorización vigente);
+  7. comprobar Vercel;
+  8. explicarle a la propietaria cómo probarlo en el iPhone.
+- **Prueba física:** si un cambio toca la grabadora, la captura, el modo sin conexión o la accesibilidad, el ejecutor indica qué controles F1–F8 de `docs/fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md` hay que repetir.
+
+---
+
+## 7. Mapa de porcentajes
+
+| Evento | Hito | Peso | Acumulado |
+|---|---|---:|---:|
+| Hoy | — | — | 19 % |
+| «apruebo la fase 2» (vía A) | 2.5 | +4 | 23 % |
+| 3.1 terminada | 3.1 | +4 | 27 % |
+| 3.2, 3.3, 3.4 y 3.9 terminadas | 3.2 | +4 | 31 % |
+| 3.5, 3.6 y 3.7 terminadas | 3.3 | +4 | 35 % |
+| 3.8 y 3.10 terminadas | 3.4 | +4 | 39 % |
+| 3.11 y «apruebo la fase 3» | 3.5 | +4 | 43 % |
+| A/B oficial V7.7 aprobado (vía C) | 1.3 | +3 | +3 |
+| Informe y decisión de versión | 1.5 | +3 | +3 |
+| Resistencia de V7.7 sin regresiones | 1.2 | +3 | +3 |
+
+La vía C suma en paralelo, hasta **52 %** al cierre de la fase 3 si todo se cumple. **Un hito se acredita solo si se cumplen íntegramente sus criterios** de `docs/inteligencia/MATRIZ-30-HITOS.md`. Ante la duda, consulta al auditor (S-6).
+
+## 8. Archivos que nadie modifica sin el auditor
+
+- **Corpus y versiones congeladas:**
+  - `evals/captura-cl.json`, el corpus oficial;
+  - `src/data/prompt-captura.ts` (V6) y todo `src/data/prompt-captura-v7*.ts` congelado;
+  - `docs/inteligencia/CONGELACION-*.json`;
+  - los validadores `validar-interpretacion-v7*.ts` de versiones ya congeladas.
+- **Contratos:** `src/core/contracts/interpretacion*.ts`, es decir, el contrato de §6.2.
+- **Solicitudes y flujos:**
+  - `evals/solicitud*.json`, salvo el paso indicado en A2 o C8 con su frase;
+  - `.github/workflows/*` que llamen a Gemini.
+- **Base de datos:** `supabase/migrations/*` ya aplicadas.
+- **Marca:** `docs/marca/svg/*`, que nunca se modifican.
+
+## 9. Vuelta atrás
+
+- **Este plan:** se retira sin efecto en la aplicación.
+- **El flujo `evaluacion-v6-oficial.yml`:** se borra; sin el archivo de solicitud no hace nada.
+- **Cada paso** deja su propia vuelta atrás en su documento.

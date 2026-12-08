@@ -1,3 +1,5 @@
+> **REEMPLAZADO el 8-dic-2026** por `docs/ENCARGO-EJECUTOR.md` y `docs/PLAN-AVANCE-FASE-3.md`. Se conserva como historial; no lo sigas.
+
 # Encargo al modelo ejecutor · ruta al 19 %, 23 % y fase 3
 
 Redactado el 7-dic-2026 por el auditor y arquitecto, para un modelo ejecutor. Síguelo **al pie de la letra y en orden**. Si un paso no se puede cumplir exactamente como está escrito, **detente y pregunta a la propietaria** (regla 0.7 del prompt maestro). No improvises alcance.

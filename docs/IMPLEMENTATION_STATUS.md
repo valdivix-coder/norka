@@ -331,3 +331,23 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
 **Pendiente de decisión:** restaurar el disparador a «desarrollo» (dispararía una corrida con Gemini) y elegir el camino: V7.6 con corpus de desarrollo, examen de V6 sola (NO VERIFICADO que el flujo lo permita), o seguir sin examen.
 
 **Evidencia:** run 47947204660, job 147075671900, artefacto 16116343561, `docs/inteligencia/INFORME-EXAMEN-OFICIAL-V7.5-PARADA-D19.md`.
+
+
+## Plan de avance a la fase 3 y encargo del ejecutor · 8-dic-2026
+
+**Documentos nuevos:**
+- `docs/PLAN-AVANCE-FASE-3.md`, con cuatro vías: A puerta de fase 2 con V6, B tareas 3.1–3.11, C candidata V7.7 en paralelo y D laboratorio;
+- `docs/ENCARGO-EJECUTOR.md`, con reglas, frases de autorización, formato §14 con «Tu parte ahora» y 17 señales de consulta al auditor;
+- `docs/inteligencia/CONSULTAS-AUDITOR.md`.
+
+**Flujo nuevo `.github/workflows/evaluacion-v6-oficial.yml`** (commit bfa119c):
+- examen de un solo brazo con V6 sobre las 50 frases oficiales;
+- verifica la frase exacta de autorización, las huellas del corpus (8a1add2d) y de V6 (865b9191), y el arnés;
+- solo se dispara con `evals/solicitud-v6-oficial.json` en `fase-2`, archivo que aún no existe;
+- simulación local sin red: 50 llamadas, sin parada.
+
+**Límites:** NO VERIFICADO si V6 cumple §12 (≥ 45/50 y 0 inventados); se sabrá con el examen autorizado. Antes faltan los tiempos F1 y F2.
+
+**Estado:** 5/30 hitos, 19 %; la fase 3 sigue en 0/11.
+
+**Vuelta atrás:** borrar los tres documentos y el flujo, sin efecto en la app.

@@ -1,5 +1,14 @@
 # Ahora
 
+**8-dic · Plan de avance a la fase 3 y encargo del modelo ejecutor.**
+- Desde ahora avanza el **modelo ejecutor**, con `docs/ENCARGO-EJECUTOR.md`, que reemplaza a `ENCARGO-EJECUTOR-RUTA-23`, y `docs/PLAN-AVANCE-FASE-3.md`.
+- **Cuatro vías:** A puerta de fase 2, B fase 3, C inteligencia en paralelo y D laboratorio y arreglos. Hay 17 señales que obligan a consultar al auditor; las consultas quedan en `docs/inteligencia/CONSULTAS-AUDITOR.md`.
+- **Puerta de fase 2 con V6:** el flujo de un solo brazo `evaluacion-v6-oficial.yml` está listo, probado en simulación (50 llamadas, sin parada) y sin disparador. Requiere «Autorizo integrar claude/ruta-fase3 en fase-2» y después «Autorizo el examen oficial V6».
+- **Además faltan tus tiempos de F1 y F2** (≤ 5 s y ≤ 8 s).
+- **Inteligencia:** candidata V7.7 con la regla «recurrencia sin fecha explícita → sin fecha», solo con frases de desarrollo.
+- **Avance:** 19 % → 23 % con «apruebo la fase 2» → 43 % al cerrar la fase 3 (hasta 52 % con la vía C).
+- Gemini no se usó y `solicitud-v7-5.json` no se tocó.
+
 **7-dic · Examen oficial V7.5: detenido por D-19 en el caso 18 (hito 1.3 NO acreditado; sigue 19 %).**
 - Con tu autorización (puerta del protocolo) se lanzó el run 47947204660. Evaluó 18 de 50 casos y se detuvo: V7.5 inventó `plazo_fecha` 2026-11-28 en «Cada dos semanas el sábado limpiar el patio» y lo repitió. V6 dio null (correcto).
 - No se relanzó. `evals/solicitud-v7-5.json` sigue en aceptación/oficial: restaurarlo dispara Gemini, y espera tu decisión. Informe: `docs/inteligencia/INFORME-EXAMEN-OFICIAL-V7.5-PARADA-D19.md`.

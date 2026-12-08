@@ -2,6 +2,8 @@
 
 > Actualización visual de fase 2: Remo 4.0 prevalece sobre toda descripción anterior de nombre e identidad visual. Usa los SVG vigentes y consulta [la aplicación de la guía](docs/marca/APLICACION-REMO-4.md). No renombres integraciones por el cambio visual.
 
+**Si eres el modelo ejecutor, tu encargo es `docs/ENCARGO-EJECUTOR.md` (con `docs/PLAN-AVANCE-FASE-3.md`); síguelo al pie de la letra.**
+
 **Antes de hacer nada, lee `docs/AHORA.md` (una página) y después `docs/PROMPT-MAESTRO.md` completo.** Dicen dónde quedó el trabajo, qué sigue y qué no se negocia. La guía gráfica [Remo 4.0](docs/marca/remo-guia-grafica-4.0.pdf) manda en todo lo visual: léela completa antes de tocar una pantalla.
 
 ## Lo esencial, por si solo lees esto
