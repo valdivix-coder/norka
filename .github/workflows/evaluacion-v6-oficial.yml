@@ -1,0 +1,65 @@
+name: Gemini · examen oficial V6 (un brazo, puerta de fase 2)
+# Solo se dispara cuando un push a fase-2 crea o cambia evals/solicitud-v6-oficial.json.
+# Ese archivo se crea SOLO después de que la propietaria escriba la frase exacta
+# «Autorizo el examen oficial V6». Publicar este flujo sin ese archivo no consulta a Gemini.
+on:
+  push:
+    branches: [fase-2]
+    paths: ['evals/solicitud-v6-oficial.json']
+permissions:
+  contents: read
+concurrency:
+  group: norka-evaluacion-sintetica
+  cancel-in-progress: false
+jobs:
+  evaluar:
+    if: github.ref == 'refs/heads/fase-2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verificar autorización, huellas congeladas de V6 y arnés
+        id: solicitud
+        run: |
+          node --input-type=module - <<'JS' >> "$GITHUB_OUTPUT"
+          import {readFileSync} from 'node:fs';
+          const s=JSON.parse(readFileSync('evals/solicitud-v6-oficial.json','utf8'));
+          if(s.autorizacion!=='Autorizo el examen oficial V6')throw new Error('FALTA_AUTORIZACION_EXACTA');
+          if(s.corpus!=='oficial'||s.version!=='6.0')throw new Error('SOLICITUD_INVALIDA');
+          if(!Number.isSafeInteger(s.semilla))throw new Error('SEMILLA_INVALIDA');
+          console.log('semilla='+s.semilla);
+          JS
+          test "$(git hash-object evals/captura-cl.json)" = "8a1add2d3bda79cd82db2bfc9166a501aaec5ca6"
+          test "$(git hash-object src/data/prompt-captura.ts)" = "865b9191dbeff277e47a6730d5d48c6a3accc086"
+          npm run arnes
+      - name: Examen individual V6 sobre las 50 frases oficiales
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_EVAL_ACTIVA: '1'
+          GEMINI_MODELO: gemini-3.5-flash-lite
+          GEMINI_PROMPT_VERSION: '6.0'
+          GEMINI_EVAL_TAMANO: '1'
+          GEMINI_AB_SEMILLA: ${{ steps.solicitud.outputs.semilla }}
+        run: npm run eval
+      - name: Resumen para la puerta de fase 2 (§12)
+        if: always()
+        run: |
+          test -f evals/salida-eval.json || { echo "PUERTA_FASE2_IA sin_salida"; exit 0; }
+          node --input-type=module - <<'JS'
+          import {readFileSync} from 'node:fs';
+          const r=JSON.parse(readFileSync('evals/salida-eval.json','utf8')).resumen,b=r.brazos['6.0']??{};
+          console.log('PUERTA_FASE2_IA',JSON.stringify({parada:r.parada,validas:b.validas,principalNormalizada:b.principalNormalizada,principalBruta:b.principalBruta,camposInventados:b.camposInventados,fallidas:b.fallidas,meta:'principalNormalizada>=45 y camposInventados=0 con 50 válidas; requiere revisión del auditor'}));
+          JS
+      - name: Artefacto exclusivamente sintético
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: examen-oficial-v6
+          path: evals/salida-eval.json
+          if-no-files-found: ignore
+          retention-days: 30
