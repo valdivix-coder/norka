@@ -506,3 +506,15 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
 **Hallazgo:** la captura de la familia no tiene grabadora propia; la voz se mide de dos formas (V1 y V2) y el auditor decide en el acta.
 
 **Vuelta atrás:** revertir los dos disparadores y los documentos.
+
+
+## Dictamen S-1 de la medición 2.9 · 8-dic-2026
+
+- **Medición 1** (T 9 s; V1 26 s; V2 21 s): no aprobada.
+- **Causa:** el recorrido de apertura (`/` → `/cuenta` → toque → Hoy) y el servidor en `iad1` con la base en `sa-east-1`. La captura por texto no espera a Gemini (guarda primero en el teléfono).
+- **Voz:** la de §12 es V3, mantener presionado Capturar en la familia (§2.8), que ya existe.
+- **Plan A1-bis:** M (cronómetro local), O1 (`gru1`), O2 (entrada directa), O3 (teclado al primer toque) y después `MEDICION-2-9.md` v2.
+- **C2:** casos 14 y 17 reescritos por anticopia; arnés 421/421.
+- **Encargo:** nunca proponer un commit en rojo; usar la fecha real.
+
+**Vuelta atrás:** solo documentos y dos frases de desarrollo.

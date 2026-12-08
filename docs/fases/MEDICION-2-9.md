@@ -1,52 +1,75 @@
-# Medición 2.9 · tiempos de captura para la puerta de fase 2
+# Medición 2.9 · tiempos de captura para la puerta de fase 2 · versión 2
 
-**Para qué:** §12 exige captura por texto en 5 s o menos y captura por voz en 8 s o menos (con una frase de unos 5 s). La prueba física del 7-dic aprobó F1 y F2, pero **sin anotar los segundos**. Esta medición los deja escritos. **Nunca se inventan ni se estiman:** solo valen los tiempos que anote la propietaria.
+**Versión 2 (auditor, 8-dic-2026).** Corrige un error de la versión 1: la captura de la familia **sí tiene grabadora propia** (§2.8: mantener presionado Capturar, hablar y soltar). Esa es la forma que mide §12. La primera medición (7-dic, remo 1.7) se conserva abajo como antecedente.
 
-**Qué necesitas:** el iPhone con remo instalado (https://norka-git-fase-2-neuralia1.vercel.app/entrar), conexión normal y el cronómetro del iPhone (Reloj › Cronómetro) en otro teléfono, o una segunda persona que cronometre. Si no hay otra persona, graba la pantalla (Centro de control › Grabar pantalla) y lee los segundos en el video.
+**Qué exige §12:**
+- **Texto:** desde abrir la app hasta la tarea guardada, en 5 s o menos.
+- **Voz:** desde presionar hasta la tarea guardada, con una frase de unos 5 s, en 8 s o menos.
 
-## T · Captura por texto (meta: mediana ≤ 5 s)
+Solo valen los tiempos medidos en el iPhone. Nunca se inventan ni se estiman.
 
-1. Deja remo cerrado (desliza hacia arriba para cerrarla).
-2. **Empieza a medir** al tocar el ícono de remo.
-3. Entra a la familia de prueba, toca **Capturar**, escribe «Comprar pan inventado» y guarda.
-4. **Para de medir** cuando aparece el recibo «guardado».
-5. Repite 3 veces (cambia el texto: «Regar las plantas inventadas», «Llevar el paraguas inventado»).
+## Cuándo se mide
 
-## V · Captura por voz (meta: mediana ≤ 8 s)
+**Solo cuando el ejecutor avise que remo 1.8 o posterior está publicado.** Esa versión trae cuatro cosas, con la CI en verde:
+- **M ·** el cronómetro integrado;
+- **O1 ·** el servidor en São Paulo (`gru1`);
+- **O2 ·** la entrada directa a la familia;
+- **O3 ·** el teclado al primer toque.
 
-Hoy la grabadora de remo está en el **laboratorio**; la captura de la familia todavía no tiene botón de voz propio. Por eso se miden dos formas, y el auditor decide en el acta cuál vale para §12:
+Antes de eso no se repite.
 
-**V1 · Grabadora de remo (laboratorio).**
-1. Abre el laboratorio (Cuenta › Entrar al laboratorio) y elige la familia.
-2. **Empieza a medir** al tocar el micrófono.
-3. Di una frase inventada de unos 5 s, por ejemplo: «el martes hay que llevar el disfraz inventado y pagar la cuota del taller».
-4. Toca el avión de papel y luego **Interpretar**.
-5. **Para de medir** cuando aparece la tarjeta con el resultado.
-6. Repite 3 veces con frases distintas e inventadas.
+## Preparación (una vez)
 
-**V2 · Dictado del teclado en la familia.**
-1. En la familia de prueba toca **Capturar**.
-2. **Empieza a medir** al tocar el micrófono del teclado del iPhone.
-3. Di la misma clase de frase (unos 5 s), toca guardar.
-4. **Para de medir** cuando aparece el recibo «guardado».
-5. Repite 3 veces.
+1. **Activar el cronómetro.** En el iPhone, con remo instalado, abre `https://norka-git-fase-2-neuralia1.vercel.app/cuenta?medir=1`. El cronómetro integrado queda activo **solo en ese teléfono**: no se envía a ningún servidor ni guarda datos tuyos. Para apagarlo, abre la misma dirección con `?medir=0`.
+2. **Revisar la versión.** Abre `https://norka-git-fase-2-neuralia1.vercel.app/version`. Debe decir `"region":"gru1"`. Si dice otra región, avísale al ejecutor y no midas.
+
+## T · Texto (3 intentos en segundo plano y 3 desde cero)
+
+**Frase fija, decidida antes de medir:** «Comprar pan».
+
+**T-caliente (app en segundo plano):** remo estuvo abierta hace poco y está en el selector de apps.
+1. Ve a la pantalla de inicio del iPhone.
+2. Toca el ícono de remo.
+3. Toca **Capturar**, escribe «Comprar pan» y toca guardar.
+4. En el recibo aparece «Medición: total X s · app Y s · escritura Z s». Anota los tres números.
+5. Hazlo 3 veces. Puedes repetir la frase.
+
+**T-frío (desde cero):** primero cierra remo (deslízala hacia arriba en el selector de apps) y después haz lo mismo. 3 veces.
+
+## V3 · Voz en la familia (3 intentos) ← esta acredita §12
+
+1. Con remo abierta en Hoy, **mantén presionado** el botón Capturar (el del centro).
+2. Cuando aparezca «Escuchando», di una frase inventada de unos 5 s. Por ejemplo: «el martes hay que llevar el disfraz al taller y pagar la cuota del furgón».
+3. Suelta el botón.
+4. En el recibo aparece «Medición: presionar → guardado X s». Anótalo.
+5. Hazlo 3 veces, con frases distintas.
+
+Si al soltar no aparece texto o aparece un error, anota el código entre paréntesis. Esa es una falla para corregir (vía D), no un tiempo.
 
 ## Planilla (cópiala, complétala y envíasela al ejecutor)
 
 ```
-MEDICIÓN 2.9 · fecha: ____ · iPhone: ____ · versión de remo (Cuenta, abajo): ____
-T  texto:   1) ___ s   2) ___ s   3) ___ s
-V1 lab:     1) ___ s   2) ___ s   3) ___ s
-V2 teclado: 1) ___ s   2) ___ s   3) ___ s
-Observaciones (errores, esperas, algo raro): ____
+MEDICIÓN 2.9 v2 · fecha: ____ · iPhone: ____ · versión de remo: ____ · /version dice región: ____
+T-caliente: 1) total ___ app ___ escritura ___   2) total ___ app ___ escritura ___   3) total ___ app ___ escritura ___
+T-frío:     1) total ___ app ___ escritura ___   2) total ___ app ___ escritura ___   3) total ___ app ___ escritura ___
+V3 voz:     1) ___ s   2) ___ s   3) ___ s
+Observaciones: ____
 ```
 
 ## Cómo se evalúa (lo hace el ejecutor y lo revisa el auditor)
 
-- Se usa la **mediana** (el valor del medio) de cada fila.
-- T aprueba con una mediana de 5 s o menos.
-- V aprueba con una mediana de 8 s o menos, en la forma que el auditor acepte.
-- Si alguna no aprueba, el ejecutor consulta al auditor (señal S-1). No se repite la medición hasta tener esa respuesta.
-- Los tiempos se copian tal cual en `docs/fases/ACTA-PUERTA-FASE-2.md`.
+- **Valor:** la mediana (el del medio) de cada fila.
+- **Texto:** aprueba si el «total» cumple ≤ 5 s en la modalidad que la propietaria haya fijado: «Para §12 vale la app en segundo plano» (recomendado por el auditor) o «Para §12 vale el arranque desde cero». La otra fila se informa.
+- **Voz:** aprueba si la mediana de V3 es ≤ 8 s.
+- **Si alguna no aprueba:** S-1. Se informan los tramos app y escritura, para que se vea dónde está la espera.
+- **Registro:** todos los intentos se copian tal cual en `docs/fases/ACTA-PUERTA-FASE-2.md`. No se descarta ninguno.
+
+## Antecedente: medición 1 (7-dic-2026, remo 1.7, sin optimizar)
+
+| Fila | Intentos | Mediana | Meta | Nota |
+|---|---|---:|---:|---|
+| T, desde el ícono, frase «Comprar pan inventado» | 8, 9, 12 s | 9 s | ≤ 5 s | Incluye `/` → `/cuenta` → tocar «Entrar a la familia» → Hoy |
+| V1, laboratorio con interpretación | 26, 15, 30 s | 26 s | — | No acredita §12: incluye Gemini |
+| V2, dictado del teclado | 30, 21, 17 s | 21 s | — | No acredita §12: no es la captura de remo |
 
 **Vuelta atrás:** documento sin efecto en la app.

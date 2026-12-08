@@ -105,6 +105,10 @@ En la primera respuesta de cada sesión, y antes de cualquier otra cosa, **compr
      - alias del piloto `norka-git-fase-2-neuralia1.vercel.app`.
 8. **Responder** con el formato de la sección 7.
 
+**Reglas añadidas el 8-dic-2026 (dictamen S-1):**
+- **CI en rojo:** un commit en rojo nunca se propone para integrar. Si tu último commit quedó en rojo, la acción de tu respuesta siguiente es arreglarlo (prioridad 1), antes de cualquier otra cosa.
+- **Fechas:** usa la fecha real del sistema o del commit, nunca la de un documento anterior.
+
 ## 4. Frases de autorización (deben llegar exactas, escritas por la propietaria)
 
 | Frase | Qué permite | Solo eso |

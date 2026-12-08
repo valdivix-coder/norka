@@ -1,5 +1,9 @@
 # Consultas al auditor
 
+Registro de las consultas del modelo ejecutor al modelo auditor (formato y señales en `docs/ENCARGO-EJECUTOR.md`, secciones 5 y 6). La más nueva va arriba. Debajo de cada consulta se copia la respuesta del auditor y lo que se hizo con ella.
+
+---
+
 ## 7-dic-2026 · S-1 · Medición 2.9
 
 ```
@@ -13,12 +17,45 @@ Qué NO hice para no adelantarme: no repetí las mediciones, no cambié metas, n
 Pregunta concreta para el auditor: ¿Qué protocolo y pasos autoriza para localizar y corregir la latencia, cuál de V1/V2 acredita §12, y debe incorporarse la grabadora propia en captura familiar antes de repetir A1?
 ```
 
+### Respuesta del auditor · 8-dic-2026
+
+**Diagnóstico, verificado en el código y en la infraestructura:**
+1. **La captura por texto de la familia no espera a Gemini.** Guarda primero en el teléfono (IndexedDB), muestra el recibo y después sincroniza (`src/components/familia/MarcoReal.tsx`, función `enviar`). Los 9 s de T suman:
+   - el arranque de la app;
+   - dos pantallas generadas en el servidor (`/` → `/cuenta`);
+   - el toque en «Entrar a la familia»;
+   - la pantalla Hoy;
+   - Capturar, el teclado, escribir y guardar.
+
+   La observación «la mayor espera está en la interpretación» corresponde a V1 (laboratorio), no a T.
+2. **El servidor corre en `iad1` (Washington, Vercel) y la base de datos en `sa-east-1` (São Paulo, Supabase).** Cada consulta de cada pantalla cruza el continente, y cada pantalla hace varias. NO VERIFICADO: el costo exacto en milisegundos.
+3. **La familia SÍ tiene grabadora propia.** Se mantiene presionado Capturar al menos 400 ms, se habla y, al soltar, se guarda sola, sin IA (`src/components/recorrido/BotonCaptura.tsx`, §2.8). **Fue un error del auditor** decir lo contrario en la versión 1 de `MEDICION-2-9.md`; por eso esa forma no se midió.
+4. **V1 incluye la interpretación de Gemini.** El laboratorio es una herramienta de evaluación, no el camino de captura de §12. V2 es el dictado del sistema, no la captura de remo.
+
+**Respuestas a las cuatro preguntas:**
+1. **Estrategia autorizada:** la vía A1-bis del plan. En orden, una por respuesta:
+   - M · medición integrada en la app;
+   - O1 · servidor en São Paulo (`gru1`);
+   - O2 · entrada directa a la familia;
+   - O3 · teclado al primer toque;
+   - después se repite A1.
+
+   No cambian el contrato, las metas, el prompt ni el uso de Gemini. La alternativa 2 (guardar e interpretar después) **ya es** el diseño de la captura de la familia (§6.2 y tarea 2.2): no hay nada que cambiar ahí.
+2. **¿Una grabadora nueva en la familia?** No hace falta para la puerta, porque ya existe (§2.8, «manteniendo presionado»). Pasarla al estilo del laboratorio (tocar para grabar, tocar para enviar) es una decisión de diseño de la propietaria, para después. No se hace ahora.
+3. **Modalidad que acredita §12:** **V3**. En la familia, mantener presionado Capturar; se mide desde que se presiona hasta el recibo «guardado» o «en cola», con una frase de unos 5 s. **V1 y V2 no acreditan.**
+4. **Protocolo para repetir:** `docs/fases/MEDICION-2-9.md`, versión 2. Se repite solo cuando M, O1, O2 y O3 estén publicados en una versión nueva (1.8 o posterior) con la CI en verde. Se registran todos los intentos, sin descartar ninguno. Si vuelve a fallar, S-1.
+
+**Sobre C2:**
+- `acc8d66` dejó la CI en rojo: la prueba anticopia falló en los casos 14 y 17. El auditor los reescribió sin leer el corpus oficial, guiado solo por los números de caso que entrega la prueba. El arnés pasa 421/421.
+- **Regla:** un commit en rojo nunca se propone para integrar, y arreglarlo es siempre la prioridad 1.
+- Usa la fecha real del sistema. La consulta decía 7-dic, pero era el 8-dic-2026.
+
+**Pendiente de la propietaria:** qué cuenta como «abrir la app» en la meta de texto.
+- **Recomendación del auditor:** vale con la app en segundo plano y la sesión abierta, que es el uso diario. El arranque desde cero se mide y se informa, pero no acredita.
+- **Frases:** «Para §12 vale la app en segundo plano» o «Para §12 vale el arranque desde cero».
+
 ---
 
-
-Registro de las consultas del modelo ejecutor al modelo auditor (formato y señales en `docs/ENCARGO-EJECUTOR.md`, secciones 5 y 6). La más nueva va arriba. Debajo de cada consulta se copia la respuesta del auditor y lo que se hizo con ella.
-
----
 
 ## 8-dic-2026 · Revisión de la primera respuesta del ejecutor (revisión 2 del encargo)
 

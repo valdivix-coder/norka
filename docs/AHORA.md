@@ -1,5 +1,14 @@
 # Ahora
 
+**8-dic · Dictamen del auditor sobre la medición 2.9 (S-1): no aprobada, con causa encontrada y plan para bajar los tiempos.**
+- **La captura por texto no espera a la IA:** guarda primero en el teléfono. Los 9 s se van en abrir la app, pasar por `/cuenta`, tocar «Entrar a la familia», abrir el teclado y escribir.
+- **El servidor está en Washington y la base en São Paulo.**
+- **La voz que vale para §12 es V3:** mantener presionado Capturar en la familia. Esa grabadora ya existe; la guía v1 del auditor decía lo contrario por error. El laboratorio (V1) incluye Gemini y no cuenta.
+- **Pasos A1-bis, uno por respuesta:** M cronómetro integrado local, O1 servidor en São Paulo (`gru1`), O2 entrada directa a la familia y O3 teclado al primer toque. Después se repite la medición con `docs/fases/MEDICION-2-9.md` v2.
+- **C2:** el auditor corrigió los casos 14 y 17 por anticopia; el arnés pasa 421/421.
+- **Tu decisión pendiente:** «Para §12 vale la app en segundo plano» (recomendada) o «… el arranque desde cero».
+- **Avance:** sigue en 19 %.
+
 **7-dic-2026 (Chile) · A1 medición 2.9 no aprobada.** iPhone 13, remo 1.7. T 8/9/12 s, mediana 9 (meta ≤5); V1 26/15/30 s, mediana 26 (meta ≤8); V2 30/21/17 s, mediana 21 (meta ≤8). Observación literal: «La mayor espera está en la interpretación». S-1 registrada; no repetir ni modificar captura hasta dictamen. Avance 19 % sin cambios. C2 CI roja por anticopia caso 14 (420/421; runs 47961450938 y 47961450895); corregir por vía independiente sin leer frases oficiales ni alterar prueba. Sin Gemini. Vuelta atrás: revertir registro documental; conservar evidencia original.
 
 
