@@ -11,11 +11,11 @@ El alcance de evidencia es la captura completa, conforme a C3 del plan. Si una f
 ## Pruebas ejecutadas
 
 - C4, corpus C2 intacto, 30 controles sintéticos. Se construye una respuesta interna controlada desde la etiqueta, con una fecha añadida en los 20 casos sin fecha explícita. Se verifica retirada de esa fecha, conservación de la hora, identidad de los restantes campos respecto de V7.6 y ausencia de mutación de la entrada. En los 10 controles con fecha, salida idéntica a V7.6. El corpus no se ejecutó contra Gemini.
-- Controles adicionales de horas, intervalos, evidencia explícita y ausencia de ajustes duplicados. El caso sin recurrencia debe conservar el comportamiento de V7.6.
+- Controles adicionales de horas, intervalos, evidencia explícita y ausencia de ajustes duplicados. Se comprueba además un fragmento semanal literal: V7.6 recalcula una fecha y V7.7 la retira conservando 16:10. El caso sin recurrencia debe conservar el comportamiento de V7.6.
 - C5, 173 respuestas internas históricas de desarrollo, mismas fuentes que replay-v7-6. V7.6 156/173 estrictas; V7.7 156/173; cero casos empeorados y cero regresiones de fecha antes correcta en los pares del evaluador. Cero respuestas ajustadas por la nueva regla. El replay demuestra compatibilidad en esa muestra y deja sin medir el efecto nuevo sobre salidas generadas.
 - Comparación completa de campos por acción: solo se permite diferencia de fecha y confianza. El test de replay conserva el emparejamiento anterior para identificar fechas correctas que pudieran perderse, además del indicador estricto agregado.
 
-Arnés completo local de esta entrega: 469/469 pruebas en 57 archivos, generación de tipos, TypeScript y linter aprobados. C5 se ejecutó por separado con la configuración de replay.
+Arnés completo local de esta entrega: 470/470 pruebas en 57 archivos, generación de tipos, TypeScript y linter aprobados. C5 se ejecutó por separado con la configuración de replay.
 
 ## Reproducción
 

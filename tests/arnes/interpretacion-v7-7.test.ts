@@ -37,3 +37,12 @@ it("no agrega ajustes cuando la base ya quitó la fecha, ni cambia acciones sin 
  entrada.elementos[0].alcance="propio";entrada.elementos[0].recurrencia=null;
  expect(validarV77(entrada,ctx)).toEqual(validarV76(entrada,ctx));
 });
+it("retira también la fecha que el validador base recalcula desde un día semanal",()=>{
+ const c=corpus.casos.find(c=>c.id===6)!;
+ const entrada=interna(c);
+ entrada.elementos[0].tiempo=["jueves","a las 16:10"];
+ const antes=validarV76(entrada,contexto(c.texto));
+ expect(antes.publica.elementos[0].plazo_fecha).not.toBeNull();
+ const despues=validarV77(entrada,contexto(c.texto));
+ expect(despues.publica.elementos[0]).toMatchObject({plazo_fecha:null,plazo_hora:"16:10"});
+});
