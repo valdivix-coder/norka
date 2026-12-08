@@ -1,5 +1,8 @@
 # Estado de la implementación
 
+**8-dic-2026 · Corrección de CI tras O3 · remo 1.12.** La rama 1797f0b pasó arnés 48047481048 y navegador 48047481105; el recorrido posterior en fase-2 (48047798355) falló al encontrar dos ilustraciones de Hoy durante entrada repetida. Se evita reescribir la cookie de última familia cuando ya coincide, después de autenticar y comprobar pertenencia, para no invalidar innecesariamente la entrada. Nuevo control de idempotencia de la cookie. Arnés local 430/430, compilación y recorrido de marca repetido con backend ficticio aprobados; nueva CI por comprobar. No se cambia la aserción de la ilustración que detectó el fallo. Vuelta atrás: revertir este commit. Si vuelve el mismo fallo se aplica S-13. Avance 19 %.
+
+
 **8-dic-2026 · A1-bis O3 · remo 1.11.** Capturar monta la hoja durante el mismo toque y enfoca inmediatamente su campo. La hoja abre el diálogo en el efecto de layout, conservando restauración del foco y animación existente (guía 4.0 §§7.33 y 9). Playwright exige que el foco ocurra antes de terminar el evento de clic; la apertura real del teclado en iPhone queda NO VERIFICADA hasta la prueba física. La entrada directa conserva ?medir=1/0 hasta Hoy para activar el cronómetro desde el ícono o la portada. Sin cambios de interpretación o persistencia de capturas. Reversión: revertir el commit O3. Avance acreditado 19 %; con M/O1/O2/O3 publicados corresponde A1 v2, sin acreditar aún la puerta.
 
 La autorización de la propietaria del 8-dic permite continuar las recomendaciones y publicar entregas con arnés y recorrido verdes. Se continúa hasta el punto de medición física que requiere su dispositivo. Pruebas y runs quedan en la entrega y su informe; la prueba de teclado iPhone no se atribuye a la emulación.

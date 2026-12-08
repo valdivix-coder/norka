@@ -11,6 +11,8 @@ export async function recordarFamiliaAccion(familiaId:string,cuentaEsperada:stri
  if(!cuenta||cuenta!==cuentaEsperada)return;
  const familias=await almacenFamilias().familiasDeCuenta(cuenta);
  if(!familias.some(f=>f.familia_id===familiaId))return;
- (await cookies()).set(COOKIE_ULTIMA_FAMILIA,familiaId,
+ const jar=await cookies();
+ if(jar.get(COOKIE_ULTIMA_FAMILIA)?.value===familiaId)return;
+ jar.set(COOKIE_ULTIMA_FAMILIA,familiaId,
    opcionesCookie(process.env.NODE_ENV==="production","/",180*24*60*60));
 }

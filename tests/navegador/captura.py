@@ -51,6 +51,7 @@ async def main(red):
         await expect(boton).to_have_attribute("data-grabando","true")
         await page.mouse.up()
         await expect(page.get_by_text("Medición: presionar",exact=False)).to_be_visible()
+        await ctx.clear_cookies(name="remo-ultima-familia")
         async with page.expect_response(lambda r: r.request.method == "POST" and "next-action" in r.request.headers) as recordada:
             await page.goto(BASE+"/hoy?medir=0")
         assert "remo-ultima-familia=" in ((await (await recordada.value).all_headers()).get("set-cookie", ""))

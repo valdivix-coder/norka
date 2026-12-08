@@ -10,8 +10,8 @@ it("resuelve 0, 1 y 3 familias usando solo pertenencias autorizadas",()=>{
  expect(destinoInicial(familias,ids[3])).toBe("/cuenta");
  expect(destinoInicial(familias,"https://ejemplo.invalid")).toBe("/cuenta");
 });
-const mocks=vi.hoisted(()=>({set:vi.fn(),cuenta:vi.fn(),familias:vi.fn()}));
-vi.mock("next/headers",()=>({cookies:async()=>({set:mocks.set})}));
+const mocks=vi.hoisted(()=>({set:vi.fn(),get:vi.fn(),cuenta:vi.fn(),familias:vi.fn()}));
+vi.mock("next/headers",()=>({cookies:async()=>({set:mocks.set,get:mocks.get})}));
 vi.mock("../../src/lib/familia/cuenta",()=>({
  cuentaActual:mocks.cuenta,almacenFamilias:()=>({familiasDeCuenta:mocks.familias}),
 }));
@@ -31,6 +31,14 @@ it("rechaza familia ajena, UUID inválido, ausencia y cambio de sesión",async()
  await recordarFamiliaAccion("invalido","cuenta-ficticia");
  await recordarFamiliaAccion(ids[0],"otra-cuenta");
  mocks.cuenta.mockResolvedValue(null);
+ await recordarFamiliaAccion(ids[0],"cuenta-ficticia");
+ expect(mocks.set).not.toHaveBeenCalled();
+});
+
+it("no reescribe la cookie de la misma familia ni invalida otra vez la entrada",async()=>{
+ mocks.cuenta.mockResolvedValue("cuenta-ficticia");
+ mocks.familias.mockResolvedValue(familias);
+ mocks.get.mockReturnValue({value:ids[0]});
  await recordarFamiliaAccion(ids[0],"cuenta-ficticia");
  expect(mocks.set).not.toHaveBeenCalled();
 });
