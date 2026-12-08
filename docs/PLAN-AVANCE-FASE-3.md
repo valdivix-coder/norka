@@ -1,4 +1,12 @@
 # Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
+## Ubicación actual · 8-dic-2026
+
+La matriz transversal acredita 5 de 30 hitos y 19 % ponderado. Fases 0 y 1 aprobadas; fase 2 en cierre. El bloque M/O1/O2/O3 está publicado en remo 1.12, con servidor gru1, entrada directa y medición local. La propietaria hará A1 v2 durante el día. La apertura real del teclado en iPhone y los tiempos formales requieren ese registro.
+
+El camino inmediato es A1 físico + A2 examen V6 → revisión del auditor → acta A3 → «apruebo la fase 2» → hito 2.5, 23 %. A2 tiene un flujo preparado y todavía requiere «Autorizo el examen oficial V6». El paso C3–C5 de la vía C ya cuenta con candidata y pruebas offline; C6 necesita su autorización específica. Informe en inteligencia/INFORME-C3-C5-V7.7.md.
+
+Después se abre fase 3: catálogo y plantillas (27 %), servicios y búsqueda (31 %), Hoy/Resolver/Familia (35 %), fichas de pago y contacto (39 %), y semana simulada con aprobación de fase 3 (43 %). Los porcentajes son puntos del plan transversal, condicionados al cierre de todos los criterios de cada grupo. La vía C puede sumar hitos adicionales si supera sus puertas. Las fases 4–8 amplían reparto, anticipación, tratamientos, presupuesto y vida familiar; 9–10 corresponden a pulido y beta. Las autorizaciones de cada puerta se conservan.
+
 
 **Autor:** modelo auditor, 8-dic-2026 (revisión 2, tras la primera respuesta del ejecutor). **Base:** `claude/ruta-fase3`. **Avance de partida:** 5/30 hitos, 19 % ponderado.
 
