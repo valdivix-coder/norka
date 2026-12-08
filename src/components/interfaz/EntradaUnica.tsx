@@ -12,10 +12,10 @@ import bienvenida from "@/components/interfaz/bienvenida.module.css";
 import { proveedoresConfigurados } from "@/lib/entrada/proveedores";
 import { rutaSiguiente } from "@/lib/entrada/cookies";
 import { cuentaActual,almacenFamilias } from "@/lib/familia/cuenta";
-type Props = { searchParams: Promise<{ code?: string; error?: string; siguiente?: string }>; portada?: boolean };
+type Props = { searchParams: Promise<{ code?: string; error?: string; siguiente?: string; medir?: string }>; portada?: boolean };
 
 export async function EntradaUnica({ searchParams, portada = false }: Props) {
-  const { code, error, siguiente } = await searchParams;
+  const { code, error, siguiente, medir } = await searchParams;
   // Un código OAuth solo se canjea en el callback; nunca se reenvía.
   if (code || (portada && error)) redirect("/entrar?error=incompleto");
   const destino = rutaSiguiente(siguiente);
@@ -25,10 +25,11 @@ export async function EntradaUnica({ searchParams, portada = false }: Props) {
   // Una sesión válida no necesita pasar de nuevo por Google.
   const cuenta = !mensajeError ? await cuentaActual() : null;
   if (cuenta) {
-    if (destino) redirect(destino);
+    const medicion=medir==="1"||medir==="0"?"?medir="+medir:"";
+    if (destino) redirect(destino+medicion);
     const familias=await almacenFamilias().familiasDeCuenta(cuenta);
     const ultima=(await cookies()).get(COOKIE_ULTIMA_FAMILIA)?.value;
-    redirect(destinoInicial(familias,ultima));
+    redirect(destinoInicial(familias,ultima)+medicion);
   }
   const google = proveedoresConfigurados().includes("google");
   return (

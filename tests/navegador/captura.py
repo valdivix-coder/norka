@@ -21,13 +21,23 @@ async def main(red):
             start() { this.onstart?.(); }
             stop() { this.onresult({results: [[{transcript: 'Guardar idea ficticia'}]]}); this.onend(); }
             abort() {}
-        }""")
+        };
+        document.addEventListener("click",event=>{
+          window.toqueCaptura=event;
+        },true);
+        document.addEventListener("focusin",event=>{
+          if(event.target.matches('dialog textarea'))window.focoEnToque=!!window.toqueCaptura && window.toqueCaptura.eventPhase!==Event.NONE;
+        });""")
+        await page.goto(URL+"/?medir=1")
+        await expect(page).to_have_url(BASE+"/hoy?medir=1")
         for ancho,tema in [(390,"oscuro"),(360,"claro")]:
             await page.set_viewport_size({"width":ancho,"height":800})
             await page.goto(BASE+"/hoy?medir=1")
             await page.evaluate("(t)=>document.documentElement.dataset.tema=t",tema)
             boton=page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True)
             await boton.click()
+            await expect(page.get_by_role("textbox",name="Escribe lo que quieres recordar.")).to_be_focused()
+            assert await page.evaluate("window.focoEnToque === true")
             await page.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill("Idea ficticia medida")
             await page.get_by_role("button",name="Enviar",exact=True).click()
             medida=page.get_by_text("Medición: total",exact=False)
@@ -43,7 +53,7 @@ async def main(red):
         await expect(page.get_by_text("Medición: presionar",exact=False)).to_be_visible()
         async with page.expect_response(lambda r: r.request.method == "POST" and "next-action" in r.request.headers) as recordada:
             await page.goto(BASE+"/hoy?medir=0")
-        await (await recordada.value).finished()
+        assert "remo-ultima-familia=" in ((await (await recordada.value).all_headers()).get("set-cookie", ""))
         ultima=next(c for c in await ctx.cookies() if c["name"]=="remo-ultima-familia")
         assert ultima["value"]==FAMILIA and ultima["httpOnly"] and ultima["sameSite"]=="Lax"
         assert await page.evaluate('localStorage.getItem("remo-medir")')=="0"

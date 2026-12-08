@@ -1,4 +1,5 @@
 "use client";
+import {flushSync} from "react-dom";
 import {recordarFamiliaAccion} from "@/app/familia/ultima-acciones";
 import {MedicionRecibo,tocarCapturaMedida,teclaCapturaMedida,guardarCapturaMedida} from "@/lib/medicion-captura-web";
 import { createContext,useContext,useState,useSyncExternalStore,useEffect,useRef,useCallback,useMemo,type ReactNode } from "react";
@@ -33,6 +34,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   children:ReactNode;familiaId:string;cuentaId:string;nombre:string;color:string;logotipo:ReactNode;isotipo:ReactNode;
 }) {
   useEffect(()=>{void recordarFamiliaAccion(familiaId,cuentaId).catch(()=>{});},[familiaId,cuentaId]);
+  const campoCaptura=useRef<HTMLTextAreaElement>(null);
   const [abierta,abrir]=useState(false);
   const [grabando,ponerGrabando]=useState(false);
   const [dictado,ponerDictado]=useState("");
@@ -153,7 +155,12 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     }catch{ponerErrorEdicion(textos.errorEdicion);}
     finally{cambiando.current=false;ocupar(false);}
   }
-  function abrirCaptura(){tocarCapturaMedida();ponerReciboMedido(null);abrir(true);}
+  function abrirCaptura(){
+    tocarCapturaMedida();
+    // El campo y el diálogo se montan antes de salir del gesto que autoriza el teclado.
+    flushSync(()=>{ponerReciboMedido(null);abrir(true);});
+    campoCaptura.current?.focus({preventScroll:true});
+  }
   return <captura.Provider value={abrirCaptura}>
     <gestionCaptura.Provider value={{abrir:abrirGestion,bloqueada:ocupada||!enLinea||editando||abierta||grabando}}>
     <Marco baseRuta={`/familia/${familiaId}`} nombrePerfil={nombre} colorPerfil={color}
@@ -173,7 +180,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
       </HojaInferior>:abierta&&<HojaInferior titulo={m.capturar} cerrar={()=>abrir(false)}>
         <form className={s.pila} onSubmit={e=>{e.preventDefault();void enviar();}}>
           <label className={s.campo}><span>{m.capturaAyuda}</span>
-            <textarea className={s.entradaCampo} data-enfoque-inicial="" rows={4} value={texto} disabled={ocupada}
+            <textarea ref={campoCaptura} className={s.entradaCampo} data-enfoque-inicial="" rows={4} value={texto} disabled={ocupada}
               onChange={e=>{teclaCapturaMedida();escribir(e.target.value);id.current=null;}} placeholder={m.capturaCampo}/>
           </label>
           {aviso&&<p role="status">{aviso}</p>}

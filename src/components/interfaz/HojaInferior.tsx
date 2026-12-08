@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { interfaz as m } from "@/mensajes/es-CL";
 import { Icono } from "@/components/Icono";
 import {
@@ -23,7 +23,7 @@ export function HojaInferior({
   const origen = useRef<number | null>(null);
   const cancelarResorte = useRef<(() => void) | undefined>(undefined);
   const cerrando = useRef(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const hoja = ref.current!;
     const previo = document.activeElement as HTMLElement | null;
     const overflow = document.body.style.overflow;
