@@ -1,5 +1,8 @@
 # Consultas al auditor
 
+**9-dic-2026 · Segunda tanda confirmada en segundo plano.** La propietaria confirma la modalidad de las tres imágenes adicionales. En orden de envío: total/app/escritura (s) = 5,4/2,7/2,7; 4,7/2/2,7; 5,2/2,5/2,6. Mediana descriptiva total 5,2 s: 0,2 s sobre la meta de 5 s. Una de tres cumple individualmente. Se conserva la primera tanda completa con su dato ausente; no se sustituyen ni seleccionan intentos. Segunda imagen: contenido distinto de la frase fija; causa no comprobada, no se transcribe el contenido familiar. No acredita V3 ni cierre de A1. S-1 sigue pendiente, ahora con esta evidencia adicional; no pedir nuevas tandas de texto hasta dictamen. Tres V3 y confirmación de teclado pendientes. A2 V6 requiere autorización específica; puede prepararse en paralelo sin cambiar la meta de texto. Avance acreditado 19 % sin cambios. Solo registro documental, sin Gemini ni cambios de aplicación.
+
+
 Registro de las consultas del modelo ejecutor al modelo auditor (formato y señales en `docs/ENCARGO-EJECUTOR.md`, secciones 5 y 6). La más nueva va arriba. Debajo de cada consulta se copia la respuesta del auditor y lo que se hizo con ella.
 
 ---

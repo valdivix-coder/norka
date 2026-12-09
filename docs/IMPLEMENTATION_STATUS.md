@@ -1,5 +1,8 @@
 # Estado de la implementación
 
+**9-dic-2026 · Segunda tanda confirmada en segundo plano.** La propietaria confirma la modalidad de las tres imágenes adicionales. En orden de envío: total/app/escritura (s) = 5,4/2,7/2,7; 4,7/2/2,7; 5,2/2,5/2,6. Mediana descriptiva total 5,2 s: 0,2 s sobre la meta de 5 s. Una de tres cumple individualmente. Se conserva la primera tanda completa con su dato ausente; no se sustituyen ni seleccionan intentos. Segunda imagen: contenido distinto de la frase fija; causa no comprobada, no se transcribe el contenido familiar. No acredita V3 ni cierre de A1. S-1 sigue pendiente, ahora con esta evidencia adicional; no pedir nuevas tandas de texto hasta dictamen. Tres V3 y confirmación de teclado pendientes. A2 V6 requiere autorización específica; puede prepararse en paralelo sin cambiar la meta de texto. Avance acreditado 19 % sin cambios. Solo registro documental, sin Gemini ni cambios de aplicación.
+
+
 **9-dic-2026 · A1 físico, texto recibido parcialmente.** Se conservan seis intentos declarados (3 segundo plano, 3 cierre completo) en fases/ACTA-PUERTA-FASE-2.md. Imagen 1 sin línea Medición; segundo plano imágenes 2/3: total 6,2/6,2 s, app 3/3,6 s, escritura 3,2/2,6 s. Cierre completo: 6/7,5/7,7 s (mediana informativa 7,5 s). 6/9 intentos realizados, 5/9 con valores legibles; no es aprobación. S-1 registrada: texto sobre meta en ambos registros visibles; no se atribuye el exceso al servidor o a la escritura ni se repite/cambia sin dictamen. Pendientes: 3 V3, primer dato ausente si existe evidencia adicional, confirmación de teclado, A2 V6 y revisión del acta. Avance acreditado 19 % sin cambios. Solo documentación; ninguna llamada a Gemini ni cambio de app. Vuelta atrás: revertir registro, preservar evidencia original.
 
 

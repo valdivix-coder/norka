@@ -1,5 +1,8 @@
 # Acta de puerta de fase 2 — borrador no aprobatorio
 
+**9-dic-2026 · Segunda tanda confirmada en segundo plano.** La propietaria confirma la modalidad de las tres imágenes adicionales. En orden de envío: total/app/escritura (s) = 5,4/2,7/2,7; 4,7/2/2,7; 5,2/2,5/2,6. Mediana descriptiva total 5,2 s: 0,2 s sobre la meta de 5 s. Una de tres cumple individualmente. Se conserva la primera tanda completa con su dato ausente; no se sustituyen ni seleccionan intentos. Segunda imagen: contenido distinto de la frase fija; causa no comprobada, no se transcribe el contenido familiar. No acredita V3 ni cierre de A1. S-1 sigue pendiente, ahora con esta evidencia adicional; no pedir nuevas tandas de texto hasta dictamen. Tres V3 y confirmación de teclado pendientes. A2 V6 requiere autorización específica; puede prepararse en paralelo sin cambiar la meta de texto. Avance acreditado 19 % sin cambios. Solo registro documental, sin Gemini ni cambios de aplicación.
+
+
 ## 9-dic-2026 · A1 v2 · recepción parcial de prueba física de texto
 
 Fuente: seis imágenes aportadas por la propietaria en el chat, en su orden original. Las primeras tres corresponden a segundo plano y las últimas tres a cierre completo, según su declaración. No se archivan imágenes, avatares ni datos familiares. Versión visible en imágenes: NO VERIFICADA; piloto vigente publicado: remo 1.13. Dispositivo: iPhone (iPhone 13 según antecedentes). Apertura del teclado sin desplazar: NO VERIFICADA por estas imágenes de resultado.
