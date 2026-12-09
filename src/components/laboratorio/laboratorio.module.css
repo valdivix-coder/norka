@@ -186,3 +186,6 @@ main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6)
 .descartarVoz { flex: 0 0 44px; height: 44px; margin-left: calc(-1 * var(--e-2)); display: grid; place-items: center; border: 0; border-radius: var(--radio-completo);
   background: transparent; color: var(--tinta-suave); cursor: pointer; }
 .descartarVoz:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+/* Con el teclado abierto, la hoja de captura de la familia muestra el campo, la grabadora y Enviar sobre el teclado:
+   la indicación de la grabadora se lee al lector de pantalla por la región de estado y se oculta a la vista. */
+:global(dialog[data-teclado]) .notaGrabadora { display: none; }

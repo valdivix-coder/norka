@@ -629,7 +629,7 @@ export const captura = {
   cronometroActivo:"Cronómetro activado",
   cronometroInactivo:"Cronómetro desactivado",
   medicionTexto:(total:number,app:number,escritura:number)=>"Medición: total "+(total/1000).toLocaleString("es-CL",{maximumFractionDigits:1})+" s · app "+(app/1000).toLocaleString("es-CL",{maximumFractionDigits:1})+" s · escritura "+(escritura/1000).toLocaleString("es-CL",{maximumFractionDigits:1})+" s",
-  medicionVoz:(total:number)=>"Medición: presionar → guardado "+(total/1000).toLocaleString("es-CL",{maximumFractionDigits:1})+" s",
+  medicionVoz:(total:number)=>"Medición: + → guardado "+(total/1000).toLocaleString("es-CL",{maximumFractionDigits:1})+" s",
   vozEscuchando:"Escuchando…", vozCancelar:"Desliza hacia un lado para cancelar.", vozError:"Revisa el texto y guárdalo. El reconocimiento depende de tu navegador.",
   resultado: "Resultado de captura",
   resultados: (n:number) => n+" resultados de captura",

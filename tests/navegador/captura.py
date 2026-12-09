@@ -13,12 +13,6 @@ async def main(red):
         browser=await p.chromium.launch(executable_path=os.environ.get("REMO_QA_CHROMIUM"))
         ctx=await browser.new_context(viewport={"width":360,"height":800},is_mobile=True,has_touch=True)
         await ctx.add_cookies([{"name":"norka_sesion","value":TOKEN,"url":URL,"httpOnly":True}])
-        # Reconocimiento de voz simulado: la grabadora de la familia es la misma del laboratorio (9-dic-2026).
-        await ctx.add_init_script("""window.SpeechRecognition = class {
-          start() { this.onstart?.(); setTimeout(()=>this.onresult?.({results:[[{transcript:'QA voz'}]]}),50); }
-          abort() {}
-          stop() { this.onresult?.({results:[[{transcript:'QA voz familia'}]]}); this.onend?.(); }
-        }""")
         page=await ctx.new_page()
         errores=[]
         page.on("pageerror",lambda e:errores.append(str(e)))
@@ -52,11 +46,13 @@ async def main(red):
             assert await page.evaluate('localStorage.getItem("remo-medir")')=="1"
         await page.goto(BASE+"/hoy")
         boton=page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True)
-        await boton.hover()
-        await page.mouse.down()
-        await expect(boton).to_have_attribute("data-grabando","true")
-        await page.mouse.up()
-        await expect(page.get_by_text("Medición: presionar",exact=False)).to_be_visible()
+        # Voz medida desde el toque en + hasta el recibo (grabadora del laboratorio en la hoja, 9-dic-2026).
+        await boton.click()
+        await page.get_by_role("dialog").get_by_role("button",name="Capturar por voz",exact=True).click(force=True)
+        await page.get_by_role("dialog").get_by_role("button",name="Enviar dictado",exact=True).click(force=True)
+        await expect(page.get_by_text("Medición: + → guardado",exact=False)).to_be_visible()
+        # La captura por voz se sincroniza en segundo plano; se espera a que termine antes de observar otra acción.
+        await page.wait_for_load_state("networkidle")
         await ctx.clear_cookies(name="remo-ultima-familia")
         async with page.expect_response(lambda r: r.request.method == "POST" and "next-action" in r.request.headers) as recordada:
             await page.goto(BASE+"/hoy?medir=0")
@@ -93,6 +89,7 @@ async def main(red):
         await page.goto(BASE+"/hoy")
         await nav.get_by_role("button",name="Capturar",exact=True).click()
         hoja=page.get_by_role("dialog")
+        await page.evaluate("""()=>{window.SpeechRecognition.prototype.stop=function(){this.onresult({results:[[{transcript:'QA voz familia'}]]});this.onend();};}""")
         await hoja.get_by_role("button",name="Capturar por voz",exact=True).click(force=True)
         await expect(hoja.get_by_role("button",name="Descartar grabación",exact=True)).to_be_visible()
         await expect(hoja.get_by_role("button",name="Enviar dictado",exact=True)).to_be_visible()
