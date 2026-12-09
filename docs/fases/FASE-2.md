@@ -518,3 +518,23 @@ Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en
 - **Encargo:** nunca proponer un commit en rojo; usar la fecha real.
 
 **Vuelta atrás:** solo documentos y dos frases de desarrollo.
+
+
+## remo v1.8 · grabadora del laboratorio en la captura de la familia · 9-dic-2026
+
+**Decisión de la propietaria (9-dic-2026):** la captura de la familia graba la voz «tal cual como en el laboratorio», con el estilo de WhatsApp, y se elimina mantener presionado el botón + para dictar. Esto reemplaza el gesto de §2.8 del prompt maestro.
+
+**Cambios:**
+- `src/components/voz/useDictado.ts`: el dictado sale del laboratorio y queda compartido. Una sola sesión, un solo consumidor del micrófono y la onda con la voz reconocida.
+- `GrabadoraVoz` se usa en la hoja de captura de `MarcoReal`. Enviar guarda la captura con origen voz. Si hay un error, el texto queda en el campo.
+- `BotonCaptura` queda en un toque, que abre la hoja.
+- `MarcoRecorrido` ya no oculta la cabecera al grabar, porque se graba dentro de la hoja.
+- Prueba nueva en `tests/navegador/captura.py` (grabar, descartar, enviar y ver en Por revisar). La prueba admite `REMO_QA_CHROMIUM` para correr en local.
+
+**Evidencia:**
+- arnés 421/421;
+- `tests/navegador/cierre-remo.sh` aprobado (laboratorio y captura), con la captura de pantalla de la hoja grabando a 360 px.
+
+**NO VERIFICADO:** el iPhone 13 real.
+
+**Vuelta atrás:** revertir el commit; vuelve el gesto de mantener presionado.

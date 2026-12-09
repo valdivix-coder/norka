@@ -10,9 +10,15 @@ async def main(red):
     BASE=f"{URL}/familia/{FAMILIA}"
     OUT.mkdir(parents=True,exist_ok=True)
     async with async_playwright() as p:
-        browser=await p.chromium.launch()
+        browser=await p.chromium.launch(executable_path=os.environ.get("REMO_QA_CHROMIUM"))
         ctx=await browser.new_context(viewport={"width":360,"height":800},is_mobile=True,has_touch=True)
         await ctx.add_cookies([{"name":"norka_sesion","value":TOKEN,"url":URL,"httpOnly":True}])
+        # Reconocimiento de voz simulado: la grabadora de la familia es la misma del laboratorio (9-dic-2026).
+        await ctx.add_init_script("""window.SpeechRecognition = class {
+          start() { this.onstart?.(); setTimeout(()=>this.onresult?.({results:[[{transcript:'QA voz'}]]}),50); }
+          abort() {}
+          stop() { this.onresult?.({results:[[{transcript:'QA voz familia'}]]}); this.onend?.(); }
+        }""")
         page=await ctx.new_page()
         errores=[]
         page.on("pageerror",lambda e:errores.append(str(e)))
@@ -41,7 +47,23 @@ async def main(red):
             await page.goto(BASE+("/"+ruta if ruta else ""))
             await captura("QA "+nombre)
             await expect(page.get_by_text("Tu captura quedó guardada. Por revisar.",exact=True)).to_be_visible(timeout=20000)
+        # Voz en la hoja de captura: un toque graba, el basurero descarta y otro toque envía y guarda.
         await page.goto(BASE+"/hoy")
+        await nav.get_by_role("button",name="Capturar",exact=True).click()
+        hoja=page.get_by_role("dialog")
+        await hoja.get_by_role("button",name="Capturar por voz",exact=True).click(force=True)
+        await expect(hoja.get_by_role("button",name="Descartar grabación",exact=True)).to_be_visible()
+        await expect(hoja.get_by_role("button",name="Enviar dictado",exact=True)).to_be_visible()
+        await page.wait_for_timeout(500)
+        await page.screenshot(path=str(OUT/"captura-familia-grabando.png"))
+        await hoja.get_by_role("button",name="Descartar grabación",exact=True).click()
+        await expect(hoja.get_by_role("button",name="Capturar por voz",exact=True)).to_be_visible()
+        await expect(hoja.get_by_role("textbox",name="Escribe lo que quieres recordar.")).to_have_value("")
+        await hoja.get_by_role("button",name="Capturar por voz",exact=True).click(force=True)
+        await hoja.get_by_role("button",name="Enviar dictado",exact=True).click(force=True)
+        await expect(page.get_by_role("dialog")).to_have_count(0)
+        await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA voz familia",exact=True)).to_be_visible(timeout=25000)
+        await expect(nav.get_by_role("button",name="Capturar por voz")).to_have_count(0)
         red.cortada.set()
         await ctx.set_offline(True)
         await captura("QA sin conexión")

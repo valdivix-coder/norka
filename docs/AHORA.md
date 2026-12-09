@@ -1,5 +1,19 @@
 # Ahora
 
+**9-dic · remo v1.8: la captura de la familia graba la voz igual que el laboratorio (decisión de la propietaria).**
+- **Cómo se graba:** el botón + de la barra inferior conserva su color y solo abre la hoja. En la hoja aparece la misma grabadora del laboratorio:
+  - un toque en el micrófono lo tiñe de violeta, muestra la onda y el tiempo, con vibración y sonido;
+  - el basurero descarta;
+  - el avión de papel envía y guarda la captura en un toque, como un audio de WhatsApp.
+- **Si el dictado falla,** el texto reconocido queda en el campo y nada se pierde.
+- **Se eliminó** mantener presionado el + para dictar. Cambia §2.8 del prompt maestro por decisión de la propietaria.
+- **Código:** la lógica de dictado ahora está en un solo lugar (`src/components/voz/useDictado.ts`), compartida con el laboratorio.
+- **Pruebas:**
+  - arnés 421/421;
+  - recorridos de navegador del laboratorio y de captura aprobados en local, con una prueba nueva de grabar, descartar y enviar por voz en la familia.
+- **Medición:** V3 de `MEDICION-2-9.md` ahora se mide desde tocar + hasta el recibo.
+- **NO VERIFICADO:** el iPhone real (la propietaria lo prueba).
+
 **8-dic · Dictamen del auditor sobre la medición 2.9 (S-1): no aprobada, con causa encontrada y plan para bajar los tiempos.**
 - **La captura por texto no espera a la IA:** guarda primero en el teléfono. Los 9 s se van en abrir la app, pasar por `/cuenta`, tocar «Entrar a la familia», abrir el teclado y escribir.
 - **El servidor está en Washington y la base en São Paulo.**
