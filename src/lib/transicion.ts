@@ -50,6 +50,8 @@ export function cambiarPantalla(navegar: () => void, destino: string) {
     }),
   );
   transicionActual=transicion;
+  // skipTransition rechaza ready aunque la navegación termine correctamente.
+  void transicion.ready.catch(() => {});
   void transicion.finished.catch(() => {}).finally(() => {
     clearTimeout(tiempo);
     if(turno===generacion){activa=false;llegada=undefined;transicionActual=undefined;limpiar();}
