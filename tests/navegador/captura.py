@@ -192,6 +192,57 @@ async def main(red):
         await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA recarga offline",exact=True)).to_have_count(1)
         await expect(page.get_by_role("region",name="Por revisar").get_by_text("QA borrador sin destino",exact=True)).to_have_count(1)
         await page.screenshot(path=str(OUT/"capturas-fase-2.png"),full_page=True)
+        # D: acceso desde Perfil y cronómetro dentro de la misma app instalada.
+        # Simula la geometría de visualViewport de iOS; no acredita teclado físico.
+        prueba=await ctx.new_page()
+        await prueba.add_init_script("""const viewport=new EventTarget();
+          viewport.height=innerHeight;viewport.offsetTop=0;
+          Object.defineProperty(window,'visualViewport',{value:viewport});
+          window.viewportPrueba=viewport;""")
+        await prueba.goto(BASE+"/perfil")
+        await prueba.get_by_role("link",name="Laboratorio de remo",exact=True).click()
+        await expect(prueba).to_have_url(URL+"/laboratorio")
+        await prueba.goto(BASE+"/perfil")
+        await prueba.get_by_role("button",name="Activar cronómetro",exact=True).click()
+        await prueba.reload()
+        await expect(prueba.get_by_role("button",name="Desactivar cronómetro")).to_have_attribute("aria-pressed","true")
+        for ancho,tema in [(390,"oscuro"),(390,"claro"),(360,"oscuro"),(360,"claro")]:
+            await prueba.set_viewport_size({"width":ancho,"height":800})
+            await prueba.goto(BASE+"/perfil")
+            await prueba.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+            await prueba.screenshot(path=str(OUT/f"pruebas-perfil-{ancho}-{tema}.png"))
+            await prueba.goto(BASE+"/hoy")
+            await prueba.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+            await prueba.get_by_role("button",name="Capturar",exact=True).click()
+            campo=prueba.get_by_role("textbox",name="Escribe lo que quieres recordar.")
+            await expect(campo).to_be_focused()
+            await prueba.evaluate("""()=>{
+              viewportPrueba.height=350;viewportPrueba.offsetTop=60;
+              viewportPrueba.dispatchEvent(new Event('resize'));
+              viewportPrueba.dispatchEvent(new Event('scroll'));
+            }""")
+            await prueba.wait_for_function("""()=>{
+              const hoja=document.querySelector('dialog');
+              const campo=hoja.querySelector('textarea').getBoundingClientRect();
+              const enviar=hoja.querySelector('button[type=submit]').getBoundingClientRect();
+              return campo.top>=60 && campo.bottom<=410 && enviar.bottom<=410;
+            }""")
+            await prueba.screenshot(path=str(OUT/f"captura-viewport-{ancho}-{tema}.png"))
+            await campo.fill("Idea sintética con teclado visible")
+            await prueba.get_by_role("button",name="Enviar",exact=True).click()
+            await expect(prueba.get_by_text("Medición: total",exact=False)).to_be_visible()
+        await prueba.goto(BASE+"/perfil?medir=1")
+        await prueba.get_by_role("button",name="Desactivar cronómetro",exact=True).click()
+        assert "medir=" not in prueba.url
+        await prueba.reload()
+        await expect(prueba.get_by_role("button",name="Activar cronómetro")).to_have_attribute("aria-pressed","false")
+        await prueba.goto(BASE+"/hoy")
+        await prueba.get_by_role("button",name="Capturar",exact=True).click()
+        await prueba.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill("Idea sin medir")
+        await prueba.get_by_role("button",name="Enviar",exact=True).click()
+        await expect(prueba.get_by_text("Tu captura quedó guardada. Por revisar.",exact=True)).to_be_visible()
+        await expect(prueba.get_by_text("Medición: total",exact=False)).to_have_count(0)
+        await prueba.close()
         assert not errores,errores
         await browser.close()
     print("Captura: cinco destinos + desconexión + persistencia sin duplicados aprobadas")

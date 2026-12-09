@@ -622,6 +622,12 @@ export const laboratorio = {
 } as const;
 
 export const captura = {
+  cronometro:"Cronómetro de pruebas",
+  cronometroAyuda:"Solo en este teléfono. Al guardar una captura, verás sus tiempos sobre la tarjeta. No se guardan ni se envían. Para cada intento, vuelve al inicio del teléfono y abre remo desde su ícono.",
+  cronometroActivar:"Activar cronómetro",
+  cronometroDesactivar:"Desactivar cronómetro",
+  cronometroActivo:"Cronómetro activado",
+  cronometroInactivo:"Cronómetro desactivado",
   medicionTexto:(total:number,app:number,escritura:number)=>"Medición: total "+(total/1000).toLocaleString("es-CL",{maximumFractionDigits:1})+" s · app "+(app/1000).toLocaleString("es-CL",{maximumFractionDigits:1})+" s · escritura "+(escritura/1000).toLocaleString("es-CL",{maximumFractionDigits:1})+" s",
   medicionVoz:(total:number)=>"Medición: presionar → guardado "+(total/1000).toLocaleString("es-CL",{maximumFractionDigits:1})+" s",
   vozEscuchando:"Escuchando…", vozCancelar:"Desliza hacia un lado para cancelar.", vozError:"Revisa el texto y guárdalo. El reconocimiento depende de tu navegador.",

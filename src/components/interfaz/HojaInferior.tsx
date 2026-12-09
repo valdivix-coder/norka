@@ -28,12 +28,27 @@ export function HojaInferior({
     const previo = document.activeElement as HTMLElement | null;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Safari mantiene el viewport de diseño al abrir el teclado. La hoja se
+    // ancla al área realmente visible y no queda detrás del teclado.
+    const viewport=window.visualViewport;
+    const ajustar=()=>{
+      if(!viewport)return;
+      const oculta=Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop);
+      hoja.style.setProperty("--hoja-teclado",`${oculta}px`);
+      hoja.style.setProperty("--hoja-alto-visible",`${viewport.height}px`);
+      hoja.toggleAttribute("data-teclado",oculta>0);
+    };
+    ajustar();
+    viewport?.addEventListener("resize",ajustar);
+    viewport?.addEventListener("scroll",ajustar);
     hoja.showModal();
     hoja.querySelector<HTMLElement>("[data-enfoque-inicial]")?.focus({preventScroll:true});
     if (!movimientoReducido())
       cancelarResorte.current = volverConResorte(hoja, hoja.clientHeight);
     return () => {
       cancelarResorte.current?.();
+      viewport?.removeEventListener("resize",ajustar);
+      viewport?.removeEventListener("scroll",ajustar);
       hoja.close();
       document.body.style.overflow = overflow;
       previo?.focus();
