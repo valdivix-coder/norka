@@ -1,5 +1,29 @@
 # Acta de puerta de fase 2 — borrador no aprobatorio
 
+## 9-dic-2026 · A1 v2 · recepción parcial de prueba física de texto
+
+Fuente: seis imágenes aportadas por la propietaria en el chat, en su orden original. Las primeras tres corresponden a segundo plano y las últimas tres a cierre completo, según su declaración. No se archivan imágenes, avatares ni datos familiares. Versión visible en imágenes: NO VERIFICADA; piloto vigente publicado: remo 1.13. Dispositivo: iPhone (iPhone 13 según antecedentes). Apertura del teclado sin desplazar: NO VERIFICADA por estas imágenes de resultado.
+
+| Imagen | Modalidad declarada | Total s | App s | Escritura s | Observación |
+|---|---|---:|---:|---:|---|
+| 1 | Segundo plano, intento 1 | — | — | — | Captura guardada visible; línea Medición ausente. Tiempo no recuperable de esta imagen; intento conservado. |
+| 2 | Segundo plano, intento 2 | 6,2 | 3 | 3,2 | Transcripción literal del cronómetro. |
+| 3 | Segundo plano, intento 3 | 6,2 | 3,6 | 2,6 | Transcripción literal del cronómetro. |
+| 4 | Cierre completo, intento 1 | 6 | 3,3 | 2,7 | Transcripción literal del cronómetro. |
+| 5 | Cierre completo, intento 2 | 7,5 | 4,8 | 2,8 | Se conservan valores mostrados: el redondeo independiente puede producir una diferencia de 0,1 s en la suma. |
+| 6 | Cierre completo, intento 3 | 7,7 | 5,3 | 2,4 | Transcripción literal del cronómetro. |
+
+- Protocolo realizado según declaración: 6/9 intentos (66,7 %). Valores completos legibles: 5/9 (55,6 %). Estos cocientes describen recepción de evidencia, no aprobación ni porcentaje del proyecto.
+- Segundo plano: falta un registro; los dos totales visibles son 6,2 s, sobre la meta de 5 s. No se imputa el faltante. Matemáticamente, dos totales iguales fijarían la mediana de tres en 6,2 s para cualquier tercer valor válido; esto no recupera ni sustituye el dato ausente. A1 no acreditado.
+- Cierre completo, informativo: medianas total 7,5 s; app 4,8 s; escritura 2,7 s. Cada tramo se calcula por separado; no se suman medianas como si fueran un mismo intento.
+- V3: no recibida, faltan 3 intentos de voz en la familia. No sirven laboratorio ni dictado del teclado.
+- La etiqueta «app» es el residual total menos intervalo de escritura: incluye navegación y pausas entre toques; no identifica por sí sola tiempo de servidor ni permite atribuir el exceso a la escritura. No se modifican metas ni implementación.
+- S-1: revisión del auditor necesaria antes de decidir corrección o repetición de texto. No pedir repetir toda la serie ni descartar el primer intento. Si existe evidencia original adicional del intento 1 se puede aportar; no se exige recrearla.
+- Avance acreditado conservado: 19 % ponderado del objetivo transversal (5/30 hitos), no porcentaje total de implementación de la app. Cerrar fase 2 habilitaría el hito 2.5, 23 %, tras A1, A2 V6, revisión y aprobación.
+- A2 V6 sigue pendiente de autorización específica y ejecución; no se llama a Gemini en esta entrega. Acta de cierre permanece no aprobatoria.
+- Vuelta atrás: revertir solo el registro documental; conservar todas las mediciones originales.
+
+
 **7-dic-2026 (Chile) · A1 medición 2.9 no aprobada.** iPhone 13, remo 1.7. T 8/9/12 s, mediana 9 (meta ≤5); V1 26/15/30 s, mediana 26 (meta ≤8); V2 30/21/17 s, mediana 21 (meta ≤8). Observación literal: «La mayor espera está en la interpretación». S-1 registrada; no repetir ni modificar captura hasta dictamen. Avance 19 % sin cambios. C2 CI roja por anticopia caso 14 (420/421; runs 47961450938 y 47961450895); corregir por vía independiente sin leer frases oficiales ni alterar prueba. Sin Gemini. Vuelta atrás: revertir registro documental; conservar evidencia original.
 
 A2 y dictamen del auditor pendientes. No solicitar aprobación de fase 2. Los nueve tiempos se registran tal cual; la selección de modalidad válida para §12 corresponde al auditor.

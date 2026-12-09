@@ -4,6 +4,24 @@ Registro de las consultas del modelo ejecutor al modelo auditor (formato y seña
 
 ---
 
+## 9-dic-2026 · S-1 · A1 v2 texto físico parcial, tras remo 1.13
+
+```text
+CONSULTA AL AUDITOR · 2026-12-09 · señal S-1
+Rama y base: ejecutor/a1-texto-fisico-2026-12-09 @ e771003 (commit documental posterior; acta y registro en esta rama).
+Contexto: piloto remo 1.13 publicado, M/O1/O2/O3 y corrección de hoja visualViewport. Modalidad elegida para texto: segundo plano. Seis imágenes enviadas por la propietaria, primeras 3 segundo plano y últimas 3 cierre completo. No se copian imágenes ni datos familiares al repo.
+Qué pasó: segundo plano T1 sin línea Medición; T2 total 6,2/app 3/escritura 3,2 s; T3 total 6,2/app 3,6/escritura 2,6 s. Serie incompleta conservada, sin imputación. Ambos totales visibles superan 5 s; dos valores iguales fijarían la mediana de tres en 6,2 s para cualquier tercer valor válido, sin recuperar el faltante. Cierre completo: 6/3,3/2,7; 7,5/4,8/2,8; 7,7/5,3/2,4 s (total/app/escritura); mediana total 7,5 s, solo informativa. V3 no recibida. Teclado al primer toque no verificable en imágenes posteriores al guardado.
+Qué propongo y por qué: conservar los seis intentos y analizar el tramo residual antes de pedir repetir texto; el residual app incluye navegación y pausas, no prueba latencia de servidor. Completar únicamente los tres V3 pendientes sin descartar intentos. Pedir el dato T1 solo si ya existe otra evidencia, sin repetirlo para reemplazarlo.
+Alternativas: 1) auditor autoriza diagnóstico local de marcas ya existentes y una corrección acotada antes de otra medición; 2) solicita evidencia física adicional muy específica. No cambiar la meta a 6,2 s ni restar escritura para aprobar texto.
+Qué NO hice: no acredité A1, no cambié 19 %, metas, protocolo ni código; no repetí mediciones, no estimé T1 ni ejecuté Gemini. A2 V6 sigue pendiente.
+Pregunta concreta: ¿Qué diagnóstico o corrección de texto corresponde, cómo tratar formalmente T1 faltante sin cargar a la propietaria con una repetición innecesaria y confirma completar los tres V3 pendientes mientras se resuelve texto?
+```
+
+Respuesta del auditor: pendiente.
+
+---
+
+
 ## 7-dic-2026 · S-1 · Medición 2.9
 
 ```
