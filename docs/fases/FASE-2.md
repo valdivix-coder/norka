@@ -571,3 +571,23 @@ Evidencia O2: 429/429 pruebas y compilación local aprobadas; CI arnés 48046960
 
 
 **8-dic-2026 · Vía C, C3–C5 experimental.** Validador V7.7 acotado a retirar fecha en recurrencia sin evidencia explícita, con pruebas C2 de 20 casos sin fecha y 10 controles. Horas preservadas y entrada inmutable. Replay offline sobre 173 respuestas: V7.6 156/173, V7.7 156/173, cero regresiones y cero ajustes nuevos; no mide mejora generativa. App activa V6, remo 1.12. Avance acreditado 19 % (5/30). Informe inteligencia/INFORME-C3-C5-V7.7.md y ubicación actual en PLAN-AVANCE-FASE-3.md. Próximo hito 2.5: A1 v2 físico + A2 V6 autorizado + revisión y aprobación fase 2 → 23 %. La propietaria hará las mediciones durante el día. C6 generativo requiere autorización específica; no se ejecutó Gemini. Reversión: revertir la entrega experimental; corpus y versiones congeladas preservados.
+
+
+## remo v1.14 · grabadora del laboratorio en la captura de la familia · 9-dic-2026
+
+**Decisión de la propietaria (9-dic-2026):** la captura de la familia graba la voz «tal cual como en el laboratorio», con el estilo de WhatsApp, y se elimina mantener presionado el botón + para dictar. Esto reemplaza el gesto de §2.8 del prompt maestro.
+
+**Cambios:**
+- `src/components/voz/useDictado.ts`: el dictado sale del laboratorio y queda compartido. Una sola sesión, un solo consumidor del micrófono y la onda con la voz reconocida.
+- `GrabadoraVoz` se usa en la hoja de captura de `MarcoReal`. Enviar guarda la captura con origen voz. Si hay un error, el texto queda en el campo.
+- `BotonCaptura` queda en un toque, que abre la hoja.
+- `MarcoRecorrido` ya no oculta la cabecera al grabar, porque se graba dentro de la hoja.
+- Prueba nueva en `tests/navegador/captura.py` (grabar, descartar, enviar y ver en Por revisar). La prueba admite `REMO_QA_CHROMIUM` para correr en local.
+
+**Evidencia:**
+- arnés 421/421;
+- `tests/navegador/cierre-remo.sh` aprobado (laboratorio y captura), con la captura de pantalla de la hoja grabando a 360 px.
+
+**NO VERIFICADO:** el iPhone 13 real.
+
+**Vuelta atrás:** revertir el commit; vuelve el gesto de mantener presionado.

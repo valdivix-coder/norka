@@ -1,10 +1,10 @@
 # Medición 2.9 · tiempos de captura para la puerta de fase 2 · versión 2
 
-**Versión 2 (auditor, 8-dic-2026).** Corrige un error de la versión 1: la captura de la familia **sí tiene grabadora propia** (§2.8: mantener presionado Capturar, hablar y soltar). Esa es la forma que mide §12. La primera medición (7-dic, remo 1.7) se conserva abajo como antecedente.
+**Versión 2.1 (9-dic-2026, remo 1.14):** la voz V3 se mide con la grabadora nueva de la familia (igual a la del laboratorio; ya no se mantiene presionado). **Versión 2 (auditor, 8-dic-2026).** Corrige un error de la versión 1: la captura de la familia **sí tiene grabadora propia** (§2.8: mantener presionado Capturar, hablar y soltar). Esa es la forma que mide §12. La primera medición (7-dic, remo 1.7) se conserva abajo como antecedente.
 
 **Qué exige §12:**
 - **Texto:** desde abrir la app hasta la tarea guardada, en 5 s o menos.
-- **Voz:** desde presionar hasta la tarea guardada, con una frase de unos 5 s, en 8 s o menos.
+- **Voz:** desde tocar + (Capturar) hasta la tarea guardada, con una frase de unos 5 s, en 8 s o menos.
 
 Solo valen los tiempos medidos en el iPhone. Nunca se inventan ni se estiman.
 
@@ -38,13 +38,16 @@ Antes de eso no se repite.
 
 ## V3 · Voz en la familia (3 intentos) ← esta acredita §12
 
-1. Con remo abierta en Hoy, **mantén presionado** el botón Capturar (el del centro).
-2. Cuando aparezca «Escuchando», di una frase inventada de unos 5 s. Por ejemplo: «el martes hay que llevar el disfraz al taller y pagar la cuota del furgón».
-3. Suelta el botón.
-4. En el recibo aparece «Medición: presionar → guardado X s». Anótalo.
-5. Hazlo 3 veces, con frases distintas.
+Desde remo 1.14, la voz de la familia es **igual a la del laboratorio** (decisión de la propietaria, 9-dic-2026).
 
-Si al soltar no aparece texto o aparece un error, anota el código entre paréntesis. Esa es una falla para corregir (vía D), no un tiempo.
+1. Con remo abierta en Hoy, toca **+ (Capturar)**. Aquí empieza la medición.
+2. En la hoja, toca el **micrófono**: se tiñe de violeta y aparece la onda.
+3. Di una frase inventada de unos 5 s. Por ejemplo: «el martes hay que llevar el disfraz al taller y pagar la cuota del furgón».
+4. Toca el **avión de papel**: la captura se guarda sola y la hoja se cierra.
+5. En el recibo aparece «Medición: + → guardado X s». Anótalo.
+6. Hazlo 3 veces, con frases distintas.
+
+Si no aparece texto o aparece un error, anota el código entre paréntesis. Esa es una falla para corregir (vía D), no un tiempo.
 
 ## Planilla (cópiala, complétala y envíasela al ejecutor)
 

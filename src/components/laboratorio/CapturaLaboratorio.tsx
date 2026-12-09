@@ -1,10 +1,7 @@
 "use client";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { GrabadoraVoz } from "./GrabadoraVoz";
-import { MUESTRAS_ONDA } from "@/data/medir-voz";
-import type { CodigoErrorVoz } from "@/core/ports/voz";
-import { vozWeb } from "@/data/voz-web";
-import type { SesionVoz } from "@/core/ports/voz";
+import { useDictado } from "@/components/voz/useDictado";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Boton } from "@/components/interfaz/Elementos";
@@ -50,70 +47,8 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
   useEffect(() => { if (envio === "ok") tituloGuardado.current?.focus(); }, [envio]);
 
   const campo = useRef<HTMLTextAreaElement>(null);
-  const sesion = useRef<SesionVoz | null>(null);
-  const [dictando, setDictando] = useState(false);
-  const [nivel,setNivel]=useState<readonly number[]>([]);
-  const [segundos,setSegundos]=useState(0);
-  const [escuchando,setEscuchando]=useState(false);
-  useEffect(()=>{if(!escuchando)return;const inicio=performance.now();const reloj=setInterval(()=>setSegundos(Math.floor((performance.now()-inicio)/1000)),200);return ()=>clearInterval(reloj);},[escuchando]);
-  const detenerMedidor=useCallback(()=>{setEscuchando(false);setNivel([]);setSegundos(0);},[]);
-  const [estadoVoz, setEstadoVoz] = useState("");
-  const [parcial,setParcial]=useState("");
-  // Sin medidor de amplitud (iPhone: el reconocimiento tiene el micrófono en exclusiva), la onda se mueve con la
-  // voz reconocida: cada palabra nueva levanta barras y el resto avanza hacia la izquierda. No es amplitud inventada.
-  const [actividad,setActividad]=useState<readonly number[]>([]);
-  const largoParcial=useRef(0);
-  useEffect(()=>{if(!escuchando)return;
-    const reloj=setInterval(()=>setActividad(xs=>[...xs,0.04].slice(-MUESTRAS_ONDA)),90);return ()=>clearInterval(reloj);},[escuchando]);
-  const registrarParcial=(frase:string)=>{setParcial(frase);const d=frase.length-largoParcial.current;largoParcial.current=frase.length;if(d<=0)return;
-    const barras=Array.from({length:Math.min(6,1+Math.floor(d/4))},(_,i)=>Math.min(1,0.35+d/18-i*0.08));
-    setActividad(xs=>[...xs,...barras].slice(-MUESTRAS_ONDA));};
-  const cancelarDictado = useCallback(() => {
-    detenerMedidor();
-    sesion.current?.cancelar();
-    sesion.current = null;
-    setDictando(false);
-    setEstadoVoz("");setParcial("");
-  },[detenerMedidor]);
-  useEffect(() => {
-    const alOcultar = () => { if (document.hidden) cancelarDictado(); };
-    document.addEventListener("visibilitychange", alOcultar);
-    return () => {
-      document.removeEventListener("visibilitychange", alOcultar);
-      sesion.current?.cancelar();
-    };
-  }, [cancelarDictado]);
-
-  const iniciarDictado = () => {
-    if (sesion.current || ocupada) return false;
-    setParcial("");setEstadoVoz(t.preparandoMicrofono);
-    let finalizada = false;
-    const finalizar = (frase: string, error: boolean, codigo?: CodigoErrorVoz) => {
-      if (finalizada) return;
-      finalizada = true;
-      detenerMedidor();
-      sesion.current = null;
-      setDictando(false);setParcial("");
-      if (frase) setTexto(previo => [previo.trimEnd(), frase].filter(Boolean).join(" "));
-      setEstadoVoz(error ? (codigo ? t.erroresDictado[codigo] ?? t.errorDictado : t.errorDictado) + (codigo ? ` (${codigo})` : "") : "");
-    };
-    try {
-      const nuevaSesion = vozWeb.iniciar({
-        inicio:()=>{setActividad([]);largoParcial.current=0;setEscuchando(true);setEstadoVoz(t.dictando);},
-        niveles:setNivel,
-        texto: registrarParcial,
-        fin: frase => finalizar(frase, false),
-        error: (frase, codigo) => finalizar(frase, true, codigo),
-      });
-      if (finalizada) return false;
-      sesion.current = nuevaSesion;
-      setDictando(true);
-      return true;
-    } catch {
-      setEstadoVoz(t.errorDictado);
-      return false;
-    }
-  };
+  const voz = useDictado({ bloqueado: ocupada, alFinal: (frase) => { if (frase) setTexto(previo => [previo.trimEnd(), frase].filter(Boolean).join(" ")); } });
+  const { dictando, escuchando, segundos, estadoVoz, setEstadoVoz, parcial } = voz;
 
   const interpretar = () => {
     setError(null);
@@ -171,12 +106,9 @@ export function CapturaLaboratorio({ familiaId }: { familiaId: string }) {
       <textarea ref={campo} className={l.campoTexto} value={dictando?[texto.trimEnd(),parcial].filter(Boolean).join(" "):texto} maxLength={LARGO_MAXIMO_LABORATORIO} placeholder={t.placeholder}
         onChange={(e) => setTexto(e.target.value)} aria-label={t.cabeza} disabled={ocupada || dictando} />
       {!ocupada && <>
-        <GrabadoraVoz voz={{ disponible: vozWeb.disponible, iniciar: iniciarDictado,
-          terminar: () => { setEscuchando(false); setEstadoVoz(t.terminandoDictado); sesion.current?.terminar(); }, cancelar: cancelarDictado }}
-          grabando={escuchando} preparando={dictando && !escuchando} niveles={nivel.length ? nivel : actividad} segundos={segundos}
-          abrir={() => { campo.current?.focus(); if (!vozWeb.disponible()) setEstadoVoz(t.errorDictado); }} />{/* Los estados pasajeros (preparando, escuchando, terminando) ya se ven en la pista de la grabadora:
-              se anuncian solo al lector de pantalla para que nada aparezca ni desaparezca bajo el botón. */}
-          <span role="status" className={dictando || !estadoVoz || ([t.dictando, t.terminandoDictado, t.preparandoMicrofono] as string[]).includes(estadoVoz) ? s.soloLector : undefined}>{estadoVoz || (dictando?t.dictando:"")}</span>
+        <GrabadoraVoz voz={voz.controles} grabando={escuchando} preparando={voz.preparando} niveles={voz.niveles} segundos={segundos}
+          abrir={() => { campo.current?.focus(); if (!voz.controles.disponible()) setEstadoVoz(t.errorDictado); }} />
+          <span role="status" className={voz.estadoPasajero ? s.soloLector : undefined}>{estadoVoz || (dictando?t.dictando:"")}</span>
       </>}
       {texto.length > LARGO_MAXIMO_LABORATORIO && <p role="alert">{t.ordenLarga}</p>}
 

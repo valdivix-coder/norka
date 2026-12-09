@@ -1,5 +1,5 @@
 // Única fuente de la versión visible. Para publicar otra versión, cambia solo estos dos valores.
-export const VERSION_REMO = { numero: "1.13", fecha: "2026-12-09" } as const;
+export const VERSION_REMO = { numero: "1.14", fecha: "2026-12-09" } as const;
 
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"] as const;
 

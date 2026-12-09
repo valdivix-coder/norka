@@ -4,8 +4,8 @@ import {recordarFamiliaAccion} from "@/app/familia/ultima-acciones";
 import {MedicionRecibo,tocarCapturaMedida,teclaCapturaMedida,guardarCapturaMedida} from "@/lib/medicion-captura-web";
 import { createContext,useContext,useState,useSyncExternalStore,useEffect,useRef,useCallback,useMemo,type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { vozWeb,vibracionWeb } from "@/data/voz-web";
-import type { SesionVoz } from "@/core/ports/voz";
+import { useDictado } from "@/components/voz/useDictado";
+import { GrabadoraVoz } from "@/components/laboratorio/GrabadoraVoz";
 import { Marco } from "@/components/recorrido/MarcoRecorrido";
 import { ResultadoCaptura } from "./ResultadoCaptura";
 import { Boton } from "@/components/interfaz/Elementos";
@@ -36,12 +36,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   useEffect(()=>{void recordarFamiliaAccion(familiaId,cuentaId).catch(()=>{});},[familiaId,cuentaId]);
   const campoCaptura=useRef<HTMLTextAreaElement>(null);
   const [abierta,abrir]=useState(false);
-  const [grabando,ponerGrabando]=useState(false);
-  const [dictado,ponerDictado]=useState("");
-  const sesionVoz=useRef<SesionVoz|null>(null);
-  const soltarVoz=useRef(false);
   const origen=useRef<"texto"|"voz">("texto");
-  useEffect(()=>()=>sesionVoz.current?.cancelar(),[]);
   const [texto,escribir]=useState("");
   const [ocupada,ocupar]=useState(false);
   const [reciboMedido,ponerReciboMedido]=useState<{numero:number;origen:"texto"|"voz"}|null>(null);
@@ -109,7 +104,6 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
       else {ponerPendientes((await colaCapturasWeb.listar(cuentaId,familiaId)).length);avisar(textos.enCola);}
       ponerReciboMedido(r=>({numero:(r?.numero??0)+1,origen:fuente}));
       escribir("");id.current=null;origen.current="texto";abrir(false);
-      if(fuente==="voz")vibracionWeb.corta();
       if(local) void sincronizar();
     }catch{escribir(valor);origen.current=fuente;abrir(true);avisar(m.errorGuardar);}
     finally{enviando.current=false;ocupar(false);}
@@ -123,20 +117,15 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
       await sincronizar();
     }catch{avisar(m.errorGuardar);}finally{ponerMoviendo(false);}
   }
-  function iniciarVoz(){
-    if(abierta||editando||ocupada||texto.trim()||sesionVoz.current)return false;
-    soltarVoz.current=false;ponerDictado("");avisar("");
-    const conservar=(t:string)=>{sesionVoz.current=null;ponerGrabando(false);escribir(t);origen.current=t?"voz":"texto";abrir(true);avisar(textos.vozError);};
-    try{
-      sesionVoz.current=vozWeb.iniciar({texto:ponerDictado,fin:t=>{
-        sesionVoz.current=null;ponerGrabando(false);
-        if(soltarVoz.current&&t.trim())void enviar(t,"voz");else conservar(t);
-      },error:conservar});
-      ponerGrabando(true);vibracionWeb.corta();return true;
-    }catch{conservar("");return true;}
-  }
-  function terminarVoz(){soltarVoz.current=true;sesionVoz.current?.terminar();}
-  function cancelarVoz(){sesionVoz.current?.cancelar();sesionVoz.current=null;ponerGrabando(false);ponerDictado("");}
+  // Grabadora igual a la del laboratorio (decisión de la propietaria, 9-dic-2026): un toque graba, otro toque
+  // envía. Al enviar, la frase se guarda como captura en un toque, igual que un audio de WhatsApp; si el
+  // dictado falla, el texto reconocido queda en el campo para revisarlo y nada se pierde.
+  const voz=useDictado({bloqueado:ocupada,alFinal:(frase,error)=>{
+    const unido=[texto.trimEnd(),frase.trim()].filter(Boolean).join(" ");
+    if(frase.trim()&&!error){void enviar(unido,"voz");return;}
+    if(frase.trim()){escribir(unido);origen.current="voz";}
+  }});
+  const grabando=voz.dictando;
   function abrirGestion(tarea:TareaCapturada,descartar=false){
     if(ocupada||!enLinea||abierta||grabando||cambiando.current)return;
     ponerBorrador(tarea.titulo);ponerErrorEdicion("");avisar("");ponerObjetivo({tarea,descartar});
@@ -165,7 +154,6 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     <gestionCaptura.Provider value={{abrir:abrirGestion,bloqueada:ocupada||!enLinea||editando||abierta||grabando}}>
     <Marco baseRuta={`/familia/${familiaId}`} nombrePerfil={nombre} colorPerfil={color}
       logotipo={logotipo} isotipo={isotipo} abrirCaptura={abrirCaptura}
-      voz={{disponible:vozWeb.disponible,iniciar:iniciarVoz,terminar:terminarVoz,cancelar:cancelarVoz,grabando,texto:dictado}}
       extra={objetivo?<HojaInferior titulo={objetivo.descartar?textos.eliminar:textos.editar} cerrar={()=>{if(!cambiando.current){ponerObjetivo(null);ponerErrorEdicion("");}}}>
         {objetivo.descartar?<div className={s.pila}>
           <p>{textos.confirmarEliminar}</p><p className={s.suave}>{objetivo.tarea.titulo}</p>
@@ -177,17 +165,19 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
           {errorEdicion&&<p role="alert">{errorEdicion}</p>}
           <Boton principal type="submit" disabled={ocupada||!borrador.trim()}>{m.guardar}</Boton>
         </form>}
-      </HojaInferior>:abierta&&<HojaInferior titulo={m.capturar} cerrar={()=>abrir(false)}>
+      </HojaInferior>:abierta&&<HojaInferior titulo={m.capturar} cerrar={()=>{voz.controles.cancelar();abrir(false);}}>
         <form className={s.pila} onSubmit={e=>{e.preventDefault();void enviar();}}>
           <label className={s.campo}><span>{m.capturaAyuda}</span>
-            <textarea ref={campoCaptura} className={s.entradaCampo} data-enfoque-inicial="" rows={4} value={texto} disabled={ocupada}
+            <textarea ref={campoCaptura} className={s.entradaCampo} data-enfoque-inicial="" rows={4} value={grabando?[texto.trimEnd(),voz.parcial].filter(Boolean).join(" "):texto} disabled={ocupada||grabando}
               onChange={e=>{teclaCapturaMedida();escribir(e.target.value);id.current=null;}} placeholder={m.capturaCampo}/>
           </label>
+          <GrabadoraVoz voz={voz.controles} grabando={voz.escuchando} preparando={voz.preparando} niveles={voz.niveles} segundos={voz.segundos} bloqueada={ocupada}
+            abrir={()=>{campoCaptura.current?.focus();if(!voz.controles.disponible())voz.setEstadoVoz(textos.vozError);}}/>
+          <span role="status" className={voz.estadoPasajero?s.soloLector:undefined}>{voz.estadoVoz}</span>
           {aviso&&<p role="status">{aviso}</p>}
-          <Boton principal type="submit" disabled={ocupada||!texto.trim()}>{ocupada?m.guardando:m.enviara}</Boton>
+          <Boton principal type="submit" disabled={ocupada||grabando||!texto.trim()}>{ocupada?m.guardando:m.enviara}</Boton>
         </form>
       </HojaInferior>}>
-      {grabando&&<section className={s.tarjetaVoz} role="status"><strong>{textos.vozEscuchando}</strong><p>{dictado||textos.vozCancelar}</p></section>}
       {enLinea&&estadoOffline!=="lista"&&<p className={s.suave} role="status">{estadoOffline==="preparando"?textos.offlinePreparando:textos.offlineNoDisponible}</p>}
       {enLinea&&estadoOffline==="lista"&&<p className={s.suave} role="status">{textos.offlineLista}</p>}
       {!enLinea&&<section className={s.tarjeta} role="status"><p>{m.sinConexion}</p><p className={s.suave}>{textos.ayudaSinConexion}</p></section>}
