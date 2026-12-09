@@ -1,5 +1,22 @@
 # Consultas al auditor
 
+## 9-dic-2026 · Adenda S-1 · Voz recibida, expediente completo para decisión
+
+```text
+CONSULTA AL AUDITOR · 2026-12-09 · señal S-1 (continuación del examen V6, sin nuevas llamadas)
+Rama base: ejecutor/cierre-fisico-voz-2026-12-09 desde fase-2 feac9c1; informe V6 recuperado de 2096e17, sin modificar el audio.
+Contexto: teclado físico confirmado; texto mediana 5,2 s aceptado expresamente por la propietaria sin repetir. Nuevas imágenes de voz recibidas.
+Evidencia: V3 +→guardado 8,0/6,3/5,1 s, mediana 6,3 <=8; duración del habla no verificable en las imágenes. App actual 1.14, dictado compartido con laboratorio, CI feac9c1 arnés 48412619988 y navegador 48412620007 success; piloto feac9c1 gru1. No se copian capturas ni contenido familiar al repositorio.
+Bloqueo técnico: V6 run 48411639223 failure, 47/50 válidas, 44 principales normalizadas, campoInventados=1 automático, timeout caso 48, 2 sin ejecutar, 49 solicitudes. Artefacto 16339046186 conservado; informe en inteligencia/INFORME-EXAMEN-OFICIAL-V6-2026-12-09.md. No se encontró dictamen posterior en las ramas Claude revisadas.
+Propuesta: resolver primero offline la naturaleza de la alerta y la validez del expediente; determinar un camino autorizado para la cobertura pendiente conservando todos los resultados. No enviar a la propietaria a repetir pruebas físicas salvo evidencia concreta faltante imprescindible.
+Alternativas: continuidad acotada con protocolo revisado si es válida, o estrategia de candidata/evaluación distinta decidida por el auditor. Ninguna ejecutada; no usar corpus oficial para ajustar V6 ni candidatas.
+Pregunta: ¿Da por consolidado A1 con aceptación de texto y estos V3? ¿Qué resolución de la alerta/cobertura de V6 permite preparar el acta A3?
+Qué no hice: repetir V6, tocar el disparador, cambiar metas/corpus/prompt/validador, acreditar 23 %, aprobar fase 2 o abrir fase 3.
+```
+
+Respuesta del auditor: pendiente.
+
+
 ## 9-dic-2026 · S-1 · Resultado del examen oficial V6
 
 ```text

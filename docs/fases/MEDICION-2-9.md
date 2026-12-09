@@ -1,5 +1,15 @@
 # Medición 2.9 · tiempos de captura para la puerta de fase 2 · versión 2
 
+## Recepción física · 9-dic-2026 · v2.1
+
+- Texto segundo plano: segunda tanda 5,4 / 4,7 / 5,2 s; mediana 5,2 s, aceptada expresamente por la propietaria. Se conservan la meta original y todas las tandas en el acta.
+- Cierre completo: 6 / 7,5 / 7,7 s; mediana informativa 7,5 s.
+- Voz V3 nueva: 8,0 / 6,3 / 5,1 s; mediana 6,3 s, cumple la comparación numérica <=8 s. Las imágenes muestran la línea + → guardado. No demuestran por sí solas la duración exacta del habla.
+- Teclado al primer toque: confirmado en iPhone por la propietaria. No se requiere repetir el guion completo; cualquier repetición necesita motivo concreto.
+- A1 espera consolidación del auditor; A2 V6 ya ejecutado, incompleto y con alerta automática, no pendiente de autorización. Ver ACTA-PUERTA-FASE-2.md e INFORME-EXAMEN-OFICIAL-V6-2026-12-09.md.
+- El guion conservado debajo describe el procedimiento, no una petición para volver a hacerlo. Activación actual cómoda: app instalada → Perfil → Activar cronómetro; no hace falta abrir Safari para activarlo.
+
+
 **Versión 2.1 (9-dic-2026, remo 1.14):** la voz V3 se mide con la grabadora nueva de la familia (igual a la del laboratorio; ya no se mantiene presionado). **Versión 2 (auditor, 8-dic-2026).** Corrige un error de la versión 1: la captura de la familia **sí tiene grabadora propia** (§2.8: mantener presionado Capturar, hablar y soltar). Esa es la forma que mide §12. La primera medición (7-dic, remo 1.7) se conserva abajo como antecedente.
 
 **Qué exige §12:**
