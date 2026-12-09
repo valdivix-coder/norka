@@ -1,5 +1,23 @@
 # Consultas al auditor
 
+## 9-dic-2026 · S-1 · Resultado del examen oficial V6
+
+```text
+CONSULTA AL AUDITOR · 2026-12-09 · señal S-1
+Rama y commit de ejecución: ejecutor/examen-oficial-v6 @ 4985dea; resultados documentados en commit posterior de esta rama.
+Contexto: examen oficial V6 autorizado en el chat, brazo único, semilla 20261208, huellas congeladas intactas. Texto físico aceptado por la propietaria (5,2 s), teclado confirmado; voz pendiente de cambio de grabadora.
+Qué pasó: run 48411639223 failure, intento 1. 47/50 válidas; principalNormalizada=44, principalBruta=43, camposInventados=1 automático, fallidas=1. Parada cobertura_incompleta:timeout en caso 48; dos no ejecutados. 49 solicitudes; un HTTP 503 y un timeout. Discrepancias normalizadas en ids 1, 11 y 14 (persona/ámbito); alerta semántica pendiente de revisión. Artefacto 16339046186, ZIP SHA-256 c53e94699ea03f4a020c7f7757c0a177cd0faecb2cb3345729c3a90999390550. Arnés local y del job: 470/470.
+Qué propongo y por qué: revisar offline la alerta y las discrepancias antes de autorizar llamadas adicionales; separar fallo de servicio y resultado semántico. No aprobar sobre 44/47 ni completar el hueco sin protocolo revisado.
+Alternativas: 1) continuidad específica para casos 48-50 preservando los 47 anteriores, solo si el auditor confirma validez y se autoriza; 2) otra estrategia de evaluación o candidata, definida por el auditor. Ninguna ejecutada.
+Qué NO hice: no relancé el examen, no cambié solicitud, semilla, corpus, prompt, validador o pruebas; no acredité A2 ni 23 %, no cerré fase 2 y no accedí a datos reales.
+Pregunta concreta: ¿Confirma la naturaleza de camposInventados=1 y qué camino formal permite resolver la cobertura incompleta sin invalidar ni seleccionar la evidencia? ¿Qué tratamiento debe quedar en el acta para la aceptación expresa de texto 5,2 s?
+```
+
+Respuesta del auditor: pendiente. Informe: INFORME-EXAMEN-OFICIAL-V6-2026-12-09.md.
+
+---
+
+
 **9-dic-2026 · Confirmación física de teclado y aceptación de texto.** La propietaria confirma que tocar + abre inmediatamente el teclado, alineado y con todo a la vista. Acepta expresamente la mediana observada de 5,2 s para esta prueba de texto y no solicita nuevas repeticiones. Se conserva el valor real y la meta histórica de 5 s: aceptación de la propietaria, no cumplimiento numérico de <=5 s ni modificación general del estándar. Se incorpora al expediente S-1 para el acta; no equivale a aprobar toda la fase 2.
 
 La propietaria se refiere al «examen B6»; el contexto apunta a V6. El flujo exige la frase exacta «Autorizo el examen oficial V6», pendiente de confirmación. No se crea solicitud ni se llama a Gemini. Preparación verificada: corpus blob 8a1add2d3bda79cd82db2bfc9166a501aaec5ca6, prompt V6 blob 865b9191dbeff277e47a6730d5d48c6a3accc086; solicitud V6 ausente.
