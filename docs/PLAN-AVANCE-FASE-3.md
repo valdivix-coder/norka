@@ -1,5 +1,11 @@
 # Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
 
+**10-dic-2026 · Auditor.** Hasta cerrar la fase 2 manda [PLAN-CIERRE-FASE-2.md](fases/PLAN-CIERRE-FASE-2.md).
+- **A2:** se completa con la **continuación de los casos 48, 49 y 50** (dictamen [DICTAMEN-V6-2026-12-10.md](inteligencia/DICTAMEN-V6-2026-12-10.md)), sin repetir el examen.
+- **Si V6 no aprueba:** se sigue la tabla del dictamen, §8, y ya no las dos opciones abiertas de A3.
+- **Antes de C8, el auditor ya decidió:** el corpus oficial sirve para V7.7 solo si V7.7 no agrega reglas de ámbito, persona a cargo o traspaso de persona entre acciones; si las agrega, hace falta un corpus nuevo (hito 1.4).
+- **Avance:** 19 %, sin cambios.
+
 **9-dic-2026 · A1, voz física recibida y expediente de cierre consolidado.** Tres imágenes aportadas por la propietaria muestran «Medición: + → guardado»: 8,0 / 6,3 / 5,1 s, en orden de envío; mediana 6,3 s, dentro de la meta <=8 s. Se conservan todos los intentos sin copiar imágenes, nombres, textos dictados ni avatares. La duración individual del habla (aproximadamente 5 s en el protocolo) y la versión exacta no son verificables solo por las imágenes del recibo; no se inventan. Compatible con MEDICION-2-9 v2.1; piloto comprobado feac9c1 (remo 1.14), gru1. No pedir otra tanda física por defecto: las modalidades de texto y voz ya tienen evidencia y el teclado fue confirmado. Texto de segundo plano, segunda tanda: mediana 5,2 s, aceptación expresa de la propietaria conservada como excepción individual, sin cambiar la meta histórica <=5 s. T-frío: mediana informativa 7,5 s. El primer intento sin línea de medición sigue registrado como dato ausente, sin sustitución.
 
 Revisión de cambios de Claude: feac9c1 y 6dea961 en fase-2; dictado compartido useDictado, + abre hoja, micrófono inicia, avión envía, basurero cancela, sin mantener presionado. No se reinicia el cronómetro al enviar: los controles de la grabadora tienen etiquetas distintas de Capturar; el origen voz llega al recibo. CI feac9c1: arnés 48412619988 success y recorrido 48412620007 success. MEDICION-2-9 actualizado por Claude a v2.1. La documentación de auditoría V7.8.2 encontrada en otra rama es del 28-nov y no constituye dictamen del examen V6 del 9-dic. No se encontró una respuesta nueva a S-1 sobre el run 48411639223 en las ramas Claude revisadas.

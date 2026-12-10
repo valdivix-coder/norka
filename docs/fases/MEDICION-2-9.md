@@ -1,5 +1,11 @@
 # Medición 2.9 · tiempos de captura para la puerta de fase 2 · versión 2
 
+## Verificación del auditor · 10-dic-2026
+
+- **Intervalo de voz:** del toque en + al recibo visible. Tocar el micrófono o el avión **no** reinicia el cronómetro: sus etiquetas no son «Capturar» y `guardarCapturaMedida` solo pone la marca final. Matiz: la marca inicial se reemplaza al soltar el dedo del +, lo que resta la duración del toque (décimas de segundo); no cambia la mediana de 6,3 s.
+- **Condición «frase de unos 5 s»:** no quedó registrada. El intento de 5,1 s incluye el toque en el micrófono, el habla y el envío, así que su habla duró por fuerza menos de 5 s. Se resuelve con una aceptación expresa de la propietaria (frase en [PLAN-CIERRE-FASE-2.md](PLAN-CIERRE-FASE-2.md), paso 2), o con una tanda nueva si ella lo prefiere.
+- **Mejora opcional para futuras mediciones:** mostrar la duración del habla en la línea «Medición: + → guardado». No es necesaria para cerrar.
+
 ## Recepción física · 9-dic-2026 · v2.1
 
 - Texto segundo plano: segunda tanda 5,4 / 4,7 / 5,2 s; mediana 5,2 s, aceptada expresamente por la propietaria. Se conservan la meta original y todas las tandas en el acta.

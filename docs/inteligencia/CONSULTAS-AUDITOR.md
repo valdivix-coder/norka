@@ -1,5 +1,21 @@
 # Consultas al auditor
 
+## Respuesta del auditor · 10-dic-2026 · S-1 del examen V6 y adenda de voz
+
+Documentos: [DICTAMEN-V6-2026-12-10.md](DICTAMEN-V6-2026-12-10.md) y [PLAN-CIERRE-FASE-2.md](../fases/PLAN-CIERRE-FASE-2.md). Revisión sin llamadas a Gemini: el artefacto 16339046186 se leyó con un flujo de solo lectura (run 48452923312, rama temporal `claude/lectura-v6-auditor`, no se integra).
+
+1. **¿Qué es `camposInventados=1`?** Un error de clasificación de ámbito en el caso 11, no un dato inventado. Ya cuenta como fallo de precisión. En la capa normalizada hay 0 invenciones reales en 47. En la capa bruta, el caso 3 asignó una persona sin evidencia y el validador la retiró antes de guardar: se declara como límite. Los casos 1, 11 y 14 son los tres fallos de precisión; no se recalifican.
+2. **¿Camino formal para la cobertura?** Completar solo los casos 48, 49 y 50 con V6 congelada, conservando los 47 resultados. El flujo `continuacion-v6-oficial.yml` está preparado y es inerte sin su solicitud. Frase: «Autorizo completar el examen oficial V6 en los casos pendientes». Una frase = una corrida, con a lo sumo 6 solicitudes. Si el servicio vuelve a fallar, S-1 y no se relanza.
+3. **¿A1 consolidado?**
+   - **Texto:** aceptación expresa de 5,2 s, sin cambiar la meta. T-frío es informativo. T1 sin línea de medición se conserva como dato ausente.
+   - **Voz:** mediana 6,3 s; el criterio numérico registrado antes de medir está cumplido. La medición cubre del + al recibo y no se reinicia al enviar (verificado en el código).
+   - **Pendiente:** la condición de §12 «frase de 5 s» no quedó registrada, y el intento de 5,1 s tuvo por fuerza menos de 5 s de habla. Se resuelve con la frase de la propietaria «Acepto la medición de voz V3 (mediana 6,3 s) aunque la duración de las frases no quedó registrada», sin repetir. Si ella prefiere el cumplimiento estricto, se hace una tanda nueva.
+   - Con esa frase, A1 queda consolidado.
+4. **Acta:** propuesta condicionada escrita por el auditor al inicio de ACTA-PUERTA-FASE-2.md. Se completa tras la continuación.
+5. **Corpus:** sigue válido para completar V6. Para el examen oficial de V7.7, sigue válido solo si V7.7 no agrega reglas de ámbito, persona a cargo o traspaso de persona entre acciones; si las agrega, hace falta un corpus nuevo (hito 1.4).
+
+---
+
 ## 9-dic-2026 · Adenda S-1 · Voz recibida, expediente completo para decisión
 
 ```text
@@ -14,7 +30,7 @@ Pregunta: ¿Da por consolidado A1 con aceptación de texto y estos V3? ¿Qué re
 Qué no hice: repetir V6, tocar el disparador, cambiar metas/corpus/prompt/validador, acreditar 23 %, aprobar fase 2 o abrir fase 3.
 ```
 
-Respuesta del auditor: pendiente.
+Respuesta del auditor: **10-dic-2026, ver «Respuesta del auditor · 10-dic-2026» al inicio de este archivo.** (Antes decía «pendiente».)
 
 
 ## 9-dic-2026 · S-1 · Resultado del examen oficial V6
@@ -30,7 +46,7 @@ Qué NO hice: no relancé el examen, no cambié solicitud, semilla, corpus, prom
 Pregunta concreta: ¿Confirma la naturaleza de camposInventados=1 y qué camino formal permite resolver la cobertura incompleta sin invalidar ni seleccionar la evidencia? ¿Qué tratamiento debe quedar en el acta para la aceptación expresa de texto 5,2 s?
 ```
 
-Respuesta del auditor: pendiente. Informe: INFORME-EXAMEN-OFICIAL-V6-2026-12-09.md.
+Respuesta del auditor: **10-dic-2026, ver «Respuesta del auditor · 10-dic-2026» al inicio de este archivo.** (Antes decía «pendiente». Informe: INFORME-EXAMEN-OFICIAL-V6-2026-12-09.md.)
 
 ---
 
@@ -62,7 +78,7 @@ Qué NO hice: no acredité A1, no cambié 19 %, metas, protocolo ni código; no 
 Pregunta concreta: ¿Qué diagnóstico o corrección de texto corresponde, cómo tratar formalmente T1 faltante sin cargar a la propietaria con una repetición innecesaria y confirma completar los tres V3 pendientes mientras se resuelve texto?
 ```
 
-Respuesta del auditor: pendiente.
+Respuesta del auditor: **superada por los hechos posteriores** (segunda tanda de texto, aceptación expresa de 5,2 s y voz V3). El tratamiento del intento T1 sin línea de medición se resuelve en la respuesta del 10-dic-2026: se conserva como dato ausente, sin imputarlo ni repetirlo. (Antes decía «pendiente».)
 
 ---
 

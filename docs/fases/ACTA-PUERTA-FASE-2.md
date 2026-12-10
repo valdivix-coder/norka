@@ -1,5 +1,35 @@
 # Acta de puerta de fase 2 — borrador no aprobatorio
 
+## 10-dic-2026 · Propuesta de acta del auditor (condicionada; NO aprobatoria todavía)
+
+Base: `fase-2` @ `9fa6ccf`. Dictamen: [DICTAMEN-V6-2026-12-10.md](../inteligencia/DICTAMEN-V6-2026-12-10.md). Plan y matriz completa: [PLAN-CIERRE-FASE-2.md](PLAN-CIERRE-FASE-2.md).
+
+| Indicador de la puerta (§12 y §13.2) | Meta | Resultado | Estado |
+|---|---|---|---|
+| Captura por texto (app en segundo plano) | ≤ 5 s | Mediana 5,2 s (5,4 / 4,7 / 5,2), segunda tanda. La primera tanda se conserva, con un dato ausente | **Aceptado expresamente por la propietaria (9-dic).** No equivale a cumplir ≤ 5 s; la meta no cambia |
+| Captura por voz, desde presionar + hasta guardado | ≤ 8 s, con una frase de 5 s | Mediana 6,3 s (8,0 / 6,3 / 5,1). Duración del habla no registrada; el intento de 5,1 s tuvo por fuerza menos de 5 s de habla | **Numérico: cumplido. Condición de la frase: pendiente** de aceptación expresa (plan, paso 2) |
+| Interpretación de persona, ámbito y plazo | ≥ 45/50 | 44 contadas en 47 válidas; casos 48, 49 y 50 pendientes por falla del servicio | **Pendiente** (plan, pasos 3 a 5) |
+| Datos inventados | 0 en 50 | 0 reales en 47 tras revisión humana. La señal automática = 1 es un error de clasificación (caso 11) | **Pendiente en 3 casos** |
+
+**Medición de voz verificada en el código:** la marca inicial se toma al tocar el + y la final al mostrarse el recibo. Tocar el micrófono o el avión no reinicia el cronómetro (`src/lib/medicion-captura-web.tsx`, `src/components/familia/MarcoReal.tsx`). Matiz menor: la marca inicial se reemplaza al soltar el dedo del +, y eso resta la duración del toque (décimas de segundo). Con 1,7 s de margen en la mediana, no cambia el resultado.
+
+**Cambios de forma aceptados por la propietaria:**
+- §2.8: mantener presionado se reemplazó por la grabadora del laboratorio (remo 1.14);
+- modalidad de texto: app en segundo plano.
+
+**Límites conocidos que se declaran:**
+- En la capa bruta, V6 asignó una persona sin evidencia en un caso, y el validador determinista la retiró antes de guardar. La medida registrada antes del examen es la capa normalizada.
+- Los casos 11 y 14 son clasificaciones discutibles que no se recalifican.
+- El modelo del proveedor puede haber cambiado entre la corrida y la continuación.
+- La captura familiar no envía nada a Gemini mientras el consentimiento esté desactivado.
+
+**Indicadores de §12 que no aplican a esta puerta:** crear la familia y diez responsabilidades, pruebas con 5 personas, toques hasta «Hecho», anticipación, presupuesto, tomas, reacciones, cambio de casa, contacto, logros, avisos, cabecera, transiciones, sonidos y rendimiento Lighthouse. Corresponden a fases posteriores.
+
+**Condición para pasar a «propuesta de aprobación»:** filas 3 y 4 cumplidas tras la continuación y la revisión del auditor, y fila 2 aceptada o vuelta a medir. Si A2 no se cumple, se aplica el dictamen, §8. Hasta entonces, **no se pide «apruebo la fase 2»**. Avance acreditado: 19 %, sin cambios.
+
+---
+
+
 **9-dic-2026 · A1, voz física recibida y expediente de cierre consolidado.** Tres imágenes aportadas por la propietaria muestran «Medición: + → guardado»: 8,0 / 6,3 / 5,1 s, en orden de envío; mediana 6,3 s, dentro de la meta <=8 s. Se conservan todos los intentos sin copiar imágenes, nombres, textos dictados ni avatares. La duración individual del habla (aproximadamente 5 s en el protocolo) y la versión exacta no son verificables solo por las imágenes del recibo; no se inventan. Compatible con MEDICION-2-9 v2.1; piloto comprobado feac9c1 (remo 1.14), gru1. No pedir otra tanda física por defecto: las modalidades de texto y voz ya tienen evidencia y el teclado fue confirmado. Texto de segundo plano, segunda tanda: mediana 5,2 s, aceptación expresa de la propietaria conservada como excepción individual, sin cambiar la meta histórica <=5 s. T-frío: mediana informativa 7,5 s. El primer intento sin línea de medición sigue registrado como dato ausente, sin sustitución.
 
 Revisión de cambios de Claude: feac9c1 y 6dea961 en fase-2; dictado compartido useDictado, + abre hoja, micrófono inicia, avión envía, basurero cancela, sin mantener presionado. No se reinicia el cronómetro al enviar: los controles de la grabadora tienen etiquetas distintas de Capturar; el origen voz llega al recibo. CI feac9c1: arnés 48412619988 success y recorrido 48412620007 success. MEDICION-2-9 actualizado por Claude a v2.1. La documentación de auditoría V7.8.2 encontrada en otra rama es del 28-nov y no constituye dictamen del examen V6 del 9-dic. No se encontró una respuesta nueva a S-1 sobre el run 48411639223 en las ramas Claude revisadas.

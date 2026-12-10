@@ -36,7 +36,7 @@ function capa(a:Interpretacion,e:Interpretacion){
 type Detalle={id:number;version:Version;estado:"no_ejecutada"|"fallida"|"valida";causa?:string;modelo?:string;brutaInterna?:SalidaInterna;bruta?:Interpretacion;resultado?:Interpretacion;ajustes?:AjusteInterpretacion[];metricas?:{bruta:ReturnType<typeof capa>;normalizada:ReturnType<typeof capa>}};
 type Solicitud={version:Version;ids:number[];intento:IntentoGemini};
 function acumular(dest:Record<string,number>,src:Record<string,number>){for(const [k,v] of Object.entries(src))dest[k]=(dest[k]??0)+v;}
-function resumenBrazo(det:Detalle[],solicitudes:Solicitud[]){
+export function resumenBrazo(det:Detalle[],solicitudes:Solicitud[]){
  const validas=det.filter(x=>x.estado==="valida"),fallidas=det.filter(x=>x.estado==="fallida");
  const s={principalBruta:0,estrictaBruta:0,principalNormalizada:0,estrictaNormalizada:0,porAccion:0,porAccionBruta:0,camposInventados:0,camposBrutosDiscrepantes:0,accionesDiscrepantesBrutas:0,accionesDiscrepantesNormalizadas:0,omitidasBrutas:0,extrasBrutas:0,omitidasNormalizadas:0,extrasNormalizadas:0,porCampoBruta:{} as Record<string,number>,porCampoNormalizada:{} as Record<string,number>,ajustesPorMotivo:{} as Record<string,number>,casosCorregidos:[] as number[],casosEmpeorados:[] as number[],fallosPorCausa:{} as Record<string,number>,totalElementos:0,porRevisar:0};
  for(const d of validas){const m=d.metricas!;const b=m.bruta,n=m.normalizada;

@@ -9,6 +9,8 @@
 4. `docs/PROMPT-MAESTRO.md`;
 5. antes de tocar una pantalla, la guía `docs/marca/remo-guia-grafica-4.0.pdf`.
 
+**Actualización 10-dic-2026:** hasta cerrar la fase 2, el camino crítico está en `docs/fases/PLAN-CIERRE-FASE-2.md` (pasos 1 a 8), con el dictamen `docs/inteligencia/DICTAMEN-V6-2026-12-10.md`. Esos dos documentos prevalecen sobre la sección A2 del plan de avance. Son archivos protegidos y nadie los modifica sin el auditor: `evals/continuacion-v6.ts`, `evals/continuacion-v6.eval.ts`, `evals/vitest.continuacion-v6.mts`, `.github/workflows/continuacion-v6-oficial.yml` y `tests/arnes/continuacion-v6.test.ts`.
+
 Sigue estas instrucciones al pie de la letra. Si algo no está escrito aquí ni en el plan, **no lo decidas**: pregunta a la propietaria o consulta al auditor (sección 5).
 
 ---
@@ -116,6 +118,8 @@ En la primera respuesta de cada sesión, y antes de cualquier otra cosa, **compr
 | «Autorizo integrar <rama> en fase-2» | Un avance rápido de `fase-2` hasta esa rama | Una vez |
 | «Autorizo integrar en fase-2 cada entrega con arnés y navegador verdes, sin tocar evals/solicitud*.json ni migraciones» | Integración permanente de entregas con la CI verde. Anótala en `docs/AHORA.md` con la fecha | Hasta que la propietaria la retire |
 | «Autorizo el examen oficial V6» | Crear `evals/solicitud-v6-oficial.json` (plan, A2) | Una corrida, sin repetición |
+| «Autorizo completar el examen oficial V6 en los casos pendientes» | Crear o actualizar `evals/solicitud-v6-continuacion.json` (plan de cierre, paso 3; dictamen V6 del 10-dic) | Una corrida; solo los casos sin respuesta válida |
+| «Acepto la medición de voz V3 (mediana 6,3 s) aunque la duración de las frases no quedó registrada» | Registrar la aceptación en el acta (plan de cierre, paso 2) | Solo ese registro |
 | «Autorizo N consultas a Gemini con corpus de desarrollo para V7.7» | Una corrida de desarrollo de N casos (plan, C6) | N consultas |
 | «Autorizo el examen oficial V7.7 con la puerta del protocolo» | El A/B oficial de V6 contra V7.7 (plan, C8) | Una corrida |
 | «Autorizo adoptar V7.7» | Cambiar la versión por defecto de la inteligencia | Requiere el informe C9 revisado por el auditor |
