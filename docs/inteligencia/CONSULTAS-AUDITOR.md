@@ -4,17 +4,48 @@
 
 ```text
 CONSULTA AL AUDITOR · 2026-12-10 · señal S-4 · borrador 0010
-Rama: ejecutor/fase3-3-1a-2026-12-10. Base exacta f2ef20694f7f10211956f85afffa0f8f47894fd1. El commit de implementación se identifica en la CI y punta de esta rama.
+Rama: ejecutor/fase3-3-1a-2026-12-10. Base exacta f2ef20694f7f10211956f85afffa0f8f47894fd1. Commit de implementación: 79f5d08e2e2a8e5270c5b014caf6787de5542cf0. El commit posterior solo documenta la evidencia de CI; SQL y catálogo no cambian.
 Contexto: S-10 resuelta por DECISION-3-1-CATALOGO.md; catálogo v1 copiado sin alterar bytes, SHA-256 5c1207dc307e68a7c75cae19b0e3289b6830550418316877b35b5a3a65eab0bd.
 Entrega: contrato Zod, funciones puras, 15 pruebas nuevas, borrador 0010_activar_plantillas.sql y verificaciones antes/después/transaccional. Workflow modificado solo en glob 00*.sql y lista 0010_despues/0010_prueba.
 SHA-256 exacto a revisar: e4b482095d41a1ea29f0a51c6d64d2c219fd703110c58d66bcca392e015a2e80.
-Evidencia local: arnés inicial 489/489, 60 archivos; SQL en PostgreSQL 17 aislado con y sin 0008 aprobado. Dos sesiones concurrentes: una activación, una duplicada, una responsabilidad y una actividad. CI remota pendiente de enlazar al cerrar la entrega; no se solicita aplicar antes de que esté verde.
+Evidencia local: arnés inicial 489/489, 60 archivos; SQL en PostgreSQL 17 aislado con y sin 0008 aprobado. Dos sesiones concurrentes: una activación, una duplicada, una responsabilidad y una actividad. CI remota en ese commit: arnés 48558471304 success (489/489); SQL aislado 48558471851 success con 0010 incluida; recorrido 48558471264 success. Vercel success según el estado del commit. Enlaces y salidas debajo.
 Historial real en lectura: 0001–0007 y 0009 (20261203200738) aplicadas, 0008 ausente. No se ejecutó SQL en Supabase aparte de list_migrations.
 Qué propongo: revisar el hash del borrador y su idempotencia, captura de unique_violation, propuesta y permisos invoker; si aprueba por escrito, la etapa B usará la autorización ya registrada de la propietaria y verificará antes/después.
 Alternativa: indicar corrección concreta del borrador; cualquier cambio exige nueva revisión y hash, no aplicación automática.
 Qué no hice: DDL/apply_migration real, etapa C, integración en fase-3, cambios de catálogo aprobado o archivos protegidos, Gemini, main, producción, 3.2 o acreditar 27 %.
-Pregunta concreta: ¿Aprueba el borrador con este SHA-256 exacto para etapa B una vez verificadas las CI enlazadas, o qué corrección necesita?
+Pregunta concreta: ¿Aprueba por escrito el borrador con este SHA-256 exacto para etapa B, o qué corrección necesita? Las CI enlazadas ya están verificadas en verde; la autorización de aplicación de la propietaria no necesita repetirse.
 ```
+
+Evidencia de implementación verificada el 10-dic-2026:
+
+- Commit: [79f5d08e2e2a8e5270c5b014caf6787de5542cf0](https://github.com/valdivix-coder/norka/commit/79f5d08e2e2a8e5270c5b014caf6787de5542cf0), descendiente de la base exacta, sin fusión ni integración en fase-3.
+- [Arnés 48558471304](https://github.com/valdivix-coder/norka/actions/runs/48558471304): success; 489/489 en 60 archivos, incluidas las 15 pruebas nuevas. También aprobado en local antes del commit.
+- [SQL de fase 2 (aislado) 48558471851](https://github.com/valdivix-coder/norka/actions/runs/48558471851): success; el registro confirma aplicación de `0010_activar_plantillas.sql` y ejecución de `0010_despues.sql` y `0010_prueba.sql` sobre PostgreSQL ficticio.
+- [Recorrido 48558471264](https://github.com/valdivix-coder/norka/actions/runs/48558471264): success. Es regresión de la app existente, no acreditación de la interfaz de plantillas de etapa C, que aún no existe.
+- [Vercel del commit](https://vercel.com/neuralia1/norka/9CSt4kuykBXnfnk9noPMVKFf6jge): estado de GitHub success; sin promover ni tocar producción.
+- Archivo que se solicita revisar: `supabase/migrations/0010_activar_plantillas.sql`; SHA-256 **e4b482095d41a1ea29f0a51c6d64d2c219fd703110c58d66bcca392e015a2e80**. Catálogo en docs y copia en src: **5c1207dc307e68a7c75cae19b0e3289b6830550418316877b35b5a3a65eab0bd**.
+
+Salidas del arnés remoto (sin códigos de color) y de SQL remoto (texto literal):
+
+```text
+Test Files  60 passed (60)
+     Tests  489 passed (489)
+2026-12-10T13:38:33.5111925Z Aplicar supabase/migrations/0010_activar_plantillas.sql
+2026-12-10T13:38:33.9716663Z Comprobar supabase/verificaciones/0010_despues.sql
+2026-12-10T13:38:34.0277277Z NOTICE:  QA 0010 después: índice, función invoker, RLS y permisos aprobados
+2026-12-10T13:38:34.0304501Z Comprobar supabase/verificaciones/0010_prueba.sql
+2026-12-10T13:38:34.0941500Z NOTICE:  QA 0010: titular único, tres modos, propuestas, reintentos, duplicados, aislamiento, datos inválidos, archivo y actividad aprobados
+```
+
+Evidencia local adicional, PostgreSQL 17 aislado, cuentas `@example.invalid`, sin conexión al proyecto real:
+
+```text
+SQL_0010_OK qa_completa
+SQL_0010_OK qa_sin0008
+QA 0010 concurrencia: dos sesiones, una responsabilidad y una actividad
+```
+
+La variante sin 0008 prueba que el borrador no depende de esa migración ausente en el proyecto. La prueba adicional de dos sesiones fuerza la colisión del índice; la CI ejecuta la prueba transaccional versionada. Límites: no se ha ejecutado 0010_antes en el proyecto real ni se han probado la futura acción del servidor o su UI. Vuelta atrás de esta entrega: retirar el código nuevo y el borrador, sin efecto en datos; la reversión DDL futura queda como comentario al final de 0010. **Etapa A entregada; parada S-4. 3.1 no terminada; avance acreditado 23 %.**
 
 Dictamen S-4: pendiente.
 
