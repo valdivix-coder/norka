@@ -21,4 +21,8 @@
 
 | 0012_proceso_diario.sql | 20261210160519 | 10-dic-2026 | apply_migration para cerrar la etapa C pedida por la propietaria (SHA-256 f1876e28…bdad); pg_cron 1.6.4 y dos trabajos 09:00/10:00 UTC; antes false/true; después aprobado. La CI aislada lo omite (sin pg_cron) |
 
+| 0013_recordatorios.sql | 20261210172644 | 10-dic-2026 | apply_migration con la instrucción de la propietaria («estoy de acuerdo con crear y agregar la tabla… implementala»); SHA-256 4a377d6c…c4c8; antes false/false/0/true; después aprobado; md5 de los 3 cuerpos idénticos al archivo |
+
+| 0014_proceso_diario_recordatorios.sql | 20261210172712 | 10-dic-2026 | apply_migration (misma instrucción); SHA-256 01da4f9b…b524; dos trabajos 09:05/10:05 UTC; ejecución real observada 17:29 UTC (trabajo temporal eliminado). La CI aislada lo omite (sin pg_cron) |
+
 La versión 20261121030000 de 0001 es una hora asignada al registrar (queda antes de 0002). Las migraciones nuevas se aplican con apply_migration y se guardan aquí con su versión.
