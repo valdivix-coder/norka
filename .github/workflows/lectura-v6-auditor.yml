@@ -1,6 +1,6 @@
 name: lectura-v6-auditor
-# Solo lectura del artefacto del examen V6 (run 48411639223). Sin Gemini, sin secretos de IA,
-# sin tocar solicitudes. Imprime campos categóricos por caso con discrepancia; nunca frases ni títulos.
+# Solo lectura: títulos de las 50 respuestas V6 (run 48411639223 + continuación 48458045341).
+# Sin Gemini. Imprime solo palabras del título que NO aparecen en la frase (nunca la frase).
 on:
   push:
     branches: [claude/lectura-v6-auditor]
@@ -14,38 +14,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
-        with:
-          name: examen-oficial-v6
-          run-id: 48411639223
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: art
+        with: {name: examen-oficial-v6, run-id: 48411639223, github-token: '${{ secrets.GITHUB_TOKEN }}', path: a}
+      - uses: actions/download-artifact@v4
+        with: {name: continuacion-v6-oficial, run-id: 48458045341, github-token: '${{ secrets.GITHUB_TOKEN }}', path: b}
       - run: |
-          sha256sum art/salida-eval.json
+          sha256sum a/salida-eval.json b/salida-continuacion-v6.json
           node --input-type=module - <<'JS'
           import {readFileSync} from 'node:fs';
-          const s=JSON.parse(readFileSync('art/salida-eval.json','utf8'));
+          const A=JSON.parse(readFileSync('a/salida-eval.json','utf8')),B=JSON.parse(readFileSync('b/salida-continuacion-v6.json','utf8'));
           const c=JSON.parse(readFileSync('evals/captura-cl.json','utf8'));
-          const K=['tipo','persona_a_cargo','ambito','dirigida_a','plazo_fecha','plazo_hora','recurrencia'];
-          const cat=e=>Object.fromEntries(K.map(k=>[k,e[k]]));
-          console.log('CLAVES',Object.keys(s));
-          let inv=0;
-          for(const d of s.detalle){
-            if(d.estado!=='valida'){console.log('NO_VALIDA',JSON.stringify({id:d.id,estado:d.estado,causa:d.causa}));continue;}
-            const m=d.metricas,b=m.bruta,n=m.normalizada;inv+=n.discrepanciasGlobales;
-            const flag=!b.principal||!n.principal||!b.estricta||!n.estricta||b.discrepanciasGlobales||n.discrepanciasGlobales||b.audit.discrepancias||n.audit.discrepancias||(d.ajustes??[]).length;
-            if(!flag)continue;
-            const esp=c.casos.find(x=>x.id===d.id).esperado;
-            console.log('CASO',JSON.stringify({id:d.id,
-              principal:{bruta:b.principal,norm:n.principal},estricta:{bruta:b.estricta,norm:n.estricta},
-              globales:{bruta:b.discrepanciasGlobales,norm:n.discrepanciasGlobales},
-              pares:{bruta:b.audit.pares.map(p=>({campos:p.campos,noSust:p.noSustentados})),norm:n.audit.pares.map(p=>({campos:p.campos,noSust:p.noSustentados}))},
-              omitidas:n.audit.omitidas,extras:n.audit.extras,
-              ajustes:(d.ajustes??[]).map(a=>({motivo:a.motivo,campo:a.campo,antes:a.antes,despues:a.despues})),
-              esperado:esp.elementos.map(cat),bruta:d.bruta.elementos.map(cat),normalizada:d.resultado.elementos.map(cat),
-              confianza:d.resultado.elementos.map(e=>e.confianza)}));
+          const n=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+          const tok=s=>n(s).match(/[a-z0-9ñ]+/g)??[];
+          const nombres=[...c.personas_a_cargo,...c.integrantes,c.autor].map(n);
+          const det=[...A.detalle,...B.detalle].filter(d=>d.version==='6.0'&&d.estado==='valida');
+          console.log('VALIDAS',det.length,'IDS_UNICOS',new Set(det.map(d=>d.id)).size);
+          let alertas=0;
+          for(const d of det){
+            const frase=tok(c.casos.find(x=>x.id===d.id).texto),fr=new Set(frase);
+            const raiz=w=>frase.some(f=>f.length>3&&w.length>3&&(f.startsWith(w.slice(0,4))));
+            for(const capa of ['bruta','resultado'])for(const e of d[capa].elementos){
+              const t=tok(e.titulo);
+              const fuera=t.filter(w=>!fr.has(w)&&!raiz(w));
+              const numeros=t.filter(w=>/[0-9]/.test(w)&&!fr.has(w));
+              const nom=nombres.filter(x=>n(e.titulo).includes(x)&&!n(c.casos.find(y=>y.id===d.id).texto).includes(x));
+              if(numeros.length||nom.length)alertas++;
+              if(fuera.length||numeros.length||nom.length)console.log('TITULO',JSON.stringify({id:d.id,capa,palabrasFueraDeFrase:fuera,numerosNuevos:numeros,nombresNuevos:nom}));
+            }
           }
-          console.log('SUMA_INVENTADOS_RECALCULADA',inv);
-          for(const q of s.solicitudes)if(q.intento.resultado!=='valida')console.log('SOLICITUD_NO_VALIDA',JSON.stringify({ids:q.ids,resultado:q.intento.resultado,motivo:q.intento.motivo,ms:q.intento.ms}));
-          console.log('SOLICITUDES_POR_ID',JSON.stringify(Object.entries(s.solicitudes.reduce((a,q)=>{const k=q.ids.join(',');a[k]=(a[k]??0)+1;return a},{})).filter(([,v])=>v>1)));
-          console.log('CONTEXTO',JSON.stringify({personas:c.personas_a_cargo,ambitos:c.ambitos,integrantes:c.integrantes,autor:c.autor}));
+          console.log('ALERTAS_NOMBRE_O_NUMERO',alertas);
           JS
