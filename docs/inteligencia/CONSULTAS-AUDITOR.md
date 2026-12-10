@@ -47,7 +47,7 @@ QA 0010 concurrencia: dos sesiones, una responsabilidad y una actividad
 
 La variante sin 0008 prueba que el borrador no depende de esa migración ausente en el proyecto. La prueba adicional de dos sesiones fuerza la colisión del índice; la CI ejecuta la prueba transaccional versionada. Límites: no se ha ejecutado 0010_antes en el proyecto real ni se han probado la futura acción del servidor o su UI. Vuelta atrás de esta entrega: retirar el código nuevo y el borrador, sin efecto en datos; la reversión DDL futura queda como comentario al final de 0010. **Etapa A entregada; parada S-4. 3.1 no terminada; avance acreditado 23 %.**
 
-Dictamen S-4: pendiente.
+Dictamen S-4 (auditor, 10-dic-2026): **APROBADO PARA ETAPA B** el archivo `supabase/migrations/0010_activar_plantillas.sql` con SHA-256 exacto `e4b482095d41a1ea29f0a51c6d64d2c219fd703110c58d66bcca392e015a2e80`. La aprobación cumple la condición de la autorización de aplicación ya registrada de la propietaria, que no se vuelve a pedir. Reproducido por el auditor: huellas, arnés 489/489, SQL aislado con y sin 0008, concurrencia (UUID distintos y mismo UUID), atomicidad, permisos y vuelta atrás. Mejoras M1–M3 para la etapa C, no bloqueantes. Fundamento y límites: `docs/fases/DICTAMEN-S4-3-1-0010.md`. 3.1 no está terminada; el avance sigue en 23 %.
 
 
 ## 10-dic-2026 · S-10 · 3.1, fuente de 41 plantillas frente a 60
