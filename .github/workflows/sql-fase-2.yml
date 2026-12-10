@@ -32,7 +32,10 @@ jobs:
           DB: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
-          for f in supabase/verificaciones/0005_prueba.sql supabase/verificaciones/0006_prueba.sql supabase/verificaciones/0007_despues.sql supabase/verificaciones/0007_prueba.sql supabase/verificaciones/0008_despues.sql supabase/verificaciones/0008_prueba.sql supabase/verificaciones/0010_despues.sql supabase/verificaciones/0010_prueba.sql; do
+          for f in supabase/verificaciones/0005_prueba.sql supabase/verificaciones/0006_prueba.sql supabase/verificaciones/0007_despues.sql supabase/verificaciones/0007_prueba.sql supabase/verificaciones/0008_despues.sql supabase/verificaciones/0008_prueba.sql supabase/verificaciones/0010_despues.sql supabase/verificaciones/0010_prueba.sql supabase/verificaciones/0011_despues.sql supabase/verificaciones/0011_conformidad.sql supabase/verificaciones/0011_prueba.sql; do
             echo "Comprobar $f"
             docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1 < "$f"
           done
+          # O1 (S-6): la llamada fallida va como sentencia propia; el archivo gestiona ON_ERROR_STOP y termina en error si hay efecto parcial.
+          echo "Comprobar supabase/verificaciones/0010_atomicidad.sql"
+          docker exec -i "$DB" psql -U postgres < supabase/verificaciones/0010_atomicidad.sql

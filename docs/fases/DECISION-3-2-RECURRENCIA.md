@@ -1,0 +1,66 @@
+# Decisión del auditor · 3.2 recurrencia a 14 días
+
+**Fecha:** 10-dic-2026 · **Base:** `fase-3` @ `7fb60ca` (3.1 acreditada, 27 %) · **Rama:** `claude/fase3-3-2`
+**Fuentes:** prompt maestro §6.7, §9.2.15 y §13.3 (3.2); catálogo 3.1 (SHA-256 `5c1207dc…eab0bd`); dictamen S-6 (O1).
+**Estado:** etapa A entregada (núcleo, pruebas y borrador 0011 **sin aplicar**). Las etapas B y C esperan autorizaciones de la propietaria.
+
+## 1. S-10 resuelta: reglas de negocio
+
+| # | Regla | Motivo |
+|---|---|---|
+| R1 | Tipos: `diaria`, `semanal` (con días), `mensual` (día del mes), `anual` (mes y día), `cada_n` (cada N días). `cada` entre 1 y 366. | §6.7 |
+| R2 | **Una recurrencia incompleta no genera tareas** hasta que la familia la complete: semanal con `dias: []`, mensual sin `dia_mes`, anual sin `mes` o sin `dia_mes`. La edición llega en 3.7. | No inventar datos (regla 0.7). El catálogo trae 29 de 60 plantillas en este estado. |
+| R3 | Una recurrencia inválida (tipo desconocido, `cada` 0, `dia_mes` 32, fecha `inicio` imposible) no genera nada. | Contrato estricto. |
+| R4 | Ventana: **hoy .. hoy+13** (14 días) en **America/Santiago**. | §6.7 |
+| R5 | Ancla: `recurrencia.inicio` o, si falta, el día de creación de la responsabilidad en Santiago. Nunca se genera antes del ancla. | Una responsabilidad creada a las 23:30 de Chile pertenece a ese día, no al siguiente en UTC. |
+| R6 | Día del mes inexistente: se usa el último día del mes (31 → 30/29/28; 29-feb → 28-feb en años no bisiestos). | §13.3 exige fin de mes y bisiesto. |
+| R7 | `semanal cada N`: semanas de lunes a domingo contadas desde la semana del ancla. `mensual cada N`: diferencia de meses. `anual cada N`: diferencia de años. | Determinista y explicable. |
+| R8 | Solo genera una responsabilidad con `estado = 'activa'`. Pausada o archivada: nada. | |
+| R9 | Tarea generada: título de la responsabilidad, `plazo_fecha` = ocurrencia, sin hora, `ejecutor_id` = titular, minutos estimados, `por_revisar = false`, estado `pendiente`. | No se inventa hora ni ejecutor. |
+| R10 | Idempotencia: clave única `(familia_id, responsabilidad_id, ocurrencia)`. La ocurrencia se conserva aunque la tarea se posponga o cambie de fecha, así que **nunca se regenera**. | §9.2.15: dos ejecuciones el mismo día no duplican. |
+
+## 2. S-7 resuelta: dónde corre el proceso diario
+
+- **Vercel Cron no sirve en fase 3.** La documentación de `vercel.json` dice que los cron jobs se ejecutan solo en el despliegue de producción. Producción es `main` (fase 1), que no se toca hasta aprobar la fase. Límites del plan Hobby: **NO VERIFICADO** (la búsqueda en la documentación no los mostró; comprobar en vercel.com/docs/cron-jobs/usage-and-pricing).
+- **Recomendado: `pg_cron` de Supabase.** `pg_cron` 1.6.4 y `pg_net` están **disponibles y no instalados** en el proyecto (consulta `list_extensions`, solo lectura). La plataforma alojada lo admite (`create extension pg_cron with schema pg_catalog`). Costo en el plan actual: **NO VERIFICADO** de forma explícita; comprobar en el panel de facturación de Supabase antes de activar. Presupuesto adicional: $0.
+- `pg_cron` usa UTC. 06:00 de Santiago es 09:00 UTC en verano (UTC−3) y 10:00 UTC en invierno (UTC−4). **Se programan las dos horas**: como la generación es idempotente (R10), la segunda ejecución crea 0 tareas. El proceso calcula «hoy» en Santiago, no en UTC.
+
+## 3. Etapas
+
+| Etapa | Contenido | Requisito |
+|---|---|---|
+| **A · entregada** | Contrato Zod `src/core/contracts/recurrencia.ts`; núcleo puro `src/core/usecases/recurrencia.ts`; vector de 26 casos calculados a mano `tests/arnes/casos-recurrencia.json`; 33 pruebas; borrador `0011_recurrencia.sql` con verificaciones `antes`, `despues`, `conformidad` (generada del mismo vector) y `prueba`; corrección O1 `0010_atomicidad.sql`; CI SQL ampliada. | Ninguno (no toca datos). |
+| **B · aplicar 0011** | Aplicar el archivo exacto (SHA-256 abajo) con `apply_migration`, con `0011_antes` y `0011_despues` en el proyecto real. Nunca `0011_prueba` en el proyecto real. | Frase de la propietaria: **«Autorizo aplicar la migración 0011 de recurrencia en Supabase»**. |
+| **C · programar y conectar** | (1) Migración 0012: `create extension pg_cron` y dos tareas programadas (09:00 y 10:00 UTC) que llaman `generar_tareas_recurrentes((now() at time zone 'America/Santiago')::date)`. (2) Al activar una plantilla con recurrencia completa, generar sus 14 días en la misma acción del servidor. (3) Mostrar en la ficha cuándo una recurrencia está incompleta («falta elegir los días»), sin edición (3.7). | Frase: **«Autorizo activar pg_cron en Supabase para el proceso diario de remo»**, tras confirmar costo $0. Revisión S-4 de 0012. |
+
+## 4. Criterios de 3.2 («hecho cuando»)
+
+1. Pruebas del núcleo para cada tipo, fin de mes y año bisiesto — **cumplido en A** (26 casos + 7 pruebas de propiedades).
+2. El predicado SQL da exactamente las mismas fechas que el núcleo — **cumplido en A** (`0011_conformidad.sql`, 26/26, PostgreSQL 16 local con y sin 0008).
+3. Dos ejecuciones el mismo día no duplican, también en paralelo — **cumplido en A** (prueba transaccional y 4 sesiones simultáneas: 280 tareas, 280 claves distintas).
+4. 0011 aplicada en el proyecto real con verificaciones `antes`/`despues` — pendiente B.
+5. Proceso diario programado y una ejecución real observada sin duplicar — pendiente C.
+6. CI verde en el commit integrado en `fase-3` — pendiente.
+
+El hito acreditable es el grupo **3.2 + 3.3 + 3.4 + 3.9 → 31 %**; 3.2 sola no mueve el porcentaje (sigue **27 %**).
+
+## 5. Huellas
+
+- `supabase/migrations/0011_recurrencia.sql`: SHA-256 `16d4e70bee22fc1768de09d8a1c8a7b4b4c4cb2334618b9e1de6c16c018642ce`
+- `tests/arnes/casos-recurrencia.json`: SHA-256 `f063b50763761587808eb118077220125ed2dda699c63bdcb6024048bdd449b5`
+- Sin cambios: catálogo `5c1207dc…eab0bd`, 0010 `e4b48209…2a80`, migraciones 0001–0010.
+
+## 6. O1 corregida
+
+`supabase/verificaciones/0010_atomicidad.sql` lanza `activar_plantilla` como **sentencia propia** (sin bloque `exception` que la envuelva), con un disparador que hace fallar la actividad, y cuenta después: 0 responsabilidades, 0 propuestas, 0 actividad. **Control negativo:** una función de QA que traga el error deja 1 fila huérfana y el mismo método la detecta; así la prueba ya no es tautológica. 0010 no cambia.
+
+## 7. Límites
+
+- Etapa A no lee ni escribe datos familiares reales ni ejecuta DDL en Supabase; solo `list_extensions` (lectura de catálogo).
+- El núcleo TS y el SQL se mantienen alineados por el vector compartido; cambiar una regla exige cambiar ambos y el vector.
+- Las tareas generadas aún no se ven en la interfaz (hoy, semana: 3.3 y siguientes).
+
+## 8. Vuelta atrás
+
+- Etapa A: retirar los archivos nuevos y las cuatro líneas de la CI; sin efecto en datos.
+- Si 0011 llega a aplicarse: el bloque comentado al final del archivo quita funciones, índice, restricción y columna. **Borra la marca de ocurrencia** de las tareas generadas (las tareas quedan como tareas sueltas). Solo por orden del auditor.
