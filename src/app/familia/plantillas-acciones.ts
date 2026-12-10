@@ -10,8 +10,10 @@ import {SesionInvalida} from "../../core/domain/cuenta";
 import {ErrorActivacionPlantilla,type CodigoErrorActivacionPlantilla} from "../../core/ports/plantillas";
 import {cuentaActual,almacenFamilias} from "../../lib/familia/cuenta";
 import {almacenFamiliaActual} from "../../lib/familia/servidor";
-import {configuracion} from "../../lib/entrada/servidor";
+import {configuracion,reloj} from "../../lib/entrada/servidor";
 import {crearAlmacenPlantillas} from "../../data/plantillas-supabase";
+import {generarTareasRecurrentes} from "../../data/recurrencia-supabase";
+import {clasificarRecurrencia,fechaFamilia} from "../../core/usecases/recurrencia";
 
 export async function activarPlantillaAccion(entrada:unknown){
  const cuentaId=await cuentaActual();
@@ -29,12 +31,18 @@ export async function activarPlantillaAccion(entrada:unknown){
   if(persona.familia_id!==d.familiaId||persona.archivada_en!==null)throw new ErrorActivacionPlantilla("PERSONA_INVALIDA");
   const valores=prepararActivacion(d.plantillaId,{tipo:persona.tipo,va_al_colegio:persona.va_al_colegio,archivada:false},
    {integrantesActivos:integrantes.map(i=>i.id),autorId:yo.id,modo:d.modo,paraId:d.paraId});
-  return await crearAlmacenPlantillas({...configuracion(),familiaId:d.familiaId,cuentaId}).activar({
+  const resultado=await crearAlmacenPlantillas({...configuracion(),familiaId:d.familiaId,cuentaId}).activar({
    responsabilidadId:d.responsabilidadId,personaId:d.personaId,plantilla:valores.plantilla,titulo:valores.titulo,
    ambito:valores.ambito,recurrencia:valores.recurrencia,minutos_estimados:valores.minutos_estimados,
    seguimiento_meses:valores.seguimiento_meses,modo:valores.titularId===yo.id?"yo":valores.propuestaPara?"otro":"sin_titular",
    paraId:valores.propuestaPara,
   });
+  // 3.2: una recurrencia completa genera sus 14 días al activarse. Es idempotente y no bloquea:
+  // si falla, la activación ya quedó guardada y el proceso diario de las 06:00 completa la ventana.
+  if(resultado.estado==="activada"&&clasificarRecurrencia(valores.recurrencia).estado==="completa"){
+   try{await generarTareasRecurrentes({...configuracion(),familiaId:d.familiaId,hoy:fechaFamilia(reloj.ahoraMs())});}catch{/* El proceso diario lo repone. */}
+  }
+  return resultado;
  }catch(error){
   if(error instanceof SesionInvalida)redirect("/entrar");
   const codigo:CodigoErrorActivacionPlantilla=error instanceof ErrorActivacionPlantilla||error instanceof ErrorPlantilla?error.codigo

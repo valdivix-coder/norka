@@ -17,4 +17,8 @@
 
 | 0010_activar_plantillas.sql | 20261210140731 | 10-dic-2026 | apply_migration con la autorización registrada de la propietaria y aprobación S-4 del auditor (SHA-256 e4b48209…2e80); antes 0/true/true; después aprobado |
 
+| 0011_recurrencia.sql | 20261210160144 | 10-dic-2026 | apply_migration con la frase de la propietaria «Autorizo aplicar la migración 0011 de recurrencia en Supabase» y aprobación del auditor (SHA-256 16d4e70b…42ce); antes false/false/false/0; después aprobado; cuerpos md5 idénticos al archivo |
+
+| 0012_proceso_diario.sql | 20261210160519 | 10-dic-2026 | apply_migration para cerrar la etapa C pedida por la propietaria (SHA-256 f1876e28…bdad); pg_cron 1.6.4 y dos trabajos 09:00/10:00 UTC; antes false/true; después aprobado. La CI aislada lo omite (sin pg_cron) |
+
 La versión 20261121030000 de 0001 es una hora asignada al registrar (queda antes de 0002). Las migraciones nuevas se aplican con apply_migration y se guardan aquí con su versión.

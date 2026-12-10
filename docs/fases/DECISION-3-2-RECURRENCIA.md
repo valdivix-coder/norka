@@ -2,7 +2,7 @@
 
 **Fecha:** 10-dic-2026 · **Base:** `fase-3` @ `7fb60ca` (3.1 acreditada, 27 %) · **Rama:** `claude/fase3-3-2`
 **Fuentes:** prompt maestro §6.7, §9.2.15 y §13.3 (3.2); catálogo 3.1 (SHA-256 `5c1207dc…eab0bd`); dictamen S-6 (O1).
-**Estado:** etapa A entregada (núcleo, pruebas y borrador 0011 **sin aplicar**). Las etapas B y C esperan autorizaciones de la propietaria.
+**Estado (10-dic-2026, 16:10 UTC):** etapas A, B y C **terminadas**. 0011 aplicada (`20261210160144`) y 0012 aplicada (`20261210160519`). Falta solo el criterio 6: integrar en `fase-3` con CI verde.
 
 ## 1. S-10 resuelta: reglas de negocio
 
@@ -30,17 +30,17 @@
 | Etapa | Contenido | Requisito |
 |---|---|---|
 | **A · entregada** | Contrato Zod `src/core/contracts/recurrencia.ts`; núcleo puro `src/core/usecases/recurrencia.ts`; vector de 26 casos calculados a mano `tests/arnes/casos-recurrencia.json`; 33 pruebas; borrador `0011_recurrencia.sql` con verificaciones `antes`, `despues`, `conformidad` (generada del mismo vector) y `prueba`; corrección O1 `0010_atomicidad.sql`; CI SQL ampliada. | Ninguno (no toca datos). |
-| **B · aplicar 0011** | Aplicar el archivo exacto (SHA-256 abajo) con `apply_migration`, con `0011_antes` y `0011_despues` en el proyecto real. Nunca `0011_prueba` en el proyecto real. | Frase de la propietaria: **«Autorizo aplicar la migración 0011 de recurrencia en Supabase»**. |
-| **C · programar y conectar** | (1) Migración 0012: `create extension pg_cron` y dos tareas programadas (09:00 y 10:00 UTC) que llaman `generar_tareas_recurrentes((now() at time zone 'America/Santiago')::date)`. (2) Al activar una plantilla con recurrencia completa, generar sus 14 días en la misma acción del servidor. (3) Mostrar en la ficha cuándo una recurrencia está incompleta («falta elegir los días»), sin edición (3.7). | Frase: **«Autorizo activar pg_cron en Supabase para el proceso diario de remo»**, tras confirmar costo $0. Revisión S-4 de 0012. |
+| **B · aplicar 0011 · HECHA** | Aplicar el archivo exacto (SHA-256 abajo) con `apply_migration`, con `0011_antes` y `0011_despues` en el proyecto real. Nunca `0011_prueba` en el proyecto real. | Frase de la propietaria: **«Autorizo aplicar la migración 0011 de recurrencia en Supabase»**. |
+| **C · programar y conectar · HECHA** | (1) Migración 0012: `pg_cron` y dos trabajos (09:00 y 10:00 UTC) que llaman `generar_tareas_recurrentes((now() at time zone 'America/Santiago')::date)`. (2) Al activar una plantilla con recurrencia completa, la acción del servidor genera sus 14 días; si falla, la activación se conserva y el proceso diario repone. (3) El aviso «falta elegir los días» **pasa a 3.7**: sin pantalla de edición no hay dónde completarlo. | La propietaria pidió cerrar B y C (10-dic). Costo: la documentación de Supabase describe Cron como módulo dentro de la base existente y no figura entre las partidas facturables; dos ejecuciones SQL diarias sin red. |
 
 ## 4. Criterios de 3.2 («hecho cuando»)
 
 1. Pruebas del núcleo para cada tipo, fin de mes y año bisiesto — **cumplido en A** (26 casos + 7 pruebas de propiedades).
 2. El predicado SQL da exactamente las mismas fechas que el núcleo — **cumplido en A** (`0011_conformidad.sql`, 26/26, PostgreSQL 16 local con y sin 0008).
 3. Dos ejecuciones el mismo día no duplican, también en paralelo — **cumplido en A** (prueba transaccional y 4 sesiones simultáneas: 280 tareas, 280 claves distintas).
-4. 0011 aplicada en el proyecto real con verificaciones `antes`/`despues` — pendiente B.
-5. Proceso diario programado y una ejecución real observada sin duplicar — pendiente C.
-6. CI verde en el commit integrado en `fase-3` — pendiente.
+4. 0011 aplicada en el proyecto real con verificaciones `antes`/`despues` — **cumplido**: antes `false/false/false/0`; `apply_migration` → success; `0011_despues` aprobado; md5 de los cuerpos en producción idénticos al archivo (`13848992…922b`, `8eb40597…e4a3`); seguridad sin hallazgos nuevos (16 INFO + 1 WARN previos).
+5. Proceso diario programado y una ejecución real observada — **cumplido**: 0012 antes `false/true`; después pg_cron 1.6.4, dos trabajos activos, comando exacto, `anon`/`authenticated` sin acceso a `cron`. Ejecución real del programador con un trabajo temporal idéntico (16:08:00 UTC, `succeeded`, 4 ms), luego eliminado; 0 tareas porque no hay responsabilidades recurrentes activas. La no duplicación está probada en SQL aislado (reejecución y 4 sesiones en paralelo).
+6. CI verde en el commit integrado en `fase-3` — **pendiente**: requiere la frase «Autorizo integrar claude/fase3-3-2 en fase-3».
 
 El hito acreditable es el grupo **3.2 + 3.3 + 3.4 + 3.9 → 31 %**; 3.2 sola no mueve el porcentaje (sigue **27 %**).
 
@@ -48,6 +48,7 @@ El hito acreditable es el grupo **3.2 + 3.3 + 3.4 + 3.9 → 31 %**; 3.2 sola no 
 
 - `supabase/migrations/0011_recurrencia.sql`: SHA-256 `16d4e70bee22fc1768de09d8a1c8a7b4b4c4cb2334618b9e1de6c16c018642ce`
 - `tests/arnes/casos-recurrencia.json`: SHA-256 `f063b50763761587808eb118077220125ed2dda699c63bdcb6024048bdd449b5`
+- `supabase/migrations/0012_proceso_diario.sql`: SHA-256 `f1876e28ff24cc14e30a5516c1763ae1033aa66de30da627918c8c1195ebbdad`
 - Sin cambios: catálogo `5c1207dc…eab0bd`, 0010 `e4b48209…2a80`, migraciones 0001–0010.
 
 ## 6. O1 corregida
@@ -56,11 +57,16 @@ El hito acreditable es el grupo **3.2 + 3.3 + 3.4 + 3.9 → 31 %**; 3.2 sola no 
 
 ## 7. Límites
 
-- Etapa A no lee ni escribe datos familiares reales ni ejecuta DDL en Supabase; solo `list_extensions` (lectura de catálogo).
+- En Supabase solo se ejecutaron: comprobaciones de catálogo y agregados (sin leer filas familiares), las dos migraciones autorizadas y el trabajo temporal de prueba. `0011_prueba.sql` nunca se ejecutó en el proyecto real.
+- La CI aislada no tiene pg_cron y omite 0012; esa migración se verifica con `0012_despues.sql` en Supabase.
+- El proceso diario solo genera recurrencias. Tomas (fase 6), anticipación y recordatorios (3.3/4.3) se sumarán al mismo proceso más adelante.
+- NO VERIFICADO: si el plan gratuito pausa el proyecto por inactividad aunque corra Cron (los trabajos no corren con el proyecto pausado). Comprobar en el panel de Supabase.
 - El núcleo TS y el SQL se mantienen alineados por el vector compartido; cambiar una regla exige cambiar ambos y el vector.
 - Las tareas generadas aún no se ven en la interfaz (hoy, semana: 3.3 y siguientes).
 
 ## 8. Vuelta atrás
 
 - Etapa A: retirar los archivos nuevos y las cuatro líneas de la CI; sin efecto en datos.
-- Si 0011 llega a aplicarse: el bloque comentado al final del archivo quita funciones, índice, restricción y columna. **Borra la marca de ocurrencia** de las tareas generadas (las tareas quedan como tareas sueltas). Solo por orden del auditor.
+- Proceso diario: `select cron.unschedule('remo-recurrencia-0900-utc'); select cron.unschedule('remo-recurrencia-1000-utc');` detiene la generación sin tocar tareas.
+- 0011: el bloque comentado al final del archivo quita funciones, índice, restricción y columna; **borra la marca de ocurrencia** de las tareas generadas (quedan como tareas sueltas). Solo por orden del auditor y después de detener el proceso diario.
+- Código: revertir el commit; la activación de plantillas vuelve a no generar tareas.
