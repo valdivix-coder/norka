@@ -1,5 +1,22 @@
 # Consultas al auditor
 
+## 10-dic-2026 · S-1 · Entrega P3, continuación V6 completa
+
+```text
+CONSULTA AL AUDITOR · 2026-12-10 · señal S-1
+Rama y commit: ejecutor/continuacion-v6-2026-12-10; solicitud 0eb3b9d78381f1a6f80fe55587008b7652a58f20, informe en commit documental posterior.
+Contexto: recibidas las tres autorizaciones exactas; voz aceptada literalmente en el acta. P1 verificado en 86a7d31, arnés y navegador success, Vercel READY.
+Qué pasó: run 48458045341 success, intento 1; huellas/autorización verificadas antes de Gemini. Solo 48,49,50: 3 solicitudes, 3 válidas, 3 principales correctos brutos y normalizados, sin fallos. Combinado: 50 válidas, 47 principales normalizadas (94 %), 46 brutas; parada=null; huellasIguales=true. camposInventados=1 combinado corresponde al histórico; nuevos=0 automático.
+Evidencia: informe INFORME-CONTINUACION-V6-2026-12-10.md con líneas PUERTA_FASE2_IA_COMBINADA y CASO_NUEVO literales; artefacto 16360306061, ZIP SHA-256 aadebd0c89299c3c461cd39face3a4af9314b24a9801cddebab2c9dbdf07f20b. Arnés local 474/474 y CI 48457868071 / 48458045339 success.
+Qué propongo y por qué: revisar los tres CASO_NUEVO y emitir dictamen A2; completar la propuesta de acta si corresponde. La aceptación independiente de voz está registrada.
+Alternativas: si la revisión detecta un problema semántico, aplicar su dictamen; no relanzar, ajustar, reconsultar ni recalificar automáticamente.
+Qué NO hice: acreditar A2 o 23 %, pedir aprobar fase 2, crear fase-3, alterar corpus/prompt/validadores/flujo/contrato/solicitud original, reconsultar ninguno de los 47 válidos ni usar frases oficiales para ajustes.
+Pregunta concreta: ¿Confirma los tres casos nuevos y emite el dictamen de A2 y la actualización del acta? Se alcanza el punto de parada P3 y se espera su revisión.
+```
+
+Respuesta del auditor: pendiente.
+
+
 ## Respuesta del auditor · 10-dic-2026 · S-1 del examen V6 y adenda de voz
 
 Documentos: [DICTAMEN-V6-2026-12-10.md](DICTAMEN-V6-2026-12-10.md) y [PLAN-CIERRE-FASE-2.md](../fases/PLAN-CIERRE-FASE-2.md). Revisión sin llamadas a Gemini: el artefacto 16339046186 se leyó con un flujo de solo lectura (run 48452923312, rama temporal `claude/lectura-v6-auditor`, no se integra).

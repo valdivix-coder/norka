@@ -96,3 +96,7 @@ Frases literales recibidas en el chat, independientemente de la aprobación fina
 > Acepto la medición de voz V3 (mediana 6,3 s) aunque la duración de las frases no quedó registrada
 
 Queda registrada la aceptación expresa de la condición no registrada de duración del habla. Se conservan los tiempos 8,0/6,3/5,1 s, mediana 6,3 s, y el límite documentado. No se pide repetir la tanda. Esta adenda no cambia la propuesta del auditor ni declara A2 o fase 2 aprobados.
+
+## 10-dic-2026 · Entrega de evidencia P3 al auditor (sin cambiar su propuesta)
+
+Continuación 48458045341 success, commit de solicitud 0eb3b9d78381f1a6f80fe55587008b7652a58f20. Solo ids 48,49,50; 3 solicitudes sin fallos, 3/3 principales correctos según evaluador. Resultado combinado: 50 válidas, 47 principales normalizadas (94 %), 46 brutas, parada nula, huellas iguales. camposInventados=1 combinado se conserva por el caso 11 histórico; nuevos=0 automático. No se acredita A2 por el ejecutor: el auditor revisa los nuevos y completa su propuesta de aprobación. Informe con líneas literales y artefacto: ../inteligencia/INFORME-CONTINUACION-V6-2026-12-10.md. La aceptación expresa de voz ya está registrada en la adenda anterior. Se alcanza la parada P3 y se espera dictamen; no hay nuevas consultas ni petición de cierre todavía.
