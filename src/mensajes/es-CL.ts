@@ -699,3 +699,15 @@ export const recordatorios={
  plazoConHora:(fecha:string,hora:string)=>`${fecha}, ${hora}`,
  pago:"Pago",
 } as const;
+
+// 3.4 · Avance de la semana en Hoy (§6.8).
+export const avanceHoy={
+ familia:"la familia",
+ detalleTitulo:"Lo que cuenta esta semana",
+ detalleAyuda:"Estas son las tareas con plazo de lunes a domingo que suman en el anillo.",
+ personasTitulo:"Avance por persona a cargo",
+ sinPersona:"Sin persona a cargo",
+ estado:{al_dia:"Hecha",proxima:"Próxima",vencida:"Vencida",mas_adelante:"Más adelante"},
+ plazo:(cuando:string)=>`Plazo: ${cuando}`,
+ noDisponible:"No se pudo calcular el avance ahora",
+} as const;

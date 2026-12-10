@@ -9,8 +9,10 @@ import { useCapturaReal, useGestionCaptura } from "./MarcoReal";
 import type { PersonaACargo } from "@/core/domain/familia";
 import { colorPersona } from "@/core/usecases/personas-reales";
 import type { TareaCapturadaVisible } from "@/core/domain/captura";
-import { interfaz as m, entrada, captura as textos, recordatorios as mr } from "@/mensajes/es-CL";
+import { interfaz as m, entrada, captura as textos, recordatorios as mr, avanceHoy as ma } from "@/mensajes/es-CL";
 import type { RecordatorioEnPantalla } from "@/lib/familia/recordatorios-presentacion";
+import type { AvanceEnPantalla, TareaContada } from "@/lib/familia/avance-presentacion";
+import { AnilloAvance } from "@/components/AnilloAvance";
 import { pantallaLista } from "@/lib/transicion";
 import s from "@/components/interfaz/interfaz.module.css";
 
@@ -62,8 +64,15 @@ function BuscarReal({base, personas}: {base:string;personas:PersonaBusca[]}) {
     </div>
   </div>;
 }
-export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], calma }: {
-  pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[]; recordatorios?:RecordatorioEnPantalla[]; calma?:ReactNode;
+function EstadoTramo({tramo}:{tramo:TareaContada["tramo"]}) {
+  return <p className={s.recordatorioDato}>
+    {tramo==="al_dia"?<Icono tipo="hecho"/>:tramo==="vencida"?<Icono tipo="reloj"/>:<span aria-hidden="true" className={`${s.punto} ${s.puntoProximas}`}/>}
+    {ma.estado[tramo]}
+  </p>;
+}
+export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], avance, calma }: {
+  pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[]; recordatorios?:RecordatorioEnPantalla[];
+  avance?:AvanceEnPantalla; calma?:ReactNode;
 }) {
   const base="/familia/"+familiaId;
   const capturar=useCapturaReal();
@@ -73,14 +82,23 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], 
     <EncabezadoReal pantalla={pantalla}/>
     {pantalla==="buscar" ? <BuscarReal base={base} personas={personas}/>
     : pantalla==="hoy" ? <div className={`${s.pila} ${s.hoyReal}`}>
-      <section className={s.fila} aria-label={m.semana}>
-        <div className={s.anilloVacio} role="img" aria-label={m.sinPlazos}>
-          <svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="50" fill="none" stroke="var(--borde)" strokeWidth="12"/></svg>
-          <span>{m.sinPlazos}</span>
-        </div>
-        <dl className={s.leyenda}>{[m.alDia,m.proximas,m.vencidas].map((nombre,i)=>
-          <div key={nombre}><dt><span aria-hidden="true" className={`${s.punto} ${i===1?s.puntoProximas:i===2?s.puntoVencidas:""}`}/>{nombre}</dt><dd>0</dd></div>)}</dl>
+      <section className={s.fila} aria-label={m.semana} data-avance={avance?avance.familia.total:"no-disponible"}>
+        {avance&&avance.familia.total>0
+          ? <AnilloAvance tamano="grande" nombre={ma.familia} alDia={avance.familia.alDia} proximas={avance.familia.proximas}
+              vencidas={avance.familia.vencidas} destino="#avance-detalle"/>
+          : <div className={s.anilloVacio} role="img" aria-label={avance?m.sinPlazos:ma.noDisponible}>
+              <svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="50" fill="none" stroke="var(--borde)" strokeWidth="12"/></svg>
+              <span>{avance?m.sinPlazos:ma.noDisponible}</span>
+            </div>}
+        <dl className={s.leyenda}>{([[m.alDia,avance?.familia.alDia],[m.proximas,avance?.familia.proximas],[m.vencidas,avance?.familia.vencidas]] as const).map(([nombre,valor],i)=>
+          <div key={nombre}><dt><span aria-hidden="true" className={`${s.punto} ${i===1?s.puntoProximas:i===2?s.puntoVencidas:""}`}/>{nombre}</dt><dd>{valor??"—"}</dd></div>)}</dl>
       </section>
+      {/* Sin tareas en la semana no se repite «Sin plazos» por cada persona. */}
+      {avance&&avance.familia.total>0&&avance.personas.length>0&&<section aria-label={ma.personasTitulo}>
+        <div className={s.anillosPersonas}>{avance.personas.map(p=><AnilloAvance key={p.id} tamano="pequeno" nombre={p.nombre} color={p.color}
+          alDia={p.cifras.alDia} proximas={p.cifras.proximas} vencidas={p.cifras.vencidas}
+          destino={p.conTareas?"#avance-"+p.id:base+"/persona?id="+p.id}/>)}</div>
+      </section>}
       <h2 className={s.seccionTitulo}>{m.teToca}</h2>
       {recordatorios.length>0&&<section className={s.pila} aria-labelledby="recordatorios-titulo">
         <h2 id="recordatorios-titulo" className={s.seccionTitulo}>{mr.titulo}</h2>
@@ -102,9 +120,21 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], 
             <Boton texto disabled={gestion.bloqueada} aria-label={textos.eliminarResultado(t.titulo)} onClick={()=>gestion.abrir(t,true)}>{textos.eliminar}</Boton>
           </div>}
         </div>)}</div>
-      </section>:recordatorios.length>0?null:<Vacio tipo="hoy" titulo={m.ayudaHoy} ilustracion={calma}>
+      </section>:recordatorios.length>0||(avance?.familia.total??0)>0?null:<Vacio tipo="hoy" titulo={m.ayudaHoy} ilustracion={calma}>
         <Boton principal onClick={()=>capturar?.()}>{m.capturarAlgo}</Boton>
       </Vacio>}
+      {avance&&avance.grupos.length>0&&<section className={`${s.pila} ${s.grupoAvance}`} id="avance-detalle" aria-labelledby="avance-detalle-titulo">
+        <h2 id="avance-detalle-titulo" className={s.seccionTitulo}>{ma.detalleTitulo}</h2>
+        <p className={s.suave}>{ma.detalleAyuda}</p>
+        {avance.grupos.map(g=><div key={g.id} id={"avance-"+g.id} className={`${s.pila} ${s.grupoAvance}`}>
+          <h3 className={s.grupoTitulo}>{g.nombre}</h3>
+          <ul className={`${s.lista} ${s.listaRecordatorios}`}>{g.tareas.map(t=><li key={t.id} className={s.capturaGuardada} data-tramo={t.tramo}>
+            <p className={s.capturaTitulo}>{t.titulo}</p>
+            <EstadoTramo tramo={t.tramo}/>
+            <p className={s.recordatorioDato}>{ma.plazo(t.cuando)}</p>
+          </li>)}</ul>
+        </div>)}
+      </section>}
     </div> : <Vacio tipo={pantalla}
       titulo={pantalla==="equilibrio"?m.sinEquilibrio:pantalla==="actividad"?m.sinActividad:m.sinAvisos}
       ayuda={pantalla==="equilibrio"?m.ayudaEquilibrio:pantalla==="actividad"?m.ayudaActividad:m.ayudaAvisos}>

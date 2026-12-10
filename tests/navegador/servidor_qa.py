@@ -6,6 +6,7 @@ import json
 import ssl
 import sys
 from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -82,9 +83,42 @@ for n,(titulo,fecha,hora,regla,enviar) in enumerate([
     ("Lavar la loza","2026-12-18","18:30:00","hora_antes","2026-12-18T20:30:00+00:00")]):
     tarea=f"00000000-0000-4000-8000-{n+340:012d}"
     tablas["tareas"].append({"id":tarea,"familia_id":FAMILIA_RECORDATORIOS,"titulo":titulo,"plazo_fecha":fecha,"plazo_hora":hora,
-        "estado":"pendiente","por_revisar":False,"captura_id":None,"revision":0,"creado_en":ahora.isoformat()})
+        "estado":"pendiente","por_revisar":False,"captura_id":None,"revision":0,"creado_en":ahora.isoformat(),
+        "persona_a_cargo_id":None,"ambito_id":None,"ejecutor_id":INTEGRANTE_RECORDATORIOS})
     tablas["recordatorios"].append({"id":f"00000000-0000-4000-8000-{n+350:012d}","familia_id":FAMILIA_RECORDATORIOS,"tarea_id":tarea,
         "destinatario_id":INTEGRANTE_RECORDATORIOS,"regla":regla,"enviar_en":enviar,"estado":"pendiente"})
+
+# Familia adicional exclusiva de 3.4 (avance de la semana). Las fechas se calculan desde hoy en Chile,
+# así la prueba vale cualquier día: lunes hecha, lunes pendiente (vencida salvo que hoy sea lunes),
+# domingo pendiente (próxima) y una sin persona a cargo el domingo.
+FAMILIA_AVANCE = "00000000-0000-4000-8000-000000000041"
+CUENTA_AVANCE = "00000000-0000-4000-8000-000000000042"
+INTEGRANTE_AVANCE = "00000000-0000-4000-8000-000000000045"
+EMILIA_AVANCE = "00000000-0000-4000-8000-000000000043"
+HOGAR_AVANCE = "00000000-0000-4000-8000-000000000044"
+TOKEN_AVANCE = "d" * 43
+HOY_CHILE = datetime.now(ZoneInfo("America/Santiago")).date()
+LUNES = HOY_CHILE - timedelta(days=HOY_CHILE.weekday())
+DOMINGO = LUNES + timedelta(days=6)
+tablas["sesiones"].append(dict(tablas["sesiones"][0], cuenta_id=CUENTA_AVANCE, hash_token=hashlib.sha256(TOKEN_AVANCE.encode()).hexdigest()))
+tablas["cuentas"].append({"id":CUENTA_AVANCE,"nombre":"QA Teo","correo":"avance@example.invalid"})
+tablas["familias"].append({"id":FAMILIA_AVANCE,"nombre":"Familia QA avance"})
+tablas["integrantes"].append(dict(tablas["integrantes"][0],id=INTEGRANTE_AVANCE,familia_id=FAMILIA_AVANCE,cuenta_id=CUENTA_AVANCE,cuentas={"nombre":"QA Teo"},familias={"nombre":"Familia QA avance"}))
+tablas["personas_a_cargo"].extend([
+    dict(base,familia_id=FAMILIA_AVANCE,id=HOGAR_AVANCE,tipo="hogar",nombre="El hogar",color="ambito-hogar",icono="puerta"),
+    dict(base,familia_id=FAMILIA_AVANCE,id=EMILIA_AVANCE,tipo="hija_hijo",nombre="Emilia",color="persona-3",icono="persona")])
+tablas["ambitos"].extend([dict(a,id=f"00000000-0000-4000-8000-{n+400:012d}",familia_id=FAMILIA_AVANCE) for n,a in enumerate(list(tablas["ambitos"])[:8])])
+for n,(titulo,fecha,estado,persona,por_revisar) in enumerate([
+    ("Control con la pediatra",LUNES,"hecha",EMILIA_AVANCE,False),
+    ("Firmar la libreta",LUNES,"pendiente",EMILIA_AVANCE,False),
+    ("Comprar el uniforme",DOMINGO,"pendiente",EMILIA_AVANCE,False),
+    ("Regar las plantas",DOMINGO,"pendiente",None,False),
+    ("Tarea descartada",LUNES,"descartada",EMILIA_AVANCE,False),
+    ("Captura sin confirmar",DOMINGO,"pendiente",EMILIA_AVANCE,True),
+    ("Fuera de la semana",DOMINGO+timedelta(days=1),"pendiente",EMILIA_AVANCE,False)]):
+    tablas["tareas"].append({"id":f"00000000-0000-4000-8000-{n+440:012d}","familia_id":FAMILIA_AVANCE,"titulo":titulo,
+        "plazo_fecha":fecha.isoformat(),"plazo_hora":None,"estado":estado,"por_revisar":por_revisar,"persona_a_cargo_id":persona,
+        "ambito_id":None,"ejecutor_id":INTEGRANTE_AVANCE,"captura_id":None,"revision":0,"creado_en":ahora.isoformat()})
 
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
@@ -196,7 +230,9 @@ class REST(BaseHTTPRequestHandler):
             self.send_error(404); return
         filas = tablas[tabla]
         for campo, valores in parse_qs(u.query).items():
-            valor = valores[0]
+          for valor in valores:
+            if campo in ("select","order","limit"):
+                continue
             if valor.startswith("eq."):
                 filas = [f for f in filas if str(f.get(campo)) == valor[3:]]
             elif valor.startswith("in.(") and valor.endswith(")"):
@@ -204,6 +240,14 @@ class REST(BaseHTTPRequestHandler):
                 filas = [f for f in filas if str(f.get(campo)) in ids]
             elif valor == "is.null":
                 filas = [f for f in filas if f.get(campo) is None]
+            elif valor == "is.false":
+                filas = [f for f in filas if f.get(campo) is False]
+            elif valor.startswith("neq."):
+                filas = [f for f in filas if str(f.get(campo)) != valor[4:]]
+            elif valor.startswith("gte."):
+                filas = [f for f in filas if f.get(campo) is not None and str(f[campo]) >= valor[4:]]
+            elif valor.startswith("lte."):
+                filas = [f for f in filas if f.get(campo) is not None and str(f[campo]) <= valor[4:]]
         if tabla=="tareas" and parse_qs(u.query).get("order")==["creado_en.desc,id.desc"]:
             filas=sorted(filas,key=lambda f:(f["creado_en"],f["id"]),reverse=True)
         cuerpo = json.dumps(filas, ensure_ascii=False).encode()

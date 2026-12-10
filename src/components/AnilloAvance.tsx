@@ -15,6 +15,8 @@ type Props = {
   proximas: number;
   vencidas: number;
   persona?: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  /** Color CSS de la persona a cargo (incluido el hogar); prevalece sobre `persona`. */
+  color?: string;
   destino: string;
 };
 
@@ -25,6 +27,7 @@ export function AnilloAvance({
   proximas,
   vencidas,
   persona,
+  color,
   destino,
 }: Props) {
   const [lado, radio, trazo] = medidas[tamano];
@@ -65,8 +68,8 @@ export function AnilloAvance({
                 cy={centro}
                 r={radio}
                 stroke={
-                  persona && tamano !== "grande"
-                    ? `var(--persona-${persona})`
+                  tamano !== "grande" && (color || persona)
+                    ? (color ?? `var(--persona-${persona})`)
                     : colores[indice]
                 }
                 strokeWidth={trazo}
@@ -92,10 +95,10 @@ export function AnilloAvance({
           </span>
         )}
       </span>
-      {!total
-        ? avance.sinPlazos
-        : tamano === "pequeno"
-          ? nombre
+      {tamano === "pequeno"
+        ? nombre
+        : !total
+          ? avance.sinPlazos
           : tamano === "lista"
             ? cantidad
             : null}

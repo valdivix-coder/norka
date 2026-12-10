@@ -7,6 +7,7 @@ import { esUuid } from "@/core/usecases/personas-reales";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { capturasDeFamilia } from "@/lib/familia/capturas";
 import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
+import { avanceDeFamilia, type AvanceEnPantalla } from "@/lib/familia/avance";
 import { NoEsIntegrante } from "@/core/domain/integrante";
 import type { TareaCapturadaVisible } from "@/core/domain/captura";
 import { interfaz as m } from "@/mensajes/es-CL";
@@ -27,12 +28,18 @@ export default async function Page({params,searchParams}: {
   let ficha: PersonaACargo | null = null;
   let capturas:TareaCapturadaVisible[]=[];
   let recordatorios:RecordatorioEnPantalla[]=[];
+  // undefined = no se pudo calcular; Hoy lo dice en vez de mostrar «Sin plazos».
+  let avance:AvanceEnPantalla|undefined;
   try {
     const almacen=await almacenFamiliaActual(familiaId);
     if(pantalla==="hoy") {
       // En paralelo, para no alargar la carga de Hoy. 3.3: si la lista de recordatorios falla, Hoy sigue sin ella.
-      [capturas,recordatorios]=await Promise.all([capturasDeFamilia(familiaId),
-        recordatoriosDeFamilia(familiaId).catch(e=>{if(e instanceof SesionInvalida)throw e;return [];})]);
+      // 3.4: el avance se calcula con las personas a cargo activas, también en paralelo.
+      const activas=almacen.listar("personas_a_cargo").then(l=>l.filter(p=>!p.archivada_en).map(({id,nombre,tipo,color})=>({id,nombre,tipo,color})));
+      const tolerar=<T,>(e:unknown,valor:T):T=>{if(e instanceof SesionInvalida)throw e;return valor;};
+      [capturas,recordatorios,avance]=await Promise.all([capturasDeFamilia(familiaId),
+        recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
+        activas.then(p=>avanceDeFamilia(familiaId,p)).catch(e=>tolerar(e,undefined))]);
     }
     if(pantalla==="buscar") personas=(await almacen.listar("personas_a_cargo")).filter(p=>!p.archivada_en)
       .map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}));
@@ -47,6 +54,6 @@ export default async function Page({params,searchParams}: {
     const {id,nombre,tipo,color,cumple_dia,cumple_mes}=ficha;
     return <FichaReal familiaId={familiaId} persona={{id,nombre,tipo,color,cumple_dia,cumple_mes}}/>;
   }
-  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios}
+  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} avance={avance}
     calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;
 }
