@@ -1060,3 +1060,168 @@
 .resultadoBusqueda > svg{flex-shrink:0;color:var(--tinta-suave);transition:transform var(--duracion-corta, 120ms)}
 .resultadoBusqueda[aria-expanded="true"] > svg{transform:rotate(90deg)}
 @media (prefers-reduced-motion: reduce){.resultadoBusqueda > svg{transition:none}}
+
+/* 3.5 · Hoy con gestos (guía 4.0 §7.2 fila de tarea, §7.3 fila que se desliza, §7.12 aviso «Deshacer»). */
+.listaTareas {
+  list-style: none;
+  margin: 0;
+  /* El relleno «Hecho»/«Posponer» respeta las esquinas de la lista. */
+  overflow: hidden;
+  background: var(--superficie);
+  border-radius: var(--radio-tarjeta);
+  padding: 2px 10px 2px 14px;
+}
+.filaTarea {
+  position: relative;
+  border-bottom: var(--borde-fino) solid var(--borde);
+  transition: opacity var(--mov-estandar) var(--curva-entrada);
+}
+.filaTarea:last-child { border-bottom: 0; }
+/* Al marcar, la fila baja a 50 % de opacidad y sale tras 600 ms (§7.2). */
+.filaSaliendo { opacity: .5; }
+.filaBajo {
+  position: absolute;
+  inset: 0 -10px 0 -14px;
+  display: none;
+  align-items: center;
+  padding-inline: var(--e-4);
+  font: var(--peso-boton) var(--t-16) / 1 var(--fuente-texto);
+  color: var(--sobre-acento);
+}
+.filaBajo[data-lado="hecho"] { display: flex; background: var(--acento); }
+.filaBajo[data-lado="posponer"] { display: flex; justify-content: flex-end; background: var(--relleno-posponer); }
+.filaBajo[data-lado="hecho"] .bajoPosponer, .filaBajo[data-lado="posponer"] .bajoHecho { display: none; }
+.bajoHecho, .bajoPosponer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform var(--mov-micro) var(--curva-salida);
+}
+.bajoHecho :global(.icono) { width: 18px; height: 18px; }
+/* Al cruzar el umbral, el ícono escala 1 → 1,2 en 120 ms (§9.2). */
+.filaBajo[data-cruzado] .bajoHecho, .filaBajo[data-cruzado] .bajoPosponer { transform: scale(1.2); }
+.filaFrente {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: var(--alto-fila);
+  background: var(--superficie);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.filaFrente[style*="translateX"] {
+  border-radius: 16px;
+  box-shadow: -8px 0 24px rgb(0 0 0 / .35);
+}
+.filaMantenida { transform: scale(1.02); transition: transform var(--mov-micro) var(--curva-salida); }
+.pastillaAmbito {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: var(--radio-completo);
+  display: grid;
+  place-items: center;
+  color: var(--color-ambito);
+  background: color-mix(in srgb, var(--color-ambito) 16%, transparent);
+}
+.pastillaAmbito :global(.icono) { width: 18px; height: 18px; }
+.puntoAmbito { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.filaCuerpo {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--toque-minimo);
+  display: grid;
+  gap: 2px;
+  align-content: center;
+  padding-block: var(--e-2);
+  border: 0;
+  background: none;
+  color: var(--tinta);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.filaTitulo { font-weight: var(--peso-texto); overflow-wrap: anywhere; }
+.filaDetalle { font-size: var(--t-13); color: var(--tinta-suave); }
+/* Círculo de 26 px con borde de 2 px dentro de una zona táctil de 44 px (§7.2). */
+.circuloHecho {
+  width: var(--toque-minimo);
+  height: var(--toque-minimo);
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+.circuloHecho > span {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--borde-control);
+  display: grid;
+  place-items: center;
+  color: transparent;
+  transition: background var(--mov-micro) var(--curva-salida), border-color var(--mov-micro) var(--curva-salida);
+}
+.circuloHecho :global(.icono) { width: 16px; height: 16px; }
+.circuloHecho[aria-pressed="true"] > span { background: var(--acento); border-color: var(--acento); color: var(--sobre-acento); }
+.circuloHecho:disabled { cursor: default; }
+.circuloHecho:active > span { transform: scale(var(--presionado-escala)); }
+.filtrosHoy { display: grid; gap: var(--e-2); }
+/* Aviso «Deshacer»: alto 48 px, radio completo, qué pasó a la izquierda y la acción a la derecha (§7.12). */
+.avisoDeshacer {
+  min-height: 48px;
+  border-radius: var(--radio-completo);
+  padding-block: var(--e-2);
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-3);
+}
+.avisoAcciones { display: flex; gap: var(--e-3); flex-shrink: 0; }
+.avisoAcciones button {
+  background: none;
+  border: 0;
+  min-height: var(--toque-minimo);
+  font: var(--peso-boton) var(--t-14) / 1 var(--fuente-texto);
+  cursor: pointer;
+}
+.valoresTarea { margin: 0; display: grid; gap: var(--e-1); }
+.valoresTarea > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--e-3);
+  min-height: var(--toque-minimo);
+  border-bottom: var(--borde-fino) solid var(--borde);
+}
+.valoresTarea dt { color: var(--tinta-suave); font-size: var(--t-14); }
+.valoresTarea dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.valorEditable {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--toque-minimo);
+  border: 0;
+  background: none;
+  color: var(--marca-clara);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 0;
+}
+.valorEditable :global(.icono) { width: 16px; height: 16px; flex-shrink: 0; }
+.tituloHojaTarea { margin: 0; font: var(--peso-seccion) var(--t-20) / 1.25 var(--fuente-titulos); overflow-wrap: anywhere; color: var(--tinta); }
+.volverHoja { justify-self: start; }
+.botonHecho {
+  background: var(--acento);
+  color: var(--sobre-acento);
+  border-color: transparent;
+  font-size: var(--t-16);
+}
+.menuTarea { display: grid; }
+.menuTarea > button { justify-content: flex-start; color: var(--tinta); }

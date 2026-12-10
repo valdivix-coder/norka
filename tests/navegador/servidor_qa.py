@@ -129,6 +129,64 @@ for n,cosa in enumerate(["pan","leche","fruta","cuadernos","lápices","pañales"
         "plazo_fecha":(DOMINGO+timedelta(days=30)).isoformat(),"plazo_hora":None,"estado":"pendiente","por_revisar":False,
         "persona_a_cargo_id":None,"ambito_id":None,"ejecutor_id":None,"captura_id":None,"revision":0,"creado_en":ahora.isoformat()})
 
+# Familia adicional exclusiva de 3.5 (Hoy con gestos): sus tareas cambian durante la prueba, por eso no se comparte.
+FAMILIA_GESTOS = "00000000-0000-4000-8000-000000000051"
+CUENTA_GESTOS = "00000000-0000-4000-8000-000000000052"
+TOMAS_GESTOS = "00000000-0000-4000-8000-000000000053"
+HOGAR_GESTOS = "00000000-0000-4000-8000-000000000054"
+INTEGRANTE_GESTOS = "00000000-0000-4000-8000-000000000055"
+ANA_GESTOS = "00000000-0000-4000-8000-000000000056"
+TOKEN_GESTOS = "e" * 43
+tablas["sesiones"].append(dict(tablas["sesiones"][0], cuenta_id=CUENTA_GESTOS, hash_token=hashlib.sha256(TOKEN_GESTOS.encode()).hexdigest()))
+tablas["cuentas"].extend([{"id":CUENTA_GESTOS,"nombre":"QA Sol","correo":"gestos@example.invalid"},
+    {"id":"00000000-0000-4000-8000-000000000057","nombre":"QA Ana","correo":"gestos-ana@example.invalid"}])
+tablas["familias"].append({"id":FAMILIA_GESTOS,"nombre":"Familia QA gestos"})
+for ident,cuenta,nombre in [(INTEGRANTE_GESTOS,CUENTA_GESTOS,"QA Sol"),(ANA_GESTOS,"00000000-0000-4000-8000-000000000057","QA Ana")]:
+    tablas["integrantes"].append(dict(tablas["integrantes"][0],id=ident,familia_id=FAMILIA_GESTOS,cuenta_id=cuenta,nombre=nombre,cuentas={"nombre":nombre},familias={"nombre":"Familia QA gestos"}))
+tablas["personas_a_cargo"].extend([
+    dict(base,familia_id=FAMILIA_GESTOS,id=HOGAR_GESTOS,tipo="hogar",nombre="El hogar",color="ambito-hogar",icono="puerta"),
+    dict(base,familia_id=FAMILIA_GESTOS,id=TOMAS_GESTOS,tipo="hija_hijo",nombre="Tomás",color="persona-2",icono="persona")])
+tablas["ambitos"].extend([dict(a,id=f"00000000-0000-4000-8000-{n+500:012d}",familia_id=FAMILIA_GESTOS,exige_plazo=n in (0,1,2,6))
+    for n,a in enumerate(list(tablas["ambitos"])[:8])])
+SALUD_GESTOS,PAGOS_GESTOS,HOGAR_AMBITO_GESTOS="00000000-0000-4000-8000-000000000500","00000000-0000-4000-8000-000000000502","00000000-0000-4000-8000-000000000504"
+for n,(titulo,fecha,hora,ejecutor,persona,ambito) in enumerate([
+    ("Sacar la basura",HOY_CHILE,None,INTEGRANTE_GESTOS,HOGAR_GESTOS,HOGAR_AMBITO_GESTOS),
+    ("Pagar el gas",HOY_CHILE,"18:00:00",INTEGRANTE_GESTOS,None,PAGOS_GESTOS),
+    ("Llamar al dentista",HOY_CHILE-timedelta(days=10),None,INTEGRANTE_GESTOS,TOMAS_GESTOS,SALUD_GESTOS),
+    ("Comprar remedios",HOY_CHILE,None,ANA_GESTOS,TOMAS_GESTOS,SALUD_GESTOS),
+    ("Regar el jardín",HOY_CHILE,None,INTEGRANTE_GESTOS,HOGAR_GESTOS,HOGAR_AMBITO_GESTOS)]):
+    tablas["tareas"].append({"id":f"00000000-0000-4000-8000-{n+540:012d}","familia_id":FAMILIA_GESTOS,"titulo":titulo,
+        "plazo_fecha":fecha.isoformat(),"plazo_hora":hora,"estado":"pendiente","por_revisar":False,"persona_a_cargo_id":persona,
+        "ambito_id":ambito,"ejecutor_id":ejecutor,"captura_id":None,"revision":0,"cerrada_por":None,"cerrada_en":None,"creado_en":ahora.isoformat()})
+# Registro de llamadas a cambiar_tarea y falla programada: así la prueba comprueba cuándo se envía cada cambio.
+llamadas_cambio=[]
+fallas_cambio=[]
+
+def cambiar_tarea(d):
+    """Imita public.cambiar_tarea (0015) en lo que la pantalla necesita: integrante, revisión, estado y plazo obligatorio."""
+    autor=next((i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["cuenta_id"]==d["p_cuenta"] and i["estado"]=="activo"),None)
+    if autor is None: return 400,{"message":"FUERA_DE_FAMILIA"}
+    t=next((x for x in tablas["tareas"] if x["id"]==d["p_tarea"] and x["familia_id"]==d["p_familia"]),None)
+    if t is None: return 400,{"message":"TAREA_NO_ENCONTRADA"}
+    if t["revision"]!=d["p_revision"]: return 400,{"message":"CONFLICTO_REVISION"}
+    if t["por_revisar"] is not False: return 400,{"message":"TAREA_POR_REVISAR"}
+    accion=d["p_accion"]
+    if accion!="restaurar" and t["estado"] not in ("pendiente","pospuesta"): return 400,{"message":"TAREA_CERRADA"}
+    nueva=dict(t)
+    if accion=="hecha": nueva.update(estado="hecha",cerrada_por=autor["id"],cerrada_en=datetime.now(timezone.utc).isoformat())
+    elif accion=="posponer": nueva.update(estado="pospuesta",plazo_fecha=d["p_fecha"],plazo_hora=d["p_hora"])
+    elif accion=="cambiar_plazo": nueva.update(plazo_fecha=d["p_fecha"],plazo_hora=d["p_hora"])
+    elif accion=="editar": nueva.update(titulo=(d["p_titulo"] or "").strip())
+    elif accion=="descartar": nueva.update(estado="descartada")
+    elif accion=="restaurar": nueva.update(estado=d["p_estado"],plazo_fecha=d["p_fecha"],plazo_hora=d["p_hora"],cerrada_por=None,cerrada_en=None)
+    else: return 400,{"message":"DATOS_INVALIDOS"}
+    ambito=next((a for a in tablas["ambitos"] if a["id"]==nueva["ambito_id"]),None)
+    if nueva["plazo_fecha"] is None and nueva["estado"] in ("pendiente","pospuesta") and ambito and ambito["exige_plazo"]:
+        return 400,{"message":"PLAZO_OBLIGATORIO"}
+    nueva["revision"]=t["revision"]+1
+    t.update(nueva)
+    return 200,{k:t[k] for k in ("id","familia_id","titulo","estado","plazo_fecha","plazo_hora","por_revisar","persona_a_cargo_id","ambito_id","ejecutor_id","cerrada_por","cerrada_en","revision")}
+
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
         cuerpo = json.dumps(datos).encode()
@@ -184,6 +242,17 @@ class REST(BaseHTTPRequestHandler):
                 if propuesta:tablas["propuestas"].append(dict(id=propuesta,familia_id=d["p_familia"],de_id=autor["id"],para_id=d["p_para"],responsabilidad_id=d["p_responsabilidad"],tipo="nueva_responsabilidad",estado="enviada"))
                 tablas["actividad"].append(dict(familia_id=d["p_familia"],objeto_id=d["p_responsabilidad"],tipo="responsabilidad_agregada",en_actividad=True))
                 self.responder_json(200,resultado);return
+        if self.path == "/rest/v1/rpc/cambiar_tarea":
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:
+                llamadas_cambio.append({"tarea":d["p_tarea"],"accion":d["p_accion"],"fecha":d.get("p_fecha"),"revision":d["p_revision"]})
+                if fallas_cambio:
+                    fallas_cambio.pop(); self.responder_json(503,{"message":"QA_FALLA"}); return
+                estado,datos=cambiar_tarea(d)
+            self.responder_json(estado,datos); return
+        if self.path == "/qa/fallar-cambio":
+            with lock: fallas_cambio.append(1)
+            self.responder_json(200,{}); return
         if self.path == "/rest/v1/rpc/editar_resultado_captura":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:
@@ -234,6 +303,9 @@ class REST(BaseHTTPRequestHandler):
             self.send_header("Content-Length", "0")
             self.end_headers()
             return
+        if u.path == "/qa/llamadas-cambio":
+            with lock: self.responder_json(200,llamadas_cambio)
+            return
         tabla = u.path.removeprefix("/rest/v1/")
         if u.path != "/rest/v1/"+tabla or tabla not in tablas:
             self.send_error(404); return
@@ -257,6 +329,8 @@ class REST(BaseHTTPRequestHandler):
                 filas = [f for f in filas if f.get(campo) is not None and str(f[campo]) >= valor[4:]]
             elif valor.startswith("lte."):
                 filas = [f for f in filas if f.get(campo) is not None and str(f[campo]) <= valor[4:]]
+            elif valor.startswith("lt."):
+                filas = [f for f in filas if f.get(campo) is not None and str(f[campo]) < valor[3:]]
         if tabla=="tareas" and parse_qs(u.query).get("order")==["creado_en.desc,id.desc"]:
             filas=sorted(filas,key=lambda f:(f["creado_en"],f["id"]),reverse=True)
         cuerpo = json.dumps(filas, ensure_ascii=False).encode()

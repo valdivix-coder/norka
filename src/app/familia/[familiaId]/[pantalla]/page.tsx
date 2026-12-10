@@ -7,7 +7,7 @@ import { esUuid } from "@/core/usecases/personas-reales";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { capturasDeFamilia } from "@/lib/familia/capturas";
 import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
-import { avanceDeFamilia, type AvanceEnPantalla } from "@/lib/familia/avance";
+import { hoyDeFamilia, type HoyEnPantalla } from "@/lib/familia/hoy";
 import { indiceDeFamilia, type EntradaBuscar } from "@/lib/familia/buscar";
 import { NoEsIntegrante } from "@/core/domain/integrante";
 import type { TareaCapturadaVisible } from "@/core/domain/captura";
@@ -29,19 +29,19 @@ export default async function Page({params,searchParams}: {
   let ficha: PersonaACargo | null = null;
   let capturas:TareaCapturadaVisible[]=[];
   let recordatorios:RecordatorioEnPantalla[]=[];
-  // undefined = no se pudo calcular; Hoy lo dice en vez de mostrar «Sin plazos».
-  let avance:AvanceEnPantalla|undefined;
+  // undefined = no se pudieron leer las tareas; Hoy lo dice en vez de mostrar «Sin plazos».
+  let hoy:HoyEnPantalla|undefined;
   let busqueda:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}|undefined;
   try {
     const almacen=await almacenFamiliaActual(familiaId);
     if(pantalla==="hoy") {
       // En paralelo, para no alargar la carga de Hoy. 3.3: si la lista de recordatorios falla, Hoy sigue sin ella.
-      // 3.4: el avance se calcula con las personas a cargo activas, también en paralelo.
+      // 3.4/3.5: el avance y las listas usan las personas a cargo activas y los ámbitos, también en paralelo.
       const activas=almacen.listar("personas_a_cargo").then(l=>l.filter(p=>!p.archivada_en).map(({id,nombre,tipo,color})=>({id,nombre,tipo,color})));
       const tolerar=<T,>(e:unknown,valor:T):T=>{if(e instanceof SesionInvalida)throw e;return valor;};
-      [capturas,recordatorios,avance]=await Promise.all([capturasDeFamilia(familiaId),
+      [capturas,recordatorios,hoy]=await Promise.all([capturasDeFamilia(familiaId),
         recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
-        avanceDeFamilia(familiaId,activas).catch(e=>tolerar(e,undefined))]);
+        hoyDeFamilia(familiaId,activas,almacen.listar("ambitos")).catch(e=>tolerar(e,undefined))]);
     }
     if(pantalla==="buscar") {
       // 3.9: el índice se arma en el servidor solo con la familia de la sesión (cerrojo de ámbito).
@@ -61,6 +61,6 @@ export default async function Page({params,searchParams}: {
     const {id,nombre,tipo,color,cumple_dia,cumple_mes}=ficha;
     return <FichaReal familiaId={familiaId} persona={{id,nombre,tipo,color,cumple_dia,cumple_mes}}/>;
   }
-  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} avance={avance} busqueda={busqueda}
+  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} busqueda={busqueda}
     calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;
 }

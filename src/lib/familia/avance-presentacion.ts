@@ -22,6 +22,10 @@ const cifras=(c?:{total:number;alDia:number;proximas:number;vencidas:number}):Ci
 
 /** Arma, en el servidor, lo que Hoy muestra del avance semanal. Cada número tiene su lista de tareas. */
 export function presentarAvance(tareas:readonly TareaDelPeriodo[],hoy:string,personas:readonly PersonaVisible[]):AvanceEnPantalla{
+ return armarAvance(tareas,hoy,personas.map(p=>({id:p.id,nombre:p.nombre,color:colorPersona(p.color,p.tipo)})));
+}
+/** 3.5: lo mismo con el color ya resuelto, para recalcular el anillo en el navegador al instante del toque. */
+export function armarAvance(tareas:readonly TareaDelPeriodo[],hoy:string,personas:readonly {id:string;nombre:string;color:string}[]):AvanceEnPantalla{
  const periodo=periodoSemana(hoy);
  const a=calcularAvance(tareas,periodo,hoy);
  const conocidas=new Set(personas.map(p=>p.id));
@@ -36,7 +40,7 @@ export function presentarAvance(tareas:readonly TareaDelPeriodo[],hoy:string,per
  }
  return {
   familia:cifras(a.familia),
-  personas:personas.map(p=>{const c=a.porPersona.get(p.id);return {id:p.id,nombre:p.nombre,color:colorPersona(p.color,p.tipo),cifras:cifras(c),conTareas:!!c};}),
+  personas:personas.map(p=>{const c=a.porPersona.get(p.id);return {id:p.id,nombre:p.nombre,color:p.color,cifras:cifras(c),conTareas:!!c};}),
   grupos:[...grupos.values()].filter(g=>g.tareas.length>0),
  };
 }

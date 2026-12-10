@@ -33,5 +33,17 @@ export function vibrar(ahora: number = typeof performance !== "undefined" ? perf
   }
 }
 
+/** «Deshacer» (§9.5): 10 · 60 · 10 ms donde existe la Vibration API; si no, la háptica simple. */
+export function vibrarDeshacer(ahora: number = typeof performance !== "undefined" ? performance.now() : Date.now()): boolean {
+  if (ahora - ultimo < 250) return false;
+  try {
+    if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function" && navigator.vibrate([10, 60, 10])) {
+      ultimo = ahora;
+      return true;
+    }
+  } catch { /* sigue con la háptica simple */ }
+  return vibrar(ahora);
+}
+
 // Solo para pruebas.
 export function reiniciarHaptica() { ultimo = -Infinity; }
