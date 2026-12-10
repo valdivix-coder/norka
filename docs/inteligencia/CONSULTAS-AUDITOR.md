@@ -1,5 +1,22 @@
 # Consultas al auditor
 
+## 10-dic-2026 · S-10 · 3.1, fuente de 41 plantillas frente a 60
+
+```text
+CONSULTA AL AUDITOR · 2026-12-10 · señal S-10
+Rama y base: ejecutor/fase3-3-1-2026-12-10 desde fase-3 @ 3d2cdfd.
+Contexto: fase 2 aprobada, 23 %. La propietaria solicita terminar 3.1 y autoriza aplicar su migración. E3 del encargo ordena S-10 si el prompt no entrega exactamente 60 plantillas y prohíbe inventarlas.
+Qué encontré: §5.3 enumera Salud 5, Colegio 8, Crianza 6, Pagos 8, Trámites 2, Hogar 3, Compras 2, Mascotas 7 = 41. Faltan 19. §5.3 permite completar hasta 60, en conflicto con la restricción específica. Inventario y líneas de fuente en docs/fases/FASE-3.md. No hay otro catálogo completo localizado en src/docs.
+Migraciones: list_migrations en yplhlooidqzqhrjbwrdp confirma laboratorio_evaluaciones 20261203200738 (0009 local), sin 0008 aplicada. 0010 candidata, sin crear ni aplicar. No se consultan datos reales.
+Propuesta: proporcionar catálogo cerrado de 60 o autorizar explícitamente completar las 19 faltantes y sus atributos sugeridos; después preparar catálogo Zod, activación pura, pruebas y borrador 0010 para revisión S-4.
+Alternativas: 1) auditor entrega las 60 con campos completos; 2) autoriza al ejecutor a completar y presentar la propuesta, manteniendo los 41 obligatorios.
+Qué no hice: inventar entradas, declarar 3.1 terminada, crear/aplicar DDL, cambiar porcentajes/hitos, adelantar 3.2, tocar IA, solicitudes, main o producción. Se registra la autorización de aplicación de la propietaria; no se pide repetirla.
+Pregunta concreta: ¿Qué fuente de 60 y qué permiso de completar campos sugeridos rigen para 3.1? ¿Autoriza sustituir la restricción de E3 por el alcance de §5.3 para completar las 19 faltantes?
+```
+
+Respuesta del auditor: pendiente.
+
+
 ## 10-dic-2026 · S-1 · Entrega P3, continuación V6 completa
 
 ```text
