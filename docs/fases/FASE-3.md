@@ -1,8 +1,8 @@
 # Fase 3 · tarea 3.1 acreditada · 10-dic-2026
 
-## 10-dic-2026 · Tarea 3.6: Resolver, en verificación final
+## 10-dic-2026 · Tarea 3.6 CERRADA: Resolver
 
-Implementación separada desde `d7c4550`. Cola personal con futuras y sin plazo; acciones directas disponibles, Hecho, Posponer, Proponer sin reasignar, Deshacer y controles equivalentes a los gestos. [Decisiones de 3.6](DECISION-3-6-RESOLVER.md). Aplicación de 0016, CI y despliegue por registrar al cerrar. Se conservan 31 % (8/30); al cerrar 3.6 serán 7/11 tareas de esta fase. La propietaria solicita informar antes de autorizar continuar 3.7; no se integra su preparación ni se aplica 0017.
+Avance rápido `d7c4550` → `1c82c08` → `b73d9c0`. CI en fase-3: **48668772468** (arnés 746/746), **48666701178** (SQL), **48668772427** (navegador completo), todos success. Vercel **dpl_DXrYDR3oRMH1VQHFtmhxFdUovgNF**, READY, SHA integrado y target null. Migración 0016 aplicada como **20261210225052**, SHA-256 `5b77ec57…f81ad`; antes función ausente; después invoker/search_path vacío/anon=false/authenticated=false/service_role=true; md5 de cuerpo idéntico al archivo; asesores sin cambios (17 INFO + 1 WARN preexistentes). Ninguna fila familiar seleccionada; pruebas SQL solo aisladas. [Decisiones, resultados y capturas sintéticas](DECISION-3-6-RESOLVER.md). Se conservan **31 % (8/30 hitos), ahora 7/11 tareas**. Siguiente 3.7, pendiente de que la propietaria autorice retomarla tras recibir este informe; no se integra su reserva ni se aplica 0017. Vuelta atrás: retirar cambios de 3.6 mediante commit probado, sin borrar propuestas/tareas/actividad ni reescribir fase-3.
 
 **10-dic-2026 · Tarea 3.5 CERRADA (Hoy con gestos, respuesta inmediata y «Deshacer») y 0015 aplicada. Avance sin cambios: 31 % (8/30); fase 3 con 6/11 tareas.**
 

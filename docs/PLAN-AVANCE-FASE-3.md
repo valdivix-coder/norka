@@ -1,8 +1,8 @@
 # Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
 
-## 10-dic-2026 · Encargo vigente: cerrar primero 3.6
+## 10-dic-2026 · 3.6 cerrada; 3.7 pendiente de autorización para continuar
 
-Base actual `fase-3` @ `d7c4550`: tareas 3.1, 3.2, 3.3, 3.4, 3.5 y 3.9 cerradas; 31 % (8/30). Resolver (3.6) se verifica en rama independiente, sin adelantar la integración de 3.7. La propietaria pide recibir el informe de 3.6 y luego solicitar autorización para continuar 3.7. Se conservó el trabajo previo en una rama local de reserva. El siguiente hito ponderado sigue siendo 3.3, +4 solo al completar 3.5/3.6/3.7; no se acredita 35 % por cerrar solo Resolver.
+Fase-3 (código `b73d9c0`): tareas 3.1, 3.2, 3.3, 3.4, 3.5, **3.6** y 3.9 cerradas (**7/11**). CI y vista previa integradas verdes; 0016 aplicada y verificada. [Evidencia](fases/DECISION-3-6-RESOLVER.md). Avance ponderado **31 % (8/30)**. La propietaria pidió recibir el informe de 3.6 y luego solicitar autorización para continuar 3.7; su reserva local no se integra y 0017 no se aplica. El siguiente hito ponderado sigue siendo 3.3, +4 solo al completar 3.5/3.6/3.7; no se acredita 35 % por cerrar solo Resolver.
 
 **10-dic-2026 · Tarea e hito 3.1 acreditados: 7/30, 27 % ponderado.** La propietaria escribió literalmente «Autorizo integrar ejecutor/fase3-3-1a-2026-12-10 en fase-3». Se ejecutó el procedimiento del dictamen S-6 §5: avance rápido de fase-3 desde `3d2cdfd446f35b3ee7172c788452c5d873a86b10` hasta **`694c9a4a583e5a7928e56cde00d9763cf708b293`**, sin commit de fusión ni reescritura. El criterio 6 quedó cumplido en el commit integrado, después de las comprobaciones de esa rama.
 

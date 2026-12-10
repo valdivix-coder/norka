@@ -1,8 +1,12 @@
 # Ahora
 
-**10-dic-2026 · 3.6 Resolver implementada en `ejecutor/fase3-3-6-2026-12-10`; cierre en verificación. Avance acreditado: 31 % (8/30).**
+**10-dic-2026 · 3.6 Resolver CERRADA, integrada en fase-3 (código `b73d9c0`); 0016 aplicada. Avance: 31 % ponderado (8/30 hitos), fase 3 con 7/11 tareas cerradas.**
 
-La propietaria pidió cerrar e informar 3.6 antes de solicitar continuar 3.7. Esta rama contiene solo Resolver y la migración aditiva 0016. La preparación de 3.7 se conserva localmente en `ejecutor/fase3-3-7-reserva-2026-12-10` @ `99740c6`, sin integrar ni aplicar 0017. [Decisiones, pruebas y límites de 3.6](fases/DECISION-3-6-RESOLVER.md). Cierre pendiente de CI, vista previa, aplicación y comprobación de 0016.
+- Desde Hoy → Resolver: cola personal, Hecho, Posponer, Proponer sin reasignar, Deshacer, teléfono/enlace seguros y cierre con el resultado de esta revisión.
+- Arnés local y CI: 746/746. Fase-3: arnés **48668772468**, SQL **48666701178**, navegador completo **48668772427**, todos success. Vercel **dpl_DXrYDR3oRMH1VQHFtmhxFdUovgNF** READY, target null. [Decisiones, capturas, límites y vuelta atrás](fases/DECISION-3-6-RESOLVER.md).
+- 0016: versión **20261210225052**, invoker y ejecución solo service_role; metadatos y asesores comprobados, sin filas familiares. No se llamó a Gemini ni se tocaron main o Vercel de producción.
+- **La propietaria pidió cerrar/informar 3.6 antes de continuar 3.7.** Solicitar permiso para retomar 3.7 (Familia y fichas). Su preparación quedó en la rama **local** `ejecutor/fase3-3-7-reserva-2026-12-10` @ `99740c6`, sin publicar ni integrar; 0017 no se aplicó. Retomar desde la fase-3 actual; no integrar todo el prototipo de reserva.
+- No acreditar 35 % hasta completar también 3.7: el grupo 3.5/3.6/3.7 suma un único hito (+4).
 
 **10-dic-2026 · Tarea 3.5 CERRADA (Hoy con gestos, respuesta inmediata y «Deshacer») y 0015 aplicada. Avance sin cambios: 31 % (8/30); fase 3 con 6/11 tareas.**
 

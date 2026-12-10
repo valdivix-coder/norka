@@ -1,0 +1,24 @@
+{
+  "controles": [
+    "Gestos reales con puntero: debajo del umbral vuelve, eje bloqueado aunque cambie la dirección, izquierda Posponer, arriba Proponer; axe 0 en Resolver claro/oscuro",
+    "Cola por plazo, cabecera oculta, teléfono/enlace seguros, Hecho inmediato y Deshacer sin envío",
+    "Acciones consecutivas sin espera forzada de 5 s; Posponer y Proponer guardados sin asignar a otra persona"
+  ],
+  "axe": [
+    {
+      "pantalla": "resolver",
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "resolver",
+      "tema": "claro",
+      "violaciones": []
+    }
+  ],
+  "errores_js": [],
+  "capturas": [
+    "resolver-36-oscuro-360.png",
+    "resolver-36-claro-360.png"
+  ]
+}

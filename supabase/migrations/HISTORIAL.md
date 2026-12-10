@@ -30,3 +30,5 @@
 | 0015_cambiar_tarea.sql | 20261210203536 | 10-dic-2026 | apply_migration con «Avanza con la 3.5, autorizo y apruebo recomendaciones»; archivo sin cambios, SHA-256 39e0042d…816d; antes `false/true/true/true`; después: invoker, search_path vacío, solo service_role; md5 del cuerpo 3158071c… idéntico al archivo; asesores sin hallazgos nuevos |
 
 La versión 20261121030000 de 0001 es una hora asignada al registrar (queda antes de 0002). Las migraciones nuevas se aplican con apply_migration y se guardan aquí con su versión.
+
+| 0016_proponer_objeto.sql | 20261210225052 | 10-dic-2026 | apply_migration con la autorización de la propietaria para las migraciones necesarias de 3.6; SHA-256 5b77ec57…f81ad; función ausente antes; después invoker, search_path vacío y execute solo service_role; pruebas solo en PostgreSQL aislado |

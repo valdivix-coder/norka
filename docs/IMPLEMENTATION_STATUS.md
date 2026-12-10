@@ -1,8 +1,8 @@
 # Estado de la implementación
 
-## 10-dic-2026 · 3.6 Resolver en verificación
+## 10-dic-2026 · 3.6 Resolver cerrada
 
-Rama `ejecutor/fase3-3-6-2026-12-10`, base `d7c4550`: ruta personal desde Hoy; Hecho, Posponer, Proponer y Deshacer; contactos seguros; núcleo y acción autenticada probados; 0016 aditiva preparada. [Evidencia y decisiones](fases/DECISION-3-6-RESOLVER.md). No se acredita otro hito: 31 % (8/30). 3.7 reservada localmente por la instrucción posterior de la propietaria; 0017 no se aplica.
+Integrada sin fusión en fase-3 (código `b73d9c0`). Arnés 746/746; CI integrada: arnés 48668772468, SQL 48666701178 y navegador 48668772427 success; Vercel READY (`dpl_DXrYDR3oRMH1VQHFtmhxFdUovgNF`, target null). 0016 aplicada como 20261210225052, comprobada solo mediante metadatos, asesores sin cambios. [Evidencia, decisiones y vuelta atrás](fases/DECISION-3-6-RESOLVER.md). Avance: **31 % ponderado (8/30 hitos), 7/11 tareas de fase 3**. La propietaria pidió informar antes de autorizar retomar 3.7; reserva local `99740c6`, sin integrar ni aplicar 0017.
 
 **10-dic-2026 · Tarea 3.5 CERRADA (Hoy con gestos, respuesta inmediata y «Deshacer») y 0015 aplicada. Avance sin cambios: 31 % (8/30); fase 3 con 6/11 tareas.**
 
