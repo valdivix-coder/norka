@@ -106,7 +106,7 @@ tablas["familias"].append({"id":FAMILIA_AVANCE,"nombre":"Familia QA avance"})
 tablas["integrantes"].append(dict(tablas["integrantes"][0],id=INTEGRANTE_AVANCE,familia_id=FAMILIA_AVANCE,cuenta_id=CUENTA_AVANCE,cuentas={"nombre":"QA Teo"},familias={"nombre":"Familia QA avance"}))
 tablas["personas_a_cargo"].extend([
     dict(base,familia_id=FAMILIA_AVANCE,id=HOGAR_AVANCE,tipo="hogar",nombre="El hogar",color="ambito-hogar",icono="puerta"),
-    dict(base,familia_id=FAMILIA_AVANCE,id=EMILIA_AVANCE,tipo="hija_hijo",nombre="Emilia",color="persona-3",icono="persona")])
+    dict(base,familia_id=FAMILIA_AVANCE,id=EMILIA_AVANCE,tipo="hija_hijo",nombre="Emilia",color="persona-3",icono="persona",cumple_dia=12,cumple_mes=3)])
 tablas["ambitos"].extend([dict(a,id=f"00000000-0000-4000-8000-{n+400:012d}",familia_id=FAMILIA_AVANCE) for n,a in enumerate(list(tablas["ambitos"])[:8])])
 for n,(titulo,fecha,estado,persona,por_revisar) in enumerate([
     ("Control con la pediatra",LUNES,"hecha",EMILIA_AVANCE,False),
@@ -119,6 +119,15 @@ for n,(titulo,fecha,estado,persona,por_revisar) in enumerate([
     tablas["tareas"].append({"id":f"00000000-0000-4000-8000-{n+440:012d}","familia_id":FAMILIA_AVANCE,"titulo":titulo,
         "plazo_fecha":fecha.isoformat(),"plazo_hora":None,"estado":estado,"por_revisar":por_revisar,"persona_a_cargo_id":persona,
         "ambito_id":None,"ejecutor_id":INTEGRANTE_AVANCE,"captura_id":None,"revision":0,"creado_en":ahora.isoformat()})
+
+# 3.9 (Buscar) usa la misma familia: una responsabilidad y seis tareas fuera de la semana (no cambian el avance).
+tablas["responsabilidades"].append({"id":"00000000-0000-4000-8000-000000000460","familia_id":FAMILIA_AVANCE,"titulo":"Llevar a Emilia al colegio",
+    "estado":"activa","persona_a_cargo_id":EMILIA_AVANCE,"ambito_id":"00000000-0000-4000-8000-000000000401","titular_id":INTEGRANTE_AVANCE,
+    "creado_en":ahora.isoformat(),"revision":0})
+for n,cosa in enumerate(["pan","leche","fruta","cuadernos","lápices","pañales"]):
+    tablas["tareas"].append({"id":f"00000000-0000-4000-8000-{n+470:012d}","familia_id":FAMILIA_AVANCE,"titulo":"Comprar "+cosa,
+        "plazo_fecha":(DOMINGO+timedelta(days=30)).isoformat(),"plazo_hora":None,"estado":"pendiente","por_revisar":False,
+        "persona_a_cargo_id":None,"ambito_id":None,"ejecutor_id":None,"captura_id":None,"revision":0,"creado_en":ahora.isoformat()})
 
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):

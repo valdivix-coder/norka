@@ -1053,3 +1053,10 @@
 .anillosPersonas{display:flex;flex-wrap:wrap;gap:var(--e-3)}
 .grupoAvance{scroll-margin-top:var(--e-6)}
 .grupoTitulo{margin:0;font:700 var(--t-16)/1.3 var(--fuente-texto);color:var(--tinta-suave);overflow-wrap:anywhere}
+
+/* 3.9 · Buscar */
+.detalleBusqueda:not([hidden]){display:grid;gap:var(--e-1);padding:0 0 var(--e-3) var(--e-3);border-left:2px solid var(--borde)}
+.enlaceFila.resultadoBusqueda > span{margin-left:0;margin-right:auto;overflow-wrap:anywhere}
+.resultadoBusqueda > svg{flex-shrink:0;color:var(--tinta-suave);transition:transform var(--duracion-corta, 120ms)}
+.resultadoBusqueda[aria-expanded="true"] > svg{transform:rotate(90deg)}
+@media (prefers-reduced-motion: reduce){.resultadoBusqueda > svg{transition:none}}

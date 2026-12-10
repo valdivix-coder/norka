@@ -1,5 +1,15 @@
 # Estado de la implementación
 
+**10-dic-2026 · Tarea 3.9 CERRADA (Buscar) y 0008 aplicada. Grupo 3.2+3.3+3.4+3.9 completo: hito 3.2 acreditado, avance 27 % → 31 % (8/30); fase 3 con 5/11 tareas.**
+
+Con la instrucción «Avanza con la 3.9, autorizo… aplicar migraciones necesarias (revisa y ajusta el estado de la 0008)»:
+
+- **0008** se revisó contra 0010–0014 y se aplicó sin cambios (`20261210190426`, SHA-256 `05126cf4…bc0d`). Después: permisos correctos y md5 idéntico; asesores sin hallazgos nuevos. Ninguna pantalla la llama aún.
+- **Buscar** encuentra tareas, responsabilidades, personas a cargo, integrantes y cumpleaños: sin tildes, desde 2 letras, 5 por grupo y «Ver más», detalle al tocar y últimas 5 búsquedas solo en el teléfono. Sin IA y con cerrojo de familia probado (arnés y navegador).
+- **Evidencia:** arnés 660/660; navegador local en verde (QA buscar: 6 controles, 0 axe).
+
+Producción intacta (main @ 75f8600). **Siguiente: 3.5** (Hoy con gestos y «Deshacer»). Vuelta atrás: revertir commits. Detalle: [DECISION-3-9-BUSCAR.md](fases/DECISION-3-9-BUSCAR.md).
+
 **10-dic-2026 · Tarea 3.4 CERRADA (cálculo de avance §6.8) e integrada en fase-3. Avance sin cambios: 27 % (7/30); fase 3 con 4/11 tareas.** Con «Autorizo avanzar con la fase 3.4 y apruebo recomendaciones» se implementó el núcleo puro de avance, con los 5 niveles, el ejemplo de Emilia (58 %, «7 de 12», 7/3/2) y la prueba de cuadratura en 300 familias generadas. **Visible en Hoy:**
 - el anillo de la familia con las cifras reales de la semana;
 - anillos por persona a cargo;

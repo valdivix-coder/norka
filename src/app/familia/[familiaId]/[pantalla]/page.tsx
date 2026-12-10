@@ -8,6 +8,7 @@ import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { capturasDeFamilia } from "@/lib/familia/capturas";
 import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
 import { avanceDeFamilia, type AvanceEnPantalla } from "@/lib/familia/avance";
+import { indiceDeFamilia, type EntradaBuscar } from "@/lib/familia/buscar";
 import { NoEsIntegrante } from "@/core/domain/integrante";
 import type { TareaCapturadaVisible } from "@/core/domain/captura";
 import { interfaz as m } from "@/mensajes/es-CL";
@@ -30,6 +31,7 @@ export default async function Page({params,searchParams}: {
   let recordatorios:RecordatorioEnPantalla[]=[];
   // undefined = no se pudo calcular; Hoy lo dice en vez de mostrar «Sin plazos».
   let avance:AvanceEnPantalla|undefined;
+  let busqueda:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}|undefined;
   try {
     const almacen=await almacenFamiliaActual(familiaId);
     if(pantalla==="hoy") {
@@ -41,8 +43,13 @@ export default async function Page({params,searchParams}: {
         recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
         avanceDeFamilia(familiaId,activas).catch(e=>tolerar(e,undefined))]);
     }
-    if(pantalla==="buscar") personas=(await almacen.listar("personas_a_cargo")).filter(p=>!p.archivada_en)
-      .map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}));
+    if(pantalla==="buscar") {
+      // 3.9: el índice se arma en el servidor solo con la familia de la sesión (cerrojo de ámbito).
+      const activas=almacen.listar("personas_a_cargo").then(l=>l.filter(p=>!p.archivada_en)
+        .map(({id,nombre,tipo,color,cumple_dia,cumple_mes})=>({id,nombre,tipo,color,cumple_dia,cumple_mes})));
+      [personas,busqueda]=await Promise.all([activas.then(l=>l.map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}))),
+        indiceDeFamilia(familiaId,activas)]);
+    }
     if(pantalla==="persona" && esUuid(id)) ficha=await almacen.obtener("personas_a_cargo",id);
   } catch(e) {
     if(e instanceof SesionInvalida) redirect("/entrar");
@@ -54,6 +61,6 @@ export default async function Page({params,searchParams}: {
     const {id,nombre,tipo,color,cumple_dia,cumple_mes}=ficha;
     return <FichaReal familiaId={familiaId} persona={{id,nombre,tipo,color,cumple_dia,cumple_mes}}/>;
   }
-  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} avance={avance}
+  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} avance={avance} busqueda={busqueda}
     calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;
 }

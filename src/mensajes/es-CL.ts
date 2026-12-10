@@ -711,3 +711,27 @@ export const avanceHoy={
  plazo:(cuando:string)=>`Plazo: ${cuando}`,
  noDisponible:"No se pudo calcular el avance ahora",
 } as const;
+
+// 3.9 · Buscar (§6.17).
+export const buscarFamilia={
+ grupos:{tareas:"Tareas",responsabilidades:"Responsabilidades",personas:"Personas a cargo",integrantes:"Integrantes",fechas:"Fechas clave",pagos:"Fichas de pago"},
+ verMas:(n:number)=>`Ver ${n} más`,
+ verMenos:"Ver menos",
+ recientes:"Búsquedas recientes",
+ borrarRecientes:"Borrar búsquedas recientes",
+ ayuda:"Busca tareas, responsabilidades, personas a cargo, integrantes y cumpleaños de tu familia.",
+ resumen:(n:number)=>n===1?"1 resultado":`${n} resultados`,
+ incompleto:"Se buscó en las 500 tareas y responsabilidades más recientes.",
+ noDisponible:"No se pudo cargar todo lo de tu familia. Por ahora solo puedes buscar personas a cargo.",
+ estado:{pendiente:"Pendiente",hecha:"Hecha",pospuesta:"Pospuesta",activa:"Activa",pausada:"En pausa"},
+ porRevisar:"Por revisar",
+ plazo:(cuando:string)=>`Plazo: ${cuando}`,
+ sinPlazo:"Sin plazo",
+ titular:(nombre:string)=>`Titular: ${nombre}`,
+ sinTitular:"Sin titular",
+ hace:(nombre:string)=>`La hace: ${nombre}`,
+ integrante:"Integrante de la familia",
+ cumpleanos:(nombre:string)=>`Cumpleaños de ${nombre}`,
+ palabraCumpleanos:"cumpleaños",
+ detalle:(titulo:string)=>`Ver detalle de ${titulo}`,
+} as const;

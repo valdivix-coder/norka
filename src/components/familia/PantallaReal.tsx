@@ -13,6 +13,8 @@ import { interfaz as m, entrada, captura as textos, recordatorios as mr, avanceH
 import type { RecordatorioEnPantalla } from "@/lib/familia/recordatorios-presentacion";
 import type { AvanceEnPantalla, TareaContada } from "@/lib/familia/avance-presentacion";
 import { AnilloAvance } from "@/components/AnilloAvance";
+import { BuscarFamilia } from "./BuscarFamilia";
+import type { EntradaBuscar } from "@/lib/familia/buscar-presentacion";
 import { pantallaLista } from "@/lib/transicion";
 import s from "@/components/interfaz/interfaz.module.css";
 
@@ -42,37 +44,15 @@ export function EncabezadoReal({ pantalla, titulo, contexto, persona }: {
     </div>
   </>;
 }
-function BuscarReal({base, personas}: {base:string;personas:PersonaBusca[]}) {
-  const [consulta, escribir] = useState("");
-  const normalizar = (t:string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es-CL");
-  const q=normalizar(consulta.trim());
-  const resultados=q.length>=2 ? personas.filter(p=>normalizar(p.nombre).includes(q)): [];
-  return <div className={s.pila}>
-    <label className={s.campo}><span className={s.soloLector}>{m.campoBuscar}</span>
-      <input type="search" className={s.entradaCampo} placeholder={m.campoBuscar} value={consulta}
-        autoComplete="off" onChange={e=>escribir(e.target.value)}/></label>
-    <div aria-live="polite">
-      {q.length<2 ? <Vacio tipo="buscar" titulo={m.sinBusqueda} ayuda={m.busquedaReal}/>
-      : resultados.length ? <div className={s.lista}>{resultados.map(p=>
-        <Link key={p.id} href={base+"/persona?id="+p.id} className={`${s.filaLista} ${s.enlaceFila}`}>
-          <AvatarPersona nombre={p.nombre} tipo={p.tipo} color={colorPersona(p.color,p.tipo)}/>
-          <span>{p.nombre}</span>
-        </Link>)}</div>
-      : <Vacio tipo="buscar" titulo={m.sinResultados} ayuda={m.ajustarBusqueda}>
-          <Boton onClick={()=>escribir("")}>{m.limpiar}</Boton>
-        </Vacio>}
-    </div>
-  </div>;
-}
 function EstadoTramo({tramo}:{tramo:TareaContada["tramo"]}) {
   return <p className={s.recordatorioDato}>
     {tramo==="al_dia"?<Icono tipo="hecho"/>:tramo==="vencida"?<Icono tipo="reloj"/>:<span aria-hidden="true" className={`${s.punto} ${s.puntoProximas}`}/>}
     {ma.estado[tramo]}
   </p>;
 }
-export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], avance, calma }: {
+export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], avance, busqueda, calma }: {
   pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[]; recordatorios?:RecordatorioEnPantalla[];
-  avance?:AvanceEnPantalla; calma?:ReactNode;
+  avance?:AvanceEnPantalla; busqueda?:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}; calma?:ReactNode;
 }) {
   const base="/familia/"+familiaId;
   const capturar=useCapturaReal();
@@ -80,7 +60,9 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], 
   const ultimaPropia=capturas.find(t=>t.editable)?.id;
   return <>
     <EncabezadoReal pantalla={pantalla}/>
-    {pantalla==="buscar" ? <BuscarReal base={base} personas={personas}/>
+    {pantalla==="buscar" ? <BuscarFamilia familiaId={familiaId} entradas={busqueda?.entradas??personas.map(p=>({grupo:"personas" as const,id:p.id,titulo:p.nombre,lineas:[],
+      enlace:base+"/persona?id="+p.id,avatar:{nombre:p.nombre,tipo:p.tipo,color:colorPersona(p.color,p.tipo)}}))}
+      disponible={busqueda?.disponible??false} incompleto={busqueda?.incompleto??false}/>
     : pantalla==="hoy" ? <div className={`${s.pila} ${s.hoyReal}`}>
       <section className={s.fila} aria-label={m.semana} data-avance={avance?avance.familia.total:"no-disponible"}>
         {avance&&avance.familia.total>0
