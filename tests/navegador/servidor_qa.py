@@ -51,6 +51,21 @@ tablas = {
     ]
 }
 
+# Familia adicional exclusiva de 3.1; no cambia la sesión ni los datos de recorridos anteriores.
+FAMILIA_PLANTILLAS = "00000000-0000-4000-8000-000000000011"
+CUENTA_PLANTILLAS = "00000000-0000-4000-8000-000000000012"
+HOGAR_PLANTILLAS = "00000000-0000-4000-8000-000000000014"
+TOKEN_PLANTILLAS = "b" * 43
+OTRO_PLANTILLAS = "00000000-0000-4000-8000-000000000016"
+tablas["sesiones"].append(dict(tablas["sesiones"][0], cuenta_id=CUENTA_PLANTILLAS, hash_token=hashlib.sha256(TOKEN_PLANTILLAS.encode()).hexdigest()))
+tablas["cuentas"].extend([{"id":CUENTA_PLANTILLAS,"nombre":"QA Ana","correo":"plantillas-a@example.invalid"}, {"id":"00000000-0000-4000-8000-000000000022","nombre":"QA Bea","correo":"plantillas-b@example.invalid"}])
+tablas["familias"].append({"id":FAMILIA_PLANTILLAS,"nombre":"Familia QA plantillas"})
+for n,cuenta,nombre in [(15,CUENTA_PLANTILLAS,"QA Ana"),(16,"00000000-0000-4000-8000-000000000022","QA Bea")]:
+    tablas["integrantes"].append(dict(tablas["integrantes"][0],id=f"00000000-0000-4000-8000-{n:012d}",familia_id=FAMILIA_PLANTILLAS,cuenta_id=cuenta,cuentas={"nombre":nombre},familias={"nombre":"Familia QA plantillas"},cuota_objetivo=50))
+tablas["personas_a_cargo"].append(dict(tablas["personas_a_cargo"][0],id=HOGAR_PLANTILLAS,familia_id=FAMILIA_PLANTILLAS))
+tablas["ambitos"].extend([dict(a,id=f"00000000-0000-4000-8000-{n+200:012d}",familia_id=FAMILIA_PLANTILLAS) for n,a in enumerate(list(tablas["ambitos"]))])
+tablas.update(responsabilidades=[],propuestas=[],actividad=[])
+
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
         cuerpo = json.dumps(datos).encode()
@@ -81,6 +96,31 @@ class REST(BaseHTTPRequestHandler):
                 tablas["sesiones"].append(dict(datos, revocada_en=None))
             self.responder_json(201, [datos])
             return
+        if self.path == "/rest/v1/rpc/activar_plantilla":
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:
+                integrantes=[i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["estado"]=="activo"]
+                autor=next((i for i in integrantes if i["cuenta_id"]==d["p_cuenta"]),None)
+                persona=next((p for p in tablas["personas_a_cargo"] if p["id"]==d["p_persona"] and p["familia_id"]==d["p_familia"] and p["archivada_en"] is None),None)
+                if not autor:self.responder_json(400,{"message":"FUERA_DE_FAMILIA"});return
+                if not persona:self.responder_json(400,{"message":"PERSONA_INVALIDA"});return
+                if not any(a["nombre"]==d["p_ambito"] and a["familia_id"]==d["p_familia"] for a in tablas["ambitos"]):self.responder_json(400,{"message":"AMBITO_INVALIDO"});return
+                existente=next((r for r in tablas["responsabilidades"] if r["id"]==d["p_responsabilidad"]),None)
+                if existente:
+                    if existente["familia_id"]!=d["p_familia"] or existente["persona_a_cargo_id"]!=d["p_persona"] or existente["plantilla"]!=d["p_plantilla"]:self.responder_json(400,{"message":"ID_EN_USO"});return
+                    self.responder_json(200,existente["resultado"]);return
+                duplicada=next((r for r in tablas["responsabilidades"] if r["familia_id"]==d["p_familia"] and r["persona_a_cargo_id"]==d["p_persona"] and r["plantilla"]==d["p_plantilla"] and r["estado"]!="archivada"),None)
+                if duplicada:self.responder_json(200,dict(estado="duplicada",responsabilidad_id=duplicada["id"],titular_id=duplicada["titular_id"],propuesta_id=None));return
+                modo="yo" if len(integrantes)==1 else d.get("p_modo")
+                if modo not in ("yo","otro","sin_titular"):self.responder_json(400,{"message":"MODO_REQUERIDO"});return
+                if modo=="otro" and not any(i["id"]==d.get("p_para") and i["id"]!=autor["id"] for i in integrantes):self.responder_json(400,{"message":"PARA_INVALIDO"});return
+                propuesta=str(uuid.uuid4()) if modo=="otro" else None
+                titular=autor["id"] if modo=="yo" else None
+                resultado=dict(estado="activada",responsabilidad_id=d["p_responsabilidad"],titular_id=titular,propuesta_id=propuesta)
+                tablas["responsabilidades"].append(dict(id=d["p_responsabilidad"],familia_id=d["p_familia"],persona_a_cargo_id=d["p_persona"],plantilla=d["p_plantilla"],titulo=d["p_titulo"],titular_id=titular,estado="activa",resultado=resultado))
+                if propuesta:tablas["propuestas"].append(dict(id=propuesta,familia_id=d["p_familia"],de_id=autor["id"],para_id=d["p_para"],responsabilidad_id=d["p_responsabilidad"],tipo="nueva_responsabilidad",estado="enviada"))
+                tablas["actividad"].append(dict(familia_id=d["p_familia"],objeto_id=d["p_responsabilidad"],tipo="responsabilidad_agregada",en_actividad=True))
+                self.responder_json(200,resultado);return
         if self.path == "/rest/v1/rpc/editar_resultado_captura":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:

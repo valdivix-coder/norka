@@ -23,3 +23,19 @@ export const esquemaCatalogoPlantillas=z.strictObject({version:z.literal("1.0"),
 export type Plantilla=z.infer<typeof esquemaPlantilla>;
 export type TipoPersonaPlantilla=z.infer<typeof tiposPersonaPlantilla>;
 export const catalogoPlantillas=esquemaCatalogoPlantillas.parse(fuente);
+
+// M1: la fuente validada se comparte, pero ninguna referencia puede cambiarla.
+function congelar<T>(valor:T):T{
+ if(valor!==null&&typeof valor==="object"){
+  for(const hijo of Object.values(valor))congelar(hijo);
+  Object.freeze(valor);
+ }
+ return valor;
+}
+congelar(catalogoPlantillas);
+
+export const esquemaActivarPlantilla=z.strictObject({
+ familiaId:z.uuid(),personaId:z.uuid(),plantillaId:z.string().min(1).max(100),
+ responsabilidadId:z.uuid(),modo:z.enum(["yo","otro","sin_titular"]).optional(),paraId:z.uuid().nullable().optional(),
+});
+export type EntradaActivarPlantilla=z.infer<typeof esquemaActivarPlantilla>;

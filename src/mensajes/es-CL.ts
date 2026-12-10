@@ -668,3 +668,24 @@ export const captura = {
   ayudaSinConexion: "Puedes capturar ahora. Se enviará cuando vuelva la conexión.",
   pendientes: (n:number) => n === 1 ? "1 captura por enviar" : n+" capturas por enviar",
 } as const;
+
+export const plantillas={
+ titulo:"Plantillas",contexto:"Responsabilidades para cada persona a cargo",agregar:"Agregar desde plantillas",
+ ayuda:"Elige lo que les sirve. Puedes seguir agregando después.",saltar:"Saltar",activar:"Activar",activando:"Guardando…",
+ elegir:"Elegir titular",yo:"Yo",sinTitular:"Sin titular",yaActiva:"Ya está activa",activada:"Activada",
+ propuesta:(nombre:string)=>`Sin titular. Se envió una propuesta a ${nombre}.`,titular:(nombre:string)=>`Titular: ${nombre}`,
+ activarPara:(titulo:string,nombre:string)=>`Activar ${titulo} para ${nombre}`,
+ elegirPara:(titulo:string,nombre:string)=>`Elegir titular de ${titulo} para ${nombre}`,
+ guardando:"Guardando la responsabilidad…",reintentar:"Reintentar",volver:"Volver a Familia",
+ vacio:"Agrega una persona a cargo para elegir sus plantillas.",sinOferta:"No hay plantillas para esta persona a cargo.",
+ sinConexion:"Sin conexión. Tu elección sigue aquí; podrás enviarla al volver.",
+ errorPersona:"Esta plantilla no está disponible para esa persona a cargo. Vuelve a Familia para revisar.",
+ errores:{
+  FUERA_DE_FAMILIA:"No puedes activar plantillas en esta familia.",PERSONA_INVALIDA:"Esta plantilla no está disponible para esa persona a cargo. Vuelve a Familia para revisar.",
+  TIPO_NO_ADMITIDO:"Esta plantilla no está disponible para esa persona a cargo. Vuelve a Familia para revisar.",
+  AMBITO_INVALIDO:"No encontré el ámbito de esta plantilla. Vuelve a Familia para revisar.",DATOS_INVALIDOS:"No pude leer esta elección. Vuelve a elegir la plantilla.",
+  PLANTILLA_INVALIDA:"Esta plantilla no está disponible. Vuelve a Familia para revisar.",ID_EN_USO:"No pude guardar esta elección. Vuelve a Familia para revisar.",
+  MODO_REQUERIDO:"Elige quién llevará esta responsabilidad.",PARA_INVALIDO:"Elige un integrante activo de esta familia.",
+  NO_GUARDADA:"No se pudo guardar. Tu elección sigue aquí.",RESPUESTA_INVALIDA:"No pude comprobar el guardado. Tu elección sigue aquí.",
+ },
+} as const;

@@ -8,7 +8,7 @@ import s from "@/components/interfaz/interfaz.module.css";
 import { NoEsIntegrante } from "@/core/domain/integrante";
 import { verFamilia } from "@/core/usecases/familias";
 import { almacenFamilias, cuentaActual } from "@/lib/familia/cuenta";
-import { familia as m, interfaz as mi } from "@/mensajes/es-CL";
+import { familia as m, interfaz as mi, plantillas as mp } from "@/mensajes/es-CL";
 import estilos from "../familia.module.css";
 
 export const metadata = { title: mi.familia };
@@ -39,6 +39,7 @@ export default async function Familia({
     <section className={s.pila}>
       <EncabezadoReal pantalla="familia" contexto={familia.nombre}/>
       <PersonasReales key={familiaId} familiaId={familiaId} iniciales={personas} ambitosIniciales={ambitos} />
+      <Link className={s.boton} href={`/familia/${familiaId}/plantillas`}>{mp.agregar}</Link>
       <h2 className={s.seccionTitulo}>{m.ver.integrantes}</h2>
       <ul className={estilos.lista}>
         {integrantes.map((i) => (

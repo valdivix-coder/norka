@@ -96,4 +96,32 @@ begin
   (select count(*) from public.actividad ac where ac.familia_id=a and ac.objeto_id=r.id and ac.objeto_tipo='responsabilidad' and ac.en_actividad)<>1) then raise exception 'QA_UNA_ACTIVIDAD_POR_ALTA';end if;
  raise notice 'QA 0010: titular único, tres modos, propuestas, reintentos, duplicados, aislamiento, datos inválidos, archivo y actividad aprobados';
 end $$;
+-- M3: provocar un fallo de actividad y comprobar que la llamada no deja efectos parciales.
+-- Todo objeto de esta comprobación desaparece con el rollback final; solo PostgreSQL aislado.
+reset role;
+create function pg_temp.qa_0010_fallar_actividad() returns trigger language plpgsql set search_path='' as $$
+begin raise exception 'QA_0010_FALLO_ACTIVIDAD'; end $$;
+create trigger qa_0010_fallo before insert on public.actividad for each row execute function pg_temp.qa_0010_fallar_actividad();
+set local role service_role;
+do $$
+declare ca uuid; cb uuid; f uuid; h uuid; destinatario uuid; n uuid:=gen_random_uuid();
+begin
+ insert into public.cuentas(correo,nombre) values(gen_random_uuid()::text||'@example.invalid','QA atomicidad') returning id into ca;
+ insert into public.cuentas(correo,nombre) values(gen_random_uuid()::text||'@example.invalid','QA propuesta atómica') returning id into cb;
+ f:=(public.crear_familia(ca,'QA atomicidad','otro','QA','corresponsable',null,null,null)->>'familia_id')::uuid;
+ select id into h from public.personas_a_cargo where familia_id=f and tipo='hogar';
+ insert into public.integrantes(familia_id,cuenta_id,rol_familiar,permiso,participacion,cuota_objetivo,color,icono)
+ values(f,cb,'otro','integrante','apoyo',null,'persona-2','inicial') returning id into destinatario;
+ begin
+  perform public.activar_plantilla(f,ca,n,h,'hogar.aseo','Hogar','QA atomicidad',null,15,null,'otro',destinatario);
+  raise exception 'QA_0010_NO_PROPAGO_ERROR';
+ exception when raise_exception then
+  if sqlerrm<>'QA_0010_FALLO_ACTIVIDAD' then raise;end if;
+ end;
+ if (select count(*) from public.responsabilidades where familia_id=f)<>0 or
+    (select count(*) from public.propuestas where familia_id=f)<>0 or
+    (select count(*) from public.actividad where familia_id=f)<>0 then raise exception 'QA_0010_EFECTO_PARCIAL';end if;
+ raise notice 'QA 0010 atomicidad: error propagado, 0 responsabilidades, 0 propuestas y 0 actividad';
+end $$;
+reset role;
 rollback;
