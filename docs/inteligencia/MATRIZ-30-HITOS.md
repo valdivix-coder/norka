@@ -2,7 +2,7 @@
 
 7-dic-2026. Fuente normativa: [PLAN-INTELIGENCIA-FAMILIAR-POR-VOZ.md](PLAN-INTELIGENCIA-FAMILIAR-POR-VOZ.md), §4. No sustituye sus criterios completos ni el prompt maestro. L1–L6 transversales son distintos de L-1–L-6 del laboratorio. Se conserva el estado acreditado histórico, no se recertifican aquí los runs antiguos. Parcial no suma. Para acreditar un hito registrar commit, run/artefacto, denominador, criterio completo y aprobación si aplica. No sumar pruebas, preparación ni resultados exploratorios como hitos.
 
-**5/30 = 19% ponderado (16,67% simple).** Hito 2.4 acreditado el 7-dic-2026 (antes 4/30 = 15%).
+**6/30 = 23% ponderado (20% simple), al 10-dic-2026.** Hito 2.5 acreditado con la aprobación expresa de fase 2. Pesos acreditados: 1.1 = 3; 2.1–2.5 = 5 × 4 = 20; total 23 de 100 puntos. Antes: 5/30 = 19% ponderado. Hito 2.4 acreditado el 7-dic-2026; se conserva su evidencia histórica.
 
 | ID | Peso (pp) | Criterio resumido | Estado | Evidencia / bloqueo | Bloqueo |
 |---|---:|---|---|---|---|
@@ -15,7 +15,7 @@
 | 2.2 | 4 | Borrador tipado sandbox, evidencia y campos pendientes | acreditado | run 46042608442: 367/367 preservadas, 202 lotes locales | — |
 | 2.3 | 4 | Edición inline, recuperar/descartar/deshacer y lote local | acreditado | commits c3657dc y d317e54; runs 46070603308 y 46070603304 | — |
 | 2.4 | 4 | E2E voz/texto sintético, offline, recarga y accesibilidad móvil | acreditado | CI: navegador 47861050907 (voz sintética, captura familiar, recargas offline, sincronización sin duplicados), panel 200% 47860299705. Prueba física 7-dic-2026 en iPhone 13, app instalada, protocolo de 8 controles (PRUEBA-FISICA-IPHONE-PASO-A-PASO.md): F1–F8 OK según informe de la propietaria, incluido VoiceOver (F7). Versiones probadas v1.2 a v1.6; tiempos exactos de F1/F2 no informados (aprobados por la propietaria). Vibración en iPhone no se sintió (no es requisito, guía §9.5). | |
-| 2.5 | 4 | Piloto privado y puerta de fase 2 | parcial | laboratorio protegido; aprobación formal pendiente | A+H |
+| 2.5 | 4 | Piloto privado y puerta de fase 2 | acreditado | 10-dic-2026: «apruebo la fase 2», commit aprobado 66435b1; [acta](../fases/ACTA-PUERTA-FASE-2.md), [dictamen](DICTAMEN-V6-2026-12-10.md); runs 48411639223 y 48458045341, combinado 50/50 válidas, 47/50 (94 %), 0 invenciones tras revisión humana. A1 consolidado con aceptaciones documentadas. E1 arnés 48547693041 success, Vercel READY | — |
 | 3.1 | 4 | Aprobar fase 3 y catálogo tipado 3.1–3.11 | parcial | PREPARACION-FASE-3.md; no aprobación | A |
 | 3.2 | 4 | Servicios tareas/responsabilidades/plazos/recurrencias/búsqueda | pendiente | sin cierre de fase 3 | F |
 | 3.3 | 4 | Hoy/Resolver/Familia y acceso contextual | pendiente | sin cierre de fase 3 | F |
@@ -39,4 +39,4 @@
 
 Bloqueo (auditoría 7-dic): A = requiere autorización de la propietaria (Gemini, examen, fusión, fase); H = prueba humana o física; F = fase posterior; D = solo desarrollo. Ningún hito pendiente es solo D: planificar ciclos por bloqueo. Detalle en AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md.
 
-Para actualizar: cambiar estado solo tras comprobar el criterio original íntegro, anexar evidencia fechada, recalcular suma de pesos. Ante regresión reabrir el hito afectado y documentar. No confundir con precisión ni porcentaje total de app. Siguientes hitos potenciales: 1.3 (+3 pp → 22 %) y 2.5 (+4 pp → 26 %), ambos con el examen oficial V7.5 y la autorización de la propietaria; requieren todas las condiciones, no solo CI. Reversión: revertir commit documental.
+Para actualizar: cambiar estado solo tras comprobar el criterio original íntegro, anexar evidencia fechada, recalcular suma de pesos. Ante regresión reabrir el hito afectado y documentar. No confundir con precisión ni porcentaje total de app. Totales vigentes: 6/30 acreditados, 23 % ponderado. El hito 2.5 ya está acreditado; los demás mantienen sus criterios y bloqueos, no se suman por esta aprobación. Reversión: revertir commit documental.

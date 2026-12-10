@@ -1,4 +1,17 @@
-# Acta de puerta de fase 2 — propuesta de aprobación del auditor (falta «apruebo la fase 2»)
+# Acta de puerta de fase 2 — aprobada
+
+**Aprobada por la propietaria el 2026-12-10.**
+
+Frase literal recibida en el chat:
+
+> apruebo la fase 2
+
+Commit aprobado: **66435b13547e3de8985455963dad3ebeb74fad16** (claude/cierre-fase2-final). La aprobación se registra solo después de E1: fase-2 avanzó sin fusión de 0eb3b9d78381f1a6f80fe55587008b7652a58f20 a 66435b13547e3de8985455963dad3ebeb74fad16 con la autorización literal «Autorizo integrar claude/cierre-fase2-final en fase-2». Arnés posterior [48547693041](https://github.com/valdivix-coder/norka/actions/runs/48547693041) success; arnés del auditor 48459821009 success; navegador heredado 48456229100 success, sin cambios de código de app desde esa revisión. Vercel dpl_6TTKn9vw1bcEmte7sPGku4uDWUJt READY, compilación 66435b13547e3de8985455963dad3ebeb74fad16, gru1. Ningún evals/solicitud*.json cambió en E1.
+
+Se acepta la propuesta del auditor que se conserva íntegra debajo: A1 consolidado, A2 cumplido (50/50 válidas, 47/50 aciertos y 0 invenciones tras revisión humana), tareas 2.1–2.9 verificadas y límites declarados. Hito 2.5 acreditado: 6/30 hitos; 23 % ponderado, no porcentaje total de implementación ni precisión. Este registro documental autoriza abrir fase-3 desde su mismo commit una vez el arnés esté verde. No autoriza Gemini, migraciones, integración de desarrollos nuevos en fase-3, main ni producción.
+
+---
+
 
 ## 10-dic-2026 · Propuesta de aprobación (auditor)
 

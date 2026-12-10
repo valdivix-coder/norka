@@ -1,5 +1,10 @@
 # Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
 
+**10-dic-2026 · FASE 2 APROBADA; apertura de fase 3.** La propietaria escribió «Autorizo integrar claude/cierre-fase2-final en fase-2» y «apruebo la fase 2». E1 terminado antes de registrar la aprobación: avance rápido 0eb3b9d → 66435b1, arnés de fase-2 48547693041 success y Vercel dpl_6TTKn9vw1bcEmte7sPGku4uDWUJt READY con 66435b1, gru1; ninguna solicitud de evaluación cambió. Acta aprobada y propuesta del auditor preservada. A1 consolidado; A2 cumplido según revisión humana (50/50 válidas, 47/50, cero invenciones); tareas 2.1–2.9 verificadas por el auditor. Hito 2.5 acreditado: 6/30, pesos 3 + 5×4 = 23/100; 23 % ponderado (20 % simple), no avance total de la app.
+
+Este único commit documental registra E2. Tras arnés local y CI verdes se integra en fase-2 y se crea fase-3 desde el mismo commit, sin cambios ni fusión. Fase 3 queda abierta; siguiente tarea 3.1 parte A (catálogo y activación puros, borrador de migración solo para revisión S-4). No se aplican migraciones ni se adelanta 3.2. No se llama a Gemini, no se modifica inteligencia activa, solicitudes, main ni producción. La aprobación cubre únicamente el registro y apertura; una integración posterior de desarrollo en fase-3 necesita su autorización específica. Vuelta atrás: adenda documental y revisión del cierre si aparece evidencia invalidante; no borrar o restaurar solicitudes de evaluación ni destruir datos.
+
+
 **10-dic-2026 · Auditor.** Hasta cerrar la fase 2 manda [PLAN-CIERRE-FASE-2.md](fases/PLAN-CIERRE-FASE-2.md).
 - **A2:** se completa con la **continuación de los casos 48, 49 y 50** (dictamen [DICTAMEN-V6-2026-12-10.md](inteligencia/DICTAMEN-V6-2026-12-10.md)), sin repetir el examen.
 - **Si V6 no aprueba:** se sigue la tabla del dictamen, §8, y ya no las dos opciones abiertas de A3.
