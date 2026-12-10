@@ -36,13 +36,22 @@ async def main():
             await page.mouse.up()
         await arrastrar(30,0)
         await expect(page.get_by_role('heading',name='QA llamar al jardín')).to_be_visible()
+        # Cambio de dirección después de fijar el eje horizontal: no debe abrir Proponer.
+        caja=await tarjeta.bounding_box();x=caja['x']+caja['width']/2;y=caja['y']+caja['height']/2
+        await page.mouse.move(x,y);await page.mouse.down()
+        await page.mouse.move(x+20,y);await page.wait_for_timeout(100)
+        for paso in range(1,11):
+            await page.mouse.move(x+20,y-140*paso/10);await page.wait_for_timeout(30)
+        await page.mouse.up()
+        await expect(page.get_by_role('heading',name='QA llamar al jardín')).to_be_visible()
+        await expect(page.get_by_role('button',name='QA Luz',exact=True)).to_have_count(0)
         await arrastrar(-135,0)
         await expect(page.get_by_role('button',name='En 3 días',exact=True)).to_be_visible()
         await page.get_by_role('button',name='Cancelar',exact=True).click()
         await arrastrar(0,-130)
         await expect(page.get_by_role('button',name='QA Luz',exact=True)).to_be_visible()
         await page.get_by_role('button',name='Cancelar',exact=True).click()
-        r['controles'].append('Gestos reales con puntero: debajo del umbral vuelve, izquierda Posponer, arriba Proponer; axe 0 en Resolver claro/oscuro')
+        r['controles'].append('Gestos reales con puntero: debajo del umbral vuelve, eje bloqueado aunque cambie la dirección, izquierda Posponer, arriba Proponer; axe 0 en Resolver claro/oscuro')
         await page.get_by_role('button',name='Hecho',exact=True).click()
         await expect(page.get_by_role('heading',name='QA ordenar la mesa')).to_be_visible()
         await page.get_by_role('button',name='Deshacer',exact=True).click()

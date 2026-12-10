@@ -24,3 +24,10 @@ export function enlaceSeguro(enlace: unknown): string | null { try {
 catch {
     return null;
 } }
+
+/** Una vez fijado el eje, el cambio de dirección del dedo no puede cambiar la acción ni acelerar el otro eje. */
+export function concluirGestoResolver(eje:'x'|'y'|null,dx:number,dy:number,ancho:number,duracionMs:number){
+ if(!eje||!Number.isFinite(duracionMs)||duracionMs<0)return null;
+ const x=eje==='x'?dx:0,y=eje==='y'?dy:0;
+ return gestoResolver(x,y,ancho,Math.abs(eje==='x'?x:y)/Math.max(.001,duracionMs/1000));
+}

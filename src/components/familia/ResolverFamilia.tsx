@@ -6,7 +6,7 @@ import { Icono } from '@/components/Icono';
 import Link from '@/components/interfaz/Enlace';
 import { cambiarTareaAccion } from '@/app/familia/tareas-acciones';
 import { proponerObjetoAccion } from '@/app/familia/propuestas-acciones';
-import { ordenarResolver, gestoResolver, enlaceSeguro } from '@/core/usecases/resolver';
+import { ordenarResolver, concluirGestoResolver, enlaceSeguro } from '@/core/usecases/resolver';
 import { sumarDias } from '@/core/usecases/recurrencia';
 import type { CambioTarea, TareaHoy } from '@/core/usecases/cambiar-tarea';
 import type { DatosResolver } from '@/lib/familia/resolver';
@@ -167,7 +167,7 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
             n.style.transform = `translate(${dx}px,${dy}px) rotate(${Math.max(-6, Math.min(6, dx / 10))}deg)`;
     }
     function fin(ev: PointerEvent<HTMLElement>) { const g = gesto.current; if (!g || g.id !== ev.pointerId)
-        return; const tipo = gestoResolver(g.dx, g.dy, ev.currentTarget.clientWidth, Math.hypot(g.dx, g.dy) / Math.max(.001, (ev.timeStamp - g.t) / 1000)); limpiar(); if (tipo)
+        return; const tipo = concluirGestoResolver(g.bloqueo,g.dx,g.dy,ev.currentTarget.clientWidth,ev.timeStamp-g.t); limpiar(); if (tipo)
         mostrar(tipo); }
     const responsabilidad = datos.responsabilidades.find(r => r.id === (actual && datos.tareas.find(t => t.id === actual.id)?.responsabilidad_id));
     const enlace = enlaceSeguro(responsabilidad?.enlace);

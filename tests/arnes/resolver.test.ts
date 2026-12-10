@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { ordenarResolver, gestoResolver, enlaceSeguro } from '../../src/core/usecases/resolver';
+import { ordenarResolver, gestoResolver, concluirGestoResolver, enlaceSeguro } from '../../src/core/usecases/resolver';
 import type { TareaHoy } from '../../src/core/usecases/cambiar-tarea';
 const tarea = (id: string, plazo_fecha: string | null, otros: Partial<TareaHoy> = {}): TareaHoy => ({ id, titulo: id, estado: 'pendiente', por_revisar: false, plazo_fecha, plazo_hora: null, ejecutor_id: 'yo', persona_a_cargo_id: null, ambito_id: null, revision: 0, ...otros });
 describe('3.6 cola personal', () => {
@@ -10,4 +10,12 @@ describe('3.6 cola personal', () => {
         expect(gestoResolver(0,-20,300,1000)).toBe("proponer"); expect(gestoResolver(20, 0, 300, 801)).toBe('hecha'); expect(gestoResolver(1, 0, 300, 900)).toBeNull(); expect(gestoResolver(130, 130, 300)).toBeNull(); expect(gestoResolver(NaN, 0, 300)).toBeNull(); });
     it('enlaces seguros: https sin credenciales, nunca javascript o http', () => { expect(enlaceSeguro('https://example.invalid/a')).toBe('https://example.invalid/a'); for (const s of ['javascript:alert(1)', 'http://example.invalid', 'https://user:pass@example.invalid', null])
         expect(enlaceSeguro(s)).toBeNull(); });
+});
+
+it("bloqueo de eje: cambiar la dirección no cambia la acción ni usa la velocidad del otro eje",()=>{
+ expect(concluirGestoResolver('x',20,-140,300,400)).toBeNull();
+ expect(concluirGestoResolver('y',140,-20,300,400)).toBeNull();
+ expect(concluirGestoResolver('x',120,-200,300,400)).toBe('hecha');
+ expect(concluirGestoResolver('y',200,-120,300,400)).toBe('proponer');
+ expect(concluirGestoResolver(null,200,0,300,1)).toBeNull();
 });
