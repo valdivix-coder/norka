@@ -55,3 +55,24 @@
 ## 5. Vuelta atrás
 
 Revertir los commits de la rama. No hay datos ni migraciones que deshacer: Hoy vuelve al anillo vacío.
+
+## 6. Fallo intermitente conocido en `marca-remo.py:83` (no es de 3.4)
+
+**Qué pasó.** La CI de `8fb8628` falló en `marca-remo.py:83`: la ilustración «calma» de Hoy apareció dos veces y la comprobación estricta se rompió.
+
+**Diagnóstico** (servidor local, compilación de producción, 96 muestras cada 50 ms tras entrar):
+- `/` y `/entrar` responden con un 307 real hacia Hoy.
+- La copia extra está siempre dentro del contenedor oculto de React (`<div hidden id="S:0">`) mientras Hoy se revela en streaming.
+- **Nunca hubo dos ilustraciones visibles.**
+
+**Mediciones:**
+
+| Versión | Muestras con copia oculta (de 96) |
+|---|---|
+| Antes de 3.4 (`4eaafce`, CI verde) | 0 y 3 |
+| 3.4 sin optimizar | 15 |
+| 3.4 con lecturas en paralelo y sesión validada una sola vez por solicitud (`cache()` de React en `cuentaActual` y `familiaDeCuenta`) | 2 y 4 |
+
+**Conclusión.** Con la optimización, 3.4 queda al nivel de antes. La carrera ya existía y depende del tiempo de carga.
+
+**Qué no se hizo.** La prueba no se modificó (regla: se arregla el código, no la prueba). Cambiar su selector a «solo visibles» queda como decisión de la propietaria.

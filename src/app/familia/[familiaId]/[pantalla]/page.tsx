@@ -39,7 +39,7 @@ export default async function Page({params,searchParams}: {
       const tolerar=<T,>(e:unknown,valor:T):T=>{if(e instanceof SesionInvalida)throw e;return valor;};
       [capturas,recordatorios,avance]=await Promise.all([capturasDeFamilia(familiaId),
         recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
-        activas.then(p=>avanceDeFamilia(familiaId,p)).catch(e=>tolerar(e,undefined))]);
+        avanceDeFamilia(familiaId,activas).catch(e=>tolerar(e,undefined))]);
     }
     if(pantalla==="buscar") personas=(await almacen.listar("personas_a_cargo")).filter(p=>!p.archivada_en)
       .map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}));
