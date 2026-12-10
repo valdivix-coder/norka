@@ -30,9 +30,9 @@ export default async function Page({params,searchParams}: {
   try {
     const almacen=await almacenFamiliaActual(familiaId);
     if(pantalla==="hoy") {
-      capturas=await capturasDeFamilia(familiaId);
-      // 3.3: si la lista de recordatorios falla, Hoy sigue funcionando sin ella.
-      recordatorios=await recordatoriosDeFamilia(familiaId).catch(e=>{if(e instanceof SesionInvalida)throw e;return [];});
+      // En paralelo, para no alargar la carga de Hoy. 3.3: si la lista de recordatorios falla, Hoy sigue sin ella.
+      [capturas,recordatorios]=await Promise.all([capturasDeFamilia(familiaId),
+        recordatoriosDeFamilia(familiaId).catch(e=>{if(e instanceof SesionInvalida)throw e;return [];})]);
     }
     if(pantalla==="buscar") personas=(await almacen.listar("personas_a_cargo")).filter(p=>!p.archivada_en)
       .map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}));
