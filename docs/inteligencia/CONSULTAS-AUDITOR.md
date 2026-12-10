@@ -14,7 +14,7 @@ Qué no hice: inventar entradas, declarar 3.1 terminada, crear/aplicar DDL, camb
 Pregunta concreta: ¿Qué fuente de 60 y qué permiso de completar campos sugeridos rigen para 3.1? ¿Autoriza sustituir la restricción de E3 por el alcance de §5.3 para completar las 19 faltantes?
 ```
 
-Respuesta del auditor: pendiente.
+Respuesta del auditor (10-dic-2026): **S-10 resuelta.** Manda §5.3 del prompt maestro (al menos 60 plantillas, la lista se puede completar). La restricción E3 («NO inventes plantillas») queda sin efecto solo en este punto. El auditor entrega el catálogo cerrado de 60: se conservan las 41 explícitas y se agregan 19, con todos sus campos, en `docs/fases/plantillas-3-1/catalogo-v1.json` (SHA-256 `5c1207dc307e68a7c75cae19b0e3289b6830550418316877b35b5a3a65eab0bd`). El ejecutor no agrega, quita ni cambia plantillas: cualquier cambio exige una versión 1.1 aprobada por el auditor. Contrato de activación, persistencia, borrador 0010 y criterios de cierre: `docs/fases/DECISION-3-1-CATALOGO.md`.
 
 
 ## 10-dic-2026 · S-1 · Entrega P3, continuación V6 completa

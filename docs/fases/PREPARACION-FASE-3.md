@@ -1,5 +1,7 @@
 # Preparación de fase 3 — Centro de control
 
+**10-dic-2026 · S-10 resuelta.** Para 3.1 rige [DECISION-3-1-CATALOGO.md](DECISION-3-1-CATALOGO.md); el punto 1 de abajo («extraer las plantillas») queda reemplazado por el catálogo cerrado del auditor.
+
 **10-dic-2026 · Estado vigente:** fase 2 aprobada en 3d2cdfd; fase 3 abierta. 3.1 detenida por S-10: 41 plantillas explícitas frente a las 60 exigidas y restricción del auditor de no completar sin fuente. Ver [FASE-3.md](FASE-3.md) para inventario, estado de migraciones, resolución solicitada y gráficos. Los apartados anteriores de preparación se conservan debajo como antecedentes.
 
 Documento de planificación, no ejecución de la fase. Fuente de verdad: PROMPT-MAESTRO.md §13.3, §6.1, §6.3–6.8, §6.11, §6.16–6.17, §8.1 y guía gráfica. Puerta previa: §13.2 cumplido y aprobación escrita. Sin cambios en main, sin nuevas dependencias, sin aplicar migraciones.

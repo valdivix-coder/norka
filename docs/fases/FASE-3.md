@@ -1,5 +1,7 @@
 # Fase 3 · tarea 3.1 · estado y consulta S-10 · 10-dic-2026
 
+**10-dic-2026 · Respuesta del auditor a S-10: resuelta.** Rige [DECISION-3-1-CATALOGO.md](DECISION-3-1-CATALOGO.md) con el catálogo [plantillas-3-1/catalogo-v1.json](plantillas-3-1/catalogo-v1.json) (60 plantillas; SHA-256 `5c1207dc307e68a7c75cae19b0e3289b6830550418316877b35b5a3a65eab0bd`). Lo que sigue en este documento queda como antecedente de la consulta. 3.1 sigue sin terminar.
+
 **Estado: iniciada la verificación de fuentes; implementación detenida por S-10, no terminada.** Base fase-3 3d2cdfd. Fase 2 sigue aprobada. No cambia ningún porcentaje acreditado.
 
 ## Bloqueo comprobado
