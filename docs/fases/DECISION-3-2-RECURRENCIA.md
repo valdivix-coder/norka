@@ -2,7 +2,7 @@
 
 **Fecha:** 10-dic-2026 · **Base:** `fase-3` @ `7fb60ca` (3.1 acreditada, 27 %) · **Rama:** `claude/fase3-3-2`
 **Fuentes:** prompt maestro §6.7, §9.2.15 y §13.3 (3.2); catálogo 3.1 (SHA-256 `5c1207dc…eab0bd`); dictamen S-6 (O1).
-**Estado (10-dic-2026, 16:10 UTC):** etapas A, B y C **terminadas**. 0011 aplicada (`20261210160144`) y 0012 aplicada (`20261210160519`). Falta solo el criterio 6: integrar en `fase-3` con CI verde.
+**Estado (10-dic-2026, 16:10 UTC):** etapas A, B y C **terminadas**. 0011 aplicada (`20261210160144`) y 0012 aplicada (`20261210160519`). Integrada en `fase-3` con CI verde: **3.2 cerrada**.
 
 ## 1. S-10 resuelta: reglas de negocio
 
@@ -40,7 +40,7 @@
 3. Dos ejecuciones el mismo día no duplican, también en paralelo — **cumplido en A** (prueba transaccional y 4 sesiones simultáneas: 280 tareas, 280 claves distintas).
 4. 0011 aplicada en el proyecto real con verificaciones `antes`/`despues` — **cumplido**: antes `false/false/false/0`; `apply_migration` → success; `0011_despues` aprobado; md5 de los cuerpos en producción idénticos al archivo (`13848992…922b`, `8eb40597…e4a3`); seguridad sin hallazgos nuevos (16 INFO + 1 WARN previos).
 5. Proceso diario programado y una ejecución real observada — **cumplido**: 0012 antes `false/true`; después pg_cron 1.6.4, dos trabajos activos, comando exacto, `anon`/`authenticated` sin acceso a `cron`. Ejecución real del programador con un trabajo temporal idéntico (16:08:00 UTC, `succeeded`, 4 ms), luego eliminado; 0 tareas porque no hay responsabilidades recurrentes activas. La no duplicación está probada en SQL aislado (reejecución y 4 sesiones en paralelo).
-6. CI verde en el commit integrado en `fase-3` — **pendiente**: requiere la frase «Autorizo integrar claude/fase3-3-2 en fase-3».
+6. CI verde en el commit integrado en `fase-3` — **cumplido**: frase recibida; avance rápido a `0d486ff`; arnés 48595014323, SQL 48595014318 y navegador 48595014380 success; Vercel dpl_8afhN2MY7hCkUZyqFtUZ2M2qVs8T READY.
 
 El hito acreditable es el grupo **3.2 + 3.3 + 3.4 + 3.9 → 31 %**; 3.2 sola no mueve el porcentaje (sigue **27 %**).
 
