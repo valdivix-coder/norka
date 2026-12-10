@@ -6,6 +6,7 @@ vi.mock("../../src/lib/entrada/servidor",()=>({configuracion:()=>({url:"https://
 vi.mock("next/navigation",()=>({redirect:dobles.redirect}));
 import {activarPlantillaAccion} from "../../src/app/familia/plantillas-acciones";
 import {catalogoPlantillas,esquemaActivarPlantilla} from "../../src/core/contracts/plantilla";
+import {ofrecerPlantillas} from "../../src/core/usecases/plantillas";
 import {crearAlmacenPlantillas} from "../../src/data/plantillas-supabase";
 import {FueraDeFamilia,RegistroAusente} from "../../src/core/domain/familia";
 import {plantillas as mensajes} from "../../src/mensajes/es-CL";
@@ -93,7 +94,9 @@ describe("Acción autenticada de plantillas 3.1",()=>{
   expect(esquemaActivarPlantilla.safeParse({...entrada,responsabilidadId:"invalido"}).success).toBe(false);
   const original=JSON.stringify(catalogoPlantillas);const p=catalogoPlantillas.plantillas[0];
   expect(Object.isFrozen(catalogoPlantillas)).toBe(true);expect(Object.isFrozen(catalogoPlantillas.plantillas)).toBe(true);expect(Object.isFrozen(p)).toBe(true);expect(Object.isFrozen(p.tipos_persona)).toBe(true);
-  expect(()=>{p.titulo="Alterado";}).toThrow();expect(()=>p.tipos_persona.push("hogar")).toThrow();
+  expect(()=>{p.titulo="Alterado";}).toThrow();
+  const ofrecida=ofrecerPlantillas({tipo:"hogar",va_al_colegio:false,archivada:false})[0];
+  expect(()=>{ofrecida.titulo="Alterada desde la oferta";}).toThrow();expect(()=>p.tipos_persona.push("hogar")).toThrow();
   const r=catalogoPlantillas.plantillas.find(x=>x.recurrencia_sugerida)!.recurrencia_sugerida!;expect(Object.isFrozen(r)).toBe(true);expect(()=>r.dias.push("lunes")).toThrow();expect(JSON.stringify(catalogoPlantillas)).toBe(original);
  });
  it("adaptador rechaza HTTP y ejecución en el navegador",()=>{

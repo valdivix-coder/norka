@@ -98,6 +98,8 @@ begin
 end $$;
 -- M3: provocar un fallo de actividad y comprobar que la llamada no deja efectos parciales.
 -- Todo objeto de esta comprobación desaparece con el rollback final; solo PostgreSQL aislado.
+-- El propietario crea el disparador de QA; la activación que falla se ejecuta como service_role.
+-- No se concede DDL al rol de servicio. El rollback quita el disparador y la función temporal.
 reset role;
 create function pg_temp.qa_0010_fallar_actividad() returns trigger language plpgsql set search_path='' as $$
 begin raise exception 'QA_0010_FALLO_ACTIVIDAD'; end $$;

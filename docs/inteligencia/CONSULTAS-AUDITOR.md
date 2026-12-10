@@ -1,5 +1,87 @@
 # Consultas al auditor
 
+## 10-dic-2026 · S-6 · cierre técnico de 3.1, etapas B y C
+
+```text
+CONSULTA AL AUDITOR · 2026-12-10 · señal S-6 · cierre de 3.1
+Rama: ejecutor/fase3-3-1a-2026-12-10. Base S-4 integrada por avance rápido: 2d0c03f316b2539e695f27c962f20612587e8c0a. Registro B: 366345e6cb4101469a071b714063ea14e7aad4c3. Implementación C comprobada: 9a84560cfa113c1063dcc915663529314a3b54fb. La punta posterior incorpora esta entrega documental y refuerzos de verificación M1/comentarios M3; su SHA y CI final se entregan también en el chat, sin reescribir historia.
+Contexto: S-4 aprobada, 0010 aplicada una sola vez con la autorización ya registrada. B y C implementadas y comprobadas. No se acredita 27 % ni se integra en fase-3; avance 23 %.
+Qué encontré: 520/520 pruebas, SQL aislado con M3, recorrido completo y Vercel en verde en 9a84560; evidencia y criterio por criterio debajo. No hay bloqueos técnicos nuevos identificados por el ejecutor.
+Qué propongo y por qué: emitir dictamen final del cierre técnico de 3.1 y, si procede, habilitar solicitar la frase exacta de integración. Después del avance rápido y CI verde integrada se registra el hito; antes no.
+Alternativas: si detectas un incumplimiento, indicar archivo, comportamiento, corrección y prueba de aceptación; distinguirlo de mejoras que no bloquean 3.1.
+Qué NO hice: integrar en fase-3, acreditar 27 %, tocar main/producción de Vercel, usar datos reales, Gemini, modificar catálogo/0010 aprobados o iniciar 3.2. No ejecuté 0010_prueba en el proyecto real.
+Pregunta concreta: ¿Confirmas el cierre técnico de las etapas B y C y autorizas el procedimiento de integración descrito, o qué bloqueo concreto queda? La autorización de integración de la propietaria todavía NO se recibió; no sustituirla por este dictamen.
+```
+
+### Evidencia de B: proyecto yplhlooidqzqhrjbwrdp, solo agregados y metadatos
+
+- Huella del SQL leído y enviado íntegro a apply_migration: `e4b482095d41a1ea29f0a51c6d64d2c219fd703110c58d66bcca392e015a2e80` (sin cambios posteriores).
+- Historial previo conforme: 0001–0007 y 0009 `20261203200738`; sin 0008/0010.
+- B3: archivo antes exacto ejecutado; el conector solo devolvió su último SELECT, así que se recuperó el primero por separado, en lectura agregada. Resultados:
+
+```json
+{"grupos_duplicados":0}
+{"indice_ausente":true,"funcion_ausente":true}
+```
+
+- B4: apply_migration, name `activar_plantillas`, una llamada, resultado `{"success":true}`.
+- B5a: archivo `0010_despues.sql` íntegro, sin error (`[]`).
+- B5b: consulta literal de permisos del encargo:
+
+```json
+{"indice":true,"definer":false,"anon":false,"authenticated":false,"service_role":true}
+```
+
+- B5c: list_migrations devolvió `20261210140731`, name `activar_plantillas`; registrada en `supabase/migrations/HISTORIAL.md`.
+- B5d: advisors security antes/después: los mismos 16 INFO `rls_enabled_no_policy` y 1 WARN `auth_leaked_password_protection`; cero avisos nuevos sobre la función o índice. No corregidos. Referencias: [RLS](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy) y [protección de contraseñas](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection).
+- Commit B: [366345e](https://github.com/valdivix-coder/norka/commit/366345e6cb4101469a071b714063ea14e7aad4c3); [arnés 48564460440](https://github.com/valdivix-coder/norka/actions/runs/48564460440) y [SQL 48564460850](https://github.com/valdivix-coder/norka/actions/runs/48564460850) success antes de continuar C.
+
+### Evidencia de C
+
+Implementación [9a84560](https://github.com/valdivix-coder/norka/commit/9a84560cfa113c1063dcc915663529314a3b54fb):
+
+- [Arnés 48568763023](https://github.com/valdivix-coder/norka/actions/runs/48568763023): success, 520/520 en 61 archivos. 31 nuevas pruebas de acción/seguridad; 15 de catálogo/lógica.
+- [SQL 48568762747](https://github.com/valdivix-coder/norka/actions/runs/48568762747): success; M3 ejecutada, código de migración idéntico al aprobado.
+- [Navegador completo 48568762781](https://github.com/valdivix-coder/norka/actions/runs/48568762781): success, intento 1. Incluye el nuevo plantillas.py y todas las regresiones, también captura offline. 4 comprobaciones axe de plantillas sin infracciones y sin errores JS; teclado/foco, Saltar, aislamiento y no desbordamiento.
+- Vercel `dpl_DnqSHHoSmyV3wfmCQcNGYtdxq6pE`: READY, SHA y rama coinciden; target=null, sin promoción a producción.
+- [Artefacto recorrido-norka-1-9, id 16416547910](https://github.com/valdivix-coder/norka/actions/runs/48568762781/artifacts/16416547910), descargado y leído; ZIP SHA-256 `707950844f67ff9b20e9d119cddbca8a1384a2b6de3d66a25f52d3ffbf459167`.
+- Capturas dentro de NORKA_QA_OUT y del artefacto: `plantillas-unico-360-oscuro.png`, `plantillas-unico-360-claro.png`, `plantillas-varios-360-oscuro.png`, `plantillas-varios-360-claro.png`; `plantillas-resultados.json` contiene controles y las cuatro listas vacías de violaciones. Capturas revisadas visualmente.
+
+Salidas remotas:
+
+```text
+Test Files  61 passed (61)
+     Tests  520 passed (520)
+QA 0010 después: índice, función invoker, RLS y permisos aprobados
+QA 0010 atomicidad: error propagado, 0 responsabilidades, 0 propuestas y 0 actividad
+Un integrante: un toque activa sin preguntar titular
+Dos integrantes: otro crea propuesta enviada y deja Sin titular
+Duplicado: Ya está activa, una responsabilidad y una actividad
+Captura: cinco destinos + desconexión + persistencia sin duplicados aprobadas
+Arnés completo aprobado.
+```
+
+### Criterios §6 de la decisión, uno por uno
+
+| Criterio | Estado y evidencia |
+| --- | --- |
+| 1. Catálogo de 60 y 41 obligatorias, reparto, ids, minutos, cinco seguimientos, vocabulario y bytes | Cumplido: 6 pruebas del catálogo; ambas copias SHA-256 `5c1207dc307e68a7c75cae19b0e3289b6830550418316877b35b5a3a65eab0bd`. Sin editar JSON |
+| 2. Oferta y reglas puras; un integrante, modos, duplicado y reactivación | Cumplido: 9 pruebas puras, 31 de acción/adaptador y prueba SQL de duplicado/reactivación. M1 congela también las referencias de la oferta; M2 da el mismo mensaje a PERSONA_INVALIDA y TIPO_NO_ADMITIDO |
+| 3. 0010 tras S-4, SQL verde y después en el proyecto | Cumplido: huella aprobada intacta, versión real `20261210140731`, B3/B5 arriba y SQL CI con M3. Nunca QA transaccional en el proyecto real |
+| 4. Aislamiento SQL y servidor, cuenta ajena no activa ni ve | Cumplido: SQL ficticio de cuenta/persona/ámbito ajenos; acción rechaza antes del RPC y lectura de persona cuando corresponde; página de familia ajena denegada en navegador |
+| 5. Navegador de 1/2 integrantes, otro/propuesta/Sin titular, duplicado y 360 claro/oscuro | Cumplido: plantillas.py en CI completa, cuatro capturas y JSON del artefacto 16416547910; 0 axe / 0 errores JS, teclado/foco y Saltar |
+| 6. Arnés y toda CI en commit integrado en fase-3 | Desarrollo en verde; parte de integración **pendiente por procedimiento**: no hay frase de integración ni avance rápido. Debe verificarse también el commit integrado antes de acreditar el hito |
+| 7. Documentación, límites y vuelta atrás | Entregada en FASE-3, AHORA, IMPLEMENTATION_STATUS, HISTORIAL y esta consulta, preservando antecedentes |
+
+Límites: interfaz probada con REST ficticio y base en CI aislada; no sustituye iPhone físico, OAuth real ni pruebas con datos familiares (que están prohibidas en este encargo). El recorrido general local tuvo dos límites distintos de entorno (aviso online con Chromium 151 global y cierre de página del Chromium 134 local); sus pruebas no se modificaron. La CI fijada en Ubuntu aprobó la regresión íntegra en su primer intento. Plantillas incompletas se conservan sin fechas inventadas; generar tareas espera 3.2, responder propuestas espera 4.1 y edición de responsabilidades espera 3.7.
+
+Vuelta atrás: revertir código C deja los registros intactos. Quitar función/índice requiere orden del auditor; no borra responsabilidades/propuestas/actividad y quita la prevención de duplicados. No ejecutar DDL manual ni una reversión automática.
+
+**Parada S-6.** Se espera dictamen. Después, solo con «Autorizo integrar ejecutor/fase3-3-1a-2026-12-10 en fase-3»: avance rápido, CI integrada verde y entonces registro del hito 3.1 (+4 → 27 %). **Ahora 23 %, sin cambios.**
+
+Dictamen S-6: pendiente.
+
+
 ## 10-dic-2026 · S-4 · borrador 0010 de activación de plantillas
 
 ```text
