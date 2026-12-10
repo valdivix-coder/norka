@@ -1,5 +1,10 @@
 # Ahora
 
+**10-dic-2026 · Autorizaciones de cierre recibidas; P1 verificado.** La propietaria escribió en el chat las tres frases requeridas: «Autorizo integrar claude/cierre-fase2 en fase-2», «Autorizo completar el examen oficial V6 en los casos pendientes» y «Acepto la medición de voz V3 (mediana 6,3 s) aunque la duración de las frases no quedó registrada». La aceptación de voz es independiente y queda agregada al acta, sin modificar la propuesta del auditor ni exigir otra tanda.
+
+Antes de cualquier cambio, fase-2 y claude/cierre-fase2 ya coincidían exactamente en 86a7d31, descendiente de 9fa6ccf; no se realizó fusión ni se repitió la integración ya lograda. CI del objetivo: arnés 48456229049 success y navegador 48456229100 success, además del arnés del auditor 48454555887 success; Vercel success. El objetivo P1 queda comprobado. P2 autorizado: crear una sola solicitud de continuación para ids 48,49,50, original 48411639223, continuacionPrevia=null, en commit propio tras arnés. No se toca la solicitud oficial anterior ni se reconsultan respuestas válidas. No se acredita A2, no se modifica 19 % ni se cierra fase 2. Vuelta atrás: adenda documental; nunca borrar/restaurar disparadores para repetir una evaluación.
+
+
 **10-dic-2026 · Dictamen del auditor sobre V6 y plan de cierre de fase 2.** Fase 2 **no cerrada todavía**. A2 V6 quedó incompleto por una falla del servicio (47/50; casos 48, 49 y 50 sin respuesta). La señal `camposInventados=1` es un error de clasificación del caso 11, no una invención: 0 invenciones reales en 47; los fallos de precisión son los casos 1, 11 y 14, con 44 aciertos contados. Camino: completar **solo** los 3 casos pendientes con V6 congelada (flujo `continuacion-v6-oficial.yml`, inerte sin solicitud; a lo sumo 6 solicitudes, $0).
 - **Frases que necesita la propietaria:** «Autorizo integrar claude/cierre-fase2 en fase-2» y «Autorizo completar el examen oficial V6 en los casos pendientes».
 - **A1:** texto aceptado (5,2 s). Voz numéricamente cumplida (6,3 s); falta la aceptación de la condición «frase de 5 s»: «Acepto la medición de voz V3 (mediana 6,3 s) aunque la duración de las frases no quedó registrada».

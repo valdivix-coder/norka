@@ -84,3 +84,15 @@ A2 y dictamen del auditor pendientes. No solicitar aprobación de fase 2. Los nu
 - La modalidad de voz válida es V3 (mantener presionado Capturar en la familia).
 - Se repite con `MEDICION-2-9.md` v2 después de los pasos M, O1, O2 y O3 del plan (A1-bis).
 - La meta de texto depende de la decisión de la propietaria sobre «abrir la app»; recomendado: con la app en segundo plano.
+
+## 10-dic-2026 · Registro de aceptación y autorizaciones de la propietaria
+
+Frases literales recibidas en el chat, independientemente de la aprobación final de fase:
+
+> Autorizo integrar claude/cierre-fase2 en fase-2
+
+> Autorizo completar el examen oficial V6 en los casos pendientes
+
+> Acepto la medición de voz V3 (mediana 6,3 s) aunque la duración de las frases no quedó registrada
+
+Queda registrada la aceptación expresa de la condición no registrada de duración del habla. Se conservan los tiempos 8,0/6,3/5,1 s, mediana 6,3 s, y el límite documentado. No se pide repetir la tanda. Esta adenda no cambia la propuesta del auditor ni declara A2 o fase 2 aprobados.
