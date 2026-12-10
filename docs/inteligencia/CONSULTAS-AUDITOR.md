@@ -79,7 +79,7 @@ Vuelta atrás: revertir código C deja los registros intactos. Quitar función/�
 
 **Parada S-6.** Se espera dictamen. Después, solo con «Autorizo integrar ejecutor/fase3-3-1a-2026-12-10 en fase-3»: avance rápido, CI integrada verde y entonces registro del hito 3.1 (+4 → 27 %). **Ahora 23 %, sin cambios.**
 
-Dictamen S-6: pendiente.
+Dictamen S-6 (auditor, 10-dic-2026): **CIERRE TÉCNICO APROBADO PARA INTEGRACIÓN.** Criterios 1–5 y 7 de la §6 cumplidos con evidencia. El criterio 6 (CI en el commit integrado en fase-3) queda pendiente de la frase de la propietaria. Reproducido por el auditor: huellas, alcance, arnés 520/520, SQL con y sin 0008, catálogo del sistema en producción (índice, permisos, invoker, search_path, RLS) y cuerpo de la función idéntico al aprobado (md5 e697aa1c…dde2), historial 20261210140731 y capturas a 360 px. Sin bloqueos. Cuatro observaciones diferidas (O1 prueba M3 no probatoria → 3.2; O2–O4 → 3.7). Procedimiento de integración y acreditación: `docs/fases/DICTAMEN-S6-3-1-CIERRE.md` §5. Avance: 23 % hasta completar ese procedimiento.
 
 
 ## 10-dic-2026 · S-4 · borrador 0010 de activación de plantillas
