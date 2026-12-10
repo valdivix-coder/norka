@@ -1044,3 +1044,7 @@
 .iconoError :global(.icono) { width: 28px; height: 28px; }
 .tituloError { margin: 0; font-size: var(--t-20, 1.25rem); }
 .accionesError { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; }
+
+/* 3.3 · recordatorios en Hoy: misma tarjeta de lista, líneas compactas. */
+.listaRecordatorios { margin:0; list-style:none; }
+.recordatorioDato { margin:0; display:flex; align-items:center; gap:var(--e-2); color:var(--tinta-suave); overflow-wrap:anywhere; }

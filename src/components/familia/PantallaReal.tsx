@@ -4,11 +4,13 @@ import { usePathname } from "next/navigation";
 import Link from "@/components/interfaz/Enlace";
 import { AvatarPersona, Boton, Vacio } from "@/components/interfaz/Elementos";
 import { ConsentimientoCaptura } from "./ConsentimientoCaptura";
+import { Icono } from "@/components/Icono";
 import { useCapturaReal, useGestionCaptura } from "./MarcoReal";
 import type { PersonaACargo } from "@/core/domain/familia";
 import { colorPersona } from "@/core/usecases/personas-reales";
 import type { TareaCapturadaVisible } from "@/core/domain/captura";
-import { interfaz as m, entrada, captura as textos } from "@/mensajes/es-CL";
+import { interfaz as m, entrada, captura as textos, recordatorios as mr } from "@/mensajes/es-CL";
+import type { RecordatorioEnPantalla } from "@/lib/familia/recordatorios-presentacion";
 import { pantallaLista } from "@/lib/transicion";
 import s from "@/components/interfaz/interfaz.module.css";
 
@@ -60,8 +62,8 @@ function BuscarReal({base, personas}: {base:string;personas:PersonaBusca[]}) {
     </div>
   </div>;
 }
-export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], calma }: {
-  pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[]; calma?:ReactNode;
+export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], calma }: {
+  pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[]; recordatorios?:RecordatorioEnPantalla[]; calma?:ReactNode;
 }) {
   const base="/familia/"+familiaId;
   const capturar=useCapturaReal();
@@ -80,6 +82,16 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], 
           <div key={nombre}><dt><span aria-hidden="true" className={`${s.punto} ${i===1?s.puntoProximas:i===2?s.puntoVencidas:""}`}/>{nombre}</dt><dd>0</dd></div>)}</dl>
       </section>
       <h2 className={s.seccionTitulo}>{m.teToca}</h2>
+      {recordatorios.length>0&&<section className={s.pila} aria-labelledby="recordatorios-titulo">
+        <h2 id="recordatorios-titulo" className={s.seccionTitulo}>{mr.titulo}</h2>
+        <p className={s.suave}>{mr.ayuda}</p>
+        <ul className={`${s.lista} ${s.listaRecordatorios}`} data-recordatorios="">{recordatorios.map(r=><li key={r.id} className={s.capturaGuardada}>
+          <p className={s.capturaTitulo}>{r.titulo}</p>
+          {r.pago&&<p className={s.recordatorioDato}><Icono tipo="pagos"/>{mr.pago}</p>}
+          <p className={s.recordatorioDato}><Icono tipo="reloj"/>{mr.aviso(r.aviso)}</p>
+          <p className={s.recordatorioDato}>{mr.plazo(r.plazo)}</p>
+        </li>)}</ul>
+      </section>}
       {capturas.length>0?<section className={s.pila} aria-label={textos.porRevisar}>
         <h2 className={s.seccionTitulo}>{textos.porRevisar}</h2>
         <div className={s.lista}>{capturas.map(t=><div key={t.id} className={s.capturaGuardada}>
@@ -90,7 +102,7 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], 
             <Boton texto disabled={gestion.bloqueada} aria-label={textos.eliminarResultado(t.titulo)} onClick={()=>gestion.abrir(t,true)}>{textos.eliminar}</Boton>
           </div>}
         </div>)}</div>
-      </section>:<Vacio tipo="hoy" titulo={m.ayudaHoy} ilustracion={calma}>
+      </section>:recordatorios.length>0?null:<Vacio tipo="hoy" titulo={m.ayudaHoy} ilustracion={calma}>
         <Boton principal onClick={()=>capturar?.()}>{m.capturarAlgo}</Boton>
       </Vacio>}
     </div> : <Vacio tipo={pantalla}

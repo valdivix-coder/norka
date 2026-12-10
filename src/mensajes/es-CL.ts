@@ -689,3 +689,13 @@ export const plantillas={
   NO_GUARDADA:"No se pudo guardar. Tu elección sigue aquí.",RESPUESTA_INVALIDA:"No pude comprobar el guardado. Tu elección sigue aquí.",
  },
 } as const;
+
+// 3.3 · Recordatorios por defecto (§6.7). Se guardan y se listan; el envío al teléfono es la tarea 4.3.
+export const recordatorios={
+ titulo:"Tus recordatorios",
+ ayuda:"Remo te avisará antes del plazo. Por ahora los ves aquí; los avisos al teléfono llegan pronto.",
+ aviso:(cuando:string)=>`Aviso: ${cuando}`,
+ plazo:(cuando:string)=>`Plazo: ${cuando}`,
+ plazoConHora:(fecha:string,hora:string)=>`${fecha}, ${hora}`,
+ pago:"Pago",
+} as const;

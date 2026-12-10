@@ -6,6 +6,7 @@ import { SesionInvalida } from "@/core/domain/cuenta";
 import { esUuid } from "@/core/usecases/personas-reales";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { capturasDeFamilia } from "@/lib/familia/capturas";
+import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
 import { NoEsIntegrante } from "@/core/domain/integrante";
 import type { TareaCapturadaVisible } from "@/core/domain/captura";
 import { interfaz as m } from "@/mensajes/es-CL";
@@ -25,9 +26,14 @@ export default async function Page({params,searchParams}: {
   let personas: Parameters<typeof PantallaRealVacia>[0]["personas"] = [];
   let ficha: PersonaACargo | null = null;
   let capturas:TareaCapturadaVisible[]=[];
+  let recordatorios:RecordatorioEnPantalla[]=[];
   try {
     const almacen=await almacenFamiliaActual(familiaId);
-    if(pantalla==="hoy") capturas=await capturasDeFamilia(familiaId);
+    if(pantalla==="hoy") {
+      capturas=await capturasDeFamilia(familiaId);
+      // 3.3: si la lista de recordatorios falla, Hoy sigue funcionando sin ella.
+      recordatorios=await recordatoriosDeFamilia(familiaId).catch(e=>{if(e instanceof SesionInvalida)throw e;return [];});
+    }
     if(pantalla==="buscar") personas=(await almacen.listar("personas_a_cargo")).filter(p=>!p.archivada_en)
       .map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}));
     if(pantalla==="persona" && esUuid(id)) ficha=await almacen.obtener("personas_a_cargo",id);
@@ -41,6 +47,6 @@ export default async function Page({params,searchParams}: {
     const {id,nombre,tipo,color,cumple_dia,cumple_mes}=ficha;
     return <FichaReal familiaId={familiaId} persona={{id,nombre,tipo,color,cumple_dia,cumple_mes}}/>;
   }
-  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas}
+  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios}
     calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;
 }

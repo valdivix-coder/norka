@@ -1,0 +1,1 @@
+export function renderConformidadRecordatorios(vector: {casos: {id: string; ambito: string | null; plazo_fecha: string | null; plazo_hora: string | null; esperado: {regla: string; enviar_en: string}[]}[]}): string;

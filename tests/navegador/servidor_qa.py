@@ -64,7 +64,27 @@ for n,cuenta,nombre in [(15,CUENTA_PLANTILLAS,"QA Ana"),(16,"00000000-0000-4000-
     tablas["integrantes"].append(dict(tablas["integrantes"][0],id=f"00000000-0000-4000-8000-{n:012d}",familia_id=FAMILIA_PLANTILLAS,cuenta_id=cuenta,cuentas={"nombre":nombre},familias={"nombre":"Familia QA plantillas"},cuota_objetivo=50))
 tablas["personas_a_cargo"].append(dict(tablas["personas_a_cargo"][0],id=HOGAR_PLANTILLAS,familia_id=FAMILIA_PLANTILLAS))
 tablas["ambitos"].extend([dict(a,id=f"00000000-0000-4000-8000-{n+200:012d}",familia_id=FAMILIA_PLANTILLAS) for n,a in enumerate(list(tablas["ambitos"]))])
-tablas.update(responsabilidades=[],propuestas=[],actividad=[])
+tablas.update(responsabilidades=[],propuestas=[],actividad=[],recordatorios=[])
+
+# Familia adicional exclusiva de 3.3 (recordatorios en Hoy); no cambia los datos de recorridos anteriores.
+FAMILIA_RECORDATORIOS = "00000000-0000-4000-8000-000000000031"
+CUENTA_RECORDATORIOS = "00000000-0000-4000-8000-000000000032"
+INTEGRANTE_RECORDATORIOS = "00000000-0000-4000-8000-000000000035"
+TOKEN_RECORDATORIOS = "c" * 43
+tablas["sesiones"].append(dict(tablas["sesiones"][0], cuenta_id=CUENTA_RECORDATORIOS, hash_token=hashlib.sha256(TOKEN_RECORDATORIOS.encode()).hexdigest()))
+tablas["cuentas"].append({"id":CUENTA_RECORDATORIOS,"nombre":"QA Rita","correo":"recordatorios@example.invalid"})
+tablas["familias"].append({"id":FAMILIA_RECORDATORIOS,"nombre":"Familia QA recordatorios"})
+tablas["integrantes"].append(dict(tablas["integrantes"][0],id=INTEGRANTE_RECORDATORIOS,familia_id=FAMILIA_RECORDATORIOS,cuenta_id=CUENTA_RECORDATORIOS,cuentas={"nombre":"QA Rita"},familias={"nombre":"Familia QA recordatorios"}))
+tablas["personas_a_cargo"].append(dict(tablas["personas_a_cargo"][0],id="00000000-0000-4000-8000-000000000034",familia_id=FAMILIA_RECORDATORIOS))
+tablas["ambitos"].extend([dict(a,id=f"00000000-0000-4000-8000-{n+300:012d}",familia_id=FAMILIA_RECORDATORIOS) for n,a in enumerate(list(tablas["ambitos"])[:8])])
+for n,(titulo,fecha,hora,regla,enviar) in enumerate([
+    ("Pagar la cuenta de la luz","2026-12-20",None,"pagos_3_dias","2026-12-17T12:00:00+00:00"),
+    ("Lavar la loza","2026-12-18","18:30:00","hora_antes","2026-12-18T20:30:00+00:00")]):
+    tarea=f"00000000-0000-4000-8000-{n+340:012d}"
+    tablas["tareas"].append({"id":tarea,"familia_id":FAMILIA_RECORDATORIOS,"titulo":titulo,"plazo_fecha":fecha,"plazo_hora":hora,
+        "estado":"pendiente","por_revisar":False,"captura_id":None,"revision":0,"creado_en":ahora.isoformat()})
+    tablas["recordatorios"].append({"id":f"00000000-0000-4000-8000-{n+350:012d}","familia_id":FAMILIA_RECORDATORIOS,"tarea_id":tarea,
+        "destinatario_id":INTEGRANTE_RECORDATORIOS,"regla":regla,"enviar_en":enviar,"estado":"pendiente"})
 
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
@@ -179,6 +199,9 @@ class REST(BaseHTTPRequestHandler):
             valor = valores[0]
             if valor.startswith("eq."):
                 filas = [f for f in filas if str(f.get(campo)) == valor[3:]]
+            elif valor.startswith("in.(") and valor.endswith(")"):
+                ids = set(valor[4:-1].split(","))
+                filas = [f for f in filas if str(f.get(campo)) in ids]
             elif valor == "is.null":
                 filas = [f for f in filas if f.get(campo) is None]
         if tabla=="tareas" and parse_qs(u.query).get("order")==["creado_en.desc,id.desc"]:

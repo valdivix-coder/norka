@@ -25,7 +25,7 @@ jobs:
           printf '%s\n' 'create role anon; create role authenticated; create role service_role bypassrls;' | docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1
           for f in supabase/migrations/00*.sql; do
             # 0012 usa Supabase Cron (pg_cron), que no existe en este PostgreSQL aislado; se verifica en Supabase.
-            case "$f" in *0012_proceso_diario.sql) echo "Omitir $f (requiere pg_cron de Supabase)"; continue;; esac
+            case "$f" in *0012_proceso_diario.sql|*0014_proceso_diario_recordatorios.sql) echo "Omitir $f (requiere pg_cron de Supabase)"; continue;; esac
             echo "Aplicar $f"
             docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1 < "$f"
           done
@@ -34,7 +34,7 @@ jobs:
           DB: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
-          for f in supabase/verificaciones/0005_prueba.sql supabase/verificaciones/0006_prueba.sql supabase/verificaciones/0007_despues.sql supabase/verificaciones/0007_prueba.sql supabase/verificaciones/0008_despues.sql supabase/verificaciones/0008_prueba.sql supabase/verificaciones/0010_despues.sql supabase/verificaciones/0010_prueba.sql supabase/verificaciones/0011_despues.sql supabase/verificaciones/0011_conformidad.sql supabase/verificaciones/0011_prueba.sql; do
+          for f in supabase/verificaciones/0005_prueba.sql supabase/verificaciones/0006_prueba.sql supabase/verificaciones/0007_despues.sql supabase/verificaciones/0007_prueba.sql supabase/verificaciones/0008_despues.sql supabase/verificaciones/0008_prueba.sql supabase/verificaciones/0010_despues.sql supabase/verificaciones/0010_prueba.sql supabase/verificaciones/0011_despues.sql supabase/verificaciones/0011_conformidad.sql supabase/verificaciones/0011_prueba.sql supabase/verificaciones/0013_despues.sql supabase/verificaciones/0013_conformidad.sql supabase/verificaciones/0013_prueba.sql; do
             echo "Comprobar $f"
             docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1 < "$f"
           done

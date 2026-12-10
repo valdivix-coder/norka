@@ -19,13 +19,16 @@ beforeEach(()=>{
  dobles.familias.mockResolvedValue([yo]);dobles.obtener.mockResolvedValue(persona);
  // 10-dic-2026 01:30 UTC = 9-dic 22:30 en Santiago (UTC−3): el «hoy» de la familia es el 9.
  dobles.ahora.mockReturnValue(Date.UTC(2026,11,10,1,30));
- dobles.fetch.mockImplementation(async(u)=>String(u).endsWith("generar_tareas_recurrentes")?respuesta({hoy:"2026-12-09",hasta:"2026-12-22",creadas:14}):respuesta(salida));
+ dobles.fetch.mockImplementation(async(u)=>String(u).endsWith("generar_tareas_recurrentes")?respuesta({hoy:"2026-12-09",hasta:"2026-12-22",creadas:14})
+  :String(u).endsWith("programar_recordatorios")?respuesta({hoy:"2026-12-09",hasta:"2026-12-23",creados:14,cancelados:0}):respuesta(salida));
  dobles.redirect.mockImplementation(()=>{throw new Error("REDIRECT_ENTRAR");});
 });
 describe("3.2 · generación al activar una plantilla",()=>{
  it("recurrencia completa: activa y genera 14 días para ESA familia con la fecha de Santiago",async()=>{
   expect(await activarPlantillaAccion({familiaId,personaId,plantillaId:"hogar.cocinar",responsabilidadId})).toEqual(salida);
-  expect(rutas()).toEqual(["/rest/v1/rpc/activar_plantilla","/rest/v1/rpc/generar_tareas_recurrentes"]);
+  // 3.3: después de generar las tareas se programan sus recordatorios por defecto.
+  expect(rutas()).toEqual(["/rest/v1/rpc/activar_plantilla","/rest/v1/rpc/generar_tareas_recurrentes","/rest/v1/rpc/programar_recordatorios"]);
+  expect(JSON.parse(String(dobles.fetch.mock.calls[2][1]?.body))).toEqual({p_ahora:"2026-12-10T01:30:00.000Z",p_familia:familiaId});
   expect(JSON.parse(String(dobles.fetch.mock.calls[1][1]?.body))).toEqual({p_hoy:"2026-12-09",p_familia:familiaId});
   expect(dobles.fetch.mock.calls[1][1]).toMatchObject({method:"POST",cache:"no-store",redirect:"error",headers:{apikey:"qa-solo-servidor"}});
  });

@@ -1,0 +1,22 @@
+{
+ "version": 1,
+ "nota": "Instantes calculados a mano. Santiago: UTC−3 en verano, UTC−4 en invierno. Cambios 2026: atrasa el 5-abr (24:00 del 4 → 23:00) y adelanta el 6-sep (24:00 del 5 → 01:00). Hora repetida o inexistente: se toma el desfase de invierno, como PostgreSQL.",
+ "casos": [
+  {"id":"pagos-verano","ambito":"Pagos y finanzas","plazo_fecha":"2026-12-15","plazo_hora":null,"esperado":[{"regla":"pagos_3_dias","enviar_en":"2026-12-12T12:00:00.000Z"},{"regla":"pagos_dia","enviar_en":"2026-12-15T12:00:00.000Z"}]},
+  {"id":"pagos-invierno-con-hora-ignorada","ambito":"Pagos y finanzas","plazo_fecha":"2026-07-15","plazo_hora":"14:00","esperado":[{"regla":"pagos_3_dias","enviar_en":"2026-07-12T13:00:00.000Z"},{"regla":"pagos_dia","enviar_en":"2026-07-15T13:00:00.000Z"}]},
+  {"id":"pagos-cruza-adelanto-septiembre","ambito":"Pagos y finanzas","plazo_fecha":"2026-09-08","plazo_hora":null,"esperado":[{"regla":"pagos_3_dias","enviar_en":"2026-09-05T13:00:00.000Z"},{"regla":"pagos_dia","enviar_en":"2026-09-08T12:00:00.000Z"}]},
+  {"id":"pagos-cruza-atraso-abril","ambito":"Pagos y finanzas","plazo_fecha":"2026-04-06","plazo_hora":null,"esperado":[{"regla":"pagos_3_dias","enviar_en":"2026-04-03T12:00:00.000Z"},{"regla":"pagos_dia","enviar_en":"2026-04-06T13:00:00.000Z"}]},
+  {"id":"pagos-cruza-anio","ambito":"Pagos y finanzas","plazo_fecha":"2027-01-02","plazo_hora":null,"esperado":[{"regla":"pagos_3_dias","enviar_en":"2026-12-30T12:00:00.000Z"},{"regla":"pagos_dia","enviar_en":"2027-01-02T12:00:00.000Z"}]},
+  {"id":"salud-verano-sin-hora","ambito":"Salud","plazo_fecha":"2026-12-15","plazo_hora":null,"esperado":[{"regla":"dia_plazo","enviar_en":"2026-12-15T11:00:00.000Z"}]},
+  {"id":"salud-invierno-sin-hora","ambito":"Salud","plazo_fecha":"2026-07-15","plazo_hora":null,"esperado":[{"regla":"dia_plazo","enviar_en":"2026-07-15T12:00:00.000Z"}]},
+  {"id":"sin-ambito-sin-hora","ambito":null,"plazo_fecha":"2026-12-15","plazo_hora":null,"esperado":[{"regla":"dia_plazo","enviar_en":"2026-12-15T11:00:00.000Z"}]},
+  {"id":"hora-antes-verano","ambito":"Hogar","plazo_fecha":"2026-12-15","plazo_hora":"18:30","esperado":[{"regla":"hora_antes","enviar_en":"2026-12-15T20:30:00.000Z"}]},
+  {"id":"hora-antes-invierno","ambito":"Colegio","plazo_fecha":"2026-06-10","plazo_hora":"10:00","esperado":[{"regla":"hora_antes","enviar_en":"2026-06-10T13:00:00.000Z"}]},
+  {"id":"hora-antes-madrugada-dia-anterior","ambito":"Hogar","plazo_fecha":"2026-12-15","plazo_hora":"00:30","esperado":[{"regla":"hora_antes","enviar_en":"2026-12-15T02:30:00.000Z"}]},
+  {"id":"hora-inexistente-adelanto","ambito":"Hogar","plazo_fecha":"2026-09-06","plazo_hora":"00:30","esperado":[{"regla":"hora_antes","enviar_en":"2026-09-06T03:30:00.000Z"}]},
+  {"id":"hora-tras-adelanto","ambito":"Hogar","plazo_fecha":"2026-09-06","plazo_hora":"01:00","esperado":[{"regla":"hora_antes","enviar_en":"2026-09-06T03:00:00.000Z"}]},
+  {"id":"hora-repetida-atraso","ambito":"Hogar","plazo_fecha":"2026-04-04","plazo_hora":"23:30","esperado":[{"regla":"hora_antes","enviar_en":"2026-04-05T02:30:00.000Z"}]},
+  {"id":"hora-antes-del-atraso","ambito":"Hogar","plazo_fecha":"2026-04-04","plazo_hora":"22:30","esperado":[{"regla":"hora_antes","enviar_en":"2026-04-05T00:30:00.000Z"}]},
+  {"id":"sin-plazo","ambito":"Pagos y finanzas","plazo_fecha":null,"plazo_hora":null,"esperado":[]}
+ ]
+}

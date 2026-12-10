@@ -13,6 +13,7 @@ import {almacenFamiliaActual} from "../../lib/familia/servidor";
 import {configuracion,reloj} from "../../lib/entrada/servidor";
 import {crearAlmacenPlantillas} from "../../data/plantillas-supabase";
 import {generarTareasRecurrentes} from "../../data/recurrencia-supabase";
+import {programarRecordatorios} from "../../data/recordatorios-supabase";
 import {clasificarRecurrencia,fechaFamilia} from "../../core/usecases/recurrencia";
 
 export async function activarPlantillaAccion(entrada:unknown){
@@ -40,7 +41,12 @@ export async function activarPlantillaAccion(entrada:unknown){
   // 3.2: una recurrencia completa genera sus 14 días al activarse. Es idempotente y no bloquea:
   // si falla, la activación ya quedó guardada y el proceso diario de las 06:00 completa la ventana.
   if(resultado.estado==="activada"&&clasificarRecurrencia(valores.recurrencia).estado==="completa"){
-   try{await generarTareasRecurrentes({...configuracion(),familiaId:d.familiaId,hoy:fechaFamilia(reloj.ahoraMs())});}catch{/* El proceso diario lo repone. */}
+   try{
+    const ahora=reloj.ahoraMs();
+    await generarTareasRecurrentes({...configuracion(),familiaId:d.familiaId,hoy:fechaFamilia(ahora)});
+    // 3.3: sus recordatorios por defecto quedan programados en el mismo momento.
+    await programarRecordatorios({...configuracion(),familiaId:d.familiaId,ahora:new Date(ahora).toISOString()});
+   }catch{/* El proceso diario lo repone. */}
   }
   return resultado;
  }catch(error){
