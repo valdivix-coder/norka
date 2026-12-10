@@ -23,7 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s\n' 'create role anon; create role authenticated; create role service_role bypassrls;' | docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1
-          for f in supabase/migrations/000*.sql; do
+          for f in supabase/migrations/00*.sql; do
             echo "Aplicar $f"
             docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1 < "$f"
           done
@@ -32,7 +32,7 @@ jobs:
           DB: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
-          for f in supabase/verificaciones/0005_prueba.sql supabase/verificaciones/0006_prueba.sql supabase/verificaciones/0007_despues.sql supabase/verificaciones/0007_prueba.sql supabase/verificaciones/0008_despues.sql supabase/verificaciones/0008_prueba.sql; do
+          for f in supabase/verificaciones/0005_prueba.sql supabase/verificaciones/0006_prueba.sql supabase/verificaciones/0007_despues.sql supabase/verificaciones/0007_prueba.sql supabase/verificaciones/0008_despues.sql supabase/verificaciones/0008_prueba.sql supabase/verificaciones/0010_despues.sql supabase/verificaciones/0010_prueba.sql; do
             echo "Comprobar $f"
             docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1 < "$f"
           done

@@ -1,8 +1,25 @@
 # Fase 3 · tarea 3.1 · estado y consulta S-10 · 10-dic-2026
 
+**10-dic-2026 · 3.1 etapa A preparada para revisión S-4; S-10 resuelta.** Base exacta f2ef20694f7f10211956f85afffa0f8f47894fd1 de claude/fase3-3-1-decision. Catálogo copiado byte a byte a contracts, SHA-256 5c1207dc307e68a7c75cae19b0e3289b6830550418316877b35b5a3a65eab0bd; 60 entradas y 41 obligatorias intactas. Contrato Zod y lógica pura de oferta/titular/activación, 15 pruebas nuevas. Arnés local inicial: 489/489 en 60 archivos; frontera JSON permitida sin cambiar reglas. Borrador 0010 e informes SQL preparados; el workflow SQL solo incorpora 0010 mediante los dos cambios autorizados. Pruebas locales en PostgreSQL 17 aislado con y sin 0008: aprobadas; dos sesiones concurrentes: una activación y una duplicada, una responsabilidad y una actividad. CI remota por verificar antes de completar la entrega S-4.
+
+Migraciones reales comprobadas solo con list_migrations: 0001–0007 y 0009 (20261203200738), sin 0008. No se ejecutó DDL ni se aplicó 0010 en Supabase. La autorización de la propietaria ya está registrada; etapa B espera aprobación escrita del auditor sobre el SHA-256 exacto e4b482095d41a1ea29f0a51c6d64d2c219fd703110c58d66bcca392e015a2e80. No se integra en fase-3 ni se inicia etapa C, 3.2 o Gemini. 3.1 no terminada: avance acreditado 23 % sin cambios. Vuelta atrás de etapa A: retirar archivos nuevos de código y borrador sin efecto en datos; conservar evidencia. Reversión SQL, si alguna vez se aplica tras revisión, está comentada al final del borrador.
+
+
 **10-dic-2026 · Respuesta del auditor a S-10: resuelta.** Rige [DECISION-3-1-CATALOGO.md](DECISION-3-1-CATALOGO.md) con el catálogo [plantillas-3-1/catalogo-v1.json](plantillas-3-1/catalogo-v1.json) (60 plantillas; SHA-256 `5c1207dc307e68a7c75cae19b0e3289b6830550418316877b35b5a3a65eab0bd`). Lo que sigue en este documento queda como antecedente de la consulta. 3.1 sigue sin terminar.
 
 **Estado: iniciada la verificación de fuentes; implementación detenida por S-10, no terminada.** Base fase-3 3d2cdfd. Fase 2 sigue aprobada. No cambia ningún porcentaje acreditado.
+
+## Contratos y límites de etapa A
+
+- Integrantes activos en la función pura: conjunto de IDs previamente acotado a una familia por el servidor; autor ausente se rechaza con FUERA_DE_FAMILIA. SQL vuelve a comprobar la pertenencia.
+- prepararActivacion conserva recurrencias incompletas del catálogo y copia arrays para no mutar la fuente. Tipos, colegio y archivo se validan antes de ofrecer o preparar.
+- La base recibe valores solo desde la futura acción autenticada (etapa C). Esta etapa no expone un RPC al navegador ni añade permisos a anon/authenticated. La validación de catálogo y tipo corresponde a esa futura acción.
+- La idempotencia usa familia/persona/plantilla como identidad del UUID aprobado, no sobrescribe valores editados. Un UUID existente en otra familia se rechaza.
+- SQL de 0010 cubre el rol service_role, índice único parcial, permisos/RLS, un integrante, tres modos, modo ausente, destinatario propio/ajeno/retirado/nulo, duplicado e idempotencia, UUID ocupado, cuenta/persona/ámbito ajenos, persona archivada, datos inválidos, reactivación con nuevo ID tras archivar y una actividad por alta.
+- Prueba adicional local con dos sesiones concurrentes confirma el camino unique_violation: una activación y una duplicada, sin segunda actividad. Es evidencia local suplementaria; CI ejecuta las pruebas transaccionales versionadas.
+- Antes de cualquier etapa B: auditor revisa el hash exacto; después 0010_antes en lectura real debe dar 0 grupos duplicados y ambos objetos ausentes. La etapa A no ejecuta esa consulta en el proyecto real.
+- Se conserva debajo el inventario y gráfico anterior como antecedente del bloqueo S-10, ahora resuelto por DECISION-3-1-CATALOGO.md.
+
 
 ## Bloqueo comprobado
 

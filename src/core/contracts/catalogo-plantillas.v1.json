@@ -1,0 +1,1031 @@
+{
+ "version": "1.0",
+ "fuente": "PROMPT-MAESTRO §5.3 (41 obligatorias) + 19 completadas por el auditor el 10-dic-2026",
+ "plantillas": [
+  {
+   "id": "salud.hora-medica",
+   "titulo": "Hora médica",
+   "ambito": "Salud",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "salud.control-sano",
+   "titulo": "Control sano",
+   "ambito": "Salud",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "salud.vacunas",
+   "titulo": "Vacunas",
+   "ambito": "Salud",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "salud.dentista",
+   "titulo": "Dentista",
+   "ambito": "Salud",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": 6,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "salud.comprar-remedios",
+   "titulo": "Comprar remedios",
+   "ambito": "Salud",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "salud.examenes",
+   "titulo": "Exámenes de laboratorio",
+   "ambito": "Salud",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "salud.control-vista",
+   "titulo": "Control de la vista",
+   "ambito": "Salud",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "salud.remedios-consultorio",
+   "titulo": "Retirar remedios del consultorio",
+   "ambito": "Salud",
+   "tipos_persona": [
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "colegio.matricula",
+   "titulo": "Matrícula",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "anual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "colegio.cuota-curso",
+   "titulo": "Cuota de curso",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "colegio.reunion-apoderados",
+   "titulo": "Reunión de apoderados",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "colegio.estudiar-pruebas",
+   "titulo": "Estudiar para pruebas",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "colegio.materiales",
+   "titulo": "Materiales",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "colegio.disfraces-actos",
+   "titulo": "Disfraces y actos",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "colegio.uniforme",
+   "titulo": "Uniforme",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "anual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "colegio.agenda",
+   "titulo": "Revisar la agenda o comunicaciones",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [
+     "lunes",
+     "martes",
+     "miércoles",
+     "jueves",
+     "viernes"
+    ],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "colegio.tareas-escolares",
+   "titulo": "Revisar tareas escolares",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [
+     "lunes",
+     "martes",
+     "miércoles",
+     "jueves",
+     "viernes"
+    ],
+    "dia_mes": null
+   },
+   "minutos_estimados": 15,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "colegio.lista-utiles",
+   "titulo": "Lista de útiles",
+   "ambito": "Colegio",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "anual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 120,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "crianza.colaciones",
+   "titulo": "Colaciones",
+   "ambito": "Crianza diaria",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [
+     "lunes",
+     "martes",
+     "miércoles",
+     "jueves",
+     "viernes"
+    ],
+    "dia_mes": null
+   },
+   "minutos_estimados": 15,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "crianza.mochilas",
+   "titulo": "Mochilas",
+   "ambito": "Crianza diaria",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [
+     "lunes",
+     "martes",
+     "miércoles",
+     "jueves",
+     "viernes"
+    ],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "crianza.bano",
+   "titulo": "Baño",
+   "ambito": "Crianza diaria",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "diaria",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "crianza.acostar",
+   "titulo": "Acostar",
+   "ambito": "Crianza diaria",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "diaria",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "crianza.traslados-colegio",
+   "titulo": "Traslados al colegio",
+   "ambito": "Crianza diaria",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [
+     "lunes",
+     "martes",
+     "miércoles",
+     "jueves",
+     "viernes"
+    ],
+    "dia_mes": null
+   },
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "crianza.traslados-actividades",
+   "titulo": "Traslados a actividades",
+   "ambito": "Crianza diaria",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "crianza.corte-pelo",
+   "titulo": "Corte de pelo",
+   "ambito": "Crianza diaria",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 2,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "crianza.compania-paseo",
+   "titulo": "Compañía y paseo",
+   "ambito": "Crianza diaria",
+   "tipos_persona": [
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "diaria",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "pagos.luz",
+   "titulo": "Luz",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "pagos.agua",
+   "titulo": "Agua",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "pagos.gas",
+   "titulo": "Gas",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "pagos.internet",
+   "titulo": "Internet",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "pagos.arriendo-dividendo",
+   "titulo": "Arriendo o dividendo",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 15,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "pagos.gastos-comunes",
+   "titulo": "Gastos comunes",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "pagos.contribuciones",
+   "titulo": "Contribuciones",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 15,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "pagos.seguros",
+   "titulo": "Seguros",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "pagos.furgon-escolar",
+   "titulo": "Furgón escolar",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hija_hijo"
+   ],
+   "requiere_colegio": true,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "pagos.plan-celular",
+   "titulo": "Plan de celular",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "pagos.tag",
+   "titulo": "TAG de autopista",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "pagos.tarjeta-credito",
+   "titulo": "Tarjeta de crédito",
+   "ambito": "Pagos y finanzas",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 15,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "tramites.permiso-circulacion",
+   "titulo": "Permiso de circulación",
+   "ambito": "Trámites",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": 12,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "tramites.revision-tecnica",
+   "titulo": "Revisión técnica",
+   "ambito": "Trámites",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 120,
+   "seguimiento_meses": 12,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "tramites.soap",
+   "titulo": "SOAP del auto",
+   "ambito": "Trámites",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "anual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 15,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "tramites.cedula",
+   "titulo": "Renovar cédula de identidad",
+   "ambito": "Trámites",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "tramites.licencia-conducir",
+   "titulo": "Renovar licencia de conducir",
+   "ambito": "Trámites",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "hogar.aseo",
+   "titulo": "Aseo",
+   "ambito": "Hogar",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 120,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "hogar.basura",
+   "titulo": "Basura",
+   "ambito": "Hogar",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "hogar.lavado-ropa",
+   "titulo": "Lavado de ropa",
+   "ambito": "Hogar",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "hogar.cocinar",
+   "titulo": "Cocinar",
+   "ambito": "Hogar",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "diaria",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "hogar.lavar-loza",
+   "titulo": "Lavar la loza",
+   "ambito": "Hogar",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "diaria",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 15,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "hogar.regar-plantas",
+   "titulo": "Regar plantas",
+   "ambito": "Hogar",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "compras.supermercado",
+   "titulo": "Supermercado",
+   "ambito": "Compras",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "compras.feria",
+   "titulo": "Feria",
+   "ambito": "Compras",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "compras.utiles-aseo",
+   "titulo": "Útiles de aseo",
+   "ambito": "Compras",
+   "tipos_persona": [
+    "hogar"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "compras.ropa-calzado",
+   "titulo": "Ropa y calzado",
+   "ambito": "Compras",
+   "tipos_persona": [
+    "hija_hijo",
+    "adulto_dependiente"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": false
+  },
+  {
+   "id": "mascotas.veterinario",
+   "titulo": "Veterinario",
+   "ambito": "Mascotas",
+   "tipos_persona": [
+    "mascota"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 60,
+   "seguimiento_meses": 12,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "mascotas.vacunas",
+   "titulo": "Vacunas",
+   "ambito": "Mascotas",
+   "tipos_persona": [
+    "mascota"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "mascotas.antiparasitario",
+   "titulo": "Antiparasitario",
+   "ambito": "Mascotas",
+   "tipos_persona": [
+    "mascota"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": null,
+   "minutos_estimados": 5,
+   "seguimiento_meses": 3,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "mascotas.alimento",
+   "titulo": "Alimento",
+   "ambito": "Mascotas",
+   "tipos_persona": [
+    "mascota"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "diaria",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 5,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "mascotas.bano",
+   "titulo": "Baño",
+   "ambito": "Mascotas",
+   "tipos_persona": [
+    "mascota"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "mascotas.corte-unas",
+   "titulo": "Corte de uñas",
+   "ambito": "Mascotas",
+   "tipos_persona": [
+    "mascota"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 15,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  },
+  {
+   "id": "mascotas.paseo",
+   "titulo": "Paseo",
+   "ambito": "Mascotas",
+   "tipos_persona": [
+    "mascota"
+   ],
+   "requiere_colegio": false,
+   "recurrencia_sugerida": {
+    "tipo": "diaria",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "minutos_estimados": 30,
+   "seguimiento_meses": null,
+   "obligatoria_5_3": true
+  }
+ ]
+}
