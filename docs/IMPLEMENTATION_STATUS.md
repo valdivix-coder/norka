@@ -1,5 +1,16 @@
 # Estado de la implementación
 
+**10-dic-2026 · Dictamen final del auditor: fase 2 lista para pedir aprobación.**
+- **A2 cumplido:** continuación 48458045341 sobre los casos 48 a 50. Combinado: 50/50 válidas, 47/50 aciertos (94 %) y 0 invenciones tras la revisión humana, títulos incluidos (run de solo lectura 48459482146).
+- **A1 consolidado:** texto 5,2 s aceptado; voz 6,3 s con la condición de la frase aceptada; teclado confirmado.
+- **Tareas 2.1 a 2.7:** verificadas por el auditor. La migración 0008 (resultados de la IA) está preparada y no aplicada; solo se necesita si se activa la IA familiar.
+- **Acta:** pasa a «propuesta de aprobación».
+- **Falta, en este orden:**
+  1. «Autorizo integrar claude/cierre-fase2-final en fase-2»;
+  2. con la CI en verde, «apruebo la fase 2».
+- **Avance:** 19 % hasta esa frase; el hito 2.5 (23 %) llega después de ella.
+- **Sin Gemini, migraciones, producción ni main.**
+
 **10-dic-2026 · P3 terminado: continuación V6 success, entrega S-1 y parada.** Solicitud en commit propio 0eb3b9d (CI previa 48457868071 success), integrada por avance rápido. Run 48458045341, intento 1: success; guardia de autorización y huellas success ANTES de Gemini (02:38:44 UTC, llamadas desde 02:38:45). Solo casos 48,49,50: 3 solicitudes, 3 válidas y 3 aciertos normalizados/brutos, sin fallos. Combinado con las 47 anteriores intactas: 50/50 válidas, 47 principales normalizadas (94 %), 46 brutas, parada=null, huellasIguales=true. La señal automática combinada camposInventados=1 es la histórica del caso 11 ya explicada por el auditor; no se recalifica. Los nuevos dan 0 señales automáticas, pendientes de revisión humana.
 
 Informe y líneas literales PUERTA_FASE2_IA_COMBINADA / CASO_NUEVO: inteligencia/INFORME-CONTINUACION-V6-2026-12-10.md. Artefacto 16360306061 descargado, ZIP SHA-256 aadebd0c89299c3c461cd39face3a4af9314b24a9801cddebab2c9dbdf07f20b. Arnés posterior de fase-2 48458045339 success; Vercel dpl_2yxJAr2EVsL4ij9gknouDFQ6wG9W READY en gru1. Aceptación literal de voz registrada en el acta. Se entrega consulta S-1 y se DETIENE conforme al encargo; A2 y el cierre los decide el auditor. No se modifica 19 %, no se pide aprobar fase 2 y no se crea fase-3. No se vuelve a consultar ni a cambiar solicitudes. Vuelta atrás solo documental; preservar corrida y solicitudes intactas.

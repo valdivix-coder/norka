@@ -1,6 +1,62 @@
-# Acta de puerta de fase 2 — borrador no aprobatorio
+# Acta de puerta de fase 2 — propuesta de aprobación del auditor (falta «apruebo la fase 2»)
 
-## 10-dic-2026 · Propuesta de acta del auditor (condicionada; NO aprobatoria todavía)
+## 10-dic-2026 · Propuesta de aprobación (auditor)
+
+**Estado:** el auditor propone aprobar la fase 2. **La fase NO está aprobada** hasta que la propietaria escriba «apruebo la fase 2». Avance acreditado hasta entonces: 19 %.
+
+**Base:** `fase-2` @ `0eb3b9d`, más los commits documentales de la rama `claude/cierre-fase2-final`. Dictamen: [DICTAMEN-V6-2026-12-10.md](../inteligencia/DICTAMEN-V6-2026-12-10.md), adenda final. Plan: [PLAN-CIERRE-FASE-2.md](PLAN-CIERRE-FASE-2.md).
+
+### Indicadores de la puerta (§12 y §13.2)
+
+| Indicador | Meta | Resultado y evidencia | Estado |
+|---|---|---|---|
+| Captura por texto (app en segundo plano) | ≤ 5 s | Mediana 5,2 s (5,4 / 4,7 / 5,2). Tandas anteriores y dato ausente conservados | **Aceptado expresamente por la propietaria** (9-dic). La meta de 5 s no cambia; no es cumplimiento numérico |
+| Captura por voz, desde presionar + hasta guardado | ≤ 8 s, con una frase de 5 s | Mediana 6,3 s (8,0 / 6,3 / 5,1). La medición cubre del + al recibo, sin reinicio al enviar (verificado en el código) | **Cumplido en lo numérico.** La condición de la frase está **aceptada expresamente** (10-dic, «Acepto la medición de voz V3…») |
+| Interpretación de persona, ámbito y plazo | ≥ 45/50 | 47/50 (94 %), capa normalizada. Original [48411639223](https://github.com/valdivix-coder/norka/actions/runs/48411639223) más continuación [48458045341](https://github.com/valdivix-coder/norka/actions/runs/48458045341); 50/50 válidas | **Cumplido** |
+| Datos inventados | 0 en 50 | 0 tras la revisión humana del auditor, títulos incluidos. La señal automática = 1 es el error de clasificación del caso 11 | **Cumplido** |
+
+### Tareas de §13.2, verificadas por el auditor el 10-dic con la evidencia indicada
+
+| Tarea | Evidencia | Estado |
+|---|---|---|
+| 2.1 Migración de captura | `0005_captura.sql` (responsabilidades, tareas, capturas, trabajos_ia) aplicada en Supabase como 20261126030716, según `list_migrations` y `supabase/migrations/HISTORIAL.md` | Cumplida |
+| 2.2 Capturar desde las 5 pantallas | `tests/navegador/captura.py`: «cinco destinos», recorrido de navegador en verde en la CI | Cumplida |
+| 2.3 Captura sin conexión con cola | El mismo recorrido (`set_offline`, aparece al volver la red y sin duplicados) y la prueba en iPhone del 26-nov | Cumplida |
+| 2.4 Contrato y reglas sin IA | `src/core/contracts/interpretacion.ts` y pruebas del núcleo (`revisar-interpretacion.test.ts`, entre otras). Hito 2.4 acreditado el 7-dic | Cumplida |
+| 2.5 Las 50 frases | `evals/captura-cl.json`; `tests/arnes/evals.test.ts` comprueba las 50 frases y los seis recuentos | Cumplida |
+| 2.6 Adaptador, cola, consentimiento y `npm run eval` | `src/data/gemini-sintetico.ts`, tabla `trabajos_ia`, `ConsentimientoCaptura.tsx`, y la evaluación que informa los aciertos y los datos inventados (este expediente) | Cumplida. La IA familiar sigue desactivada por consentimiento |
+| 2.7 Tarjeta con Deshacer, Editar y «Por revisar» | `captura.py` prueba «Por revisar», «Editar» y «Deshacer»; revisiones físicas del 26-nov | Cumplida para la captura manual. La migración `0008_resultados_interpretados.sql` (resultados de la IA) está preparada y **no aplicada**; solo se necesita si se activa la IA familiar |
+| 2.8 Voz | Grabadora del laboratorio en la familia (remo 1.14) en lugar de mantener presionado | **Cambio de forma aceptado por la propietaria** (9-dic) |
+| 2.9 Medición | Este expediente y `MEDICION-2-9.md` | Cumplida |
+
+**CI del expediente:** arnés y navegador en verde en `fase-2` @ `86a7d31` y `0eb3b9d` (runs 48456229100, 48456229049 y 48458045339). La CI del commit final se verifica al integrar.
+
+### Límites declarados
+
+- Texto: 5,2 s es una aceptación, no un cumplimiento.
+- Voz: la duración de las frases no quedó registrada (aceptado). La marca inicial resta décimas de segundo.
+- IA:
+  - capa bruta del caso 3 corregida por el validador;
+  - casos 11 y 14 discutibles, sin recalificar;
+  - continuación en una corrida separada;
+  - posible actualización del modelo del proveedor.
+- La captura familiar no envía nada a Gemini mientras el consentimiento esté desactivado.
+
+**Indicadores de §12 que no aplican a esta puerta:** los de fases posteriores (lista en la versión condicionada de abajo).
+
+**No incluye:**
+- fusión en `main` (decisión aparte, S-9);
+- adopción de otra versión de la inteligencia;
+- cambios en producción.
+
+### Al recibir «apruebo la fase 2»
+
+Se registra la frase literal y su fecha aquí, se acredita el hito 2.5 (23 %) y se crea `fase-3` desde el commit aprobado de `fase-2`.
+
+---
+
+
+## 10-dic-2026 · Propuesta de acta del auditor, versión condicionada (SUPERADA por la propuesta de aprobación de arriba; se conserva como antecedente)
 
 Base: `fase-2` @ `9fa6ccf`. Dictamen: [DICTAMEN-V6-2026-12-10.md](../inteligencia/DICTAMEN-V6-2026-12-10.md). Plan y matriz completa: [PLAN-CIERRE-FASE-2.md](PLAN-CIERRE-FASE-2.md).
 

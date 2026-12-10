@@ -14,7 +14,15 @@ Qué NO hice: acreditar A2 o 23 %, pedir aprobar fase 2, crear fase-3, alterar c
 Pregunta concreta: ¿Confirma los tres casos nuevos y emite el dictamen de A2 y la actualización del acta? Se alcanza el punto de parada P3 y se espera su revisión.
 ```
 
-Respuesta del auditor: pendiente.
+Respuesta del auditor (10-dic-2026, dictamen final). Antes decía «pendiente».
+- **A2 cumplido:** 50/50 válidas, 47/50 aciertos y 0 invenciones tras la revisión humana. Se revisaron también los títulos de las 50 respuestas (run de solo lectura 48459482146): 0 nombres y 0 números nuevos.
+- **A1 consolidado.**
+- **Tareas 2.1 a 2.7:** verificadas por el auditor.
+- **Acta:** pasa a «propuesta de aprobación».
+- **Siguiente paso:**
+  1. Integrar `claude/cierre-fase2-final`. Requiere la frase «Autorizo integrar claude/cierre-fase2-final en fase-2».
+  2. Con la CI en verde, pedir «apruebo la fase 2».
+- Detalle: adenda final de DICTAMEN-V6-2026-12-10.md y encargo «CIERRE DE FASE 2».
 
 
 ## Respuesta del auditor · 10-dic-2026 · S-1 del examen V6 y adenda de voz

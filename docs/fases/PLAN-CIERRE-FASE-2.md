@@ -1,5 +1,18 @@
 # Plan de cierre de fase 2 y apertura de fase 3
 
+> **Actualización del auditor · 10-dic-2026 (dictamen final).** Los bloqueos de la sección A quedaron resueltos.
+> - **Continuación:** run 48458045341, con 3 respuestas correctas y sin invenciones.
+> - **Voz:** aceptada expresamente.
+> - **Combinado:** 50/50 válidas, 47/50 aciertos y 0 invenciones tras la revisión humana. **A2 cumplido; A1 consolidado.**
+> - **Matriz:** las filas 5, 6, 7 y 8 pasan a cumplidas o aceptadas. La fila 9 está verificada por el auditor (acta, tabla de tareas). La fila 12 es la propuesta de aprobación.
+> - **Pasos del plan:** 1 a 6 hechos.
+> - **Pendiente:**
+>   - integrar `claude/cierre-fase2-final` en `fase-2`;
+>   - «apruebo la fase 2» (paso 7);
+>   - el paso 8.
+>
+> El texto de abajo se conserva como antecedente.
+
 **Auditor · 10-dic-2026.** Base verificada: `fase-2` @ `9fa6ccf` (remo 1.14 publicada en `feac9c1`, gru1). Rama de este trabajo: `claude/cierre-fase2`. Dictamen técnico de la inteligencia: [DICTAMEN-V6-2026-12-10.md](../inteligencia/DICTAMEN-V6-2026-12-10.md). Acta en preparación: [ACTA-PUERTA-FASE-2.md](ACTA-PUERTA-FASE-2.md).
 
 ## A. Dictamen ejecutivo
