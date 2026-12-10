@@ -1,5 +1,9 @@
 # Ahora
 
+**10-dic-2026 · 3.6 Resolver implementada en `ejecutor/fase3-3-6-2026-12-10`; cierre en verificación. Avance acreditado: 31 % (8/30).**
+
+La propietaria pidió cerrar e informar 3.6 antes de solicitar continuar 3.7. Esta rama contiene solo Resolver y la migración aditiva 0016. La preparación de 3.7 se conserva localmente en `ejecutor/fase3-3-7-reserva-2026-12-10` @ `99740c6`, sin integrar ni aplicar 0017. [Decisiones, pruebas y límites de 3.6](fases/DECISION-3-6-RESOLVER.md). Cierre pendiente de CI, vista previa, aplicación y comprobación de 0016.
+
 **10-dic-2026 · Tarea 3.5 CERRADA (Hoy con gestos, respuesta inmediata y «Deshacer») y 0015 aplicada. Avance sin cambios: 31 % (8/30); fase 3 con 6/11 tareas.**
 
 Con «Avanza con la 3.5, autorizo y apruebo recomendaciones»:

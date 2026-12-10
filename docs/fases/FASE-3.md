@@ -1,5 +1,9 @@
 # Fase 3 · tarea 3.1 acreditada · 10-dic-2026
 
+## 10-dic-2026 · Tarea 3.6: Resolver, en verificación final
+
+Implementación separada desde `d7c4550`. Cola personal con futuras y sin plazo; acciones directas disponibles, Hecho, Posponer, Proponer sin reasignar, Deshacer y controles equivalentes a los gestos. [Decisiones de 3.6](DECISION-3-6-RESOLVER.md). Aplicación de 0016, CI y despliegue por registrar al cerrar. Se conservan 31 % (8/30); al cerrar 3.6 serán 7/11 tareas de esta fase. La propietaria solicita informar antes de autorizar continuar 3.7; no se integra su preparación ni se aplica 0017.
+
 **10-dic-2026 · Tarea 3.5 CERRADA (Hoy con gestos, respuesta inmediata y «Deshacer») y 0015 aplicada. Avance sin cambios: 31 % (8/30); fase 3 con 6/11 tareas.**
 
 Con «Avanza con la 3.5, autorizo y apruebo recomendaciones»:

@@ -1,5 +1,9 @@
 # Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
 
+## 10-dic-2026 · Encargo vigente: cerrar primero 3.6
+
+Base actual `fase-3` @ `d7c4550`: tareas 3.1, 3.2, 3.3, 3.4, 3.5 y 3.9 cerradas; 31 % (8/30). Resolver (3.6) se verifica en rama independiente, sin adelantar la integración de 3.7. La propietaria pide recibir el informe de 3.6 y luego solicitar autorización para continuar 3.7. Se conservó el trabajo previo en una rama local de reserva. El siguiente hito ponderado sigue siendo 3.3, +4 solo al completar 3.5/3.6/3.7; no se acredita 35 % por cerrar solo Resolver.
+
 **10-dic-2026 · Tarea e hito 3.1 acreditados: 7/30, 27 % ponderado.** La propietaria escribió literalmente «Autorizo integrar ejecutor/fase3-3-1a-2026-12-10 en fase-3». Se ejecutó el procedimiento del dictamen S-6 §5: avance rápido de fase-3 desde `3d2cdfd446f35b3ee7172c788452c5d873a86b10` hasta **`694c9a4a583e5a7928e56cde00d9763cf708b293`**, sin commit de fusión ni reescritura. El criterio 6 quedó cumplido en el commit integrado, después de las comprobaciones de esa rama.
 
 **Evidencia de fase-3 @ 694c9a4 (todos success, intento 1):** [arnés 48578052360](https://github.com/valdivix-coder/norka/actions/runs/48578052360) (520/520 en 61 archivos), [SQL aislado 48578052612](https://github.com/valdivix-coder/norka/actions/runs/48578052612), [navegador completo 48578052353](https://github.com/valdivix-coder/norka/actions/runs/48578052353), con «Arnés completo aprobado». Vercel **`dpl_DRcxrEoy742DfL5Trp9gmpafV3ke` READY**, SHA integrado, rama `fase-3`, `target=null` (vista previa), comprobados por API.

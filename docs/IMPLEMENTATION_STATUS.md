@@ -1,5 +1,9 @@
 # Estado de la implementación
 
+## 10-dic-2026 · 3.6 Resolver en verificación
+
+Rama `ejecutor/fase3-3-6-2026-12-10`, base `d7c4550`: ruta personal desde Hoy; Hecho, Posponer, Proponer y Deshacer; contactos seguros; núcleo y acción autenticada probados; 0016 aditiva preparada. [Evidencia y decisiones](fases/DECISION-3-6-RESOLVER.md). No se acredita otro hito: 31 % (8/30). 3.7 reservada localmente por la instrucción posterior de la propietaria; 0017 no se aplica.
+
 **10-dic-2026 · Tarea 3.5 CERRADA (Hoy con gestos, respuesta inmediata y «Deshacer») y 0015 aplicada. Avance sin cambios: 31 % (8/30); fase 3 con 6/11 tareas.**
 
 Con «Avanza con la 3.5, autorizo y apruebo recomendaciones»:

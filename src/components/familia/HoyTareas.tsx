@@ -1,5 +1,7 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import Link from "@/components/interfaz/Enlace";
+import {resolver as mr} from "@/mensajes/es-CL";
 import { useRouter } from "next/navigation";
 import { AnilloAvance } from "@/components/AnilloAvance";
 import { Icono } from "@/components/Icono";
@@ -242,6 +244,7 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
   const tareaHoja = hoja ? porId.get(hoja.id) : undefined;
   const nadaEnSemana = todas.familia.total === 0 && listas.teToca.length === 0 && listas.semana.length === 0;
   return <>
+    <Link className={`${s.boton} ${s.principal}`} href={`/familia/${familiaId}/resolver`}>{mr.titulo}</Link>
     <section className={s.fila} aria-label={mi.semana} data-avance={avance.familia.total}>
       {avance.familia.total > 0
         ? <AnilloAvance tamano="grande" nombre={nombreFiltro ?? ma.familia} alDia={avance.familia.alDia} proximas={avance.familia.proximas}

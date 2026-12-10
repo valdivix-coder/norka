@@ -158,6 +158,26 @@ for n,(titulo,fecha,hora,ejecutor,persona,ambito) in enumerate([
     tablas["tareas"].append({"id":f"00000000-0000-4000-8000-{n+540:012d}","familia_id":FAMILIA_GESTOS,"titulo":titulo,
         "plazo_fecha":fecha.isoformat(),"plazo_hora":hora,"estado":"pendiente","por_revisar":False,"persona_a_cargo_id":persona,
         "ambito_id":ambito,"ejecutor_id":ejecutor,"captura_id":None,"revision":0,"cerrada_por":None,"cerrada_en":None,"creado_en":ahora.isoformat()})
+# 3.6: familia sintética independiente; no altera las pruebas de Hoy.
+FAMILIA_RESOLVER="00000000-0000-4000-8000-000000000701"
+CUENTA_RESOLVER="00000000-0000-4000-8000-000000000702"
+PERSONA_RESOLVER="00000000-0000-4000-8000-000000000703"
+INTEGRANTE_RESOLVER="00000000-0000-4000-8000-000000000705"
+OTRO_RESOLVER="00000000-0000-4000-8000-000000000706"
+AMBITO_RESOLVER="00000000-0000-4000-8000-000000000704"
+TOKEN_RESOLVER="f"*43
+RESP_RESOLVER="00000000-0000-4000-8000-000000000710"
+tablas["sesiones"].append(dict(tablas["sesiones"][0],cuenta_id=CUENTA_RESOLVER,hash_token=hashlib.sha256(TOKEN_RESOLVER.encode()).hexdigest()))
+tablas["cuentas"].extend([dict(id=CUENTA_RESOLVER,nombre="QA Mar",correo="gestion@example.invalid"),dict(id="00000000-0000-4000-8000-000000000707",nombre="QA Luz",correo="gestion-luz@example.invalid")])
+tablas["familias"].append(dict(id=FAMILIA_RESOLVER,nombre="Familia QA gestión"))
+for ident,cuenta,nombre in [(INTEGRANTE_RESOLVER,CUENTA_RESOLVER,"QA Mar"),(OTRO_RESOLVER,"00000000-0000-4000-8000-000000000707","QA Luz")]:
+    tablas["integrantes"].append(dict(tablas["integrantes"][0],id=ident,cuenta_id=cuenta,familia_id=FAMILIA_RESOLVER,nombre=nombre,cuentas={"nombre":nombre},familias={"nombre":"Familia QA gestión"}))
+tablas["personas_a_cargo"].append(dict(base,id=PERSONA_RESOLVER,familia_id=FAMILIA_RESOLVER,tipo="hogar",nombre="El hogar",color="ambito-hogar",icono="puerta"))
+tablas["ambitos"].append(dict(id=AMBITO_RESOLVER,familia_id=FAMILIA_RESOLVER,nombre="Hogar",nombre_base="Hogar",color="ambito-hogar",icono="puerta",orden=1,exige_plazo=False,revision=0,archivada=False))
+tablas["responsabilidades"].append(dict(id=RESP_RESOLVER,familia_id=FAMILIA_RESOLVER,titulo="QA ordenar patio",persona_a_cargo_id=PERSONA_RESOLVER,ambito_id=AMBITO_RESOLVER,titular_id=INTEGRANTE_RESOLVER,estado="activa",revision=0,recurrencia=None,minutos_estimados=15,seguimiento_meses=None,telefono="+56911111111",enlace="https://example.invalid/qa",plantilla=None))
+for n,titulo in enumerate(["QA llamar al jardín","QA ordenar la mesa","QA preparar materiales"]):
+    tablas["tareas"].append(dict(id=f"00000000-0000-4000-8000-{720+n:012d}",familia_id=FAMILIA_RESOLVER,titulo=titulo,persona_a_cargo_id=PERSONA_RESOLVER,ambito_id=AMBITO_RESOLVER,ejecutor_id=INTEGRANTE_RESOLVER,plazo_fecha=(HOY_CHILE+timedelta(days=n-1)).isoformat(),plazo_hora=None,estado="pendiente",por_revisar=False,revision=0,responsabilidad_id=RESP_RESOLVER,minutos_estimados=15,cerrada_por=None,cerrada_en=None,creado_en=ahora.isoformat()))
+
 # Registro de llamadas a cambiar_tarea y falla programada: así la prueba comprueba cuándo se envía cada cambio.
 llamadas_cambio=[]
 fallas_cambio=[]
@@ -242,6 +262,19 @@ class REST(BaseHTTPRequestHandler):
                 if propuesta:tablas["propuestas"].append(dict(id=propuesta,familia_id=d["p_familia"],de_id=autor["id"],para_id=d["p_para"],responsabilidad_id=d["p_responsabilidad"],tipo="nueva_responsabilidad",estado="enviada"))
                 tablas["actividad"].append(dict(familia_id=d["p_familia"],objeto_id=d["p_responsabilidad"],tipo="responsabilidad_agregada",en_actividad=True))
                 self.responder_json(200,resultado);return
+        if self.path == "/rest/v1/rpc/proponer_objeto":
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:
+                autor=next((i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["cuenta_id"]==d["p_cuenta"] and i["estado"]=="activo"),None)
+                if not autor:self.responder_json(400,{"message":"FUERA_DE_FAMILIA"});return
+                tabla="tareas" if d["p_objeto"]=="tarea" else "responsabilidades"
+                objeto=next((x for x in tablas[tabla] if x["id"]==d["p_objeto_id"] and x["familia_id"]==d["p_familia"]),None)
+                if not objeto:self.responder_json(400,{"message":"OBJETO_NO_DISPONIBLE"});return
+                anterior=next((p for p in tablas["propuestas"] if p["id"]==d["p_propuesta"]),None)
+                if not anterior:
+                    if objeto["revision"]!=d["p_revision"]:self.responder_json(400,{"message":"CONFLICTO_REVISION"});return
+                    tablas["propuestas"].append(dict(id=d["p_propuesta"],familia_id=d["p_familia"],de_id=autor["id"],para_id=d["p_para"],tipo="tarea" if tabla=="tareas" else "cambio_titular",objeto_id=d["p_objeto_id"],estado="enviada"))
+                self.responder_json(200,dict(estado="enviada",propuesta_id=d["p_propuesta"]));return
         if self.path == "/rest/v1/rpc/cambiar_tarea":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:
@@ -302,6 +335,9 @@ class REST(BaseHTTPRequestHandler):
             self.send_header("Location", retorno + "?code=codigo-solo-qa")
             self.send_header("Content-Length", "0")
             self.end_headers()
+            return
+        if u.path == "/qa/resolver":
+            with lock: self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==FAMILIA_RESOLVER] for t in ("tareas","responsabilidades","propuestas")})
             return
         if u.path == "/qa/llamadas-cambio":
             with lock: self.responder_json(200,llamadas_cambio)
