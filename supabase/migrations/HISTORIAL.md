@@ -27,4 +27,6 @@
 
 | 0008_resultados_interpretados.sql | 20261210190426 | 10-dic-2026 | apply_migration con la instrucción de la propietaria («autorizo… aplicar migraciones necesarias (revisa y ajusta el estado de la 0008)»); archivo sin cambios, SHA-256 05126cf4…bc0d; antes `nueva=true` y prerrequisitos presentes (actividad 6/6, propuestas 6/6); después: invoker, anon/authenticated sin permiso, service_role con permiso; md5 del cuerpo 9cd7159e… idéntico al archivo; asesores sin hallazgos nuevos. Queda fuera de orden numérico porque se aplicó después de 0014; la CI aislada ya la probaba sobre 0010–0014 |
 
+| 0015_cambiar_tarea.sql | 20261210203536 | 10-dic-2026 | apply_migration con «Avanza con la 3.5, autorizo y apruebo recomendaciones»; archivo sin cambios, SHA-256 39e0042d…816d; antes `false/true/true/true`; después: invoker, search_path vacío, solo service_role; md5 del cuerpo 3158071c… idéntico al archivo; asesores sin hallazgos nuevos |
+
 La versión 20261121030000 de 0001 es una hora asignada al registrar (queda antes de 0002). Las migraciones nuevas se aplican con apply_migration y se guardan aquí con su versión.

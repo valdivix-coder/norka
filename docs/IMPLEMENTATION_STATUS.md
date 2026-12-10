@@ -1,5 +1,18 @@
 # Estado de la implementación
 
+**10-dic-2026 · Tarea 3.5 CERRADA (Hoy con gestos, respuesta inmediata y «Deshacer») y 0015 aplicada. Avance sin cambios: 31 % (8/30); fase 3 con 6/11 tareas.**
+
+Con «Avanza con la 3.5, autorizo y apruebo recomendaciones»:
+
+- **Hoy** muestra «Te toca hoy» (mis tareas de hoy y vencidas) y «Esta semana» (toda la familia, por día), con filtros por persona a cargo y ámbito. El anillo se recalcula en cada toque.
+- **Gestos (guía §7.3):** deslizar a la derecha = Hecho; a la izquierda = Posponer a mañana; mantener = menú; tocar = detalle con Editar, Cambiar plazo y Descartar. El círculo de cada fila es Hecho en un toque.
+- **«Deshacer» 5 s:** Hecho, Posponer y Descartar se envían al cerrarse el aviso. Si falla la red, el cambio sigue en pantalla con «Reintentar». Sin conexión, se guarda y se envía al volver.
+- **0015** (`cambiar_tarea`) aplicada sin cambios (`20261210203536`): antes `false|true|true|true`; después permisos correctos, md5 idéntico y asesores sin hallazgos nuevos.
+- **Evidencia:** arnés 725/725; navegador local en verde (QA hoy-gestos: 11 controles, 0 axe); CI arnes, sql y recorrido en verde.
+- **Hallazgo H-3.5-1:** los tiempos de la guía se leían 1000 veces más cortos; las hojas y los resortes ya entregados duran un cuadro. Se corrigió solo en los gestos nuevos y se propone como tarea aparte.
+
+Producción intacta (main @ 75f8600). **Siguiente: 3.6** (Resolver). Vuelta atrás: revertir commits; `drop function` solo con orden del auditor. Detalle: [DECISION-3-5-HOY.md](fases/DECISION-3-5-HOY.md).
+
 **10-dic-2026 · Tarea 3.9 CERRADA (Buscar) y 0008 aplicada. Grupo 3.2+3.3+3.4+3.9 completo: hito 3.2 acreditado, avance 27 % → 31 % (8/30); fase 3 con 5/11 tareas.**
 
 Con la instrucción «Avanza con la 3.9, autorizo… aplicar migraciones necesarias (revisa y ajusta el estado de la 0008)»:
