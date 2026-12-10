@@ -15,4 +15,6 @@
 
 | 0009_laboratorio_evaluaciones.sql | 20261203200738 | 3-dic-2026 | apply_migration con autorización expresa de Simón («te autorizo a implementar los cambios en Supabase», 17:06); probada antes en transacción con rollback (inserción, RLS activa, anon sin permiso) |
 
+| 0010_activar_plantillas.sql | 20261210140731 | 10-dic-2026 | apply_migration con la autorización registrada de la propietaria y aprobación S-4 del auditor (SHA-256 e4b48209…2e80); antes 0/true/true; después aprobado |
+
 La versión 20261121030000 de 0001 es una hora asignada al registrar (queda antes de 0002). Las migraciones nuevas se aplican con apply_migration y se guardan aquí con su versión.
