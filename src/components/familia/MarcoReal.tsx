@@ -2,7 +2,7 @@
 import {flushSync} from "react-dom";
 import {recordarFamiliaAccion} from "@/app/familia/ultima-acciones";
 import {MedicionRecibo,tocarCapturaMedida,teclaCapturaMedida,guardarCapturaMedida} from "@/lib/medicion-captura-web";
-import { createContext,useContext,useState,useSyncExternalStore,useEffect,useRef,useCallback,useMemo,type ReactNode } from "react";
+import { createContext,useContext,useState,useSyncExternalStore,useEffect,useLayoutEffect,useRef,useCallback,useMemo,type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useDictado } from "@/components/voz/useDictado";
 import { GrabadoraVoz } from "@/components/laboratorio/GrabadoraVoz";
@@ -150,8 +150,17 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     flushSync(()=>{ponerReciboMedido(null);abrir(true);});
     campoCaptura.current?.focus({preventScroll:true});
   }
-  return <captura.Provider value={abrirCaptura}>
-    <gestionCaptura.Provider value={{abrir:abrirGestion,bloqueada:ocupada||!enLinea||editando||abierta||grabando}}>
+  // Valores de contexto estables: si cambiaran en cada render (por ejemplo, cuando la captura sin conexión
+  // termina de prepararse justo al abrir), React volvería a dibujar la pantalla en el teléfono antes de revelar
+  // la del servidor y dejaría una copia oculta en el documento. Las funciones se leen siempre en su última versión.
+  const ultimas=useRef({abrirGestion,abrirCaptura});
+  useLayoutEffect(()=>{ultimas.current={abrirGestion,abrirCaptura};});
+  const abrirCapturaEstable=useCallback(()=>ultimas.current.abrirCaptura(),[]);
+  const abrirGestionEstable=useCallback((tarea:TareaCapturada,descartar=false)=>ultimas.current.abrirGestion(tarea,descartar),[]);
+  const bloqueada=ocupada||!enLinea||editando||abierta||grabando;
+  const valorGestion=useMemo(()=>({abrir:abrirGestionEstable,bloqueada}),[abrirGestionEstable,bloqueada]);
+  return <captura.Provider value={abrirCapturaEstable}>
+    <gestionCaptura.Provider value={valorGestion}>
     <Marco baseRuta={`/familia/${familiaId}`} nombrePerfil={nombre} colorPerfil={color}
       logotipo={logotipo} isotipo={isotipo} abrirCaptura={abrirCaptura}
       extra={objetivo?<HojaInferior titulo={objetivo.descartar?textos.eliminar:textos.editar} cerrar={()=>{if(!cambiando.current){ponerObjetivo(null);ponerErrorEdicion("");}}}>

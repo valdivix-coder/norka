@@ -59,3 +59,29 @@
 - Sin pantallas propias de tarea y responsabilidad hasta 3.5 y 3.7.
 - Las fechas clave propias y las fichas de pago se sumarán cuando existan sus tablas.
 - **Vuelta atrás:** revertir los commits de la rama. Buscar vuelve a encontrar solo personas a cargo. No hay datos que deshacer (las búsquedas recientes viven en el teléfono).
+
+## 5. Error real corregido: contexto inestable en MarcoReal
+
+**Síntoma.** El recorrido de navegador falló en la CI de `1a81b4b`, en `marca-remo.py:83`. Es el mismo fallo intermitente que se vio en 3.3 y 3.4: aparecen dos ilustraciones «calma» y una está oculta.
+
+**Causa encontrada.** Se registró, con un observador del documento, cuándo aparece y desaparece cada copia:
+- `MarcoReal` entregaba a toda la app un objeto de contexto nuevo en cada render (`gestionCaptura.Provider value={{…}}`) y funciones nuevas (`abrirCaptura`).
+- Al abrir la app, la captura sin conexión termina de prepararse y `MarcoReal` se vuelve a dibujar. El contexto «cambia» y obliga a React a redibujar Hoy en el teléfono antes de revelar la versión del servidor, que React retrasa unos 300 ms.
+- La copia del servidor queda oculta en el documento hasta que React la retira.
+
+Es un trabajo extra real: toda la pantalla se dibujaba dos veces al abrir.
+
+**Corrección (código, no prueba).**
+- Valores de contexto estables (`useMemo` y `useCallback`).
+- Las funciones leen su última versión desde una referencia.
+
+**Medición local** (96 muestras por corrida):
+
+| Corrida | Muestras con copia oculta |
+|---|---|
+| Antes de la corrección | 2 a 15 por corrida |
+| Después, 8 corridas | 0, 1, 0, 1, 2, 2, 0, 1 |
+
+En 40 cargas trazadas, la superposición restante dura unos 20 ms y aparece solo en la primera carga en frío. Ocurre dentro de la propia revelación animada de React (`$RV`, por las transiciones de pantalla), no por un nuevo dibujo de la app.
+
+Nunca hubo dos ilustraciones visibles. La prueba no se modificó.
