@@ -32,3 +32,31 @@ Vuelta atrás: revertir exclusivamente las pruebas nuevas y sus conexiones en lo
 - Durante la construcción del arnés nuevo se corrigieron su exportación del archivo de reloj, compatibilidad de Date.parse/UTC con la instrumentación de Next y un selector que suponía un botón ausente. No eran fallos del producto ni se cambiaron aserciones de pruebas preexistentes.
 
 Falta CI completa e integración para dar 3.11 por cerrada; no se pide todavía la aprobación de la fase.
+
+## Cierre sobre el commit integrado · 11-dic-2026
+
+**3.11 cerrada técnicamente**, con avance rápido de fase-3 desde 45a91fa a **d05b046dd2c79ce77c285afaf6a1552da88e22d8**. Sin commits de fusión ni reescritura.
+
+| Comprobación | Rama de trabajo | Commit integrado en fase-3 |
+|---|---|---|
+| Arnés 796/796, 77 archivos, tipos/lint | [48882393245](https://github.com/valdivix-coder/norka/actions/runs/48882393245) success | [48883555611](https://github.com/valdivix-coder/norka/actions/runs/48883555611) success |
+| PostgreSQL aislado, toda la batería | [48882393453](https://github.com/valdivix-coder/norka/actions/runs/48882393453) success | [48883555529](https://github.com/valdivix-coder/norka/actions/runs/48883555529) success |
+| Navegador completo, incluida semana | [48882393257](https://github.com/valdivix-coder/norka/actions/runs/48882393257) success | [48883555398](https://github.com/valdivix-coder/norka/actions/runs/48883555398) success |
+
+Vercel integrado: **dpl_BZwzvY2RF18uxjghqs7VuDKPkuao**, READY, SHA d05b046dd2c79ce77c285afaf6a1552da88e22d8, ref fase-3, target null, gru1. Rama de trabajo: dpl_D1xJkoooVFDeULZoJMHuebpsTEto READY con el mismo código.
+
+Evidencia sintética: [resultados diarios y axe/JS](evidencia-3-11/semana.json), [claro 360](evidencia-3-11/semana-claro-360.png), [oscuro 360](evidencia-3-11/semana-oscuro-360.png), [SQL local](evidencia-3-11/sql-semana.txt) y [líneas literales SQL CI de fase-3](evidencia-3-11/sql-ci-fase-3.txt). El navegador de CI verifica también la aserción previa a medianoche chilena. No se modificaron pantallas, marca ni componentes gráficos; se usaron los existentes de la guía 4.0.
+
+| Día simulado | Total semanal | Hechas | Vencidas |
+|---|---:|---:|---:|
+| 14-dic | 11 | 2 | 0 |
+| 15-dic | 12 | 5 | 0 |
+| 16-dic | 13 | 8 | 0 |
+| 17-dic | 14 | 10 | 0 |
+| 18-dic | 15 | 12 | 0 |
+| 19-dic | 16 | 14 | 0 |
+| 20-dic | 17 | 16 | 0 |
+
+El único pendiente final es la propuesta no aceptada: no se reasigna a otra persona. Pago único por 45.000, idempotencia del pago y propuesta acreditada en SQL; UI acredita la interacción, las fechas y el resultado. Ninguna llamada ni mensaje externo se envió.
+
+**11/11 tareas técnicas cerradas; 39 % ponderado y 10/30 hitos.** No se acredita 43 %, no se aprueba fase 3 y no se abre fase 4. [Acta propuesta](ACTA-PUERTA-FASE-3.md) y consulta S-8 preparadas para el auditor conforme a ENCARGO-EJECUTOR §5. El registro posterior a d05b046 solo agrega documentación y evidencia; el código probado no cambia.

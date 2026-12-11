@@ -1,0 +1,65 @@
+{
+  "dias": [
+    {
+      "dia": "2026-12-14",
+      "total": 11,
+      "hechas": 2,
+      "vencidas": 0,
+      "recurrencias_unicas": 14
+    },
+    {
+      "dia": "2026-12-15",
+      "total": 12,
+      "hechas": 5,
+      "vencidas": 0,
+      "recurrencias_unicas": 15
+    },
+    {
+      "dia": "2026-12-16",
+      "total": 13,
+      "hechas": 8,
+      "vencidas": 0,
+      "recurrencias_unicas": 16
+    },
+    {
+      "dia": "2026-12-17",
+      "total": 14,
+      "hechas": 10,
+      "vencidas": 0,
+      "recurrencias_unicas": 17
+    },
+    {
+      "dia": "2026-12-18",
+      "total": 15,
+      "hechas": 12,
+      "vencidas": 0,
+      "recurrencias_unicas": 18
+    },
+    {
+      "dia": "2026-12-19",
+      "total": 16,
+      "hechas": 14,
+      "vencidas": 0,
+      "recurrencias_unicas": 19
+    },
+    {
+      "dia": "2026-12-20",
+      "total": 17,
+      "hechas": 16,
+      "vencidas": 0,
+      "recurrencias_unicas": 20
+    }
+  ],
+  "errores_js": [],
+  "axe": [
+    {
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "tema": "claro",
+      "violaciones": []
+    }
+  ],
+  "aislamiento": "familia ajena no muestra Hoy"
+}

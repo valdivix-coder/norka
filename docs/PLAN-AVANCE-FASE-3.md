@@ -1,5 +1,15 @@
 # Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
 
+## 11-dic-2026 · 3.11 CERRADA técnicamente e integrada · puerta de fase 3 pendiente
+
+Semana automática de siete días con tres integrantes y dos personas a cargo sintéticas, aprobada en núcleo, PostgreSQL 17 aislado y pantallas sobre REST de prueba. Resultado coincidente: **16/17 tareas hechas**, un pago manual de 45.000, una propuesta pendiente sin reasignación, reejecución sin duplicados y aislamiento. Cambio de día chileno comprobado en cliente/servidor local, no a medianoche UTC. Capturas 360 px claro/oscuro, axe 0 y JS 0.
+
+Código integrado por avance rápido **45a91fa → d05b046dd2c79ce77c285afaf6a1552da88e22d8**. En fase-3, todos success: [arnés 48883555611](https://github.com/valdivix-coder/norka/actions/runs/48883555611) (**796/796**, 77 archivos), [SQL 48883555529](https://github.com/valdivix-coder/norka/actions/runs/48883555529), [navegador completo 48883555398](https://github.com/valdivix-coder/norka/actions/runs/48883555398). Vercel **dpl_BZwzvY2RF18uxjghqs7VuDKPkuao** READY, SHA correcto, fase-3, target null. Sin nuevas dependencias ni migraciones; Supabase real no se consultó en esta tarea.
+
+**Fase 3: 11/11 tareas técnicas cerradas (100 % de tareas; fase aún no aprobada).** Avance transversal **39 %, 10/30 hitos**, pesos **3 + 9×4 = 39/100**. El hito 3.5 (+4 → 43 %) requiere revisión S-8 y la frase posterior de la propietaria «apruebo la fase 3», que no se da por recibida. No se abre fase 4. IA conserva V6 aprobado (47/50, cero invenciones tras revisión humana), sin evaluación nueva.
+
+[Decisión y evidencia](fases/DECISION-3-11-SEMANA.md) · [Acta propuesta para revisión S-8](fases/ACTA-PUERTA-FASE-3.md). NO VERIFICADO: iPhone físico, llamadas/envíos externos y cron/Web Push reales; no los acredita esta simulación. Los sellos now() de SQL siguen siendo los de la transacción real, mientras el calendario se pasa por parámetros. H-3.5-1 sigue abierto. Vuelta atrás: revertir solo pruebas y runners con un commit probado; no hay esquema ni datos reales que revertir. Antecedentes conservados, main/producción/prompts/corpus intactos.
+
 ## 11-dic-2026 · 3.10 CERRADA e integrada · 39 % ponderado
 
 Contacto contextual desde perfiles, avatares, tareas, propuestas y Resolver; Llamar/WhatsApp juntos, sin envío automático. Sin teléfono, pedido idempotente con aviso y límite semanal impuesto en la base. [Decisiones, evidencia, límites y vuelta atrás](fases/DECISION-3-10-CONTACTO.md).

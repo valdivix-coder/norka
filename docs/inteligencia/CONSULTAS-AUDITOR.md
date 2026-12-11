@@ -1,5 +1,20 @@
 # Consultas al auditor
 
+## 11-dic-2026 · S-8 · puerta de fase 3 tras cerrar 3.11
+
+```text
+CONSULTA AL AUDITOR · 2026-12-11 · señal S-8 · cierre de fase 3
+Rama: ejecutor/fase3-3-11-2026-12-11; código integrado en fase-3 @ d05b046dd2c79ce77c285afaf6a1552da88e22d8; registro documental posterior en la misma rama.
+Contexto: 3.1–3.11 cerradas técnicamente (11/11). Se mantienen 39 %, 10/30 hitos. No hay frase «apruebo la fase 3» ni apertura de fase 4.
+Evidencia: en fase-3, arnés 48883555611 success (796/796), SQL 48883555529 success y navegador completo 48883555398 success. Vercel dpl_BZwzvY2RF18uxjghqs7VuDKPkuao READY, SHA integrado, target null. ACTA-PUERTA-FASE-3.md; DECISION-3-11-SEMANA.md; evidencia-3-11/.
+Resultado: 7 días, 3 integrantes, 2 personas a cargo, totales/hechas finales 17/16, un pago 45000, una propuesta sin reasignación, recurrencias y recordatorios sin duplicados, Resolver, contacto, medianoche en America/Santiago y aislamiento. Axe 0 claro/oscuro a 360 px y JS 0.
+Límites: REST sintético y PostgreSQL aislado por separado. Los parámetros simulan fechas de proceso; los sellos now() de SQL no se falsifican. H-3.5-1 abierto. Sin migraciones, datos reales, IA, main ni producción. El último registro solo modifica documentos y evidencias.
+Propuesta: emitir dictamen final sobre la puerta técnica y entregar el encargo concreto para pedir/registrar la frase de la propietaria y acreditar el hito 3.5 (+4 → 43 %, 11/30), conservando todo el historial.
+Alternativas: aprobar la puerta técnica; o enumerar solo bloqueantes reproducibles con criterio, evidencia y corrección mínima, distinguiéndolos de mejoras posteriores. No repetir V6 ni exigir pruebas físicas fuera de la puerta.
+Qué NO hice: no pedí ni registré la aprobación de fase 3 antes de tu revisión, no acredité 43 % y no inicié fase 4.
+Pregunta: ¿acreditas 3.11 y autorizas solicitar «apruebo la fase 3»? Entrega el procedimiento de cierre/continuidad, rama y archivos permitidos, evidencia que debe conservarse y condiciones de apertura de fase 4; evita nuevas rondas si no hay bloqueantes.
+```
+
 ## 10-dic-2026 · S-6 · cierre técnico de 3.1, etapas B y C
 
 ```text
