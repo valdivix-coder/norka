@@ -7,4 +7,36 @@
 | 0003_sesiones.sql | 20261124212830 | 24-nov-2026 | apply_migration, con autorización escrita de Simón |
 | 0004_familias_e_invitaciones.sql | 20261125113029 | 25-nov-2026 | apply_migration, con autorización escrita de Simón |
 
+| 0005_captura.sql | 20261126030716 | 26-nov-2026 | apply_migration; prueba con rollback y RPC de servidor |
+
+| 0006_editar_captura.sql | 20261126031155 | 26-nov-2026 | apply_migration; prueba de revisión, autor y original con rollback |
+
+| 0007_interpretacion.sql | 20261126145358 | 26-nov-2026 | apply_migration con autorización expresa; pruebas aisladas y en transacción con rollback; RLS y funciones verificadas |
+
+| 0009_laboratorio_evaluaciones.sql | 20261203200738 | 3-dic-2026 | apply_migration con autorización expresa de Simón («te autorizo a implementar los cambios en Supabase», 17:06); probada antes en transacción con rollback (inserción, RLS activa, anon sin permiso) |
+
+| 0010_activar_plantillas.sql | 20261210140731 | 10-dic-2026 | apply_migration con la autorización registrada de la propietaria y aprobación S-4 del auditor (SHA-256 e4b48209…2e80); antes 0/true/true; después aprobado |
+
+| 0011_recurrencia.sql | 20261210160144 | 10-dic-2026 | apply_migration con la frase de la propietaria «Autorizo aplicar la migración 0011 de recurrencia en Supabase» y aprobación del auditor (SHA-256 16d4e70b…42ce); antes false/false/false/0; después aprobado; cuerpos md5 idénticos al archivo |
+
+| 0012_proceso_diario.sql | 20261210160519 | 10-dic-2026 | apply_migration para cerrar la etapa C pedida por la propietaria (SHA-256 f1876e28…bdad); pg_cron 1.6.4 y dos trabajos 09:00/10:00 UTC; antes false/true; después aprobado. La CI aislada lo omite (sin pg_cron) |
+
+| 0013_recordatorios.sql | 20261210172644 | 10-dic-2026 | apply_migration con la instrucción de la propietaria («estoy de acuerdo con crear y agregar la tabla… implementala»); SHA-256 4a377d6c…c4c8; antes false/false/0/true; después aprobado; md5 de los 3 cuerpos idénticos al archivo |
+
+| 0014_proceso_diario_recordatorios.sql | 20261210172712 | 10-dic-2026 | apply_migration (misma instrucción); SHA-256 01da4f9b…b524; dos trabajos 09:05/10:05 UTC; ejecución real observada 17:29 UTC (trabajo temporal eliminado). La CI aislada lo omite (sin pg_cron) |
+
+| 0008_resultados_interpretados.sql | 20261210190426 | 10-dic-2026 | apply_migration con la instrucción de la propietaria («autorizo… aplicar migraciones necesarias (revisa y ajusta el estado de la 0008)»); archivo sin cambios, SHA-256 05126cf4…bc0d; antes `nueva=true` y prerrequisitos presentes (actividad 6/6, propuestas 6/6); después: invoker, anon/authenticated sin permiso, service_role con permiso; md5 del cuerpo 9cd7159e… idéntico al archivo; asesores sin hallazgos nuevos. Queda fuera de orden numérico porque se aplicó después de 0014; la CI aislada ya la probaba sobre 0010–0014 |
+
+| 0015_cambiar_tarea.sql | 20261210203536 | 10-dic-2026 | apply_migration con «Avanza con la 3.5, autorizo y apruebo recomendaciones»; archivo sin cambios, SHA-256 39e0042d…816d; antes `false/true/true/true`; después: invoker, search_path vacío, solo service_role; md5 del cuerpo 3158071c… idéntico al archivo; asesores sin hallazgos nuevos |
+
 La versión 20261121030000 de 0001 es una hora asignada al registrar (queda antes de 0002). Las migraciones nuevas se aplican con apply_migration y se guardan aquí con su versión.
+
+| 0016_proponer_objeto.sql | 20261210225052 | 10-dic-2026 | apply_migration con la autorización de la propietaria para las migraciones necesarias de 3.6; SHA-256 5b77ec57…f81ad; función ausente antes; después invoker, search_path vacío y execute solo service_role; pruebas solo en PostgreSQL aislado |
+
+| 0017_edicion_familia.sql | 20261211045537 | 11-dic-2026 | apply_migration con autorización de la propietaria para terminar 3.7 y sus migraciones necesarias; SHA-256 048769f4be9d521e48ff560ebdd736315eb1229fcf45f68a72ec353fa3312d32; antes 0/true/true/0; después aprobado, ocho cuerpos md5 idénticos, invoker/search_path vacío/execute solo service_role. QA solo aislada; RLS cerrada para plantillas propias |
+
+| 0018_fichas_de_pago.sql | 20261211062842 | 11-dic-2026 | apply_migration con la autorización vigente de migraciones para terminar la fase; SHA-256 f4b1aba4dac43c89ae3a0bb6aa018a95d2ed5fd25579d6c28fef6cdea090b439; antes true/true/true/0/true/true; cuatro cuerpos md5 idénticos, invoker, search_path vacío y execute solo service_role; la verificación posterior detectó UPDATE/DELETE heredados por service_role en pagos y se corrigió con 0019. QA solo aislada |
+
+| 0019_pagos_inmutables.sql | 20261211063314 | 11-dic-2026 | apply_migration correctiva de 0018; SHA-256 49fc3276d9d9fa4cd3943259904a58a885b9e1124ceb7c689db1834b903884c4; antes true/true (privilegios por omisión de Supabase); después 0018_despues y 0019_despues sin error: pagos solo SELECT/INSERT, fichas sin DELETE. Control negativo reproducido en PostgreSQL aislado; la CI ahora simula esos privilegios por omisión |
+
+| 0020_pedir_telefono.sql | 20261211173706 | 11-dic-2026 | apply_migration con autorización textual registrada en DECISION-3-10-CONTACTO; bytes exactos SHA-256 3dc115bf48c2bc863fae89bf14f7cc304a4e4b85f82a19908a291095cd814d5a. Antes true/true/true; después 0020_despues sin error, cuerpo md5 0ea518f07f16ee7926a1f54fc03bc435 idéntico al archivo, invoker/search_path vacío, EXECUTE solo service_role, tablas solo SELECT/INSERT y RLS cerrada. Asesores: dos INFO esperados adicionales, WARN previo sin cambios. QA exclusivamente aislada; sin filas familiares leídas |

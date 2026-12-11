@@ -1,0 +1,11 @@
+import {it,expect,vi,beforeEach,afterEach} from 'vitest';
+const d=vi.hoisted(()=>({cuenta:vi.fn(),familia:vi.fn()}));
+vi.mock('../../src/lib/familia/cuenta',()=>({cuentaActual:d.cuenta,familiaDeCuenta:d.familia}));
+vi.mock('../../src/lib/entrada/servidor',()=>({configuracion:()=>({url:'https://qa.example.invalid',claveServicio:'qa'})}));
+import {pedirTelefonoAccion} from '../../src/app/familia/contacto-acciones';
+const id=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+beforeEach(()=>{vi.resetAllMocks();d.cuenta.mockResolvedValue(id(2));d.familia.mockResolvedValue({});});afterEach(()=>vi.unstubAllGlobals());
+it('sin sesión o con sesión cambiada no lee ni solicita',async()=>{const f=vi.fn();vi.stubGlobal('fetch',f);for(const cuenta of [null,id(99)]){d.cuenta.mockResolvedValue(cuenta);expect(await pedirTelefonoAccion(id(1),id(2),{id:id(3),paraId:id(4)})).toEqual({ok:false});}expect(f).not.toHaveBeenCalled();expect(d.familia).not.toHaveBeenCalled();});
+it('rechaza campos adicionales y cuenta de otra familia antes del RPC',async()=>{const f=vi.fn();vi.stubGlobal('fetch',f);expect((await pedirTelefonoAccion(id(1),id(2),{id:id(3),paraId:id(4),telefono:'+56912345678'})).ok).toBe(false);d.familia.mockRejectedValue(new Error('FUERA_DE_FAMILIA'));expect((await pedirTelefonoAccion(id(1),id(2),{id:id(3),paraId:id(4)})).ok).toBe(false);expect(f).not.toHaveBeenCalled();});
+it('reintenta con id constante y no envía teléfonos al servidor',async()=>{const f=vi.fn<typeof fetch>(async()=>Response.json({estado:'enviado'}));vi.stubGlobal('fetch',f);const pedido={id:id(3),paraId:id(4)};expect((await pedirTelefonoAccion(id(1),id(2),pedido)).ok).toBe(true);await pedirTelefonoAccion(id(1),id(2),pedido);expect(f.mock.calls[0][1]?.body).toBe(f.mock.calls[1][1]?.body);expect(JSON.parse(String(f.mock.calls[0][1]?.body))).toEqual({p_familia:id(1),p_cuenta:id(2),p_id:id(3),p_para:id(4)});});
+it('errores y respuestas inválidas no filtran mensajes privados',async()=>{vi.stubGlobal('fetch',async()=>Response.json({estado:'dato privado'}));expect(await pedirTelefonoAccion(id(1),id(2),{id:id(3),paraId:id(4)})).toEqual({ok:false});});

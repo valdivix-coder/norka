@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import { interfaz as m } from "@/mensajes/es-CL";
 import { Icono } from "@/components/Icono";
 import {
@@ -23,16 +23,32 @@ export function HojaInferior({
   const origen = useRef<number | null>(null);
   const cancelarResorte = useRef<(() => void) | undefined>(undefined);
   const cerrando = useRef(false);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const hoja = ref.current!;
     const previo = document.activeElement as HTMLElement | null;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    // Safari mantiene el viewport de diseño al abrir el teclado. La hoja se
+    // ancla al área realmente visible y no queda detrás del teclado.
+    const viewport=window.visualViewport;
+    const ajustar=()=>{
+      if(!viewport)return;
+      const oculta=Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop);
+      hoja.style.setProperty("--hoja-teclado",`${oculta}px`);
+      hoja.style.setProperty("--hoja-alto-visible",`${viewport.height}px`);
+      hoja.toggleAttribute("data-teclado",oculta>0);
+    };
+    ajustar();
+    viewport?.addEventListener("resize",ajustar);
+    viewport?.addEventListener("scroll",ajustar);
     hoja.showModal();
+    hoja.querySelector<HTMLElement>("[data-enfoque-inicial]")?.focus({preventScroll:true});
     if (!movimientoReducido())
       cancelarResorte.current = volverConResorte(hoja, hoja.clientHeight);
     return () => {
       cancelarResorte.current?.();
+      viewport?.removeEventListener("resize",ajustar);
+      viewport?.removeEventListener("scroll",ajustar);
       hoja.close();
       document.body.style.overflow = overflow;
       previo?.focus();

@@ -122,16 +122,18 @@ export function Vacio({
   tipo,
   titulo,
   ayuda,
+  ilustracion,
   children,
 }: {
   tipo?: Parameters<typeof Ilustracion>[0]["tipo"];
   titulo: string;
   ayuda?: string;
+  ilustracion?: ReactNode;
   children?: ReactNode;
 }) {
   return (
     <section className={s.vacio}>
-      <Ilustracion tipo={tipo} />
+      {ilustracion ?? <Ilustracion tipo={tipo} />}
       <p>{titulo}</p>
       {ayuda && <p className={s.suave}>{ayuda}</p>}
       {children}

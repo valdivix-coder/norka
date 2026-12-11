@@ -3,7 +3,7 @@ import s from "./interfaz.module.css";
 export function MarcaDelTema({
   pieza,
 }: {
-  pieza: "logotipo" | "isotipo" | "conjunto-vertical";
+  pieza: "logotipo" | "isotipo" | "firma-vertical";
 }) {
   return (
     <>

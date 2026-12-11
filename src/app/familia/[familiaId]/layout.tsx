@@ -1,3 +1,4 @@
+import {ContactosFamilia} from "@/components/familia/ContactoFamilia";
 import type { ReactNode } from "react";
 import { notFound, redirect } from "next/navigation";
 import { MarcaDelTema } from "@/components/interfaz/MarcaDelTema";
@@ -13,12 +14,12 @@ export default async function Layout({ children, params }: {children: ReactNode;
   if (!esUuid(familiaId)) notFound();
   const cuenta = await cuentaActual();
   if (!cuenta) redirect("/entrar");
-  let yo;
-  try { ({yo} = await verFamilia(cuenta, familiaId, almacenFamilias())); }
+  let yo,integrantes;
+  try { ({yo,integrantes} = await verFamilia(cuenta, familiaId, almacenFamilias())); }
   catch (e) { if(e instanceof NoEsIntegrante) notFound(); throw e; }
-  return <MarcoReal familiaId={familiaId} nombre={yo.nombre}
+  return <ContactosFamilia familiaId={familiaId} cuentaId={cuenta} yoId={yo.id} personas={integrantes.map(i=>({id:i.id,nombre:i.nombre,telefono:i.telefono,color:i.color,rol:i.rol_etiqueta??i.rol_familiar}))}><MarcoReal familiaId={familiaId} cuentaId={cuenta} nombre={yo.nombre}
     color={/^persona-[1-8]$/.test(yo.color) ? `var(--${yo.color})` : "var(--persona-1)"}
     logotipo={<MarcaDelTema pieza="logotipo"/>} isotipo={<MarcaDelTema pieza="isotipo"/>}>
     {children}
-  </MarcoReal>;
+  </MarcoReal></ContactosFamilia>;
 }

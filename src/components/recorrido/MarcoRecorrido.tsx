@@ -2,8 +2,9 @@
 import { useEffect, useRef, type ReactNode, type CSSProperties } from "react";
 import Link from "@/components/interfaz/Enlace";
 import { usePathname, useRouter } from "next/navigation";
+import { BotonCaptura } from "./BotonCaptura";
 import { Icono } from "@/components/Icono";
-import { interfaz as m } from "@/mensajes/es-CL";
+import { interfaz as m,gestionFamilia as mg } from "@/mensajes/es-CL";
 import { movimientoReducido, valorToken, volverConResorte } from "@/lib/movimiento";
 import { Boton } from "@/components/interfaz/Elementos";
 import { ContextoRecorrido, useRecorrido } from "./ContextoRecorrido";
@@ -29,6 +30,7 @@ const titulos: Record<string, string> = {
   avisos: m.avisos,
   perfil: m.perfil,
   persona: m.persona,
+  ajustes:mg.ajustes,
 };
 export function Marco({
   children,
@@ -54,7 +56,7 @@ export function Marco({
   function volver() {
     const previa = historial.current.at(-2);
     if (previa) cambiarPantalla(() => router.back(), previa);
-    else router.replace(destinoRecorrido(baseRuta, pantalla === "persona" || pantalla === "perfil" ? "familia" : "hoy"));
+    else router.replace(destinoRecorrido(baseRuta, ["persona","perfil","ajustes","plantillas"].includes(pantalla) ? "familia" : "hoy"));
   }
   const pantalla = rutaRecorrido(ruta)?.pantalla ?? "hoy";
   const subpantalla = !["hoy", "familia", "equilibrio", "actividad"].includes(
@@ -152,8 +154,9 @@ export function Marco({
                 })
               }
             >
-              <span className={s.logoCabecera} aria-hidden="true">
-                {logotipo}
+              <span className={s.logoCabecera} aria-hidden="true" data-marca-cabecera="extendida">
+                <span className={s.horizonteCabecera}>{isotipo}</span>
+                <span className={s.palabraCabecera}>{logotipo}</span>
               </span>
               <span className={s.marcaRecogida} aria-hidden="true">
                 <span className={s.isotipo}>{isotipo}</span>
@@ -225,14 +228,7 @@ export function Marco({
       <nav className={s.nav} aria-label={m.navegacion}>
         {destinos.map((destino) =>
           destino === "capturar" ? (
-            <button
-              key={destino}
-              className={s.capturar}
-              aria-label={m.capturar}
-              onClick={abrirCaptura}
-            >
-              <Icono tipo="capturar" />
-            </button>
+            <BotonCaptura key={destino} abrir={abrirCaptura}/>
           ) : (
             <Link
               key={destino}

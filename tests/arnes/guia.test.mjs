@@ -3,7 +3,7 @@ import { expect, it } from "vitest";
 import { palabrasProhibidas } from "../../src/mensajes/palabras-prohibidas.ts";
 import { mensajes } from "../../src/mensajes/es-CL.ts";
 
-it.each(["logotipo.svg", "isotipo-orbita.svg", "isotipo-reducido.svg"])(
+it.each(["logotipo.svg", "isotipo-horizonte.svg", "isotipo-reducido.svg"])(
   "conserva intacto el archivo de marca %s",
   (archivo) => {
     expect(readFileSync(`src/components/marca/${archivo}`)).toEqual(

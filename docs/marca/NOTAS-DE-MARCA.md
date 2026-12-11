@@ -1,3 +1,5 @@
+> La marca vigente para la actualización de fase 2 es Remo 4.0. Referencia y SVG aplicados: [APLICACION-REMO-4.md](APLICACION-REMO-4.md). Lo que sigue es histórico.
+
 # Decisiones de la tarea 1.3
 
 - Simón eligió las medidas tipográficas específicas de las fichas 7.4, 7.16 y 7.26. La sección 5 rige los demás textos.

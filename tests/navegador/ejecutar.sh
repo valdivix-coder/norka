@@ -3,6 +3,7 @@ set -euo pipefail
 # Solo REST de prueba local. Nunca se utilizan credenciales ni URL de producción.
 export SUPABASE_URL=https://127.0.0.1:3193 SUPABASE_PUBLISHABLE_KEY=qa-local SUPABASE_SECRET_KEY=qa-local
 export NORKA_URL=http://127.0.0.1:3191
+export ENTRADA_GOOGLE=activa LABORATORIO_INVITADOS=qa@example.invalid
 export NORKA_QA_OUT="${NORKA_QA_OUT:-/tmp/norka-evidencia}"
 : "${NORKA_AXE:?Configura NORKA_AXE con axe-core local}"
 test -f "$NORKA_AXE"
@@ -10,6 +11,7 @@ PYTHON="${NORKA_PYTHON:-python3}"
 "$PYTHON" -c 'import playwright'
 mkdir -p "$NORKA_QA_OUT"
 tmp="$(mktemp -d)"
+export NORKA_QA_RELOJ="$tmp/reloj-semana.txt"
 rest="" app=""
 cleanup() {
   if [ -n "$app" ]; then kill "$app" 2>/dev/null || true; fi
@@ -22,9 +24,26 @@ openssl req -x509 -newkey rsa:2048 -nodes -keyout "$tmp/key.pem" -out "$tmp/cert
 rest=$!
 export NODE_EXTRA_CA_CERTS="$tmp/cert.pem"
 npm run build
-node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3191 > "$tmp/next.log" 2>&1 &
+node --import ./tests/navegador/reloj-semana.mjs node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3191 > "$tmp/next.log" 2>&1 &
 app=$!
 for i in $(seq 1 30); do if curl -fsS "$NORKA_URL/" >/dev/null 2>&1; then break; fi; sleep 1; done
 curl -fsS "$NORKA_URL/" >/dev/null
 "$PYTHON" tests/navegador/recorrido-autenticado.py
 "$PYTHON" tests/navegador/catalogo.py
+NORKA_URL=http://localhost:3191 "$PYTHON" tests/navegador/marca-remo.py
+"$PYTHON" tests/navegador/instalacion-remo.py
+"$PYTHON" tests/navegador/invitacion-laboratorio.py
+
+"$PYTHON" tests/navegador/plantillas.py
+"$PYTHON" tests/navegador/recordatorios.py
+"$PYTHON" tests/navegador/avance.py
+"$PYTHON" tests/navegador/buscar.py
+"$PYTHON" tests/navegador/hoy-gestos.py
+"$PYTHON" tests/navegador/resolver.py
+"$PYTHON" tests/navegador/familia-gestion.py
+"$PYTHON" tests/navegador/pagos.py
+"$PYTHON" tests/navegador/captura.py
+
+"$PYTHON" tests/navegador/contacto.py
+
+"$PYTHON" tests/navegador/semana.py

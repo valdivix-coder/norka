@@ -4,6 +4,7 @@ const trazos = {
   familia:
     "M8 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6 M2 20v-2a6 6 0 0 1 12 0v2 M16 5a3 3 0 0 1 0 6 M17 14q5 0 5 6",
   capturar: "M12 4v16 M4 12h16",
+  microfono: "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11v1a7 7 0 0 0 14 0v-1 M12 19v3 M8 22h8",
   equilibrio: "M3 7h18 M12 3v18 M5 8l-3 7h6z M19 8l-3 7h6z",
   actividad: "M2 12h5l3-8 4 16 3-8h5",
   colegio: "M2 9l10-5 10 5-10 5z M6 12v4q6 5 12 0v-4",
@@ -18,6 +19,7 @@ const trazos = {
   comentar: "M3 4h18v13H9l-6 4z",
   volver: "M15 5l-7 7 7 7 M8 12h13",
   cerrar: "M6 6l12 12 M18 6 6 18",
+  basurero: "M4 7h16 M10 4h4 M6 7l1 13h10l1-13 M10 11v5 M14 11v5",
   siguiente: "M9 5l7 7-7 7",
   persona: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M4 21v-2a8 8 0 0 1 16 0v2",
   editar: "M4 16 16 4l4 4L8 20H4z M13 7l4 4",
@@ -29,6 +31,7 @@ const trazos = {
   compras: "M4 7h16l1 14H3z M8 7V5a4 4 0 0 1 8 0v2",
   conexion: "M2 7q10-8 20 0 M5 11q7-6 14 0 M9 15q3-2 6 0 M12 19h.01 M3 3l18 18",
   aviso: "M12 3 2 21h20z M12 9v5 M12 17h.01",
+  enviar: "M21 3 10 14 M21 3l-6.5 18-4.5-7-7-4.5z",
   sol: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1 1 M18 18l1 1 M19 5l-1 1 M6 18l-1 1",
 } as const;
 export function Icono({ tipo }: { tipo: keyof typeof trazos }) {

@@ -1,0 +1,31 @@
+{
+  "version": "7.5",
+  "estado": "congelado como versión del laboratorio para un eventual examen oficial A/B 6.0 vs 7.5; cualquier cambio exige nueva versión y nueva congelación. No autoriza llamadas a Gemini.",
+  "base": "b32a85d49e40a79f1c84249b412eff8b05a49f27",
+  "fecha": "2026-12-07",
+  "corpusOficialBlob": "8a1add2d3bda79cd82db2bfc9166a501aaec5ca6",
+  "promptV6Blob": "865b9191dbeff277e47a6730d5d48c6a3accc086",
+  "huellas": {
+    "6.0": {
+      "instruccion": "2977309124e9c632908d5e996e4b097d893809a17f01b5ef8b24a2db3f653448",
+      "validador": "cbb520991abadf1a106a5275e87c483c02d7e548e59a101841eddd39dc41da76"
+    },
+    "7.4": {
+      "instruccion": "d8e284caaee3e3e62cbe09ea46507b4185fd32a8f9387f5dffba39e86a7613f9",
+      "validador": "c0c1a241dc8af7185fd4ce6ec75118b374910961fe47e925004a94ce885bf172",
+      "adaptador": "a1fafa597c3fd185a229927bb02233c31fb291680ba083a96a5dfac38b4758a8"
+    },
+    "7.5": {
+      "instruccion": "df6f9b87af4b9cf25b4e0eecc9e91078dd3c75e89f11045555989f799f2d5a3c",
+      "individual": "c99e97e5512223eab4ceb9d6b058f84ebef608698cfb9462cd0899d6cf1176cc",
+      "lote": "fa235a3c22d1ec2bf241838ca4eadb3f878b212b6a07e92279db388da4874e6e",
+      "esquema": "75aa6cf3748dc8fc274dc479484a189bcb98713ab9594f0928a70ce606bfa506",
+      "esquemaLote": "b53883d322d801d1e09ccad63cc1e63dfd177ebc930c8559087cb012c076ee85",
+      "validador": "c0c1a241dc8af7185fd4ce6ec75118b374910961fe47e925004a94ce885bf172",
+      "validadorBase70": "d8a282898d1ae7028c36ba6e62bfa4c9d3fa7f9e4631b96493bb835285bebfa2",
+      "adaptador": "fab6294677d4b4d2c687406dfd2798d43f586602d0748607f6ef650e0ad7d55b",
+      "evaluador": "ae5e0e3d4e88ab95609a367c24af9f53acdc6f6df59c3b36fd28436c504f5e2c",
+      "cobertura": "756dd01528018253250bc71ca4ac3b134cf6b4424f5e8707f63542550a501e8f"
+    }
+  }
+}

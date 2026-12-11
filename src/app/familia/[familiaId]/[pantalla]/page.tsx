@@ -1,9 +1,20 @@
+import {PeticionesTelefono} from "@/components/familia/PeticionesTelefono";
+import {gestionDeFamilia,type GestionEnPantalla} from "@/lib/familia/gestion";
+import {FichaPersonaFamilia} from "@/components/familia/GestionFamilia";
 import { notFound, redirect } from "next/navigation";
-import { PantallaRealVacia, FichaReal, type PantallaReal } from "@/components/familia/PantallaReal";
+import { CalmaVacia } from "@/components/interfaz/CalmaVacia";
+import { PantallaRealVacia, type PantallaReal } from "@/components/familia/PantallaReal";
 import { FueraDeFamilia, RegistroAusente, type PersonaACargo } from "@/core/domain/familia";
 import { SesionInvalida } from "@/core/domain/cuenta";
 import { esUuid } from "@/core/usecases/personas-reales";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
+import { capturasDeFamilia } from "@/lib/familia/capturas";
+import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
+import { hoyDeFamilia, type HoyEnPantalla } from "@/lib/familia/hoy";
+import { pagosDeFamilia, type PagosDeFamilia } from "@/lib/familia/pagos";
+import { indiceDeFamilia, type EntradaBuscar } from "@/lib/familia/buscar";
+import { NoEsIntegrante } from "@/core/domain/integrante";
+import type { TareaCapturadaVisible } from "@/core/domain/captura";
 import { interfaz as m } from "@/mensajes/es-CL";
 const titulos = { hoy:m.hoy, equilibrio:m.equilibrio, actividad:m.actividad, avisos:m.avisos, buscar:m.buscar, persona:m.persona } as const;
 export async function generateMetadata({params}: {params:Promise<{pantalla:string}>}) {
@@ -20,20 +31,44 @@ export default async function Page({params,searchParams}: {
   if(pantalla==="persona"&&!esUuid(id)) notFound();
   let personas: Parameters<typeof PantallaRealVacia>[0]["personas"] = [];
   let ficha: PersonaACargo | null = null;
+  let gestion:GestionEnPantalla|undefined;
+  let capturas:TareaCapturadaVisible[]=[];
+  let recordatorios:RecordatorioEnPantalla[]=[];
+  // undefined = no se pudieron leer las tareas; Hoy lo dice en vez de mostrar «Sin plazos».
+  let hoy:HoyEnPantalla|undefined;
+  let busqueda:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}|undefined;
   try {
     const almacen=await almacenFamiliaActual(familiaId);
-    if(pantalla==="buscar") personas=(await almacen.listar("personas_a_cargo")).filter(p=>!p.archivada_en)
-      .map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}));
-    if(pantalla==="persona" && esUuid(id)) ficha=await almacen.obtener("personas_a_cargo",id);
+    if(pantalla==="hoy") {
+      // En paralelo, para no alargar la carga de Hoy. 3.3: si la lista de recordatorios falla, Hoy sigue sin ella.
+      // 3.4/3.5: el avance y las listas usan las personas a cargo activas y los ámbitos, también en paralelo.
+      const activas=almacen.listar("personas_a_cargo").then(l=>l.filter(p=>!p.archivada_en).map(({id,nombre,tipo,color})=>({id,nombre,tipo,color})));
+      const tolerar=<T,>(e:unknown,valor:T):T=>{if(e instanceof SesionInvalida)throw e;return valor;};
+      // 3.8: sin fichas de pago legibles, Hoy sigue igual y las tareas se marcan con «Hecho».
+      let pagos:PagosDeFamilia|undefined;
+      [capturas,recordatorios,hoy,pagos]=await Promise.all([capturasDeFamilia(familiaId),
+        recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
+        hoyDeFamilia(familiaId,activas,almacen.listar("ambitos")).catch(e=>tolerar(e,undefined)),
+        pagosDeFamilia(familiaId).catch(e=>tolerar(e,undefined))]);
+      if(hoy&&pagos)hoy={...hoy,pagos};
+    }
+    if(pantalla==="buscar") {
+      // 3.9: el índice se arma en el servidor solo con la familia de la sesión (cerrojo de ámbito).
+      const activas=almacen.listar("personas_a_cargo").then(l=>l.filter(p=>!p.archivada_en)
+        .map(({id,nombre,tipo,color,cumple_dia,cumple_mes})=>({id,nombre,tipo,color,cumple_dia,cumple_mes})));
+      [personas,busqueda]=await Promise.all([activas.then(l=>l.map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}))),
+        indiceDeFamilia(familiaId,activas)]);
+    }
+    if(pantalla==="persona" && esUuid(id)) [ficha,gestion]=await Promise.all([almacen.obtener("personas_a_cargo",id),gestionDeFamilia(familiaId)]);
   } catch(e) {
     if(e instanceof SesionInvalida) redirect("/entrar");
-    if(e instanceof FueraDeFamilia || e instanceof RegistroAusente) notFound();
+    if(e instanceof FueraDeFamilia || e instanceof RegistroAusente || e instanceof NoEsIntegrante) notFound();
     throw e;
   }
   if(pantalla==="persona") {
-    if(!ficha || ficha.archivada_en) notFound();
-    const {id,nombre,tipo,color,cumple_dia,cumple_mes}=ficha;
-    return <FichaReal familiaId={familiaId} persona={{id,nombre,tipo,color,cumple_dia,cumple_mes}}/>;
+    if(!ficha || ficha.archivada_en||!gestion) notFound();
+    return <FichaPersonaFamilia familiaId={familiaId} personaId={ficha.id} datos={gestion}/>;
   }
-  return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas}/>;
+  return <>{pantalla==="avisos"&&<PeticionesTelefono familiaId={familiaId}/>}<PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} busqueda={busqueda}
+    calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/></>;
 }

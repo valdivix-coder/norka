@@ -1,0 +1,27 @@
+import {describe,it,expect,vi,beforeEach} from 'vitest';
+import {leerResolver} from '../../src/data/resolver-supabase';
+import {proponerObjeto} from '../../src/data/propuestas-objetos-supabase';
+const id=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,'0')}`;
+const config={url:'https://qa.example.invalid',claveServicio:'solo-qa',familiaId:id(1),integranteId:id(2),cuentaId:id(4)};
+const tarea={id:id(3),familia_id:id(1),titulo:'QA',estado:'pendiente',plazo_fecha:null,plazo_hora:null,por_revisar:false,persona_a_cargo_id:null,ambito_id:null,ejecutor_id:id(2),revision:'0',responsabilidad_id:id(5)};
+describe('3.6 lectura limitada a la cola y sus contactos',()=>{
+ it('filtra familia y ejecutor, incluye futuras/sin plazo, respeta timeout y valida bigint',async()=>{const solicitar=vi.fn<typeof fetch>(async(u)=>{const url=new URL(String(u));expect(url.searchParams.get('familia_id')).toBe('eq.'+id(1));if(url.pathname.endsWith('/tareas')){expect(url.searchParams.get('ejecutor_id')).toBe('eq.'+id(2));expect(url.searchParams.has('plazo_fecha')).toBe(false);return Response.json([tarea]);}expect(url.searchParams.get('id')).toBe('in.('+id(5)+')');return Response.json([{id:id(5),familia_id:id(1),telefono:'+56911111111',enlace:'https://example.invalid'}]);});const r=await leerResolver({...config,solicitar});expect(r.tareas[0].revision).toBe(0);expect(r.responsabilidades).toHaveLength(1);expect(solicitar.mock.calls[0][1]).toMatchObject({cache:'no-store',redirect:'error'});expect(solicitar.mock.calls[0][1]?.signal).toBeInstanceOf(AbortSignal);});
+ it.each([{familia_id:id(9)},{ejecutor_id:id(9)},{estado:'hecha'},{por_revisar:true},{revision:'9007199254740992'},{plazo_fecha:'2026-02-30'},{plazo_hora:'99:99'}])('rechaza fila inesperada: %j',async(cambio)=>{await expect(leerResolver({...config,solicitar:async()=>Response.json([{...tarea,...cambio}])})).rejects.toThrow();});
+ it('no muestra un total truncado ni lee contactos cuando no hay tareas',async()=>{await expect(leerResolver({...config,solicitar:async()=>Response.json(Array(1001).fill(tarea))})).rejects.toThrow('RESOLVER_INCOMPLETO');const solicitar=vi.fn<typeof fetch>(async()=>Response.json([]));expect(await leerResolver({...config,solicitar})).toEqual({tareas:[],responsabilidades:[]});expect(solicitar).toHaveBeenCalledTimes(1);});
+ it('rechaza contactos fuera de la familia o de las responsabilidades pedidas',async()=>{for(const contacto of [{id:id(5),familia_id:id(9)},{id:id(9),familia_id:id(1)}])await expect(leerResolver({...config,solicitar:async(u)=>Response.json(String(u).includes('/tareas')?[tarea]:[{...contacto,telefono:null,enlace:null}])})).rejects.toThrow('FUERA_DE_FAMILIA');});
+ it('el reintento de propuesta conserva UUID y no envía asignación directa',async()=>{const solicitar=vi.fn<typeof fetch>(async()=>Response.json({estado:'enviada',propuesta_id:id(7)}));const d={objeto:'tarea' as const,objetoId:id(3),revision:0,paraId:id(6),propuestaId:id(7)};await proponerObjeto({...config,solicitar},d);await proponerObjeto({...config,solicitar},d);expect(solicitar.mock.calls[0][1]?.body).toBe(solicitar.mock.calls[1][1]?.body);expect(JSON.parse(String(solicitar.mock.calls[0][1]?.body))).toEqual({p_familia:id(1),p_cuenta:id(4),p_objeto:'tarea',p_objeto_id:id(3),p_revision:0,p_para:id(6),p_propuesta:id(7)});});
+});
+const dobles=vi.hoisted(()=>({cuenta:vi.fn(),almacen:vi.fn(),fetch:vi.fn<typeof fetch>()}));
+vi.mock('../../src/lib/familia/cuenta',()=>({cuentaActual:dobles.cuenta}));
+vi.mock('../../src/lib/familia/servidor',()=>({almacenFamiliaActual:dobles.almacen}));
+vi.mock('../../src/lib/entrada/servidor',()=>({configuracion:()=>({url:'https://qa.example.invalid',claveServicio:'qa'})}));
+import {proponerObjetoAccion} from '../../src/app/familia/propuestas-acciones';
+const pedido={objeto:'tarea',objetoId:id(3),revision:0,paraId:id(6),propuestaId:id(7)};
+beforeEach(()=>{vi.resetAllMocks();dobles.cuenta.mockResolvedValue(id(4));dobles.almacen.mockResolvedValue({});});
+describe('3.6 acción autenticada',()=>{
+ it('sin sesión no lee familia ni RPC',async()=>{dobles.cuenta.mockResolvedValue(null);expect(await proponerObjetoAccion(id(1),id(4),pedido)).toEqual({ok:false,motivo:'SESION_INVALIDA'});expect(dobles.almacen).not.toHaveBeenCalled();});
+ it('una cola de otra cuenta no se envía tras cambiar de sesión',async()=>{dobles.cuenta.mockResolvedValue(id(9));expect(await proponerObjetoAccion(id(1),id(4),pedido)).toEqual({ok:false,motivo:'SESION_INVALIDA'});expect(dobles.almacen).not.toHaveBeenCalled();});
+ it('rechaza sobrepublicación antes de la lectura',async()=>{expect(await proponerObjetoAccion(id(1),id(4),{...pedido,cuentaId:id(9)})).toEqual({ok:false,motivo:'DATOS_INVALIDOS'});expect(dobles.almacen).not.toHaveBeenCalled();});
+ it('cuenta de otra familia no llega al RPC',async()=>{dobles.almacen.mockRejectedValue(new Error('FUERA_DE_FAMILIA'));vi.stubGlobal('fetch',dobles.fetch);expect(await proponerObjetoAccion(id(1),id(4),pedido)).toEqual({ok:false,motivo:'FUERA_DE_FAMILIA'});expect(dobles.fetch).not.toHaveBeenCalled();vi.unstubAllGlobals();});
+ it('cuenta de la cookie y destinatario explícito son los únicos enviados',async()=>{vi.stubGlobal('fetch',dobles.fetch);dobles.fetch.mockResolvedValue(Response.json({estado:'enviada',propuesta_id:id(7)}));expect(await proponerObjetoAccion(id(1),id(4),pedido)).toEqual({ok:true,estado:'enviada',propuestaId:id(7)});expect(JSON.parse(String(dobles.fetch.mock.calls[0][1]?.body)).p_cuenta).toBe(id(4));vi.unstubAllGlobals();});
+});

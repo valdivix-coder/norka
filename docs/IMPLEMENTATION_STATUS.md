@@ -1,13 +1,325 @@
 # Estado de la implementación
 
+## 11-dic-2026 · Fase 3 APROBADA · 43 % · fusión autorizada como último paso
+
+Origen: **mensaje de la propietaria al ejecutor, 2026-12-11**.
+
+> apruebo la fase 3
+>
+> Autorizo fusionar fase-3 en main al terminar el cierre.
+>
+> Acepto las recomendaciones del auditor y autorizo aplicar las migraciones de la fase 4 con revisión del auditor.
+
+Dictamen S-8: puerta técnica **aprobada sin bloqueos** sobre **063bae513d1e5f3391d3d70044fce9bf536c3040** (código d05b046). CI arnés **48883555611** (796/796), SQL **48883555529** y navegador **48883555398** success; Vercel **dpl_BZwzvY2RF18uxjghqs7VuDKPkuao** READY, vista previa. [Acta aprobada](fases/ACTA-PUERTA-FASE-3.md) · [Dictamen y procedimiento](fases/DICTAMEN-S8-PUERTA-FASE-3.md).
+
+**Hito 3.5 acreditado (+4): 43 %, 11/30 hitos**, pesos **3 + 10×4 = 43/100**, suma normativa 100; 36,7 % simple. No es porcentaje total de la aplicación. Fase 3 aprobada, 11/11 tareas. Fusión en main autorizada y programada como **último paso** mediante PR y merge commit, tras validar árbol/CI/producción previa. Incluye fases 2 y 3; sin código nuevo en este cierre. La Parte B de fase 4 requiere permiso posterior; no se inicia aún.
+
+H-3.5-1 trasladado a **4.0**; B5 de contacto diferido según dictamen. NO VERIFICADOS: iPhone físico, envíos externos, proceso diario real, Web Push y entrada Google en producción. Sin migraciones ni lecturas familiares. Vuelta atrás si falla la verificación posterior: Instant Rollback al despliegue previo **dpl_HciqZeCUunEJYqSLcnptWMVRVh5D**, y revert del merge mediante PR si fuera necesario; nunca forzar main. Evidencia posterior A5–A8 en el informe y primer commit autorizado de fase-4. Antecedentes conservados.
+
+## 11-dic-2026 · 3.11 CERRADA técnicamente e integrada · puerta de fase 3 pendiente
+
+Semana automática de siete días con tres integrantes y dos personas a cargo sintéticas, aprobada en núcleo, PostgreSQL 17 aislado y pantallas sobre REST de prueba. Resultado coincidente: **16/17 tareas hechas**, un pago manual de 45.000, una propuesta pendiente sin reasignación, reejecución sin duplicados y aislamiento. Cambio de día chileno comprobado en cliente/servidor local, no a medianoche UTC. Capturas 360 px claro/oscuro, axe 0 y JS 0.
+
+Código integrado por avance rápido **45a91fa → d05b046dd2c79ce77c285afaf6a1552da88e22d8**. En fase-3, todos success: [arnés 48883555611](https://github.com/valdivix-coder/norka/actions/runs/48883555611) (**796/796**, 77 archivos), [SQL 48883555529](https://github.com/valdivix-coder/norka/actions/runs/48883555529), [navegador completo 48883555398](https://github.com/valdivix-coder/norka/actions/runs/48883555398). Vercel **dpl_BZwzvY2RF18uxjghqs7VuDKPkuao** READY, SHA correcto, fase-3, target null. Sin nuevas dependencias ni migraciones; Supabase real no se consultó en esta tarea.
+
+**Fase 3: 11/11 tareas técnicas cerradas (100 % de tareas; fase aún no aprobada).** Avance transversal **39 %, 10/30 hitos**, pesos **3 + 9×4 = 39/100**. El hito 3.5 (+4 → 43 %) requiere revisión S-8 y la frase posterior de la propietaria «apruebo la fase 3», que no se da por recibida. No se abre fase 4. IA conserva V6 aprobado (47/50, cero invenciones tras revisión humana), sin evaluación nueva.
+
+[Decisión y evidencia](fases/DECISION-3-11-SEMANA.md) · [Acta propuesta para revisión S-8](fases/ACTA-PUERTA-FASE-3.md). NO VERIFICADO: iPhone físico, llamadas/envíos externos y cron/Web Push reales; no los acredita esta simulación. Los sellos now() de SQL siguen siendo los de la transacción real, mientras el calendario se pasa por parámetros. H-3.5-1 sigue abierto. Vuelta atrás: revertir solo pruebas y runners con un commit probado; no hay esquema ni datos reales que revertir. Antecedentes conservados, main/producción/prompts/corpus intactos.
+
+## 11-dic-2026 · 3.11 autorizada y en validación
+
+Autorización textual: «Sí, avanza 3.11, autorizo aplicar migraciones y si hay recomendaciones o sugerencias ante alguna decisión, yo también acepto como seguir esa sugerencia.»
+
+Semana sintética de siete días, tres integrantes y dos personas a cargo; SQL aislado aprobado, navegador y arnés en preparación. No requiere migración ni acceso al Supabase real. [Decisiones y límites](fases/DECISION-3-11-SEMANA.md). Se mantienen **39 %, 10/30 hitos, 10/11 tareas cerradas** hasta la evidencia completa; 43 % requiere aprobación expresa de fase 3. Vuelta atrás: revertir solo pruebas/runners, sin datos reales ni cambios de esquema.
+
+## 11-dic-2026 · 3.10 CERRADA e integrada · 39 % ponderado
+
+Contacto contextual desde perfiles, avatares, tareas, propuestas y Resolver; Llamar/WhatsApp juntos, sin envío automático. Sin teléfono, pedido idempotente con aviso y límite semanal impuesto en la base. [Decisiones, evidencia, límites y vuelta atrás](fases/DECISION-3-10-CONTACTO.md).
+
+Código integrado por avance rápido: **44314990bed5c750d27dc74c3c4004fc0f345b82**, desde fase-3 @ 5deb66f. En **fase-3**, todos success: [arnés 48838385318](https://github.com/valdivix-coder/norka/actions/runs/48838385318) (**794/794**, 76 archivos, tipos/lint aprobados), [SQL aislado 48838385375](https://github.com/valdivix-coder/norka/actions/runs/48838385375), [navegador completo 48838385235](https://github.com/valdivix-coder/norka/actions/runs/48838385235). Vercel **dpl_A5hL9JMLdge6McmAzNkZctrR1njh**, READY, SHA correcto, rama fase-3, target null. Capturas sintéticas a 360 px, claro/oscuro, axe 0 y JS 0 en evidencia-3-10.
+
+**0020 aplicada y verificada**, versión **20261211173706**; SHA-256 3dc115bf48c2bc863fae89bf14f7cc304a4e4b85f82a19908a291095cd814d5a. Antes true/true/true; después sin error, cuerpo md5 idéntico, invoker/search_path vacío, RLS cerrada y permisos mínimos explícitos. QA solo aislada; sin leer filas familiares. Asesores: solo dos INFO esperados nuevos, WARN previo sin cambios.
+
+**Hito 3.4 (3.8 + 3.10) acreditado: +4, 35 → 39 %.** Total **10/30 hitos**, 33,3 % simple; ponderación **3 + 9×4 = 39/100**, suma normativa de pesos 100. Es avance del plan transversal, no porcentaje total de la aplicación. Fase 3: **10/11 tareas cerradas (90,9 %)**. Queda **3.11 semana simulada**, que requiere permiso posterior a este informe. No se acredita 43 % ni se declara aprobada la fase 3. IA conserva V6 aprobado, 47/50 y cero invenciones tras revisión humana, sin nuevas llamadas.
+
+NO VERIFICADO: apertura de Teléfono/WhatsApp en iPhone físico; comprobar opcionalmente con un teléfono de QA, revisando el borrador sin enviarlo. H-3.5-1 permanece abierto. Vuelta atrás: retirar accesos con commit probado, conservar avisos/pedidos e historial; DDL de reversión solo por migración específica. Sin cambios en main ni producción Vercel. Los antecedentes inferiores se conservan; esta entrada rige el estado actual.
+
+## 11-dic-2026 · 3.10 implementada, en comprobación
+
+Hoja de integrante, contacto por contexto y pedido de número con aviso semanal implementados en rama independiente desde 5deb66f. Arnés 794/794 y SQL aislado en verde; recorrido nuevo local aprobado con axe 0 y JS 0. Falta CI completa, aplicar/verificar 0020 e integrar. Se mantienen **35 %, 9/30 hitos y 9/11 tareas cerradas**. Autorización y decisiones en DECISION-3-10-CONTACTO.md; 3.11 espera permiso posterior al cierre. Sin main, producción ni IA. Vuelta atrás: retirar accesos con commit probado; conservar avisos/pedidos.
+
+
+## 11-dic-2026 · 3.10 iniciada, sin acreditación
+
+Autorización textual: «Autorizo implementar 3.10 y luego 3.11, autorizo las migraciones necesarias y acepto las recomendaciones del modelo.»
+
+Nueva rama `ejecutor/fase3-3-10-2026-12-11` desde `5deb66f`. Preparado el núcleo de enlaces y pruebas por contexto; todavía faltan interfaz, solicitud de teléfono en base y validación completa. Se mantienen **35 %, 9/30 hitos, 9/11 tareas**. 3.11 espera permiso posterior al informe de cierre de 3.10. Detalle en `docs/fases/DECISION-3-10-CONTACTO.md`. Vuelta atrás: retirar esta preparación sin tocar datos.
+
+
+## 11-dic-2026 · 3.8 CERRADA: fichas de pago y pagos manuales · 35 % ponderado
+
+La propietaria pidió retomar 3.8 «desde donde la dejó Códex». No había trabajo publicado de 3.8, así que eligió empezar desde cero. Rama `claude/fase3-3-8` desde `4df6dfc`, bajo la autorización vigente de avance y migraciones.
+
+**Qué cambia para la familia**
+- En Hoy y en Resolver, una tarea con ficha de pago muestra «Pagar» en lugar de «Hecho».
+- La ficha muestra el monto habitual («$ 45.000»), «Copiar datos de transferencia», «Abrir portal» y los pagos anteriores.
+- Al volver del banco aparece «¿Quedó pagado?». Con «Sí» se abre «¿Quién lo pagó?», con quien marca primero y el monto ya escrito. El pago y el cierre de la tarea se guardan juntos.
+- En Familia, cada responsabilidad puede tener su ficha: crearla, cambiarla, usar una existente o quitarla.
+- Buscar encuentra fichas por nombre y destinatario, nunca por cuenta ni RUT.
+- remo no paga ni prellena transferencias.
+
+**Evidencia**
+- Arnés local 784/784; navegador completo en verde (prueba nueva `pagos.py`: 6 controles, axe 0 en claro/oscuro, 0 errores JS).
+- CI @ `ccc2ae5`: arnés 48728351555, SQL 48728351401 y recorrido 48728351364, todas success.
+
+**Supabase**
+- 0018 aplicada (`20261211062842`): cuatro cuerpos con md5 idéntico al archivo.
+- Hallazgo H-3.8-1: Supabase daba a service_role permisos de editar y borrar pagos por privilegios por omisión. Se corrigió con 0019 (`20261211063314`); verificaciones posteriores sin error y control negativo reproducido.
+- La CI SQL ahora simula esos privilegios.
+- Asesores: solo los 2 INFO esperados de las tablas nuevas.
+
+[Decisiones, límites y vuelta atrás](fases/DECISION-3-8-PAGOS.md).
+
+**Avance**
+- Se mantiene **35 % (9/30 hitos)**: el hito 3.4 exige 3.8 y 3.10 juntas (+4 → 39 %).
+- Fase 3: **9/11 tareas** (3.1–3.9). Restan 3.10 contacto contextual y 3.11 semana simulada.
+
+Sin Gemini, sin datos familiares reales, sin tocar main ni producción de Vercel. Vuelta atrás: retirar la interfaz con un commit probado (las tareas vuelven a «Hecho»); el DDL solo con una migración ordenada por el auditor.
+
+## 11-dic-2026 · 3.7 CERRADA e integrada: 35 % ponderado
+
+Autorización de la propietaria: «Sí, autorizo el avance de la fase, apruebo las sugerencias o recomendaciones y continúo avanzando hasta terminar. Si necesitas hacer alguna migración, también autorizo y apruebo sugerencias». Se cerró únicamente 3.7, sin adelantar 3.8.
+
+Familia y fichas con anillos, edición contextual de tareas/responsabilidades, ámbitos, plantillas propias y archivo/recuperación. Código final **33d5c3635abd96038e365cb08c2c12ebd98b22ba**, avance rápido desde `22a3f09`. En **fase-3**, todos success: [arnés 48716953451](https://github.com/valdivix-coder/norka/actions/runs/48716953451) (**764/764**), [SQL aislado 48716953479](https://github.com/valdivix-coder/norka/actions/runs/48716953479), [navegador completo 48716953537](https://github.com/valdivix-coder/norka/actions/runs/48716953537). Vercel **dpl_5pjbYyXFhx6F93yvWUppAXFBNZYq**, READY, SHA correcto, rama fase-3, target null. [Decisiones, evidencia, límites y vuelta atrás](fases/DECISION-3-7-FAMILIA.md).
+
+0017 aplicada una vez, versión **20261211045537**, SHA-256 `048769f4be9d521e48ff560ebdd736315eb1229fcf45f68a72ec353fa3312d32`: antes `0/true/true/0`; después verificación sin error, ocho cuerpos md5 idénticos, invoker/search_path vacío/execute solo service_role. Asesores: solo el INFO esperado de RLS cerrada de la nueva tabla; WARN preexistente sin cambio. Sin seleccionar filas familiares, sin QA real, sin Gemini, sin tocar corpus/prompts/catálogos congelados, main o producción Vercel.
+
+**Grupo 3.5/3.6/3.7 completo → hito transversal 3.3, +4: 31 → 35 %.** Total **9/30 hitos** (30 % simple); pesos **1.1=3 + 2.1–2.5=20 + 3.1–3.3=12 = 35/100**, suma normativa de 30 pesos=100. Este es el avance transversal, no el porcentaje total de la aplicación. Fase 3: **8/11 tareas cerradas (72,7 %)**: 3.1–3.7 y 3.9. Restan **3.8 pagos manuales**, **3.10 contacto** y **3.11 semana simulada**; después, aprobación expresa de fase 3. IA conserva V6 aprobado (47/50, 0 invenciones tras revisión humana); esto no acredita nuevas evaluaciones universales.
+
+Registro final solo documental e historial; no cambia código ni SQL. Vuelta atrás: retirar interfaz mediante commit probado sin borrar datos; cualquier reversión DDL requiere una migración específica. Antecedentes inferiores se conservan; esta entrada rige el estado operativo.
+
+
+## 11-dic-2026 · 3.7 en validación autorizada
+
+La propietaria autorizó terminar 3.7 y aplicar sus migraciones necesarias. Familia/ficha, edición contextual, ámbitos, plantillas propias y recuperación implementados en rama independiente desde `22a3f09`; [decisiones y límites](fases/DECISION-3-7-FAMILIA.md). Falta evidencia remota, aplicar/verificar 0017 e integrar en verde. Se mantienen **31 % (8/30), 7/11 tareas de fase 3** hasta cerrar esos requisitos. No se inicia 3.8; main, producción Vercel e inteligencia congelada intactos. Antecedentes inferiores conservados.
+
+
+## 10-dic-2026 · 3.6 Resolver cerrada
+
+Integrada sin fusión en fase-3 (código `b73d9c0`). Arnés 746/746; CI integrada: arnés 48668772468, SQL 48666701178 y navegador 48668772427 success; Vercel READY (`dpl_DXrYDR3oRMH1VQHFtmhxFdUovgNF`, target null). 0016 aplicada como 20261210225052, comprobada solo mediante metadatos, asesores sin cambios. [Evidencia, decisiones y vuelta atrás](fases/DECISION-3-6-RESOLVER.md). Avance: **31 % ponderado (8/30 hitos), 7/11 tareas de fase 3**. La propietaria pidió informar antes de autorizar retomar 3.7; reserva local `99740c6`, sin integrar ni aplicar 0017.
+
+**10-dic-2026 · Tarea 3.5 CERRADA (Hoy con gestos, respuesta inmediata y «Deshacer») y 0015 aplicada. Avance sin cambios: 31 % (8/30); fase 3 con 6/11 tareas.**
+
+Con «Avanza con la 3.5, autorizo y apruebo recomendaciones»:
+
+- **Hoy** muestra «Te toca hoy» (mis tareas de hoy y vencidas) y «Esta semana» (toda la familia, por día), con filtros por persona a cargo y ámbito. El anillo se recalcula en cada toque.
+- **Gestos (guía §7.3):** deslizar a la derecha = Hecho; a la izquierda = Posponer a mañana; mantener = menú; tocar = detalle con Editar, Cambiar plazo y Descartar. El círculo de cada fila es Hecho en un toque.
+- **«Deshacer» 5 s:** Hecho, Posponer y Descartar se envían al cerrarse el aviso. Si falla la red, el cambio sigue en pantalla con «Reintentar». Sin conexión, se guarda y se envía al volver.
+- **0015** (`cambiar_tarea`) aplicada sin cambios (`20261210203536`): antes `false|true|true|true`; después permisos correctos, md5 idéntico y asesores sin hallazgos nuevos.
+- **Evidencia:** arnés 725/725; navegador local en verde (QA hoy-gestos: 11 controles, 0 axe); CI arnes, sql y recorrido en verde.
+- **Hallazgo H-3.5-1:** los tiempos de la guía se leían 1000 veces más cortos; las hojas y los resortes ya entregados duran un cuadro. Se corrigió solo en los gestos nuevos y se propone como tarea aparte.
+
+Producción intacta (main @ 75f8600). **Siguiente: 3.6** (Resolver). Vuelta atrás: revertir commits; `drop function` solo con orden del auditor. Detalle: [DECISION-3-5-HOY.md](fases/DECISION-3-5-HOY.md).
+
+**10-dic-2026 · Tarea 3.9 CERRADA (Buscar) y 0008 aplicada. Grupo 3.2+3.3+3.4+3.9 completo: hito 3.2 acreditado, avance 27 % → 31 % (8/30); fase 3 con 5/11 tareas.**
+
+Con la instrucción «Avanza con la 3.9, autorizo… aplicar migraciones necesarias (revisa y ajusta el estado de la 0008)»:
+
+- **0008** se revisó contra 0010–0014 y se aplicó sin cambios (`20261210190426`, SHA-256 `05126cf4…bc0d`). Después: permisos correctos y md5 idéntico; asesores sin hallazgos nuevos. Ninguna pantalla la llama aún.
+- **Buscar** encuentra tareas, responsabilidades, personas a cargo, integrantes y cumpleaños: sin tildes, desde 2 letras, 5 por grupo y «Ver más», detalle al tocar y últimas 5 búsquedas solo en el teléfono. Sin IA y con cerrojo de familia probado (arnés y navegador).
+- **Evidencia:** arnés 660/660; navegador local en verde (QA buscar: 6 controles, 0 axe).
+
+Producción intacta (main @ 75f8600). **Siguiente: 3.5** (Hoy con gestos y «Deshacer»). Vuelta atrás: revertir commits. Detalle: [DECISION-3-9-BUSCAR.md](fases/DECISION-3-9-BUSCAR.md).
+
+**10-dic-2026 · Tarea 3.4 CERRADA (cálculo de avance §6.8) e integrada en fase-3. Avance sin cambios: 27 % (7/30); fase 3 con 4/11 tareas.** Con «Autorizo avanzar con la fase 3.4 y apruebo recomendaciones» se implementó el núcleo puro de avance, con los 5 niveles, el ejemplo de Emilia (58 %, «7 de 12», 7/3/2) y la prueba de cuadratura en 300 familias generadas. **Visible en Hoy:**
+- el anillo de la familia con las cifras reales de la semana;
+- anillos por persona a cargo;
+- «Lo que cuenta esta semana», donde tocar un anillo lleva a su lista exacta.
+
+Decisiones D1–D7 (las capturas por revisar no cuentan; «Más adelante» en el mes; grupo «Sin persona a cargo»; error visible en vez de «Sin plazos»).
+
+Sin migraciones. Arnés 634/634; navegador local en verde (QA avance: 4 controles, 0 axe). Producción intacta (main @ 75f8600).
+
+**Siguiente: 3.9 (Buscar)**, que cierra el grupo → 31 %. Vuelta atrás: revertir commits, sin datos. Detalle: [DECISION-3-4-AVANCE.md](fases/DECISION-3-4-AVANCE.md).
+
+**10-dic-2026 · Tarea 3.3 CERRADA (plazos obligatorios y recordatorios por defecto) e integrada en fase-3. Avance sin cambios: 27 % (7/30); fase 3 con 3/11 tareas.** Con la instrucción de la propietaria (acepta plazos obligatorios en Pagos y finanzas, Salud, Trámites y Colegio y «crear y agregar la tabla… implementala») se aplicaron 0013 (`20261210172644`, SHA-256 `4a377d6c…c4c8`; antes `false/false/0/true`, después aprobado, md5 idénticos) y 0014 (`20261210172712`, SHA-256 `01da4f9b…b524`; pg_cron 09:05/10:05 UTC, ejecución real 17:29 UTC `succeeded`). Tabla `recordatorios`, disparador de plazo obligatorio (manual sin fecha se rechaza; captura sin fecha queda por revisar) y programador idempotente a 14 días. **Primer cambio visible de fase 3:** Hoy muestra «Tus recordatorios». Arnés 595/595; CI arnés, SQL y navegador en verde. Se creó en Vercel `NORKA_ORIGEN_ENTRADA` para la vista previa de fase-3; falta que la propietaria agregue en Supabase Auth la URL de retorno `https://norka-git-fase-3-neuralia1.vercel.app/api/entrar/retorno`. Sin envío al teléfono (4.3). Producción intacta (main @ 75f8600). **Siguiente: 3.4** (anillo de avance semanal) y luego 3.9 (Buscar) para cerrar el grupo → 31 %. Vuelta atrás: `cron.unschedule` de los dos trabajos, sin borrar datos. Detalle: [DECISION-3-3-RECORDATORIOS.md](fases/DECISION-3-3-RECORDATORIOS.md).
+
+**10-dic-2026 · Tarea 3.2 CERRADA e integrada en fase-3. Avance sin cambios: 27 % (7/30); fase 3 con 2/11 tareas.** La propietaria escribió «Autorizo integrar claude/fase3-3-2 en fase-3». Avance rápido de fase-3 `7fb60ca → 0d486ffc1a9d3a2d7438332f74efe7d4bbabdc6a`, sin fusión ni reescritura. CI en fase-3 @ 0d486ff: [arnés 48595014323](https://github.com/valdivix-coder/norka/actions/runs/48595014323) (563/563), [SQL 48595014318](https://github.com/valdivix-coder/norka/actions/runs/48595014318) y [navegador 48595014380](https://github.com/valdivix-coder/norka/actions/runs/48595014380), todos success; Vercel **dpl_8afhN2MY7hCkUZyqFtUZ2M2qVs8T READY**, rama fase-3, `target=null`. Producción intacta (main @ 75f8600, dpl_HciqZeCUunEJYqSLcnptWMVRVh5D). Los 6 criterios de DECISION-3-2-RECURRENCIA §4 quedan cumplidos. El hito acreditable es el grupo 3.2+3.3+3.4+3.9 (→ 31 %), así que el porcentaje no cambia. Este es el único commit documental posterior a la integración. **Siguiente: 3.3**, que antes necesita S-10 («plazos obligatorios por ámbito» no está definido) y una migración `recordatorios` con S-4 y autorización. Vuelta atrás: documental; el proceso diario se detiene con `cron.unschedule` sin borrar tareas.
+
+**10-dic-2026 · 3.2 etapas B y C terminadas en Supabase; falta integrar en fase-3. Avance sin cambios: 27 % (7/30).** Con la frase «Autorizo aplicar la migración 0011 de recurrencia en Supabase» se aplicó 0011 (`20261210160144`, SHA-256 `16d4e70b…42ce`): antes `false/false/false/0`, después aprobado, cuerpos en producción idénticos al archivo. La propietaria pidió cerrar también la etapa C: 0012 (`20261210160519`, SHA-256 `f1876e28…bdad`) instala pg_cron 1.6.4 con dos trabajos diarios a las 09:00 y 10:00 UTC (06:00 de Chile en verano e invierno); una ejecución real del programador se observó a las 16:08 UTC (`succeeded`) con un trabajo temporal ya eliminado. Seguridad sin hallazgos nuevos. Al activar una plantilla con recurrencia completa, la app genera sus 14 días al instante (si falla, el proceso diario repone). Arnés local **563/563**. 3.3 no se inicia: requiere otra migración (`recordatorios`) y una definición de «plazos obligatorios por ámbito» (S-10). Siguiente: frase «Autorizo integrar claude/fase3-3-2 en fase-3». Vuelta atrás: `cron.unschedule` de los dos trabajos detiene la generación sin borrar tareas. Detalle: [DECISION-3-2-RECURRENCIA.md](fases/DECISION-3-2-RECURRENCIA.md).
+
+**10-dic-2026 · 3.2 etapa A entregada por el auditor; avance sin cambios: 27 % (7/30).** Rama `claude/fase3-3-2` desde fase-3 @ `7fb60ca`. S-10 y S-7 resueltas en [DECISION-3-2-RECURRENCIA.md](fases/DECISION-3-2-RECURRENCIA.md): una recurrencia incompleta (29 de 60 plantillas) no genera tareas hasta completarla; ventana de 14 días en America/Santiago; fin de mes al último día; clave única de ocurrencia para no duplicar nunca. Vercel Cron solo corre en producción, así que se recomienda pg_cron de Supabase a las 09:00 y 10:00 UTC (costo NO VERIFICADO). Núcleo puro con 26 fechas calculadas a mano y 33 pruebas; arnés local **553/553**. Borrador **0011 sin aplicar** (SHA-256 `16d4e70b…42ce`): en PostgreSQL 16 local con y sin 0008, conformidad SQL = núcleo 26/26, prueba transaccional aprobada y 4 sesiones simultáneas → 280 tareas sin duplicados. O1 corregida con `0010_atomicidad.sql` y control negativo; 0010 intacta. Siguiente: frase «Autorizo aplicar la migración 0011 de recurrencia en Supabase» (etapa B); después, pg_cron con su propia frase (etapa C). Grupo 3.2+3.3+3.4+3.9 → 31 %. Sin datos reales, DDL en Supabase, Gemini, main ni producción. Vuelta atrás: retirar archivos nuevos; sin efecto en datos.
+
+**10-dic-2026 · 3.1 acreditada: 7/30 hitos, 27 % ponderado.** Recibida la frase literal «Autorizo integrar ejecutor/fase3-3-1a-2026-12-10 en fase-3». Avance rápido de fase-3 `3d2cdfd → 694c9a4a583e5a7928e56cde00d9763cf708b293`; dictamen S-6 §5 aplicado. El criterio 6 se verificó después de integrar.
+
+CI de **fase-3 @ 694c9a4**, intento 1: [arnés 48578052360](https://github.com/valdivix-coder/norka/actions/runs/48578052360) (**520/520**, 61 archivos), [SQL 48578052612](https://github.com/valdivix-coder/norka/actions/runs/48578052612) y [navegador 48578052353](https://github.com/valdivix-coder/norka/actions/runs/48578052353), todos success. Vercel **dpl_DRcxrEoy742DfL5Trp9gmpafV3ke READY**, SHA y rama coincidentes, `target=null`. Cálculo: **3 + 6×4 = 27/100**, 7/30 = **23,3 % simple**; es el plan transversal, **no el avance total de la aplicación**. Fase 3 en curso, 1/11 tareas cerradas.
+
+Este único commit documental de acreditación se integra solo después de arnés y Vercel verdes y se comprueban de nuevo en fase-3. Evidencia, límites y vuelta atrás: [FASE-3.md](fases/FASE-3.md). 0010 sigue registrada como `20261210140731`; sin reaplicarla ni cambiar código, main o producción. La matriz histórica se conserva: este registro específico del dictamen es el vigente.
+
+**Próximo: 3.2, NO iniciada**, cuando la propietaria lo pida. Rama nueva desde fase-3 acreditada; S-10 para recurrencias incompletas; S-7 antes de cron (límites gratuitos NO VERIFICADOS); S-4 ante migración; pruebas por tipo, fin de mes, bisiesto y reejecución; rehacer O1 sin exception que envuelva la llamada, sin cambiar 0010. O2–O4 esperan 3.7. Ante regresión, conservar evidencia y consultar al auditor; no se autoriza mover ramas hacia atrás ni revertir DDL. Entradas inferiores: antecedentes.
+
+**10-dic-2026 · S-6 aprobada por el auditor: cierre técnico de 3.1 listo para integrar.** Criterios 1–5 y 7 cumplidos; falta el criterio 6, la CI en el commit integrado en fase-3. Dictamen: [DICTAMEN-S6-3-1-CIERRE.md](fases/DICTAMEN-S6-3-1-CIERRE.md). Falta la frase de la propietaria «Autorizo integrar ejecutor/fase3-3-1a-2026-12-10 en fase-3», que cubre la punta aprobada y un único commit documental de acreditación. Después: avance rápido de fase-3, CI verde en el commit integrado y registro del hito 3.1 (7/30, 27 % ponderado). Hasta entonces el avance sigue en 23 %. Observaciones diferidas O1–O4, sin bloqueo. Vuelta atrás: documental.
+
+**10-dic-2026 · 3.1 etapas B y C entregadas a revisión final S-6; avance 23 %.** Acción con sesión, cerrojo familiar y entrada estricta; todos los valores salen del catálogo congelado. Pantalla de plantillas por persona con titular automático para un integrante, elección explícita para varios, propuesta a otro y respuesta de duplicado. Mantiene UUID al reintentar y conserva el foco. M1/M2/M3 incorporadas.
+
+Arnés local **520/520 (61 archivos)**; SQL aislado con y sin 0008 y atomicidad aprobados; recorrido específico en Chromium 156: 1/2 integrantes, duplicados, teclado/foco, Saltar, aislamiento, 360 px claro/oscuro, **0 infracciones axe / 0 errores JS**. El recorrido general local tuvo límites de entorno documentados; el recorrido remoto completo **48568762781** pasó en verde, incluida recuperación offline. Implementación **9a84560cfa113c1063dcc915663529314a3b54fb**: arnés **48568763023** y SQL **48568762747** success; Vercel **dpl_DnqSHHoSmyV3wfmCQcNGYtdxq6pE READY** para ese SHA. Evidencia, guía aplicada, límites y vuelta atrás: [FASE-3.md](fases/FASE-3.md). 0010 aplicada como **20261210140731**, sin alterar su hash aprobado. Sin datos familiares reales ni Gemini.
+
+Avance acreditado **23 %**. S-6 registrada en CONSULTAS-AUDITOR.md con evidencia completa; se detiene: dictamen del auditor, frase exacta de integración en fase-3, avance rápido y CI integrada preceden al 27 %. No se vuelve a pedir autorización para la migración ya aplicada.
+
+**10-dic-2026 · 3.1 etapa B aplicada y verificada.** Avance rápido de ejecutor/fase3-3-1a-2026-12-10 desde 3060640 a 2d0c03f316b2539e695f27c962f20612587e8c0a, sin fusión. S-4 aprobada por DICTAMEN-S4-3-1-0010.md. Archivo enviado íntegro a apply_migration, sin modificar bytes: SHA-256 e4b482095d41a1ea29f0a51c6d64d2c219fd703110c58d66bcca392e015a2e80. Nombre activar_plantillas, versión real **20261210140731** en yplhlooidqzqhrjbwrdp. Historial previo coincidió: 0001–0007 y 0009 (20261203200738), sin 0008 ni 0010.
+
+Salidas B3: grupos_duplicados=0, indice_ausente=true, funcion_ausente=true. Se ejecutó el archivo antes exacto; el conector solo devolvió el último resultado y se recuperó el primer SELECT agregado por separado, sin seleccionar filas familiares. B4: {"success":true}. B5a: 0010_despues.sql íntegro, sin error. B5b: indice=true, definer=false, anon=false, authenticated=false, service_role=true. B5c: list_migrations confirma 20261210140731/activar_plantillas. B5d: seguridad antes/después idéntica en hallazgos: 16 INFO rls_enabled_no_policy y 1 WARN auth_leaked_password_protection; ninguno nuevo sobre activar_plantilla o el índice. Avisos previos informados, no corregidos: https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy y https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection .
+
+No se ejecutó 0010_prueba.sql en el proyecto real ni se leyeron datos familiares. No se usó DDL manual ni Gemini. HISTORIAL.md actualizado. Etapa C siguiente, sin otra autorización de aplicación. 3.1 no terminada y avance acreditado 23 %. No se integra en fase-3. Vuelta atrás: solo por orden del auditor, quitando función e índice según el comentario del archivo aprobado; no borra responsabilidades, propuestas ni actividad y elimina la prevención de duplicados.
+
+
+**10-dic-2026 · S-4 aprobada por el auditor: 0010 lista para la etapa B.** Archivo `0010_activar_plantillas.sql`, SHA-256 `e4b482095d41a1ea29f0a51c6d64d2c219fd703110c58d66bcca392e015a2e80`. El auditor reprodujo huellas, arnés, SQL con y sin 0008, concurrencia, atomicidad, permisos y vuelta atrás ([DICTAMEN-S4-3-1-0010.md](fases/DICTAMEN-S4-3-1-0010.md)). Siguiente: el ejecutor aplica 0010 (etapa B) con la autorización ya registrada y luego hace la etapa C (acción del servidor y pantalla de plantillas). 3.1 sigue sin terminar; avance 23 % (6/30). Integrar en fase-3 sigue requiriendo la frase de la propietaria. Vuelta atrás: documental.
+
+**10-dic-2026 · 3.1 etapa A preparada para revisión S-4; S-10 resuelta.** Base exacta f2ef20694f7f10211956f85afffa0f8f47894fd1 de claude/fase3-3-1-decision. Catálogo copiado byte a byte a contracts, SHA-256 5c1207dc307e68a7c75cae19b0e3289b6830550418316877b35b5a3a65eab0bd; 60 entradas y 41 obligatorias intactas. Contrato Zod y lógica pura de oferta/titular/activación, 15 pruebas nuevas. Arnés local inicial: 489/489 en 60 archivos; frontera JSON permitida sin cambiar reglas. Borrador 0010 e informes SQL preparados; el workflow SQL solo incorpora 0010 mediante los dos cambios autorizados. Pruebas locales en PostgreSQL 17 aislado con y sin 0008: aprobadas; dos sesiones concurrentes: una activación y una duplicada, una responsabilidad y una actividad. CI remota de implementación `79f5d08e2e2a8e5270c5b014caf6787de5542cf0` confirmada en verde: [arnés 48558471304](https://github.com/valdivix-coder/norka/actions/runs/48558471304) (489/489, 60 archivos), [SQL aislado 48558471851](https://github.com/valdivix-coder/norka/actions/runs/48558471851) (0010 aplicada y verificaciones aprobadas solo en PostgreSQL ficticio) y [recorrido 48558471264](https://github.com/valdivix-coder/norka/actions/runs/48558471264). Estado GitHub Vercel success para ese commit; no se modifica producción. Entrega S-4 completada en [CONSULTAS-AUDITOR.md](inteligencia/CONSULTAS-AUDITOR.md); parada a la espera del dictamen del auditor sobre el hash exacto. Este registro posterior solo añade evidencia documental; SQL y catálogo conservan sus huellas.
+
+Migraciones reales comprobadas solo con list_migrations: 0001–0007 y 0009 (20261203200738), sin 0008. No se ejecutó DDL ni se aplicó 0010 en Supabase. La autorización de la propietaria ya está registrada; etapa B espera aprobación escrita del auditor sobre el SHA-256 exacto e4b482095d41a1ea29f0a51c6d64d2c219fd703110c58d66bcca392e015a2e80. No se integra en fase-3 ni se inicia etapa C, 3.2 o Gemini. 3.1 no terminada: avance acreditado 23 % sin cambios. Vuelta atrás de etapa A: retirar archivos nuevos de código y borrador sin efecto en datos; conservar evidencia. Reversión SQL, si alguna vez se aplica tras revisión, está comentada al final del borrador.
+
+
+**10-dic-2026 · S-10 resuelta por el auditor; 3.1 desbloqueada.** Manda §5.3: catálogo cerrado de 60 plantillas (41 del prompt y 19 agregadas por el auditor), con id estable, título, ámbito, tipos de persona, recurrencia sugerida, minutos y seguimiento. Archivo `docs/fases/plantillas-3-1/catalogo-v1.json`, SHA-256 `5c1207dc307e68a7c75cae19b0e3289b6830550418316877b35b5a3a65eab0bd`. Decisión completa (contrato de activación, persistencia, borrador 0010, etapas A/B/C y criterios): [DECISION-3-1-CATALOGO.md](fases/DECISION-3-1-CATALOGO.md). Siguiente: el ejecutor hace la etapa A de 3.1 y se detiene con la entrega S-4 del borrador 0010. No se aplica ninguna migración, no cambia ningún porcentaje: sigue 23 % (6/30); 3.1 no está terminada. Vuelta atrás: retirar los dos archivos de la decisión y esta nota; no hay código ni datos afectados.
+
+**10-dic-2026 · Fase 3, 3.1: revisión de fuentes y señal S-10.** El prompt §5.3 enumera 41 plantillas (5+8+6+8+2+3+2+7); faltan 19 para el catálogo de 60. Aunque el prompt autoriza completar, el encargo específico del auditor prohíbe inventarlas y ordena S-10 si no están las 60. No se implementa un catálogo incompleto ni se aplica una migración sin definirlo. Informe, inventario por ámbito y gráficos: fases/FASE-3.md. Supabase solo list_migrations: 0009 aplicada (20261203200738), 0008 no aplicada; 0010 candidata, sin borrador ni aplicación. Autorización de la propietaria para aplicar la migración de 3.1 recibida; se conserva para un borrador revisado por el auditor. Avance 23 % (6/30) sin cambios; fase 3 0/11 tareas cerradas. V6 94 % de precisión, 100 % cobertura y 0 invenciones tras revisión humana; no confundir precisión con avance general. Próximo: auditor define las 19 faltantes o autoriza completarlas y después se prepara 3.1 y el borrador S-4. Vuelta atrás: retirar esta documentación sin efecto en código o datos.
+
+
+**10-dic-2026 · FASE 2 APROBADA; apertura de fase 3.** La propietaria escribió «Autorizo integrar claude/cierre-fase2-final en fase-2» y «apruebo la fase 2». E1 terminado antes de registrar la aprobación: avance rápido 0eb3b9d → 66435b1, arnés de fase-2 48547693041 success y Vercel dpl_6TTKn9vw1bcEmte7sPGku4uDWUJt READY con 66435b1, gru1; ninguna solicitud de evaluación cambió. Acta aprobada y propuesta del auditor preservada. A1 consolidado; A2 cumplido según revisión humana (50/50 válidas, 47/50, cero invenciones); tareas 2.1–2.9 verificadas por el auditor. Hito 2.5 acreditado: 6/30, pesos 3 + 5×4 = 23/100; 23 % ponderado (20 % simple), no avance total de la app.
+
+Este único commit documental registra E2. Tras arnés local y CI verdes se integra en fase-2 y se crea fase-3 desde el mismo commit, sin cambios ni fusión. Fase 3 queda abierta; siguiente tarea 3.1 parte A (catálogo y activación puros, borrador de migración solo para revisión S-4). No se aplican migraciones ni se adelanta 3.2. No se llama a Gemini, no se modifica inteligencia activa, solicitudes, main ni producción. La aprobación cubre únicamente el registro y apertura; una integración posterior de desarrollo en fase-3 necesita su autorización específica. Vuelta atrás: adenda documental y revisión del cierre si aparece evidencia invalidante; no borrar o restaurar solicitudes de evaluación ni destruir datos.
+
+
+**10-dic-2026 · Dictamen final del auditor: fase 2 lista para pedir aprobación.**
+- **A2 cumplido:** continuación 48458045341 sobre los casos 48 a 50. Combinado: 50/50 válidas, 47/50 aciertos (94 %) y 0 invenciones tras la revisión humana, títulos incluidos (run de solo lectura 48459482146).
+- **A1 consolidado:** texto 5,2 s aceptado; voz 6,3 s con la condición de la frase aceptada; teclado confirmado.
+- **Tareas 2.1 a 2.7:** verificadas por el auditor. La migración 0008 (resultados de la IA) está preparada y no aplicada; solo se necesita si se activa la IA familiar.
+- **Acta:** pasa a «propuesta de aprobación».
+- **Falta, en este orden:**
+  1. «Autorizo integrar claude/cierre-fase2-final en fase-2»;
+  2. con la CI en verde, «apruebo la fase 2».
+- **Avance:** 19 % hasta esa frase; el hito 2.5 (23 %) llega después de ella.
+- **Sin Gemini, migraciones, producción ni main.**
+
+**10-dic-2026 · P3 terminado: continuación V6 success, entrega S-1 y parada.** Solicitud en commit propio 0eb3b9d (CI previa 48457868071 success), integrada por avance rápido. Run 48458045341, intento 1: success; guardia de autorización y huellas success ANTES de Gemini (02:38:44 UTC, llamadas desde 02:38:45). Solo casos 48,49,50: 3 solicitudes, 3 válidas y 3 aciertos normalizados/brutos, sin fallos. Combinado con las 47 anteriores intactas: 50/50 válidas, 47 principales normalizadas (94 %), 46 brutas, parada=null, huellasIguales=true. La señal automática combinada camposInventados=1 es la histórica del caso 11 ya explicada por el auditor; no se recalifica. Los nuevos dan 0 señales automáticas, pendientes de revisión humana.
+
+Informe y líneas literales PUERTA_FASE2_IA_COMBINADA / CASO_NUEVO: inteligencia/INFORME-CONTINUACION-V6-2026-12-10.md. Artefacto 16360306061 descargado, ZIP SHA-256 aadebd0c89299c3c461cd39face3a4af9314b24a9801cddebab2c9dbdf07f20b. Arnés posterior de fase-2 48458045339 success; Vercel dpl_2yxJAr2EVsL4ij9gknouDFQ6wG9W READY en gru1. Aceptación literal de voz registrada en el acta. Se entrega consulta S-1 y se DETIENE conforme al encargo; A2 y el cierre los decide el auditor. No se modifica 19 %, no se pide aprobar fase 2 y no se crea fase-3. No se vuelve a consultar ni a cambiar solicitudes. Vuelta atrás solo documental; preservar corrida y solicitudes intactas.
+
+
+**10-dic-2026 · Autorizaciones de cierre recibidas; P1 verificado.** La propietaria escribió en el chat las tres frases requeridas: «Autorizo integrar claude/cierre-fase2 en fase-2», «Autorizo completar el examen oficial V6 en los casos pendientes» y «Acepto la medición de voz V3 (mediana 6,3 s) aunque la duración de las frases no quedó registrada». La aceptación de voz es independiente y queda agregada al acta, sin modificar la propuesta del auditor ni exigir otra tanda.
+
+Antes de cualquier cambio, fase-2 y claude/cierre-fase2 ya coincidían exactamente en 86a7d31, descendiente de 9fa6ccf; no se realizó fusión ni se repitió la integración ya lograda. CI del objetivo: arnés 48456229049 success y navegador 48456229100 success, además del arnés del auditor 48454555887 success; Vercel success. El objetivo P1 queda comprobado. P2 autorizado: crear una sola solicitud de continuación para ids 48,49,50, original 48411639223, continuacionPrevia=null, en commit propio tras arnés. No se toca la solicitud oficial anterior ni se reconsultan respuestas válidas. No se acredita A2, no se modifica 19 % ni se cierra fase 2. Vuelta atrás: adenda documental; nunca borrar/restaurar disparadores para repetir una evaluación.
+
+
+**10-dic-2026 · Dictamen del auditor sobre V6 y plan de cierre de fase 2.** Fase 2 **no cerrada todavía**. A2 V6 quedó incompleto por una falla del servicio (47/50; casos 48, 49 y 50 sin respuesta). La señal `camposInventados=1` es un error de clasificación del caso 11, no una invención: 0 invenciones reales en 47; los fallos de precisión son los casos 1, 11 y 14, con 44 aciertos contados. Camino: completar **solo** los 3 casos pendientes con V6 congelada (flujo `continuacion-v6-oficial.yml`, inerte sin solicitud; a lo sumo 6 solicitudes, $0).
+- **Frases que necesita la propietaria:** «Autorizo integrar claude/cierre-fase2 en fase-2» y «Autorizo completar el examen oficial V6 en los casos pendientes».
+- **A1:** texto aceptado (5,2 s). Voz numéricamente cumplida (6,3 s); falta la aceptación de la condición «frase de 5 s»: «Acepto la medición de voz V3 (mediana 6,3 s) aunque la duración de las frases no quedó registrada».
+- **No hubo llamadas a Gemini.** El artefacto se leyó por la run de solo lectura 48452923312. Arnés local 474/474 (4 pruebas nuevas, sin proveedor).
+- **Avance:** 19 %, sin cambios. El hito 2.5 (23 %) llega con «apruebo la fase 2».
+- **Documentos:** [dictamen](inteligencia/DICTAMEN-V6-2026-12-10.md), [plan de cierre](fases/PLAN-CIERRE-FASE-2.md), [acta](fases/ACTA-PUERTA-FASE-2.md).
+- **Vuelta atrás:** revertir el commit de esta rama. Nunca tocar `evals/solicitud-v6-oficial.json`.
+
+**9-dic-2026 · A1, voz física recibida y expediente de cierre consolidado.** Tres imágenes aportadas por la propietaria muestran «Medición: + → guardado»: 8,0 / 6,3 / 5,1 s, en orden de envío; mediana 6,3 s, dentro de la meta <=8 s. Se conservan todos los intentos sin copiar imágenes, nombres, textos dictados ni avatares. La duración individual del habla (aproximadamente 5 s en el protocolo) y la versión exacta no son verificables solo por las imágenes del recibo; no se inventan. Compatible con MEDICION-2-9 v2.1; piloto comprobado feac9c1 (remo 1.14), gru1. No pedir otra tanda física por defecto: las modalidades de texto y voz ya tienen evidencia y el teclado fue confirmado. Texto de segundo plano, segunda tanda: mediana 5,2 s, aceptación expresa de la propietaria conservada como excepción individual, sin cambiar la meta histórica <=5 s. T-frío: mediana informativa 7,5 s. El primer intento sin línea de medición sigue registrado como dato ausente, sin sustitución.
+
+Revisión de cambios de Claude: feac9c1 y 6dea961 en fase-2; dictado compartido useDictado, + abre hoja, micrófono inicia, avión envía, basurero cancela, sin mantener presionado. No se reinicia el cronómetro al enviar: los controles de la grabadora tienen etiquetas distintas de Capturar; el origen voz llega al recibo. CI feac9c1: arnés 48412619988 success y recorrido 48412620007 success. MEDICION-2-9 actualizado por Claude a v2.1. La documentación de auditoría V7.8.2 encontrada en otra rama es del 28-nov y no constituye dictamen del examen V6 del 9-dic. No se encontró una respuesta nueva a S-1 sobre el run 48411639223 en las ramas Claude revisadas.
+
+A2 NO acreditado: el examen V6 ya fue autorizado y ejecutado; 47/50 válidas, 44 principales normalizadas, camposInventados=1 automático pendiente de revisión, parada timeout en caso 48; no repetirlo. Se incorpora sin pérdida el informe de ejecutor/examen-oficial-v6 a esta rama basada en fase-2 vigente, conservando los cambios de audio. Bloqueo restante: dictamen del auditor sobre la alerta y la cobertura incompleta de V6, consolidación de A1 (incluida aceptación expresa de texto y condiciones de voz), acta A3 revisada y luego aprobación de fase 2. No corresponde pedir nuevas autorizaciones de V6 ni nuevas pruebas físicas sin un motivo concreto del auditor. Avance acreditado 19 %; hito 2.5 llevaría a 23 % cuando se cierre íntegramente. Solo documentación: no Gemini, cambios de código, migraciones ni producción. Vuelta atrás: revertir esta adenda, preservando originales y solicitud oficial intacta.
+
+
+**9-dic-2026 · A2 V6 ejecutado una vez, NO acreditado.** Autorización recibida en el chat; solicitud 4985dea integrada por avance rápido tras arnés verde 48411426334. Run oficial 48411639223 failure: 47/50 válidas, 44 principales normalizadas, 43 brutas, comparador camposInventados=1 pendiente de revisión humana. Parada cobertura_incompleta:timeout en caso 48; 49 solicitudes, un 503 y un timeout, 2 casos no ejecutados. Artefacto 16339046186 recuperado y ZIP verificado por SHA-256. No se relanza, no se cambia V6 ni el corpus, no se modifican las pruebas ni el estándar. Informe inteligencia/INFORME-EXAMEN-OFICIAL-V6-2026-12-09.md; consulta S-1 en CONSULTAS-AUDITOR.md. Arnés local e interno CI 470/470; el job oficial en rojo se conserva como evidencia y no se intenta reparar alterando el evaluador. Texto 5,2 s aceptado por la propietaria; teclado físico confirmado; voz espera modificación de grabadora por otra vía. Avance acreditado 19 %; fase 2 sigue abierta. Informe posterior en rama independiente, sin nueva integración de resultados pendientes de revisión. Reversión solo documental; nunca borrar/restaurar la solicitud para repetir.
+
+
+**9-dic-2026 · Confirmación física de teclado y aceptación de texto.** La propietaria confirma que tocar + abre inmediatamente el teclado, alineado y con todo a la vista. Acepta expresamente la mediana observada de 5,2 s para esta prueba de texto y no solicita nuevas repeticiones. Se conserva el valor real y la meta histórica de 5 s: aceptación de la propietaria, no cumplimiento numérico de <=5 s ni modificación general del estándar. Se incorpora al expediente S-1 para el acta; no equivale a aprobar toda la fase 2.
+
+La propietaria se refiere al «examen B6»; el contexto apunta a V6. El flujo exige la frase exacta «Autorizo el examen oficial V6», pendiente de confirmación. No se crea solicitud ni se llama a Gemini. Preparación verificada: corpus blob 8a1add2d3bda79cd82db2bfc9166a501aaec5ca6, prompt V6 blob 865b9191dbeff277e47a6730d5d48c6a3accc086; solicitud V6 ausente.
+
+La captura de audio está siendo modificada por otra vía para usar el patrón del laboratorio. No se modifica aquí ni se pide medir antes de que esté publicada y probada. Requisito de revisión: cronómetro desde el gesto inicial hasta el recibo, sin reiniciarlo al segundo toque para enviar; conservar origen voz y su línea de medición. La escucha actual de pointerdown sobre Capturar exige comprobar ese punto si se reutiliza el mismo botón para enviar. Conservar guardado local, permisos, texto original y cancelación; verificar con voz sintética sin Gemini antes de tres mediciones físicas. El guion anterior de mantener presionado aún no describe la modalidad nueva. Avance acreditado 19 % sin cambios; pendientes voz, V6, revisión del acta y aprobación de fase 2. Registro exclusivamente técnico. Vuelta atrás: revertir esta nota, conservando mediciones anteriores.
+
+
+**9-dic-2026 · Segunda tanda confirmada en segundo plano.** La propietaria confirma la modalidad de las tres imágenes adicionales. En orden de envío: total/app/escritura (s) = 5,4/2,7/2,7; 4,7/2/2,7; 5,2/2,5/2,6. Mediana descriptiva total 5,2 s: 0,2 s sobre la meta de 5 s. Una de tres cumple individualmente. Se conserva la primera tanda completa con su dato ausente; no se sustituyen ni seleccionan intentos. Segunda imagen: contenido distinto de la frase fija; causa no comprobada, no se transcribe el contenido familiar. No acredita V3 ni cierre de A1. S-1 sigue pendiente, ahora con esta evidencia adicional; no pedir nuevas tandas de texto hasta dictamen. Tres V3 y confirmación de teclado pendientes. A2 V6 requiere autorización específica; puede prepararse en paralelo sin cambiar la meta de texto. Avance acreditado 19 % sin cambios. Solo registro documental, sin Gemini ni cambios de aplicación.
+
+
+**9-dic-2026 · A1 físico, texto recibido parcialmente.** Se conservan seis intentos declarados (3 segundo plano, 3 cierre completo) en fases/ACTA-PUERTA-FASE-2.md. Imagen 1 sin línea Medición; segundo plano imágenes 2/3: total 6,2/6,2 s, app 3/3,6 s, escritura 3,2/2,6 s. Cierre completo: 6/7,5/7,7 s (mediana informativa 7,5 s). 6/9 intentos realizados, 5/9 con valores legibles; no es aprobación. S-1 registrada: texto sobre meta en ambos registros visibles; no se atribuye el exceso al servidor o a la escritura ni se repite/cambia sin dictamen. Pendientes: 3 V3, primer dato ausente si existe evidencia adicional, confirmación de teclado, A2 V6 y revisión del acta. Avance acreditado 19 % sin cambios. Solo documentación; ninguna llamada a Gemini ni cambio de app. Vuelta atrás: revertir registro, preservar evidencia original.
+
+
+**9-dic-2026 · Vía D · Accesos y captura de pruebas, remo 1.13.** Solicitud de la propietaria: entrada al laboratorio desde la app, captura visible con teclado y cronómetro activable sin enlaces. Perfil (avatar superior derecho) muestra arriba «Laboratorio de remo» solo para cuentas invitadas, con el cerrojo existente del servidor; debajo, «Cronómetro de pruebas» con activar/desactivar, estado accesible y preferencia local. El control elimina `medir` de la URL al cambiarlo para evitar reactivación por un enlace anterior. Para ocultar los controles y deshabilitar la medición en la entrega final: `MOSTRAR_PRUEBAS_CAPTURA=false` en `src/lib/version.ts`; no se modifica el protocolo ni se guardan tiempos. La hoja inferior escucha resize/scroll de visualViewport, ajusta altura y borde inferior al espacio sobre el teclado y compacta el campo a 52 px cuando este reduce el área visible. Conserva el foco sincrónico del primer toque, el resorte, Escape y retorno del foco (guía 4.0 §§6, 7.1, 7.11, 7.13, 7.33, 9.4 y 12).
+
+Evidencia: arnés 470/470, 57 archivos; build aprobado; captura completa local aprobada, incluidos cuatro tamaños/temas y cronómetro. El recorrido autenticado, catálogo y marca pasan tras atender el rechazo esperado de ViewTransition.ready al cancelar una animación (sin alterar pruebas). La comprobación local de instalación se detiene en Chromium 151 por in-incognito; no se debilita la aserción: la CI usa Chromium fijado por Playwright 1.51.0. Se añaden comprobaciones de acceso desde Perfil, persistencia del interruptor, apagado frente a ?medir=1 y geometría de teclado simulada con offset, a 360/390 px en claro/oscuro, sin debilitar las aserciones anteriores. NO VERIFICADO: teclado Safari/PWA en iPhone físico (repetir F1 y apertura/cierre de captura en el teléfono). Código a8b9ad7 integrado en fase-2 por avance rápido autorizado. CI de la rama: arnés 48278362891 success y recorrido completo 48278362897 success (también ambos verdes para d60f27a: 48277997903 y 48277998077). Vercel del piloto dpl_CuvVCnEd5vNgHWovF91ne5VMPwDd READY, región gru1 y alias habitual. La CI posterior del piloto se conserva en runs 48278782536 (arnés) y 48278782601 (recorrido); comprobar sus conclusiones en GitHub. Invitación y captura local final, incluido cronómetro y geometría de teclado, aprobadas. Las aserciones históricas de cookie y de instalación se conservan. No se consulta Gemini ni se modifica información familiar real. Se parte del piloto verde 88ca9a2 en rama independiente; el ensayo emulado anterior y su consulta S-5 siguen conservados en ejecutor/ensayo-a1-emulado, sin integrar ni modificar sus pruebas. Avance acreditado 19 %; A1 físico y A2 V6 pendientes. Vuelta atrás: revertir esta entrega, conservando capturas y protocolo.
+
+
+**8-dic-2026 · Vía C, C3–C5 experimental.** Validador V7.7 acotado a retirar fecha en recurrencia sin evidencia explícita, con pruebas C2 de 20 casos sin fecha y 10 controles. Horas preservadas y entrada inmutable. Replay offline sobre 173 respuestas: V7.6 156/173, V7.7 156/173, cero regresiones y cero ajustes nuevos; no mide mejora generativa. App activa V6, remo 1.12. Avance acreditado 19 % (5/30). Informe inteligencia/INFORME-C3-C5-V7.7.md y ubicación actual en PLAN-AVANCE-FASE-3.md. Próximo hito 2.5: A1 v2 físico + A2 V6 autorizado + revisión y aprobación fase 2 → 23 %. La propietaria hará las mediciones durante el día. C6 generativo requiere autorización específica; no se ejecutó Gemini. Reversión: revertir la entrega experimental; corpus y versiones congeladas preservados.
+
+
+**8-dic-2026 · M/O1/O2/O3 publicados · remo 1.12.** fase-2 integrado por avances rápidos, código 5ce2e17. Cierre verificado: arnés local 430/430 (56 archivos), compilación aprobada, CI del piloto arnés [48048861136](https://github.com/valdivix-coder/norka/actions/runs/48048861136) y recorrido [48048861106](https://github.com/valdivix-coder/norka/actions/runs/48048861106) success. También verdes en la rama: 48048537225 y 48048537220. Vercel dpl_BBm4EWnSmkNj8HBZAgSjKu4ArgxA READY; /version público respondió compilacion=5ce2e177b08f02ebc832e2da4b44ff51286cc67a y region=gru1. O1 validado por la propietaria; O2 entrada directa con cookie autorizada; O3 foco dentro del clic probado a 390/360 px. Corrección de la corrida roja 48047798355 preservada abajo; ambas CI posteriores a la corrección pasaron sin alterar su aserción de la ilustración.
+
+**Siguiente dependencia humana:** A1 con MEDICION-2-9.md v2: confirmar teclado sin tocar el campo en iPhone (NO VERIFICADO), tres intentos T-caliente (meta elegida), tres T-frío informativos y tres V3 con la grabadora familiar. Registrar todos los intentos y fallos. Después, calcular medianas y aplicar S-1 con el auditor. Avance acreditado 19 %; no se cierra fase 2 por estas optimizaciones. A2 continúa pendiente de «Autorizo el examen oficial V6»; no se ejecutaron consultas a Gemini. Autorización vigente de la propietaria para publicar e integrar entregas recomendadas con arnés y navegador verdes. Reversión de los cambios por sus commits; conservar el registro de resultados y la medición original.
+
+
+**8-dic-2026 · Corrección de CI tras O3 · remo 1.12.** La rama 1797f0b pasó arnés 48047481048 y navegador 48047481105; el recorrido posterior en fase-2 (48047798355) falló al encontrar dos ilustraciones de Hoy durante entrada repetida. Se evita reescribir la cookie de última familia cuando ya coincide, después de autenticar y comprobar pertenencia, para no invalidar innecesariamente la entrada. Nuevo control de idempotencia de la cookie. Arnés local 430/430, compilación y recorrido de marca repetido con backend ficticio aprobados; nueva CI por comprobar. No se cambia la aserción de la ilustración que detectó el fallo. Vuelta atrás: revertir este commit. Si vuelve el mismo fallo se aplica S-13. Avance 19 %.
+
+
+**8-dic-2026 · A1-bis O3 · remo 1.11.** Capturar monta la hoja durante el mismo toque y enfoca inmediatamente su campo. La hoja abre el diálogo en el efecto de layout, conservando restauración del foco y animación existente (guía 4.0 §§7.33 y 9). Playwright exige que el foco ocurra antes de terminar el evento de clic; la apertura real del teclado en iPhone queda NO VERIFICADA hasta la prueba física. La entrada directa conserva ?medir=1/0 hasta Hoy para activar el cronómetro desde el ícono o la portada. Sin cambios de interpretación o persistencia de capturas. Reversión: revertir el commit O3. Avance acreditado 19 %; con M/O1/O2/O3 publicados corresponde A1 v2, sin acreditar aún la puerta.
+
+La autorización de la propietaria del 8-dic permite continuar las recomendaciones y publicar entregas con arnés y recorrido verdes. Se continúa hasta el punto de medición física que requiere su dispositivo. Pruebas y runs quedan en la entrega y su informe; la prueba de teclado iPhone no se atribuye a la emulación.
+
+
+**8-dic-2026 · A1-bis O2 · remo 1.10.** Entrada directa desde / y /entrar con sesión válida. Una familia abre Hoy; varias usan la última visitada solo si figura entre las pertenencias activas consultadas en servidor; sin coincidencia se abre /cuenta. Las invitaciones explícitas conservan prioridad. Una acción autenticada verifica cuenta y pertenencia antes de guardar remo-ultima-familia (UUID, HttpOnly, SameSite=Lax, 180 días). Perfil conserva /cuenta. Pruebas del núcleo: 0/1/3 familias, cookie ajena/inválida, sesión ausente o cambiada; navegador verifica entrada y cookie protegida. Reversión: revertir el commit O2; una cookie residual se ignora en la versión anterior. Avance acreditado 19 %; O3 y medición física A1 v2 pendientes.
+
+**Validación O1, propietaria, 8-dic-2026.** «Ya probé interpretación y es muchísimo más rápido». Confirma interpretación desde gru1; no son tiempos formales de §12. Autoriza continuar O2 y seguir las recomendaciones del auditor para las decisiones. La autorización de integración de las entregas recomendadas con arnés y navegador verdes sigue vigente. Examen oficial Gemini conserva su autorización específica.
+
+
+**8-dic-2026 · A1-bis O1 · remo 1.9.** Configuración de una región Vercel, gru1 (São Paulo), y /version informa VERCEL_REGION con respaldo local, conservando compilacion y Cache-Control no-store. Documentación Vercel consultada: Hobby admite una región y la variable se entrega en ejecución. Evidencia CI y despliegue se registra al verificar. Interpretar desde gru1 requiere prueba normal de la propietaria en el laboratorio; sin llamadas del ejecutor a Gemini. Avance acreditado 19 %. Reversión: revertir este commit para retirar vercel.json y volver a la región de proyecto; ante rechazo por ubicación, aplicar S-2.
+
+**Decisiones de la propietaria, 8-dic-2026.** «Sí, continúa con lo uno y también para las decisiones yo consideraré las recomendaciones del auditor para que puedas continuar en base a las recomendaciones siempre». Se adopta para §12 la app en segundo plano (el arranque desde cero se informa aparte), y se autoriza integrar M y O1 por avance rápido en fase-2 con arnés y navegador verdes. La autorización general de publicación e implementación permanece vigente para las entregas recomendadas. Los exámenes Gemini conservan su autorización específica pendiente. No se solicita nuevamente permiso de publicación para estos pasos.
+
+
+**8-dic-2026 · A1-bis M · remo 1.8.** Rama ejecutor/c2-recurrencias avanzada sin fusión de acc8d66 a ad3a2e8 (CI base arnés 47970188892 y recorrido 47970188891, success). Cronómetro opcional local: ?medir=1 activa remo-medir en localStorage; ?medir=0 lo apaga. Conserva en memoria inicio frío o regreso visible, Capturar/pointerdown, primera y última edición, Guardar y recibo visible. Texto desglosa total/app/escritura; voz mide pointerdown→recibo. Solo el interruptor persiste; las marcas no se incorporan a capturas, servidor ni IndexedDB. Se reutiliza el texto secundario de la guía 4.0 §§7.13, 7.33 y 12. Núcleo con controles de tramos y marcas inválidas; recorrido de captura con screenshots 390 oscuro y 360 claro, permiso de dictado simulado. Avance acreditado 19 %. Falta decidir modalidad §12 de texto, autorización del examen V6 y autorización de integración de M; no se encontró autorización permanente registrada. Reversión: revertir el commit M; apagar con ?medir=0. O1 es el paso siguiente.
+
+**7-dic-2026 (Chile) · A1 medición 2.9 no aprobada.** iPhone 13, remo 1.7. T 8/9/12 s, mediana 9 (meta ≤5); V1 26/15/30 s, mediana 26 (meta ≤8); V2 30/21/17 s, mediana 21 (meta ≤8). Observación literal: «La mayor espera está en la interpretación». S-1 registrada; no repetir ni modificar captura hasta dictamen. Avance 19 % sin cambios. C2 CI roja por anticopia caso 14 (420/421; runs 47961450938 y 47961450895); corregir por vía independiente sin leer frases oficiales ni alterar prueba. Sin Gemini. Vuelta atrás: revertir registro documental; conservar evidencia original.
+
+
+**8-dic · C2 V7.7: corpus sintético de 30 casos (20 sin fecha y 10 con fecha explícita), controles de hora y prueba anticopia de cinco palabras normalizadas. Sin Gemini, sin cambio de validador ni corpus oficial; CI pendiente de verificar. Reversión: revertir el commit C2. Avance acreditado sin cambios: 19 %. Próximo C3 tras CI verde; A1 espera 9 tiempos y A2 autorización de integración.**
+
+
+**7-dic · Quinto ciclo L5/L6.** CI de cierre del ciclo 4 aprobada 3/3 (47861742539, 47861742526, 47861742475). Auditoría de cobertura L5 sin telemetría nueva y consolidador L6 de casos adjudicados, siete controles nuevos aprobados en arnés. Protocolo físico L2.4 de ocho controles preparado; requiere revisión exacta disponible y prueba humana. 4/30, 15% ponderado, fase 3 0/11; no fusión, migración, Gemini ni reserva oficial. Evidencia: `docs/inteligencia/INFORME-L5-L6-CICLO-5-2026-12-07.md`.
+
+**7-dic · Cuarto ciclo L5/L6.** Recorrido familiar completo incorporado a CI, recarga offline y sincronización sin duplicados aprobadas (47861050907). Retorno explícito desde shell ante evento online, caché pública renovada sin tocar IndexedDB. Panel mide cierre de revisión en una activación sin cambios (arnés 47861271997 aprobado); abandonos y toque físico no acreditados. Preflight de custodia L6, sin reserva ni Gemini. Matriz actualizada, 4/30 y 15% ponderado; 2.4 parcial por validación física/accesibilidad. Fase 3 0/11. Sin fusión ni migración. Evidencia y reversión: `docs/inteligencia/INFORME-L5-L6-CICLO-4-2026-12-07.md`.
+
+**7-dic · Tercer ciclo L5/L6.** Persistencia real aislada PostgreSQL/PostgREST aprobada (47859976097), no Supabase remoto. Panel con latencia, intentos registrados y confirmaciones; arnés 47859861888 aprobado. Navegador ampliado: red cortada con pantalla montada, recarga online y texto 200%, CI pendiente al registrar. L6 protocolo independiente preparado, sin reserva abierta ni nueva generación. 4/30, 15% ponderado; 2.4 parcial, fase 3 0/11. No fusión, migración ni proveedor. Evidencia y reversión: `docs/inteligencia/INFORME-L5-L6-CICLO-3-2026-12-07.md`.
+
+**7-dic · Segundo ciclo L5/L6.** Latencia histórica auxiliar por recibo y agregación con denominador, sin migración; persistencia real/panel/toque/abandono pendientes. Evaluador detecta regresiones parciales por campo, incluso si ambos brazos son no fieles. C01 congelada: 18 proyecciones sintéticas nuevas, 9/18 base, 13/18 candidata, 4 mejoras, 0 regresiones observadas, 5 fallos persistentes; no generativo ni ciego. CI de base aprobada, CI del ciclo pendiente al registrar. 4/30, 15% ponderado; hito 2.4 parcial, fase 3 0/11. Evidencia y reversión: `docs/inteligencia/INFORME-L5-L6-CICLO-2-2026-12-07.md`.
+
+**7-dic · Corte L5/L6.** Evaluador offline de etiquetas semánticas y nueve controles; arnés 47852408859 y navegador 47852408873 aprobados. Latencia del intento hasta recibo en servidor, no histórica ni E2E; nuevas pruebas sintéticas de doble envío y latencia pendientes de CI al registrar. C01 recontada 4/10 vs 9/10, sin adopción. Matriz 4/30, 15% ponderado; no nuevos hitos transversales. L5 parcial, L6 piloto humano y contraste independiente pendientes; fase 3 0/11. Sin Gemini, migración ni fusión. Evidencia y reversión: `docs/inteligencia/INFORME-L5-L6-2026-12-07.md`.
+
+**5-dic · L5 y guía original.** La guía Remo 4.0 ya está en `docs/marca/remo-guia-grafica-4.0.pdf` (77 páginas, huella cotejada). El panel conserva los grupos presentes en las últimas 30 evaluaciones de la cuenta y familia y recupera hasta 30 por cada versión y modelo, con desempate por ID. Control sintético: 29 A y 1 B recientes más una A anterior producen 30 A y 1 B. Pendientes para L5: medir un toque y tiempo hasta guardado, y comprobar unicidad ante reintentos. L6 requiere piloto humano y contraste independiente. Fase 3 sigue en preparación. Para revertir esta entrega, revertir el commit en la rama de trabajo.
+
+## 5 de diciembre · Laboratorio de voz y estado de L5/L6
+
+El tutorial tiene cuatro hojas. La tercera permite probar el permiso de reconocimiento del navegador y cerrar el micrófono inmediatamente. En la captura, mantener presionado el botón compartido con la app dicta en es-CL; soltar añade texto revisable y deslizar cancela. Interpretar sigue siendo una acción explícita. Botón, tarjeta, tokens y SVG de Remo 4.0 reutilizados. El navegador puede procesar voz en línea y volver a pedir permiso. Usar órdenes inventadas.
+
+Arnés 356/356, compilación ordinaria de Next.js y Chromium móvil emulado con reconocimiento y servicios simulados. Se comprobó denegación, reintento, activación, captura, conservación del texto previo, cancelación y evaluación simulada. Falta la prueba física de Safari y el PDF original 4.0. La rama experimental 6bc4afd conserva 10 respuestas nuevas del diagnóstico C01, con 4/10 frente a 9/10 en responsable y parada por 503. L5 parcial, L6 exploratorio y fase 3 pendiente de aprobación. Vuelta atrás mediante reversión del commit de laboratorio, sin migración.
+
+
+**Fase 2 · captura manual.** Sincronización consecutiva y recuperación offline reforzadas; entrada única probada con sesión sintética. Falta cronometraje físico, evidencia oficial de interpretación y aprobación de fase 2. Fase 3: [traspaso técnico](fases/PREPARACION-FASE-3.md), no iniciada.
+
+**Entrada única y laboratorio:** portada animada compartida por `/` y `/entrar`; Google directo, sesión válida a Cuenta, invitaciones y errores preservados. Texto «Ayúdanos a entrenar la IA de remo», marca en minúsculas y aviso de nombres externos retirado del tutorial y captura; se mantiene la instrucción de órdenes inventadas. Sin cambios de OAuth, datos, IA ni producción. Pruebas de navegador actualizadas; ejecución y verificación física pendientes. Reversión: revertir el commit de esta revisión.
+
 Se actualiza al cerrar cada tarea, con evidencia. Estados: pendiente · en curso · entregada (espera aprobación) · aprobada.
+**Mar de bienvenida:** capas de agua separadas y aro lima con paralaje, sin mover el logotipo.
+
+**Compartir Remo:** tarjeta pública de portada, piloto con altas acotadas y movimiento accesible de Horizonte. [Evidencia y vuelta atrás](marca/APLICACION-REMO-4.md).
+
+
+**Remo 4.0:** actualización visual de la interfaz implementada de fase 2, con enlace estable de validación para Google y Hoy. [Alcance y comprobaciones](marca/APLICACION-REMO-4.md).
+**Bienvenida:** portada y acceso ajustados; cabecera con Horizonte y tarjeta de piloto solo en cuentas invitadas.
+**Instalación y laboratorio:** nombre Remo, icono de pantalla de inicio y comprobante visible tras enviar. Vista previa de fase 2; sin cambio en producción.
 
 | Fase | Contenido | Estado | Evidencia | Documento |
 | --- | --- | --- | --- | --- |
 | 0 | Descubrimiento y diseño (sin código) | aprobada | Aprobación escrita de Simón el 20 de noviembre de 2026. Guía de 45 páginas, fuentes fechadas, siete respuestas de Simón en el apartado 2 y verificación documental en el apartado 9 | [FASE-0.md](fases/FASE-0.md) |
-| 1 | Base | aprobada | 10/10 pruebas reales, grabación física y autorización de fusión recibidas. Ajustes de vídeo pendientes de CI de la nueva revisión. | [FASE-1.md](fases/FASE-1.md) |
-| 2 | Captura | pendiente | — | `docs/fases/FASE-2.md` |
-| 3 | Centro de control | pendiente | — | `docs/fases/FASE-3.md` |
+| 1 | Base | aprobada | PR #1 fusionado 75f8600, Vercel READY; 10/10 pruebas reales, vídeo revisado y arnés completo aprobado c2e33b6. | [FASE-1.md](fases/FASE-1.md) |
+| 2 | Captura | en curso | V7.3 congelada (266549c): desarrollo 21/22 normalizada frente a 13/22 de V6; A/B oficial detenido en el caso 3 por una alerta del control (run 45995259777); arnés 260/260. v6 agrupada 48/50 (96%) principal y estricto; 2 discrepancias por acción; 175/175 arnés de la revisión evaluada; 180/180 arnés posterior y recorrido aprobado. Candidato 7.1 congelado (6deaaac): A/B individual detenido en caso 1 por regresión (run 45924281334); desarrollo 49 frases favorable; arnés 233/233. V6 predeterminada. Privacidad y multiresultado pendientes. | [FASE-2.md](fases/FASE-2.md) |
+| 3 | Centro de control | pendiente | Preparación documental de 11 tareas; puerta fase 2 no cumplida. | [PREPARACION-FASE-3.md](fases/PREPARACION-FASE-3.md) |
 | 4 | Reparto | pendiente | — | `docs/fases/FASE-4.md` |
 | 5 | Anticipación | pendiente | — | `docs/fases/FASE-5.md` |
 | 6 | Tratamientos | pendiente | — | `docs/fases/FASE-6.md` |
@@ -21,3 +333,353 @@ El detalle y los criterios de «hecho cuando» de cada tarea están en la secci�
 Tarea 1.6: entregada técnicamente; integración de acciones de creación/invitación en 1.7 y de pantallas con datos reales en 1.8. La prueba real de Google de 1.5 fue aprobada por el propietario. Evidencia: `docs/fases/evidencia-1-6/`.
 
 [Informe global por fases y tareas](INFORME-IMPLEMENTACION.md).
+
+
+**3-dic-2026 · L2-R1 hecho y ruta corta a prueba real propuesta.** La línea de compuertas (rama `r3-4-offline`, DICTAMEN-R34b) se cerró: el riesgo 7.4(a) pasa a la revisión humana. L2-R1 opción A (aprobada): el resultado de la captura muestra «Para …» o «Sin persona asignada» en cada tarea (prueba en rojo efdcf71 → código 56799f3; arnés 305/305 en local y en CI). Por ahora no cambia nada visible, porque la captura manual no asigna persona; se verá al conectar el intérprete. [RUTA-PRUEBA-REAL](fases/RUTA-PRUEBA-REAL.md): conectar el intérprete a la vista previa solo para la propietaria y con frases inventadas. **Espera «Apruebo la ruta de prueba real».** Vuelta atrás: revertir 56799f3 y efdcf71. Nota: el estado de la inteligencia está en `r3-4-offline` (docs/AHORA.md de esa rama); esta rama no lo tenía.
+
+## V7.0 · Auditoría independiente — punto de parada
+
+Paquete de cinco documentos recibido en 78a37c6, V6 y corpus oficial intactos. Pruebas reproducidas en CI aislado: https://github.com/valdivix-coder/norka/actions/runs/45913820767 (69/69, 72/72, 20/22 mutaciones detectadas, oficial/desarrollo 50/50, contrato 50/50). Contraejemplo adicional confirmado en rojo: «mañana a las 09:30» produce 09:00, clase inequívoca. PUNTO DE PARADA: no integrar ni llamar a Gemini. Ver docs/inteligencia/AUDITORIA-RECEPCION-V7.md para hallazgos, decisiones y reversión. Esperar respuesta del propietario para corregir prototipo sin editar originales. V6 sigue operativa, fase 2 abierta.
+
+
+## V7.0 corregida y V7.1 del encargo · integración experimental
+
+El propietario aprobó corregir la copia sin alterar cinco originales ni V6. Auditoría aislada https://github.com/valdivix-coder/norka/actions/runs/45916109626 aprobada: 69/69, 72/72, 20/22, 50/50 oficial y desarrollo, 50/50 contrato, 12 grupos independientes y horario 09:30 correcto. Se incorpora candidato exclusivamente sintético con selector V6 por defecto, contrato interno y tres capas; no se activa proveedor familiar ni se llama a Gemini en esta revisión. Arnés mínimo/completo pendientes de confirmar. No congelar candidato hasta ambos verdes. Los límites de inferencia semántica y privacidad real siguen pendientes. Reversión: revertir commit de integración, o usar selector 6.0; no hay migración.
+
+
+## V7.1 y V7.2 · candidato congelado y evaluación individual solicitada
+
+Candidato 7.0 corregido, revisión c5c8378a: arnés mínimo https://github.com/valdivix-coder/norka/actions/runs/45916370142 y completo https://github.com/valdivix-coder/norka/actions/runs/45916370070 aprobados. Horarios HH:MM, meridiano, horas alternativas y JSON bruto preservado. V6 predeterminada y corpus oficial intactos. Congelación SHA-256 en docs/inteligencia/CONGELACION-V7.json; no cambiar candidato durante A/B. Arnés A/B f3061539: 195/195 (23 archivos), cinco pruebas simuladas aprobadas: alternancia, ritmo, 429, 503, regresión y fallo de esquema: https://github.com/valdivix-coder/norka/actions/runs/45916508438. Evaluación individual solicitada con modelo fijo Lite, semilla 20261126, separación mínima 4.5 s, sin respaldos. NO VERIFICADO: cuota vigente, exactitud V7, generalización, auditoría manual, costo real y cobertura. No declarar cero invenciones. Se conservan decisiones D-xx de manera versionada y pendientes de aprobación específica para uso real; no todas tienen controles de configuración independientes. D-03 sin tipo en examen; clasificación dudosa se abstiene, posible regresión que deberá probarse. Sin datos reales, facturación, migraciones ni fusión; reversión mediante selector 6.0. No iniciar lote si la evaluación individual se detiene.
+
+
+A/B individual V7 detenido en caso 6 (run 45916614102): 6/50 válidas por brazo, 44 no ejecutadas por brazo; V6 4/6 bruta y 5/6 normalizada, V7 3/6 bruta y 5/6 normalizada. Regresión bruta de fecha corregida por validador; invención de beneficiario en caso 3 en ambas brutas, corregida en ambas normalizadas. Mantener V6 por defecto y esperar autorización para candidato V7.1. Evidencia y auditoría parcial en docs/inteligencia/INFORME-EVALUACION-V7.md. Sin nuevas llamadas ni modificaciones del candidato, sin cierre de fase 2.
+
+
+## Traspaso autorizado · nueva iteración 7.1
+
+El propietario aprueba optimizar el candidato a partir del A/B parcial y encarga la ejecución a un modelo de razonamiento avanzado. Fuente de verdad para la tarea siguiente: docs/inteligencia/ENCARGO-OPTIMIZACION-V7.1.md (A–F). Handoff actualizado; ZIP sintético 15162493127 verificado y resultados contrastados. V6 y V7.0 congeladas, V6 por defecto. No se ha escrito código nuevo de 7.1 ni realizado llamadas adicionales en este traspaso. Estado previo V7.0: 3 etapas completas, 6/50 pares de evaluación y auditoría parcial; no aprobado. El nuevo encargo A–F está definido, ejecución pendiente (0/6). El modelo receptor debe documentar resultado y próximo paso en TRASPASO-V7.1.md. Reversión del traspaso: revertir commit documental; no afecta producción, datos, contrato ni main.
+
+
+## V7.2 · ejecución autorizada
+
+D-19: repetir una vez ambos brazos ante regresión ordinaria; detener y conservar primera muestra y diagnóstico, incluso si no se reproduce. No se repite ante alerta de invención o empeoramiento del validador. D-03: tipos explícitos opcionales únicamente en contexto de desarrollo sintético separado; examen oficial y payload V6 intactos. D-04: mismo día sin «próximo» o fecha explícita → fecha null y baja, conservar hora inequívoca. Próximo explícito +7. V7.2 en archivos nuevos, V6 predeterminada, V7.0 y V7.1 congeladas. Beneficiario contextual: recuperar vínculo escolar o financiero de persona nombrada sin inferir por catálogo. Ocho pruebas nuevas; primera revisión 6368e211 detectó fallo D04, corregido en 979e8ef3 sin modificar intención. Arnés 241/241, 26 archivos, run 45928130490 aprobado; arnés completo run 45928130458 pendiente al registrar. Se solicita diagnóstico dirigido de 12 casos (10 nuevos + 2 de resistencia previos), no aceptación. NO VERIFICADO: precisión real 7.2, cuota, generalización, tipos D03 con proveedor. No congelar ni solicitar examen oficial hasta comprobar desarrollo, ambos arneses y huellas; parar ante alerta o fallo según criterios. Reversión: seleccionar 6.0; no hay cambios de producción, migración, facturación, secretos ni main.
+
+
+## V7.2 · Resultado de desarrollo y propuesta de laboratorio sintético
+
+Run 45928250323 completó 12/12 pares: V6 8/12 bruta y normalizada; V7.2 9/12 bruta y 10/12 normalizada. Regresión El hogar sin ancla en compra genérica (38); error compartido en 29. D04 recupera fecha null/hora 09:30, pero planInterpretacion descarta la hora sin fecha. Entrada +10,11%, mediana +18,6%, salida +66,0%, Por revisar 33,3% vs 21,1%. No congelar para aceptación ni lanzar más solicitudes hasta resolver/autorizar siguiente paso. Arnés completo 45928130458 aprobado; ZIP original verificado. Ver docs/inteligencia/INFORME-EVALUACION-V7.2.md para detalle y propuesta de laboratorio. V6 referencia; IA de datos reales sigue deshabilitada. Sin main ni cambios técnicos.
+
+
+## Traspaso V7.3 + laboratorio sintético
+
+El propietario solicita que un modelo avanzado optimice la siguiente candidata primero y construya después el laboratorio. Encargo detallado: docs/inteligencia/ENCARGO-V7.3-LABORATORIO.md; handoff actualizado. Base 594c98a. Primera entrega A–E y segunda L1–L5, ejecución 0/5 cada una. Sin código nuevo ni llamadas a Gemini en este traspaso. V7.2 desarrollo 12/12 pares, 83,3% vs 66,7% V6 normalizada; no aceptación por regresión de atribución hogar. Laboratorio solo replay sintético, aislado, sin BD ni proveedor, privado o local, deshabilitado por defecto. No utilizar para eludir puntos de parada ni habilitar IA familiar. Reversión: revertir commit documental. Retomar desde A con evidencia y gates originales.
+
+
+## Auditoría independiente V7.3
+
+Contraste de artefactos originales y reejecución sin proveedor en 4d7efe9, run 45998802842: 260/260 arnés, 2/2 controles independientes, 61 salidas replay reproducen 55/61 aciertos estrictos con V7.3; 8/8 anclas diagnósticas coinciden. Desarrollo 21/22 vs 13/22 V6 y 14/22 V7.2. Aceptación detenida 3/50 por alerta control, además error candidato de hogar en pago no doméstico. Se recomienda V7.4 dirigido antes de repetir, decisión D21 y autorización laboratorio de replay separado; no reanudar Gemini ni construir interfaz hasta respuesta. Informe docs/inteligencia/AUDITORIA-INDEPENDIENTE-V7.3.md. 212 archivos técnicos anteriores intactos; sin cambios de candidata, producción, datos, main o umbrales.
+
+
+## V7.4 y laboratorio independiente autorizados
+D21 implementada y probada; V7.4 desarrollo run 46034647175: 11/12 (91,7%), frente a V6 10/12 y 7.3 9/12. 36 STOP; caso 6 omite pago, clase de resistencia pendiente y no iniciar examen oficial. Replay independiente 46035205237: 95/105 ambos validadores, cero empeorados. Arnés 266/266, completo aprobado. Informe docs/inteligencia/INFORME-EVALUACION-V7.4.md. Laboratorio local HTML, 83 capturas y 188 respuestas verificadas en 46034931052; actualización 7.4 a 95/224 en verificación. Guía LABORATORIO-IA.md y validación LABORATORIO-IA-VALIDACION.md. No main, datos reales, proveedor nuevo, BD ni facturación. V6 referencia sintética; IA familiar deshabilitada. No certificar 7.4; siguiente corrección de segmentación y criterios de omisión. Reversión archivos nuevos y selector 6.0.
+
+
+## Laboratorio ampliado V7.4 · verificación final
+Run 46035429311 aprobado en a153566: 95 capturas, 224 respuestas reales, cinco fuentes de desarrollo, exportación 1/1 y navegador aprobado (capas, selección V7.4, revisión local, 360/390/1280, claro/oscuro, 0 solicitudes externas). Artefacto 15216317095, SHA-256 HTML ec1eef23c8c5c48188402e6d54f99e84975526d4eb02546f2ffee6562f73cfef, descargado y verificado. No se publica ruta ni se habilita IA real. L1–L3 100%, L4/L5 75% estimados: 90% de entrega local; iPhone Safari, lector de pantalla, texto 200%, preview privada y fidelidad visual completa NO VERIFICADO. V7.4 4/5 etapas ejecutadas (80%), aceptación no iniciada por omisión de una acción de pago. Total orientativo 85% de ambas entregas con igual peso. Repositorio preservado, 234 archivos técnicos anteriores intactos, main sin cambio.
+
+
+## V7.5 · cobertura de acciones y recuperación manual
+Candidata 0724bfe, ajuste de lista de corpus ca1f72b, solicitud 2a630c6. Arnés 273/273 en 29 archivos, 7 nuevas pruebas, run 46037121770 aprobado; 46037388824 aprobado posterior a laboratorio. Evaluación real de desarrollo run 46037265864 iniciada, NO VERIFICADO: resultado, cobertura, cuota restante. No aceptación ni nuevas llamadas hasta evidencia y puertas de resistencia. V7.5 cambia prompt, reutiliza exactamente validador 7.4, añade métricas por cantidad de acciones y gate explícito de omisión/exceso; no modifica versiones previas. Laboratorio run 46037389083 aprobado: 95 capturas, 224 respuestas, cinco fuentes, cobertura por capa, referencia sintética, recuperación manual reversible sin cambiar respuesta ni puntuación, sin red. Artefacto 15219660612, ZIP SHA256 2f1506961c442b61523f17ceb2b1b1121793309c5c62f0a6c0c602cfe6e6ba5c, HTML 57b7d62f6533c3651548f225fab79445d60cb02bce696888c09694cb575f35ae. Sin datos reales, ruta pública, cambio de contrato o main. Se compararon 257 archivos técnicos previos: solo cinco archivos del laboratorio autorizados cambiaron; candidatos anteriores y corpus intactos. Reversión de laboratorio a 51169d6, selección de IA 6.0 por defecto. Pendiente prueba iPhone Safari, lector de pantalla, preview privada y futura integración segura real.
+
+
+## Resultado V7.5
+Run 46037265864 completo: V6 6/10, V7.4 7/10, V7.5 10/10 en desarrollo; 20/20 acciones V7.5, sin déficit/exceso; V6 24 y V7.4 21. 31 solicitudes, 30 válidas STOP y un 503 recuperado, una medición faltante; no certificar aceptación ni consumo total. Arnés 273/273, completo aprobado. Informe docs/inteligencia/INFORME-EVALUACION-V7.5.md. Próximo: resistencia dirigida y examen individual solo con criterios y cuota; no se inicia aquí. Laboratorio 95/224 con recuperación local aprobada, actualización 105/254 en prueba. V6 predeterminada, producción/main/corpus intactos.
+
+
+## Plan transversal de inteligencia familiar por voz
+Nuevo plan docs/inteligencia/PLAN-INTELIGENCIA-FAMILIAR-POR-VOZ.md: 6 niveles, 30 hitos verificables, pesos 15/20/20/20/15/10. Base 1/30 hitos, 3% ponderado del nuevo objetivo (no avance total app); V7.5 80% y laboratorio previo 90% estimado. Primera parte: resistencia iniciada 20de483, run 46039721333, pendiente de resultado. Laboratorio ampliado 105/254 validado en 46037861623; artefacto 15217737998. Auditoría sobre 367 acciones: 13 con cambios de campos/tipo/título al aplicar, 5 horas y 2 recurrencias no preservadas; 93 por revisar. Propuesta de arquitectura tipada, revisión antes de ejecución y expansión por fase funcional. §6.2 hoy guarda y crea antes de editar; requiere decisión explícita para cambiar a guardar original/revisar/confirmar acciones. Fase 3 0/11, preparación permitida, ejecución solo con puerta y aprobación escrita. Sin cambios a contrato, BD, proveedor, presupuesto ni main. No se inicia aceptación oficial en esta etapa.
+
+
+Auditoría reproducible sin proveedor: `node --test scripts/auditar-aplicabilidad.test.mjs` (5/5 controles locales) y `node scripts/auditar-aplicabilidad.mjs /ruta/laboratorio-norka.html` sobre artefacto 15217737998. Resultado: 105 capturas, 254 respuestas, 367/367 acciones pareadas, 13 cambios, 93 por revisar. Script solo reporta cantidades, campos e identificadores de casos sintéticos; no imprime títulos/texto ni usa red. No se suma a los 273 tests del arnés, son 5 controles adicionales. No certifica equivalencia semántica o ejecución real.
+
+
+## Resistencia V7.5 y preparación revisión
+Run 46039721333 completo: V6 10/12, V7.4 12/12, V7.5 11/12; 20/20 acciones candidata, cero déficit/exceso, 36 STOP. Caso 10 regresión de ámbito (pago veterinario Mascotas vs Pagos y finanzas). Punto de parada: no oficial ni nuevas llamadas. Informe docs/inteligencia/INFORME-CONSOLIDACION-V7.5.md. Reparación runner del auditor (vitest, mismas pruebas) y prototipo puro de revisión en laboratorio, conserva reconocido y propuesta sin escrituras; pruebas CI pendientes. Avance formal L1 1/5, 3% ponderado; L2 trabajo parcial. V6 predeterminada, fase 3 0/11. No datos reales ni cambios contrato, main o BD.
+
+
+## Autorización de clasificación financiera y revisión universal
+Propietario aprueba ambas líneas. V7.6 experimental: solicitud V7.5 idéntica, validador adicional de pago literal con catálogo estándar y abstención conservadora. Motor de revisión local puro, edición y confirmación por lote sin escrituras. L2 hito 1 completado por aprobación del flujo de diseño; L2 restantes pendientes de prueba. Arnés anterior 285/285 confirmado. Replay V7.6 sobre 173 internas y arnés nuevo en verificación. No aceptación, no IA real, no fase 3. Ver docs/inteligencia/PLAN-V7.6-REVISION-UNIVERSAL.md.
+
+
+## Cierre parcial V7.6 y revisión universal
+Replay financiero 46042512690 aprobado: 156/173 vs 155/173, corrige caso 10 de resistencia, cero empeorados, misma solicitud V7.5 (no mejora bruta demostrada). Arnés 301/301 run 46042511640. Replay revisión 46042608442 aprobado: 367/367 reconocidas preservadas, 274 listas/93 pendientes, 202 lotes locales, 274 confirmadas y deshechas, sin efectos. Arnés 46042608295 falló por any en test nuevo, corregido tipo explícito; reejecución pendiente. L1 1/5 L2 2/5: 3/30 hitos, 11% ponderado (+8 pp); motor sin interfaz todavía. Informe docs/inteligencia/INFORME-V7.6-REVISION-UNIVERSAL.md. No aceptación ni fase 3, no llamadas nuevas ni cambios de versiones previas, BD, main o contrato. Próximo: editor del laboratorio y contraste financiero bruto/temporal antes de oficial.
+
+
+## Revisión universal navegable y piloto de dos usuarios · 27-nov-2026
+Cierre: c3657dc integra motor TypeScript real en HTML autónomo; d317e54 bloquea confirmación y cambio de captura durante edición y comprueba selección parcial de dos de tres acciones, deshacer y datos pendientes. Arnés 301/301 run 46070603308 aprobado; exportación y navegador 46070603304 aprobados (6 fuentes de desarrollo, 105 capturas, 254 respuestas, 360/390/1280 claro/oscuro, sin solicitudes HTTP/HTTPS ni errores JS). Artefacto 15232343591 ZIP SHA256 9b5e93ea24e190074bee3428555af895aebdeaf2d853659ee98faaea305d3050; HTML SHA256 36e32e907138a09cfd8a92fd473810a56d12845e57e2093761a41dcaaf509a36. Descarga y huellas comprobadas. Navegador completo anterior 46070468217 aprobado; posterior 46070603317 pendiente. Conserva todas las versiones y corpus; 286 archivos técnicos de referencia comparados, modificados exclusivamente .github/workflows/laboratorio-sintetico.yml, evals/laboratorio.eval.ts, src/laboratorio/laboratorio.css, src/laboratorio/laboratorio.js, src/laboratorio/plantilla.html, tests/navegador/laboratorio.py. Main 75f8600545dc6a7bc5a920a840146f33b880b21c intacta. Sin Gemini adicional, rutas públicas, datos reales, cambios BD ni contrato. Nivel 2 hito 3 aprobado (editor de todos campos, selección, confirmación local, undo, recorrido Chromium; recuperación manual permanece en panel comparativo separado): L1 1/5, L2 3/5, L3-L6 0/5, 4/30 hitos y 15% ponderado (+4 pp respecto de 11%). Hito L2.4 pendiente de voz, teléfono y accesibilidad completa; piloto privado por verificar. Guía docs/inteligencia/PILOTO-SINTETICO-DOS-USUARIOS.md; próximo contraste independiente de finanzas/tiempo y diseño de comandos de fase 3 (no implementación). Modelo avanzado aconsejado para auditoría previa a congelación, no para cambiar corpus ni reglas. NO VERIFICADO: Safari iOS, zoom 200%, lector de pantalla, uso humano, voz integrada, privacidad/ejecución real, examen oficial, cuota. Detalle en docs/inteligencia/INFORME-REVISION-UNIVERSAL-PILOTO.md. Reversión: revertir los seis archivos del laboratorio a be093a6; no alterar datos ni fase.
+
+
+## Preparación de auditoría avanzada y catálogo de operaciones
+Paquete docs/inteligencia/auditoria-universal-2026-11-27/ con encargo, manifiesto, catálogo de diseño 26 operaciones (ninguna habilitada para IA), puertas/entregables y pilotaje separado. Modelo avanzado trabaja rama independiente desde bdccc7c, no cambia corpus ni ejecuta Gemini. Auditoría pendiente. App familiar sin ruta Laboratorio; usar HTML autónomo verificado y entorno familiar ficticio solo si acceso comprobado. No fase 3, no cambio de contrato, BD, main, versión o presupuesto. L1 1/5, L2 3/5, 4/30 hitos, 15% ponderado; preparación no cuenta como nuevo hito. Navegador 46070603317 y arnés 46070783265 aprobados. Dos pruebas de integridad de catálogo añadidas; resultado pendiente. Próximo: piloto humano, auditoría y puerta de fase 2.
+
+
+## Cierre preparación de auditoría universal · 27-nov-2026
+Paquete docs/inteligencia/auditoria-universal-2026-11-27/ (6 archivos) creado en 1dda9d2, precisión de revisión/privacidad en 95d2687. Base de código a auditar bdccc7c, modelo avanzado trabaja en rama independiente desde 1dda9d2, leer actualización de paquete en fase-2. Catálogo diseño 26 operaciones: 5 manuales existentes en código, 4 borradores sintéticos, 15 futuras y 2 reservadas al tratamiento local; ninguna habilitada para IA. Dos controles de integridad aprobados: arnés 303/303, 34 archivos, run 46074550110. Navegador completo pendiente 46074550120; anterior 46070603317 aprobado. 286 archivos técnicos previos comparados, 0 modificados. Main 75f8600545dc6a7bc5a920a840146f33b880b21c intacta. Laboratorio descargado de nuevo y ZIP/HTML verificados (15232343591); ninguna ruta integrada, acceso de Belén y revisión desplegada NO VERIFICADO. Web Speech puede procesar voz fuera del dispositivo: solo frases ficticias. No nueva generación Gemini, no datos reales, no cambios de código de producto, contrato ni BD. L1 1/5, L2 3/5, 4/30 hitos, 15% ponderado; preparación de catálogo/encargo no cumple nuevo hito, fase 3 0/11. Próximo: recibir auditoría independiente y resultados humanos; definir corrección financiera bruta/temporal y acceso protegido solo con autorización. Informe: docs/inteligencia/INFORME-PREPARACION-AUDITORIA-UNIVERSAL.md. Reversión: retirar paquete y test nuevo, sin efecto en app.
+
+- **Laboratorio de Remo L-3 (3-dic-2026):** captura y hoja de revisión simulada en `/laboratorio/[familiaId]`; rediseño de la entrada. Arnés 321/321. Sin escritura en la base de datos. Proyecto Supabase «norka» reactivado tras pausa por inactividad (ACTIVE_HEALTHY). Ver [LABORATORIO-REMO](fases/LABORATORIO-REMO.md) §7.
+
+
+**4-dic-2026 · L-5 parcial y entrada §9.7.** Motor de agrupación por versión/modelo y panel privado por cuenta y familia (últimas 30 órdenes), diferencias por habilidad, fidelidad y esfuerzo; añade registro de tipo, recurrencia y clasificación de pago. Sin inferir origen, gravedad o nivel si faltan datos. Entrada con secuencia casco/horizonte/vela y letras/acentos, reducción de movimiento y oleaje posterior; compactación de escritorio sin recortar contenido. Sin cambios de prompt, Gemini, BD o main. Pendiente CI, navegador físico, métricas de gravedad/tiempo/origen y experimento L-6. Reversión: revertir este commit.
+
+**4-dic-2026 · L-5 instrumentación adicional.** Registro opcional de versión capturada al interpretar, latencia de interpretación y revisión, gravedad y origen declarados por evaluador; datos antiguos quedan sin medición. Metadatos dentro del JSON final existente, sin migración. Panel actualizado al guardar; indicador personal acotado a familia. No se altera Gemini, prompt ni main. Pendiente CI y prueba de navegador; tiempos de guardado, autenticidad criptográfica de metadatos, nivel 0–5 y validación independiente L-6 no verificados. Reversión: revertir commit (datos previos permanecen).
+
+**L5/L6 C01 (4-dic):** nivel provisional 0–3 con muestra de 30 por grupo, gravedad completa para subir de 1; omisiones declaradas excluyen fidelidad. Niveles 4–5 bloqueados por evidencia de un toque, velocidad hasta guardado y auditorías. Base congelada 2fabbe608b517a578c17050d948cfc0952deeab9, V7.5. C01 separado del intérprete activo: hipótesis de agencia propia en proyección, sin usar dirigida_a (delegación). Microensayo sintético construido, no ciego ni evidencia generativa; no adopción automática. Pendiente CI y prueba con salidas reales nuevas. Sin Gemini, migración, main ni datos familiares. Revertir commit para retirar cambios.
+
+
+## Auditoría estratégica L5/L6 · 7-dic-2026
+
+Uso real: 7 evaluaciones en total, 0 fieles; el bloqueo es uso y autorizaciones, no instrumentación. Corregido sesgo «Por definir» y nivel por versión (a5209c3, arnés 404/404, CI 47872776368/47872801175). Alias de fase-2 sirve d54445d, fuera de la historia de fase-2. Integración PR #10 → fase-2 preparada con árbol idéntico al validado (b32a85d, CI 47872782835/47872806319); publicarla requiere autorización. 4/30, 15 %. Informe: `docs/inteligencia/AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md`. Vuelta atrás: revertir a5209c3; la integración no está publicada.
+
+
+## Integración PR #10 y ruta a fase 3 · 7-dic-2026
+
+fase-2 = b32a85d por avance rápido; Vercel dpl_96wKQqFB7B4pp9gJ8se515AvVhwF READY y alias del piloto en b32a85d; PR #10 marcado fusionado. Rama claude/ruta-fase3 (84a9b14, arnés 47878379955 y navegador 47878384723 verdes, 408/408): fidelidad sin sesgo «Por definir», nivel por versión, «Confirmar las N», «¿Faltó alguna acción?» y gravedad de un toque, y CONGELACION-V7.5.json, que faltaba para el examen oficial. Se integra después de la prueba física, con autorización. Ruta: 19 % = prueba física; 23 % (26 % con 1.3) = examen oficial autorizado + decisión sobre su puerta automática + «apruebo la fase 2»; fase 3 = mismo evento. Detalle: `docs/inteligencia/RUTA-19-23-FASE-3.md`. Vuelta atrás: en Vercel, «Promote» del despliegue anterior (dpl_699J6Ao6uWrXju3MzSZ66FxatkVF) o revert de la fusión en fase-2; la rama claude/ruta-fase3 no está integrada.
+
+
+## Grabadora por voz · 7-dic-2026
+
+Botón a la derecha; la onda de amplitud real avanza hacia la izquierda (también en Safari, con medidor paralelo protegido); cancelar = deslizar ≥ 96 px a la izquierda; latido del botón; háptica de 10 ms al iniciar, terminar y cruzar el umbral (iPhone con Safari 18+ mediante interruptor nativo, NO VERIFICADO en cada modelo); una sola sesión de reconocimiento a la vez. Verificado en iPhone 13 emulado. Rama claude/ruta-fase3 (22b1106; CI arnés 47882233656 y navegador 47882241014 verdes); no integrada. La caída de Safari reportada («se volvió a cargar la página…») no se reprodujo aquí: NO VERIFICADO; se agregaron protecciones. Vuelta atrás: revertir los commits 7fff0c1 y siguientes en la rama; fase-2 no cambió.
+
+
+## remo v1.1 en fase-2 · 7-dic-2026
+
+Integrado en fase-2 por autorización (avance rápido): grabadora estilo mensajería (onda real, cancelar a la izquierda, háptica), «Confirmar las N», «¿Faltó alguna acción?», gravedad de un toque, fidelidad sin «Por definir», nivel por versión y congelación V7.5. PWA: https://norka-git-fase-2-neuralia1.vercel.app/entrar. Avance 4/30 = 15 %. Siguiente: prueba física (`docs/fases/PRUEBA-FISICA-IPHONE-PASO-A-PASO.md`) → 19 %. Ejecutor: `docs/inteligencia/ENCARGO-EJECUTOR-RUTA-23.md`. Vuelta atrás: «Promote» en Vercel del despliegue dpl_96wKQqFB7B4pp9gJ8se515AvVhwF (b32a85d) o revert en fase-2.
+
+
+## remo v1.2 · dictado iPhone · 7-dic-2026
+
+Causa: el medidor paralelo de v1.1 abría un segundo acceso al micrófono que en iPhone deja sin audio al reconocimiento (onda plana, sin texto). Ahora el micrófono tiene un solo consumidor; la onda se mueve con la voz reconocida; los errores muestran su código. La vibración al iniciar no es posible en web iPhone. Informe: `docs/fases/INFORME-DICTADO-IPHONE.md`. Prueba: F2 en Safari y en la app instalada. Vuelta atrás: «Promote» del despliegue anterior en Vercel.
+
+
+## remo v1.3 · grabadora de un toque y «Interpretar» sin red · 7-dic-2026
+
+**Prueba física (segunda ronda de la propietaria):** F1, F2 y F3 OK (F2 y F3 en v1.2, con el gesto de mantener presionado y deslizar). F4: en modo avión se probó «Interpretar» del laboratorio y apareció la pantalla genérica de Next.js en inglés («This page couldn't load»).
+
+**Causa:** sin red, la acción de servidor `interpretar` lanza una excepción en el navegador. Nadie la atrapaba y la aplicación no tenía `error.tsx`, así que Next.js mostraba su propia pantalla.
+
+**Corrección:**
+- Franja «Sin conexión» (guía §7.36).
+- `interpretar` comprueba la red antes de llamar y atrapa la excepción, con el mensaje «Sin conexión. Tu orden quedó escrita aquí…». El texto no se pierde.
+- `src/app/error.tsx` y `src/app/global-error.tsx` con `PantallaError`: una tarjeta con ícono de aviso en color de error, mensaje y salida, «Reintentar» e «Ir al inicio» (§7.36), con variante «Sin conexión».
+
+**Grabadora de un toque (pedido de la propietaria):**
+- Un toque empieza a grabar: vibración de 10 ms (§9.5), tono «voz-inicio» (§9.6), botón violeta con latido, ícono avión de papel, onda y transcripción en vivo.
+- Otro toque envía, con vibración y tono «voz-fin», y vuelve al micrófono.
+- La ✕ descarta (§9.3: todo gesto tiene botón).
+- Se elimina mantener presionado y deslizar.
+- Al ser un toque («click»), en iPhone con iOS 18+ la vibración ahora sí puede ocurrir **al iniciar y al terminar**: el toque cuenta como activación del usuario, a diferencia de presionar. Sigue NO VERIFICADO en cada modelo.
+- Íconos: trazo de 2 px sobre círculo relleno (verde lima en reposo, violeta grabando). Se descartó el relleno completo del glifo porque la guía §8.1 fija íconos de trazo sin relleno.
+
+**Evidencia:**
+- Arnés 413/413 y lint limpio.
+- `tests/navegador/cierre-remo.py` aprobado localmente: toque/enviar/✕, denegación, e «Interpretar» sin red con mensaje y texto intacto.
+- iPhone 13 emulado: 29 barras de onda grabando y texto «pagar el furgón el jueves» tras enviar.
+
+**Pendiente:**
+- Repaso de 1 minuto de F2 y F3 en v1.3.
+- F4 de nuevo (captura de familia en modo avión) y F5–F8.
+
+**Vuelta atrás:** «Promote» en Vercel del despliegue de dbf78b6 (v1.2), o revert en fase-2.
+
+
+## remo v1.4 · transición suave del botón de voz · 7-dic-2026
+
+**Observación de la propietaria (capturas en iPhone):** al tocar el micrófono, el botón bajaba una línea y el cambio de lima a violeta era brusco.
+
+**Causas:**
+- La indicación pasaba de una a dos líneas.
+- La línea de estado («Escuchando…»), vacía en reposo, ocupaba un espacio de la grilla que desaparecía al grabar.
+- El color cambiaba en 120 ms.
+
+**Corrección:**
+- Las dos indicaciones van superpuestas en la misma celda, con fundido.
+- Los estados pasajeros se anuncian solo al lector de pantalla; los errores siguen visibles.
+- El violeta (marca) crece desde el centro en 380 ms (`--mov-marca-vela`, curva ease-in-out).
+- Hay un fundido cruzado con giro entre el micrófono y el avión de papel.
+- El halo pasa del lima al violeta.
+- El latido es del 5 % y empieza después de la transición.
+- Con movimiento reducido, solo un fundido.
+
+**Evidencia:**
+- Arnés 413/413, lint limpio y `cierre-remo.py` aprobado.
+- Medición en iPhone 13 emulado a 390 y 320 px: el centro del botón, (620, 313) y (672, 245), y la parte superior de «Interpretar», 728 y 780, son idénticos en reposo, grabando y tras enviar.
+- La captura a 140 ms muestra el violeta creciendo y los íconos cruzándose.
+
+**Vuelta atrás:** «Promote» del despliegue de 15be2f5 (v1.3).
+
+
+## remo v1.5 · basurero, tirar para actualizar y háptica · 7-dic-2026
+
+**Prueba física (propietaria, iPhone 13, app instalada, v1.4):**
+- OK: F1, F2, F3, F4, F5, F6 y F8. Pendiente: F7 (VoiceOver).
+- Hay sonido y la transición del botón es fluida. No se siente la vibración.
+
+**Cambios:**
+- **Basurero.** El ícono de descartar pasa a ser un basurero de trazo de 2 px (§8.1, como en WhatsApp sin relleno).
+- **Tirar para actualizar** (`ActualizarTirando`, guía §9.2 y §9.7):
+  - Arrastre con bloqueo de eje a los 10 px; el contenido se mueve al 50 % del dedo y se activa a los 80 px visibles.
+  - El horizonte del isotipo se dibuja de izquierda a derecha en proporción al arrastre, y el ícono escala a 1,2 al cruzar el umbral.
+  - Al soltar, la vela sube (380 ms, curva-marca) y el casco avanza 3 unidades y vuelve (1200 ms). Luego se busca una versión nueva del service worker y se recarga.
+  - Sin giro: la guía prohíbe que la marca gire. Por eso no se usó la idea de la «o» cargando en círculo; la versión de la guía hace lo mismo con el bote.
+  - Pantallas: portada, entrada, cuenta, familia y sus subpantallas, y laboratorio. Nunca con una hoja abierta, un campo con texto, una grabación o una evaluación en curso (`data-sin-actualizar`).
+  - Se anula el «actualizar» del navegador (`overscroll-behavior-y: contain`).
+  - Con movimiento reducido, solo un fundido.
+- **Háptica iOS.** Se crea un interruptor nuevo en cada toque, oculto con `display:none` en `<head>`, y se quita enseguida, como lo hacen las bibliotecas de háptica para iOS. NO VERIFICADO en el iPhone de la propietaria.
+
+**Evidencia:**
+- Arnés 416/416, con 3 pruebas nuevas del gesto. Lint limpio y `cierre-remo.py` aprobado.
+- iPhone 13 emulado con toques reales (CDP):
+  - en familia y laboratorio, tirar recarga;
+  - con texto en el campo no recarga y el texto se conserva;
+  - capturas a mitad del arrastre, en el umbral y cargando.
+
+**Vuelta atrás:** «Promote» del despliegue de 6faaae1 (v1.4).
+
+
+## remo v1.6 · tirar para actualizar en todas las pantallas y transiciones · 7-dic-2026
+
+**Observación de la propietaria:** en el laboratorio, al tirar hacia abajo, no aparecía el isotipo, ni con red ni sin red. Además, los cortes entre pantallas, entre los pasos del tutorial y al recargar eran bruscos.
+
+**Causa:** `ActualizarTirando` (v1.5) no iniciaba el gesto si había texto en un campo, como en su captura («Ya Belén tiene que comprar pan para mañana»), o si `navigator.onLine` era falso. Lo hacía para no perder borradores. Con el gesto bloqueado, el navegador hacía su rebote nativo sin indicador.
+
+**Corrección:**
+- **El gesto ya no se bloquea** por texto ni por falta de red. Solo se bloquea con una hoja abierta o durante una grabación. Funciona en todas las pantallas, salvo `/muestra`.
+- **Qué pasa al soltar:**
+  - Sin red: no recarga, porque el service worker mostraría la pantalla de emergencia. Avisa «Sin conexión · ves lo último que se cargó».
+  - Hay versión nueva (`/version` distinto de `REMO_COMPILACION`, fijado al compilar) y nada que perder: la pantalla se funde en 220 ms y recarga.
+  - En los demás casos: `router.refresh()` dentro de una transición. Trae datos nuevos del servidor y conserva lo escrito y el estado.
+- **Resultado visible:** «Actualizado» o «Sin conexión…» se lee 1,1 s bajo el isotipo, dentro de los 80 px, y luego el contenido vuelve con curva-salida en 320 ms.
+- **Transiciones, guía §9.4:**
+  - `template.tsx` en la raíz y en `/laboratorio` usa `<ViewTransition>` de React. La pantalla saliente se funde en 120 ms y la entrante sube 8 px en 220 ms tras la salida. Así no anima refrescos ni cambios internos.
+  - Dentro de la familia se mantienen sus transiciones propias, por pestaña y detalle.
+  - Pasos del tutorial: el saliente sale 24 px a la izquierda y el entrante llega desde la derecha, sin encimarse. Los puntos de avance cambian de color en 320 ms.
+  - Carga de la página: fundido y subida de 8 px.
+  - Navegación entre documentos: `@view-transition`.
+  - Con movimiento reducido: fundidos de 120 ms.
+
+**Evidencia:**
+- Arnés 416/416, lint, tipos y `cierre-remo.py` aprobados.
+- iPhone 13 emulado con toques reales (CDP):
+  1. Laboratorio con el texto de la captura: aparece el isotipo, no recarga, conserva el texto y muestra «Actualizado».
+  2. Sin red: aparece el isotipo, no recarga y avisa.
+  3. Versión nueva sin borrador: recarga.
+  4. Versión nueva con borrador: no recarga y conserva el texto.
+  5. Tutorial: capturas a 60 y 200 ms sin textos encimados.
+
+**NO VERIFICADO:** las transiciones en el iPhone real. Safari 18 soporta View Transitions; las clases de transición requieren Safari 18.2 o posterior. Sin soporte, la app funciona igual y no anima.
+
+**Vuelta atrás:** «Promote» del despliegue de a56a05e (v1.5).
+
+
+## remo v1.7 · pantalla sin conexión del laboratorio y hito 2.4 acreditado · 7-dic-2026
+
+**Prueba física:** F1–F8 OK (informe de la propietaria, iPhone 13, app instalada). Hito 2.4 acreditado; avance 5/30 = 19 %. Matriz actualizada.
+
+**Observación (captura):** actualizando sin red, Safari mostró su pantalla nativa.
+
+**Causa y corrección:**
+- `esPagina` del service worker no incluía `/laboratorio`. Se agregan `/laboratorio` y `/laboratorio/<uuid>`, y el cache pasa a `-remo4-r4`.
+- La pantalla de emergencia ahora lleva el isotipo Horizonte (paths originales, animación de §9.7), la franja de §7.36 (36 px, punto de 8 px) y fundido de entrada de §9.4 (con movimiento reducido, solo fundido).
+
+**Límite:** una vista de Safari abierta desde otra app (WhatsApp, correo) no ejecuta service workers; ahí la pantalla es la de Safari. NO VERIFICADO en el iPhone real.
+
+**Evidencia:**
+- Nueva prueba del arnés sobre `esPagina` (rutas cubiertas y no cubiertas).
+- Chromium emulando iPhone 13: sin red y recargando, `/laboratorio` y `/laboratorio/<id>` se sirven desde el service worker (estado 200, «Sin conexión · remo»).
+- `recorrido` y `arnes` de la CI se registran al integrar.
+
+**Vuelta atrás:** «Promote» del despliegue de be184a9 (v1.6).
+
+
+## Examen oficial V7.5 · parada D-19 · 7-dic-2026
+
+**Autorización:** «Autorizo el examen oficial V7.5 con la puerta del protocolo». Se aplicó la puerta del protocolo (commit eff5dcd) y se publicó la solicitud (commit bd41583); el run 47947204660 duró 219 s.
+
+**Resultado:** parada D-19, regresión reproducida en la versión 7.5, caso 18. Se evaluaron 18 de 50 casos; 32 quedaron sin ejecutar y la comparación pareada no se completó. V7.5 inventó una fecha (2026-11-28) para una recurrencia sin fecha; V6 acertó (null).
+
+**Consecuencias:** hito 1.3 sigue pendiente, 5/30 = 19 %. No se relanza (D-38 exige autorización). El corpus oficial no se usa para ajustar el prompt.
+
+**Pendiente de decisión:** restaurar el disparador a «desarrollo» (dispararía una corrida con Gemini) y elegir el camino: V7.6 con corpus de desarrollo, examen de V6 sola (NO VERIFICADO que el flujo lo permita), o seguir sin examen.
+
+**Evidencia:** run 47947204660, job 147075671900, artefacto 16116343561, `docs/inteligencia/INFORME-EXAMEN-OFICIAL-V7.5-PARADA-D19.md`.
+
+
+## Plan de avance a la fase 3 y encargo del ejecutor · 8-dic-2026
+
+**Documentos nuevos:**
+- `docs/PLAN-AVANCE-FASE-3.md`, con cuatro vías: A puerta de fase 2 con V6, B tareas 3.1–3.11, C candidata V7.7 en paralelo y D laboratorio;
+- `docs/ENCARGO-EJECUTOR.md`, con reglas, frases de autorización, formato §14 con «Tu parte ahora» y 17 señales de consulta al auditor;
+- `docs/inteligencia/CONSULTAS-AUDITOR.md`.
+
+**Flujo nuevo `.github/workflows/evaluacion-v6-oficial.yml`** (commit bfa119c):
+- examen de un solo brazo con V6 sobre las 50 frases oficiales;
+- verifica la frase exacta de autorización, las huellas del corpus (8a1add2d) y de V6 (865b9191), y el arnés;
+- solo se dispara con `evals/solicitud-v6-oficial.json` en `fase-2`, archivo que aún no existe;
+- simulación local sin red: 50 llamadas, sin parada.
+
+**Límites:** NO VERIFICADO si V6 cumple §12 (≥ 45/50 y 0 inventados); se sabrá con el examen autorizado. Antes faltan los tiempos F1 y F2.
+
+**Estado:** 5/30 hitos, 19 %; la fase 3 sigue en 0/11.
+
+**Vuelta atrás:** borrar los tres documentos y el flujo, sin efecto en la app.
+
+
+## Encargo del ejecutor, revisión 2 · 8-dic-2026
+
+**Cambios en el encargo:**
+- niveles de capacidad N1, N2 y N3;
+- la CI como arnés sin terminal;
+- integración por la API de referencias sin forzar;
+- lectura del prompt maestro por secciones;
+- S-3 aclarada (el examen de V6 ya está aprobado por el auditor);
+- formato compacto de la lista de control.
+
+**Pasos y flujos:**
+- A1 (`docs/fases/MEDICION-2-9.md`) y C1 (convención de recurrencias: 19/19 con `plazo_fecha` null en desarrollo) quedan hechos por el auditor.
+- Los flujos `navegador-fase-1` y `sql-fase-2` ahora también corren en `fase-3`, `ejecutor/**` y `claude/**`, sin secretos ni Gemini.
+
+**Hallazgo:** la captura de la familia no tiene grabadora propia; la voz se mide de dos formas (V1 y V2) y el auditor decide en el acta.
+
+**Vuelta atrás:** revertir los dos disparadores y los documentos.
+
+
+## Dictamen S-1 de la medición 2.9 · 8-dic-2026
+
+- **Medición 1** (T 9 s; V1 26 s; V2 21 s): no aprobada.
+- **Causa:** el recorrido de apertura (`/` → `/cuenta` → toque → Hoy) y el servidor en `iad1` con la base en `sa-east-1`. La captura por texto no espera a Gemini (guarda primero en el teléfono).
+- **Voz:** la de §12 es V3, mantener presionado Capturar en la familia (§2.8), que ya existe.
+- **Plan A1-bis:** M (cronómetro local), O1 (`gru1`), O2 (entrada directa), O3 (teclado al primer toque) y después `MEDICION-2-9.md` v2.
+- **C2:** casos 14 y 17 reescritos por anticopia; arnés 421/421.
+- **Encargo:** nunca proponer un commit en rojo; usar la fecha real.
+
+**Vuelta atrás:** solo documentos y dos frases de desarrollo.
+
+
+## remo v1.14 · grabadora del laboratorio en la captura de la familia · 9-dic-2026
+
+**Decisión de la propietaria (9-dic-2026):** la captura de la familia graba la voz «tal cual como en el laboratorio», con el estilo de WhatsApp, y se elimina mantener presionado el botón + para dictar. Esto reemplaza el gesto de §2.8 del prompt maestro.
+
+**Cambios:**
+- `src/components/voz/useDictado.ts`: el dictado sale del laboratorio y queda compartido. Una sola sesión, un solo consumidor del micrófono y la onda con la voz reconocida.
+- `GrabadoraVoz` se usa en la hoja de captura de `MarcoReal`. Enviar guarda la captura con origen voz. Si hay un error, el texto queda en el campo.
+- `BotonCaptura` queda en un toque, que abre la hoja.
+- `MarcoRecorrido` ya no oculta la cabecera al grabar, porque se graba dentro de la hoja.
+- Prueba nueva en `tests/navegador/captura.py` (grabar, descartar, enviar y ver en Por revisar). La prueba admite `REMO_QA_CHROMIUM` para correr en local.
+
+**Evidencia:**
+- arnés 421/421;
+- `tests/navegador/cierre-remo.sh` aprobado (laboratorio y captura), con la captura de pantalla de la hoja grabando a 360 px.
+
+**NO VERIFICADO:** el iPhone 13 real.
+
+**Vuelta atrás:** revertir el commit; vuelve el gesto de mantener presionado.

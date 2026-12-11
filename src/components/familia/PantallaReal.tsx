@@ -1,12 +1,20 @@
 "use client";
-import { useLayoutEffect, useState, useSyncExternalStore, type CSSProperties } from "react";
+import { useLayoutEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Link from "@/components/interfaz/Enlace";
 import { AvatarPersona, Boton, Vacio } from "@/components/interfaz/Elementos";
-import { useCapturaReal } from "./MarcoReal";
+import { ConsentimientoCaptura } from "./ConsentimientoCaptura";
+import { Icono } from "@/components/Icono";
+import { useCapturaReal, useGestionCaptura } from "./MarcoReal";
 import type { PersonaACargo } from "@/core/domain/familia";
 import { colorPersona } from "@/core/usecases/personas-reales";
-import { interfaz as m, entrada } from "@/mensajes/es-CL";
+import type { TareaCapturadaVisible } from "@/core/domain/captura";
+import { interfaz as m, entrada, captura as textos, recordatorios as mr, avanceHoy as ma } from "@/mensajes/es-CL";
+import type { RecordatorioEnPantalla } from "@/lib/familia/recordatorios-presentacion";
+import type { HoyEnPantalla } from "@/lib/familia/hoy-presentacion";
+import { HoyTareas } from "./HoyTareas";
+import { BuscarFamilia } from "./BuscarFamilia";
+import type { EntradaBuscar } from "@/lib/familia/buscar-presentacion";
 import { pantallaLista } from "@/lib/transicion";
 import s from "@/components/interfaz/interfaz.module.css";
 
@@ -36,49 +44,62 @@ export function EncabezadoReal({ pantalla, titulo, contexto, persona }: {
     </div>
   </>;
 }
-function BuscarReal({base, personas}: {base:string;personas:PersonaBusca[]}) {
-  const [consulta, escribir] = useState("");
-  const normalizar = (t:string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("es-CL");
-  const q=normalizar(consulta.trim());
-  const resultados=q.length>=2 ? personas.filter(p=>normalizar(p.nombre).includes(q)): [];
-  return <div className={s.pila}>
-    <label className={s.campo}><span className={s.soloLector}>{m.campoBuscar}</span>
-      <input type="search" className={s.entradaCampo} placeholder={m.campoBuscar} value={consulta}
-        autoComplete="off" onChange={e=>escribir(e.target.value)}/></label>
-    <div aria-live="polite">
-      {q.length<2 ? <Vacio tipo="buscar" titulo={m.sinBusqueda} ayuda={m.busquedaReal}/>
-      : resultados.length ? <div className={s.lista}>{resultados.map(p=>
-        <Link key={p.id} href={base+"/persona?id="+p.id} className={`${s.filaLista} ${s.enlaceFila}`}>
-          <AvatarPersona nombre={p.nombre} tipo={p.tipo} color={colorPersona(p.color,p.tipo)}/>
-          <span>{p.nombre}</span>
-        </Link>)}</div>
-      : <Vacio tipo="buscar" titulo={m.sinResultados} ayuda={m.ajustarBusqueda}>
-          <Boton onClick={()=>escribir("")}>{m.limpiar}</Boton>
-        </Vacio>}
-    </div>
-  </div>;
-}
-export function PantallaRealVacia({ pantalla, familiaId, personas }: {
-  pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[];
+export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], hoy, busqueda, calma }: {
+  pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[]; recordatorios?:RecordatorioEnPantalla[];
+  hoy?:HoyEnPantalla; busqueda?:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}; calma?:ReactNode;
 }) {
   const base="/familia/"+familiaId;
   const capturar=useCapturaReal();
+  const gestion=useGestionCaptura();
+  const ultimaPropia=capturas.find(t=>t.editable)?.id;
+  const intermedio=<>
+    {recordatorios.length>0&&<section className={s.pila} aria-labelledby="recordatorios-titulo">
+      <h2 id="recordatorios-titulo" className={s.seccionTitulo}>{mr.titulo}</h2>
+      <p className={s.suave}>{mr.ayuda}</p>
+      <ul className={`${s.lista} ${s.listaRecordatorios}`} data-recordatorios="">{recordatorios.map(r=><li key={r.id} className={s.capturaGuardada}>
+        <p className={s.capturaTitulo}>{r.titulo}</p>
+        {r.pago&&<p className={s.recordatorioDato}><Icono tipo="pagos"/>{mr.pago}</p>}
+        <p className={s.recordatorioDato}><Icono tipo="reloj"/>{mr.aviso(r.aviso)}</p>
+        <p className={s.recordatorioDato}>{mr.plazo(r.plazo)}</p>
+      </li>)}</ul>
+    </section>}
+    {capturas.length>0&&<section className={s.pila} aria-label={textos.porRevisar}>
+      <h2 className={s.seccionTitulo}>{textos.porRevisar}</h2>
+      <div className={s.lista}>{capturas.map(t=><div key={t.id} className={s.capturaGuardada}>
+        <p className={s.capturaTitulo}>{t.titulo}</p>
+        {t.editable&&gestion&&<div className={s.opciones}>
+          <Boton texto disabled={gestion.bloqueada} aria-label={textos.editarResultado(t.titulo)} onClick={()=>gestion.abrir(t,false)}>{textos.editar}</Boton>
+          {t.id===ultimaPropia&&<Boton disabled={gestion.bloqueada} aria-label={textos.deshacerResultado(t.titulo)} onClick={()=>gestion.abrir(t,true)}>{m.deshacer}</Boton>}
+          <Boton texto disabled={gestion.bloqueada} aria-label={textos.eliminarResultado(t.titulo)} onClick={()=>gestion.abrir(t,true)}>{textos.eliminar}</Boton>
+        </div>}
+      </div>)}</div>
+    </section>}
+  </>;
+  const vacio=<Vacio tipo="hoy" titulo={m.ayudaHoy} ilustracion={calma}>
+    <Boton principal onClick={()=>capturar?.()}>{m.capturarAlgo}</Boton>
+  </Vacio>;
   return <>
     <EncabezadoReal pantalla={pantalla}/>
-    {pantalla==="buscar" ? <BuscarReal base={base} personas={personas}/>
+    {pantalla==="buscar" ? <BuscarFamilia familiaId={familiaId} entradas={busqueda?.entradas??personas.map(p=>({grupo:"personas" as const,id:p.id,titulo:p.nombre,lineas:[],
+      enlace:base+"/persona?id="+p.id,avatar:{nombre:p.nombre,tipo:p.tipo,color:colorPersona(p.color,p.tipo)}}))}
+      disponible={busqueda?.disponible??false} incompleto={busqueda?.incompleto??false}/>
     : pantalla==="hoy" ? <div className={`${s.pila} ${s.hoyReal}`}>
-      <section className={s.fila} aria-label={m.semana}>
-        <div className={s.anilloVacio} role="img" aria-label={m.sinPlazos}>
-          <svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="50" fill="none" stroke="var(--borde)" strokeWidth="12"/></svg>
-          <span>{m.sinPlazos}</span>
-        </div>
-        <dl className={s.leyenda}>{[m.alDia,m.proximas,m.vencidas].map((nombre,i)=>
-          <div key={nombre}><dt><span aria-hidden="true" className={`${s.punto} ${i===1?s.puntoProximas:i===2?s.puntoVencidas:""}`}/>{nombre}</dt><dd>0</dd></div>)}</dl>
-      </section>
-      <h2 className={s.seccionTitulo}>{m.teToca}</h2>
-      <Vacio tipo="hoy" titulo={m.ayudaHoy}>
-        <Boton principal onClick={()=>capturar?.()}>{m.capturarAlgo}</Boton>
-      </Vacio>
+      {hoy
+        ? <HoyTareas datos={hoy} familiaId={familiaId} intermedio={intermedio} vacio={capturas.length===0&&recordatorios.length===0?vacio:null}/>
+        : <>
+          {/* No se pudieron leer las tareas: se dice, sin inventar «Sin plazos». Captura y recordatorios siguen. */}
+          <section className={s.fila} aria-label={m.semana} data-avance="no-disponible">
+            <div className={s.anilloVacio} role="img" aria-label={ma.noDisponible}>
+              <svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="50" fill="none" stroke="var(--borde)" strokeWidth="12"/></svg>
+              <span>{ma.noDisponible}</span>
+            </div>
+            <dl className={s.leyenda}>{[m.alDia,m.proximas,m.vencidas].map((nombre,i)=>
+              <div key={nombre}><dt><span aria-hidden="true" className={`${s.punto} ${i===1?s.puntoProximas:i===2?s.puntoVencidas:""}`}/>{nombre}</dt><dd>—</dd></div>)}</dl>
+          </section>
+          <h2 className={s.seccionTitulo}>{m.teToca}</h2>
+          {intermedio}
+          {capturas.length===0&&recordatorios.length===0&&vacio}
+        </>}
     </div> : <Vacio tipo={pantalla}
       titulo={pantalla==="equilibrio"?m.sinEquilibrio:pantalla==="actividad"?m.sinActividad:m.sinAvisos}
       ayuda={pantalla==="equilibrio"?m.ayudaEquilibrio:pantalla==="actividad"?m.ayudaActividad:m.ayudaAvisos}>
@@ -96,10 +117,13 @@ const temaActual = () => document.documentElement.dataset.tema === "claro" ? "cl
 const temaServidor = () => "oscuro";
 export function AjustesRecorrido() {
   const tema=useSyncExternalStore(escucharTema,temaActual,temaServidor);
+  const [privacidad,abrirPrivacidad]=useState(false);
   return <section className={`${s.tarjeta} ${s.pila}`}>
     <h2 className={s.seccionTitulo}>{m.aspecto}</h2>
     <div className={s.opciones}>{(["oscuro","claro"] as const).map(valor=><Boton key={valor} className={s.opcion}
       aria-pressed={tema===valor} onClick={()=>{document.documentElement.dataset.tema=valor;window.dispatchEvent(new Event("norka-tema"));}}>{m[valor]}</Boton>)}</div>
+    <Boton onClick={()=>abrirPrivacidad(true)}>{textos.iaTitulo}</Boton>
+    {privacidad&&<ConsentimientoCaptura disponible={false} cerrar={()=>abrirPrivacidad(false)}/>}
     <Link className={s.boton} href="/cuenta">{entrada.cuenta.titulo}</Link>
     <form action="/api/salir" method="post"><Boton type="submit" className={s.ancho}>{entrada.cuenta.salir}</Boton></form>
   </section>;

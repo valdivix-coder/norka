@@ -2,6 +2,7 @@ import {
   ConflictoUnico,
   CorreoNoVerificado,
   IdentidadEnOtraCuenta,
+  RequiereInvitacion,
   normalizarCorreo,
   type Cuenta,
   type PerfilProveedor,
@@ -14,9 +15,12 @@ export type ResultadoEntrada = {
   resultado: "existente" | "unida" | "nueva";
 };
 
+export type PermitirNuevaCuenta = (perfil: PerfilProveedor) => Promise<boolean>;
+
 async function resolver(
   perfil: PerfilProveedor,
   almacen: AlmacenCuentas,
+  permitirNuevaCuenta?: PermitirNuevaCuenta,
 ): Promise<ResultadoEntrada> {
   const identidad = await almacen.buscarIdentidad(perfil.proveedor, perfil.sub);
   if (identidad) {
@@ -42,6 +46,11 @@ async function resolver(
     return { cuenta: mismaPersona, resultado: "unida" };
   }
 
+  if (permitirNuevaCuenta) {
+    if (!perfil.correoVerificado) throw new CorreoNoVerificado();
+    if (!(await permitirNuevaCuenta(perfil))) throw new RequiereInvitacion();
+  }
+
   const cuenta = await almacen.crearCuenta({
     correo,
     nombre: perfil.nombre?.trim() || correo.split("@")[0],
@@ -60,12 +69,13 @@ async function resolver(
 export async function resolverEntrada(
   perfil: PerfilProveedor,
   almacen: AlmacenCuentas,
+  permitirNuevaCuenta?: PermitirNuevaCuenta,
 ): Promise<ResultadoEntrada> {
   try {
-    return await resolver(perfil, almacen);
+    return await resolver(perfil, almacen, permitirNuevaCuenta);
   } catch (error) {
     // Dos entradas simultáneas de la misma persona: la segunda reintenta una vez.
-    if (error instanceof ConflictoUnico) return resolver(perfil, almacen);
+    if (error instanceof ConflictoUnico) return resolver(perfil, almacen, permitirNuevaCuenta);
     throw error;
   }
 }

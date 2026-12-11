@@ -1,0 +1,63 @@
+/* Compacta los datos, sin ocultar el nombre ni el correo de la cuenta. */
+.cuentaInvitada.cuentaInvitada {
+  gap: var(--e-4);
+  justify-content: flex-start;
+  padding-block-start: calc(env(safe-area-inset-top) + var(--e-5));
+}
+.cuentaInvitada .tituloCuenta { margin-block: var(--e-2) 0; }
+.cuentaInvitada .datosCuenta { max-inline-size: 100%; }
+.cuentaInvitada .datosCuenta p {
+  margin: var(--e-1) 0 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.alternativa.alternativa { min-height: var(--alto-campo); }
+
+/* Hoja informativa, en el flujo de la cuenta: nunca tapa «Mi familia». */
+.hoja {
+  display: grid;
+  gap: var(--e-3);
+  border: var(--borde-fino) solid var(--borde-control);
+  border-radius: var(--radio-hoja);
+  padding: var(--e-4);
+  background: var(--superficie-alta);
+  text-align: start;
+}
+.hoja.hoja p { margin: 0; }
+.cabeza {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--e-2);
+}
+.etiqueta {
+  color: var(--marca-clara);
+  font-size: var(--t-12);
+  font-weight: var(--peso-boton);
+  letter-spacing: var(--espaciado-etiqueta);
+  text-transform: uppercase;
+}
+.titulo {
+  margin: var(--e-1) 0 0;
+  font: var(--peso-titulo) var(--t-24) / var(--interlinea-hoja) var(--fuente-titulos);
+  overflow-wrap: anywhere;
+}
+.experimento { width: calc(var(--e-12) + var(--e-5)); height: auto; }
+.bajada { color: var(--tinta); }
+.pasos {
+  margin: 0;
+  padding-inline-start: var(--e-5);
+  color: var(--tinta);
+  font-size: var(--t-14);
+}
+.pasos li + li { margin-block-start: var(--e-1); }
+.pasos li::marker { color: var(--marca-clara); font-weight: var(--peso-boton); }
+.nota { color: var(--tinta-suave); font-size: var(--t-13); }
+
+/* Excepción puntual solicitada para esta invitación, no para el laboratorio entero. */
+.cta.cta {
+  min-height: var(--alto-campo);
+  background: var(--acento);
+  color: var(--sobre-acento);
+  border-color: transparent;
+}

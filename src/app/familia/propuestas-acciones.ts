@@ -1,0 +1,23 @@
+'use server';
+import { esquemaPropuestaObjeto } from '../../core/contracts/propuesta-objeto';
+import { esUuid } from '../../core/usecases/personas-reales';
+import { cuentaActual } from '../../lib/familia/cuenta';
+import { almacenFamiliaActual } from '../../lib/familia/servidor';
+import { configuracion } from '../../lib/entrada/servidor';
+import { proponerObjeto } from '../../data/propuestas-objetos-supabase';
+export async function proponerObjetoAccion(familiaId: string, cuentaEsperada:string, pedido: unknown) {
+    try {
+        const cuentaId = await cuentaActual();
+        if (!cuentaId||cuentaId!==cuentaEsperada)
+            return { ok: false as const, motivo: 'SESION_INVALIDA' };
+        const d = esquemaPropuestaObjeto.safeParse(pedido);
+        if (!esUuid(familiaId) || !d.success)
+            return { ok: false as const, motivo: 'DATOS_INVALIDOS' };
+        await almacenFamiliaActual(familiaId);
+        return { ok: true as const, ...await proponerObjeto({ ...configuracion(), familiaId, cuentaId }, d.data) };
+    }
+    catch (e) {
+        const m = e instanceof Error ? e.message : '';
+        return { ok: false as const, motivo: ['PARA_INVALIDO', 'CONFLICTO_REVISION', 'OBJETO_NO_DISPONIBLE', 'ID_EN_USO', 'FUERA_DE_FAMILIA'].includes(m) ? m : 'CONEXION' };
+    }
+}

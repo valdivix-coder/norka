@@ -46,15 +46,16 @@ export const metadata = {
 function TarjetaMarca() {
   return (
     <section id="marca">
-      <h2>{m.marca} · 3.5</h2>
+      <h2>{m.marca} · 3.10</h2>
       <div className="matriz">
-        {(["noche", "lima", "claro", "una-tinta"] as const).map((fondo, j) =>
+        {(["noche", "claro", "lima", "violeta", "una-tinta-clara", "una-tinta-oscura"] as const).map((fondo, j) =>
           (
             [
               "logotipo",
               "isotipo",
               "isotipo-reducido",
-              "conjunto-vertical",
+              "firma-horizontal",
+              "firma-vertical",
             ] as const
           ).map((pieza, i) => (
             <figure key={fondo + pieza} data-fondo={fondo}>

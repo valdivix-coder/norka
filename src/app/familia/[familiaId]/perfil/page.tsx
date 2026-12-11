@@ -1,3 +1,7 @@
+import {ContactoIntegrante} from "@/components/familia/ContactoFamilia";
+import { ControlMedicionCaptura } from "@/lib/medicion-captura-web";
+import { accesoLaboratorio } from "@/lib/familia/laboratorio";
+import { laboratorio } from "@/mensajes/es-CL";
 import Link from "@/components/interfaz/Enlace";
 import { AjustesRecorrido, EncabezadoReal } from "@/components/familia/PantallaReal";
 import { notFound, redirect } from "next/navigation";
@@ -39,10 +43,14 @@ export default async function Perfil({
       : error && error in m.errores
         ? m.errores[error as ClaveError]
         : null;
+  const laboratorioDisponible = (await accesoLaboratorio()).estado === "ok";
   const chile = yo.telefono?.startsWith("+569") && yo.telefono.length === 12;
   return (
     <section className={s.pila}>
       <EncabezadoReal pantalla="perfil" titulo={m.perfil.titulo} contexto={yo.nombre}/>
+      {laboratorioDisponible && <Link className={s.boton} href="/laboratorio" prefetch={false}>{laboratorio.titulo}</Link>}
+      <ContactoIntegrante id={yo.id}/>
+      <ControlMedicionCaptura />
       <form action={guardarPerfilAccion} className={s.formulario}>
         <input type="hidden" name="familiaId" value={familiaId} />
         <input type="hidden" name="revision" value={yo.revision} />

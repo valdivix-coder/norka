@@ -1,0 +1,191 @@
+/* Laboratorio de Remo: solo usa los tokens de la app (tokens.css); ningún color ni tamaño nuevo. */
+main.pagina { align-items: stretch; justify-content: flex-start; gap: var(--e-6); }
+.cabecera { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); }
+.insignia {
+  display: inline-flex; align-items: center; gap: var(--e-2);
+  padding: var(--e-1) var(--e-3); border-radius: var(--radio-completo);
+  border: var(--borde-fino) solid var(--borde); background: var(--superficie);
+  color: var(--tinta-suave); font-size: var(--t-13); white-space: nowrap;
+}
+.punto { width: var(--e-2); height: var(--e-2); border-radius: 50%; background: var(--marca-clara); }
+.bloque { display: grid; gap: var(--e-2); }
+.titulo { font: var(--peso-titulo) var(--t-24) / var(--interlinea-hoja) var(--fuente-titulos); margin: 0; }
+.bajada { margin: 0; color: var(--tinta-suave); }
+.tarjeta {
+  display: grid; gap: var(--e-4); padding: var(--e-5);
+  border: var(--borde-fino) solid var(--borde); background: var(--superficie); border-radius: var(--radio-tarjeta);
+}
+.tarjeta p, .tarjeta h2 { margin: 0; }
+.paso { color: var(--marca-clara); font-size: var(--t-13); letter-spacing: var(--espaciado-etiqueta); text-transform: uppercase; }
+.puntos { display: flex; gap: var(--e-2); }
+.puntoPaso { flex: 1; height: var(--e-1); border-radius: var(--radio-completo); background: var(--borde); transition: background-color var(--mov-pantalla) var(--curva-salida); }
+.puntoPaso[data-activo="true"] { background: var(--marca); }
+.familias { display: grid; gap: var(--e-3); }
+.familia {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e-3);
+  min-height: var(--alto-campo); padding: var(--e-3) var(--e-4); text-decoration: none; color: var(--tinta);
+  border: var(--borde-fino) solid var(--borde); background: var(--superficie); border-radius: var(--radio-tarjeta);
+}
+.familia:active { transform: scale(var(--presionado-escala)); }
+.flecha { color: var(--tinta-suave); }
+.campoTexto {
+  width: 100%; min-height: calc(var(--alto-campo) * 3); padding: var(--e-3) var(--e-4); resize: vertical;
+  border: var(--borde-fino) solid var(--borde-control); border-radius: var(--radio-control);
+  background: var(--superficie-alta); color: var(--tinta); font: inherit; line-height: var(--interlinea-texto);
+}
+.campoTexto::placeholder { color: var(--tinta-suave); }
+.pie { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); color: var(--tinta-suave); font-size: var(--t-13); }
+.acciones { display: grid; gap: var(--e-3); }
+.fila { display: grid; gap: var(--e-3); }
+.filaCabeza { display: flex; flex-wrap: wrap; gap: var(--e-2); align-items: center; }
+.etiqueta {
+  padding: var(--e-1) var(--e-2); border-radius: var(--radio-completo); font-size: var(--t-12);
+  background: var(--superficie-alta); color: var(--tinta-suave); border: var(--borde-fino) solid var(--borde);
+}
+.etiquetaAviso { color: var(--proximas); border-color: var(--proximas); }
+.tituloFila { font: var(--peso-secundario) var(--t-20) / var(--interlinea-hoja) var(--fuente-titulos); }
+.datos { display: grid; grid-template-columns: auto 1fr; gap: var(--e-1) var(--e-4); margin: 0; }
+.datos dt { color: var(--tinta-suave); font-size: var(--t-13); }
+.datos dd { margin: 0; }
+.vacioDato { color: var(--tinta-suave); }
+.estado { color: var(--tinta-suave); font-size: var(--t-13); }
+.error { color: var(--error); }
+.nota { margin: 0; color: var(--tinta-suave); font-size: var(--t-13); }
+.cerrada { border-style: dashed; }
+
+/* Los botones propios del laboratorio no están en la lista cerrada de lima (§4.2). */
+.avanzar.avanzar { background: var(--marca); color: var(--sobre-marca); border-color: transparent; }
+/* Tarjeta del tutorial: alto fijo y acciones abajo, para que los botones no salten entre pasos. */
+.tarjetaPasos { min-height: calc(var(--alto-campo) * 9); grid-template-rows: auto auto 1fr auto; }
+.contenidoPaso { display: grid; gap: var(--e-3); align-content: start; }
+.accionesAbajo { display: grid; gap: var(--e-3); align-self: end; }
+.accionesAbajo > * { width: 100%; }
+.oculto { visibility: hidden; }
+
+.campo, .selector {
+  width: 100%; min-height: var(--alto-campo); padding: var(--e-2) var(--e-3);
+  border: var(--borde-fino) solid var(--borde-control); border-radius: var(--radio-control);
+  background: var(--superficie-alta); color: var(--tinta); font: inherit;
+}
+.editor { display: grid; gap: var(--e-3); }
+.editor label { display: grid; gap: var(--e-1); color: var(--tinta-suave); font-size: var(--t-13); }
+.preguntas {
+  display: grid; gap: var(--e-3); padding: var(--e-4); border-radius: var(--radio-control);
+  border: var(--borde-fino) dashed var(--borde-control); background: var(--superficie-alta);
+}
+.pregunta { display: grid; gap: var(--e-2); }
+.pregunta > span { font-weight: var(--peso-secundario); color: var(--tinta); }
+.rapidas { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+.etiquetaOk { color: var(--marca-clara); border-color: var(--marca-clara); }
+.datos { text-align: left; }
+.tarjeta { text-align: left; }
+
+.casilla { display: flex !important; align-items: center; gap: var(--e-2); min-height: var(--toque-minimo); color: var(--tinta) !important; font-size: var(--t-16) !important; }
+.casilla input { width: var(--e-5); height: var(--e-5); accent-color: var(--marca-clara); }
+.calificacion { border-color: var(--marca-clara); }
+.calificacion h2:focus { outline: none; }
+.indicador { margin: 0; padding: var(--e-3) var(--e-4); border-radius: var(--radio-control); background: var(--superficie-alta); color: var(--marca-clara); }
+
+.logoLaboratorio { flex: 0 0 var(--logo-ancho); }
+.cabecera { flex-wrap: wrap; }
+.cabecera .insignia { min-height: var(--toque-minimo); max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+
+/* §7.36: no se dibuja carga para esperas menores de 300 ms. */
+.silueta {
+  display: grid; gap: var(--e-2); overflow: hidden;
+  padding: var(--e-4); border-radius: var(--radio-tarjeta);
+  opacity: 0; animation: revelarSilueta 0ms 300ms forwards;
+}
+.silueta > span {
+  display: block; height: var(--t-16); border-radius: var(--radio-control);
+  background: linear-gradient(90deg, var(--superficie-alta) 35%, var(--borde) 50%, var(--superficie-alta) 65%) 100% / 250% 100%;
+  animation: brilloSilueta var(--mov-silueta) 300ms linear infinite;
+}
+.silueta > :nth-child(2) { width: 74%; }
+.silueta > :nth-child(3) { width: 54%; }
+@keyframes revelarSilueta { to { opacity: 1; } }
+@keyframes brilloSilueta { to { background-position: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .silueta > span { animation: none; background: var(--superficie-alta); }
+}
+
+/* L-5: panel compacto; conserva el ancho de lectura y los tokens de la guía. */
+.metricas { display: grid; gap: var(--e-2); text-align: left; }
+.metricas dl { display: grid; grid-template-columns: 1fr auto; gap: var(--e-1) var(--e-3); margin: 0; }
+.metricas dd { margin: 0; font-variant-numeric: tabular-nums; }
+.metricas dt { color: var(--tinta-suave); }
+.metricas summary { cursor: pointer; min-height: var(--toque-minimo); color: var(--marca-clara); }
+.metricas h3 { margin: var(--e-2) 0; font-size: var(--t-16); }
+@media (min-width: 768px) and (min-height: 640px) {
+  main.pagina { gap: var(--e-3); padding-block: var(--e-4); }
+  .tarjetaPasos { min-height: calc(var(--alto-campo) * 7); }
+  .tarjeta { gap: var(--e-3); padding: var(--e-4); }
+  .campoTexto { min-height: calc(var(--alto-campo) * 2); }
+}
+
+.visorVoz{display:flex;align-items:center;gap:var(--e-2);color:var(--tinta-suave);font-variant-numeric:tabular-nums;min-height:var(--alto-campo);font-size:var(--t-13)}
+.ondaTemporal{display:flex;align-items:center;justify-content:flex-end;gap:3px;height:32px;flex:1;overflow:hidden}.ondaTemporal i{flex:0 0 3px;background:var(--acento-texto);border-radius:var(--radio-completo)}
+
+.controlesVoz{display:flex;align-items:center;gap:var(--e-3);min-width:0}.controlesVoz>button{margin:0;flex-shrink:0}.controlesVoz .visorVoz{flex:1;min-width:0}.visorVoz>span{flex-shrink:0}.ondaTemporal{min-width:0}
+
+/* Grabadora por voz (guía 4.0 §7.13, §9.2, §9.5): botón a la derecha, a más de 24 px del borde del sistema;
+   la onda crece desde el botón hacia la izquierda; el botón late mientras graba. */
+.grabadoraBloque { display: grid; gap: var(--e-2); }
+.grabadoraBloque [data-aviso-cancelar] { color: var(--tinta); font-weight: var(--peso-secundario); }
+.grabadora { display: flex; align-items: center; gap: var(--e-3); min-width: 0; padding-right: var(--e-1); }
+.pistaGrabadora { flex: 1; min-width: 0; min-height: 52px; display: flex; align-items: center; gap: var(--e-2); padding: 0 var(--e-3);
+  border-radius: var(--radio-completo); background: var(--superficie-alta); color: var(--tinta-suave); font-size: var(--t-13); overflow: hidden; }
+.grabadora:not([data-grabando]) .pistaGrabadora { background: transparent; padding-left: 0; }
+.puntoGrabando { flex: 0 0 8px; height: 8px; border-radius: var(--radio-completo); background: var(--acento-texto); animation: latidoVoz 900ms ease-in-out infinite alternate; }
+.tiempoGrabando { flex-shrink: 0; color: var(--tinta); font-variant-numeric: tabular-nums; }
+.ondaGrabadora { flex: 1; min-width: 0; height: 32px; display: flex; align-items: center; justify-content: flex-end; gap: 2px; overflow: hidden; }
+.ondaGrabadora i { flex: 0 0 3px; border-radius: var(--radio-completo); background: var(--acento-texto); transition: height 70ms linear; }
+.escuchando { flex: 1; min-width: 0; text-align: right; color: var(--tinta); }
+.botonGrabadora.botonGrabadora { margin: 0; flex-shrink: 0; transition: transform var(--mov-micro) var(--curva-salida); }
+.botonGrabadora.botonGrabadora[data-grabando] { animation: latidoBoton 1100ms ease-in-out var(--mov-marca-vela) infinite alternate; }
+@keyframes latidoBoton { from { scale: 1; } to { scale: 1.05; } }
+@keyframes latidoVoz { from { opacity: .35; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .botonGrabadora.botonGrabadora[data-grabando], .puntoGrabando { animation: none; }
+  .ondaGrabadora i { transition: none; }
+}
+
+/* Guía 4.0 §7.36 «Sin conexión»: franja de 36 px mínimo, superficie-alta, radio 18, relleno 8 × 14 px,
+   punto tinta-suave de 8 px. No bloquea nada. */
+.franjaSinConexion { display: flex; align-items: center; gap: var(--e-2); min-height: 36px; margin: 0; padding: 8px 14px;
+  border-radius: 18px; background: var(--superficie-alta); color: var(--tinta); font-size: var(--t-13); }
+.franjaSinConexion > span { flex: 0 0 8px; height: 8px; border-radius: var(--radio-completo); background: var(--tinta-suave); }
+
+/* Toque para grabar / toque para enviar (v1.4, pedido de la propietaria: «que se vaya transformando»).
+   El botón no cambia de golpe: el violeta (marca) lo tiñe desde el centro en 380 ms (--mov-marca-vela, suave)
+   y el micrófono gira y se desvanece mientras entra el avión de papel. El halo pasa del lima al violeta.
+   Al enviar ocurre lo mismo a la inversa. Sin movimiento reducido: solo un fundido de color. */
+.botonGrabadora.botonGrabadora { position: relative; isolation: isolate; overflow: hidden;
+  transition: transform var(--mov-micro) var(--curva-salida), box-shadow var(--mov-marca-vela) ease-in-out; }
+.botonGrabadora::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--marca);
+  transform: scale(0); opacity: .6; transition: transform var(--mov-marca-vela) ease-in-out, opacity var(--mov-marca-vela) ease-in-out; }
+.botonGrabadora[data-grabando]::before { transform: scale(1); opacity: 1; }
+.botonGrabadora[data-grabando] { box-shadow: 0 0 0 var(--capturar-anillo) var(--fondo),
+  var(--capturar-sombra) color-mix(in srgb, var(--marca) var(--capturar-luz), transparent); }
+.iconoMicrofono, .iconoEnviar { grid-area: 1 / 1; display: grid; place-items: center;
+  transition: opacity var(--mov-pantalla) ease-in-out, transform var(--mov-marca-vela) ease-in-out; }
+.iconoMicrofono { color: var(--sobre-acento); }
+.iconoEnviar { color: var(--sobre-marca); opacity: 0; transform: rotate(-45deg) scale(.6); }
+.botonGrabadora[data-grabando] .iconoMicrofono { opacity: 0; transform: rotate(45deg) scale(.6); }
+.botonGrabadora[data-grabando] .iconoEnviar { opacity: 1; transform: none; }
+.botonGrabadora:active { transform: scale(.94); }
+/* Las dos indicaciones comparten celda: altura fija, cambio por fundido. */
+.notaGrabadora { display: grid; }
+.notaGrabadora > span { grid-area: 1 / 1; transition: opacity var(--mov-estandar) var(--curva-salida); }
+.notaGrabadora > span[aria-hidden="true"] { opacity: 0; visibility: hidden; transition: opacity var(--mov-estandar) var(--curva-salida), visibility 0s var(--mov-estandar); }
+@media (prefers-reduced-motion: reduce) {
+  .botonGrabadora::before { transform: scale(1); opacity: 0; transition: opacity var(--mov-estandar) linear; }
+  .botonGrabadora[data-grabando]::before { opacity: 1; }
+  .iconoMicrofono, .iconoEnviar, .botonGrabadora[data-grabando] .iconoMicrofono, .botonGrabadora[data-grabando] .iconoEnviar { transform: none; }
+}
+.descartarVoz { flex: 0 0 44px; height: 44px; margin-left: calc(-1 * var(--e-2)); display: grid; place-items: center; border: 0; border-radius: var(--radio-completo);
+  background: transparent; color: var(--tinta-suave); cursor: pointer; }
+.descartarVoz:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+/* Con el teclado abierto, la hoja de captura de la familia muestra el campo, la grabadora y Enviar sobre el teclado:
+   la indicación de la grabadora se lee al lector de pantalla por la región de estado y se oculta a la vista. */
+:global(dialog[data-teclado]) .notaGrabadora { display: none; }

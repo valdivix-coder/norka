@@ -1,0 +1,1 @@
+select to_regclass('public.avisos') is null as avisos_ausente,to_regclass('public.pedidos_telefono') is null as pedidos_ausente,to_regprocedure('public.pedir_telefono(uuid,uuid,uuid,uuid)') is null as funcion_ausente;

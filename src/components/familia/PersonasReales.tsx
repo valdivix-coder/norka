@@ -1,4 +1,6 @@
 "use client";
+import {useRouter} from "next/navigation";
+import {AnilloAvance} from "@/components/AnilloAvance";
 import { useEffect, useRef, useState } from "react";
 import type { Ambito, PersonaACargo } from "@/core/domain/familia";
 import { colorPersona, type CambioPersona } from "@/core/usecases/personas-reales";
@@ -16,9 +18,11 @@ const iconos = { cruz: "salud", birrete: "colegio", tarjeta: "pagos", corazon: "
 const colores = /^(ambito-(salud|colegio|pagos|crianza|hogar|mascotas|tramites|compras)|persona-[1-8])$/;
 type Hoja = { tipo: "editar" | "archivar"; persona: PersonaACargo } | { tipo: "crear" };
 
-export function PersonasReales({ familiaId, iniciales, ambitosIniciales }: {
+export function PersonasReales({ familiaId, iniciales, ambitosIniciales,mostrarAmbitos=true,avances }: {
+  mostrarAmbitos?:boolean;avances?:Record<string,{alDia:number;proximas:number;vencidas:number}>;
   familiaId: string; iniciales: PersonaACargo[]; ambitosIniciales: Ambito[];
 }) {
+  const router=useRouter();
   const [personas, ponerPersonas] = useState(iniciales);
   const [ambitos, ponerAmbitos] = useState(ambitosIniciales);
   const [hoja, abrir] = useState<Hoja | null>(null);
@@ -54,7 +58,7 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales }: {
       if (!r.ok) throw new Error(r.error === "conflicto" ? "CONFLICTO_REVISION" : r.error === "cumple" ? "CUMPLEANOS_INVALIDO" : "FALLO");
       const { actual, anterior } = r;
       ponerPersonas(prev => [...prev.filter(p => p.id !== actual.id), actual]);
-      abrir(null);
+      abrir(null);router.refresh();
       const reverso: CambioPersona = cambio.tipo === "crear"
         ? { tipo: "archivar", id: actual.id, revision: actual.revision }
         : cambio.tipo === "archivar"
@@ -78,10 +82,10 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales }: {
       <div className={s.rejilla}>
         {activas.map(p => (
           <div id={"persona-"+p.id} key={p.id} className={`${s.tarjeta} ${s.personaTarjeta} ${s.personaRealCompacta}`}>
-            <Link href={"/familia/"+familiaId+"/persona?id="+p.id} className={s.fichaEnlace}>
-              <AvatarPersona nombre={p.nombre} tipo={p.tipo} color={colorPersona(p.color,p.tipo)} />
-              <strong>{p.nombre}</strong>
-            </Link>
+            <div className={s.fichaEnlace}>
+              {avances?.[p.id]?<AnilloAvance tamano="mediano" nombre={p.nombre} color={colorPersona(p.color,p.tipo)} alDia={avances[p.id].alDia} proximas={avances[p.id].proximas} vencidas={avances[p.id].vencidas} destino={"/familia/"+familiaId+"/persona?id="+p.id}/>:<AvatarPersona nombre={p.nombre} tipo={p.tipo} color={colorPersona(p.color,p.tipo)}/> }
+              <Link className={`${s.boton} ${s.texto}`} href={"/familia/"+familiaId+"/persona?id="+p.id}><strong>{p.nombre}</strong></Link>
+            </div>
             {p.tipo === "hogar" ? <span className={s.suave}>{m.hogarAyuda}</span> : <>
               <span className={s.suave}>{m.tipos[p.tipo]}</span>
               <div className={s.personaAcciones}><Boton disabled={ocupado} onClick={() => abrir({tipo:"editar",persona:visual(p)})}>{m.editarPersona}</Boton>
@@ -91,9 +95,9 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales }: {
         ))}
       </div>
       {activas.length === 1 && <p className={s.suave}>{m.ayudaPersonas}</p>}
-      <h2 className={s.seccionTitulo}>{m.ambitos}</h2>
+      {mostrarAmbitos&&<><h2 className={s.seccionTitulo}>{m.ambitos}</h2>
       <div className={s.lista}>
-        {[...ambitos].sort((a,b) => a.orden-b.orden).map(a => (
+        {ambitos.filter(a=>!a.archivada).sort((a,b) => a.orden-b.orden).map(a => (
           <div key={a.id} className={s.filaLista}>
             <span className={s.ambitoIcono} style={{color: colores.test(a.color) ? `var(--${a.color})` : "var(--tinta-suave)"}}>
               <Icono tipo={Object.hasOwn(iconos,a.icono) ? iconos[a.icono as keyof typeof iconos] : "persona"}/>
@@ -101,7 +105,7 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales }: {
           </div>
         ))}
       </div>
-      <Boton texto disabled={ocupado} onClick={() => void refrescar()}>{m.actualizarPersonas}</Boton>
+      </>}<Boton texto disabled={ocupado} onClick={() => void refrescar()}>{m.actualizarPersonas}</Boton>
       {hoja && <HojaInferior titulo={hoja.tipo === "crear" ? m.agregarPersona : hoja.tipo === "editar" ? m.editarPersona : m.confirmarArchivo} cerrar={() => abrir(null)}>
         {hoja.tipo === "archivar"
           ? <Archivo persona={hoja.persona} cancelar={() => abrir(null)} archivar={p => aplicar({tipo:"archivar",id:p.id,revision:p.revision})}/>

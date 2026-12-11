@@ -1,0 +1,146 @@
+.portada, .login {
+  min-height: 100svh;
+  padding-block: calc(env(safe-area-inset-top) + clamp(var(--e-5), 6svh, var(--e-12)))
+    calc(env(safe-area-inset-bottom) + var(--e-6));
+  gap: clamp(var(--e-6), 5svh, var(--e-12));
+}
+.portada {
+  justify-content: center;
+}
+.resplandor {
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 23%, color-mix(in srgb, var(--marca) 28%, transparent), transparent 65%);
+}
+.hero {
+  display: grid;
+  justify-items: center;
+  gap: var(--e-3);
+}
+.saludo {
+  margin: 0;
+  color: var(--tinta);
+  font: var(--peso-boton) var(--t-16) / var(--interlinea-texto) var(--fuente-texto);
+}
+.firma {
+  inline-size: clamp(150px, 50vw, 220px);
+  max-inline-size: 100%;
+}
+/* La línea de flotación corta el casco, no la quilla ni la cubierta. */
+.escenaMar {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+}
+.escenaMar :global([data-dibujo="isotipo"]) {
+  position: relative;
+  z-index: 1;
+}
+/* §9.7: el casco está presente; horizonte 360 ms, vela 380 ms.
+   El movimiento del mar se aplica al conjunto, no a las piezas del SVG. */
+.escenaMar :global([data-dibujo="isotipo"]) {
+  transform-origin: 50% 64.5833%;
+  transform: translateY(var(--bote-altura, 0px)) rotate(var(--bote-escora, 0deg));
+}
+.escenaMar :global([data-dibujo="isotipo"] > svg > path:first-child) {
+  animation: horizonteEntrada 360ms var(--curva-salida) both;
+}
+.escenaMar :global([data-dibujo="isotipo"] > svg > path:nth-child(2)) {
+  transform-box: fill-box;
+  transform-origin: right bottom;
+  animation: velaEntrada 380ms var(--curva-marca) 360ms both;
+}
+.escenaMar :global([data-dibujo="logotipo"] > svg > :is(path:nth-child(1), path:nth-child(2))) { animation: letraEntrada 160ms var(--curva-salida) both; }
+.escenaMar :global([data-dibujo="logotipo"] > svg > path:nth-child(3)) { animation: letraEntrada 160ms var(--curva-salida) 40ms both; }
+.escenaMar :global([data-dibujo="logotipo"] > svg > path:nth-child(5)) { animation: letraEntrada 160ms var(--curva-salida) 80ms both; }
+.escenaMar :global([data-dibujo="logotipo"] > svg > circle:nth-child(6)) { animation: letraEntrada 160ms var(--curva-salida) 120ms both; }
+.escenaMar :global([data-dibujo="logotipo"] > svg > :is(path:nth-child(4), circle:nth-child(7))) {
+  transform-box: fill-box; transform-origin: center;
+  animation: acentoEntrada 220ms var(--curva-marca) 280ms both;
+}
+@keyframes horizonteEntrada { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes velaEntrada { from { scale: 1 0; } to { scale: 1; } }
+@keyframes letraEntrada { from { opacity: 0; } to { opacity: 1; } }
+@keyframes acentoEntrada { from { scale: 0; } to { scale: 1; } }
+.mar {
+  position: absolute;
+  top: calc(100cqi * 60 / 288 * 2.6 / 77.28 * 69 - 34.8px);
+  left: 50%;
+  width: min(76vw, 280px);
+  height: 60px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  mask-image: linear-gradient(90deg, transparent, black 14%, black 86%, transparent),
+    linear-gradient(black 88%, transparent);
+  mask-composite: intersect;
+}
+.marFondo { z-index: 0; }
+.marMedio { z-index: 2; }
+.marFrente { z-index: 3; }
+.marCanvas { visibility: hidden; }
+.escenaMar[data-mar] .marCanvas { visibility: visible; }
+.escenaMar[data-mar] .marFijo { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .escenaMar :global([data-dibujo="isotipo"]) { transform: none; }
+  .escenaMar :global([data-dibujo] > svg > *) { animation: none !important; }
+  .escenaMar :global([data-pieza="firma-vertical"]) { animation: letraEntrada 120ms var(--curva-salida) both; }
+}
+.ancla {
+  margin: var(--e-2) 0 0;
+  font: var(--peso-titulo) clamp(var(--t-24), 8vw, var(--t-32)) / 1.12 var(--fuente-titulos);
+  letter-spacing: -0.02em;
+  color: var(--tinta);
+}
+.ancla span { color: var(--acento-texto); }
+.ayuda {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: var(--t-16);
+}
+.acciones {
+  display: grid;
+  gap: var(--e-2);
+  inline-size: min(100%, 26rem);
+}
+.acciones .pista {
+  color: var(--tinta-suave);
+  margin: 0;
+  font-size: var(--t-13);
+  line-height: var(--interlinea-texto);
+  text-wrap: balance;
+}
+.acciones .acceso { min-block-size: var(--alto-campo); }
+.secundarios {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 var(--e-2);
+}
+.login {
+  --tinta: var(--marca-una-tinta);
+}
+.login .saludo { margin-block-end: var(--e-4); }
+.login .firma + p { margin-block-start: var(--e-4); }
+
+/* Escritorio: compactar la vista, nunca recortar texto ni bloquear el desplazamiento. */
+@media (min-width: 768px) and (min-height: 640px) {
+  main.portada { padding-block: var(--e-5); gap: var(--e-5); }
+}
+
+.version {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 var(--e-1);
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: var(--t-13);
+  line-height: var(--interlinea-texto);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+.versionNombre { font-weight: 600; margin-inline-end: var(--e-1); }
+.versionPunto { opacity: 0.7; }

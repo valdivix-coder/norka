@@ -1,14 +1,15 @@
+import {AvatarContacto} from "@/components/familia/ContactoFamilia";
+import {calcularAvance,periodoSemana} from "@/core/usecases/avance";
+import {gestionDeFamilia} from "@/lib/familia/gestion";
 import Link from "@/components/interfaz/Enlace";
 import { EncabezadoReal } from "@/components/familia/PantallaReal";
 import { PersonasReales } from "@/components/familia/PersonasReales";
-import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { notFound, redirect } from "next/navigation";
 import { FormularioInvitacion } from "@/components/familia/FormularioInvitacion";
 import s from "@/components/interfaz/interfaz.module.css";
 import { NoEsIntegrante } from "@/core/domain/integrante";
-import { verFamilia } from "@/core/usecases/familias";
-import { almacenFamilias, cuentaActual } from "@/lib/familia/cuenta";
-import { familia as m, interfaz as mi } from "@/mensajes/es-CL";
+import { familiaDeCuenta, cuentaActual } from "@/lib/familia/cuenta";
+import { familia as m, interfaz as mi, plantillas as mp,gestionFamilia as mg } from "@/mensajes/es-CL";
 import estilos from "../familia.module.css";
 
 export const metadata = { title: mi.familia };
@@ -26,30 +27,34 @@ export default async function Familia({
   if (!uuid.test(familiaId)) notFound();
   let datos;
   try {
-    datos = await verFamilia(cuenta, familiaId, almacenFamilias());
+    datos = await familiaDeCuenta(cuenta,familiaId);
   } catch (error) {
     if (error instanceof NoEsIntegrante) notFound();
     throw error;
   }
   const { familia, yo, integrantes } = datos;
-  const almacen = await almacenFamiliaActual(familiaId);
-  const [personas, ambitos] = await Promise.all([almacen.listar("personas_a_cargo"), almacen.listar("ambitos")]);
+  const gestion=await gestionDeFamilia(familiaId);
+  const personas=[...gestion.personas,...gestion.personasArchivadas],ambitos=gestion.ambitos;
+  const avance=calcularAvance(gestion.tareas,periodoSemana(gestion.hoy),gestion.hoy);
+  const avances=Object.fromEntries(personas.map(p=>[p.id,avance.porPersona.get(p.id)??{alDia:0,proximas:0,vencidas:0}]));
   const rol = (r: string) => mi.roles[roles.indexOf(r as (typeof roles)[number])] ?? r;
   return (
     <section className={s.pila}>
       <EncabezadoReal pantalla="familia" contexto={familia.nombre}/>
-      <PersonasReales key={familiaId} familiaId={familiaId} iniciales={personas} ambitosIniciales={ambitos} />
+      <PersonasReales key={familiaId} familiaId={familiaId} iniciales={personas} ambitosIniciales={ambitos} avances={avances} />
+      <Link className={s.boton} href={`/familia/${familiaId}/plantillas`}>{mp.agregar}</Link>
+
       <h2 className={s.seccionTitulo}>{m.ver.integrantes}</h2>
       <ul className={estilos.lista}>
         {integrantes.map((i) => (
           <li key={i.id} className={estilos.fila}>
-            <span
+            <AvatarContacto id={i.id}><span
               className={estilos.avatar}
               style={{ background: `var(--${i.color})` }}
               aria-hidden="true"
             >
               {i.nombre.charAt(0).toUpperCase()}
-            </span>
+            </span></AvatarContacto>
             <div className={estilos.datos}>
               <strong>{i.nombre}</strong>
               <span className={s.suave}>
@@ -70,6 +75,7 @@ export default async function Familia({
           </li>
         ))}
       </ul>
+      <Link className={s.boton} href={`/familia/${familiaId}/ajustes`}>{mg.ajustes}</Link>
       <Link className={`${s.boton} ${s.ancho}`} href={`/familia/${familiaId}/perfil`}>
         {m.ver.tuPerfil}
       </Link>

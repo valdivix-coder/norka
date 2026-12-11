@@ -1,0 +1,76 @@
+name: Gemini · continuación del examen oficial V6 (solo casos pendientes)
+# Dictamen del auditor 10-dic-2026 (docs/inteligencia/DICTAMEN-V6-2026-12-10.md).
+# Solo se dispara cuando un push a fase-2 crea o cambia evals/solicitud-v6-continuacion.json.
+# Ese archivo se crea SOLO después de que la propietaria escriba la frase exacta
+# «Autorizo completar el examen oficial V6 en los casos pendientes». Una frase = una corrida.
+# Máximo 2 solicitudes por caso pendiente (3 casos → 6 solicitudes). Nunca reconsulta un caso válido.
+on:
+  push:
+    branches: [fase-2]
+    paths: ['evals/solicitud-v6-continuacion.json']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: norka-evaluacion-sintetica
+  cancel-in-progress: false
+jobs:
+  continuar:
+    if: github.ref == 'refs/heads/fase-2'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Verificar autorización y huellas idénticas a las del examen 48411639223
+        id: solicitud
+        run: |
+          node --input-type=module - <<'JS' >> "$GITHUB_OUTPUT"
+          import {readFileSync} from 'node:fs';
+          const s=JSON.parse(readFileSync('evals/solicitud-v6-continuacion.json','utf8'));
+          if(s.autorizacion!=='Autorizo completar el examen oficial V6 en los casos pendientes')throw new Error('FALTA_AUTORIZACION_EXACTA');
+          if(s.examenOriginal!==48411639223||!Array.isArray(s.ids)||!s.ids.length||s.ids.some(i=>!Number.isInteger(i)))throw new Error('SOLICITUD_INVALIDA');
+          if(s.continuacionPrevia!==null&&!Number.isSafeInteger(s.continuacionPrevia))throw new Error('PREVIA_INVALIDA');
+          console.log('previa='+(s.continuacionPrevia??''));
+          JS
+          test "$(git hash-object evals/captura-cl.json)" = "8a1add2d3bda79cd82db2bfc9166a501aaec5ca6"
+          test "$(git hash-object src/data/prompt-captura.ts)" = "865b9191dbeff277e47a6730d5d48c6a3accc086"
+          test "$(git hash-object src/core/usecases/revisar-interpretacion.ts)" = "6ef4b040aae7497048a0a18d1f8da277d78ef1c3"
+          test "$(git hash-object src/data/gemini-sintetico.ts)" = "25fb64f760232b1b69794ecf2981f2468b03306f"
+          test "$(git hash-object src/core/contracts/interpretacion.ts)" = "f8c171aa34adc21a866d8c283446cac7fb7ae99d"
+          test "$(git hash-object evals/auditar-acciones.ts)" = "26731b03de2e583130b61246fb266ca5e99427a3"
+          test "$(sed 's/^export function resumenBrazo(/function resumenBrazo(/' evals/comparacion-v7.ts | git hash-object --stdin)" = "e5e8d7cef8ae08ea5958f53952a30ab42c2fc677"
+          npm run arnes
+      - name: Artefacto original del examen V6
+        uses: actions/download-artifact@v4
+        with:
+          name: examen-oficial-v6
+          run-id: 48411639223
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: evals/fuentes-v6/original
+      - name: Continuación previa (solo si la solicitud la declara)
+        if: steps.solicitud.outputs.previa != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: continuacion-v6-oficial
+          run-id: ${{ steps.solicitud.outputs.previa }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: evals/fuentes-v6/previa
+      - name: Casos pendientes con V6 congelada
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_EVAL_ACTIVA: '1'
+          GEMINI_MODELO: gemini-3.5-flash-lite
+        run: npx vitest run --config evals/vitest.continuacion-v6.mts
+      - name: Artefacto exclusivamente sintético
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: continuacion-v6-oficial
+          path: evals/salida-continuacion-v6.json
+          if-no-files-found: ignore
+          retention-days: 90

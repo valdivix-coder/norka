@@ -1,0 +1,422 @@
+{
+ "version": 1,
+ "nota": "Fechas esperadas calculadas a mano por el auditor; no derivadas del código. Ventana de 14 días desde «hoy».",
+ "casos": [
+  {
+   "id": "diaria-14",
+   "recurrencia": {
+    "tipo": "diaria",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "completa",
+   "esperado": [
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
+   ]
+  },
+  {
+   "id": "diaria-cada-3",
+   "recurrencia": {
+    "tipo": "diaria",
+    "cada": 3,
+    "dias": []
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-11",
+   "estado": "completa",
+   "esperado": [
+    "2026-12-13",
+    "2026-12-16",
+    "2026-12-19",
+    "2026-12-22"
+   ]
+  },
+  {
+   "id": "cada-n-cruza-anio",
+   "recurrencia": {
+    "tipo": "cada_n",
+    "cada": 2,
+    "dias": []
+   },
+   "ancla": "2026-12-31",
+   "hoy": "2026-12-30",
+   "estado": "completa",
+   "esperado": [
+    "2026-12-31",
+    "2027-01-02",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-08",
+    "2027-01-10",
+    "2027-01-12"
+   ]
+  },
+  {
+   "id": "semanal-lunes-a-viernes",
+   "recurrencia": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [
+     "lunes",
+     "martes",
+     "miércoles",
+     "jueves",
+     "viernes"
+    ],
+    "dia_mes": null
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "completa",
+   "esperado": [
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
+   ]
+  },
+  {
+   "id": "semanal-sabado-cada-2",
+   "recurrencia": {
+    "tipo": "semanal",
+    "cada": 2,
+    "dias": [
+     "sábado"
+    ],
+    "dia_mes": null
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "completa",
+   "esperado": [
+    "2026-12-12"
+   ]
+  },
+  {
+   "id": "semanal-ancla-futura",
+   "recurrencia": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [
+     "domingo"
+    ],
+    "dia_mes": null
+   },
+   "ancla": "2026-12-13",
+   "hoy": "2026-12-10",
+   "estado": "completa",
+   "esperado": [
+    "2026-12-13",
+    "2026-12-20"
+   ]
+  },
+  {
+   "id": "semanal-cruza-anio",
+   "recurrencia": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [
+     "jueves"
+    ],
+    "dia_mes": null
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-28",
+   "estado": "completa",
+   "esperado": [
+    "2026-12-31",
+    "2027-01-07"
+   ]
+  },
+  {
+   "id": "mensual-31-en-febrero",
+   "recurrencia": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": 31
+   },
+   "ancla": "2026-01-15",
+   "hoy": "2027-02-20",
+   "estado": "completa",
+   "esperado": [
+    "2027-02-28"
+   ]
+  },
+  {
+   "id": "mensual-31-en-enero",
+   "recurrencia": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": 31
+   },
+   "ancla": "2026-01-01",
+   "hoy": "2027-01-25",
+   "estado": "completa",
+   "esperado": [
+    "2027-01-31"
+   ]
+  },
+  {
+   "id": "mensual-30-en-abril",
+   "recurrencia": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": 30
+   },
+   "ancla": "2026-01-01",
+   "hoy": "2027-04-25",
+   "estado": "completa",
+   "esperado": [
+    "2027-04-30"
+   ]
+  },
+  {
+   "id": "mensual-29-bisiesto",
+   "recurrencia": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": 29
+   },
+   "ancla": "2027-12-01",
+   "hoy": "2028-02-20",
+   "estado": "completa",
+   "esperado": [
+    "2028-02-29"
+   ]
+  },
+  {
+   "id": "mensual-cada-2-mes-impar",
+   "recurrencia": {
+    "tipo": "mensual",
+    "cada": 2,
+    "dias": [],
+    "dia_mes": 5
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2027-01-01",
+   "estado": "completa",
+   "esperado": []
+  },
+  {
+   "id": "mensual-cada-2-mes-par",
+   "recurrencia": {
+    "tipo": "mensual",
+    "cada": 2,
+    "dias": [],
+    "dia_mes": 5
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2027-02-01",
+   "estado": "completa",
+   "esperado": [
+    "2027-02-05"
+   ]
+  },
+  {
+   "id": "mensual-antes-del-ancla",
+   "recurrencia": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": 5
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-01",
+   "estado": "completa",
+   "esperado": []
+  },
+  {
+   "id": "anual-29-feb-no-bisiesto",
+   "recurrencia": {
+    "tipo": "anual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": 29,
+    "mes": 2
+   },
+   "ancla": "2026-01-01",
+   "hoy": "2027-02-20",
+   "estado": "completa",
+   "esperado": [
+    "2027-02-28"
+   ]
+  },
+  {
+   "id": "anual-29-feb-bisiesto",
+   "recurrencia": {
+    "tipo": "anual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": 29,
+    "mes": 2
+   },
+   "ancla": "2026-01-01",
+   "hoy": "2028-02-20",
+   "estado": "completa",
+   "esperado": [
+    "2028-02-29"
+   ]
+  },
+  {
+   "id": "anual-cada-2-anio-impar",
+   "recurrencia": {
+    "tipo": "anual",
+    "cada": 2,
+    "dias": [],
+    "dia_mes": 15,
+    "mes": 3
+   },
+   "ancla": "2026-01-01",
+   "hoy": "2027-03-10",
+   "estado": "completa",
+   "esperado": []
+  },
+  {
+   "id": "anual-cada-2-anio-par",
+   "recurrencia": {
+    "tipo": "anual",
+    "cada": 2,
+    "dias": [],
+    "dia_mes": 15,
+    "mes": 3
+   },
+   "ancla": "2026-01-01",
+   "hoy": "2028-03-10",
+   "estado": "completa",
+   "esperado": [
+    "2028-03-15"
+   ]
+  },
+  {
+   "id": "inicio-explicito",
+   "recurrencia": {
+    "tipo": "diaria",
+    "cada": 7,
+    "dias": [],
+    "inicio": "2026-12-12"
+   },
+   "ancla": "2026-12-01",
+   "hoy": "2026-12-10",
+   "estado": "completa",
+   "esperado": [
+    "2026-12-12",
+    "2026-12-19"
+   ]
+  },
+  {
+   "id": "catalogo-semanal-sin-dias",
+   "recurrencia": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "incompleta",
+   "esperado": []
+  },
+  {
+   "id": "catalogo-mensual-sin-dia",
+   "recurrencia": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "incompleta",
+   "esperado": []
+  },
+  {
+   "id": "catalogo-anual-sin-mes",
+   "recurrencia": {
+    "tipo": "anual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": null
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "incompleta",
+   "esperado": []
+  },
+  {
+   "id": "anual-sin-mes-con-dia",
+   "recurrencia": {
+    "tipo": "anual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": 10
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "incompleta",
+   "esperado": []
+  },
+  {
+   "id": "invalida-cada-0",
+   "recurrencia": {
+    "tipo": "diaria",
+    "cada": 0,
+    "dias": []
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "invalida",
+   "esperado": []
+  },
+  {
+   "id": "invalida-tipo",
+   "recurrencia": {
+    "tipo": "quincenal",
+    "cada": 1,
+    "dias": []
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "invalida",
+   "esperado": []
+  },
+  {
+   "id": "invalida-dia-mes-32",
+   "recurrencia": {
+    "tipo": "mensual",
+    "cada": 1,
+    "dias": [],
+    "dia_mes": 32
+   },
+   "ancla": "2026-12-10",
+   "hoy": "2026-12-10",
+   "estado": "invalida",
+   "esperado": []
+  }
+ ]
+}

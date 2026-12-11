@@ -7,6 +7,20 @@ export function valorToken(nombre: string) {
     getComputedStyle(document.documentElement).getPropertyValue(nombre),
   );
 }
+/** 3.5: tiempo de un token en milisegundos. Chromium entrega «400ms» como «.4s» al calcular
+ *  el estilo, y valorToken lo leía como 0,4. Hallazgo H-3.5-1: valorToken tiene el mismo
+ *  problema en los resortes y en el cierre de hojas; se corrige aparte (cambia animaciones existentes). */
+export function msToken(nombre: string) {
+  return leerToken(
+    getComputedStyle(document.documentElement).getPropertyValue(nombre),
+  );
+}
+/** Número del token; los tiempos siempre en milisegundos. */
+export function leerToken(valor: string) {
+  const v = valor.trim();
+  const n = parseFloat(v);
+  return /^-?[\d.]+s$/.test(v) ? n * 1000 : n;
+}
 export function volverConResorte(
   elemento: HTMLElement,
   desplazamiento: number,
