@@ -19,7 +19,7 @@ const ambitos={"Salud":["salud","salud"],"Colegio":["colegio","colegio"],"Pagos 
 function escuchar(cambio:()=>void){window.addEventListener("online",cambio);window.addEventListener("offline",cambio);return()=>{window.removeEventListener("online",cambio);window.removeEventListener("offline",cambio);};}
 const conectado=()=>navigator.onLine;
 const servidor=()=>true;
-export function PlantillasFamilia({familiaId,autorId,personas,integrantes}:{familiaId:string;autorId:string;personas:Persona[];integrantes:Integrante[]}){
+export function PlantillasFamilia({familiaId,autorId,personas,integrantes,activas=[]}:{activas?:{personaId:string;plantillaId:string|null}[];familiaId:string;autorId:string;personas:Persona[];integrantes:Integrante[]}){
  const [abierta,abrir]=useState<string|null>(null);
  const [ocupadas,ocupar]=useState<Record<string,boolean>>({});
  const [recibos,recibir]=useState<Record<string,Recibo>>({});
@@ -67,6 +67,7 @@ export function PlantillasFamilia({familiaId,autorId,personas,integrantes}:{fami
     </div>
     {persona.plantillas.length===0?<p className={s.suave}>{m.sinOferta}</p>:<div className={s.lista}>{persona.plantillas.map(p=>{
      const key=persona.id+":"+p.id;const r=recibos[key];const ambito=ambitos[p.ambito as keyof typeof ambitos];
+     const yaActiva=activas.some(a=>a.personaId===persona.id&&a.plantillaId===p.id);
      const error=r?.estado==="error";const ocupada=!!ocupadas[key];
      return <div className={e.filaPlantilla} key={p.id} data-plantilla={p.id}>
       <div className={e.contenidoFila} ref={n=>{const b=n?.querySelector("button");if(b)botones.current.set(key,b);else botones.current.delete(key);}}>
@@ -75,12 +76,12 @@ export function PlantillasFamilia({familiaId,autorId,personas,integrantes}:{fami
        <Boton aria-disabled={ocupada||!enLinea}
         aria-expanded={integrantes.length>1?abierta===key:undefined} aria-controls={abierta===key?`titular-${persona.id}-${p.id}`:undefined}
         aria-label={m.activarPara(p.titulo,persona.nombre)}
-        onClick={()=>{if(ocupada||!enLinea)return;if(error||r||integrantes.length===1)activar(persona,p);else abrir(abierta===key?null:key);}}>
-        {ocupada?m.activando:error?m.reintentar:r?m.yaActiva:m.activar}
+        onClick={()=>{if(ocupada||!enLinea)return;if(r?.estado==="error"&&["PARA_INVALIDO","MODO_REQUERIDO"].includes(r.codigo)){intentos.current.delete(key);abrir(key);return;}if(error||r||integrantes.length===1||yaActiva)activar(persona,p);else abrir(abierta===key?null:key);}}>
+        {ocupada?m.activando:error?m.reintentar:r||yaActiva?m.yaActiva:m.activar}
        </Boton>
       </div>
       <p role="status" aria-live="polite" className={`${e.estado} ${error?e.error:""}`}>
-       {ocupada?m.guardando:r?textoRecibo(r,nombresPropuesta[key]):""}
+       {ocupada?m.guardando:r?textoRecibo(r,nombresPropuesta[key]):yaActiva?m.yaActiva:""}
       </p>
       {abierta===key&&<fieldset className={s.grupo} id={`titular-${persona.id}-${p.id}`}>
        <legend>{m.elegirPara(p.titulo,persona.nombre)}</legend>

@@ -1,5 +1,10 @@
 # Estado de la implementación
 
+## 11-dic-2026 · 3.7 en validación autorizada
+
+La propietaria autorizó terminar 3.7 y aplicar sus migraciones necesarias. Familia/ficha, edición contextual, ámbitos, plantillas propias y recuperación implementados en rama independiente desde `22a3f09`; [decisiones y límites](fases/DECISION-3-7-FAMILIA.md). Falta evidencia remota, aplicar/verificar 0017 e integrar en verde. Se mantienen **31 % (8/30), 7/11 tareas de fase 3** hasta cerrar esos requisitos. No se inicia 3.8; main, producción Vercel e inteligencia congelada intactos. Antecedentes inferiores conservados.
+
+
 ## 10-dic-2026 · 3.6 Resolver cerrada
 
 Integrada sin fusión en fase-3 (código `b73d9c0`). Arnés 746/746; CI integrada: arnés 48668772468, SQL 48666701178 y navegador 48668772427 success; Vercel READY (`dpl_DXrYDR3oRMH1VQHFtmhxFdUovgNF`, target null). 0016 aplicada como 20261210225052, comprobada solo mediante metadatos, asesores sin cambios. [Evidencia, decisiones y vuelta atrás](fases/DECISION-3-6-RESOLVER.md). Avance: **31 % ponderado (8/30 hitos), 7/11 tareas de fase 3**. La propietaria pidió informar antes de autorizar retomar 3.7; reserva local `99740c6`, sin integrar ni aplicar 0017.

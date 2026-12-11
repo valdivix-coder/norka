@@ -1,5 +1,10 @@
 # Fase 3 · tarea 3.1 acreditada · 10-dic-2026
 
+## 11-dic-2026 · 3.7 en validación autorizada
+
+La propietaria autorizó terminar 3.7 y aplicar sus migraciones necesarias. Familia/ficha, edición contextual, ámbitos, plantillas propias y recuperación implementados en rama independiente desde `22a3f09`; [decisiones y límites](DECISION-3-7-FAMILIA.md). Falta evidencia remota, aplicar/verificar 0017 e integrar en verde. Se mantienen **31 % (8/30), 7/11 tareas de fase 3** hasta cerrar esos requisitos. No se inicia 3.8; main, producción Vercel e inteligencia congelada intactos. Antecedentes inferiores conservados.
+
+
 ## 10-dic-2026 · Tarea 3.6 CERRADA: Resolver
 
 Avance rápido `d7c4550` → `1c82c08` → `b73d9c0`. CI en fase-3: **48668772468** (arnés 746/746), **48666701178** (SQL), **48668772427** (navegador completo), todos success. Vercel **dpl_DXrYDR3oRMH1VQHFtmhxFdUovgNF**, READY, SHA integrado y target null. Migración 0016 aplicada como **20261210225052**, SHA-256 `5b77ec57…f81ad`; antes función ausente; después invoker/search_path vacío/anon=false/authenticated=false/service_role=true; md5 de cuerpo idéntico al archivo; asesores sin cambios (17 INFO + 1 WARN preexistentes). Ninguna fila familiar seleccionada; pruebas SQL solo aisladas. [Decisiones, resultados y capturas sintéticas](DECISION-3-6-RESOLVER.md). Se conservan **31 % (8/30 hitos), ahora 7/11 tareas**. Siguiente 3.7, pendiente de que la propietaria autorice retomarla tras recibir este informe; no se integra su reserva ni se aplica 0017. Vuelta atrás: retirar cambios de 3.6 mediante commit probado, sin borrar propuestas/tareas/actividad ni reescribir fase-3.

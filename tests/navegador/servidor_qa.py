@@ -178,6 +178,42 @@ tablas["responsabilidades"].append(dict(id=RESP_RESOLVER,familia_id=FAMILIA_RESO
 for n,titulo in enumerate(["QA llamar al jardín","QA ordenar la mesa","QA preparar materiales"]):
     tablas["tareas"].append(dict(id=f"00000000-0000-4000-8000-{720+n:012d}",familia_id=FAMILIA_RESOLVER,titulo=titulo,persona_a_cargo_id=PERSONA_RESOLVER,ambito_id=AMBITO_RESOLVER,ejecutor_id=INTEGRANTE_RESOLVER,plazo_fecha=(HOY_CHILE+timedelta(days=n-1)).isoformat(),plazo_hora=None,estado="pendiente",por_revisar=False,revision=0,responsabilidad_id=RESP_RESOLVER,minutos_estimados=15,cerrada_por=None,cerrada_en=None,creado_en=ahora.isoformat()))
 
+# 3.7: familia independiente, sin alterar los intentos de Hoy de 3.5.
+FAMILIA_GESTION="00000000-0000-4000-8000-000000000801"
+CUENTA_GESTION="00000000-0000-4000-8000-000000000802"
+PERSONA_GESTION="00000000-0000-4000-8000-000000000803"
+INTEGRANTE_GESTION="00000000-0000-4000-8000-000000000805"
+OTRO_GESTION="00000000-0000-4000-8000-000000000806"
+AMBITO_GESTION="00000000-0000-4000-8000-000000000804"
+TOKEN_GESTION="g"*43
+RESP_GESTION="00000000-0000-4000-8000-000000000810"
+tablas["plantillas_familia"]=[]
+tablas["sesiones"].append(dict(tablas["sesiones"][0],cuenta_id=CUENTA_GESTION,hash_token=hashlib.sha256(TOKEN_GESTION.encode()).hexdigest()))
+tablas["cuentas"].extend([dict(id=CUENTA_GESTION,nombre="QA Mar",correo="gestion@example.invalid"),dict(id="00000000-0000-4000-8000-000000000807",nombre="QA Luz",correo="gestion-luz@example.invalid")])
+tablas["familias"].append(dict(id=FAMILIA_GESTION,nombre="Familia QA gestión"))
+for ident,cuenta,nombre in [(INTEGRANTE_GESTION,CUENTA_GESTION,"QA Mar"),(OTRO_GESTION,"00000000-0000-4000-8000-000000000807","QA Luz")]:
+    tablas["integrantes"].append(dict(tablas["integrantes"][0],id=ident,cuenta_id=cuenta,familia_id=FAMILIA_GESTION,nombre=nombre,cuentas={"nombre":nombre},familias={"nombre":"Familia QA gestión"}))
+tablas["personas_a_cargo"].append(dict(base,id=PERSONA_GESTION,familia_id=FAMILIA_GESTION,tipo="hogar",nombre="El hogar",color="ambito-hogar",icono="puerta"))
+tablas["ambitos"].append(dict(id=AMBITO_GESTION,familia_id=FAMILIA_GESTION,nombre="Hogar",nombre_base="Hogar",color="ambito-hogar",icono="puerta",orden=1,exige_plazo=False,revision=0,archivada=False))
+tablas["responsabilidades"].append(dict(id=RESP_GESTION,familia_id=FAMILIA_GESTION,titulo="QA ordenar patio",persona_a_cargo_id=PERSONA_GESTION,ambito_id=AMBITO_GESTION,titular_id=INTEGRANTE_GESTION,estado="activa",revision=0,recurrencia=None,minutos_estimados=15,seguimiento_meses=None,telefono="+56911111111",enlace="https://example.invalid/qa",plantilla=None))
+for n,titulo in enumerate(["QA llamar al jardín","QA ordenar la mesa","QA preparar materiales"]):
+    tablas["tareas"].append(dict(id=f"00000000-0000-4000-8000-{820+n:012d}",familia_id=FAMILIA_GESTION,titulo=titulo,persona_a_cargo_id=PERSONA_GESTION,ambito_id=AMBITO_GESTION,ejecutor_id=INTEGRANTE_GESTION,plazo_fecha=(HOY_CHILE+timedelta(days=n-1)).isoformat(),plazo_hora=None,estado="pendiente",por_revisar=False,revision=0,responsabilidad_id=RESP_GESTION,minutos_estimados=15,cerrada_por=None,cerrada_en=None,creado_en=ahora.isoformat()))
+
+PERSONA_GESTION_NINA="00000000-0000-4000-8000-000000000813"
+SALUD_GESTION="00000000-0000-4000-8000-000000000814"
+tablas["personas_a_cargo"].append(dict(base,id=PERSONA_GESTION_NINA,familia_id=FAMILIA_GESTION,tipo="hija_hijo",nombre="QA Emilia",color="persona-2",icono="persona",va_al_colegio=True,cumple_dia=5,cumple_mes=1))
+tablas["ambitos"].append(dict(id=SALUD_GESTION,familia_id=FAMILIA_GESTION,nombre="Salud",nombre_base="Salud",color="ambito-salud",icono="cruz",orden=2,exige_plazo=True,revision=0,archivada=False))
+
+def normalizar_gestion():
+    # Columnas reales que los fixtures históricos omitían cuando no se leían en la pantalla.
+    for t in tablas["tareas"]:
+        for k in ["responsabilidad_id","minutos_estimados","plazo_fecha","plazo_hora","persona_a_cargo_id","ambito_id","ejecutor_id"]: t.setdefault(k,None)
+    for r in tablas["responsabilidades"]:
+        for k in ["recurrencia","minutos_estimados","seguimiento_meses","telefono","enlace","plantilla"]:r.setdefault(k,None)
+        r.setdefault("revision",0)
+    for a in tablas["ambitos"]:
+        a.setdefault("archivada",False);a.setdefault("archivada_en",None);a.setdefault("nombre_base",a["nombre"] if a["nombre"] in ["Hogar","Salud","Colegio","Pagos y finanzas","Crianza diaria","Mascotas","Trámites","Compras"] else None)
+
 # Registro de llamadas a cambiar_tarea y falla programada: así la prueba comprueba cuándo se envía cada cambio.
 llamadas_cambio=[]
 fallas_cambio=[]
@@ -237,15 +273,20 @@ class REST(BaseHTTPRequestHandler):
                 tablas["sesiones"].append(dict(datos, revocada_en=None))
             self.responder_json(201, [datos])
             return
-        if self.path == "/rest/v1/rpc/activar_plantilla":
+        if self.path in ("/rest/v1/rpc/activar_plantilla","/rest/v1/rpc/activar_plantilla_propia"):
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:
+                if self.path.endswith("activar_plantilla_propia"):
+                    pf=next((p for p in tablas["plantillas_familia"] if p["id"]==d["p_plantilla"] and p["familia_id"]==d["p_familia"] and not p["archivada"]),None)
+                    if not pf:self.responder_json(400,{"message":"PLANTILLA_INVALIDA"});return
+                    a=next(a for a in tablas["ambitos"] if a["id"]==pf["ambito_id"] and a["familia_id"]==d["p_familia"])
+                    d.update(p_plantilla="familia."+pf["id"],p_ambito=a["id"],p_titulo=pf["titulo"],p_recurrencia=pf["recurrencia"],p_minutos=pf["minutos_estimados"],p_seguimiento=pf["seguimiento_meses"])
                 integrantes=[i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["estado"]=="activo"]
                 autor=next((i for i in integrantes if i["cuenta_id"]==d["p_cuenta"]),None)
                 persona=next((p for p in tablas["personas_a_cargo"] if p["id"]==d["p_persona"] and p["familia_id"]==d["p_familia"] and p["archivada_en"] is None),None)
                 if not autor:self.responder_json(400,{"message":"FUERA_DE_FAMILIA"});return
                 if not persona:self.responder_json(400,{"message":"PERSONA_INVALIDA"});return
-                if not any(a["nombre"]==d["p_ambito"] and a["familia_id"]==d["p_familia"] for a in tablas["ambitos"]):self.responder_json(400,{"message":"AMBITO_INVALIDO"});return
+                if not any(((a.get("nombre_base") or a["nombre"])==d["p_ambito"] or a["id"]==d["p_ambito"]) and a["familia_id"]==d["p_familia"] for a in tablas["ambitos"]):self.responder_json(400,{"message":"AMBITO_INVALIDO"});return
                 existente=next((r for r in tablas["responsabilidades"] if r["id"]==d["p_responsabilidad"]),None)
                 if existente:
                     if existente["familia_id"]!=d["p_familia"] or existente["persona_a_cargo_id"]!=d["p_persona"] or existente["plantilla"]!=d["p_plantilla"]:self.responder_json(400,{"message":"ID_EN_USO"});return
@@ -258,7 +299,7 @@ class REST(BaseHTTPRequestHandler):
                 propuesta=str(uuid.uuid4()) if modo=="otro" else None
                 titular=autor["id"] if modo=="yo" else None
                 resultado=dict(estado="activada",responsabilidad_id=d["p_responsabilidad"],titular_id=titular,propuesta_id=propuesta)
-                tablas["responsabilidades"].append(dict(id=d["p_responsabilidad"],familia_id=d["p_familia"],persona_a_cargo_id=d["p_persona"],plantilla=d["p_plantilla"],titulo=d["p_titulo"],titular_id=titular,estado="activa",resultado=resultado))
+                tablas["responsabilidades"].append(dict(id=d["p_responsabilidad"],familia_id=d["p_familia"],persona_a_cargo_id=d["p_persona"],plantilla=d["p_plantilla"],titulo=d["p_titulo"],titular_id=titular,estado="activa",resultado=resultado,ambito_id=next(a["id"] for a in tablas["ambitos"] if a["familia_id"]==d["p_familia"] and ((a.get("nombre_base") or a["nombre"])==d["p_ambito"] or a["id"]==d["p_ambito"])),recurrencia=d["p_recurrencia"],minutos_estimados=d["p_minutos"],seguimiento_meses=d["p_seguimiento"],revision=0))
                 if propuesta:tablas["propuestas"].append(dict(id=propuesta,familia_id=d["p_familia"],de_id=autor["id"],para_id=d["p_para"],responsabilidad_id=d["p_responsabilidad"],tipo="nueva_responsabilidad",estado="enviada"))
                 tablas["actividad"].append(dict(familia_id=d["p_familia"],objeto_id=d["p_responsabilidad"],tipo="responsabilidad_agregada",en_actividad=True))
                 self.responder_json(200,resultado);return
@@ -275,6 +316,42 @@ class REST(BaseHTTPRequestHandler):
                     if objeto["revision"]!=d["p_revision"]:self.responder_json(400,{"message":"CONFLICTO_REVISION"});return
                     tablas["propuestas"].append(dict(id=d["p_propuesta"],familia_id=d["p_familia"],de_id=autor["id"],para_id=d["p_para"],tipo="tarea" if tabla=="tareas" else "cambio_titular",objeto_id=d["p_objeto_id"],estado="enviada"))
                 self.responder_json(200,dict(estado="enviada",propuesta_id=d["p_propuesta"]));return
+        if self.path == "/rest/v1/rpc/editar_familia":
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:
+                tabla={"tarea":"tareas","responsabilidad":"responsabilidades","ambito":"ambitos","plantilla":"plantillas_familia"}[d["p_tipo"]]
+                autor=next((i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["cuenta_id"]==d["p_cuenta"] and i["estado"]=="activo"),None)
+                if not autor:self.responder_json(400,{"message":"FUERA_DE_FAMILIA"});return
+                objeto=next((x for x in tablas[tabla] if x["id"]==d["p_id"] and x["familia_id"]==d["p_familia"]),None)
+                combinado=dict(objeto or {});combinado.update(d["p_datos"])
+                ambito=next((a for a in tablas["ambitos"] if a["id"]==combinado.get("ambito_id") and a["familia_id"]==d["p_familia"]),None)
+                if tabla=="tareas" and ambito and ambito.get("exige_plazo") and combinado.get("estado")!="descartada" and not combinado.get("plazo_fecha"):
+                    self.responder_json(400,{"message":"PLAZO_OBLIGATORIO"});return
+                if objeto is None:
+                    if d["p_revision"]!=-1:self.responder_json(400,{"message":"REGISTRO_AUSENTE"});return
+                    objeto=dict(id=d["p_id"],familia_id=d["p_familia"],revision=0,estado="activa" if tabla=="responsabilidades" else "pendiente",archivada=False,recurrencia=None,seguimiento_meses=None,minutos_estimados=None,titular_id=None,por_revisar=False,creado_en=ahora.isoformat())
+                    objeto.update(d["p_datos"]);objeto.setdefault("nombre_base",None);tablas[tabla].append(objeto)
+                elif d["p_revision"]!=-1:
+                    if objeto["revision"]!=d["p_revision"]:self.responder_json(400,{"message":"CONFLICTO_REVISION"});return
+                    if tabla=="ambitos" and d["p_datos"].get("archivada") and any(r["ambito_id"]==objeto["id"] and r["estado"]!="archivada" for r in tablas["responsabilidades"]):self.responder_json(400,{"message":"AMBITO_EN_USO"});return
+                    objeto.update(d["p_datos"]);objeto["revision"]+=1
+                    archivo=objeto.get("archivada",False) or objeto.get("estado") in ("archivada","descartada")
+                    objeto["archivada_en"]=datetime.now(timezone.utc).isoformat() if archivo else None
+                normalizar_gestion();self.responder_json(200,objeto);return
+        if self.path == "/rest/v1/rpc/recuperar_archivo":
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:
+                autor=next((i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["cuenta_id"]==d["p_cuenta"] and i["estado"]=="activo"),None)
+                if not autor:self.responder_json(400,{"message":"FUERA_DE_FAMILIA"});return
+                tabla={"persona":"personas_a_cargo","tarea":"tareas","responsabilidad":"responsabilidades","ambito":"ambitos","plantilla":"plantillas_familia"}[d["p_tipo"]]
+                obj=next((x for x in tablas[tabla] if x["familia_id"]==d["p_familia"] and x["id"]==d["p_id"]),None)
+                if not obj or obj["revision"]!=d["p_revision"]:self.responder_json(400,{"message":"CONFLICTO_REVISION"});return
+                obj["archivada_en"]=None;obj["archivada"]=False;obj["revision"]+=1
+                if tabla=="tareas":obj["estado"]="pendiente"
+                if tabla=="responsabilidades":obj["estado"]="activa"
+                self.responder_json(200,obj);return
+        if self.path in ("/rest/v1/rpc/generar_tareas_recurrentes","/rest/v1/rpc/programar_recordatorios"):
+            self.responder_json(200,{"creadas":0});return
         if self.path == "/rest/v1/rpc/cambiar_tarea":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:
@@ -336,6 +413,9 @@ class REST(BaseHTTPRequestHandler):
             self.send_header("Content-Length", "0")
             self.end_headers()
             return
+        if u.path == "/qa/gestion":
+            with lock:self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==FAMILIA_GESTION] for t in ("tareas","responsabilidades","propuestas","plantillas_familia","ambitos")})
+            return
         if u.path == "/qa/resolver":
             with lock: self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==FAMILIA_RESOLVER] for t in ("tareas","responsabilidades","propuestas")})
             return
@@ -345,6 +425,7 @@ class REST(BaseHTTPRequestHandler):
         tabla = u.path.removeprefix("/rest/v1/")
         if u.path != "/rest/v1/"+tabla or tabla not in tablas:
             self.send_error(404); return
+        normalizar_gestion()
         filas = tablas[tabla]
         for campo, valores in parse_qs(u.query).items():
           for valor in valores:

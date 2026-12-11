@@ -4,7 +4,7 @@ import Link from "@/components/interfaz/Enlace";
 import { usePathname, useRouter } from "next/navigation";
 import { BotonCaptura } from "./BotonCaptura";
 import { Icono } from "@/components/Icono";
-import { interfaz as m } from "@/mensajes/es-CL";
+import { interfaz as m,gestionFamilia as mg } from "@/mensajes/es-CL";
 import { movimientoReducido, valorToken, volverConResorte } from "@/lib/movimiento";
 import { Boton } from "@/components/interfaz/Elementos";
 import { ContextoRecorrido, useRecorrido } from "./ContextoRecorrido";
@@ -30,6 +30,7 @@ const titulos: Record<string, string> = {
   avisos: m.avisos,
   perfil: m.perfil,
   persona: m.persona,
+  ajustes:mg.ajustes,
 };
 export function Marco({
   children,
@@ -55,7 +56,7 @@ export function Marco({
   function volver() {
     const previa = historial.current.at(-2);
     if (previa) cambiarPantalla(() => router.back(), previa);
-    else router.replace(destinoRecorrido(baseRuta, pantalla === "persona" || pantalla === "perfil" ? "familia" : "hoy"));
+    else router.replace(destinoRecorrido(baseRuta, ["persona","perfil","ajustes","plantillas"].includes(pantalla) ? "familia" : "hoy"));
   }
   const pantalla = rutaRecorrido(ruta)?.pantalla ?? "hoy";
   const subpantalla = !["hoy", "familia", "equilibrio", "actividad"].includes(

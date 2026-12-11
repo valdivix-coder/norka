@@ -1,6 +1,8 @@
+import {gestionDeFamilia,type GestionEnPantalla} from "@/lib/familia/gestion";
+import {FichaPersonaFamilia} from "@/components/familia/GestionFamilia";
 import { notFound, redirect } from "next/navigation";
 import { CalmaVacia } from "@/components/interfaz/CalmaVacia";
-import { PantallaRealVacia, FichaReal, type PantallaReal } from "@/components/familia/PantallaReal";
+import { PantallaRealVacia, type PantallaReal } from "@/components/familia/PantallaReal";
 import { FueraDeFamilia, RegistroAusente, type PersonaACargo } from "@/core/domain/familia";
 import { SesionInvalida } from "@/core/domain/cuenta";
 import { esUuid } from "@/core/usecases/personas-reales";
@@ -27,6 +29,7 @@ export default async function Page({params,searchParams}: {
   if(pantalla==="persona"&&!esUuid(id)) notFound();
   let personas: Parameters<typeof PantallaRealVacia>[0]["personas"] = [];
   let ficha: PersonaACargo | null = null;
+  let gestion:GestionEnPantalla|undefined;
   let capturas:TareaCapturadaVisible[]=[];
   let recordatorios:RecordatorioEnPantalla[]=[];
   // undefined = no se pudieron leer las tareas; Hoy lo dice en vez de mostrar «Sin plazos».
@@ -50,16 +53,15 @@ export default async function Page({params,searchParams}: {
       [personas,busqueda]=await Promise.all([activas.then(l=>l.map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}))),
         indiceDeFamilia(familiaId,activas)]);
     }
-    if(pantalla==="persona" && esUuid(id)) ficha=await almacen.obtener("personas_a_cargo",id);
+    if(pantalla==="persona" && esUuid(id)) [ficha,gestion]=await Promise.all([almacen.obtener("personas_a_cargo",id),gestionDeFamilia(familiaId)]);
   } catch(e) {
     if(e instanceof SesionInvalida) redirect("/entrar");
     if(e instanceof FueraDeFamilia || e instanceof RegistroAusente || e instanceof NoEsIntegrante) notFound();
     throw e;
   }
   if(pantalla==="persona") {
-    if(!ficha || ficha.archivada_en) notFound();
-    const {id,nombre,tipo,color,cumple_dia,cumple_mes}=ficha;
-    return <FichaReal familiaId={familiaId} persona={{id,nombre,tipo,color,cumple_dia,cumple_mes}}/>;
+    if(!ficha || ficha.archivada_en||!gestion) notFound();
+    return <FichaPersonaFamilia familiaId={familiaId} personaId={ficha.id} datos={gestion}/>;
   }
   return <PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} busqueda={busqueda}
     calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;

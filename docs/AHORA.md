@@ -1,5 +1,10 @@
 # Ahora
 
+## 11-dic-2026 · 3.7 en validación autorizada
+
+La propietaria autorizó terminar 3.7 y aplicar sus migraciones necesarias. Familia/ficha, edición contextual, ámbitos, plantillas propias y recuperación implementados en rama independiente desde `22a3f09`; [decisiones y límites](fases/DECISION-3-7-FAMILIA.md). Falta evidencia remota, aplicar/verificar 0017 e integrar en verde. Se mantienen **31 % (8/30), 7/11 tareas de fase 3** hasta cerrar esos requisitos. No se inicia 3.8; main, producción Vercel e inteligencia congelada intactos. Antecedentes inferiores conservados.
+
+
 **10-dic-2026 · 3.6 Resolver CERRADA, integrada en fase-3 (código `b73d9c0`); 0016 aplicada. Avance: 31 % ponderado (8/30 hitos), fase 3 con 7/11 tareas cerradas.**
 
 - Desde Hoy → Resolver: cola personal, Hecho, Posponer, Proponer sin reasignar, Deshacer, teléfono/enlace seguros y cierre con el resultado de esta revisión.

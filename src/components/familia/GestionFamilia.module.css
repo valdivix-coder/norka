@@ -1,0 +1,5 @@
+/* Guía 4.0: §7.1 botones, §7.2 listas, §7.10 selección, §6.4 ficha. */
+.pantalla{padding-bottom:var(--e-6)}.ambito{padding:var(--e-4);border:var(--borde-fino) solid var(--borde);border-radius:var(--radio-tarjeta);background:var(--superficie);min-width:0}.ambito h2,.objeto h3{margin:0;font-size:var(--t-20)}.objeto{padding:var(--e-3) 0;border-bottom:var(--borde-fino) solid var(--borde);min-width:0}.campo{display:grid;gap:var(--e-2);min-width:0}.campo>button{justify-content:flex-start;text-align:left;white-space:normal;overflow-wrap:anywhere}.campo input,.pantalla input{max-width:100%;min-height:44px}.aviso{position:sticky;bottom:var(--e-3);background:var(--superficie-alta);border-radius:var(--radio-control);padding:var(--e-3);z-index:var(--capa-barra);overflow-wrap:anywhere}.aviso:empty{display:none}.ambito summary{min-height:44px;cursor:pointer;display:list-item}.ambito :global(fieldset){min-width:0}
+
+.ajustes{padding-bottom:calc(var(--e-6) + env(safe-area-inset-bottom))}
+:global(main):has(> .pantalla)+:global(nav),:global(main):has(> .ajustes)+:global(nav){display:none}

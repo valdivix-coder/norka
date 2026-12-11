@@ -1,5 +1,10 @@
 # Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
 
+## 11-dic-2026 · 3.7 en validación autorizada
+
+La propietaria autorizó terminar 3.7 y aplicar sus migraciones necesarias. Familia/ficha, edición contextual, ámbitos, plantillas propias y recuperación implementados en rama independiente desde `22a3f09`; [decisiones y límites](fases/DECISION-3-7-FAMILIA.md). Falta evidencia remota, aplicar/verificar 0017 e integrar en verde. Se mantienen **31 % (8/30), 7/11 tareas de fase 3** hasta cerrar esos requisitos. No se inicia 3.8; main, producción Vercel e inteligencia congelada intactos. Antecedentes inferiores conservados.
+
+
 ## 10-dic-2026 · 3.6 cerrada; 3.7 pendiente de autorización para continuar
 
 Fase-3 (código `b73d9c0`): tareas 3.1, 3.2, 3.3, 3.4, 3.5, **3.6** y 3.9 cerradas (**7/11**). CI y vista previa integradas verdes; 0016 aplicada y verificada. [Evidencia](fases/DECISION-3-6-RESOLVER.md). Avance ponderado **31 % (8/30)**. La propietaria pidió recibir el informe de 3.6 y luego solicitar autorización para continuar 3.7; su reserva local no se integra y 0017 no se aplica. El siguiente hito ponderado sigue siendo 3.3, +4 solo al completar 3.5/3.6/3.7; no se acredita 35 % por cerrar solo Resolver.

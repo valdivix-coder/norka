@@ -14,6 +14,9 @@ export type PersonaACargo = {
 };
 
 export type Ambito = {
+  archivada?: boolean;
+  archivada_en?:string|null;
+  nombre_base?: string | null;
   id: string;
   familia_id: string;
   nombre: string;

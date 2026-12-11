@@ -1,0 +1,97 @@
+{
+  "controles": [
+    "Anillos por persona/ámbito; edición en hoja sin anidarlas; título, esfuerzo y recurrencia; pausa/Deshacer; propuesta con Deshacer previo y sin reasignación",
+    "Plantilla propia: guardar, activar con elección de titular y repetir sin crear una segunda",
+    "Tarea editable con plazo; descartar/recuperar en Ajustes y deshacer recuperación; ámbito renombrado; no se archiva mientras tiene responsabilidades",
+    "360/390 px, claro/oscuro, Familia/ficha/Ajustes: axe 0; sin desborde al 200 %"
+  ],
+  "axe": [
+    {
+      "pantalla": "familia",
+      "ancho": 360,
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "familia",
+      "ancho": 360,
+      "tema": "claro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "familia",
+      "ancho": 390,
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "familia",
+      "ancho": 390,
+      "tema": "claro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "ficha",
+      "ancho": 360,
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "ficha",
+      "ancho": 360,
+      "tema": "claro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "ficha",
+      "ancho": 390,
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "ficha",
+      "ancho": 390,
+      "tema": "claro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "ajustes",
+      "ancho": 360,
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "ajustes",
+      "ancho": 360,
+      "tema": "claro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "ajustes",
+      "ancho": 390,
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "ajustes",
+      "ancho": 390,
+      "tema": "claro",
+      "violaciones": []
+    }
+  ],
+  "capturas": [
+    "familia-37-familia-oscuro-360.png",
+    "familia-37-familia-claro-360.png",
+    "familia-37-familia-oscuro-390.png",
+    "familia-37-familia-claro-390.png",
+    "familia-37-ficha-oscuro-360.png",
+    "familia-37-ficha-claro-360.png",
+    "familia-37-ficha-oscuro-390.png",
+    "familia-37-ficha-claro-390.png",
+    "familia-37-ajustes-oscuro-360.png",
+    "familia-37-ajustes-claro-360.png",
+    "familia-37-ajustes-oscuro-390.png",
+    "familia-37-ajustes-claro-390.png"
+  ],
+  "errores_js": []
+}
