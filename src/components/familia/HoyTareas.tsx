@@ -8,6 +8,8 @@ import { Icono } from "@/components/Icono";
 import { Boton } from "@/components/interfaz/Elementos";
 import { HojaInferior } from "@/components/interfaz/HojaInferior";
 import { FilaTarea } from "./FilaTarea";
+import { HojaPago } from "./PagoTarea";
+import type { PagoRegistrado } from "@/core/usecases/pagos";
 import { cambiarTareaAccion, type ResultadoCambio } from "@/app/familia/tareas-acciones";
 import { abierta, aplicarCambio, cambioInverso, CON_DESHACER, DURACION_DESHACER_MS, LARGO_TITULO, motivoInvalido,
   posponerAManana, type CambioTarea, type TareaHoy } from "@/core/usecases/cambiar-tarea";
@@ -18,7 +20,7 @@ import type { AmbitoEnHoy, HoyEnPantalla } from "@/lib/familia/hoy-presentacion"
 import type { TareaDelPeriodo } from "@/data/avance-supabase";
 import { sonar } from "@/data/sonidos";
 import { vibrar, vibrarDeshacer } from "@/data/haptica";
-import { interfaz as mi, avanceHoy as ma, hoyTareas as m } from "@/mensajes/es-CL";
+import { interfaz as mi, avanceHoy as ma, hoyTareas as m, pagos as mp } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 
 // 3.5 · Hoy (prompt maestro §6.3 y §8.1; guía 4.0 §2.5, §7.2–7.12, §9.2–9.6, §11.2).
@@ -56,6 +58,9 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
   const colas = useRef(new Map<string, Promise<void>>());
   const sinRed = useRef<Envio[]>([]);
   const relojAviso = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // 3.8: tarea cuya hoja de pago está abierta, y pagos anotados en esta visita (antes de recargar).
+  const [pagando, ponerPagando] = useState<{ id: string; revision: number } | null>(null);
+  const [anotados, ponerAnotados] = useState<PagoRegistrado[]>([]);
 
   const actualizar = useCallback((id: string, f: (l: Local | undefined) => Local | undefined) => {
     const siguiente = new Map(localesRef.current);
@@ -168,6 +173,34 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
     }
     cambiar(id, { accion: "hecha" });
   }
+  /** 3.8: la ficha de pago de una tarea abierta, si su responsabilidad tiene una. */
+  function fichaDe(id: string) {
+    const fichaId = datos.pagos?.fichaDeTarea[id];
+    return fichaId ? datos.pagos?.fichas.find(f => f.id === fichaId) : undefined;
+  }
+  function abrirPago(id: string) {
+    const t = porId.get(id);
+    if (!t || !abierta(t)) return;
+    // Lo que esperaba el aviso se envía antes, para pagar sobre la revisión vigente.
+    soltarPendiente();
+    ponerHoja(null);
+    ponerPagando({ id, revision: revisionDe(id) });
+  }
+  function pagado(r: { tarea: TareaHoy; pago: PagoRegistrado }) {
+    const id = r.tarea.id;
+    ponerPagando(null);
+    revisiones.current.set(id, r.tarea.revision);
+    ponerAnotados(v => [...v, r.pago]);
+    // El pago ya quedó guardado junto con el cierre: no hay «Deshacer» (decisión 3.8).
+    const antes = porId.get(id);
+    if (antes) {
+      ponerSaliendo(prev => new Map(prev).set(id, antes));
+      setTimeout(() => ponerSaliendo(prev => { const n = new Map(prev); n.delete(id); return n; }), 600);
+    }
+    actualizar(id, () => ({ tarea: r.tarea, pendientes: 0, confirmada: r.tarea.revision }));
+    mostrar({ texto: mp.pagado(r.tarea.titulo) });
+    router.refresh();
+  }
   function posponer(id: string) { const t = porId.get(id); if (t) cambiar(id, posponerAManana(t, hoy)); }
   function deshacer() {
     const p = pendiente.current;
@@ -238,7 +271,7 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
   }
   const fila = (t: TareaHoy, conDia: boolean) => <FilaTarea key={t.id} titulo={t.titulo} detalle={detalle(t, conDia)}
     ambito={t.ambito_id ? ambitos.get(t.ambito_id) ?? null : null} hecha={saliendo.has(t.id)} saliendo={saliendo.has(t.id)}
-    alHecho={deslizada => hecho(t.id, !deslizada)} alPosponer={() => posponer(t.id)}
+    pagar={!!fichaDe(t.id)} alHecho={deslizada => fichaDe(t.id) ? abrirPago(t.id) : hecho(t.id, !deslizada)} alPosponer={() => posponer(t.id)}
     alAbrir={() => ponerHoja({ id: t.id, modo: "detalle", vista: "inicio" })} alMenu={() => ponerHoja({ id: t.id, modo: "menu", vista: "inicio" })} />;
 
   const tareaHoja = hoja ? porId.get(hoja.id) : undefined;
@@ -307,10 +340,17 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
       persona={tareaHoja.persona_a_cargo_id ? personas.get(tareaHoja.persona_a_cargo_id)?.nombre ?? null : null}
       quien={tareaHoja.ejecutor_id ? tareaHoja.ejecutor_id === yo ? m.tu : integrantes.get(tareaHoja.ejecutor_id) ?? null : null}
       cuando={cuando(tareaHoja, true)} cambiarVista={vista => ponerHoja({ ...hoja, vista })} cerrar={cerrarHoja}
-      hecho={() => { ponerHoja(null); hecho(tareaHoja.id); }} posponer={() => { ponerHoja(null); posponer(tareaHoja.id); }}
+      pagar={!!fichaDe(tareaHoja.id)}
+      hecho={() => { ponerHoja(null); if (fichaDe(tareaHoja.id)) abrirPago(tareaHoja.id); else hecho(tareaHoja.id); }} posponer={() => { ponerHoja(null); posponer(tareaHoja.id); }}
       descartar={() => { ponerHoja(null); cambiar(tareaHoja.id, { accion: "descartar" }); }}
       editar={titulo => { ponerHoja(null); if (titulo.trim() !== tareaHoja.titulo) cambiar(tareaHoja.id, { accion: "editar", titulo }); }}
       elegirPlazo={(f, h) => elegirPlazo(tareaHoja.id, f, h)} />}
+    {pagando && (() => {
+      const t = porId.get(pagando.id), f = fichaDe(pagando.id);
+      const guardados = datos.pagos?.pagos ?? [];
+      return t && f ? <HojaPago key={pagando.id} familiaId={familiaId} cuentaId={cuentaId} tarea={{ ...t, revision: pagando.revision }} ficha={f}
+        pagos={[...anotados.filter(a => !guardados.some(g => g.id === a.id)), ...guardados]} integrantes={datos.integrantes} yo={yo} cerrar={() => ponerPagando(null)} alPagar={pagado} /> : null;
+    })()}
     {aviso && <div className={`${s.aviso} ${s.avisoDeshacer}`} role="status" aria-live="polite" data-aviso-hoy="">
       <span>{aviso.texto}</span>
       <span className={s.avisoAcciones}>
@@ -329,8 +369,8 @@ function EstadoTramo({ tramo }: { tramo: TareaContada["tramo"] }) {
   </p>;
 }
 
-function HojaTarea({ hoja, tarea, hoy, ambito, persona, quien, cuando, cambiarVista, cerrar, hecho, posponer, descartar, editar, elegirPlazo }: {
-  hoja: Hoja; tarea: TareaHoy; hoy: string; ambito: AmbitoEnHoy | null; persona: string | null; quien: string | null; cuando: string;
+function HojaTarea({ hoja, tarea, hoy, ambito, persona, quien, cuando, cambiarVista, cerrar, hecho, pagar = false, posponer, descartar, editar, elegirPlazo }: {
+  hoja: Hoja; pagar?: boolean; tarea: TareaHoy; hoy: string; ambito: AmbitoEnHoy | null; persona: string | null; quien: string | null; cuando: string;
   cambiarVista: (v: Hoja["vista"]) => void; cerrar: () => void; hecho: () => void; posponer: () => void; descartar: () => void;
   editar: (titulo: string) => void; elegirPlazo: (fecha: string | null, hora: string | null) => void;
 }) {
@@ -361,7 +401,7 @@ function HojaTarea({ hoja, tarea, hoy, ambito, persona, quien, cuando, cambiarVi
       {valores}
       {abiertaTarea && (hoja.modo === "detalle"
         ? <div className={s.opciones}>
-            <Boton className={s.botonHecho} onClick={hecho}><Icono tipo="hecho" />{m.hecho}</Boton>
+            <Boton className={s.botonHecho} onClick={hecho}><Icono tipo={pagar ? "pagos" : "hecho"} />{pagar ? mp.pagar : m.hecho}</Boton>
             <Boton onClick={posponer}>{m.posponer}</Boton>
             <Boton texto onClick={descartar}>{m.descartar}</Boton>
           </div>

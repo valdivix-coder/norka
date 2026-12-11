@@ -629,7 +629,8 @@
   color: var(--tinta);
   border-color: var(--tinta-suave);
 }
-.opcion[aria-pressed="true"] {
+.opcion[aria-pressed="true"],
+.opcion[aria-checked="true"] {
   background: var(--marca);
   color: var(--sobre-marca);
   border-color: transparent;

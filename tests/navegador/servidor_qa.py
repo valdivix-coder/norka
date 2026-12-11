@@ -204,12 +204,99 @@ SALUD_GESTION="00000000-0000-4000-8000-000000000814"
 tablas["personas_a_cargo"].append(dict(base,id=PERSONA_GESTION_NINA,familia_id=FAMILIA_GESTION,tipo="hija_hijo",nombre="QA Emilia",color="persona-2",icono="persona",va_al_colegio=True,cumple_dia=5,cumple_mes=1))
 tablas["ambitos"].append(dict(id=SALUD_GESTION,familia_id=FAMILIA_GESTION,nombre="Salud",nombre_base="Salud",color="ambito-salud",icono="cruz",orden=2,exige_plazo=True,revision=0,archivada=False))
 
+
+# 3.8: familia independiente para fichas de pago. Datos bancarios inventados (RUT de ejemplo, dominio .invalid).
+FAMILIA_PAGOS="00000000-0000-4000-8000-000000000901"
+CUENTA_PAGOS="00000000-0000-4000-8000-000000000902"
+PERSONA_PAGOS="00000000-0000-4000-8000-000000000903"
+AMBITO_PAGOS="00000000-0000-4000-8000-000000000904"
+INTEGRANTE_PAGOS="00000000-0000-4000-8000-000000000905"
+OTRO_PAGOS="00000000-0000-4000-8000-000000000906"
+RESP_PAGOS="00000000-0000-4000-8000-000000000910"
+RESP_SIN_FICHA="00000000-0000-4000-8000-000000000911"
+FICHA_PAGOS="00000000-0000-4000-8000-000000000930"
+TOKEN_PAGOS="p"*43
+tablas["fichas_de_pago"]=[dict(id=FICHA_PAGOS,familia_id=FAMILIA_PAGOS,nombre="Cuota de curso",destinatario="Centro de padres QA",banco="Banco QA",
+    tipo_cuenta="corriente",numero_cuenta="000-111-222",rut="11111111-1",correo="cuota@example.invalid",monto_habitual=45000,
+    enlace_portal="https://example.invalid/portal",revision=0)]
+tablas["pagos"]=[dict(id="00000000-0000-4000-8000-000000000940",familia_id=FAMILIA_PAGOS,tarea_id="00000000-0000-4000-8000-000000000929",
+    ficha_de_pago_id=FICHA_PAGOS,ambito_id=AMBITO_PAGOS,monto=45000,fecha=(HOY_CHILE-timedelta(days=30)).isoformat(),metodo="manual",
+    pagado_por=OTRO_PAGOS,marcado_por=OTRO_PAGOS)]
+tablas["sesiones"].append(dict(tablas["sesiones"][0],cuenta_id=CUENTA_PAGOS,hash_token=hashlib.sha256(TOKEN_PAGOS.encode()).hexdigest()))
+tablas["cuentas"].extend([dict(id=CUENTA_PAGOS,nombre="QA Mar",correo="pagos@example.invalid"),dict(id="00000000-0000-4000-8000-000000000907",nombre="QA Luz",correo="pagos-luz@example.invalid")])
+tablas["familias"].append(dict(id=FAMILIA_PAGOS,nombre="Familia QA pagos"))
+for ident,cuenta,nombre in [(INTEGRANTE_PAGOS,CUENTA_PAGOS,"QA Mar"),(OTRO_PAGOS,"00000000-0000-4000-8000-000000000907","QA Luz")]:
+    tablas["integrantes"].append(dict(tablas["integrantes"][0],id=ident,cuenta_id=cuenta,familia_id=FAMILIA_PAGOS,nombre=nombre,cuentas={"nombre":nombre},familias={"nombre":"Familia QA pagos"}))
+tablas["personas_a_cargo"].append(dict(base,id=PERSONA_PAGOS,familia_id=FAMILIA_PAGOS,tipo="hogar",nombre="El hogar",color="ambito-hogar",icono="puerta"))
+tablas["ambitos"].append(dict(id=AMBITO_PAGOS,familia_id=FAMILIA_PAGOS,nombre="Pagos y finanzas",nombre_base="Pagos y finanzas",color="ambito-pagos",icono="tarjeta",orden=1,exige_plazo=False,revision=0,archivada=False))
+for ident,titulo,ficha in [(RESP_PAGOS,"QA cuota de curso",FICHA_PAGOS),(RESP_SIN_FICHA,"QA furgón",None)]:
+    tablas["responsabilidades"].append(dict(id=ident,familia_id=FAMILIA_PAGOS,titulo=titulo,persona_a_cargo_id=PERSONA_PAGOS,ambito_id=AMBITO_PAGOS,titular_id=INTEGRANTE_PAGOS,estado="activa",revision=0,recurrencia=None,minutos_estimados=15,seguimiento_meses=None,telefono=None,enlace=None,plantilla=None,ficha_de_pago_id=ficha))
+for n,(titulo,resp,dias) in enumerate([("QA cuota diciembre",RESP_PAGOS,0),("QA cuota enero",RESP_PAGOS,0),("QA pagar furgón",RESP_SIN_FICHA,0)]):
+    tablas["tareas"].append(dict(id=f"00000000-0000-4000-8000-{920+n:012d}",familia_id=FAMILIA_PAGOS,titulo=titulo,persona_a_cargo_id=PERSONA_PAGOS,ambito_id=AMBITO_PAGOS,ejecutor_id=INTEGRANTE_PAGOS,plazo_fecha=(HOY_CHILE+timedelta(days=dias)).isoformat(),plazo_hora=None,estado="pendiente",por_revisar=False,revision=0,responsabilidad_id=resp,minutos_estimados=15,cerrada_por=None,cerrada_en=None,creado_en=ahora.isoformat()))
+llamadas_pago=[]
+
+def autor_de(d):
+    return next((i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["cuenta_id"]==d["p_cuenta"] and i["estado"]=="activo"),None)
+
+def registrar_pago(d):
+    """Imita public.registrar_pago (0018): revisión, tarea abierta, ficha por la responsabilidad, pagador de la familia; idempotente por id."""
+    autor=autor_de(d)
+    if autor is None: return 400,{"message":"FUERA_DE_FAMILIA"}
+    t=next((x for x in tablas["tareas"] if x["id"]==d["p_tarea"] and x["familia_id"]==d["p_familia"]),None)
+    if t is None: return 400,{"message":"TAREA_NO_ENCONTRADA"}
+    previo=next((x for x in tablas["pagos"] if x["id"]==d["p_pago"]),None)
+    campos=("id","familia_id","titulo","estado","plazo_fecha","plazo_hora","por_revisar","persona_a_cargo_id","ambito_id","ejecutor_id","cerrada_por","cerrada_en","revision")
+    if previo:
+        if previo["tarea_id"]!=t["id"] or previo["monto"]!=d["p_monto"] or previo["pagado_por"]!=d["p_pagado_por"]: return 400,{"message":"ID_EN_USO"}
+        return 200,dict({k:t[k] for k in campos},pago=previo)
+    if t["revision"]!=d["p_revision"]: return 400,{"message":"CONFLICTO_REVISION"}
+    if t["estado"] not in ("pendiente","pospuesta"): return 400,{"message":"TAREA_CERRADA"}
+    r=next((x for x in tablas["responsabilidades"] if x["id"]==t.get("responsabilidad_id") and x["familia_id"]==d["p_familia"]),None)
+    if r is None or not r.get("ficha_de_pago_id"): return 400,{"message":"SIN_FICHA"}
+    if not any(i["id"]==d["p_pagado_por"] and i["familia_id"]==d["p_familia"] and i["estado"]=="activo" for i in tablas["integrantes"]): return 400,{"message":"PAGADOR_INVALIDO"}
+    if not isinstance(d["p_monto"],int) or not 1<=d["p_monto"]<=999999999: return 400,{"message":"DATOS_INVALIDOS"}
+    t.update(estado="hecha",cerrada_por=autor["id"],cerrada_en=datetime.now(timezone.utc).isoformat(),revision=t["revision"]+1)
+    pago=dict(id=d["p_pago"],familia_id=d["p_familia"],tarea_id=t["id"],ficha_de_pago_id=r["ficha_de_pago_id"],ambito_id=t["ambito_id"] or r["ambito_id"],
+        monto=d["p_monto"],fecha=datetime.now(ZoneInfo("America/Santiago")).date().isoformat(),metodo="manual",pagado_por=d["p_pagado_por"],marcado_por=autor["id"])
+    tablas["pagos"].append(pago)
+    return 200,dict({k:t[k] for k in campos},pago=pago)
+
+def vincular_ficha(d):
+    if autor_de(d) is None: return 400,{"message":"FUERA_DE_FAMILIA"}
+    r=next((x for x in tablas["responsabilidades"] if x["id"]==d["p_responsabilidad"] and x["familia_id"]==d["p_familia"]),None)
+    if r is None: return 400,{"message":"REGISTRO_AUSENTE"}
+    if r.get("ficha_de_pago_id")==d["p_ficha"]: return 200,{"id":r["id"],"revision":r["revision"],"ficha_de_pago_id":r.get("ficha_de_pago_id")}
+    if r["revision"]!=d["p_revision"]: return 400,{"message":"CONFLICTO_REVISION"}
+    if d["p_ficha"] and not any(f["id"]==d["p_ficha"] and f["familia_id"]==d["p_familia"] for f in tablas["fichas_de_pago"]): return 400,{"message":"FICHA_INVALIDA"}
+    r["ficha_de_pago_id"]=d["p_ficha"];r["revision"]+=1
+    return 200,{"id":r["id"],"revision":r["revision"],"ficha_de_pago_id":r["ficha_de_pago_id"]}
+
+def guardar_ficha(d):
+    if autor_de(d) is None: return 400,{"message":"FUERA_DE_FAMILIA"}
+    datos=d["p_datos"]
+    f=next((x for x in tablas["fichas_de_pago"] if x["id"]==d["p_ficha"]),None)
+    if d["p_revision"]==-1:
+        if f is None:
+            f=dict(id=d["p_ficha"],familia_id=d["p_familia"],nombre=None,destinatario=None,banco=None,tipo_cuenta=None,numero_cuenta=None,rut=None,correo=None,monto_habitual=None,enlace_portal=None,revision=0)
+            f.update(datos);tablas["fichas_de_pago"].append(f)
+        elif f["familia_id"]!=d["p_familia"] or any(f.get(k)!=v for k,v in datos.items()): return 400,{"message":"ID_EN_USO"}
+    else:
+        if f is None or f["familia_id"]!=d["p_familia"]: return 400,{"message":"REGISTRO_AUSENTE"}
+        if f["revision"]!=d["p_revision"]: return 400,{"message":"CONFLICTO_REVISION"}
+        f.update(datos);f["revision"]+=1
+    salida={"ficha":f,"responsabilidad":None}
+    if d.get("p_responsabilidad"):
+        estado,v=vincular_ficha(dict(d,p_ficha=f["id"],p_revision=d["p_revision_responsabilidad"]))
+        if estado!=200: return estado,v
+        salida["responsabilidad"]=v
+    return 200,salida
+
 def normalizar_gestion():
     # Columnas reales que los fixtures históricos omitían cuando no se leían en la pantalla.
     for t in tablas["tareas"]:
         for k in ["responsabilidad_id","minutos_estimados","plazo_fecha","plazo_hora","persona_a_cargo_id","ambito_id","ejecutor_id"]: t.setdefault(k,None)
     for r in tablas["responsabilidades"]:
-        for k in ["recurrencia","minutos_estimados","seguimiento_meses","telefono","enlace","plantilla"]:r.setdefault(k,None)
+        for k in ["recurrencia","minutos_estimados","seguimiento_meses","telefono","enlace","plantilla","ficha_de_pago_id"]:r.setdefault(k,None)
         r.setdefault("revision",0)
     for a in tablas["ambitos"]:
         a.setdefault("archivada",False);a.setdefault("archivada_en",None);a.setdefault("nombre_base",a["nombre"] if a["nombre"] in ["Hogar","Salud","Colegio","Pagos y finanzas","Crianza diaria","Mascotas","Trámites","Compras"] else None)
@@ -360,6 +447,12 @@ class REST(BaseHTTPRequestHandler):
                     fallas_cambio.pop(); self.responder_json(503,{"message":"QA_FALLA"}); return
                 estado,datos=cambiar_tarea(d)
             self.responder_json(estado,datos); return
+        if self.path in ("/rest/v1/rpc/registrar_pago","/rest/v1/rpc/guardar_ficha_pago","/rest/v1/rpc/vincular_ficha_pago"):
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:
+                llamadas_pago.append(self.path.rsplit("/",1)[1])
+                estado,datos={"registrar_pago":registrar_pago,"guardar_ficha_pago":guardar_ficha,"vincular_ficha_pago":vincular_ficha}[self.path.rsplit("/",1)[1]](d)
+            self.responder_json(estado,datos); return
         if self.path == "/qa/fallar-cambio":
             with lock: fallas_cambio.append(1)
             self.responder_json(200,{}); return
@@ -419,6 +512,9 @@ class REST(BaseHTTPRequestHandler):
         if u.path == "/qa/resolver":
             with lock: self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==FAMILIA_RESOLVER] for t in ("tareas","responsabilidades","propuestas")})
             return
+        if u.path == "/qa/pagos":
+            with lock: self.responder_json(200,dict({t:[x for x in tablas[t] if x.get("familia_id")==FAMILIA_PAGOS] for t in ("tareas","responsabilidades","fichas_de_pago","pagos")},llamadas=llamadas_pago))
+            return
         if u.path == "/qa/llamadas-cambio":
             with lock: self.responder_json(200,llamadas_cambio)
             return
@@ -436,6 +532,8 @@ class REST(BaseHTTPRequestHandler):
             elif valor.startswith("in.(") and valor.endswith(")"):
                 ids = set(valor[4:-1].split(","))
                 filas = [f for f in filas if str(f.get(campo)) in ids]
+            elif valor == "not.is.null":
+                filas = [f for f in filas if f.get(campo) is not None]
             elif valor == "is.null":
                 filas = [f for f in filas if f.get(campo) is None]
             elif valor == "is.false":

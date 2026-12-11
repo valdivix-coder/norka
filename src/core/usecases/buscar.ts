@@ -2,7 +2,7 @@
 // servidor ya armó SOLO con datos de la familia de la sesión (cerrojo de ámbito) y lo filtra.
 
 export type GrupoBusqueda="tareas"|"responsabilidades"|"personas"|"integrantes"|"fechas"|"pagos";
-/** Orden fijo de los grupos en pantalla. «pagos» queda vacío hasta las fichas de pago (3.8). */
+/** Orden fijo de los grupos en pantalla. «pagos»: fichas de pago por nombre y destinatario (3.8). */
 export const ORDEN_GRUPOS:readonly GrupoBusqueda[]=["tareas","responsabilidades","personas","integrantes","fechas","pagos"];
 export const MINIMO_LETRAS=2;
 export const POR_GRUPO=5;

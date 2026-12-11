@@ -1,0 +1,51 @@
+{
+  "controles": [
+    "Ficha: monto «$ 45.000», datos en el orden de §6.5 copiados al portapapeles, portal abierto sin referencia de vuelta, historial con quién pagó",
+    "Al volver pregunta «¿Quedó pagado?»; «Sí» abre «¿Quién lo pagó?» con quien marca primero y el monto habitual; decimales rechazados; pago y cierre guardados juntos",
+    "Deslizar a la derecha en una tarea con ficha abre la hoja de pago sin cerrar la tarea",
+    "Resolver: «Pagar» abre la misma hoja; las tareas sin ficha siguen con «Hecho»",
+    "Gestión: RUT inválido no se envía; crear y unir en un paso con RUT y monto normalizados; quitar la ficha la conserva",
+    "Buscar: grupo «Fichas de pago» por nombre y destinatario; el número de cuenta no se indexa"
+  ],
+  "axe": [
+    {
+      "pantalla": "ficha",
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "ficha",
+      "tema": "claro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "quien",
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "quien",
+      "tema": "claro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "gestion",
+      "tema": "oscuro",
+      "violaciones": []
+    },
+    {
+      "pantalla": "gestion",
+      "tema": "claro",
+      "violaciones": []
+    }
+  ],
+  "capturas": [
+    "pagos-ficha-oscuro-360.png",
+    "pagos-ficha-claro-360.png",
+    "pagos-quien-oscuro-360.png",
+    "pagos-quien-claro-360.png",
+    "pagos-gestion-oscuro-360.png",
+    "pagos-gestion-claro-360.png"
+  ],
+  "errores_js": []
+}

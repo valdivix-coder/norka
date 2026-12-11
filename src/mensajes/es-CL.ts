@@ -727,6 +727,7 @@ export const hoyTareas={
  filtrado:(n:string)=>`Mostrando: ${n}`,
  hecho:"Hecho",
  marcarHecho:(t:string)=>`Hecho: ${t}`,
+ pagarTarea:(t:string)=>`Pagar: ${t}`,
  abrir:(t:string)=>`Ver detalle: ${t}`,
  posponer:"Posponer",
  otraFecha:"Otra fecha",
@@ -752,6 +753,7 @@ export const hoyTareas={
  detalle:"Detalle de la tarea",
  menu:"Opciones de la tarea",
  deslizarHecho:"Hecho",
+ deslizarPagar:"Pagar",
  deslizarPosponer:"Posponer",
  quedoHecha:(t:string)=>`${t} quedó hecha`,
  quedoPospuesta:(t:string)=>`${t} quedó pospuesta`,
@@ -769,6 +771,7 @@ export const hoyTareas={
 // 3.9 · Buscar (§6.17).
 export const buscarFamilia={
  grupos:{tareas:"Tareas",responsabilidades:"Responsabilidades",personas:"Personas a cargo",integrantes:"Integrantes",fechas:"Fechas clave",pagos:"Fichas de pago"},
+ montoHabitual:(monto:string)=>`Monto habitual: ${monto}`,
  verMas:(n:number)=>`Ver ${n} más`,
  verMenos:"Ver menos",
  recientes:"Búsquedas recientes",
@@ -794,3 +797,28 @@ export const buscarFamilia={
 export const resolver={titulo:'Resolver',volver:'Volver a Hoy',hecha:'Hecho',posponer:'Posponer',proponer:'Proponer a…',manana:'Mañana',tresDias:'En 3 días',elegir:'Elegir fecha',guardar:'Usar esta fecha',cancelar:'Cancelar',deshacer:'Deshacer',reintentar:'Reintentar',sinPlazo:'Sin plazo',llamar:'Llamar',abrir:'Abrir enlace',sinTitular:'Sin titular',propuesta:'Propuesta enviada. La tarea conserva su ejecutor hasta que se acepte.',pendiente:'Guardando…',error:'No se pudo confirmar. Puedes reintentar sin perder el cambio.',conflicto:'La tarea cambió. Vuelve a Hoy para ver su estado actual.',cierre:'Todo resuelto por hoy',revisionTerminada:'Terminaste esta revisión',resumen:(hechas:number,pospuestas:number,propuestas:number)=>`${hechas} hechas · ${pospuestas} pospuestas · ${propuestas} propuestas`,vacio:'No hay tareas pendientes a tu nombre',completadas:(n:number)=>`${n} tareas revisadas en esta sesión`,progreso:(n:number,total:number)=>`${n} de ${total}`,acceso:'Abrir Resolver',fecha:'Nueva fecha',avisoHecha:'Tarea marcada como hecha',avisoPospuesta:'Tarea pospuesta',proponerTitulo:'¿A quién quieres proponérsela?',avisoPropuesta:'Propuesta preparada',descartarCambio:'Volver a la tarea'};
 
 export const gestionFamilia={titulo:'Responsabilidades y tareas',sinDefinir:'Sin definir',sinEsfuerzo:'Sin esfuerzo',propuestaPreparada:'Propuesta preparada',plazoNecesario:'Este ámbito necesita un plazo.',datoInvalido:'Revisa el dato antes de guardar.',deshacer:'Deshacer',deshEcho:'Cambio deshecho',estados:{activa:'Activa',pausada:'Pausada',archivada:'Archivada',pendiente:'Por hacer',hecha:'Hecha',pospuesta:'Pospuesta',descartada:'Descartada'},tareasSinContexto:'Tareas por organizar',agregarEnAmbito:'Agregar en otro ámbito',fechasClave:'Fechas clave',diasParaCumple:(dias:number|null)=>dias===null?'Fecha sin definir':dias===0?'Hoy':`En ${dias} días`,ajustes:'Ajustes de la familia',colores:[{id:'ambito-salud',nombre:'Salud · Verde'},{id:'ambito-colegio',nombre:'Colegio · Azul'},{id:'ambito-pagos',nombre:'Pagos · Turquesa'},{id:'ambito-crianza',nombre:'Crianza · Coral'},{id:'ambito-hogar',nombre:'Hogar · Naranja'},{id:'ambito-mascotas',nombre:'Mascotas · Fucsia'},{id:'ambito-tramites',nombre:'Trámites · Pizarra'},{id:'ambito-compras',nombre:'Compras · Amarillo'}],iconos:[{id:'cruz',nombre:'Salud'},{id:'birrete',nombre:'Colegio'},{id:'tarjeta',nombre:'Pagos'},{id:'corazon',nombre:'Crianza'},{id:'puerta',nombre:'Hogar'},{id:'huella',nombre:'Mascotas'},{id:'documento',nombre:'Trámites'},{id:'bolsa',nombre:'Compras'}],recuperacion:'Puedes recuperar lo archivado durante 30 días.',expirado:'Plazo de recuperación terminado',contextoArchivado:'Recupera primero la persona a cargo y el ámbito.',sinFecha:'Fecha sin registrar',yaActiva:'Ya está activa',ambitos:'Ámbitos',plantillas:'Plantillas de esta familia',agregarTarea:'Agregar tarea',agregarResponsabilidad:'Agregar responsabilidad',agregarAmbito:'Agregar ámbito',agregarPlantilla:'Crear plantilla propia',guardar:'Guardar',cancelar:'Cancelar',editar:'Cambiar',tituloCampo:'Título',persona:'Persona a cargo',ambito:'Ámbito',recurrencia:'Recurrencia',seguimiento:'Seguimiento en meses',minutos:'Esfuerzo estimado',otro:'Otro',sinTitular:'Sin titular',yo:'Yo',titular:'Titular',ejecutor:'Ejecutor',proponer:'Proponer a…',propuesta:'Propuesta enviada. La asignación actual se mantiene.',pausar:'Pausar',reanudar:'Reanudar',archivar:'Archivar',restaurar:'Recuperar',descartar:'Descartar',guardando:'Guardando…',guardado:'Cambio guardado',error:'No se pudo confirmar. Reintenta; se conserva lo que escribiste.',conflicto:'Este dato cambió. Recarga para ver la versión actual.',recargar:'Ver versión actual',ambitoEnUso:'Mueve o archiva sus responsabilidades antes de archivar el ámbito.',requierePropuesta:'Para cambiar la asignación a otra persona, envía una propuesta.',sinResponsabilidades:'Aún no hay responsabilidades en este ámbito',sinPlazo:'Sin plazo',plazo:'Plazo',hora:'Hora',telefono:'Teléfono',enlace:'Enlace',nombre:'Nombre',color:'Color',icono:'Ícono',orden:'Orden',estado:'Estado',activa:'Activa',pausada:'Pausada',archivada:'Archivada',siguientes:'Próximo plazo',sinRecurrencia:'Sin repetición',diaria:'Diaria',semanal:'Semanal',mensual:'Mensual',anual:'Anual',cada_n:'Cada cierto número de días',cada:'Cada',diaMes:'Día del mes',mes:'Mes',dias:'Días de la semana',inicio:'Desde',incompleta:'Completa los días o la fecha para generar tareas.',notaRecurrencia:'Los cambios se aplican a nuevas tareas. Los plazos de las tareas ya creadas se conservan.',usar:'Usar plantilla',guardarPlantilla:'Guardar como plantilla propia',archivados:'Archivados',ninguna:'No hay elementos todavía',cumple:'Cumpleaños',min:(n:number)=>`${n} min`,nombreAccion:(accion:string,titulo:string)=>`${accion}: ${titulo}`,tipos:{tarea:'Tarea',responsabilidad:'Responsabilidad',plantilla:'Plantilla',ambito:'Ámbito'}};
+
+// 3.8 · Fichas de pago (prompt maestro §6.5; guía 4.0 §2.6 y §5). remo no paga: copia datos, abre el portal y anota.
+export const pagos={
+ ficha:'Ficha de pago',pagar:'Pagar',copiarDatos:'Copiar datos de transferencia',copiarMonto:'Copiar monto',abrirPortal:'Abrir portal',
+ copiado:'Copiado',noCopiado:'No se pudo copiar. Mantén presionado el dato para copiarlo.',noAbierto:'No se pudo abrir el portal.',
+ montoHabitual:'Monto habitual',sinMonto:'Sin monto habitual',datos:'Datos de transferencia',sinDatos:'Esta ficha aún no tiene datos de transferencia.',
+ yaPague:'Ya está pagado',quedoPagado:'¿Quedó pagado?',si:'Sí',todaviaNo:'Todavía no',
+ quienPago:'¿Quién lo pagó?',monto:'Monto pagado',montoAyuda:'En pesos, sin decimales.',montoInvalido:'Escribe un monto en pesos, sin decimales.',
+ guardar:'Guardar pago',guardando:'Guardando…',volver:'Volver',tu:(nombre:string)=>`${nombre} (tú)`,
+ pagado:(titulo:string)=>`Pago anotado: ${titulo}`,
+ historial:'Pagos anteriores',sinHistorial:'Aún no hay pagos anotados en esta ficha.',
+ linea:(monto:string,fecha:string,quien:string)=>`${monto} · ${fecha} · ${quien}`,
+ error:'No se pudo confirmar. Reintenta; se conserva lo que escribiste.',conflicto:'La tarea cambió. Vuelve a abrirla para ver su estado actual.',
+ cerrada:'Esta tarea ya está cerrada.',sinFicha:'Esta tarea ya no tiene ficha de pago.',pagador:'Elige a un integrante de la familia.',
+ aviso:'remo no realiza pagos: copia los datos y abre el portal para que pagues donde siempre.',
+ tipos:{corriente:'Cuenta corriente',vista:'Cuenta vista',ahorro:'Cuenta de ahorro',rut:'Cuenta RUT'},
+ campos:{nombre:'Nombre de la ficha',destinatario:'Destinatario',rut:'RUT',banco:'Banco',tipo_cuenta:'Tipo de cuenta',numero_cuenta:'Número de cuenta',
+  correo:'Correo',monto_habitual:'Monto habitual',enlace_portal:'Portal de pago (https)'},
+ invalido:{nombre:'Escribe un nombre.',rut:'Revisa el RUT y su dígito verificador.',numero_cuenta:'Solo números y guiones.',correo:'Revisa el correo.',
+  monto_habitual:'En pesos, sin decimales.',enlace_portal:'Usa una dirección que empiece con https://',tipo_cuenta:'Elige un tipo de cuenta.',
+  destinatario:'Demasiado largo.',banco:'Demasiado largo.',datos:'Escribe al menos un dato.'} as Record<string,string>,
+ sinTipo:'Sin definir',crear:'Agregar ficha de pago',editarFicha:'Cambiar ficha',usarFicha:'Usar una ficha existente',quitar:'Quitar ficha de esta responsabilidad',
+ quitada:'La ficha se quitó de esta responsabilidad; sigue disponible para otras.',vinculada:'Ficha de pago guardada',
+ grupoBuscar:'Pagos',guardarFicha:'Guardar ficha',cancelar:'Cancelar',
+};

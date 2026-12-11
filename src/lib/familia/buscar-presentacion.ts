@@ -2,10 +2,13 @@ import type {EntradaIndice} from "../../core/usecases/buscar";
 import type {DatosBuscables} from "../../data/buscar-supabase";
 import type {PersonaACargo} from "../../core/domain/familia";
 import {colorPersona} from "../../core/usecases/personas-reales";
+import {formatearMonto,type FichaPago} from "../../core/usecases/pagos";
 import {buscarFamilia as m,interfaz,recordatorios as mr} from "../../mensajes/es-CL";
 
 type PersonaVisible=Pick<PersonaACargo,"id"|"nombre"|"tipo"|"color"|"cumple_dia"|"cumple_mes">;
 type IntegranteVisible={id:string;nombre:string;cumple_dia:number|null;cumple_mes:number|null};
+/** 3.8: de una ficha solo se busca y muestra el nombre, el destinatario y el monto habitual; nunca cuenta, RUT ni correo. */
+export type FichaBuscable=Pick<FichaPago,"id"|"nombre"|"destinatario"|"monto_habitual">;
 export type EntradaBuscar=EntradaIndice&{
  /** Detalle que se despliega al tocar el resultado (cuando no tiene pantalla propia). */
  lineas:string[];
@@ -28,7 +31,7 @@ const cumpleValido=(d:number|null,mes:number|null):[number,number]|null=>
  d&&mes&&mes>=1&&mes<=12&&d>=1&&d<=new Date(Date.UTC(2000,mes,0)).getUTCDate()?[d,mes]:null;
 
 /** Índice de Buscar armado en el servidor con datos de UNA familia. `datos` null = no se pudieron leer tareas ni responsabilidades. */
-export function indiceBuscar(base:string,personas:readonly PersonaVisible[],integrantes:readonly IntegranteVisible[],datos:DatosBuscables|null):EntradaBuscar[]{
+export function indiceBuscar(base:string,personas:readonly PersonaVisible[],integrantes:readonly IntegranteVisible[],datos:DatosBuscables|null,fichas:readonly FichaBuscable[]=[]):EntradaBuscar[]{
  const persona=new Map(personas.map(p=>[p.id,p.nombre]));
  const integrante=new Map(integrantes.map(i=>[i.id,i.nombre]));
  const ambito=new Map((datos?.ambitos??[]).map(a=>[a.id,a.nombre]));
@@ -57,5 +60,8 @@ export function indiceBuscar(base:string,personas:readonly PersonaVisible[],inte
   const c=cumpleValido(i.cumple_dia,i.cumple_mes);
   if(c)salida.push({grupo:"fechas",id:"cumple-"+i.id,titulo:m.cumpleanos(i.nombre),extras:[i.nombre,m.palabraCumpleanos],lineas:[cumple(...c)]});
  }
+ for(const f of fichas)
+  salida.push({grupo:"pagos",id:f.id,titulo:f.nombre,extras:nombres(f.destinatario??undefined),
+   lineas:nombres(f.destinatario??undefined,f.monto_habitual?m.montoHabitual(formatearMonto(f.monto_habitual)):undefined)});
  return salida;
 }

@@ -1,3 +1,4 @@
+import type {PagosDeFamilia} from "../../data/pagos-supabase";
 import type {Ambito,PersonaACargo} from "../../core/domain/familia";
 import {colorPersona} from "../../core/usecases/personas-reales";
 import type {TareaHoy} from "../../core/usecases/cambiar-tarea";
@@ -13,6 +14,8 @@ export type HoyEnPantalla={
  integrantes:{id:string;nombre:string}[];
  /** Hay más vencidas antiguas que las que se muestran. */
  vencidasIncompletas:boolean;
+ /** 3.8: fichas de pago y pagos recientes. Ausente si no se pudieron leer: Hoy sigue con «Hecho». */
+ pagos?:PagosDeFamilia;
 };
 const ICONOS:Record<string,IconoAmbito>={cruz:"salud",birrete:"colegio",tarjeta:"pagos",corazon:"crianza",puerta:"puerta",huella:"mascota",documento:"tramites",bolsa:"compras"};
 const COLORES=new Set(["ambito-salud","ambito-colegio","ambito-pagos","ambito-crianza","ambito-hogar","ambito-mascotas","ambito-tramites","ambito-compras"]);

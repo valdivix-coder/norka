@@ -15,10 +15,12 @@ type Contacto = {
   ultimoX: number; ultimoT: number; velocidad: number;
   cruzado: 0 | 1 | -1;
 };
-export function FilaTarea({ titulo, detalle, ambito, hecha, saliendo, alHecho, alPosponer, alAbrir, alMenu }: {
+export function FilaTarea({ titulo, detalle, ambito, hecha, saliendo, pagar = false, alHecho, alPosponer, alAbrir, alMenu }: {
   titulo: string; detalle: string; ambito: AmbitoEnHoy | null;
   /** Se muestra hecha (círculo lleno) mientras sale de la lista. */
   hecha: boolean; saliendo: boolean;
+  /** 3.8: la tarea tiene ficha de pago; el círculo y el deslizamiento a la derecha abren «¿Quién lo pagó?». */
+  pagar?: boolean;
   /** `deslizada`: la fila ya salió con el gesto; no se vuelve a mostrar atenuada. */
   alHecho: (deslizada: boolean) => void; alPosponer: () => void; alAbrir: () => void; alMenu: () => void;
 }) {
@@ -42,6 +44,12 @@ export function FilaTarea({ titulo, detalle, ambito, hecha, saliendo, alHecho, a
     if (!confirmar) {
       // Bajo el umbral: vuelve con resorte, sin vibración, sin aviso y sin guardar (§9.2).
       cancelarResorte.current = volverConResorte(f, dx, () => mover(0), "X");
+      return;
+    }
+    if (pagar && dx > 0) {
+      // Pagar no saca la fila: vuelve con resorte y se abre la hoja de pago (guía §2.6).
+      cancelarResorte.current = volverConResorte(f, dx, () => mover(0), "X");
+      alHecho(false);
       return;
     }
     const salir = () => { if (dx > 0) alHecho(true); else alPosponer(); };
@@ -69,7 +77,7 @@ export function FilaTarea({ titulo, detalle, ambito, hecha, saliendo, alHecho, a
 
   return <li className={`${s.filaTarea} ${saliendo ? s.filaSaliendo : ""}`} data-tarea-hecha={hecha ? "" : undefined}>
     <div ref={lado} className={s.filaBajo} aria-hidden="true">
-      <span className={s.bajoHecho}><Icono tipo="hecho" />{m.deslizarHecho}</span>
+      <span className={s.bajoHecho}><Icono tipo={pagar ? "pagos" : "hecho"} />{pagar ? m.deslizarPagar : m.deslizarHecho}</span>
       <span className={s.bajoPosponer}>{m.deslizarPosponer}</span>
     </div>
     <div ref={frente} className={s.filaFrente}
@@ -135,7 +143,7 @@ export function FilaTarea({ titulo, detalle, ambito, hecha, saliendo, alHecho, a
         <span className={s.filaTitulo}>{titulo}</span>
         <span className={s.filaDetalle}>{detalle}</span>
       </button>
-      <button type="button" data-sin-gesto="" className={s.circuloHecho} aria-label={m.marcarHecho(titulo)} aria-pressed={hecha}
+      <button type="button" data-sin-gesto="" className={s.circuloHecho} aria-label={pagar ? m.pagarTarea(titulo) : m.marcarHecho(titulo)} aria-pressed={pagar ? undefined : hecha} data-pagar={pagar ? "" : undefined}
         disabled={saliendo || hecha} onClick={() => alHecho(false)}>
         <span aria-hidden="true"><Icono tipo="hecho" /></span>
       </button>

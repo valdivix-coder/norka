@@ -9,6 +9,7 @@ import {ambitoEnHoy} from '@/lib/familia/hoy-presentacion';
 import { Boton, AvatarPersona } from '@/components/interfaz/Elementos';
 import { AnilloAvance } from '@/components/AnilloAvance';
 import { EncabezadoReal } from './PantallaReal';
+import { FichaPagoGestion } from './FichaPagoGestion';
 import { editarFamiliaAccion, usarPlantillaPropiaAccion } from '@/app/familia/gestion-acciones';
 import { cambiarTareaAccion } from '@/app/familia/tareas-acciones';
 import { proponerObjetoAccion } from '@/app/familia/propuestas-acciones';
@@ -160,7 +161,7 @@ function ObjetoEditable({ tipo, item, datos, familiaId, guardar, avisar,aviso,de
  {'recurrencia' in item && <RecurrenciaCampo valor={item.recurrencia} guardar={v => guardar(tipo, item.id, item.revision, { recurrencia: v, seguimiento_meses: null })}/>}
  {padre&&<RecurrenciaCampo valor={padre.recurrencia} guardar={v=>guardar('responsabilidad',padre.id,padre.revision,{recurrencia:v,seguimiento_meses:null})}/>}
  {t && <><Campo nombre={m.plazo} tipo="date" valor={t.plazo_fecha} guardar={v => guardar(tipo, item.id, item.revision, { plazo_fecha: v, ...(!v ? { plazo_hora: null } : {}) })}/><Campo nombre={m.hora} tipo="time" valor={t.plazo_hora?.slice(0, 5) ?? null} guardar={v => cambiar('plazo_hora', v)}/></>}
- {r && <><Campo nombre={m.telefono} tipo="tel" valor={r.telefono} guardar={v => cambiar('telefono', v)}/><Campo nombre={m.enlace} tipo="url" valor={r.enlace} guardar={v => cambiar('enlace', v)}/></>}
+ {r && <><Campo nombre={m.telefono} tipo="tel" valor={r.telefono} guardar={v => cambiar('telefono', v)}/><Campo nombre={m.enlace} tipo="url" valor={r.enlace} guardar={v => cambiar('enlace', v)}/>{r.estado !== 'archivada' && <FichaPagoGestion familiaId={familiaId} cuentaId={datos.cuentaId} responsabilidad={{ id: r.id, revision: r.revision }} pagos={datos.pagos} avisar={avisar}/>}</>}
  {tipo !== 'plantilla' && !cerrada && <div className={s.opciones}>
  <Boton onClick={() => void cambiar(r ? 'titular_id' : 'ejecutor_id', datos.yo)}>{m.yo}</Boton>
  {(!titular || titular === datos.yo) && <Boton onClick={() => void cambiar(r ? 'titular_id' : 'ejecutor_id', null)}>{m.sinTitular}</Boton>}

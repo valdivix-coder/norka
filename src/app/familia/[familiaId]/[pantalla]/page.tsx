@@ -10,6 +10,7 @@ import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { capturasDeFamilia } from "@/lib/familia/capturas";
 import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
 import { hoyDeFamilia, type HoyEnPantalla } from "@/lib/familia/hoy";
+import { pagosDeFamilia, type PagosDeFamilia } from "@/lib/familia/pagos";
 import { indiceDeFamilia, type EntradaBuscar } from "@/lib/familia/buscar";
 import { NoEsIntegrante } from "@/core/domain/integrante";
 import type { TareaCapturadaVisible } from "@/core/domain/captura";
@@ -42,9 +43,13 @@ export default async function Page({params,searchParams}: {
       // 3.4/3.5: el avance y las listas usan las personas a cargo activas y los ámbitos, también en paralelo.
       const activas=almacen.listar("personas_a_cargo").then(l=>l.filter(p=>!p.archivada_en).map(({id,nombre,tipo,color})=>({id,nombre,tipo,color})));
       const tolerar=<T,>(e:unknown,valor:T):T=>{if(e instanceof SesionInvalida)throw e;return valor;};
-      [capturas,recordatorios,hoy]=await Promise.all([capturasDeFamilia(familiaId),
+      // 3.8: sin fichas de pago legibles, Hoy sigue igual y las tareas se marcan con «Hecho».
+      let pagos:PagosDeFamilia|undefined;
+      [capturas,recordatorios,hoy,pagos]=await Promise.all([capturasDeFamilia(familiaId),
         recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
-        hoyDeFamilia(familiaId,activas,almacen.listar("ambitos")).catch(e=>tolerar(e,undefined))]);
+        hoyDeFamilia(familiaId,activas,almacen.listar("ambitos")).catch(e=>tolerar(e,undefined)),
+        pagosDeFamilia(familiaId).catch(e=>tolerar(e,undefined))]);
+      if(hoy&&pagos)hoy={...hoy,pagos};
     }
     if(pantalla==="buscar") {
       // 3.9: el índice se arma en el servidor solo con la familia de la sesión (cerrojo de ámbito).

@@ -13,7 +13,8 @@ import type { DatosResolver } from '@/lib/familia/resolver';
 import { movimientoReducido } from '@/lib/movimiento';
 import { sonar } from '@/data/sonidos';
 import { vibrar } from '@/data/haptica';
-import { resolver as m } from '@/mensajes/es-CL';
+import { resolver as m, pagos as mp } from '@/mensajes/es-CL';
+import { HojaPago } from './PagoTarea';
 import s from '@/components/interfaz/interfaz.module.css';
 import e from './ResolverFamilia.module.css';
 type Operacion = {
@@ -44,6 +45,8 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
     const [fallo, fallar] = useState(false);
     const [ocupada, ocupar] = useState(false);
     const [undo, permitirUndo] = useState(false);
+    // 3.8: hoja de pago abierta para la tarea actual.
+    const [pagando, ponerPagando] = useState(false);
     const pendiente = useRef<Pendiente | null>(null);
     const tarjeta = useRef<HTMLElement>(null);
     const titulo = useRef<HTMLHeadingElement>(null);
@@ -121,8 +124,28 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
         void enviarActual.current(p);
     } }; }, []);
     useEffect(() => { titulo.current?.focus({ preventScroll: true }); }, [actual?.id]);
+    function pagar() {
+        if (!actual || ocupada || fallo)
+            return;
+        abrir(null);
+        // Lo que esperaba «Deshacer» se envía antes de pagar.
+        const previa = pendiente.current;
+        if (previa)
+            void enviar(previa).then(() => { if (!pendiente.current)
+                ponerPagando(true); });
+        else
+            ponerPagando(true);
+    }
+    function pagado(id: string, titulo: string) {
+        ponerPagando(false);
+        resolver(v => [...v, id]);
+        registrar(v => ({ ...v, [id]: 'hecha' }));
+        fallar(false);
+        permitirUndo(false);
+        avisar(mp.pagado(titulo));
+    }
     function mostrar(tipo: 'hecha' | 'posponer' | 'proponer') { if (!actual || ocupada || fallo)
-        return; if (tipo === 'hecha')
+        return; if (tipo === 'hecha' && ficha) { pagar(); return; } if (tipo === 'hecha')
         actuar({ tarea: actual, cambio: { accion: 'hecha' } });
     else
         abrir(tipo === 'posponer' ? 'fecha' : 'para'); }
@@ -170,6 +193,8 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
         return; const tipo = concluirGestoResolver(g.bloqueo,g.dx,g.dy,ev.currentTarget.clientWidth,ev.timeStamp-g.t); limpiar(); if (tipo)
         mostrar(tipo); }
     const responsabilidad = datos.responsabilidades.find(r => r.id === (actual && datos.tareas.find(t => t.id === actual.id)?.responsabilidad_id));
+    const fichaId = responsabilidad ? datos.pagos?.fichaDeResponsabilidad[responsabilidad.id] : undefined;
+    const ficha = fichaId ? datos.pagos?.fichas.find(f => f.id === fichaId) : undefined;
     const enlace = enlaceSeguro(responsabilidad?.enlace);
     const telefono = responsabilidad?.telefono?.replace(/[^+\d]/g, '');
     const ambito = datos.ambitos.find(a => a.id === actual?.ambito_id);
@@ -181,16 +206,18 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
     {cola.some(t => t.id !== actual.id && !resueltas.includes(t.id)) && <div className={e.siguiente} aria-hidden="true"/>}
     <article className={e.tarjeta} ref={tarjeta} onPointerDown={ev => inicio(ev)} onPointerMove={ev => mover(ev)} onPointerUp={ev => fin(ev)} onPointerCancel={() => limpiar()} style={{ '--color-gesto': 'var(--acento)','--ambito-resolver':ambito?.color??'var(--marca)' } as CSSProperties}>
      <div className={e.contenido}><span className={e.ambito}>{ambito?.nombre}</span><div className={e.circulo}><Icono tipo={ambito?.icono??"hoy"}/></div><h2 ref={titulo} tabIndex={-1}>{actual.titulo}</h2><p>{[actual.plazo_fecha ?? m.sinPlazo, actual.plazo_hora?.slice(0, 5), datos.personas.find(p => p.id === actual.persona_a_cargo_id)?.nombre].filter(Boolean).join(' · ')}</p><span>{datos.integrantes.find(i => i.id === actual.ejecutor_id)?.nombre ?? m.sinTitular}</span></div>
-     <div className={e.overlay} aria-hidden="true"><span data-gesto="hecha"><Icono tipo="hecho"/> {m.hecha}</span><span data-gesto="posponer"><Icono tipo="reloj"/> {m.posponer}</span><span data-gesto="proponer"><Icono tipo="enviar"/> {m.proponer}</span></div>
+     <div className={e.overlay} aria-hidden="true"><span data-gesto="hecha"><Icono tipo={ficha ? 'pagos' : 'hecho'}/> {ficha ? mp.pagar : m.hecha}</span><span data-gesto="posponer"><Icono tipo="reloj"/> {m.posponer}</span><span data-gesto="proponer"><Icono tipo="enviar"/> {m.proponer}</span></div>
     </article>
    </div>
    {enlace && <a className={s.boton} href={enlace} target="_blank" rel="noopener noreferrer">{m.abrir}</a>}
    {telefono && <a className={s.boton} href={`tel:${telefono}`}>{m.llamar}</a>}
-   <Boton principal className={`${e.hecho} ${s.botonHecho}`} disabled={fallo || ocupada} onClick={() => mostrar('hecha')}>{m.hecha}</Boton>
+   <Boton principal className={`${e.hecho} ${s.botonHecho}`} disabled={fallo || ocupada} onClick={() => mostrar('hecha')} data-pagar={ficha ? '' : undefined}>{ficha ? mp.pagar : m.hecha}</Boton>
    <div className={s.opciones}><Boton texto disabled={fallo || ocupada} onClick={() => mostrar('posponer')}>{m.posponer}</Boton><Boton texto disabled={fallo || ocupada || datos.integrantes.length < 2} onClick={() => mostrar('proponer')}>{m.proponer}</Boton></div>
    {opciones === 'fecha' && <fieldset className={s.grupo}><legend>{m.posponer}</legend><div className={s.opciones}>{[1, 3].map(n => <Boton key={n} onClick={() => actuar({ tarea: actual, cambio: { accion: 'posponer', fecha: sumarDias(datos.hoy, n), hora: actual.plazo_hora } })}>{n === 1 ? m.manana : m.tresDias}</Boton>)}</div><label>{m.fecha}<input type="date" min={sumarDias(datos.hoy, 1)} value={fecha} onChange={v => cambiarFecha(v.target.value)}/></label><Boton disabled={!fecha || fecha <= datos.hoy} onClick={() => actuar({ tarea: actual, cambio: { accion: 'posponer', fecha, hora: actual.plazo_hora } })}>{m.guardar}</Boton><Boton texto onClick={() => abrir(null)}>{m.cancelar}</Boton></fieldset>}
    {opciones === 'para' && <fieldset className={s.grupo}><legend>{m.proponerTitulo}</legend>{datos.integrantes.filter(i => i.id !== datos.yo).map(i => <Boton key={i.id} onClick={() => actuar({ tarea: actual, para: i.id, id: crypto.randomUUID() })}>{i.nombre}</Boton>)}<Boton texto onClick={() => abrir(null)}>{m.cancelar}</Boton></fieldset>}
   </> : <div className={e.cierre}>{calma}<h2 ref={titulo} tabIndex={-1}>{cola.length ? Object.values(acciones).includes('propuesta') ? m.revisionTerminada : m.cierre : m.vacio}</h2><p>{m.completadas(resueltas.length)}</p><p>{m.resumen(Object.values(acciones).filter(a => a === 'hecha').length, Object.values(acciones).filter(a => a === 'pospuesta').length, Object.values(acciones).filter(a => a === 'propuesta').length)}</p><Link className={s.boton} href={`/familia/${familiaId}/hoy`}>{m.volver}</Link></div>}
+  {pagando && actual && ficha && <HojaPago key={actual.id} familiaId={familiaId} cuentaId={datos.cuentaId} tarea={actual} ficha={ficha}
+    pagos={datos.pagos?.pagos ?? []} integrantes={datos.integrantes} yo={datos.yo} cerrar={() => ponerPagando(false)} alPagar={() => pagado(actual.id, actual.titulo)}/>}
   <div role="status" aria-live="polite" className={e.estado}>{aviso}{undo && <Boton onClick={deshacer}>{m.deshacer}</Boton>}{fallo && <><Boton disabled={ocupada} onClick={() => { if (pendiente.current)
         void enviar(pendiente.current); }}>{m.reintentar}</Boton><Boton disabled={ocupada} onClick={deshacer}>{m.descartarCambio}</Boton></>}</div>
  </section>;
