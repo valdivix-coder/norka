@@ -11,6 +11,7 @@ PYTHON="${NORKA_PYTHON:-python3}"
 "$PYTHON" -c 'import playwright'
 mkdir -p "$NORKA_QA_OUT"
 tmp="$(mktemp -d)"
+export NORKA_QA_RELOJ="$tmp/reloj-semana.txt"
 rest="" app=""
 cleanup() {
   if [ -n "$app" ]; then kill "$app" 2>/dev/null || true; fi
@@ -23,7 +24,7 @@ openssl req -x509 -newkey rsa:2048 -nodes -keyout "$tmp/key.pem" -out "$tmp/cert
 rest=$!
 export NODE_EXTRA_CA_CERTS="$tmp/cert.pem"
 npm run build
-node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3191 > "$tmp/next.log" 2>&1 &
+node --import ./tests/navegador/reloj-semana.mjs node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3191 > "$tmp/next.log" 2>&1 &
 app=$!
 for i in $(seq 1 30); do if curl -fsS "$NORKA_URL/" >/dev/null 2>&1; then break; fi; sleep 1; done
 curl -fsS "$NORKA_URL/" >/dev/null
@@ -44,3 +45,5 @@ NORKA_URL=http://localhost:3191 "$PYTHON" tests/navegador/marca-remo.py
 "$PYTHON" tests/navegador/captura.py
 
 "$PYTHON" tests/navegador/contacto.py
+
+"$PYTHON" tests/navegador/semana.py

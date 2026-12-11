@@ -1,5 +1,11 @@
 # Ahora
 
+## 11-dic-2026 · 3.11 autorizada y en validación
+
+Autorización textual: «Sí, avanza 3.11, autorizo aplicar migraciones y si hay recomendaciones o sugerencias ante alguna decisión, yo también acepto como seguir esa sugerencia.»
+
+Semana sintética de siete días, tres integrantes y dos personas a cargo; SQL aislado aprobado, navegador y arnés en preparación. No requiere migración ni acceso al Supabase real. [Decisiones y límites](fases/DECISION-3-11-SEMANA.md). Se mantienen **39 %, 10/30 hitos, 10/11 tareas cerradas** hasta la evidencia completa; 43 % requiere aprobación expresa de fase 3. Vuelta atrás: revertir solo pruebas/runners, sin datos reales ni cambios de esquema.
+
 ## 11-dic-2026 · 3.10 CERRADA e integrada · 39 % ponderado
 
 Contacto contextual desde perfiles, avatares, tareas, propuestas y Resolver; Llamar/WhatsApp juntos, sin envío automático. Sin teléfono, pedido idempotente con aviso y límite semanal impuesto en la base. [Decisiones, evidencia, límites y vuelta atrás](fases/DECISION-3-10-CONTACTO.md).

@@ -1,4 +1,7 @@
 """REST de prueba local. Datos sintéticos en memoria, sin conexión a Supabase real."""
+import os
+from pathlib import Path
+import semana_qa
 import hashlib
 import uuid
 from threading import Lock
@@ -257,7 +260,7 @@ def registrar_pago(d):
     if not isinstance(d["p_monto"],int) or not 1<=d["p_monto"]<=999999999: return 400,{"message":"DATOS_INVALIDOS"}
     t.update(estado="hecha",cerrada_por=autor["id"],cerrada_en=datetime.now(timezone.utc).isoformat(),revision=t["revision"]+1)
     pago=dict(id=d["p_pago"],familia_id=d["p_familia"],tarea_id=t["id"],ficha_de_pago_id=r["ficha_de_pago_id"],ambito_id=t["ambito_id"] or r["ambito_id"],
-        monto=d["p_monto"],fecha=datetime.now(ZoneInfo("America/Santiago")).date().isoformat(),metodo="manual",pagado_por=d["p_pagado_por"],marcado_por=autor["id"])
+        monto=d["p_monto"],fecha=(semana_qa.ahora() if d["p_familia"]==semana_qa.FAMILIA else datetime.now(ZoneInfo("America/Santiago"))).astimezone(ZoneInfo("America/Santiago")).date().isoformat(),metodo="manual",pagado_por=d["p_pagado_por"],marcado_por=autor["id"])
     tablas["pagos"].append(pago)
     return 200,dict({k:t[k] for k in campos},pago=pago)
 
@@ -344,6 +347,17 @@ class REST(BaseHTTPRequestHandler):
 
     def do_POST(self):
         ruta = urlparse(self.path)
+        if ruta.path == "/qa/semana":
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:
+                if d.get("iniciar"):semana_qa.iniciar(tablas)
+                if d.get("ahora"):
+                    datetime.fromisoformat(d["ahora"])
+                    semana_qa.instante=d["ahora"]
+                    archivo=Path(os.environ["NORKA_QA_RELOJ"])
+                    temporal=archivo.with_suffix('.tmp');temporal.write_text(d["ahora"]);temporal.replace(archivo)
+                creadas=semana_qa.proceso(tablas,d["dia"]) if d.get("dia") else 0
+                self.responder_json(200,dict(semana_qa.estado(tablas),creadas=creadas));return
         if ruta.path == "/qa/contacto":
             with lock:
                 next(i for i in tablas["integrantes"] if i["id"]==OTRO_PLANTILLAS)["telefono"]="+56912345678"
@@ -463,7 +477,10 @@ class REST(BaseHTTPRequestHandler):
                 if tabla=="responsabilidades":obj["estado"]="activa"
                 self.responder_json(200,obj);return
         if self.path in ("/rest/v1/rpc/generar_tareas_recurrentes","/rest/v1/rpc/programar_recordatorios"):
-            self.responder_json(200,{"creadas":0});return
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            if d.get("p_familia")==semana_qa.FAMILIA:
+                with lock:semana_qa.programar(tablas)
+            self.responder_json(200,{"creadas":0,"creados":0});return
         if self.path == "/rest/v1/rpc/cambiar_tarea":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:
@@ -530,6 +547,9 @@ class REST(BaseHTTPRequestHandler):
             self.send_header("Location", retorno + "?code=codigo-solo-qa")
             self.send_header("Content-Length", "0")
             self.end_headers()
+            return
+        if u.path == "/qa/semana":
+            with lock:self.responder_json(200,semana_qa.estado(tablas))
             return
         if u.path == "/qa/gestion":
             with lock:self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==FAMILIA_GESTION] for t in ("tareas","responsabilidades","propuestas","plantillas_familia","ambitos")})
