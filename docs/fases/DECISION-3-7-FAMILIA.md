@@ -35,3 +35,7 @@ Las pruebas de interfaz emulan REST con datos sintéticos; SQL aislado prueba la
 ## Vuelta atrás
 
 Retirar la interfaz mediante commit probado y avance hacia delante; conservar plantillas, responsabilidades, actividad y metadatos. No ejecutar drops ni borrar filas. Cualquier reversión de esquema necesita una nueva migración revisada que restaure las funciones previas sin pérdida. La migración 0017 no se reaplica. Ninguna solicitud de examen, prompt, corpus, catálogo oficial ni migración 0001–0016 se modifica.
+
+### Regresión detectada y corregida
+
+Navegador remoto 48715934459 falló al exigir Compras en Familia. Se restituye la lista de ámbitos activos y se conserva la navegación inferior de la ficha; no se alteran las pruebas históricas. La guía reserva la pantalla sin barra para Resolver, no para esta ficha. El commit fallido no se integra ni se usa como puerta de aplicación.

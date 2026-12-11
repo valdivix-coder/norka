@@ -40,7 +40,7 @@ export default async function Familia({
   return (
     <section className={s.pila}>
       <EncabezadoReal pantalla="familia" contexto={familia.nombre}/>
-      <PersonasReales key={familiaId} familiaId={familiaId} iniciales={personas} ambitosIniciales={ambitos} mostrarAmbitos={false} avances={avances} />
+      <PersonasReales key={familiaId} familiaId={familiaId} iniciales={personas} ambitosIniciales={ambitos} avances={avances} />
       <Link className={s.boton} href={`/familia/${familiaId}/plantillas`}>{mp.agregar}</Link>
 
       <h2 className={s.seccionTitulo}>{m.ver.integrantes}</h2>

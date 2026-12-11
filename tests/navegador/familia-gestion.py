@@ -21,7 +21,7 @@ async def main():
         await expect(page.get_by_role('link',name='Avance de El hogar: 0 de 3')).to_be_visible()
         await page.get_by_role('link',name='El hogar',exact=True).click()
         await expect(page.get_by_role('heading',name='El hogar',exact=True)).to_be_visible()
-        await expect(page.locator('main + nav')).to_be_hidden()
+        await expect(page.locator('main + nav')).to_be_visible()
         await page.get_by_role('button',name='Hogar',exact=True).click()
         await page.get_by_role('button',name='Responsabilidad: QA ordenar patio',exact=True).click()
         hoja=page.get_by_role('dialog')

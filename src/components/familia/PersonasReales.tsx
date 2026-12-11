@@ -97,7 +97,7 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales,mostrarA
       {activas.length === 1 && <p className={s.suave}>{m.ayudaPersonas}</p>}
       {mostrarAmbitos&&<><h2 className={s.seccionTitulo}>{m.ambitos}</h2>
       <div className={s.lista}>
-        {[...ambitos].sort((a,b) => a.orden-b.orden).map(a => (
+        {ambitos.filter(a=>!a.archivada).sort((a,b) => a.orden-b.orden).map(a => (
           <div key={a.id} className={s.filaLista}>
             <span className={s.ambitoIcono} style={{color: colores.test(a.color) ? `var(--${a.color})` : "var(--tinta-suave)"}}>
               <Icono tipo={Object.hasOwn(iconos,a.icono) ? iconos[a.icono as keyof typeof iconos] : "persona"}/>
