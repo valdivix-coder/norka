@@ -1,5 +1,35 @@
 # Ahora
 
+## 11-dic-2026 · 3.8 CERRADA: fichas de pago y pagos manuales · 35 % ponderado
+
+La propietaria pidió retomar 3.8 «desde donde la dejó Códex». No había trabajo publicado de 3.8, así que eligió empezar desde cero. Rama `claude/fase3-3-8` desde `4df6dfc`, bajo la autorización vigente de avance y migraciones.
+
+**Qué cambia para la familia**
+- En Hoy y en Resolver, una tarea con ficha de pago muestra «Pagar» en lugar de «Hecho».
+- La ficha muestra el monto habitual («$ 45.000»), «Copiar datos de transferencia», «Abrir portal» y los pagos anteriores.
+- Al volver del banco aparece «¿Quedó pagado?». Con «Sí» se abre «¿Quién lo pagó?», con quien marca primero y el monto ya escrito. El pago y el cierre de la tarea se guardan juntos.
+- En Familia, cada responsabilidad puede tener su ficha: crearla, cambiarla, usar una existente o quitarla.
+- Buscar encuentra fichas por nombre y destinatario, nunca por cuenta ni RUT.
+- remo no paga ni prellena transferencias.
+
+**Evidencia**
+- Arnés local 784/784; navegador completo en verde (prueba nueva `pagos.py`: 6 controles, axe 0 en claro/oscuro, 0 errores JS).
+- CI @ `ccc2ae5`: arnés 48728351555, SQL 48728351401 y recorrido 48728351364, todas success.
+
+**Supabase**
+- 0018 aplicada (`20261211062842`): cuatro cuerpos con md5 idéntico al archivo.
+- Hallazgo H-3.8-1: Supabase daba a service_role permisos de editar y borrar pagos por privilegios por omisión. Se corrigió con 0019 (`20261211063314`); verificaciones posteriores sin error y control negativo reproducido.
+- La CI SQL ahora simula esos privilegios.
+- Asesores: solo los 2 INFO esperados de las tablas nuevas.
+
+[Decisiones, límites y vuelta atrás](fases/DECISION-3-8-PAGOS.md).
+
+**Avance**
+- Se mantiene **35 % (9/30 hitos)**: el hito 3.4 exige 3.8 y 3.10 juntas (+4 → 39 %).
+- Fase 3: **9/11 tareas** (3.1–3.9). Restan 3.10 contacto contextual y 3.11 semana simulada.
+
+Sin Gemini, sin datos familiares reales, sin tocar main ni producción de Vercel. Vuelta atrás: retirar la interfaz con un commit probado (las tareas vuelven a «Hecho»); el DDL solo con una migración ordenada por el auditor.
+
 ## 11-dic-2026 · 3.7 CERRADA e integrada: 35 % ponderado
 
 Autorización de la propietaria: «Sí, autorizo el avance de la fase, apruebo las sugerencias o recomendaciones y continúo avanzando hasta terminar. Si necesitas hacer alguna migración, también autorizo y apruebo sugerencias». Se cerró únicamente 3.7, sin adelantar 3.8.

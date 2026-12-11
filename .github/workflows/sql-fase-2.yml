@@ -22,7 +22,8 @@ jobs:
           DB: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
-          printf '%s\n' 'create role anon; create role authenticated; create role service_role bypassrls;' | docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1
+          # Igual que Supabase: el esquema public da por omisión todos los permisos a estos roles; cada migración debe quitarlos.
+          printf '%s\n' 'create role anon; create role authenticated; create role service_role bypassrls;' 'alter default privileges in schema public grant all on tables to anon, authenticated, service_role;' 'alter default privileges in schema public grant all on functions to anon, authenticated, service_role;' | docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1
           for f in supabase/migrations/00*.sql; do
             # 0012 usa Supabase Cron (pg_cron), que no existe en este PostgreSQL aislado; se verifica en Supabase.
             case "$f" in *0012_proceso_diario.sql|*0014_proceso_diario_recordatorios.sql) echo "Omitir $f (requiere pg_cron de Supabase)"; continue;; esac
@@ -34,7 +35,7 @@ jobs:
           DB: ${{ job.services.postgres.id }}
         run: |
           set -euo pipefail
-          for f in supabase/verificaciones/0005_prueba.sql supabase/verificaciones/0006_prueba.sql supabase/verificaciones/0007_despues.sql supabase/verificaciones/0007_prueba.sql supabase/verificaciones/0008_despues.sql supabase/verificaciones/0008_prueba.sql supabase/verificaciones/0010_despues.sql supabase/verificaciones/0010_prueba.sql supabase/verificaciones/0011_despues.sql supabase/verificaciones/0011_conformidad.sql supabase/verificaciones/0011_prueba.sql supabase/verificaciones/0013_despues.sql supabase/verificaciones/0013_conformidad.sql supabase/verificaciones/0013_prueba.sql supabase/verificaciones/0015_despues.sql supabase/verificaciones/0015_prueba.sql supabase/verificaciones/0016_despues.sql supabase/verificaciones/0016_prueba.sql supabase/verificaciones/0017_despues.sql supabase/verificaciones/0017_prueba.sql supabase/verificaciones/0018_despues.sql supabase/verificaciones/0018_prueba.sql; do
+          for f in supabase/verificaciones/0005_prueba.sql supabase/verificaciones/0006_prueba.sql supabase/verificaciones/0007_despues.sql supabase/verificaciones/0007_prueba.sql supabase/verificaciones/0008_despues.sql supabase/verificaciones/0008_prueba.sql supabase/verificaciones/0010_despues.sql supabase/verificaciones/0010_prueba.sql supabase/verificaciones/0011_despues.sql supabase/verificaciones/0011_conformidad.sql supabase/verificaciones/0011_prueba.sql supabase/verificaciones/0013_despues.sql supabase/verificaciones/0013_conformidad.sql supabase/verificaciones/0013_prueba.sql supabase/verificaciones/0015_despues.sql supabase/verificaciones/0015_prueba.sql supabase/verificaciones/0016_despues.sql supabase/verificaciones/0016_prueba.sql supabase/verificaciones/0017_despues.sql supabase/verificaciones/0017_prueba.sql supabase/verificaciones/0018_despues.sql supabase/verificaciones/0018_prueba.sql supabase/verificaciones/0019_despues.sql; do
             echo "Comprobar $f"
             docker exec -i "$DB" psql -U postgres -v ON_ERROR_STOP=1 < "$f"
           done

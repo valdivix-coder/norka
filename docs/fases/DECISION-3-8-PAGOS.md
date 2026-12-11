@@ -117,7 +117,25 @@ Resultado: 0 violaciones. Capturas en `evidencia-3-8/`.
 
 La suite completa detectó una regresión propia: la hoja de responsabilidad quedaba con dos estados anunciados. Se corrigió el código (la ficha usa el aviso de la hoja), no la prueba de 3.7.
 
-Pendiente de registrar en este documento: CI remota, aplicación real de 0018 e integración en fase-3.
+**CI remota en `claude/fase3-3-8` @ `ccc2ae5`** (todas success):
+- [arnés 48728351555](https://github.com/valdivix-coder/norka/actions/runs/48728351555);
+- [SQL 48728351401](https://github.com/valdivix-coder/norka/actions/runs/48728351401);
+- [recorrido 48728351364](https://github.com/valdivix-coder/norka/actions/runs/48728351364);
+- vista previa de Vercel.
+
+**0018 en Supabase**
+- Versión `20261211062842`, SHA-256 `f4b1aba4…b090b439`.
+- Antes: `true|true|true|0|true|true`.
+- Después: los cuatro cuerpos tienen md5 idéntico al archivo; las funciones son invoker, con `search_path` vacío y ejecución solo para service_role; RLS activa y sin políticas; la FK está presente.
+
+**Hallazgo H-3.8-1 y corrección 0019**
+- `0018_despues` falló en producción con `QA_0018_PAGOS_INMUTABLES`.
+- Causa: en Supabase, el esquema `public` da por omisión todos los permisos a service_role sobre las tablas nuevas, y 0018 solo otorgaba permisos sin quitar los heredados. El PostgreSQL aislado de la CI no tenía esos privilegios por omisión, por eso no lo mostró.
+- No se editó 0018. Se aplicó la migración correctiva aditiva **0019** (`20261211063314`, SHA-256 `49fc3276…903884c4`): antes `true|true`; después `0018_despues` y `0019_despues` terminan sin error.
+- Control negativo en PostgreSQL aislado con los privilegios por omisión de Supabase: sin 0019 se reproduce el mismo error; con 0019 pasa.
+- La CI SQL ahora crea esos privilegios por omisión antes de migrar, para que diferencias así se vean antes de aplicar. Todas las verificaciones anteriores siguen en verde con ese cambio.
+
+**Asesores de seguridad:** 20 INFO de «RLS sin políticas» (antes 18; los 2 nuevos son `fichas_de_pago` y `pagos`, esperados) y el mismo WARN preexistente. Sin seleccionar filas familiares.
 
 ## Límites
 
@@ -132,7 +150,7 @@ Pendiente de registrar en este documento: CI remota, aplicación real de 0018 e 
 
 **Interfaz:** se retira con un commit probado. Las tareas vuelven a «Hecho» y los datos se conservan.
 
-**Base de datos:** la reversión requiere una migración específica, ordenada por el auditor:
+**Base de datos:** la reversión requiere una migración específica, ordenada por el auditor (0019 solo quita permisos; deshacerla no es necesario para retirar 0018):
 - drop de las cuatro funciones;
 - drop de la FK `responsabilidades_ficha_de_pago_fk` y de su índice;
 - drop de las tablas `pagos` y `fichas_de_pago`.
