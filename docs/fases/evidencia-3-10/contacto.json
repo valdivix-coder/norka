@@ -1,0 +1,14 @@
+{
+  "contextos": [
+    {
+      "tema": "oscuro",
+      "axe": []
+    },
+    {
+      "tema": "claro",
+      "axe": []
+    }
+  ],
+  "errores_js": [],
+  "pedido": "enviado, reintentado, visible al destinatario"
+}

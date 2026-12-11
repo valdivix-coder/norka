@@ -38,3 +38,25 @@ Arnés de implementación: **794/794**. Recorrido nuevo local: enlaces, pedido/r
 Se recuperaron 1 GB de temporales propios de navegador/venv al llenarse el disco; ningún archivo del repositorio ni dato familiar se eliminó. El directorio aislado usa dependencias del mismo lockfile mediante enlaces duros locales para permitir el build hermético de Next; no se agregaron dependencias del producto.
 
 Pendiente de cierre: CI completa, aplicar/verificar 0020 (antes/después, md5, historial y asesores), avance rápido y CI de fase-3. Solo entonces 39 %, 10/30 hitos y 10/11 tareas. La 3.11 sigue sin iniciarse y necesita la respuesta posterior de la propietaria.
+
+## Migración aplicada y verificada · 11-dic-2026
+
+0020 aplicada una sola vez mediante apply_migration, versión real **20261211173706**, después de las tres CI verdes en la rama: [arnés 48836877940](https://github.com/valdivix-coder/norka/actions/runs/48836877940), [SQL 48836877987](https://github.com/valdivix-coder/norka/actions/runs/48836877987), [navegador completo 48836877919](https://github.com/valdivix-coder/norka/actions/runs/48836877919). Vercel de rama dpl_75wxxBaEwgTXYVMVG4xVbP2aKNtF READY, SHA 44314990bed5c750d27dc74c3c4004fc0f345b82, target null.
+
+Antes: avisos_ausente=true, pedidos_ausente=true, funcion_ausente=true; historial hasta 0019. Después: 0020_despues sin error; md5(prosrc) **0ea518f07f16ee7926a1f54fc03bc435** igual al archivo; prosecdef=false y search_path vacío. Se comprueban RLS sin políticas cliente, EXECUTE exclusivo de service_role y ausencia de UPDATE/DELETE/TRUNCATE/REFERENCES/TRIGGER en las tablas. No se ejecutó 0020_prueba en el proyecto real.
+
+Asesores de seguridad: [RLS sin políticas](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy) pasa de 20 a 22 INFO, exactamente avisos y pedidos_telefono cerradas por diseño; sin nuevas advertencias. Se conserva el WARN previo de [protección de contraseñas filtradas](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection), fuera de este alcance.
+
+Capturas sintéticas y resultados: [oscuro 360 px](evidencia-3-10/contacto-oscuro-360.png), [claro 360 px](evidencia-3-10/contacto-claro-360.png), [axe y JS](evidencia-3-10/contacto.json). El recorrido completo de CI supera también la prueba histórica de PWA que el navegador local en incógnito no acredita.
+
+NO VERIFICADO: apertura física de Teléfono/WhatsApp en iPhone y envío externo; comprobar opcionalmente tocando los enlaces en un teléfono de QA y revisando el borrador, sin necesidad de enviarlo. Los enlaces exactos se prueban automáticamente en todos los contextos; no se hicieron comunicaciones reales.
+
+Vuelta atrás: retirar los accesos de contacto con un commit probado desde fase-3; conservar tablas, avisos y pedidos para no perder historial ni romper idempotencia. Cualquier DDL de reversión sería una migración aditiva específica. Main, producción Vercel, prompts y corpus permanecen intactos.
+
+## Cierre acreditado sobre fase-3 · 11-dic-2026
+
+Avance rápido **5deb66f → 44314990bed5c750d27dc74c3c4004fc0f345b82**, sin fusión ni reescritura. En ese commit integrado: [arnés 48838385318](https://github.com/valdivix-coder/norka/actions/runs/48838385318) success (794/794); [SQL 48838385375](https://github.com/valdivix-coder/norka/actions/runs/48838385375) success; [navegador completo 48838385235](https://github.com/valdivix-coder/norka/actions/runs/48838385235) success. Vercel **dpl_A5hL9JMLdge6McmAzNkZctrR1njh** READY, fase-3, SHA integrado, target null, región gru1.
+
+Criterios: enlaces exactos en cada contexto con tildes/comillas y sin plazo; alternativa sin teléfono; pedido/aviso idempotentes y límite semanal en SQL; aislamiento y sesión; ambos botones con íconos existentes y sin marca ajena; recorrido 360 px claro/oscuro axe 0 JS 0; migración aplicada y verificada; suite completa e integración verdes. **3.10 cerrada; hito transversal 3.4 acreditado (+4): 39 %, 10/30 hitos (3 + 9×4), 10/11 tareas de fase 3**. No representa porcentaje total del producto. 3.11 no se inicia hasta la respuesta de la propietaria al informe.
+
+Registro final solo documental, historial y capturas; antes del commit se repitió npm run arnes: 76 archivos y 794 pruebas aprobadas, tipos y lint en verde. Sin modificaciones posteriores de código ni SQL aplicado.

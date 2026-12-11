@@ -1,5 +1,17 @@
 # Estado de la implementación
 
+## 11-dic-2026 · 3.10 CERRADA e integrada · 39 % ponderado
+
+Contacto contextual desde perfiles, avatares, tareas, propuestas y Resolver; Llamar/WhatsApp juntos, sin envío automático. Sin teléfono, pedido idempotente con aviso y límite semanal impuesto en la base. [Decisiones, evidencia, límites y vuelta atrás](fases/DECISION-3-10-CONTACTO.md).
+
+Código integrado por avance rápido: **44314990bed5c750d27dc74c3c4004fc0f345b82**, desde fase-3 @ 5deb66f. En **fase-3**, todos success: [arnés 48838385318](https://github.com/valdivix-coder/norka/actions/runs/48838385318) (**794/794**, 76 archivos, tipos/lint aprobados), [SQL aislado 48838385375](https://github.com/valdivix-coder/norka/actions/runs/48838385375), [navegador completo 48838385235](https://github.com/valdivix-coder/norka/actions/runs/48838385235). Vercel **dpl_A5hL9JMLdge6McmAzNkZctrR1njh**, READY, SHA correcto, rama fase-3, target null. Capturas sintéticas a 360 px, claro/oscuro, axe 0 y JS 0 en evidencia-3-10.
+
+**0020 aplicada y verificada**, versión **20261211173706**; SHA-256 3dc115bf48c2bc863fae89bf14f7cc304a4e4b85f82a19908a291095cd814d5a. Antes true/true/true; después sin error, cuerpo md5 idéntico, invoker/search_path vacío, RLS cerrada y permisos mínimos explícitos. QA solo aislada; sin leer filas familiares. Asesores: solo dos INFO esperados nuevos, WARN previo sin cambios.
+
+**Hito 3.4 (3.8 + 3.10) acreditado: +4, 35 → 39 %.** Total **10/30 hitos**, 33,3 % simple; ponderación **3 + 9×4 = 39/100**, suma normativa de pesos 100. Es avance del plan transversal, no porcentaje total de la aplicación. Fase 3: **10/11 tareas cerradas (90,9 %)**. Queda **3.11 semana simulada**, que requiere permiso posterior a este informe. No se acredita 43 % ni se declara aprobada la fase 3. IA conserva V6 aprobado, 47/50 y cero invenciones tras revisión humana, sin nuevas llamadas.
+
+NO VERIFICADO: apertura de Teléfono/WhatsApp en iPhone físico; comprobar opcionalmente con un teléfono de QA, revisando el borrador sin enviarlo. H-3.5-1 permanece abierto. Vuelta atrás: retirar accesos con commit probado, conservar avisos/pedidos e historial; DDL de reversión solo por migración específica. Sin cambios en main ni producción Vercel. Los antecedentes inferiores se conservan; esta entrada rige el estado actual.
+
 ## 11-dic-2026 · 3.10 implementada, en comprobación
 
 Hoja de integrante, contacto por contexto y pedido de número con aviso semanal implementados en rama independiente desde 5deb66f. Arnés 794/794 y SQL aislado en verde; recorrido nuevo local aprobado con axe 0 y JS 0. Falta CI completa, aplicar/verificar 0020 e integrar. Se mantienen **35 %, 9/30 hitos y 9/11 tareas cerradas**. Autorización y decisiones en DECISION-3-10-CONTACTO.md; 3.11 espera permiso posterior al cierre. Sin main, producción ni IA. Vuelta atrás: retirar accesos con commit probado; conservar avisos/pedidos.
