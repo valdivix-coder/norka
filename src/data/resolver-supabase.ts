@@ -13,6 +13,6 @@ export async function leerResolver(c:{url:string;claveServicio:string;familiaId:
  const ids=[...new Set(tareas.flatMap(t=>t.responsabilidad_id?[t.responsabilidad_id]:[]))];
  // Solo contactos de responsabilidades referidas por la cola, en bloques para no exceder la longitud de URL.
  const contactos=[];
- for(let n=0;n<ids.length;n+=50){const grupo=ids.slice(n,n+50);const filas=await consultar('responsabilidades','id,familia_id,telefono,enlace',{id:'in.('+grupo.join(',')+')'});for(const f of filas){const v=esquemaContactoResolver.parse(f);if(v.familia_id!==c.familiaId||!grupo.includes(v.id))throw new Error('FUERA_DE_FAMILIA');contactos.push(v);}}
+ for(let n=0;n<ids.length;n+=50){const grupo=ids.slice(n,n+50);const filas=await consultar('responsabilidades','id,familia_id,telefono,enlace,titular_id',{id:'in.('+grupo.join(',')+')'});for(const f of filas){const v=esquemaContactoResolver.parse(f);if(v.familia_id!==c.familiaId||!grupo.includes(v.id))throw new Error('FUERA_DE_FAMILIA');contactos.push(v);}}
  return {tareas,responsabilidades:contactos};
 }

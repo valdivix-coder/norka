@@ -1,4 +1,5 @@
 'use client';
+import {ContactoIntegrante,ContactoDeTarea} from './ContactoFamilia';
 import { useEffect,useRef, useState, useTransition, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import {HojaInferior} from '@/components/interfaz/HojaInferior';
@@ -118,6 +119,7 @@ function ObjetoEditable({ tipo, item, datos, familiaId, guardar, avisar,aviso,de
     const cambiar: Guardar = (campo, valor) => guardar(tipo, item.id, item.revision, { [campo]: valor });
     const [ver, abrir] = useState(false);
     const [para, elegir] = useState(false);
+    const [destinatarioContacto,ponerDestinatarioContacto]=useState<string|null>(null);
     const intento = useRef<{
         para: string;
         id: string;
@@ -138,6 +140,7 @@ function ObjetoEditable({ tipo, item, datos, familiaId, guardar, avisar,aviso,de
         const resultado = await proponerObjetoAccion(familiaId, datos.cuentaId, { objeto: tipo, objetoId: item.id, revision: item.revision, paraId, propuestaId: intento.current.id });
         avisar(resultado.ok ? m.propuesta : m.error);
         if (resultado.ok) {
+            ponerDestinatarioContacto(paraId);
             elegir(false);
             intento.current = null;
         }
@@ -162,6 +165,9 @@ function ObjetoEditable({ tipo, item, datos, familiaId, guardar, avisar,aviso,de
  {padre&&<RecurrenciaCampo valor={padre.recurrencia} guardar={v=>guardar('responsabilidad',padre.id,padre.revision,{recurrencia:v,seguimiento_meses:null})}/>}
  {t && <><Campo nombre={m.plazo} tipo="date" valor={t.plazo_fecha} guardar={v => guardar(tipo, item.id, item.revision, { plazo_fecha: v, ...(!v ? { plazo_hora: null } : {}) })}/><Campo nombre={m.hora} tipo="time" valor={t.plazo_hora?.slice(0, 5) ?? null} guardar={v => cambiar('plazo_hora', v)}/></>}
  {r && <><Campo nombre={m.telefono} tipo="tel" valor={r.telefono} guardar={v => cambiar('telefono', v)}/><Campo nombre={m.enlace} tipo="url" valor={r.enlace} guardar={v => cambiar('enlace', v)}/>{r.estado !== 'archivada' && <FichaPagoGestion familiaId={familiaId} cuentaId={datos.cuentaId} responsabilidad={{ id: r.id, revision: r.revision }} pagos={datos.pagos} avisar={avisar}/>}</>}
+ {r&&titular&&titular!==datos.yo&&<ContactoIntegrante id={titular} contexto={{tipo:'tarea',titulo:item.titulo,plazo:t?.plazo_fecha??null}}/>}
+ {t&&<ContactoDeTarea tareaId={t.id} titulo={t.titulo} plazo={t.plazo_fecha}/>}
+ {destinatarioContacto&&<ContactoIntegrante id={destinatarioContacto} contexto={{tipo:'propuesta',titulo:item.titulo}}/>}
  {tipo !== 'plantilla' && !cerrada && <div className={s.opciones}>
  <Boton onClick={() => void cambiar(r ? 'titular_id' : 'ejecutor_id', datos.yo)}>{m.yo}</Boton>
  {(!titular || titular === datos.yo) && <Boton onClick={() => void cambiar(r ? 'titular_id' : 'ejecutor_id', null)}>{m.sinTitular}</Boton>}

@@ -1,3 +1,4 @@
+import {ContactoIntegrante} from "@/components/familia/ContactoFamilia";
 import { ControlMedicionCaptura } from "@/lib/medicion-captura-web";
 import { accesoLaboratorio } from "@/lib/familia/laboratorio";
 import { laboratorio } from "@/mensajes/es-CL";
@@ -48,6 +49,7 @@ export default async function Perfil({
     <section className={s.pila}>
       <EncabezadoReal pantalla="perfil" titulo={m.perfil.titulo} contexto={yo.nombre}/>
       {laboratorioDisponible && <Link className={s.boton} href="/laboratorio" prefetch={false}>{laboratorio.titulo}</Link>}
+      <ContactoIntegrante id={yo.id}/>
       <ControlMedicionCaptura />
       <form action={guardarPerfilAccion} className={s.formulario}>
         <input type="hidden" name="familiaId" value={familiaId} />

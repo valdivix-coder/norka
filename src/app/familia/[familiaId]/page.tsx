@@ -1,3 +1,4 @@
+import {AvatarContacto} from "@/components/familia/ContactoFamilia";
 import {calcularAvance,periodoSemana} from "@/core/usecases/avance";
 import {gestionDeFamilia} from "@/lib/familia/gestion";
 import Link from "@/components/interfaz/Enlace";
@@ -47,13 +48,13 @@ export default async function Familia({
       <ul className={estilos.lista}>
         {integrantes.map((i) => (
           <li key={i.id} className={estilos.fila}>
-            <span
+            <AvatarContacto id={i.id}><span
               className={estilos.avatar}
               style={{ background: `var(--${i.color})` }}
               aria-hidden="true"
             >
               {i.nombre.charAt(0).toUpperCase()}
-            </span>
+            </span></AvatarContacto>
             <div className={estilos.datos}>
               <strong>{i.nombre}</strong>
               <span className={s.suave}>

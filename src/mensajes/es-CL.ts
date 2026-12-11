@@ -824,7 +824,7 @@ export const pagos={
 };
 
 export const contactoFamilia={
- llamar:'Llamar',whatsapp:'WhatsApp',pedir:'Pedir su número',sinPlazo:'Sin plazo',
+ pedidoEnviado:'Se envió el pedido de número.',pedidoReciente:'Ya hay un pedido de número esta semana.',numeroDisponible:'El número ya está disponible. Actualiza la pantalla.',error:'No se pudo confirmar. Reintenta con el mismo pedido.',verPersona:(nombre:string)=>`Ver a ${nombre}`,preguntarle:(nombre:string)=>`Preguntarle a ${nombre}`,avisoTelefono:'Te pidieron tu número. Puedes agregarlo en tu perfil.',agregarTelefono:'Agregar mi número',llamar:'Llamar',whatsapp:'WhatsApp',pedir:'Pedir su número',sinPlazo:'Sin plazo',
  perfil:(nombre:string)=>`Hola ${nombre}`,
  tarea:(nombre:string,titulo:string,plazo:string|null)=>`Hola ${nombre}, te escribo por “${titulo}”${plazo?` (${plazo})`:''}.`,
  propuesta:(nombre:string,titulo:string)=>`Hola ${nombre}, te propuse “${titulo}” en remo.`,

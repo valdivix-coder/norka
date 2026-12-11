@@ -1,0 +1,2 @@
+.avatar{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:var(--sobre-acento);font-size:var(--t-24);font-weight:600}
+.botonAvatar{width:56px;height:56px;padding:0;border:0;border-radius:50%;background:transparent;flex-shrink:0}

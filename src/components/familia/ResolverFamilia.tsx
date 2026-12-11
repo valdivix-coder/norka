@@ -1,4 +1,5 @@
 'use client';
+import {ContactoIntegrante,ContactoTelefono} from './ContactoFamilia';
 import {useRouter} from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import { Boton } from '@/components/interfaz/Elementos';
@@ -42,6 +43,7 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
     const [opciones, abrir] = useState<'fecha' | 'para' | null>(null);
     const [fecha, cambiarFecha] = useState(sumarDias(datos.hoy, 1));
     const [aviso, avisar] = useState('');
+    const [contactoPropuesta,ponerContactoPropuesta]=useState<{id:string;titulo:string}|null>(null);
     const [fallo, fallar] = useState(false);
     const [ocupada, ocupar] = useState(false);
     const [undo, permitirUndo] = useState(false);
@@ -78,6 +80,7 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
                 return;
             }
             pendiente.current = null;
+            if('para' in op)ponerContactoPropuesta({id:op.para,titulo:op.tarea.titulo});
             fallar(false);
             avisar('cambio' in op ? op.cambio.accion === 'hecha' ? m.avisoHecha : m.avisoPospuesta : m.propuesta);
         }
@@ -210,7 +213,8 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
     </article>
    </div>
    {enlace && <a className={s.boton} href={enlace} target="_blank" rel="noopener noreferrer">{m.abrir}</a>}
-   {telefono && <a className={s.boton} href={`tel:${telefono}`}>{m.llamar}</a>}
+   {telefono&&<ContactoTelefono nombre={actual.titulo} telefono={telefono} contexto={{tipo:'tarea',titulo:actual.titulo,plazo:actual.plazo_fecha}}/>}
+   {responsabilidad?.titular_id&&responsabilidad.titular_id!==datos.yo&&<ContactoIntegrante id={responsabilidad.titular_id} contexto={{tipo:'tarea',titulo:actual.titulo,plazo:actual.plazo_fecha}}/>}
    <Boton principal className={`${e.hecho} ${s.botonHecho}`} disabled={fallo || ocupada} onClick={() => mostrar('hecha')} data-pagar={ficha ? '' : undefined}>{ficha ? mp.pagar : m.hecha}</Boton>
    <div className={s.opciones}><Boton texto disabled={fallo || ocupada} onClick={() => mostrar('posponer')}>{m.posponer}</Boton><Boton texto disabled={fallo || ocupada || datos.integrantes.length < 2} onClick={() => mostrar('proponer')}>{m.proponer}</Boton></div>
    {opciones === 'fecha' && <fieldset className={s.grupo}><legend>{m.posponer}</legend><div className={s.opciones}>{[1, 3].map(n => <Boton key={n} onClick={() => actuar({ tarea: actual, cambio: { accion: 'posponer', fecha: sumarDias(datos.hoy, n), hora: actual.plazo_hora } })}>{n === 1 ? m.manana : m.tresDias}</Boton>)}</div><label>{m.fecha}<input type="date" min={sumarDias(datos.hoy, 1)} value={fecha} onChange={v => cambiarFecha(v.target.value)}/></label><Boton disabled={!fecha || fecha <= datos.hoy} onClick={() => actuar({ tarea: actual, cambio: { accion: 'posponer', fecha, hora: actual.plazo_hora } })}>{m.guardar}</Boton><Boton texto onClick={() => abrir(null)}>{m.cancelar}</Boton></fieldset>}
@@ -218,6 +222,7 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
   </> : <div className={e.cierre}>{calma}<h2 ref={titulo} tabIndex={-1}>{cola.length ? Object.values(acciones).includes('propuesta') ? m.revisionTerminada : m.cierre : m.vacio}</h2><p>{m.completadas(resueltas.length)}</p><p>{m.resumen(Object.values(acciones).filter(a => a === 'hecha').length, Object.values(acciones).filter(a => a === 'pospuesta').length, Object.values(acciones).filter(a => a === 'propuesta').length)}</p><Link className={s.boton} href={`/familia/${familiaId}/hoy`}>{m.volver}</Link></div>}
   {pagando && actual && ficha && <HojaPago key={actual.id} familiaId={familiaId} cuentaId={datos.cuentaId} tarea={actual} ficha={ficha}
     pagos={datos.pagos?.pagos ?? []} integrantes={datos.integrantes} yo={datos.yo} cerrar={() => ponerPagando(false)} alPagar={() => pagado(actual.id, actual.titulo)}/>}
+  {contactoPropuesta&&<ContactoIntegrante id={contactoPropuesta.id} contexto={{tipo:"propuesta",titulo:contactoPropuesta.titulo}}/>}
   <div role="status" aria-live="polite" className={e.estado}>{aviso}{undo && <Boton onClick={deshacer}>{m.deshacer}</Boton>}{fallo && <><Boton disabled={ocupada} onClick={() => { if (pendiente.current)
         void enviar(pendiente.current); }}>{m.reintentar}</Boton><Boton disabled={ocupada} onClick={deshacer}>{m.descartarCambio}</Boton></>}</div>
  </section>;

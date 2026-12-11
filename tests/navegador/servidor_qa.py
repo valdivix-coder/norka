@@ -330,6 +330,9 @@ def cambiar_tarea(d):
     t.update(nueva)
     return 200,{k:t[k] for k in ("id","familia_id","titulo","estado","plazo_fecha","plazo_hora","por_revisar","persona_a_cargo_id","ambito_id","ejecutor_id","cerrada_por","cerrada_en","revision")}
 
+tablas["avisos"]=[]
+pedidos_contacto=[]
+
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
         cuerpo = json.dumps(datos).encode()
@@ -341,6 +344,28 @@ class REST(BaseHTTPRequestHandler):
 
     def do_POST(self):
         ruta = urlparse(self.path)
+        if ruta.path == "/qa/contacto":
+            with lock:
+                next(i for i in tablas["integrantes"] if i["id"]==OTRO_PLANTILLAS)["telefono"]="+56912345678"
+                cuenta="00000000-0000-4000-8000-000000001002"
+                ident="00000000-0000-4000-8000-000000001005"
+                if not any(i["id"]==ident for i in tablas["integrantes"]):
+                    tablas["cuentas"].append(dict(id=cuenta,nombre="QA Celeste",correo="contacto@example.invalid"))
+                    tablas["integrantes"].append(dict(tablas["integrantes"][0],id=ident,cuenta_id=cuenta,familia_id=FAMILIA_PLANTILLAS,cuentas={"nombre":"QA Celeste"},familias={"nombre":"Familia QA plantillas"}))
+                    tablas["sesiones"].append(dict(tablas["sesiones"][0],cuenta_id=cuenta,hash_token=hashlib.sha256(("j"*43).encode()).hexdigest()))
+            self.responder_json(200,{});return
+        if ruta.path == "/rest/v1/rpc/pedir_telefono":
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:
+                autor=next((i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["cuenta_id"]==d["p_cuenta"] and i["estado"]=="activo"),None)
+                destino=next((i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["id"]==d["p_para"] and i["estado"]=="activo"),None)
+                if not autor or not destino:self.responder_json(400,{"message":"PARA_INVALIDO"});return
+                previo=next((p for p in pedidos_contacto if p["id"]==d["p_id"]),None)
+                if previo:self.responder_json(200,{"estado":"enviado"});return
+                if any(p["para_id"]==d["p_para"] and p["familia_id"]==d["p_familia"] for p in pedidos_contacto):self.responder_json(200,{"estado":"ya_pedido"});return
+                pedidos_contacto.append(dict(id=d["p_id"],familia_id=d["p_familia"],para_id=d["p_para"]))
+                tablas["avisos"].append(dict(id=d["p_id"],familia_id=d["p_familia"],para_id=d["p_para"],de_id=autor["id"],tipo="pedir_telefono",objeto_tipo="integrante",objeto_id=d["p_para"],leido_en=None))
+                self.responder_json(200,{"estado":"enviado"});return
         if ruta.path == "/auth/v1/token" and ruta.query == "grant_type=pkce":
             datos = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             if datos.get("auth_code") != "codigo-solo-qa" or not datos.get("code_verifier"):

@@ -1,5 +1,10 @@
 # Fase 3 · tarea 3.1 acreditada · 10-dic-2026
 
+## 11-dic-2026 · 3.10 implementada, en comprobación
+
+Hoja de integrante, contacto por contexto y pedido de número con aviso semanal implementados en rama independiente desde 5deb66f. Arnés 794/794 y SQL aislado en verde; recorrido nuevo local aprobado con axe 0 y JS 0. Falta CI completa, aplicar/verificar 0020 e integrar. Se mantienen **35 %, 9/30 hitos y 9/11 tareas cerradas**. Autorización y decisiones en DECISION-3-10-CONTACTO.md; 3.11 espera permiso posterior al cierre. Sin main, producción ni IA. Vuelta atrás: retirar accesos con commit probado; conservar avisos/pedidos.
+
+
 ## 11-dic-2026 · 3.10 iniciada, sin acreditación
 
 Autorización textual: «Autorizo implementar 3.10 y luego 3.11, autorizo las migraciones necesarias y acepto las recomendaciones del modelo.»

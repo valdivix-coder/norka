@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {ContactoDeTarea} from "./ContactoFamilia";
 import Link from "@/components/interfaz/Enlace";
 import {resolver as mr} from "@/mensajes/es-CL";
 import { useRouter } from "next/navigation";
@@ -399,6 +400,7 @@ function HojaTarea({ hoja, tarea, hoy, ambito, persona, quien, cuando, cambiarVi
         ? <button type="button" className={`${s.valorEditable} ${s.tituloHojaTarea}`} data-enfoque-inicial="" onClick={() => cambiarVista("titulo")}>{tarea.titulo}<Icono tipo="editar" /></button>
         : <p className={s.tituloHojaTarea}>{tarea.titulo}</p>}
       {valores}
+      <ContactoDeTarea tareaId={tarea.id} titulo={tarea.titulo} plazo={tarea.plazo_fecha}/>
       {abiertaTarea && (hoja.modo === "detalle"
         ? <div className={s.opciones}>
             <Boton className={s.botonHecho} onClick={hecho}><Icono tipo={pagar ? "pagos" : "hecho"} />{pagar ? mp.pagar : m.hecho}</Boton>
