@@ -822,3 +822,10 @@ export const pagos={
  quitada:'La ficha se quitó de esta responsabilidad; sigue disponible para otras.',vinculada:'Ficha de pago guardada',
  grupoBuscar:'Pagos',guardarFicha:'Guardar ficha',cancelar:'Cancelar',
 };
+
+export const contactoFamilia={
+ llamar:'Llamar',whatsapp:'WhatsApp',pedir:'Pedir su número',sinPlazo:'Sin plazo',
+ perfil:(nombre:string)=>`Hola ${nombre}`,
+ tarea:(nombre:string,titulo:string,plazo:string|null)=>`Hola ${nombre}, te escribo por “${titulo}”${plazo?` (${plazo})`:''}.`,
+ propuesta:(nombre:string,titulo:string)=>`Hola ${nombre}, te propuse “${titulo}” en remo.`,
+};

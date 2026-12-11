@@ -1,5 +1,12 @@
 # Ahora
 
+## 11-dic-2026 · 3.10 iniciada, sin acreditación
+
+Autorización textual: «Autorizo implementar 3.10 y luego 3.11, autorizo las migraciones necesarias y acepto las recomendaciones del modelo.»
+
+Nueva rama `ejecutor/fase3-3-10-2026-12-11` desde `5deb66f`. Preparado el núcleo de enlaces y pruebas por contexto; todavía faltan interfaz, solicitud de teléfono en base y validación completa. Se mantienen **35 %, 9/30 hitos, 9/11 tareas**. 3.11 espera permiso posterior al informe de cierre de 3.10. Detalle en `docs/fases/DECISION-3-10-CONTACTO.md`. Vuelta atrás: retirar esta preparación sin tocar datos.
+
+
 ## 11-dic-2026 · 3.8 CERRADA: fichas de pago y pagos manuales · 35 % ponderado
 
 La propietaria pidió retomar 3.8 «desde donde la dejó Códex». No había trabajo publicado de 3.8, así que eligió empezar desde cero. Rama `claude/fase3-3-8` desde `4df6dfc`, bajo la autorización vigente de avance y migraciones.
