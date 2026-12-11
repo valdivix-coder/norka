@@ -1,4 +1,22 @@
-# Acta de puerta de fase 3 — propuesta para revisión
+# Acta de puerta de fase 3 — Aprobada
+
+## Aprobada por la propietaria · 11-dic-2026
+
+Origen: **mensaje de la propietaria al ejecutor, 2026-12-11**.
+
+> apruebo la fase 3
+>
+> Autorizo fusionar fase-3 en main al terminar el cierre.
+>
+> Acepto las recomendaciones del auditor y autorizo aplicar las migraciones de la fase 4 con revisión del auditor.
+
+Dictamen del auditor: **puerta técnica aprobada sin bloqueos**, recibido en el mismo mensaje; [dictamen S-8](DICTAMEN-S8-PUERTA-FASE-3.md). Base aprobada **063bae513d1e5f3391d3d70044fce9bf536c3040**, código d05b046; arnés **48883555611**, SQL **48883555529** y navegador **48883555398**, todos success. Vercel **dpl_BZwzvY2RF18uxjghqs7VuDKPkuao** READY, vista previa.
+
+**Hito 3.5 acreditado: +4 → 43 %, 11/30 hitos (36,7 % simple); pesos 3 + 10×4 = 43/100**, con suma normativa de pesos 100. Es avance transversal, no avance total de la aplicación. Fase 3 aprobada, 11/11 tareas. Fusión en main autorizada y programada como último paso, sujeta a A5–A8 del dictamen. Las fases 2 y 3 se integrarán juntas; fase 4 no se inicia en esta respuesta.
+
+H-3.5-1 pasa a **4.0** (tiempos reales y reducir movimiento). NO VERIFICADOS conservados: iPhone físico, envíos externos, proceso diario real, Web Push y entrada Google en producción. No se ejecutan pruebas con cuentas reales. Vuelta atrás de producción prevista: dpl_HciqZeCUunEJYqSLcnptWMVRVh5D; si falla A7, Instant Rollback y, si es necesario, revert mediante PR sin forzar main.
+
+La evidencia posterior de fusión/producción irá en el informe y en el primer commit autorizado de fase-4, sin commits posteriores en main. Se conservan los antecedentes siguientes.
 
 Fecha: 11-dic-2026. **No es una aprobación de la propietaria.** La autorización para implementar 3.11 y sus posibles migraciones no sustituye «apruebo la fase 3».
 

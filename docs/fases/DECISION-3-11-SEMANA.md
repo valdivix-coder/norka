@@ -14,7 +14,7 @@ Rama `ejecutor/fase3-3-11-2026-12-11`, desde fase-3 @ `45a91fa1325e27f5b3a1aa44e
 - PostgreSQL recibe fecha/instante explícitos en generar_tareas_recurrentes y programar_recordatorios. Los sellos de auditoría de funciones que usan now() siguen siendo los de la transacción aislada; no se sustituyen funciones del sistema para falsificarlos. Se documenta esta diferencia, no se presenta como un viaje temporal completo del motor.
 - Reejecución diaria sin duplicar ocurrencias, recordatorios, pago ni propuesta. Se comprueban cancelación de avisos de tareas cerradas, cambio de día chileno a las 03:00 UTC en esta semana, cuadratura en los cinco niveles, Resolver y ausencia de acceso a otra familia.
 
-## Validación en curso
+## Validación en curso — superada por «Cierre» (antecedente conservado)
 
 SQL aislado: siete días aprobados, 16/17, pago único, propuesta sin reasignación y aislamiento. Pendientes arnés completo, navegador completo, CI, vista previa e integración antes del cierre técnico. No se acredita 43 % ni se solicita aprobación sin evidencia.
 
@@ -60,3 +60,15 @@ Evidencia sintética: [resultados diarios y axe/JS](evidencia-3-11/semana.json),
 El único pendiente final es la propuesta no aceptada: no se reasigna a otra persona. Pago único por 45.000, idempotencia del pago y propuesta acreditada en SQL; UI acredita la interacción, las fechas y el resultado. Ninguna llamada ni mensaje externo se envió.
 
 **11/11 tareas técnicas cerradas; 39 % ponderado y 10/30 hitos.** No se acredita 43 %, no se aprueba fase 3 y no se abre fase 4. [Acta propuesta](ACTA-PUERTA-FASE-3.md) y consulta S-8 preparadas para el auditor conforme a ENCARGO-EJECUTOR §5. El registro posterior a d05b046 solo agrega documentación y evidencia; el código probado no cambia.
+
+## Cierre y aprobación formal · 11-dic-2026
+
+Origen: **mensaje de la propietaria al ejecutor, 2026-12-11**.
+
+> apruebo la fase 3
+>
+> Autorizo fusionar fase-3 en main al terminar el cierre.
+>
+> Acepto las recomendaciones del auditor y autorizo aplicar las migraciones de la fase 4 con revisión del auditor.
+
+Dictamen S-8: puerta aprobada sin bloqueos sobre 063bae5. [Acta aprobada](ACTA-PUERTA-FASE-3.md); [dictamen](DICTAMEN-S8-PUERTA-FASE-3.md). Hito 3.5 acreditado: 43 %, 11/30, pesos 3 + 10×4. Fusión autorizada como último paso, con sus comprobaciones; Parte B de fase 4 pendiente de permiso posterior. Validación anterior conservada como antecedente superado.

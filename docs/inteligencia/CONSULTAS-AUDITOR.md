@@ -2,6 +2,8 @@
 
 ## 11-dic-2026 · S-8 · puerta de fase 3 tras cerrar 3.11
 
+**Dictamen del auditor: puerta aprobada sin bloqueos.** Recibido en el mensaje de la propietaria al ejecutor, 2026-12-11. [Dictamen S-8 y procedimiento autorizado](../fases/DICTAMEN-S8-PUERTA-FASE-3.md). Aprobación de fase 3 y fusión en main expresas; 43 %, 11/30. Parte B pendiente de permiso posterior.
+
 ```text
 CONSULTA AL AUDITOR · 2026-12-11 · señal S-8 · cierre de fase 3
 Rama: ejecutor/fase3-3-11-2026-12-11; código integrado en fase-3 @ d05b046dd2c79ce77c285afaf6a1552da88e22d8; registro documental posterior en la misma rama.

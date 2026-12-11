@@ -1,5 +1,21 @@
 # Fase 3 · tarea 3.1 acreditada · 10-dic-2026
 
+## 11-dic-2026 · Fase 3 APROBADA · 43 % · fusión autorizada como último paso
+
+Origen: **mensaje de la propietaria al ejecutor, 2026-12-11**.
+
+> apruebo la fase 3
+>
+> Autorizo fusionar fase-3 en main al terminar el cierre.
+>
+> Acepto las recomendaciones del auditor y autorizo aplicar las migraciones de la fase 4 con revisión del auditor.
+
+Dictamen S-8: puerta técnica **aprobada sin bloqueos** sobre **063bae513d1e5f3391d3d70044fce9bf536c3040** (código d05b046). CI arnés **48883555611** (796/796), SQL **48883555529** y navegador **48883555398** success; Vercel **dpl_BZwzvY2RF18uxjghqs7VuDKPkuao** READY, vista previa. [Acta aprobada](ACTA-PUERTA-FASE-3.md) · [Dictamen y procedimiento](DICTAMEN-S8-PUERTA-FASE-3.md).
+
+**Hito 3.5 acreditado (+4): 43 %, 11/30 hitos**, pesos **3 + 10×4 = 43/100**, suma normativa 100; 36,7 % simple. No es porcentaje total de la aplicación. Fase 3 aprobada, 11/11 tareas. Fusión en main autorizada y programada como **último paso** mediante PR y merge commit, tras validar árbol/CI/producción previa. Incluye fases 2 y 3; sin código nuevo en este cierre. La Parte B de fase 4 requiere permiso posterior; no se inicia aún.
+
+H-3.5-1 trasladado a **4.0**; B5 de contacto diferido según dictamen. NO VERIFICADOS: iPhone físico, envíos externos, proceso diario real, Web Push y entrada Google en producción. Sin migraciones ni lecturas familiares. Vuelta atrás si falla la verificación posterior: Instant Rollback al despliegue previo **dpl_HciqZeCUunEJYqSLcnptWMVRVh5D**, y revert del merge mediante PR si fuera necesario; nunca forzar main. Evidencia posterior A5–A8 en el informe y primer commit autorizado de fase-4. Antecedentes conservados.
+
 ## 11-dic-2026 · 3.11 CERRADA técnicamente e integrada · puerta de fase 3 pendiente
 
 Semana automática de siete días con tres integrantes y dos personas a cargo sintéticas, aprobada en núcleo, PostgreSQL 17 aislado y pantallas sobre REST de prueba. Resultado coincidente: **16/17 tareas hechas**, un pago manual de 45.000, una propuesta pendiente sin reasignación, reejecución sin duplicados y aislamiento. Cambio de día chileno comprobado en cliente/servidor local, no a medianoche UTC. Capturas 360 px claro/oscuro, axe 0 y JS 0.
