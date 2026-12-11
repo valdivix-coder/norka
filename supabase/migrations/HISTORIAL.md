@@ -32,3 +32,5 @@
 La versión 20261121030000 de 0001 es una hora asignada al registrar (queda antes de 0002). Las migraciones nuevas se aplican con apply_migration y se guardan aquí con su versión.
 
 | 0016_proponer_objeto.sql | 20261210225052 | 10-dic-2026 | apply_migration con la autorización de la propietaria para las migraciones necesarias de 3.6; SHA-256 5b77ec57…f81ad; función ausente antes; después invoker, search_path vacío y execute solo service_role; pruebas solo en PostgreSQL aislado |
+
+| 0017_edicion_familia.sql | 20261211045537 | 11-dic-2026 | apply_migration con autorización de la propietaria para terminar 3.7 y sus migraciones necesarias; SHA-256 048769f4be9d521e48ff560ebdd736315eb1229fcf45f68a72ec353fa3312d32; antes 0/true/true/0; después aprobado, ocho cuerpos md5 idénticos, invoker/search_path vacío/execute solo service_role. QA solo aislada; RLS cerrada para plantillas propias |

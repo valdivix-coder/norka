@@ -1,5 +1,18 @@
 # Plan de avance · de la puerta de fase 2 a la fase 3, con la inteligencia en paralelo
 
+## 11-dic-2026 · 3.7 CERRADA e integrada: 35 % ponderado
+
+Autorización de la propietaria: «Sí, autorizo el avance de la fase, apruebo las sugerencias o recomendaciones y continúo avanzando hasta terminar. Si necesitas hacer alguna migración, también autorizo y apruebo sugerencias». Se cerró únicamente 3.7, sin adelantar 3.8.
+
+Familia y fichas con anillos, edición contextual de tareas/responsabilidades, ámbitos, plantillas propias y archivo/recuperación. Código final **33d5c3635abd96038e365cb08c2c12ebd98b22ba**, avance rápido desde `22a3f09`. En **fase-3**, todos success: [arnés 48716953451](https://github.com/valdivix-coder/norka/actions/runs/48716953451) (**764/764**), [SQL aislado 48716953479](https://github.com/valdivix-coder/norka/actions/runs/48716953479), [navegador completo 48716953537](https://github.com/valdivix-coder/norka/actions/runs/48716953537). Vercel **dpl_5pjbYyXFhx6F93yvWUppAXFBNZYq**, READY, SHA correcto, rama fase-3, target null. [Decisiones, evidencia, límites y vuelta atrás](fases/DECISION-3-7-FAMILIA.md).
+
+0017 aplicada una vez, versión **20261211045537**, SHA-256 `048769f4be9d521e48ff560ebdd736315eb1229fcf45f68a72ec353fa3312d32`: antes `0/true/true/0`; después verificación sin error, ocho cuerpos md5 idénticos, invoker/search_path vacío/execute solo service_role. Asesores: solo el INFO esperado de RLS cerrada de la nueva tabla; WARN preexistente sin cambio. Sin seleccionar filas familiares, sin QA real, sin Gemini, sin tocar corpus/prompts/catálogos congelados, main o producción Vercel.
+
+**Grupo 3.5/3.6/3.7 completo → hito transversal 3.3, +4: 31 → 35 %.** Total **9/30 hitos** (30 % simple); pesos **1.1=3 + 2.1–2.5=20 + 3.1–3.3=12 = 35/100**, suma normativa de 30 pesos=100. Este es el avance transversal, no el porcentaje total de la aplicación. Fase 3: **8/11 tareas cerradas (72,7 %)**: 3.1–3.7 y 3.9. Restan **3.8 pagos manuales**, **3.10 contacto** y **3.11 semana simulada**; después, aprobación expresa de fase 3. IA conserva V6 aprobado (47/50, 0 invenciones tras revisión humana); esto no acredita nuevas evaluaciones universales.
+
+Registro final solo documental e historial; no cambia código ni SQL. Vuelta atrás: retirar interfaz mediante commit probado sin borrar datos; cualquier reversión DDL requiere una migración específica. Antecedentes inferiores se conservan; esta entrada rige el estado operativo.
+
+
 ## 11-dic-2026 · 3.7 en validación autorizada
 
 La propietaria autorizó terminar 3.7 y aplicar sus migraciones necesarias. Familia/ficha, edición contextual, ámbitos, plantillas propias y recuperación implementados en rama independiente desde `22a3f09`; [decisiones y límites](fases/DECISION-3-7-FAMILIA.md). Falta evidencia remota, aplicar/verificar 0017 e integrar en verde. Se mantienen **31 % (8/30), 7/11 tareas de fase 3** hasta cerrar esos requisitos. No se inicia 3.8; main, producción Vercel e inteligencia congelada intactos. Antecedentes inferiores conservados.

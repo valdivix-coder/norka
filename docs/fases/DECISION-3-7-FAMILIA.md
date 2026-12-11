@@ -24,7 +24,7 @@ La migración rellena exclusivamente la nueva columna `ambitos.nombre_base` a pa
 
 ## Validación y evidencia
 
-Local: arnés 764/764, tipos y lint; build Next; SQL completo equivalente al flujo aislado (incluido control negativo de atomicidad); recorrido Familia/ficha/Ajustes y recuperación, 12 combinaciones 360/390 px × claro/oscuro con 0 violaciones axe, texto al 200 % sin desborde y 0 errores JS. [Resultado y capturas sintéticas](evidencia-3-7/familia-gestion.json). La prueba de recuperación espera la confirmación del servidor y la retirada de la fila antes de comprobar Deshacer, evitando confundir una fila anterior aún visible durante refresh con el estado final.
+Local: arnés 764/764, tipos y lint; build Next; SQL completo equivalente al flujo aislado (incluido control negativo de atomicidad); recorrido Familia/ficha/Ajustes y recuperación, 12 combinaciones 360/390 px × claro/oscuro con 0 violaciones axe, texto de ficha al 200 % sin desborde y 0 errores JS. [Resultado y capturas sintéticas](evidencia-3-7/familia-gestion.json). La prueba de recuperación espera la confirmación del servidor y la retirada de la fila antes de comprobar Deshacer, evitando confundir una fila anterior aún visible durante refresh con el estado final.
 
 Huella SHA-256 de 0017: `048769f4be9d521e48ff560ebdd736315eb1229fcf45f68a72ec353fa3312d32`. Pendiente registrar CI remota y aplicación real. No acreditar 35 % hasta integrar con comprobaciones verdes.
 
@@ -39,3 +39,36 @@ Retirar la interfaz mediante commit probado y avance hacia delante; conservar pl
 ### Regresión detectada y corregida
 
 Navegador remoto 48715934459 falló al exigir Compras en Familia. Se restituye la lista de ámbitos activos y se conserva la navegación inferior de la ficha; no se alteran las pruebas históricas. La guía reserva la pantalla sin barra para Resolver, no para esta ficha. El commit fallido no se integra ni se usa como puerta de aplicación.
+
+## Aplicación de 0017 · 11-dic-2026
+
+Después de CI verde en la rama ejecutora: [arnés 48716321104](https://github.com/valdivix-coder/norka/actions/runs/48716321104), [navegador 48716321164](https://github.com/valdivix-coder/norka/actions/runs/48716321164); [SQL 48715934427](https://github.com/valdivix-coder/norka/actions/runs/48715934427), archivo SQL idéntico entre ambos commits. Código final `33d5c3635abd96038e365cb08c2c12ebd98b22ba`. Vercel `dpl_CUBWGqAHo33gpq9DbPg8DUDYKJP4`, READY, SHA correcto, rama ejecutora y target null.
+
+`apply_migration` de los bytes íntegros del archivo, una sola vez: versión **20261211045537**. Historial anterior idéntico al comprobado al comenzar. Antes: grupos_base_duplicados=0, tabla_ausente=true, funcion_ausente=true, columnas_nuevas_presentes=0. El conector SQL devuelve solo el último SELECT del archivo; se repitió el agregado combinado en una consulta para observar los cuatro resultados, sin seleccionar filas.
+
+`0017_despues.sql` terminó sin error. Las ocho funciones: definer=false, search_path vacío, anon=false, authenticated=false, service_role=true; md5 del cuerpo idéntico al archivo:
+
+| Función | md5 |
+| --- | --- |
+| inicializar_familia | c45147014f29ac46ba5a4592c3cac799 |
+| editar_familia | 757380a5eb065fc5bb6072a7c38e854b |
+| activar_plantilla | c1871a0c45f7e43c574c9af5f2dd1072 |
+| activar_plantilla_propia | 949310329eacf71a5a39d55322c5b3ac |
+| fechas_archivo | dc57748d51761e07eed49ab39eb32356 |
+| plazo_recuperar_persona | e594ebcce9a489d991c3dee1a6c3d049 |
+| recuperar_archivo | 2cee8b2853b02b1578ab0c4d241090da |
+| generar_tareas_recurrentes | cac059f54a54da2db9b07bf40d0a01de |
+
+Asesores: 17 → 18 INFO de [RLS sin políticas](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy), únicamente la nueva tabla cerrada `plantillas_familia`; el WARN preexistente de [contraseñas filtradas](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection) sigue en 1. No se cambió esa configuración. Ningún nuevo WARN ni ERROR. No se ejecutaron pruebas QA ni DDL manual en el proyecto real.
+
+El recorrido completo pasó en CI con el navegador fijado del proyecto. Chromium local 156 no acredita la prueba de instalación PWA (`in-incognito`); no se alteró esa prueba. El recorrido nuevo final sí pasó en local, con navegación conservada y capturas actualizadas. Una ejecución local del arnés sin permisos suficientes devolvió stdout vacío en cinco subprocesos históricos; con la ejecución permitida pasó 764/764, y también en CI. No se tocaron esas pruebas.
+
+Integración de código por avance rápido desde `22a3f09` a `33d5c36`; pendiente cerrar el registro con CI y Vercel de fase-3 verdes. La matriz histórica conserva su estado anterior; el registro operativo vigente es PLAN-AVANCE-FASE-3, conforme a las acreditaciones previas.
+
+## Cierre e integración verificados
+
+Fase-3 avanzó sin fusión `22a3f096b41269628d35d58eb7ec472fdab2e2ad` → **33d5c3635abd96038e365cb08c2c12ebd98b22ba**. [Arnés 48716953451](https://github.com/valdivix-coder/norka/actions/runs/48716953451), [SQL 48716953479](https://github.com/valdivix-coder/norka/actions/runs/48716953479), [navegador completo 48716953537](https://github.com/valdivix-coder/norka/actions/runs/48716953537): success. Vercel **dpl_5pjbYyXFhx6F93yvWUppAXFBNZYq**, READY para ese SHA, rama fase-3 y target null.
+
+Se cumplen los controles de edición contextual, catálogo separado, ámbito estable, propuestas sin reasignación, revisión/idempotencia, aislamiento SQL/servidor, archivo/recuperación y accesibilidad automatizada. 3.7 cerrada; 8/11 tareas. Según el agrupamiento aprobado del plan, Hoy/Resolver/Familia completa el hito 3.3: **9/30 y 35 % ponderado**, pesos 3+5×4+3×4=35, denominador100. La matriz histórica no se reescribe ni se recertifican sus pruebas antiguas. Siguiente 3.8; no implementada en esta entrega. No se declara aprobada toda la fase 3.
+
+El commit posterior incorpora solo este registro, los cuatro documentos de estado, historial de aplicación y capturas sintéticas actualizadas tras conservar la navegación. Debe pasar arnés y Vercel antes del avance rápido final. La evidencia de navegador y SQL corresponde al código idéntico integrado arriba; los cambios posteriores son documentales.
