@@ -1232,7 +1232,7 @@
 .tarjetaEntendi{display:grid;gap:var(--e-2)}
 .pastillaEntendi{justify-self:start;padding:var(--e-1) var(--e-2);border-radius:var(--radio-completo);font-family:var(--fuente-texto);font-size:var(--t-12);font-weight:var(--peso-boton);letter-spacing:var(--espaciado-etiqueta);text-transform:uppercase;color:var(--color-ambito);background:color-mix(in srgb,var(--color-ambito) 16%,transparent)}
 .fichasEntendi,.opcionesEntendi{display:flex;flex-wrap:wrap;gap:var(--e-2)}
-.fichaEntendi{display:inline-flex;align-items:center;gap:var(--e-1);min-height:36px;padding:0 var(--e-3);border:0;border-radius:var(--radio-completo);background:var(--superficie-alta);color:var(--tinta);font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-texto)}
+.fichaEntendi{display:inline-flex;align-items:center;gap:var(--e-1);min-height:var(--toque-minimo);padding:0 var(--e-3);border:0;border-block:var(--e-1) solid transparent;border-radius:var(--radio-completo);background:var(--superficie-alta);background-clip:padding-box;color:var(--tinta);font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-texto)}
 .fichaEntendi :global(.icono){width:16px;height:16px}
 .fichaEntendi .avatar{width:24px;height:24px;font-size:var(--t-12)}
 .fichaVacia{color:var(--tinta-suave)}
@@ -1241,3 +1241,7 @@
 .opcionesEntendi button[aria-disabled="true"]{color:var(--tinta-suave)}
 .preguntaEntendi{margin:0;font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-boton);color:var(--tinta)}
 .siluetaEntendi{height:88px;border-radius:var(--radio-tarjeta);background:var(--superficie-alta)}
+/* Adenda A2 (S-10): AA en claro, zona táctil de 44 px con ficha pintada de 36 px y borde de controles en claro (guía 4.0 §4.1, §4.3, §6.1, §7.33 y §12). */
+:global(:root[data-tema="claro"]) .pastillaEntendi{color:var(--tinta)}
+:global(:root[data-tema="claro"]) .fichaEntendi,:global(:root[data-tema="claro"]) .opcionesEntendi button{box-shadow:inset 0 0 0 var(--borde-fino) var(--borde-control)}
+:global(:root[data-tema="claro"]) .opcionesEntendi button[aria-pressed="true"]{box-shadow:none}

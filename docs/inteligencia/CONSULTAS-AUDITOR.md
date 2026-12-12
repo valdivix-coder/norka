@@ -2,6 +2,8 @@
 
 ## 12-dic-2026 · S-10 · V8-4, CSS exacto frente a contraste AA y objetivos de 44 px
 
+Respuesta del auditor (12-dic-2026): CSS exacto alternativo aprobado; ver ENCARGO-IA-V8, adenda A2 a V8-4
+
 ```text
 CONSULTA AL AUDITOR · 2026-12-12 · señal S-10 · V8-4 · solicitud de adenda A2 visual
 Rama: ejecutor/v8-4-tarjeta; fase-4 avanzó sin fusión de 06458f6 a 9ffae2a por autorización literal de la propietaria. La rama de trabajo incorporó esa punta sin conflictos (merge 032efaa); no se integra esta implementación mientras el navegador no esté en verde.

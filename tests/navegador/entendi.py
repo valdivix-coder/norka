@@ -6,6 +6,15 @@ from servidor_qa import FAMILIA_ENTENDI,TOKEN_ENTENDI
 from red_qa import RedQA
 OUT=Path(os.environ["NORKA_QA_OUT"])
 REST="https://127.0.0.1:3193"
+# Adenda A2 (S-10): medidas que el CSS debe cumplir en las cuatro combinaciones.
+TINTA_CLARO="rgb(11, 10, 26)";BORDE_CONTROL_CLARO="rgb(143, 139, 155)"
+MEDIDAS_A2="""()=>{const r=document.querySelector('section[aria-label="Lo que entendí"]');if(!r)return{fichas:[],opciones:[],pastillas:[]};
+const px=v=>parseFloat(v)||0;
+const fichas=[...r.querySelectorAll('[role="group"][aria-label="Datos de la tarea"] > *')].map(e=>{const b=e.getBoundingClientRect(),c=getComputedStyle(e);
+return{texto:e.textContent,alto:b.height,bordeArriba:px(c.borderTopWidth),bordeAbajo:px(c.borderBottomWidth),pintado:b.height-px(c.borderTopWidth)-px(c.borderBottomWidth),recorte:c.backgroundClip,sombra:c.boxShadow}});
+const opciones=[...r.querySelectorAll('[role="group"]:not([aria-label="Datos de la tarea"]) button')].map(e=>({texto:e.textContent,alto:e.getBoundingClientRect().height,elegida:e.getAttribute("aria-pressed")==="true",sombra:getComputedStyle(e).boxShadow}));
+const pastillas=[...r.querySelectorAll('article > span:first-child')].map(e=>({texto:e.textContent,color:getComputedStyle(e).color}));
+return{fichas,opciones,pastillas}}"""
 def qa(ruta,datos=None):
     req=urllib.request.Request(REST+ruta,data=json.dumps(datos).encode() if datos is not None else None,headers={"Content-Type":"application/json"})
     with urllib.request.urlopen(req,context=ssl._create_unverified_context()) as r:return json.load(r)
@@ -33,6 +42,19 @@ async def main(red):
                 v=await page.evaluate("async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,nodos:v.nodes.map(n=>n.target)}))")
                 assert not v,{"ancho":ancho,"tema":tema,"paso":paso,"violaciones":v}
                 assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth"),"Desbordamiento horizontal"
+                await medir_a2(paso)
+            async def medir_a2(paso):
+                m=await page.evaluate(MEDIDAS_A2)
+                claro=tema=="claro";ctx_m={"ancho":ancho,"tema":tema,"paso":paso,"medidas":m}
+                assert m["fichas"] and m["pastillas"],ctx_m
+                for f in m["fichas"]:
+                    assert f["alto"]>=44 and f["bordeArriba"]==4 and f["bordeAbajo"]==4 and f["pintado"]>=36 and f["recorte"]=="padding-box",ctx_m
+                    assert (BORDE_CONTROL_CLARO in f["sombra"])==claro,ctx_m
+                for o in m["opciones"]:
+                    assert o["alto"]>=44,ctx_m
+                    assert (BORDE_CONTROL_CLARO in o["sombra"])==(claro and not o["elegida"]),ctx_m
+                for c in m["pastillas"]:
+                    assert (c["color"]==TINTA_CLARO)==claro,ctx_m
             await capturar("Dentista de la Sofi mañana a las 4")
             await expect(region.get_by_role("article",name="Dentista de la Sofi",exact=True)).to_be_visible()
             datos=region.get_by_role("group",name="Datos de la tarea")
