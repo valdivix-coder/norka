@@ -1,0 +1,1 @@
+select to_regclass('public.apodos') is null as apodos_ausente,to_regprocedure('public.guardar_apodos(uuid,uuid,uuid,uuid,text[])') is null as guardar_ausente,to_regprocedure('public.clave_apodo(text)') is null as clave_ausente,to_regprocedure('public.aplicar_comprension_local(uuid,uuid,uuid,jsonb)') is not null as base_0021;
