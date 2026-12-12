@@ -3,17 +3,15 @@ export function movimientoReducido() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 export function valorToken(nombre: string) {
-  return parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue(nombre),
-  );
-}
-/** 3.5: tiempo de un token en milisegundos. Chromium entrega «400ms» como «.4s» al calcular
- *  el estilo, y valorToken lo leía como 0,4. Hallazgo H-3.5-1: valorToken tiene el mismo
- *  problema en los resortes y en el cierre de hojas; se corrige aparte (cambia animaciones existentes). */
-export function msToken(nombre: string) {
   return leerToken(
     getComputedStyle(document.documentElement).getPropertyValue(nombre),
   );
+}
+/** Alias explícito para los consumidores de tiempos. H-3.5-1: todos los lectores
+ *  comparten la conversión de segundos calculados a milisegundos, también hojas,
+ *  resortes y transiciones ya entregadas. Distancias y coeficientes no cambian. */
+export function msToken(nombre: string) {
+  return valorToken(nombre);
 }
 /** Número del token; los tiempos siempre en milisegundos. */
 export function leerToken(valor: string) {

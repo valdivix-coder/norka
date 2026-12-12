@@ -1,5 +1,9 @@
 # Fase 4 · Reparto
 
+## 12-dic-2026 · 4.0 implementada, pendiente de CI completa
+
+Corregida la lectura compartida de tiempos: segundos calculados se convierten a milisegundos también en hojas, resortes y transiciones existentes. Arnés local **802/802** y build aprobados; cuatro recorridos locales claro/oscuro y normal/reducido con duración real medida, axe 0 y JS 0. [Decisiones y límites](DECISION-4-0-MOVIMIENTO.md). Falta CI completa e integración en fase-4 para cerrar H-3.5-1. Se mantienen **43 % y 11/30**; no se adelantan 4.1 ni contacto B5. Main y producción intactos; sin migraciones ni datos reales. Vuelta atrás: revert del lector mediante commit probado en fase-4, conservando evidencias.
+
 ## 12-dic-2026 · Fase 4 abierta · evidencia de cierre de producción registrada
 
 La propietaria autorizó continuar: «Continúa con lo siguiente de acuerdo a las instrucciones y documentos disponibles» (mensaje al ejecutor, 12-dic-2026). Se abre fase-4 desde el SHA de fusión **5d08c63870e9d60a5d5301254a54c857474c55c4**, conforme al dictamen S-8, Parte B. Primera tarea **4.0 · H-3.5-1**; 4.1–4.7 todavía no se implementan. Se mantiene **43 % (11/30 hitos)**, fase 3 aprobada.
