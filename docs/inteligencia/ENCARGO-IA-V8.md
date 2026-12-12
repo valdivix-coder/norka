@@ -694,6 +694,130 @@ El auditor **no** corrió el navegador completo (los otros 17 scripts) ni la CI:
 
 **No adelantes V8-5.**
 
+### Adenda A3 a V8-4 · El primer toque se pierde al hidratar (respuesta a la consulta S-5 de navegación del 12-dic-2026)
+
+**Dictamen:** la causa está confirmada con medidas y es un error del código, no de la prueba. Está en `EncabezadoReal` (`src/components/familia/PantallaReal.tsx`, líneas 29 a 35 de `1d7cc15`), es **anterior a V8-4** y no tiene relación con A1, A2 ni Plantillas. Se corrige en ese componente. `plantillas.py` **no se toca**.
+
+**Qué pasa, paso a paso** (medido por el auditor en `1d7cc15` con Chromium, sin cambiar la prueba):
+1. El navegador termina de cargar la página (evento `load`) y Playwright toca «Agregar desde plantillas». Antes desplaza la página 904 px para que el enlace se vea.
+2. Entre unos 100 y 280 ms **después** del `load`, React presenta por primera vez la pantalla. Unas veces la hidrata; otras la vuelve a dibujar porque la acción `recordarFamiliaAccion` fijó la cookie de última familia y Next mandó la interfaz actualizada (guía de Next 16, `cookies`: «effects … will re-run»).
+3. En esa primera presentación, el efecto de `EncabezadoReal` hace **siempre** `window.scrollTo({top:0})` y enfoca el `h1`, aunque nadie haya navegado.
+4. Si el dedo bajó justo antes (evento `pointerdown` sobre el enlace, con la página desplazada 904 px), la página salta a 0 antes de que el dedo suba. El `click` cae entonces sobre la `SECTION` que quedó en ese punto y no hay navegación. Es exactamente lo que vio el ejecutor: `event.target=SECTION` en el primer toque y `A` en el segundo.
+
+| Rama | Fin de carga | Primera presentación (sube al inicio y enfoca el título) | Toque | Resultado |
+|---|---|---|---|---|
+| `fase-4` @ `3b6c751` | 1138 ms | 1412 ms | 1498 ms | toque **después**: navega |
+| `ejecutor/v8-4-tarjeta` @ `1d7cc15` | 1188 ms | 1294 ms | 1273 ms | toque **antes**: se pierde |
+
+`fase-4` tiene el mismo defecto; pasaba solo porque la primera presentación caía antes del toque. En V8-4 el orden se invierte por unas decenas de milisegundos, y eso depende de cuánto tarda cada carga. El auditor no atribuye esa diferencia a un archivo concreto de V8-4, porque no la midió por archivo y no hace falta: la corrección elimina el salto en cualquier orden. Con el código actual, una persona en un teléfono lento que se desplaza y toca apenas abre la pantalla pierde su toque y vuelve al inicio. Por eso se corrige el código y no la prueba.
+
+**Hipótesis descartadas, con medida:**
+- `key={familiaId}` (ya la descartaste);
+- la cookie por sí sola: con la cookie ya puesta, el salto al inicio sigue ocurriendo en la hidratación;
+- un desplazamiento por cambio de diseño (*layout shift*): no hay ninguno con el toque.
+
+**Regla nueva** (la única que cambia): el encabezado lleva al inicio y al título **solo cuando la pantalla cambió por una navegación**. No mueve nada:
+- en la primera presentación de la ruta con que se cargó el documento, sea hidratada o redibujada;
+- al volver a montar la misma pantalla (misma ruta y misma persona).
+
+Al irse a otra ruta, la vuelta sí cuenta como navegación, aunque la pantalla intermedia no tenga encabezado (por ejemplo, Resolver). Siguen igual:
+- navegar entre pestañas, a Plantillas, a una persona o cambiar de persona: sube al inicio y enfoca el título;
+- los enlaces con `#`: no se desplazan;
+- `pantallaLista()` se llama siempre, así que las transiciones no cambian.
+
+**Código exacto** en `src/components/familia/PantallaReal.tsx`:
+- justo antes de `export function EncabezadoReal(`:
+  ```ts
+  // Clave (ruta y persona) del último encabezado presentado en este documento; null antes del primero.
+  let encabezadoPresentado: string | null = null;
+  function rutaDelDocumento() {
+    const carga = performance.getEntriesByType("navigation")[0];
+    try { return new URL(carga ? carga.name : location.href).pathname; } catch { return location.pathname; }
+  }
+  ```
+- el `useLayoutEffect` de `EncabezadoReal` queda así:
+  ```ts
+  useLayoutEffect(() => {
+    const clave = ruta + "|" + (persona?.id ?? "");
+    // Solo una navegación lleva al inicio y al título. La primera presentación del documento
+    // (hidratada o renderizada tras una actualización en segundo plano) y volver a montar la
+    // misma pantalla no mueven nada: perderían el toque de quien ya está usando la pantalla (S-5).
+    const inicial = encabezadoPresentado === null && ruta === rutaDelDocumento();
+    if (!inicial && encabezadoPresentado !== clave && !location.hash) {
+      window.scrollTo({top:0,behavior:"instant"});
+      document.querySelector<HTMLElement>("main h1")?.focus({preventScroll:true});
+    }
+    encabezadoPresentado = clave;
+    pantallaLista();
+    // Al irse a otra ruta, la vuelta cuenta como navegación aunque la pantalla nueva no tenga encabezado.
+    return () => { if (location.pathname !== ruta) encabezadoPresentado = ""; };
+  },[ruta,persona?.id]);
+  ```
+
+**Prueba de regresión nueva:** `tests/navegador/hidratacion.py`, que corre en `ejecutar.sh` justo **antes** de `plantillas.py`. No usa doble toque, `force`, `sleep` ni esperas de tiempo fijo. Hace esto, en 390 y 360 px:
+1. retiene con `page.route` **solo** los `.js` de `/_next/static/chunks/`. Los estilos pasan: si se retienen, bloquean el script en línea que revela el contenido. Así la pantalla queda visible y todavía **sin hidratar**;
+2. desplaza hasta el enlace y lo enfoca. Exige un desplazamiento mayor que 0 y que el enlace todavía no esté hidratado;
+3. suelta el JavaScript y espera **condiciones**: que el enlace y el `h1` estén hidratados, y que el navegador quede ocioso (`requestIdleCallback`). No espera un tiempo fijo;
+4. exige que el desplazamiento **no cambie** y que el foco siga en el enlace;
+5. un solo `click()`: exige la URL `/plantillas` y el foco en el título «Plantillas». Eso confirma que la navegación sigue moviendo el foco.
+
+**Segundo hallazgo (también lo encontró el auditor; la CI nunca llegó a verlo porque se detenía antes, en `plantillas.py`):** con la corrección puesta, el navegador completo se detiene después en `captura.py:59` («la primera acción de servidor fija la cookie de última familia»). Falla igual **sin** A3, así que no lo causa esta adenda. Es una carrera de la **prueba**, que V8-4 deja al descubierto. La causa, medida:
+- la línea 54 espera el fin de la sincronización de la captura por voz con `wait_for_load_state("networkidle")`. Ese estado ya se había alcanzado al cargar la página, así que la espera vuelve **al instante** y no espera nada. El auditor midió: vuelve en 0,002 s;
+- en `fase-4` la sincronización tenía una sola acción (guardar) y alcanzaba a terminar antes de `goto`. V8-4 agrega, con razón, una segunda acción: `entenderCapturaAccion` (la tarjeta «Entendí» por voz, guía §7.33). Esa acción **empieza** en la página anterior a los 0,006 s y su respuesta llega después de `goto`;
+- `expect_response` toma la **primera** acción de servidor que responde, que es esa (sin cookie), y no `recordarFamiliaAccion` (con cookie). Las dos acciones están bien; lo que falla es el punto de espera.
+
+El código no está mal: entender la captura por voz es la función que V8-4 debe agregar. Por eso aquí, como excepción y solo en esta línea, se **refuerza** la prueba histórica, sin quitar nada: antes de `networkidle` se agrega la espera del aviso visible que marca el fin real de la sincronización. En `MarcoReal`, «Tu captura quedó guardada. Por revisar.» se muestra después de guardar y, en V8-4, después de entender. La prueba sigue exigiendo exactamente lo mismo (que `recordarFamiliaAccion` fije la cookie con `httpOnly` y `Lax`), pero ahora sí espera lo que su propio comentario dice: «se espera a que termine antes de observar otra acción». Las dos líneas exactas, justo después de ese comentario y antes de `await page.wait_for_load_state("networkidle")`:
+```python
+        # S-5: networkidle ya se alcanzó al cargar y vuelve al instante; el aviso marca el fin real de la sincronización.
+        await expect(page.get_by_role("status").filter(has_text="Tu captura quedó guardada. Por revisar.")).to_be_visible()
+```
+Evidencia: `captura.py` sin cambios falla en la línea 59 sobre `1d7cc15`, con y sin A3. Con las dos líneas, **3 de 3** aprobadas sobre V8-4 y aprobada también sobre `fase-4` @ `3b6c751`: no depende de V8-4 y no relaja nada.
+
+**Archivos autorizados:** el cambio completo está en `docs/inteligencia/v8/codigo/adenda-a3.diff.txt` (huellas en la sección 13):
+- `src/components/familia/PantallaReal.tsx` (+15 −1);
+- `tests/navegador/hidratacion.py` (nuevo, 48 líneas);
+- `tests/navegador/ejecutar.sh` (+1 línea);
+- `tests/navegador/captura.py` (+2 líneas, solo las de arriba).
+
+No se toca ningún otro archivo: ni `plantillas.py`, ni otra prueba histórica, ni ninguna aserción existente; tampoco `Enlace.tsx`, `MarcoRecorrido.tsx`, `MarcoReal.tsx`, `transicion.ts`, CSS, mensajes, núcleo, datos, SQL, motor o contratos congelados. A1 y A2 quedan intactas. S-14 sigue cumplido: un archivo nuevo, unas 66 líneas.
+
+**Evidencia del auditor** (12-dic-2026), con el parche sobre `ejecutor/v8-4-tarjeta` @ `1d7cc15`, Next 16.4.6 compilado, REST QA sintético y Chromium de Playwright:
+- **sin** la corrección, `plantillas.py` sin cambios, 8 vueltas con servidor QA nuevo en cada una: **falla 7 de 8**, siempre en la línea 21 (la URL no cambia);
+- **con** la corrección, las mismas 8 vueltas: **aprobadas 8 de 8**;
+- `hidratacion.py` **sin** la corrección: falla (`antes 904`, `despues 0`). Es la contraprueba;
+- `hidratacion.py` **con** la corrección: `HIDRATACION_APROBADA` en 390 y 360, foco tras navegar en «Plantillas», sin errores de JavaScript;
+- `tsc` y `eslint --max-warnings 0` del archivo: sin errores ni avisos;
+- **navegador completo** (`ejecutar.sh` con sus 19 scripts, ya con A3 y las dos líneas de `captura.py`): **verde**, salida 0 con `set -e`, incluidos `hidratacion.py`, `plantillas.py`, `captura.py` y `entendi.py` (4 combinaciones, `"axe": 0`);
+- `npm run arnes`: 85 archivos, 935/935, verde.
+
+El auditor **no** corrió la CI ni publicó nada en tu rama. Su Chromium local (Playwright 1.63) no es el de la CI (Playwright 1.51): la CI es la que acredita.
+
+**Cómo continúas V8-4** (en `ejecutor/v8-4-tarjeta`):
+1. Trae `fase-4` con esta adenda: `git fetch origin fase-4 && git merge --no-edit origin/fase-4`. Si hay conflicto: S-10.
+2. Bajo tu consulta S-5 en `docs/inteligencia/CONSULTAS-AUDITOR.md` anota: «Respuesta del auditor (12-dic-2026): causa confirmada en EncabezadoReal; ver ENCARGO-IA-V8, adenda A3 a V8-4».
+3. Comprueba las huellas **antes** de aplicar. `sha256sum src/components/familia/PantallaReal.tsx tests/navegador/ejecutar.sh tests/navegador/captura.py` debe dar:
+   - `545f8fac653385b75a310e8721f35757b72b56f264e2832d4292c8d0efb2b3e7`;
+   - `1377c2ca13941379185b3b79db7aecefd5d670082aa135976259c1c74a4cd996`;
+   - `e5db36ca06fd71b4c3b06a327b24f508852126b5ef69418edb2b60ca06ee3102`.
+
+   Además, `tests/navegador/hidratacion.py` no debe existir. Si algo no coincide: V-1, y no apliques nada.
+4. `git apply docs/inteligencia/v8/codigo/adenda-a3.diff.txt`. Comprueba **después**:
+   - `03c0bb7b9af914cff1128ae62f5b4a070d12d05a91af6dd11c2013335ee7eb0b` (`PantallaReal.tsx`);
+   - `da914ac77a49122eb27e202b2568b73f1fa3329262541667a8bb737001401946` (`ejecutar.sh`);
+   - `d5f098d55ccd5a8a83dc0f058ee80f19875fa4bf2ecd662440076b657fcc3365` (`captura.py`);
+   - `fb9ad46ec1f62b975e56319fe91eb2bc14a9794506961049baf8f6a64b91fd57` (`hidratacion.py`). Las huellas de A2 (`interfaz.module.css` y `entendi.py`) tienen que seguir iguales. Si `git apply` no está a tu alcance (N2), haz los mismos cambios a mano y verifica las mismas huellas.
+5. `npm run arnes`: lo esperado es 935 o más, todo verde.
+6. `npm run build` y el **navegador completo** (`tests/navegador/ejecutar.sh`, ahora 19 scripts) en verde, incluidos `hidratacion.py` (`HIDRATACION_APROBADA`), `plantillas.py`, `captura.py` y `entendi.py` (4 combinaciones, `"axe": 0`). Guarda en `docs/fases/evidencia-v8-4/S5-RESUELTO.json`: la salida de `hidratacion.json` y `entendi.json`, las huellas de los pasos 3 y 4, y el SHA de tu commit.
+7. CI (`arnes` y `navegador-fase-1`) en verde sobre tu commit, con una sola ejecución normal (sin reintentos a ciegas), y Vercel en READY. Si `navegador-fase-1` falla, lee el registro: si es `plantillas.py:21`, `captura.py:59` o `hidratacion.py`: S-5 con el registro, y no reintentes.
+8. Integra en `fase-4` por avance rápido (A-6): `PATCH /repos/valdivix-coder/norka/git/refs/heads/fase-4` con `{"sha":"<sha de tu rama>","force":false}`. Si no es avance rápido: S-13.
+9. Actualiza `docs/IMPLEMENTATION_STATUS.md`, `docs/AHORA.md` y `docs/fases/FASE-4.md` con evidencia, límites y vuelta atrás. Pide a la propietaria la prueba del apartado 2 en el teléfono, **en tema oscuro y en tema claro** (Perfil › Apariencia). Agrega a esa prueba un punto: «abre Familia, desplázate hasta abajo apenas cargue y toca una vez “Agregar desde plantillas”: tiene que abrir Plantillas al primer toque».
+
+**Hecho cuando:** se cumple todo el «Hecho cuando» de V8-4 y de A2, más `hidratacion.py`, `plantillas.py` y `captura.py` en verde dentro del navegador completo y de la CI. V8-4 **no se acredita** hasta que la propietaria escriba que su prueba en el teléfono salió bien.
+
+**Vuelta atrás:** `git revert` del commit que aplica A3. Es solo un componente y una prueba; no hay datos ni migraciones que deshacer.
+
+**No adelantes V8-5.**
+
 ### V8-5 · Vista previa mientras escribe, pregunta previa y «Por revisar» de un toque
 
 **Rama:** `ejecutor/v8-5-vista-previa`.
@@ -1062,6 +1186,7 @@ Después de agregar los textos, corre la prueba de palabras prohibidas del arné
 | `codigo/comprension-recurrencia.test.ts.txt` (adenda A1) | `1b455289b570a3395b33270f06e06b4f1c30908bf920c20108a48bfc9006b713` |
 | `codigo/comprension-a1.diff.txt` (adenda A1, solo lectura) | `8e822d44556b8537a4cf36b50078e9c6fe77b4f463cebd072541e4f1ecaba7a2` |
 | `codigo/adenda-a2.diff.txt` (adenda A2; se aplica con `git apply` sobre `8186e69`) | `da876ccea09963cc1bc4440d0108d787c87cde75c44a34690af0caa2e28903b6` |
+| `codigo/adenda-a3.diff.txt` (adenda A3; se aplica con `git apply` sobre `1d7cc15`) | `648a09849d66251b7c585b2009df823d13f8924846d4389d9d2de2afe62be12a` |
 
 **Cómo los probó el auditor (12-dic-2026):**
 - **SQL:** PostgreSQL 16 aislado, con los privilegios por omisión de Supabase simulados igual que la CI. Pasos:
