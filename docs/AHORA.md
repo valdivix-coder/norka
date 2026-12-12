@@ -1,5 +1,18 @@
 # Ahora
 
+## 12-dic-2026 · V8-4/A2 visual aprobada en pruebas · S-5 en navegador completo
+
+Autorización literal de la propietaria: «Autorizo integrar claude/adenda-v8-4-a2 en fase-4.» Ejecutado **fase-4 9ffae2a → 3b6c751131f36b2fb199cf3ba22d7d00ecc9b404**, por avance rápido. Adenda incorporada en ejecutor/v8-4-tarjeta; respuesta exacta anotada bajo S-10 visual. Parche aplicado con `git apply`, código **f318479aca0e2d5924a64c843093421c9c8bb99e**. Las cuatro huellas antes/después coinciden con A2. Solo cambian CSS y prueba A2, más la respuesta documental; no se alteran motor, contratos congelados ni migraciones. A1 conserva sus dos copias exactas.
+
+**Arnés 935/935, 85 archivos**, TypeScript/linter aprobados; [CI 49001464223](https://github.com/valdivix-coder/norka/actions/runs/49001464223) success. Build aprobado. `ENTENDI_APROBADO`: cuatro combinaciones (390/360, oscuro/claro), pasos 1–7 y 6a–6d, **axe 0 y errores_js=[]**, con medidas A2 de alto/bordes/recorte/tinta/sombras. Guía 4.0 §§4.1, 4.3, 6.1, 7.33 y 12. Resultado, huellas, SHA y límites en **evidencia-v8-4/S10-A2-RESUELTO.json** (nuevo, exigido explícitamente por A2 paso 6); antecedente CONTRASTE intacto. Vercel **dpl_BVie9rp1b7xjgnTaDj8xMEJ78WoR**, READY, target null.
+
+**No se cumple la puerta del navegador completo:** [run 49001464297](https://github.com/valdivix-coder/norka/actions/runs/49001464297) failure en **plantillas.py:21**, antes de llegar a Entendí. Tocar «Agregar desde plantillas» deja la URL en Familia. Reproducido con el script histórico intacto en local; instrumentación sintética separada registra primer clic en SECTION, sin petición de navegación; el segundo sí llega a A y navega. La causa queda NO VERIFICADA. Una hipótesis acotada (retirar la clave añadida al contenedor) no corrigió el fallo y fue restaurada, sin cambios persistentes. No se cambian esperas/aserciones ni se acepta el segundo clic. **S-5 registrada arriba en CONSULTAS-AUDITOR.md** con evidencia y pedido de corrección en código y alcance, sin relanzar CI a ciegas.
+
+NO VERIFICADO: recorrido completo aprobado e iPhone físico; se comprobarán tras resolver S-5, con los 18 scripts, CI y luego prueba de la propietaria en ambos temas. Obstáculos locales de herramientas conservados: ffmpeg ausente, diferencia PWA del Chromium del sistema y fallo de espacio al preparar el navegador de CI; no se confunden con el fallo de Plantillas reproducido. Entorno temporal retirado y espacio recuperado. **La implementación no se integra en rojo**: fase-4 queda en 3b6c751; rama de trabajo conserva el código para revisión. Ninguna migración nueva; SQL no cambia (referencia 48941465218 success). Sin Gemini, datos familiares reales, variables, main ni producción.
+
+**43 % ponderado (11/30), 4/12 entregas V8 cerradas; V8-4 pendiente, no se acredita 5/12.** Fase 4 abierta, sin cierre adicional de Reparto. Vuelta atrás: revertir f318479 en la rama de trabajo para retirar A2; revierte CSS y la prueba, sin DDL ni datos. Fase-4 todavía no lleva la tarjeta. Sigue dictamen S-5 y terminar V8-4; no se adelanta V8-5 ni se pide probar una entrega no integrada.
+
+
 ## 12-dic-2026 · V8-4 implementada para revisión · nueva S-10 visual, sin cierre
 
 Autorización textual de la propietaria: «Autorizo integrar claude/adenda-v8-4 en fase-4». Ejecutado avance rápido **06458f6 → 9ffae2a**, luego incorporación sin conflictos en **ejecutor/v8-4-tarjeta** (merge **032efaa**). La respuesta exacta del auditor está bajo la consulta de recurrencia. A1 copiada con `cp`, sin editar originales ni copias: comprensión **ac3fab78f36e1245a96c23d552480c9e3d893cdc40e7e610559d335e83e325b5** y pruebas **1b455289b570a3395b33270f06e06b4f1c30908bf920c20108a48bfc9006b713**. Ambas parejas SHA-256 idénticas; arnés de A1 **913/913**.

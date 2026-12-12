@@ -1,0 +1,71 @@
+{
+  "fecha": "2026-12-12",
+  "commit": "f318479aca0e2d5924a64c843093421c9c8bb99e",
+  "adenda": "3b6c751131f36b2fb199cf3ba22d7d00ecc9b404",
+  "entendi": {
+    "casos": [
+      {
+        "ancho": 390,
+        "tema": "oscuro",
+        "pasos": "1-7 y 6a-6d",
+        "axe": 0
+      },
+      {
+        "ancho": 360,
+        "tema": "oscuro",
+        "pasos": "1-7 y 6a-6d",
+        "axe": 0
+      },
+      {
+        "ancho": 390,
+        "tema": "claro",
+        "pasos": "1-7 y 6a-6d",
+        "axe": 0
+      },
+      {
+        "ancho": 360,
+        "tema": "claro",
+        "pasos": "1-7 y 6a-6d",
+        "axe": 0
+      }
+    ],
+    "errores_js": []
+  },
+  "huellas": {
+    "antes": {
+      "interfaz.module.css": "86626b7f4957fc5ba9b2fe259ea916a6eb99ca32c9644e4c6514508c58388f32",
+      "entendi.py": "3cb4408dcaad5042c901be3d278c2e74c2b143533b7069b9e5bca6afc5d20523"
+    },
+    "despues": {
+      "interfaz.module.css": "d26a3e79c9bb538a1271bad0f487341820d359940707a3f08f0b760dbdbbe6d2",
+      "entendi.py": "cdd46d00ec5ea2e202d6c90550f6357b0767ee255c33c1b6cde51383c6bb2d5c"
+    }
+  },
+  "entorno_visual": "Chromium 156.0.8078.79, Playwright 1.62.0, axe-core 4.10.3; Next build y REST QA local sintético; parche A2 exacto, medidas A2 sin cambios.",
+  "arnes": {
+    "pruebas": 935,
+    "archivos": 85,
+    "run": 49001464223,
+    "conclusion": "success"
+  },
+  "navegador_completo": {
+    "run": 49001464297,
+    "conclusion": "failure",
+    "prueba": "tests/navegador/plantillas.py:21",
+    "esperado": "/familia/<familia QA>/plantillas",
+    "actual": "/familia/<familia QA>",
+    "local": "Mismo fallo reproducido con la prueba histórica intacta; no se cambia ni se integra."
+  },
+  "diagnostico_navegacion": {
+    "primer_click": "event.target=SECTION, sin href y navigator.onLine=true; no hay petición a /plantillas; URL sin cambio tras 10 s.",
+    "segundo_click": "event.target=A, href=/familia/<familia QA>/plantillas; hay peticiones GET y la navegación termina en /plantillas.",
+    "causa": "NO VERIFICADA; no se acredita una causa de desplazamiento o hidratación sin dictamen S-5.",
+    "hipotesis_descartada": "Retirar key={familiaId} del MarcoReal no corrige la prueba. Cambio restaurado; no está en el commit."
+  },
+  "limite": "S-10 visual resuelta en el recorrido específico; V8-4 NO cerrada ni integrada. S-5 por navegador completo rojo. Prueba física pendiente; no se acredita 5/12.",
+  "vercel": {
+    "id": "dpl_BVie9rp1b7xjgnTaDj8xMEJ78WoR",
+    "estado": "READY",
+    "target": null
+  }
+}

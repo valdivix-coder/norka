@@ -1,5 +1,19 @@
 # Consultas al auditor
 
+## 12-dic-2026 · S-5 · V8-4/A2, navegador completo se detiene en Plantillas
+
+```text
+CONSULTA AL AUDITOR · 2026-12-12 · señal S-5 · V8-4/A2
+Rama: ejecutor/v8-4-tarjeta, código f318479aca0e2d5924a64c843093421c9c8bb99e. Fase-4 avanzó por autorización literal de 9ffae2a a 3b6c751131f36b2fb199cf3ba22d7d00ecc9b404 (solo adenda); no se integró la implementación con CI roja. El SHA documental posterior figura en la punta de la rama.
+A1 y A2 incorporadas. Respuesta A2 anotada bajo S-10 visual. git apply aplicado y cuatro huellas antes/después idénticas a A2. Arnés 935/935, 85 archivos; CI 49001464223 success. Build aprobado. Recorrido específico entendi.py: ENTENDI_APROBADO, cuatro combinaciones, pasos 1–7 y 6a–6d, medidas A2 correctas, axe 0, errores_js=[]. Resultado y huellas en docs/fases/evidencia-v8-4/S10-A2-RESUELTO.json. Antecedente S10-A2-CONTRASTE.json intacto. Vercel dpl_BVie9rp1b7xjgnTaDj8xMEJ78WoR READY, target null.
+Puerta que falla: navegador COMPLETO, run 49001464297, job 150718977915. Llegó a plantillas.py y falló en línea 21: to_have_url(base+'/plantillas'); la URL sigue en /familia/00000000-0000-4000-8000-000000000011. Artefacto 16628013334: https://github.com/valdivix-coder/norka/actions/runs/49001464297/artifacts/16628013334. Ningún reintento de CI ni cambio a la prueba histórica.
+Reproducción local: el mismo script intacto plantillas.py falla en línea 21 para la familia QA 00000000-0000-4000-8000-000000000001. Instrumentación separada, fuera del repo, sin alterar aserciones: el primer clic emite event.target=SECTION, no un enlace; navigator.onLine=true y no se pide /plantillas. Tras 10 s permanece en Familia. Un segundo clic sobre el enlace emite target=A y sí navega a /plantillas. No se toma el segundo clic como éxito de aceptación.
+Hipótesis descartada: quitar únicamente key={familiaId}, añadido por V8-4 al MarcoReal, no corrige el fallo. Se restauró el archivo byte a byte; no se guarda ese cambio. Causa de pérdida del primer toque NO VERIFICADA: no se presupone desplazamiento, hidratación ni fallo del marco. No parece correcto añadir esperas o doble clic a una prueba que debe validar un toque.
+Entorno: dos obstáculos locales distintos de la app (ffmpeg faltante, y Chromium del sistema con error PWA in-incognito); se preparó Playwright 1.51/Chromium 134 como CI, pero agotó espacio y sufrió Page crashed. El entorno temporal se retiró y se recuperó espacio. El fallo CI de Plantillas se reprodujo con Chromium del sistema en un script aislado, independiente de esos obstáculos. La tarjeta Entendí sí pasa sus cuatro combinaciones localmente.
+Solicito: dictamen/encargo ejecutable para diagnosticar y corregir la pérdida del primer toque en CÓDIGO, conservando la prueba y sin relanzar CI a ciegas. Identifica alcance autorizado si requiere archivos fuera de V8-4 (por ejemplo Enlace, MarcoRecorrido/transición o PersonasReales) y una prueba de regresión sin esperas artificiales, sin force ni segundo clic. Mantén A1, parche y huellas A2, todos los criterios del navegador completo y el cierre V8-4 pendiente de la propietaria. Después: arnés/build/navegador completo verdes, CI/Vercel verdes, avance rápido y teléfono en oscuro/claro. Sin migraciones ni cambios del motor/contratos congelados; no V8-5.
+Estado: S-10 visual resuelta en el recorrido específico; S-5 pendiente. V8-4 NO cerrada, NO integrada; 43 % (11/30), 4/12 entregas V8 cerradas. Sin Gemini, datos familiares reales, main ni producción.
+```
+
 ## 12-dic-2026 · S-10 · V8-4, CSS exacto frente a contraste AA y objetivos de 44 px
 
 Respuesta del auditor (12-dic-2026): CSS exacto alternativo aprobado; ver ENCARGO-IA-V8, adenda A2 a V8-4
