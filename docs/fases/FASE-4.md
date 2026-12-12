@@ -1,5 +1,12 @@
 # Fase 4 · Reparto
 
+## 12-dic-2026 · V8-1 · migraciones aprobadas en comprobación
+
+Autorizaciones textuales ya recibidas: «Autorizo aplicar la migración 0021» y «Autorizo aplicar la migración 0022»; integración V8 en fase-4 autorizada con arnés, navegador y SQL verdes. La propietaria confirma V8-1 y autoriza continuar V8-2 tras terminarla (mensaje al ejecutor del 12-dic-2026). Base fase-4 **550b27fd7fdb6f7e42099b207a95db8b8a8a7c2a**; sus tres flujos integrados success: arnés **48919667459**, SQL **48919667518**, navegador **48919667450**. V8-0 y 4.0 cerradas; S-5 resuelta.
+
+Copias byte a byte de 0021/0022 y sus seis verificaciones, huellas coincidentes con ENCARGO-IA-V8 §13. SQL CI incluye las cuatro verificaciones nuevas antes de la semana simulada. Arnés local **802/802**, 78 archivos, tipos/lint aprobados. SQL local NO VERIFICADO: el contenedor no pudo crearse por espacio insuficiente, sin llegar a ejecutar SQL; se exige CI aislada verde antes de aplicar. Supabase: historial hasta 0020; todavía sin 0021/0022. No se leen filas familiares ni se ejecutan pruebas sintéticas en el proyecto real.
+
+0021 prepara comprensión local, corrección y pistas por familia; 0022 apodos opcionales. No se conectan todavía a la interfaz. **43 % (11/30), sin nuevo hito**. Sin Gemini, main ni producción Vercel. NO VERIFICADO: aplicación real y funciones futuras, pendientes de sus etapas. Vuelta atrás: dejar de llamar a las funciones (aún sin consumidores), conservar filas; reversión DDL solo con otra migración revisada por el auditor.
 
 ## 12-dic-2026 · V8-0 · cierre de 4.0 preparado para integración
 
