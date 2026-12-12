@@ -1,5 +1,22 @@
 # Ahora
 
+## 12-dic-2026 · Encargo IA V8 listo para el ejecutor (auditor)
+
+La propietaria aprobó la sugerencia de IA universal familiar, aceptó todas las recomendaciones y aprobó las migraciones: «Apruebo la sugerencia. También autorizo la aceptación de todas las recomendaciones. Apruebo la implementación de migraciones…» (conversación con el auditor, 12-dic-2026). El auditor dejó el encargo **`docs/inteligencia/ENCARGO-IA-V8.md`** (tareas V8-0 a V8-11) y el material probado en `docs/inteligencia/v8/`:
+- migraciones **0021** (comprensión local, ajuste de un toque, pistas por familia) y **0022** (apodos), con sus verificaciones. Probadas en PostgreSQL 16 aislado con los privilegios por omisión de Supabase, junto con todas las verificaciones de la CI: sin fallas. **Todavía no están aplicadas en Supabase**;
+- motor local `entender-cl` en español de Chile, con 35 pruebas propias y una guarda de corpus. Con el motor dentro de `src/`, el arnés pasó: 79 archivos, 832 pruebas;
+- medición de desarrollo en los 189 casos sintéticos: 189/189 acciones bien contadas, persona 94 %, fecha 95 %, hora 93 %, ámbito 90 %, **0 datos inventados**. Es una línea base de desarrollo, **no** una aceptación: la aceptación es el corpus humano sellado de V8-8.
+
+Sin Gemini, sin costo, sin datos familiares, sin tocar `main`, producción ni `evals/solicitud*.json`. Dictamen S-5 de la tarea 4.0: opción A aprobada (encargo V8, tarea V8-0). La tabla de apodos de 0022 reemplaza la columna de arreglo que proponía `RUTA-IA-UNIVERSAL-V8.md` (rama `claude/plan-ia-universal`). Se mantiene **43 % (11/30)**; ningún hito cambia.
+
+NO VERIFICADO: comportamiento en Supabase real de 0021 y 0022 (se verifica en V8-1 con `_antes` y `_despues`); interfaz «Entendí» (aún no existe; V8-4). Vuelta atrás: revertir el commit del encargo; no cambia código ejecutable.
+
+## 12-dic-2026 · V8-0 en validación · S-5 resuelta por el auditor
+
+Integración autorizada del encargo: **b72485e → 50f35a15c461b5f7e18ee60a6bf8d04c36d2bf91** por avance rápido de fase-4; arnés del auditor **48917318304 success**. Se conserva la rama de 4.0, punta inicial d355565, y se incorpora el encargo con la fusión limpia **67d1e8c41b3969e613d1359ed614d05b24641a01**, prescrita por V8-0.
+
+Opción A aplicada exactamente: tres clics de inicio de voz pasan a espera normal (3 → 0 forzados); los dos envíos mantienen force=True (2 → 2), sin cambiar aserciones ni tiempos. fase-4 queda habilitada en SQL y navegador. Arnés local **802/802** y SQL aislado aprobados; navegador completo en ejecución. V8-0 no se cierra hasta comprobar los tres flujos en success en la punta integrada. Se mantiene **43 % (11/30)**; sin migraciones, Gemini, main ni producción. Vuelta atrás: git revert del commit de V8-0.
+
 ## 12-dic-2026 · 4.0 bloqueada por S-5 · no integrada
 
 La corrección de H-3.5-1 está en `ejecutor/fase4-4-0-movimiento-2026-12-12`, código **9dcf69a**; arnés **802/802** en verde y las cuatro mediciones nuevas aprobadas también en CI. El navegador completo **48903813079 falló** en `captura.py:51`: el clic forzado intenta tocar «Capturar por voz» mientras la hoja está fuera del viewport durante su entrada correcta de 320 ms. Se requiere revisión S-5 antes de cambiar la sincronización de una prueba anterior; propuesta de tres líneas preparada y **NO aplicada**, sin quitar asserts ni reducir tiempos.

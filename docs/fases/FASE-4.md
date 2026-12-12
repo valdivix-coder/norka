@@ -27,3 +27,23 @@ NO VERIFICADO: Google en producción (solo la propietaria puede probarlo con su 
 3. **4.2** Avisos y contador; **4.3** avisos al teléfono; **4.4** núcleo de carga; **4.5** Equilibrio; **4.6** sugerencia de traspaso; **4.7** prueba de comprensión con cinco personas.
 
 B5 aceptadas y diferidas: fechas legibles y saludo de teléfono propio en contacto de tarea, recorrido del wa.me real; aclarar en DECISION-3-10 el límite semanal por destinatario. No se adelantan en 4.0. La puerta de fase 4 exige 4.7 y la frase de aprobación de la propietaria. No se da por recibida.
+
+## Pista V8
+
+Rige docs/inteligencia/ENCARGO-IA-V8.md, leído completo. Autorizaciones textuales recibidas en el mensaje de la propietaria al ejecutor, 12-dic-2026:
+
+> Autorizo integrar claude/encargo-ia-v8 en fase-4
+>
+> Autorizo integrar en fase-4 cada entrega V8 con arnés, navegador y SQL verdes, sin tocar evals/solicitud*.json
+>
+> Autorizo aplicar la migración 0021
+>
+> Autorizo aplicar la migración 0022
+>
+> Autorizo el piloto de IA solo para mi familia con seudonimización y consentimiento
+>
+> Cierra la línea V7.8 como antecedente
+>
+> Acepto el glosario familiar opcional
+
+V7.8.x/R1/R2/D2 se conservan como antecedente cerrado, sin borrar ramas ni abrir la reserva R2. El piloto queda reservado a V8-9/V8-10 con sus frases de Gemini y consentimiento; no se activa en V8-0. Las migraciones 0021/0022 quedan autorizadas para V8-1, sin aplicarlas ahora. V8-0 resuelve S-5 y prepara la CI. Estado en validación: no se cierra 4.0 hasta que arnés, navegador y SQL estén verdes en el commit integrado. Avance 43 % (11/30); ningún hito nuevo acreditado. Vuelta atrás de V8-0: git revert del commit; sin cambios de base de datos.

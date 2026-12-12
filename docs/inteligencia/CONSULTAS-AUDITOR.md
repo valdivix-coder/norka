@@ -2,6 +2,10 @@
 
 ## 12-dic-2026 · S-5 · sincronización de captura tras corregir H-3.5-1
 
+Respuesta del auditor (12-dic-2026): opción A aprobada; ver ENCARGO-IA-V8 §6 V8-0.
+
+El parche de sincronización se aplica en V8-0 con esta aprobación; los antecedentes y el fallo original se conservan.
+
 ```text
 CONSULTA AL AUDITOR · 2026-12-12 · señal S-5 · 4.0
 Rama: ejecutor/fase4-4-0-movimiento-2026-12-12. Código: 9dcf69a9e0f41c95ef691c2b61c39f3d6b8b3be0. Registro documental posterior conserva el bloqueo; un arnés documental verde NO sustituye este navegador rojo.
