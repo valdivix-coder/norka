@@ -1,5 +1,28 @@
 # Fase 4 · Reparto
 
+## 12-dic-2026 · V8-2 · motor local copiado y probado
+
+La propietaria autorizó V8-1 y continuar V8-2 tras terminarla, en su mensaje al ejecutor del 12-dic-2026. Se ejerce esa autorización explícita para estas dos tareas en esta respuesta, conservando ramas y puertas separadas. **V8-1 cerrada**: avance rápido **550b27f → 8523bffdaeb53295ae125743bd5d4c46534435e3**, con [arnés 48940768977](https://github.com/valdivix-coder/norka/actions/runs/48940768977), [SQL 48940769007](https://github.com/valdivix-coder/norka/actions/runs/48940769007) y [navegador completo 48940767707](https://github.com/valdivix-coder/norka/actions/runs/48940767707), success. Vercel **dpl_7siGP652dbqo4ZwMGDoc21xRX29M**, READY, SHA 8523bff, target null, gru1. 0021/0022 aplicadas y verificadas, versiones 20261212061438 y 20261212061506; historial con huellas completas, cinco cuerpos md5 idénticos y solo dos INFO nuevos esperados. No se ejecutaron pruebas ni se leyeron filas familiares en Supabase.
+
+Rama **ejecutor/v8-2-motor-local**, desde esa misma punta de fase-4. Tres copias exactas, sin cambios, de `docs/inteligencia/v8/codigo/`: motor entender-cl y dos archivos de pruebas. Las **36/36** pruebas específicas pasan y la medición es exactamente la línea base aprobada:
+```text
+MEDICION_LOCAL_V8 {"casos":189,"conteo":189,"acciones":236,"ambito":212,"persona":223,"fecha":224,"hora":219,"personaInventada":0,"fechaInventada":0,"horaInventada":0}
+```
+
+Huellas SHA-256, idénticas en original y copia:
+```text
+b1daa59d17e7702835b297c80afbb5b396eef8adb14fffd63c5e0859a91961c3  docs/inteligencia/v8/codigo/entender-cl.ts.txt
+b1daa59d17e7702835b297c80afbb5b396eef8adb14fffd63c5e0859a91961c3  src/core/usecases/entender-cl.ts
+c4491be105717146f4a23187ea5aeb3555a11db2b5ca4c3a6ec34b34d291289d  docs/inteligencia/v8/codigo/entender-cl.test.ts.txt
+c4491be105717146f4a23187ea5aeb3555a11db2b5ca4c3a6ec34b34d291289d  tests/arnes/entender-cl.test.ts
+67c1423ec02dd1103f614b5624529de621b2d4b309cfef9d8b558fab50abd50d  docs/inteligencia/v8/codigo/entender-cl-corpus.test.ts.txt
+67c1423ec02dd1103f614b5624529de621b2d4b309cfef9d8b558fab50abd50d  tests/arnes/entender-cl-corpus.test.ts
+```
+
+Son **mediciones de desarrollo**, no aceptación. El examen humano sellado corresponde a V8-8. Todavía nadie llama al motor: no cambia la captura ni existe aún la tarjeta «Entendí» (V8-4). NO VERIFICADO: uso integrado con datos/acciones de servidor (V8-3), interfaz y funcionamiento físico en iPhone. Arnés local **838/838, 80 archivos**, tipos/lint aprobados. Falta cerrar CI e integración V8-2. **43 % (11/30)**; sin hito nuevo, Gemini, main ni producción Vercel. Vuelta atrás: git revert de V8-2; sin consumidores ni cambios adicionales de base de datos. Las migraciones quedan sin llamar; cualquier reversión DDL requiere otra migración revisada.
+
+Consulta sobre olas y bote: `EntradaUnica` usa `MarDeBienvenida` en `/` y `/entrar` (entregado en fase 2); con sesión redirige a la familia y con movimiento reducido queda quieto. La guía §7.30/§7.31/§8.4 también pide mar calculado en Hoy y Pronóstico; no está implementado ni tiene una tarea explícita en el mapa actual. **NO VERIFICADO: fase/tarea asignada al mar familiar; falta ubicarla en el plan con el auditor.** No se incluye en V8-1/V8-2 ni se acredita como entregado.
+
 ## 12-dic-2026 · V8-1 · 0021 y 0022 aplicadas y verificadas
 
 Rama ejecutor/v8-1-migraciones desde fase-4 @ 550b27f. Código SQL **ab188b3537a5457ea558b01343d1d91b5700c9f8**: [SQL 48940372401](https://github.com/valdivix-coder/norka/actions/runs/48940372401) success; arnés **802/802**, tipos/lint aprobados. Los ocho archivos copiados conservan exactamente las huellas del encargo §13. La aplicación usa los mismos bytes, sin modificar SQL ni datos familiares. Integración por avance rápido pendiente de las comprobaciones finales, incluido navegador completo.
@@ -82,3 +105,24 @@ Rige docs/inteligencia/ENCARGO-IA-V8.md, leído completo. Autorizaciones textual
 > Acepto el glosario familiar opcional
 
 V7.8.x/R1/R2/D2 se conservan como antecedente cerrado, sin borrar ramas ni abrir la reserva R2. El piloto queda reservado a V8-9/V8-10 con sus frases de Gemini y consentimiento; no se activa en V8-0. Las migraciones 0021/0022 quedan autorizadas para V8-1, sin aplicarlas ahora. V8-0 resuelve S-5 y prepara la CI. Arnés, SQL y navegador completos success en d92a089; cierre preparado para integración: no se cierra 4.0 hasta que arnés, navegador y SQL estén verdes en el commit integrado. Avance 43 % (11/30); ningún hito nuevo acreditado. Vuelta atrás de V8-0: git revert del commit; sin cambios de base de datos.
+
+## Evidencia V8-1 · SHA-256 original y copia
+
+```text
+f7e5317b974d87ce95d60e62931b918342286492857337dd621ed79e0f308a81  docs/inteligencia/v8/sql/0021_antes.sql
+913a21d852acc1ae7c994aec3ecb295bcbad875d37f618c5ed41cf7be2077844  docs/inteligencia/v8/sql/0021_comprension_local.sql
+dc5c96412ba41102ff95b8d13be6259bf9f40c0c21ce0fc195ea2b22b29b2bfd  docs/inteligencia/v8/sql/0021_despues.sql
+8cdb8f5ac4192ad77644294ab0bf88424ee1324e217937f37581d8f7643afb8a  docs/inteligencia/v8/sql/0021_prueba.sql
+6df7f7d5521599b59c93130eb06e88ee8a7ece695a1e43ff3e1a3bc59271292a  docs/inteligencia/v8/sql/0022_antes.sql
+3e625da647855110a661e802890e5bdb927de305b905e55be9e2b710ea878c1e  docs/inteligencia/v8/sql/0022_apodos.sql
+f0d4b3b609c54ff0398bd947c8ad601f95043c428fea767c7159716612e3a9b7  docs/inteligencia/v8/sql/0022_despues.sql
+2697c0dd28da2f49b5e1897dfbfe3ecdfcecccf633ec62ad823c6d95f3fa055f  docs/inteligencia/v8/sql/0022_prueba.sql
+913a21d852acc1ae7c994aec3ecb295bcbad875d37f618c5ed41cf7be2077844  supabase/migrations/0021_comprension_local.sql
+3e625da647855110a661e802890e5bdb927de305b905e55be9e2b710ea878c1e  supabase/migrations/0022_apodos.sql
+f7e5317b974d87ce95d60e62931b918342286492857337dd621ed79e0f308a81  supabase/verificaciones/0021_antes.sql
+dc5c96412ba41102ff95b8d13be6259bf9f40c0c21ce0fc195ea2b22b29b2bfd  supabase/verificaciones/0021_despues.sql
+8cdb8f5ac4192ad77644294ab0bf88424ee1324e217937f37581d8f7643afb8a  supabase/verificaciones/0021_prueba.sql
+6df7f7d5521599b59c93130eb06e88ee8a7ece695a1e43ff3e1a3bc59271292a  supabase/verificaciones/0022_antes.sql
+f0d4b3b609c54ff0398bd947c8ad601f95043c428fea767c7159716612e3a9b7  supabase/verificaciones/0022_despues.sql
+2697c0dd28da2f49b5e1897dfbfe3ecdfcecccf633ec62ad823c6d95f3fa055f  supabase/verificaciones/0022_prueba.sql
+```

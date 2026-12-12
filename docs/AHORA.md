@@ -1,5 +1,28 @@
 # Ahora
 
+## 12-dic-2026 · V8-2 · motor local copiado y probado
+
+La propietaria autorizó V8-1 y continuar V8-2 tras terminarla, en su mensaje al ejecutor del 12-dic-2026. Se ejerce esa autorización explícita para estas dos tareas en esta respuesta, conservando ramas y puertas separadas. **V8-1 cerrada**: avance rápido **550b27f → 8523bffdaeb53295ae125743bd5d4c46534435e3**, con [arnés 48940768977](https://github.com/valdivix-coder/norka/actions/runs/48940768977), [SQL 48940769007](https://github.com/valdivix-coder/norka/actions/runs/48940769007) y [navegador completo 48940767707](https://github.com/valdivix-coder/norka/actions/runs/48940767707), success. Vercel **dpl_7siGP652dbqo4ZwMGDoc21xRX29M**, READY, SHA 8523bff, target null, gru1. 0021/0022 aplicadas y verificadas, versiones 20261212061438 y 20261212061506; historial con huellas completas, cinco cuerpos md5 idénticos y solo dos INFO nuevos esperados. No se ejecutaron pruebas ni se leyeron filas familiares en Supabase.
+
+Rama **ejecutor/v8-2-motor-local**, desde esa misma punta de fase-4. Tres copias exactas, sin cambios, de `docs/inteligencia/v8/codigo/`: motor entender-cl y dos archivos de pruebas. Las **36/36** pruebas específicas pasan y la medición es exactamente la línea base aprobada:
+```text
+MEDICION_LOCAL_V8 {"casos":189,"conteo":189,"acciones":236,"ambito":212,"persona":223,"fecha":224,"hora":219,"personaInventada":0,"fechaInventada":0,"horaInventada":0}
+```
+
+Huellas SHA-256, idénticas en original y copia:
+```text
+b1daa59d17e7702835b297c80afbb5b396eef8adb14fffd63c5e0859a91961c3  docs/inteligencia/v8/codigo/entender-cl.ts.txt
+b1daa59d17e7702835b297c80afbb5b396eef8adb14fffd63c5e0859a91961c3  src/core/usecases/entender-cl.ts
+c4491be105717146f4a23187ea5aeb3555a11db2b5ca4c3a6ec34b34d291289d  docs/inteligencia/v8/codigo/entender-cl.test.ts.txt
+c4491be105717146f4a23187ea5aeb3555a11db2b5ca4c3a6ec34b34d291289d  tests/arnes/entender-cl.test.ts
+67c1423ec02dd1103f614b5624529de621b2d4b309cfef9d8b558fab50abd50d  docs/inteligencia/v8/codigo/entender-cl-corpus.test.ts.txt
+67c1423ec02dd1103f614b5624529de621b2d4b309cfef9d8b558fab50abd50d  tests/arnes/entender-cl-corpus.test.ts
+```
+
+Son **mediciones de desarrollo**, no aceptación. El examen humano sellado corresponde a V8-8. Todavía nadie llama al motor: no cambia la captura ni existe aún la tarjeta «Entendí» (V8-4). NO VERIFICADO: uso integrado con datos/acciones de servidor (V8-3), interfaz y funcionamiento físico en iPhone. Arnés local **838/838, 80 archivos**, tipos/lint aprobados. Falta cerrar CI e integración V8-2. **43 % (11/30)**; sin hito nuevo, Gemini, main ni producción Vercel. Vuelta atrás: git revert de V8-2; sin consumidores ni cambios adicionales de base de datos. Las migraciones quedan sin llamar; cualquier reversión DDL requiere otra migración revisada.
+
+Consulta sobre olas y bote: `EntradaUnica` usa `MarDeBienvenida` en `/` y `/entrar` (entregado en fase 2); con sesión redirige a la familia y con movimiento reducido queda quieto. La guía §7.30/§7.31/§8.4 también pide mar calculado en Hoy y Pronóstico; no está implementado ni tiene una tarea explícita en el mapa actual. **NO VERIFICADO: fase/tarea asignada al mar familiar; falta ubicarla en el plan con el auditor.** No se incluye en V8-1/V8-2 ni se acredita como entregado.
+
 ## 12-dic-2026 · V8-1 · 0021 y 0022 aplicadas y verificadas
 
 Rama ejecutor/v8-1-migraciones desde fase-4 @ 550b27f. Código SQL **ab188b3537a5457ea558b01343d1d91b5700c9f8**: [SQL 48940372401](https://github.com/valdivix-coder/norka/actions/runs/48940372401) success; arnés **802/802**, tipos/lint aprobados. Los ocho archivos copiados conservan exactamente las huellas del encargo §13. La aplicación usa los mismos bytes, sin modificar SQL ni datos familiares. Integración por avance rápido pendiente de las comprobaciones finales, incluido navegador completo.
