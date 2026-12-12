@@ -1,0 +1,37 @@
+{
+  "alcance": "Sonda del núcleo V8-3 real y proyección literal prescrita en V8-4; no es una prueba de interfaz",
+  "entradaRepeticion": {
+    "tipo": "semanal",
+    "cada": 1,
+    "dias": [
+      "domingo"
+    ]
+  },
+  "planPromovido": {
+    "tipo": "responsabilidad",
+    "recurrencia": {
+      "tipo": "semanal",
+      "cada": 1,
+      "dias": [
+        "domingo"
+      ]
+    },
+    "repeticion": null
+  },
+  "responsabilidadAlGuardar": {
+    "tipoObjeto": "responsabilidad",
+    "plazo_fecha": null,
+    "repeticion": null,
+    "tieneCampoRecurrencia": false,
+    "plazoSegunV84": "Sin plazo"
+  },
+  "responsabilidadTrasAjuste": {
+    "tipoObjeto": "responsabilidad",
+    "plazo_fecha": null,
+    "repeticion": null,
+    "tieneCampoRecurrencia": false,
+    "plazoSegunV84": "Sin plazo"
+  },
+  "exigenciaNavegadorV84": "Todos los domingos",
+  "conclusion": "La recurrencia existe en el plan, pero no llega a ninguno de los dos resultados de ficha prescritos"
+}

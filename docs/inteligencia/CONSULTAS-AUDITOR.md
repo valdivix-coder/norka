@@ -1,5 +1,19 @@
 # Consultas al auditor
 
+## 12-dic-2026 · S-10 · V8-4 pierde la recurrencia en la ficha
+
+```text
+CONSULTA AL AUDITOR · 2026-12-12 · señal S-10 · V8-4
+Rama y base: ejecutor/v8-4-tarjeta desde fase-4 @ 06458f66dd98e2f4e37c8f9a81eef682d8484612; el SHA de esta entrega documental figura en la punta de la rama.
+Contexto: V8-3 cerrada, 906/906; arnés integrado 48985083257 y navegador 48985083264 success. La propietaria pidió «Si, continúa con v8.4». V8-4 todavía no implementada ni integrada; 43 % (11/30), 4/12 entregas V8 cerradas.
+Qué encontré: ENCARGO-IA-V8.md:471 dibuja el plazo desde repeticion; :507 exige repeticion=null al convertir por resultado.reemplaza; :551 exige después «Todos los domingos». FichaEntendida (src/core/usecases/comprension.ts:8-11) no incluye recurrencia, y ficha() (:46-49) solo copia repeticion. También una responsabilidad ya completa al guardar pierde la información de frecuencia al proyectar el plan a ficha. No es un error del motor: el plan conserva recurrencia.
+Reproducción sin red: node docs/fases/evidencia-v8-4/repro-s10.mjs. Salida íntegra: docs/fases/evidencia-v8-4/S10-RECURRENCIA.json. En ambos casos: tipoObjeto=responsabilidad, plazo_fecha=null, repeticion=null, tieneCampoRecurrencia=false, plazoSegunV84="Sin plazo". Exigencia de V8-4(d)6: "Todos los domingos". La segunda rama simula literalmente la actualización prescrita, no una interfaz ya construida.
+Qué propongo y por qué: A) separar recurrencia activa de repeticion pendiente en FichaEntendida: transportar recurrencia desde el plan, conservarla al convertir tras ajustar, limpiar repeticion como exige (c)4 y dibujar el plazo con recurrencia ?? repeticion. Evita un caché oculto o depender de que la tarjeta no se remonte; permite mostrar responsabilidades ya completas y las convertidas, sin cambiar motor, SQL ni contratos congelados.
+Alternativa B: redefinir repeticion como dato de presentación de ambas situaciones, poblarla desde repeticion ?? recurrencia y conservarla al convertir; exige quitar la orden de dejarla null y limitar el envío de recurrencia al RPC a fichas de tipoObjeto=tarea, para no enviar una clave prohibida al editar una responsabilidad.
+Qué NO hice: no elegí solución ni cambié motor, comprensión, interfaz, CSS, mensajes, SQL, solicitudes, corpus, pruebas históricas, variables, main o producción; no hubo Gemini ni datos familiares reales. Solo sonda sintética y documentación, en rama independiente, sin integración en fase-4.
+Pregunta concreta: emite un dictamen/adenda de V8-4 que elija A o B (o una solución explícita), enumere campos y reglas exactos para fichasDesdeObjetos/fichasPrevias, promoción tras ajustarResultado y TarjetaEntendi, y autorice los cambios correspondientes en comprension.ts y sus pruebas nuevas. Mantén el criterio «Todos los domingos»; no rebajes pruebas. Define pruebas para responsabilidad completa al guardar, conversión posterior y edición ulterior de persona/ámbito sin reenviar recurrencia a una responsabilidad. Confirma que no se requiere migración ni cambio del motor o contratos congelados y entrega un encargo para continuar V8-4 hasta CI, integración y prueba de la propietaria, sin pasar a V8-5.
+```
+
 ## 12-dic-2026 · S-5 · sincronización de captura tras corregir H-3.5-1
 
 Respuesta del auditor (12-dic-2026): opción A aprobada; ver ENCARGO-IA-V8 §6 V8-0

@@ -1,5 +1,13 @@
 # Estado de la implementación
 
+## 12-dic-2026 · V8-4 detenida por S-10 · recurrencia de responsabilidades
+
+Autorización: «Si, continúa con v8.4». Rama **ejecutor/v8-4-tarjeta** desde fase-4 @ **06458f66dd98e2f4e37c8f9a81eef682d8484612**. Leída la guía gráfica 4.0 completa y el alcance V8-4. La lectura previa detecta una contradicción entre la proyección de fichas de V8-3 y V8-4(b)4/(c)4/(d)6: el plan conserva recurrencia, pero la ficha no la incluye; además se exige repeticion=null al convertir. La regla de render prescrita produciría «Sin plazo», mientras el navegador exige «Todos los domingos».
+
+Reproducido con el núcleo real y datos sintéticos, en dos casos: responsabilidad completa al guardar y conversión tras ajuste (esta última simula la actualización literal del encargo, no una UI construida). [Salida de la sonda](fases/evidencia-v8-4/S10-RECURRENCIA.json); ejecutar `node docs/fases/evidencia-v8-4/repro-s10.mjs`. Consulta S-10 con referencias, alternativa recomendada de separar recurrencia activa de repeticion pendiente y alternativa B registrada arriba en CONSULTAS-AUDITOR.md. El ejecutor no elige ni cambia el contrato de ficha sin el dictamen. No se construyó la interfaz ni se tocaron pruebas, motor, estilos, mensajes o SQL para eludir la contradicción.
+
+**V8-4 no cerrada ni integrada.** Fase 4 abierta; 4.0 y V8-0 a V8-3 cerradas. **43 % (11/30 hitos), 4/12 entregas V8 cerradas**; no se acredita 5/12. Se conservan 0021/0022 sin cambios. Sin Gemini, datos familiares, variables, main ni producción. NO VERIFICADO: tarjeta V8-4, build/recorrido de esta interfaz y prueba de la propietaria; dependen de resolver S-10. Arnés del estado de base se comprueba antes del commit documental; sus resultados se entregan en el informe. Vuelta atrás: revertir solo este registro y la sonda; no hay cambios ejecutables de la aplicación ni de datos. Sigue el dictamen S-10 y luego V8-4; no se adelanta V8-5.
+
 ## 12-dic-2026 · V8-3 · evidencia de cierre y situación de fase 4
 
 Código de la entrega **9da234fc1719a40c8d9467548ac4ffbd5166f140**, en ejecutor/v8-3-datos-locales. Local: **906/906 pruebas, 82 archivos**, TypeScript y linter aprobados; **68 nuevas**, sin alterar pruebas históricas, motor, corpus, solicitudes, contratos ni validadores congelados. El núcleo separa ajustes/fichas/Deshacer; el adaptador conserva los filtros/proyecciones exactos y aísla familia/autor; las acciones usan cuenta de sesión, listas cerradas de entrada/error y solo categorías en registros. Borrar fecha elimina su hora dependiente según el check ya existente en 0005.
