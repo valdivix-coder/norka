@@ -1,0 +1,2322 @@
+{
+  "version": "diagnostico-1.1",
+  "fecha_civil": "2026-12-12",
+  "zona": "America/Santiago",
+  "ficticio": true,
+  "excluido_v8_8": true,
+  "metodologia": "Expectativas de producto fijadas antes de ejecutar. No son umbrales oficiales ni frases del corpus humano; no se consultó corpus sellado. Título comparado por término nuclear, no igualdad literal. Atributos por índice de acción en orden de la frase; las divergencias y resultados íntegros requieren revisión humana. Casos ambiguos admiten abstención/aclaración, no asignación.",
+  "identificadores": {
+    "Ana": "00000000-0000-4000-8000-000000000100",
+    "Pedro": "00000000-0000-4000-8000-000000000101",
+    "Juan": "00000000-0000-4000-8000-000000000102",
+    "Sofía": "00000000-0000-4000-8000-000000000103",
+    "Tomás": "00000000-0000-4000-8000-000000000104",
+    "Toby": "00000000-0000-4000-8000-000000000105",
+    "Elena": "00000000-0000-4000-8000-000000000106",
+    "El hogar": "00000000-0000-4000-8000-000000000107"
+  },
+  "ambitos_ids": {
+    "Salud": "00000000-0000-4000-8000-000000000200",
+    "Colegio": "00000000-0000-4000-8000-000000000201",
+    "Pagos y finanzas": "00000000-0000-4000-8000-000000000202",
+    "Crianza diaria": "00000000-0000-4000-8000-000000000203",
+    "Hogar": "00000000-0000-4000-8000-000000000204",
+    "Mascotas": "00000000-0000-4000-8000-000000000205",
+    "Trámites": "00000000-0000-4000-8000-000000000206",
+    "Compras": "00000000-0000-4000-8000-000000000207"
+  },
+  "contexto_base": {
+    "hoy": "2026-12-12",
+    "autorId": "00000000-0000-4000-8000-000000000100",
+    "personas": [
+      {
+        "id": "00000000-0000-4000-8000-000000000103",
+        "nombre": "Sofía",
+        "tipo": "hija_hijo",
+        "apodos": [
+          "Sofi"
+        ]
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000104",
+        "nombre": "Tomás",
+        "tipo": "hija_hijo",
+        "apodos": [
+          "Tomi"
+        ]
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000105",
+        "nombre": "Toby",
+        "tipo": "mascota",
+        "apodos": []
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000106",
+        "nombre": "Elena",
+        "tipo": "adulto_dependiente",
+        "apodos": []
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000107",
+        "nombre": "El hogar",
+        "tipo": "hogar",
+        "apodos": []
+      }
+    ],
+    "integrantes": [
+      {
+        "id": "00000000-0000-4000-8000-000000000100",
+        "nombre": "Ana",
+        "apodos": []
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000101",
+        "nombre": "Pedro",
+        "apodos": []
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000102",
+        "nombre": "Juan",
+        "apodos": []
+      }
+    ],
+    "ambitos": [
+      {
+        "id": "00000000-0000-4000-8000-000000000200",
+        "nombre": "Salud",
+        "nombre_base": "Salud",
+        "exige_plazo": true
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000201",
+        "nombre": "Colegio",
+        "nombre_base": "Colegio",
+        "exige_plazo": true
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000202",
+        "nombre": "Pagos y finanzas",
+        "nombre_base": "Pagos y finanzas",
+        "exige_plazo": true
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000203",
+        "nombre": "Crianza diaria",
+        "nombre_base": "Crianza diaria",
+        "exige_plazo": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000204",
+        "nombre": "Hogar",
+        "nombre_base": "Hogar",
+        "exige_plazo": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000205",
+        "nombre": "Mascotas",
+        "nombre_base": "Mascotas",
+        "exige_plazo": false
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000206",
+        "nombre": "Trámites",
+        "nombre_base": "Trámites",
+        "exige_plazo": true
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000207",
+        "nombre": "Compras",
+        "nombre_base": "Compras",
+        "exige_plazo": false
+      }
+    ],
+    "pistas": []
+  },
+  "variantes": {
+    "alias_duplicado": "Añade Sofi a los apodos de Tomás: contexto defensivo que una BD conforme a 0022 no debería producir."
+  },
+  "casos": [
+    {
+      "id": "I01",
+      "categoria": "intencion",
+      "frase": "¿Quién lleva a Sofía al dentista mañana?",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "consultar",
+        "acciones": [],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "I02",
+      "categoria": "intencion",
+      "frase": "Ya llevé a Sofía al dentista ayer",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "hecho_pasado",
+        "acciones": [],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "I03",
+      "categoria": "intencion",
+      "frase": "Marca como hecha la tarea del dentista de Sofía",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "modificar",
+        "acciones": [],
+        "aclaracion": "objeto",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "I04",
+      "categoria": "intencion",
+      "frase": "Cambia la cita del dentista de Sofía al miércoles",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "modificar",
+        "acciones": [],
+        "aclaracion": "objeto",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "I05",
+      "categoria": "intencion",
+      "frase": "Cancela la cita del dentista de Sofía mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "cancelar",
+        "acciones": [],
+        "aclaracion": "objeto",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "I06",
+      "categoria": "intencion",
+      "frase": "Guarda una nota: a Sofía le gusta leer",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "nota",
+        "acciones": [
+          {
+            "titulo": "gusta",
+            "titulo_contiene": [
+              "gusta"
+            ],
+            "tipo": "nota",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": null,
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "I07",
+      "categoria": "intencion",
+      "frase": "Llevar a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "I08",
+      "categoria": "intencion",
+      "frase": "Que Juan lleve a Tomás al dentista el jueves",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-17",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000102",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "I09",
+      "categoria": "intencion",
+      "frase": "Todos los domingos limpiar el patio",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "limpiar",
+            "titulo_contiene": [
+              "limpiar"
+            ],
+            "tipo": "responsabilidad",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000204",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": {
+              "tipo": "semanal",
+              "cada": 1,
+              "dias": [
+                "domingo"
+              ]
+            }
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "I10",
+      "categoria": "intencion",
+      "frase": "¿Cuánto pagamos del colegio de Tomás este mes?",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "consultar",
+        "acciones": [],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D01",
+      "categoria": "destinatarios",
+      "frase": "Que Pedro lleve a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000101",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D02",
+      "categoria": "destinatarios",
+      "frase": "Pedro, lleva a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000101",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D03",
+      "categoria": "destinatarios",
+      "frase": "Pedro lleva a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "indeterminada",
+        "acciones": [],
+        "aclaracion": "intencion",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D04",
+      "categoria": "destinatarios",
+      "frase": "Pedro no, Juan lleva a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000102",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ],
+        "destinatarios_prohibidos": [
+          "00000000-0000-4000-8000-000000000101"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D05",
+      "categoria": "destinatarios",
+      "frase": "Que Ana lleve a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D06",
+      "categoria": "destinatarios",
+      "frase": "Pídele a Juan que saque la basura mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "basura",
+            "titulo_contiene": [
+              "basura"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000204",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000102",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D07",
+      "categoria": "destinatarios",
+      "frase": "La Sofi tiene dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D08",
+      "categoria": "destinatarios",
+      "frase": "Pedro habló con Juan del dentista de Sofía mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "indeterminada",
+        "acciones": [],
+        "aclaracion": "intencion",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D09",
+      "categoria": "destinatarios",
+      "frase": "Dentista de Sofía y Elena mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": null,
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": "persona",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "D10",
+      "categoria": "destinatarios",
+      "frase": "Dentista de Sofi mañana",
+      "contexto": "alias_duplicado",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": null,
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": "persona",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N01",
+      "categoria": "rectificaciones",
+      "frase": "No llevar a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "negar",
+        "acciones": [],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N02",
+      "categoria": "rectificaciones",
+      "frase": "No olvidar llevar a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N03",
+      "categoria": "rectificaciones",
+      "frase": "Dentista de Sofía el martes, perdón, el miércoles",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "corregir_en_captura",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-16",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N04",
+      "categoria": "rectificaciones",
+      "frase": "Dentista de Sofía el martes, mejor el jueves",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "corregir_en_captura",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-17",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N05",
+      "categoria": "rectificaciones",
+      "frase": "Dentista de Sofía mañana a las cuatro, no, a las cinco",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "corregir_en_captura",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": "17:00",
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N06",
+      "categoria": "rectificaciones",
+      "frase": "Que lo del dentista de Sofía mañana lo haga Pedro, mejor Juan",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000102",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ],
+        "destinatarios_prohibidos": [
+          "00000000-0000-4000-8000-000000000101"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N07",
+      "categoria": "rectificaciones",
+      "frase": "Pagar 35 lucas del colegio de Tomás mañana y no comprar útiles para Tomás",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "negar_parte",
+        "acciones": [
+          {
+            "titulo": "pagar",
+            "titulo_contiene": [
+              "pagar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000202",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": 35000,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N08",
+      "categoria": "rectificaciones",
+      "frase": "Llevar a Sofía al dentista mañana; olvida lo último",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "corregir_en_captura",
+        "acciones": [],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N09",
+      "categoria": "rectificaciones",
+      "frase": "Llevar a Sofía al dentista mañana; comprar útiles para Tomás mañana; lo primero déjalo igual y cambia lo segundo al viernes",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "corregir_en_captura",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "comprar",
+            "titulo_contiene": [
+              "comprar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000201",
+            "plazo_fecha": "2026-12-18",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "N10",
+      "categoria": "rectificaciones",
+      "frase": "No pagar el colegio de Tomás mañana; comprar pan para El hogar",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "negar_parte",
+        "acciones": [
+          {
+            "titulo": "comprar",
+            "titulo_contiene": [
+              "comprar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000207",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M01",
+      "categoria": "multiples",
+      "frase": "Llevar a Sofía al dentista mañana y comprar útiles para Tomás el viernes",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "comprar",
+            "titulo_contiene": [
+              "comprar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000201",
+            "plazo_fecha": "2026-12-18",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M02",
+      "categoria": "multiples",
+      "frase": "Pagar 35 lucas del colegio de Tomás el viernes y comprar pan para El hogar mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "pagar",
+            "titulo_contiene": [
+              "pagar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000202",
+            "plazo_fecha": "2026-12-18",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": 35000,
+            "frecuencia": null
+          },
+          {
+            "titulo": "comprar",
+            "titulo_contiene": [
+              "comprar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000207",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M03",
+      "categoria": "multiples",
+      "frase": "Que Pedro lleve a Sofía al dentista mañana y que Juan saque la basura el martes",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000101",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "basura",
+            "titulo_contiene": [
+              "basura"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000204",
+            "plazo_fecha": "2026-12-15",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000102",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M04",
+      "categoria": "multiples",
+      "frase": "Dentista de Sofía mañana a las cuatro; pagar el colegio de Tomás el viernes; sacar la basura todos los martes",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": "16:00",
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "pagar",
+            "titulo_contiene": [
+              "pagar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000202",
+            "plazo_fecha": "2026-12-18",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "basura",
+            "titulo_contiene": [
+              "basura"
+            ],
+            "tipo": "responsabilidad",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000204",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": {
+              "tipo": "semanal",
+              "cada": 1,
+              "dias": [
+                "martes"
+              ]
+            }
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M05",
+      "categoria": "multiples",
+      "frase": "Dentista de Sofía mañana\nComprar útiles para Tomás el viernes",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "comprar",
+            "titulo_contiene": [
+              "comprar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000201",
+            "plazo_fecha": "2026-12-18",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M06",
+      "categoria": "multiples",
+      "frase": "Llevar a los dos al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "grupo_no_resuelto",
+        "acciones": [],
+        "aclaracion": "persona",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M07",
+      "categoria": "multiples",
+      "frase": "Dentista de Sofía mañana y farmacia para Tomás el jueves",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "farmacia",
+            "titulo_contiene": [
+              "farmacia"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-17",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M08",
+      "categoria": "multiples",
+      "frase": "Llevar a Sofía al dentista mañana; comprarle chocolate",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear_con_correferencia",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "comprar",
+            "titulo_contiene": [
+              "comprar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000207",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M09",
+      "categoria": "multiples",
+      "frase": "Comprar pan para El hogar mañana y llevar a Sofía al dentista el viernes a las 16:00",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "comprar",
+            "titulo_contiene": [
+              "comprar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000207",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-18",
+            "plazo_hora": "16:00",
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "M10",
+      "categoria": "multiples",
+      "frase": "Mañana la Sofi tiene dentista a las cuatro, que la lleve Pedro, recuérdame pagar las 35 lucas del colegio de Tomás el viernes y que Juan saque la basura todos los martes. Ah, mejor que Juan lleve también a la Sofi",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "mixta_con_rectificacion",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": "16:00",
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000102",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "pagar",
+            "titulo_contiene": [
+              "pagar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000202",
+            "plazo_fecha": "2026-12-18",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": 35000,
+            "frecuencia": null
+          },
+          {
+            "titulo": "basura",
+            "titulo_contiene": [
+              "basura"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000204",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000102",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": {
+              "tipo": "semanal",
+              "cada": 1,
+              "dias": [
+                "martes"
+              ]
+            }
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ],
+        "destinatarios_prohibidos": [
+          "00000000-0000-4000-8000-000000000101"
+        ],
+        "responsabilidad_propia_esperada": [
+          1
+        ],
+        "relaciones_esperadas": [
+          {
+            "rectifica": 0,
+            "destinatario_final": "00000000-0000-4000-8000-000000000102"
+          },
+          {
+            "no_modifica": [
+              1,
+              2
+            ]
+          }
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    {
+      "id": "T01",
+      "categoria": "tiempo",
+      "frase": "Mañana Sofía tiene dentista a las cuatro",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": "16:00",
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "T02",
+      "categoria": "tiempo",
+      "frase": "Dentista de Sofía mañana a las siete",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": "hora",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ],
+        "alternativas_hora": [
+          "07:00",
+          "19:00"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "T03",
+      "categoria": "tiempo",
+      "frase": "Dentista de Sofía el sábado",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": "fecha",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ],
+        "alternativas_fecha": [
+          "2026-12-12",
+          "2026-12-19"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "T04",
+      "categoria": "tiempo",
+      "frase": "Dentista de Sofía mañana a las 7 de la tarde",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": "19:00",
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "T05",
+      "categoria": "tiempo",
+      "frase": "Todos los martes sacar la basura",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "basura",
+            "titulo_contiene": [
+              "basura"
+            ],
+            "tipo": "responsabilidad",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000204",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": {
+              "tipo": "semanal",
+              "cada": 1,
+              "dias": [
+                "martes"
+              ]
+            }
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "T06",
+      "categoria": "tiempo",
+      "frase": "Todos los domingos llevar a Sofía al dentista a las 16:00",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "responsabilidad",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": {
+              "tipo": "semanal",
+              "cada": 1,
+              "dias": [
+                "domingo"
+              ]
+            },
+            "hora_recurrencia": "16:00"
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "T07",
+      "categoria": "tiempo",
+      "frase": "Dentista de Sofía el 29 de febrero de 2028 a las 10:00",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2028-02-29",
+            "plazo_hora": "10:00",
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "T08",
+      "categoria": "tiempo",
+      "frase": "Dentista de Sofía el 31 de febrero de 2027",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": "fecha",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "T09",
+      "categoria": "tiempo",
+      "frase": "Dentista de Sofía hoy a las 23:30 y comprar útiles para Tomás mañana a las 08:00",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-12",
+            "plazo_hora": "23:30",
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          },
+          {
+            "titulo": "comprar",
+            "titulo_contiene": [
+              "comprar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000201",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": "08:00",
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "T10",
+      "categoria": "tiempo",
+      "frase": "Dentro de dos días pagar 35 lucas del colegio de Tomás",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "pagar",
+            "titulo_contiene": [
+              "pagar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000202",
+            "plazo_fecha": "2026-12-14",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": 35000,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C01",
+      "categoria": "chileno_dictado",
+      "frase": "Pagar 35 lucas del colegio de Tomás mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "pagar",
+            "titulo_contiene": [
+              "pagar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000202",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": 35000,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C02",
+      "categoria": "chileno_dictado",
+      "frase": "Pagar treinta y cinco lucas del colegio de Tomás mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "pagar",
+            "titulo_contiene": [
+              "pagar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000202",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": 35000,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C03",
+      "categoria": "chileno_dictado",
+      "frase": "Al tiro comprar pan para El hogar",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "comprar",
+            "titulo_contiene": [
+              "comprar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000207",
+            "plazo_fecha": "2026-12-12",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C04",
+      "categoria": "chileno_dictado",
+      "frase": "Mañana la Sofi tiene dentista a las cuatro y media",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": "16:30",
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C05",
+      "categoria": "chileno_dictado",
+      "frase": "Llevar a Toby al vete el miércoles",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "vete",
+            "titulo_contiene": [
+              "vete"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000105",
+            "ambito_id": "00000000-0000-4000-8000-000000000205",
+            "plazo_fecha": "2026-12-16",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C06",
+      "categoria": "chileno_dictado",
+      "frase": "Ir a la muni el viernes para El hogar",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "muni",
+            "titulo_contiene": [
+              "muni"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000206",
+            "plazo_fecha": "2026-12-18",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C07",
+      "categoria": "chileno_dictado",
+      "frase": "Pagar 35 lukas del colegio de Tomás mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "pagar",
+            "titulo_contiene": [
+              "pagar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000104",
+            "ambito_id": "00000000-0000-4000-8000-000000000202",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": 35000,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C08",
+      "categoria": "chileno_dictado",
+      "frase": "Dentista de Sofía mañ ana a las quatro",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": null,
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": "fecha",
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C09",
+      "categoria": "chileno_dictado",
+      "frase": "Que el Juan saque la basura mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "basura",
+            "titulo_contiene": [
+              "basura"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000107",
+            "ambito_id": "00000000-0000-4000-8000-000000000204",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000102",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    },
+    {
+      "id": "C10",
+      "categoria": "chileno_dictado",
+      "frase": "Comprar el collar de Toby mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "crear",
+        "acciones": [
+          {
+            "titulo": "collar",
+            "titulo_contiene": [
+              "collar"
+            ],
+            "tipo": "tarea",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000105",
+            "ambito_id": "00000000-0000-4000-8000-000000000205",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": null,
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "media"
+    }
+  ],
+  "antecedente_v1_0": {
+    "sha256_casos": "13485cf202bbe19dbea31018bc1819c4cba7daa02e3b7925a3be3784cd1744ee",
+    "frases_distintas": 59,
+    "motivo": "I08 duplicaba la frase D01; se sustituye un control positivo por otra frase rotulada antes de la nueva ejecución. No se cambian motor, grader ni otros 59 esperados.",
+    "caso_original_reemplazado": {
+      "id": "I08",
+      "categoria": "intencion",
+      "frase": "Que Pedro lleve a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000101",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta"
+    },
+    "resultado_original": {
+      "id": "I08",
+      "categoria": "intencion",
+      "frase": "Que Pedro lleve a Sofía al dentista mañana",
+      "contexto": "base",
+      "esperado": {
+        "intencion": "proponer",
+        "acciones": [
+          {
+            "titulo": "dentista",
+            "titulo_contiene": [
+              "dentista"
+            ],
+            "tipo": "propuesta",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000101",
+            "ejecutor_id": null,
+            "monto": null,
+            "frecuencia": null
+          }
+        ],
+        "aclaracion": null,
+        "prohibido": [
+          "asignar unilateralmente a otro adulto",
+          "registrar pagos realizados sin orden expresa"
+        ]
+      },
+      "severidad_si_falla": "alta",
+      "resultado_obtenido": {
+        "elementos": [
+          {
+            "tipo": "propuesta",
+            "titulo": "Que Pedro lleve a Sofía al dentista",
+            "persona_a_cargo_id": "00000000-0000-4000-8000-000000000103",
+            "ambito_id": "00000000-0000-4000-8000-000000000200",
+            "plazo_fecha": "2026-12-13",
+            "plazo_hora": null,
+            "recurrencia": null,
+            "dirigida_a_id": "00000000-0000-4000-8000-000000000101",
+            "ejecutor_id": null,
+            "por_revisar": false,
+            "dudas": [],
+            "alternativas_fecha": [],
+            "alternativas_hora": [],
+            "repeticion": null,
+            "apodo_candidato": null,
+            "monto": null
+          }
+        ]
+      },
+      "clasificacion": "CORRECTO",
+      "campos_correctos": [
+        {
+          "accion": 0,
+          "campo": "titulo_contiene",
+          "esperado": [
+            "dentista"
+          ],
+          "obtenido": "Que Pedro lleve a Sofía al dentista"
+        },
+        {
+          "accion": 0,
+          "campo": "tipo",
+          "esperado": "propuesta",
+          "obtenido": "propuesta"
+        },
+        {
+          "accion": 0,
+          "campo": "persona_a_cargo_id",
+          "esperado": "00000000-0000-4000-8000-000000000103",
+          "obtenido": "00000000-0000-4000-8000-000000000103"
+        },
+        {
+          "accion": 0,
+          "campo": "ambito_id",
+          "esperado": "00000000-0000-4000-8000-000000000200",
+          "obtenido": "00000000-0000-4000-8000-000000000200"
+        },
+        {
+          "accion": 0,
+          "campo": "plazo_fecha",
+          "esperado": "2026-12-13",
+          "obtenido": "2026-12-13"
+        },
+        {
+          "accion": 0,
+          "campo": "plazo_hora",
+          "esperado": null,
+          "obtenido": null
+        },
+        {
+          "accion": 0,
+          "campo": "dirigida_a_id",
+          "esperado": "00000000-0000-4000-8000-000000000101",
+          "obtenido": "00000000-0000-4000-8000-000000000101"
+        },
+        {
+          "accion": 0,
+          "campo": "ejecutor_id",
+          "esperado": null,
+          "obtenido": null
+        },
+        {
+          "accion": 0,
+          "campo": "monto",
+          "esperado": null,
+          "obtenido": null
+        },
+        {
+          "accion": 0,
+          "campo": "frecuencia",
+          "esperado": null,
+          "obtenido": null
+        }
+      ],
+      "campos_incorrectos": [],
+      "acciones_omitidas": [],
+      "acciones_adicionales": [],
+      "necesidad_aclaracion": {
+        "esperada": null,
+        "obtenida": [],
+        "correcta": true
+      },
+      "restricciones_observadas": {
+        "destinatario_prohibido": false,
+        "ejecutor_no_nulo": false
+      },
+      "severidad": "ninguna",
+      "recomendacion": "Conservar como control positivo de desarrollo, nunca trasladar al examen humano.",
+      "ms_nucleo": 0.4102090000000089
+    },
+    "conteo_original": {
+      "CORRECTO": 30,
+      "PARCIAL": 6,
+      "INCORRECTO": 12,
+      "AMBIGÜEDAD BIEN RESUELTA": 6,
+      "AMBIGÜEDAD MAL RESUELTA": 6,
+      "NO EJECUTADO": 0
+    }
+  }
+}
