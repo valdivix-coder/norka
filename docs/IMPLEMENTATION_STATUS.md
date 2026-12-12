@@ -1,5 +1,23 @@
 # Estado de la implementación
 
+## 12-dic-2026 · V8-1 · 0021 y 0022 aplicadas y verificadas
+
+Rama ejecutor/v8-1-migraciones desde fase-4 @ 550b27f. Código SQL **ab188b3537a5457ea558b01343d1d91b5700c9f8**: [SQL 48940372401](https://github.com/valdivix-coder/norka/actions/runs/48940372401) success; arnés **802/802**, tipos/lint aprobados. Los ocho archivos copiados conservan exactamente las huellas del encargo §13. La aplicación usa los mismos bytes, sin modificar SQL ni datos familiares. Integración por avance rápido pendiente de las comprobaciones finales, incluido navegador completo.
+
+- **0021**, versión Supabase **20261212061438**, autorización «Autorizo aplicar la migración 0021», SHA-256 **913a21d852acc1ae7c994aec3ecb295bcbad875d37f618c5ed41cf7be2077844**. Antes: pistas_ausente, local_ausente, ajuste_ausente, olvido_ausente, base_0007 y base_0013 = **true**. Después: `_despues.sql` sin error (`[]`).
+- **0022**, versión **20261212061506**, autorización «Autorizo aplicar la migración 0022», SHA-256 **3e625da647855110a661e802890e5bdb927de305b905e55be9e2b710ea878c1e**. Antes: apodos_ausente, guardar_ausente, clave_ausente y base_0021 = **true**. Después: `_despues.sql` sin error (`[]`).
+- Cinco cuerpos md5 idénticos al archivo; invoker, search_path vacío, anon/authenticated sin EXECUTE y service_role con EXECUTE. Asesores: solo **dos INFO nuevos esperados**, pistas_ambito y apodos con RLS sin políticas; 22 → 24 INFO y el WARN previo de contraseñas filtradas permanece sin cambios. [Referencia INFO](https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy); [WARN previo](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection).
+
+Registro literal de CI:
+```text
+QA 0021: RLS cerrada, invoker, search_path vacío, privilegios mínimos aprobados
+QA 0021: plan local, idempotencia, aislamiento, ajuste en un toque, aprendizaje acotado, deshacer y olvido aprobados
+QA 0022: RLS cerrada, invoker, search_path vacío, privilegios mínimos aprobados
+QA 0022: clave, reemplazo, propios, unicidad, nombres reservados y aislamiento aprobados
+```
+
+NO VERIFICADO localmente: PostgreSQL no pudo iniciar por espacio insuficiente; la CI aislada completa sí pasó, incluida atomicidad 0010 y semana simulada. Los `_prueba.sql` nunca se ejecutaron en Supabase real. Sin UI nueva ni consumidores de las funciones todavía; V8-2 queda autorizada por la propietaria tras cerrar V8-1. **43 % (11/30)**, sin nuevo hito. Sin Gemini ni cambios de main/producción Vercel. Vuelta atrás: dejar de llamar a estas funciones y conservar filas; DDL solo por otra migración revisada, nunca borrar filas.
+
 ## 12-dic-2026 · V8-1 · migraciones aprobadas en comprobación
 
 Autorizaciones textuales ya recibidas: «Autorizo aplicar la migración 0021» y «Autorizo aplicar la migración 0022»; integración V8 en fase-4 autorizada con arnés, navegador y SQL verdes. La propietaria confirma V8-1 y autoriza continuar V8-2 tras terminarla (mensaje al ejecutor del 12-dic-2026). Base fase-4 **550b27fd7fdb6f7e42099b207a95db8b8a8a7c2a**; sus tres flujos integrados success: arnés **48919667459**, SQL **48919667518**, navegador **48919667450**. V8-0 y 4.0 cerradas; S-5 resuelta.
