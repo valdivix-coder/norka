@@ -67,9 +67,10 @@ En la primera respuesta de cada sesión, y antes de cualquier otra cosa, **compr
    - no alterar credenciales, claves ni protecciones de acceso;
    - nada de secretos en el repositorio, el navegador ni los registros.
 4. **Migraciones:** ninguna se aplica sin la revisión del auditor y la frase «Autorizo aplicar la migración NNNN».
-5. **Ramas, `main` y producción:**
-   - nada se fusiona en `main`;
-   - no se despliega producción;
+5. **Ramas, `main` y producción** (cambiado el 12-dic-2026 por [DECISION-PUBLICACION](fases/DECISION-PUBLICACION.md)):
+   - cada integración en `fase-N` con comprobaciones verdes avanza `main` al mismo commit, solo por avance rápido (`git push origin <sha>:main`), sin fusión ni PR;
+   - después se registra el despliegue de producción READY en `norka-kappa.vercel.app`; la propietaria prueba siempre en el ícono, nunca en vistas previas;
+   - no se piden direcciones nuevas en Supabase;
    - `fase-2` y `fase-3` se actualizan solo por avance rápido (sin fusión) y con autorización (sección 4).
 6. **Corpus oficial e inteligencia:**
    - el corpus oficial (`evals/captura-cl.json`) **nunca** se usa para ajustar instrucciones, validadores ni ejemplos;
@@ -127,7 +128,7 @@ En la primera respuesta de cada sesión, y antes de cualquier otra cosa, **compr
 | «Autorizo adoptar V7.7» | Cambiar la versión por defecto de la inteligencia | Requiere el informe C9 revisado por el auditor |
 | «Autorizo aplicar la migración NNNN» | Aplicar esa migración en Supabase (`yplhlooidqzqhrjbwrdp`) | Solo esa, y solo si el auditor la revisó |
 | «apruebo la fase 2» / «apruebo la fase 3» | Cerrar la fase y abrir la siguiente | Solo con el acta revisada por el auditor |
-| «Autorizo fusionar fase-N en main» | Fusionar en `main` | Solo con la revisión del auditor (S-9) |
+| «Autorizo fusionar fase-N en main» | Ya no hace falta: desde el 12-dic-2026 `main` avanza con cada integración verde (DECISION-PUBLICACION) | — |
 | «Autorizo integrar en fase-4 cada entrega V8 con arnés, navegador y SQL verdes, sin tocar evals/solicitud*.json» | Integración permanente de las entregas V8-0 a V8-11 en `fase-4` por avance rápido (encargo V8, A-6) | Hasta que la propietaria la retire |
 | «Autorizo el piloto de IA solo para mi familia con seudonimización y consentimiento» | Construir el piloto de V8-10 (encargo V8, A-4) | No autoriza consultas a Gemini: esas son G-1 y G-2 |
 | «Cierra la línea V7.8 como antecedente» | Dejar V7.8.x, R1, R2 y D2 como antecedente cerrado (encargo V8, A-2) | La reserva R2 sigue cerrada |
@@ -156,7 +157,7 @@ Cuando aparezca cualquiera de estas señales:
 | **S-6** | Dudas si un **hito** se cumple íntegramente, o vas a cambiar un porcentaje. |
 | **S-7** | Algo puede **costar dinero** o gastar cuota: un cron, una función programada, un plan, un servicio nuevo, una dependencia con licencia dudosa o un límite gratuito que no puedes verificar. |
 | **S-8** | Vas a pedir **«apruebo la fase N»** (prepara el acta, pero no la pidas sin la revisión del auditor). |
-| **S-9** | Alguien propone fusionar en **`main`** o desplegar en producción. |
+| **S-9** | Vas a publicar en **`main`** algo que no está integrado en `fase-N` con comprobaciones verdes, a forzar el historial de `main` o a revertir producción (DECISION-PUBLICACION). |
 | **S-10** | Hay un **choque** entre el prompt maestro, la guía 4.0, este encargo, el plan o una instrucción de la propietaria, o el plan no cubre la situación. |
 | **S-11** | Una pantalla nueva necesita un componente o un movimiento que **la guía 4.0 no describe**. |
 | **S-12** | En el laboratorio aparece **la misma clase de error 3 o más veces**, o la propietaria reporta algo que parece de diseño y no un error. |
