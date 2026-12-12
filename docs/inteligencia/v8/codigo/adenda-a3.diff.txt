@@ -1,0 +1,115 @@
+diff --git a/src/components/familia/PantallaReal.tsx b/src/components/familia/PantallaReal.tsx
+index 709b2f1..c31a773 100644
+--- a/src/components/familia/PantallaReal.tsx
++++ b/src/components/familia/PantallaReal.tsx
+@@ -22,16 +22,30 @@ export type PantallaReal = "hoy" | "equilibrio" | "actividad" | "avisos" | "busc
+ type PersonaBusca = Pick<PersonaACargo,"id"|"nombre"|"tipo"|"color">;
+ const contextos = { hoy:m.contextoHoy, familia:m.contextoFamilia, equilibrio:m.contextoEquilibrio,
+   actividad:m.contextoActividad, avisos:m.contextoAvisos, buscar:m.contextoBuscar, perfil:m.contextoPerfil, persona:m.personas };
++// Clave (ruta y persona) del último encabezado presentado en este documento; null antes del primero.
++let encabezadoPresentado: string | null = null;
++function rutaDelDocumento() {
++  const carga = performance.getEntriesByType("navigation")[0];
++  try { return new URL(carga ? carga.name : location.href).pathname; } catch { return location.pathname; }
++}
+ export function EncabezadoReal({ pantalla, titulo, contexto, persona }: {
+   pantalla: keyof typeof contextos; titulo?: string; contexto?: string; persona?: PersonaBusca;
+ }) {
+   const ruta = usePathname();
+   useLayoutEffect(() => {
+-    if (!location.hash) {
++    const clave = ruta + "|" + (persona?.id ?? "");
++    // Solo una navegación lleva al inicio y al título. La primera presentación del documento
++    // (hidratada o renderizada tras una actualización en segundo plano) y volver a montar la
++    // misma pantalla no mueven nada: perderían el toque de quien ya está usando la pantalla (S-5).
++    const inicial = encabezadoPresentado === null && ruta === rutaDelDocumento();
++    if (!inicial && encabezadoPresentado !== clave && !location.hash) {
+       window.scrollTo({top:0,behavior:"instant"});
+       document.querySelector<HTMLElement>("main h1")?.focus({preventScroll:true});
+     }
++    encabezadoPresentado = clave;
+     pantallaLista();
++    // Al irse a otra ruta, la vuelta cuenta como navegación aunque la pantalla nueva no tenga encabezado.
++    return () => { if (location.pathname !== ruta) encabezadoPresentado = ""; };
+   },[ruta,persona?.id]);
+   return <>
+     <div className={s.resplandor} aria-hidden="true" style={{
+diff --git a/tests/navegador/captura.py b/tests/navegador/captura.py
+index 5bc006d..8ed53b0 100644
+--- a/tests/navegador/captura.py
++++ b/tests/navegador/captura.py
+@@ -52,6 +52,8 @@ async def main(red):
+         await page.get_by_role("dialog").get_by_role("button",name="Enviar dictado",exact=True).click(force=True)
+         await expect(page.get_by_text("Medición: + → guardado",exact=False)).to_be_visible()
+         # La captura por voz se sincroniza en segundo plano; se espera a que termine antes de observar otra acción.
++        # S-5: networkidle ya se alcanzó al cargar y vuelve al instante; el aviso marca el fin real de la sincronización.
++        await expect(page.get_by_role("status").filter(has_text="Tu captura quedó guardada. Por revisar.")).to_be_visible()
+         await page.wait_for_load_state("networkidle")
+         await ctx.clear_cookies(name="remo-ultima-familia")
+         async with page.expect_response(lambda r: r.request.method == "POST" and "next-action" in r.request.headers) as recordada:
+diff --git a/tests/navegador/ejecutar.sh b/tests/navegador/ejecutar.sh
+index 90a368e..a17ff19 100644
+--- a/tests/navegador/ejecutar.sh
++++ b/tests/navegador/ejecutar.sh
+@@ -35,6 +35,7 @@ NORKA_URL=http://localhost:3191 "$PYTHON" tests/navegador/marca-remo.py
+ "$PYTHON" tests/navegador/invitacion-laboratorio.py
+ 
+ "$PYTHON" tests/navegador/movimiento.py
++"$PYTHON" tests/navegador/hidratacion.py
+ "$PYTHON" tests/navegador/plantillas.py
+ "$PYTHON" tests/navegador/recordatorios.py
+ "$PYTHON" tests/navegador/avance.py
+diff --git a/tests/navegador/hidratacion.py b/tests/navegador/hidratacion.py
+new file mode 100644
+index 0000000..bfaa1da
+--- /dev/null
++++ b/tests/navegador/hidratacion.py
+@@ -0,0 +1,48 @@
++"""S-5: hidratar no mueve desplazamiento ni foco; un solo toque navega. Datos sintéticos del REST QA."""
++import asyncio,json,os
++from pathlib import Path
++from playwright.async_api import async_playwright,expect
++from servidor_qa import FAMILIA,TOKEN
++OUT=Path(os.environ["NORKA_QA_OUT"])
++URL=os.environ.get("NORKA_URL","http://127.0.0.1:3191")
++assert URL.startswith(("http://127.0.0.1:","http://localhost:")),"Solo QA local"
++ENLACE="Agregar desde plantillas"
++HIDRATADO="(sel)=>{const e=sel==='a'?[...document.links].find(a=>a.textContent===%r):document.querySelector('main h1');return !!e&&Object.keys(e).some(k=>k.startsWith('__reactFiber$'))}"%ENLACE
++async def main():
++    OUT.mkdir(parents=True,exist_ok=True);resultado={"casos":[],"errores_js":[]}
++    async with async_playwright() as p:
++        browser=await p.chromium.launch(executable_path=os.environ.get("REMO_QA_CHROMIUM"))
++        for ancho in (390,360):
++            ctx=await browser.new_context(viewport={"width":ancho,"height":800},is_mobile=True,has_touch=True,ignore_https_errors=True)
++            await ctx.add_cookies([{"name":"norka_sesion","value":TOKEN,"url":URL,"httpOnly":True}])
++            page=await ctx.new_page();page.on("pageerror",lambda e:resultado["errores_js"].append(str(e)))
++            base=f"{URL}/familia/{FAMILIA}"
++            # Se retiene solo el JavaScript (no los estilos): se ve el HTML del servidor y todavía no está hidratado.
++            liberar=asyncio.Event()
++            async def retener(ruta):
++                await liberar.wait();await ruta.continue_()
++            await page.route("**/_next/static/chunks/*.js",retener)
++            await page.goto(base,wait_until="commit")
++            enlace=page.get_by_role("link",name=ENLACE,exact=True)
++            await expect(enlace).to_be_visible()
++            await enlace.scroll_into_view_if_needed();await enlace.focus()
++            desplazamiento=await page.evaluate("scrollY")
++            assert desplazamiento>0,"El enlace debe quedar fuera de la primera pantalla"
++            assert not await page.evaluate(HIDRATADO,"a"),"La prueba exige empezar antes de hidratar"
++            liberar.set()
++            await page.wait_for_function(HIDRATADO,arg="a")
++            await page.wait_for_function(HIDRATADO,arg="h1")
++            # Espera a que el navegador quede ocioso: React terminó de hidratar y de correr sus efectos.
++            await page.evaluate("()=>new Promise(r=>requestIdleCallback(()=>r()))")
++            assert await page.evaluate("scrollY")==desplazamiento,{"ancho":ancho,"antes":desplazamiento,"despues":await page.evaluate("scrollY")}
++            assert await page.evaluate("document.activeElement?.textContent")==ENLACE,{"ancho":ancho,"foco":await page.evaluate("document.activeElement?.outerHTML.slice(0,120)")}
++            await page.unroute("**/_next/static/chunks/*.js")
++            await enlace.click()
++            await expect(page).to_have_url(base+"/plantillas")
++            await expect(page.get_by_role("heading",name="Plantillas",exact=True)).to_be_focused()
++            resultado["casos"].append({"ancho":ancho,"desplazamiento":desplazamiento,"un_toque":True,"foco_tras_navegar":"Plantillas"})
++            await ctx.close()
++        assert not resultado["errores_js"],resultado["errores_js"]
++        (OUT/"hidratacion.json").write_text(json.dumps(resultado,ensure_ascii=False,indent=2))
++        await browser.close();print("HIDRATACION_APROBADA",json.dumps(resultado,ensure_ascii=False))
++asyncio.run(main())
