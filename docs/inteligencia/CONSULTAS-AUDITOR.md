@@ -4,6 +4,8 @@
 
 Respuesta del auditor (12-dic-2026): causa confirmada en EncabezadoReal; ver ENCARGO-IA-V8, adenda A3 a V8-4
 
+Ejecución A3: c686415; arnés 49012037944 y navegador completo 49012037964 success en el primer intento (19 scripts), Vercel dpl_ASe6451czg1UKfVrYYis6NhqPyBX READY target null; código integrado por avance rápido en fase-4. Hidratación, Plantillas, Captura y las cuatro combinaciones de Entendí aprobadas. Evidencia: docs/fases/evidencia-v8-4/S5-RESUELTO.json. S-5 resuelta técnicamente; pendiente prueba de la propietaria en ambos temas, sin acreditar V8-4. El registro previo del fallo se conserva.
+
 ```text
 CONSULTA AL AUDITOR · 2026-12-12 · señal S-5 · V8-4/A2
 Rama: ejecutor/v8-4-tarjeta, código f318479aca0e2d5924a64c843093421c9c8bb99e. Fase-4 avanzó por autorización literal de 9ffae2a a 3b6c751131f36b2fb199cf3ba22d7d00ecc9b404 (solo adenda); no se integró la implementación con CI roja. El SHA documental posterior figura en la punta de la rama.

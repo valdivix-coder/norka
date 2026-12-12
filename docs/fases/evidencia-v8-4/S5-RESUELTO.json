@@ -1,0 +1,157 @@
+{
+  "fecha": "2026-12-12",
+  "commit": "c6864157ab7c72c06ff27f2548b64132aef5e846",
+  "adenda": "9668f72",
+  "hidratacion": {
+    "casos": [
+      {
+        "ancho": 390,
+        "desplazamiento": 903,
+        "un_toque": true,
+        "foco_tras_navegar": "Plantillas"
+      },
+      {
+        "ancho": 360,
+        "desplazamiento": 903,
+        "un_toque": true,
+        "foco_tras_navegar": "Plantillas"
+      }
+    ],
+    "errores_js": []
+  },
+  "entendi": {
+    "casos": [
+      {
+        "ancho": 390,
+        "tema": "oscuro",
+        "pasos": "1-7 y 6a-6d",
+        "axe": 0
+      },
+      {
+        "ancho": 360,
+        "tema": "oscuro",
+        "pasos": "1-7 y 6a-6d",
+        "axe": 0
+      },
+      {
+        "ancho": 390,
+        "tema": "claro",
+        "pasos": "1-7 y 6a-6d",
+        "axe": 0
+      },
+      {
+        "ancho": 360,
+        "tema": "claro",
+        "pasos": "1-7 y 6a-6d",
+        "axe": 0
+      }
+    ],
+    "errores_js": []
+  },
+  "huellas_antes": {
+    "src/components/familia/PantallaReal.tsx": "545f8fac653385b75a310e8721f35757b72b56f264e2832d4292c8d0efb2b3e7",
+    "tests/navegador/ejecutar.sh": "1377c2ca13941379185b3b79db7aecefd5d670082aa135976259c1c74a4cd996",
+    "tests/navegador/captura.py": "e5db36ca06fd71b4c3b06a327b24f508852126b5ef69418edb2b60ca06ee3102"
+  },
+  "huellas_despues": {
+    "src/components/familia/PantallaReal.tsx": "03c0bb7b9af914cff1128ae62f5b4a070d12d05a91af6dd11c2013335ee7eb0b",
+    "tests/navegador/ejecutar.sh": "da914ac77a49122eb27e202b2568b73f1fa3329262541667a8bb737001401946",
+    "tests/navegador/captura.py": "d5f098d55ccd5a8a83dc0f058ee80f19875fa4bf2ecd662440076b657fcc3365",
+    "tests/navegador/hidratacion.py": "fb9ad46ec1f62b975e56319fe91eb2bc14a9794506961049baf8f6a64b91fd57",
+    "src/components/interfaz/interfaz.module.css": "d26a3e79c9bb538a1271bad0f487341820d359940707a3f08f0b760dbdbbe6d2",
+    "tests/navegador/entendi.py": "cdd46d00ec5ea2e202d6c90550f6357b0767ee255c33c1b6cde51383c6bb2d5c"
+  },
+  "fuente_actual": "CI normal, primer intento, c686415: objetos JSON literales de las líneas HIDRATACION_APROBADA y ENTENDI_APROBADO del registro, emitidos por las mismas pruebas que escriben los archivos. Los archivos locales también se conservan en local. Descarga del ZIP del artefacto bloqueada por HTTP 403; no se afirma haber inspeccionado su contenido.",
+  "local": {
+    "hidratacion": {
+      "casos": [
+        {
+          "ancho": 390,
+          "desplazamiento": 904,
+          "un_toque": true,
+          "foco_tras_navegar": "Plantillas"
+        },
+        {
+          "ancho": 360,
+          "desplazamiento": 904,
+          "un_toque": true,
+          "foco_tras_navegar": "Plantillas"
+        }
+      ],
+      "errores_js": []
+    },
+    "entendi": {
+      "casos": [
+        {
+          "ancho": 390,
+          "tema": "oscuro",
+          "pasos": "1-7 y 6a-6d",
+          "axe": 0
+        },
+        {
+          "ancho": 360,
+          "tema": "oscuro",
+          "pasos": "1-7 y 6a-6d",
+          "axe": 0
+        },
+        {
+          "ancho": 390,
+          "tema": "claro",
+          "pasos": "1-7 y 6a-6d",
+          "axe": 0
+        },
+        {
+          "ancho": 360,
+          "tema": "claro",
+          "pasos": "1-7 y 6a-6d",
+          "axe": 0
+        }
+      ],
+      "errores_js": []
+    }
+  },
+  "ci": {
+    "arnes": {
+      "run": 49012037944,
+      "conclusion": "success"
+    },
+    "navegador": {
+      "run": 49012037964,
+      "job": 150753375481,
+      "conclusion": "success",
+      "intento": 1,
+      "scripts": 19,
+      "salida": "Arnés completo aprobado."
+    },
+    "artefacto": {
+      "id": 16632734212,
+      "url": "https://github.com/valdivix-coder/norka/actions/runs/49012037964/artifacts/16632734212",
+      "descarga": "NO VERIFICADO: ZIP bloqueado por HTTP 403; usar el enlace del artefacto en GitHub para consultar capturas."
+    }
+  },
+  "estado": "S-5 resuelta técnicamente y código integrado en fase-4; acreditación de V8-4 pendiente de prueba física en oscuro/claro. Resultados de la punta final de rama en el informe de entrega. 43 %, 4/12.",
+  "vercel": {
+    "id": "dpl_ASe6451czg1UKfVrYYis6NhqPyBX",
+    "estado": "READY",
+    "target": null,
+    "rama": "ejecutor/v8-4-tarjeta"
+  },
+  "integracion": {
+    "rama": "fase-4",
+    "desde": "9668f72",
+    "hasta": "c6864157ab7c72c06ff27f2548b64132aef5e846",
+    "metodo": "avance rápido sin forzar",
+    "arnes": {
+      "run": 49013029490,
+      "conclusion": "success"
+    },
+    "vercel": {
+      "id": "dpl_FvKiUuKNgexfUeqSvMkkzuWDu8Ln",
+      "estado": "READY",
+      "target": null,
+      "url": "https://norka-pukogajtx-neuralia1.vercel.app"
+    },
+    "navegador_run": 49013029734,
+    "comprobacion_final": "Estado final informado en el cierre, sin suponerlo antes de que termine."
+  }
+}
