@@ -1,3 +1,4 @@
+import {VersionApp} from "@/components/familia/VersionApp";
 import {ContactoIntegrante} from "@/components/familia/ContactoFamilia";
 import { ControlMedicionCaptura } from "@/lib/medicion-captura-web";
 import { accesoLaboratorio } from "@/lib/familia/laboratorio";
@@ -92,6 +93,7 @@ export default async function Perfil({
           {m.perfil.guardar}
         </button>
       </form>
+      <VersionApp/>
       <AjustesRecorrido/>
       <Link className={`${s.boton} ${s.texto}`} href={`/familia/${familiaId}`}>
         {m.perfil.volver}
