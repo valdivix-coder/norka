@@ -1,6 +1,8 @@
 # Consultas al auditor
 
-## 12-dic-2026 · S-10 · propuesta V8-4.1, consolidación semántica (pendiente)
+## 12-dic-2026 · S-10 · propuesta V8-4.1, consolidación semántica (respondida)
+
+Respuesta del auditor (12-dic-2026): D1 aprobado mínimo (barrera antes de aplicar; bandeja con SQL diferida); D2 aprobado (igualdad exacta con el plan visto, sin emparejamiento aproximado); D3 rechazado persistir ajustes ahora, se mantiene el descarte con aviso; D4 aprobado parcial por abstención, analizador nuevo diferido tras V8-8; D5 aprobado parcial (monto solo con cifras, duda de hora «Por revisar»; guardar montos y hora de recurrencia rechazados); D6 aprobado mínimo (campo `intencion` informativo en V8-8; 50 casos y umbrales intactos); D7 aprobado (olvidar = solo pistas; contexto incompleto aceptado; sin afirmar voz local); D8 aprobado (adenda A4, 7 archivos/450 líneas; matriz sincronizada a 43 % sin acreditar). Ver ENCARGO-IA-V8, «Adenda A4 · V8-4.1». PR #13 aceptado como evidencia diagnóstica, no como aceptación; entra a fase-4 solo con A4 y tras la prueba física de V8-4. Sin Gemini, migraciones ni cambios de contratos congelados.
 
 ```text
 CONSULTA AL AUDITOR · 2026-12-12 · señal S-10 · V8-4.1

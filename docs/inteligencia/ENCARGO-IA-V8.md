@@ -152,6 +152,7 @@ La pregunta **nunca bloquea el envío**. Lo que se toque antes de enviar se apli
 | V8-2 | Motor local `entender-cl.ts` y su guarda | No | No | 1.2 |
 | V8-3 | Datos y acciones de servidor de la comprensión local | No | No | — |
 | V8-4 | Tarjeta «Entendí» después de enviar | No | No | 5.1, 5.3 |
+| V8-4.1 (adenda A4) | Barrera de efectos y ajustes fieles; no es hito | No | No | — |
 | V8-5 | Vista previa en la hoja, pregunta previa y «Por revisar» de un toque | No | No | 5.1, 5.2 |
 | V8-6 | Apodos y «Olvidar lo aprendido» | No | No | 6.1 |
 | V8-7 | Sincronización sin conexión: comprender todo lo enviado | No | No | 5.3 |
@@ -818,7 +819,198 @@ El auditor **no** corrió la CI ni publicó nada en tu rama. Su Chromium local (
 
 **No adelantes V8-5.**
 
+### Adenda A4 · V8-4.1 · Barrera de efectos y ajustes fieles (respuesta a la consulta S-10 D1–D8 del 12-dic-2026)
+
+**Qué es:** una entrega acotada entre V8-4 y V8-5. **No es un hito ni una versión nueva del motor:** el motor sigue siendo `8.0-local` y no se toca. No cambia el 43 % (11/30), ni las 4/12 entregas V8 cerradas, ni los umbrales oficiales. V8-4 sigue **pendiente de la prueba física** de la propietaria.
+
+**Rama:** `ejecutor/v8-4-1-barrera`, creada desde `origin/claude/adenda-v8-4-1` (esa rama ya contiene, en orden, `fase-4` @ `33606f1`, el commit del PR #13 `3ca148c` y esta adenda). Todo queda en línea recta: `fase-4` avanza por avance rápido.
+
+#### A4.1 · Revisión del PR #13 (`3ca148ce2737e7b320a9f518dfb65e39e95dada9`)
+
+Lo comprobé en una copia limpia:
+- `node docs/inteligencia/evidencia-v8-4-1/diagnostico.mjs` → 60/60 ejecutados: 30 CORRECTO, 6 PARCIAL, 12 INCORRECTO, 6 ambigüedad bien resuelta, 6 mal resuelta, 0 no ejecutados. Igual a lo informado.
+- SHA-256 de `casos.json` = `e3388861eca1e049a270fa10beac7306e09b35ce56b85593f3d10875e3390ca9`, igual al declarado.
+- Al regenerar `resultados.json` solo cambian los tiempos (60 `ms_nucleo`, p50/p95/máx.), el commit base y la versión de Node. Las clasificaciones y salidas son idénticas.
+- El PR no toca `src/`, `tests/`, `evals/`, `supabase/` ni `package.json`.
+
+Observaciones (se corrigen en esta entrega, apartado A4.6):
+1. **N07** sale CORRECTO, pero el título aplicado es «Pagar 35 lucas del colegio de Tomás y no comprar útiles para Tomás»: conserva la parte negada. El evaluador mecánico solo mira palabras del título. Debe leerse como **PARCIAL**. La lectura corregida queda en 29/7/12/6/6/0. No se edita `casos.json`, `diagnostico.mjs` ni `resultados.json`: se agrega una fe de erratas.
+2. Esta adenda se diseñó **mirando** los 60 casos. Desde hoy son casos de desarrollo: sirven como guarda de regresión, **nunca** como aceptación ni para el examen.
+3. **23 % frente a 43 %:** la matriz quedó desactualizada el 10-dic. Las acreditaciones posteriores están registradas, con su evidencia, en `docs/fases/FASE-3.md` y en el acta de la puerta:
+   - 3.1, 27 % (FASE-3.md, entrada «Tarea e hito 3.1 acreditados»);
+   - 3.2, 31 % (entrada «Tarea 3.9 CERRADA»);
+   - 3.3, 35 % (entrada «Grupo 3.5/3.6/3.7 completo»);
+   - 3.4, 39 % (entrada «Hito 3.4 (3.8 + 3.10) acreditado»);
+   - 3.5, 43 % ([ACTA-PUERTA-FASE-3.md](../fases/ACTA-PUERTA-FASE-3.md)).
+
+   Vale **43 % (11/30, 36,7 % simple)**. No se acredita nada nuevo; solo se sincroniza la matriz (A4.6).
+
+**Veredicto:** el PR #13 se acepta como **evidencia diagnóstica**, no como aceptación ni hito. No se fusiona por GitHub. Su commit entra a `fase-4` por avance rápido **junto con** esta entrega, cuando se cumplan las puertas de A4.9. Después el ejecutor cierra el PR #13 con un comentario que cite el SHA integrado. El PR #12 sigue abierto y sin integrar; esta adenda no lo aprueba.
+
+#### A4.2 · Decisiones D1–D8
+
+| D | Dictamen | Alternativa elegida |
+|---|---|---|
+| D1 · Intención y efectos | **Aprobado (mínimo)** | Barrera local **antes** de aplicar el plan (`motivoRevision`). Si la frase es una pregunta, un hecho pasado, una orden de cambiar o cancelar algo existente, una nota, una negación sin otra acción, una rectificación que el motor no resolvió, un destinatario adulto sin propuesta o más de diez instrucciones, **no se llama a `aplicar_comprension_local`**. La captura original que ya creó `guardar_captura` queda «Por revisar», igual que con `COMPRENSION_LOCAL=0`. No se borra ni se transforma esa fila. **Rechazado ahora:** bandeja no operativa, plan vacío o resultado «consulta» en la base. Requiere SQL nuevo, S-4 y cambio de contrato: queda **diferido** y no se autoriza. |
+| D2 · Identidad y ajustes | **Aprobado** | Un ajuste previo solo se aplica si el plan recalculado en el servidor es **idéntico, campo por campo**, al que la persona vio (`vistos`: tipo, título, persona, ámbito, fecha, hora y destinatario de cada elemento). Si no coincide, si un ajuste ya no es válido o si se repite, el resultado es `revisar` con motivo `ajustes`. **No se escribe nada interpretado.** Sin emparejamiento por título, índice ni parecido. **Rechazado:** sobre versionado con offsets y huellas, porque no aporta seguridad frente a la igualdad exacta. Se extiende a V8-9: con ajustes humanos no se consulta la IA (A4.8). |
+| D3 · Sin conexión | **Rechazado** persistir ajustes en la cola ahora; **se mantiene** el descarte oficial de V8-5 | Persistirlos cambia el formato de IndexedDB y la sincronización: es trabajo de V8-7 con su propio dictamen. Lo que sí se exige en V8-5: si el envío queda en la cola y había ajustes, se avisa con el texto exacto de A4.8, para que no se pierdan en silencio. **Diferido:** secuencia persistida y recibos por fase, que se evalúan en V8-7 solo si el uso real lo pide. La entrada que se quita de la cola tras guardarse no es una pérdida: la captura ya está en la base, «Por revisar». |
+| D4 · Segmentación, destinatarios y rectificaciones | **Aprobado parcial:** abstención por riesgo. **Diferido:** analizador nuevo | Sin analizador candidato nuevo: el motor está congelado y un analizador aditivo exige medirse con el corpus humano V8-8. Se reabre con su propio S-10 después de V8-8. Mientras tanto, la barrera retiene: vocativos y sujetos adultos sin propuesta; «que X» sin propuesta a X; rectificaciones que quedaron en el título; más de diez instrucciones. Límite explícito: once instrucciones nunca se colapsan en una sola tarea aplicada. Nunca se asigna a otro adulto. |
+| D5 · Montos, recurrencias y horas | **Aprobado parcial** | (a) **Monto:** solo se muestra si el texto lo trae con cifras (`35 lucas`, `35 mil`, `$35.000`); en palabras o con «y media» queda nulo (`planSeguro`). **Rechazado** guardar montos o pagos: 0021 no los recibe y requeriría DDL y S-4. (b) **Hora crítica:** si queda duda de hora, la tarea va «Por revisar» (`por_revisar=true`). 0021 lo acepta y `ajustar_resultado` lo limpia al responder. (c) **Hora de una recurrencia:** **rechazado ahora**. Violaría §6.2 (hora sin fecha) y no hay campo: el texto de la hora queda en el título y no se promete recordatorio a esa hora. |
+| D6 · Evaluación humana | **Aprobado mínimo** | Los 50 casos oficiales, su reparto y los umbrales **no cambian**. En V8-8, antes de sellar, la persona agrega **un solo campo informativo** por frase, `intencion`. Sirve para medir la barrera y no es puerta. **Rechazado:** meter los 60 sintéticos al examen. **Diferido:** anotar destinatarios, relaciones o correferencias (más carga humana, sin decisión que dependa de ello). Los objetivos 95 %, 90 %, <500 ms y un toque **no son aceptación**; se pueden informar. |
+| D7 · Privacidad, olvido y contexto incompleto | **Aprobado** | «Olvidar lo aprendido» borra **solo las pistas**; los apodos son datos que la persona edita en cada ficha. El texto de confirmación se corrige en V8-6 (A4.8) para no prometer «como al principio». Contexto incompleto (200 apodos, 500 pistas): **límite aceptado**. Falla de forma segura, porque un apodo o pista que falta deja una duda y no inventa una identidad. No se agrega señal ni SQL. **No verificado y prohibido afirmar:** que la voz se procesa solo en el teléfono (el reconocimiento del navegador puede usar servidores del navegador). No se agrega ningún texto de interfaz sobre esto en A4. |
+| D8 · Formalización y alcance | **Aprobado** | Nombre: «Adenda A4 (V8-4.1)». Archivos, contratos y huellas en A4.3–A4.5; límite S-14 propio de **7 archivos y 450 líneas**. Matriz sincronizada a 43 % con citas, sin acreditar. **No autoriza:** Gemini, migraciones, cambios en 0001–0022, cambios del contrato §6.2 (`interpretacion.ts`), del motor `entender-cl.ts`, de `comprension.ts`, de prompts, validadores, corpus ni `evals/solicitud*.json`. |
+
+#### A4.3 · Archivos exactos (y nada más)
+
+El código ya está escrito y probado por el auditor: se aplica con `git apply`, no se reescribe.
+
+| Archivo | Cambio |
+|---|---|
+| `src/core/usecases/barrera-captura.ts` | nuevo: `motivoRevision` y `planSeguro` |
+| `src/core/usecases/reconciliar-ajustes.ts` | nuevo: `vistosDe` y `reconciliarAjustes` |
+| `src/app/familia/entender-acciones.ts` | `entenderCapturaAccion`: entrada con `vistos` opcional; barrera, reconciliación y `planSeguro` antes del RPC |
+| `tests/arnes/barrera-captura.test.ts` | nuevo |
+| `tests/arnes/reconciliar-ajustes.test.ts` | nuevo |
+| `tests/arnes/entender-barrera.test.ts` | nuevo |
+| `tests/navegador/entendi.py` | paso 8 en las cuatro combinaciones: una pregunta devuelve `revisar`, no hay tarjeta «Entendí», la tarjeta «Resultado de captura» la muestra y, tras recargar, sigue en «Por revisar»; axe 0 |
+
+Documentos (no cuentan para S-14): `docs/AHORA.md`, `docs/IMPLEMENTATION_STATUS.md`, `docs/fases/FASE-4.md`, `docs/inteligencia/MATRIZ-30-HITOS.md` (A4.6) y `docs/inteligencia/DIAGNOSTICO-60-CASOS-V8-4-1.md` (fe de erratas, A4.6).
+
+**No se tocan:** `MarcoReal.tsx` (ya ignora todo resultado que no sea `aplicada`, así que no hay cambio visible), `TarjetaEntendi.tsx`, `es-CL.ts`, `servidor_qa.py`, `entender-cl.ts`, `comprension.ts`, `interpretacion.ts`, `capturas.ts`, `cola-capturas-web.ts`, `comprension-supabase.ts`, migraciones, `evals/` y las pruebas existentes (ninguna cambia).
+
+#### A4.4 · Contratos internos
+
+```ts
+// barrera-captura.ts
+export type MotivoRevision = "consulta"|"hecho"|"cambio"|"nota"|"negacion"|"destinatario"|"rectificacion"|"limite";
+export function motivoRevision(texto:string, plan:readonly ElementoLocal[], c:Pick<ContextoComprension,"autorId"|"integrantes">):MotivoRevision|null;
+export function planSeguro(texto:string, plan:readonly ElementoLocal[]):ElementoLocal[];   // copia; no muta
+// reconciliar-ajustes.ts
+export const CAMPOS_VISTOS = ["tipo","titulo","persona_a_cargo_id","ambito_id","plazo_fecha","plazo_hora","dirigida_a_id"] as const;
+export type ElementoVisto = Pick<ElementoLocal,(typeof CAMPOS_VISTOS)[number]>;
+export function vistosDe(plan:readonly ElementoLocal[]):ElementoVisto[];
+export function reconciliarAjustes(plan:ElementoLocal[], ajustes:readonly AjustePrevio[], c:ContextoComprension, vistos:readonly ElementoVisto[]):{ok:true;plan:ElementoLocal[]}|{ok:false};
+// entender-acciones.ts (aditivo y compatible: MarcoReal sigue enviando {capturaId,titulosVistos:[],ajustes:[]})
+entenderCapturaAccion(familiaId, cuentaEsperada, dato:{capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[];vistos?:ElementoVisto[]}):
+  Promise<{ok:true;estado:"aplicada";fichas:FichaEntendida[]}|{ok:true;estado:"sin_cambios"}|{ok:true;estado:"revisar";motivo:MotivoRevision|"ajustes"}|{ok:false;motivo:"sesion"|"no_disponible"|"conexion"}>;
+```
+
+Orden fijo dentro de la acción, después de leer la captura:
+1. `local = entenderLocal(...)`.
+2. `motivoRevision(texto, local, ctx)`: si no es nulo, devuelve `revisar` con ese motivo.
+3. `reconciliarAjustes(local, ajustes, ctx, vistos ?? [])`: si no está bien, devuelve `revisar` con motivo `ajustes`. Sin ajustes, el plan es el mismo objeto que entregó el motor, como hoy.
+4. `planSeguro(texto, plan)`.
+5. `aplicar_comprension_local`, como hoy.
+
+`vistos` es válido solo si:
+- tiene el mismo largo que `titulosVistos`;
+- cada título es igual al de `titulosVistos` en esa posición;
+- cada elemento trae exactamente las 7 claves, con `tipo` ∈ {tarea, responsabilidad, propuesta} y textos de hasta 200 caracteres (título) o 40 (los demás) o `null`.
+
+Si no, la respuesta es `no_disponible`, sin leer la base. El motivo de `revisar` no se registra en ningún log (regla 6).
+
+#### A4.5 · Cómo se aplica
+
+```bash
+git fetch origin claude/adenda-v8-4-1
+git checkout -b ejecutor/v8-4-1-barrera origin/claude/adenda-v8-4-1
+sha256sum docs/inteligencia/v8/codigo/adenda-a4.diff.txt   # debe dar el valor de §13
+git apply --check docs/inteligencia/v8/codigo/adenda-a4.diff.txt && git apply docs/inteligencia/v8/codigo/adenda-a4.diff.txt
+sha256sum src/core/usecases/barrera-captura.ts src/core/usecases/reconciliar-ajustes.ts src/app/familia/entender-acciones.ts \
+  tests/arnes/barrera-captura.test.ts tests/arnes/reconciliar-ajustes.test.ts tests/arnes/entender-barrera.test.ts tests/navegador/entendi.py
+```
+
+Las huellas posteriores deben coincidir con esta tabla. Si `git apply --check` falla o una huella no coincide: **V-1**, sin arreglarlo a mano.
+
+| Archivo | Antes | Después |
+|---|---|---|
+| `src/core/usecases/barrera-captura.ts` | (no existe) | `e3826e48797cf056ec0326435bd69e02e75a20cd5a8efe562523dc3f42dca8f2` |
+| `src/core/usecases/reconciliar-ajustes.ts` | (no existe) | `329fad39963acc74524fd58104c73998169c43bf5d0fc8d7dbd2d7a445735454` |
+| `src/app/familia/entender-acciones.ts` | `0b29cc626e1f7345767bdd21fa7c40e58a265544f85c6deeb1d10186f0ead1e6` | `445785ff7243a9654dbe7fd18bc784e6da06426a325bb6fc27ea43b056eb4780` |
+| `tests/arnes/barrera-captura.test.ts` | (no existe) | `e51dff19d86d92867eacf9e4a87737df6ca7bfd492e02cc3b38efd06e5860f27` |
+| `tests/arnes/reconciliar-ajustes.test.ts` | (no existe) | `475ee675bfe28d55e69535900e9a4af7951cb07f46d08ebd71eaa2fda8bb9d46` |
+| `tests/arnes/entender-barrera.test.ts` | (no existe) | `bdd7604de21576743f2644cd365015308a24762a2a857fad6d06ab64bcc51bc0` |
+| `tests/navegador/entendi.py` | `cdd46d00ec5ea2e202d6c90550f6357b0767ee255c33c1b6cde51383c6bb2d5c` | `fdb151b37a34cdc225b354691e24cad28d456fbea02e8c1eed55546f1536dc49` |
+
+El diff suma 440 líneas agregadas y 8 quitadas en 7 archivos: dentro del límite de A4 (7 archivos, 450 líneas).
+
+#### A4.6 · Documentos que corrige el ejecutor en esta entrega
+
+1. `docs/inteligencia/MATRIZ-30-HITOS.md`:
+   - **Línea de totales** (la que empieza con `**6/30 = 23% ponderado`): reemplazarla por:
+     `**11/30 = 43 % ponderado (36,7 % simple), al 11-dic-2026.** Pesos acreditados: 1.1 = 3; 2.1–2.5 = 20; 3.1–3.5 = 5 × 4 = 20; total 43 de 100 puntos. Sincronizado el 12-dic-2026 por la adenda A4 de ENCARGO-IA-V8 con las acreditaciones ya registradas en docs/fases/FASE-3.md y en el acta de la puerta de fase 3; no acredita nada nuevo. Antes: 6/30 = 23 % (10-dic-2026).`
+   - **Filas 3.1 a 3.5:**
+     - estado → `acreditado`;
+     - bloqueo → `—`;
+     - evidencia → la entrada citada en A4.1, punto 3 (3.5: `[acta](../fases/ACTA-PUERTA-FASE-3.md), 11-dic-2026, «apruebo la fase 3»`).
+   - **Última línea**, «Totales vigentes»: `11/30 acreditados, 43 % ponderado`.
+   - Ningún otro hito cambia.
+2. `docs/inteligencia/DIAGNOSTICO-60-CASOS-V8-4-1.md`: al final, una sección «Fe de erratas del auditor (12-dic-2026)» con el punto 1 de A4.1 y la frase «Los 60 casos pasan a ser desarrollo: la adenda A4 se diseñó con ellos a la vista».
+3. Las entradas de cierre de siempre (regla 12) en AHORA, IMPLEMENTATION_STATUS y FASE-4.
+
+#### A4.7 · Pruebas y criterios de aceptación
+
+| # | Criterio | Cómo se demuestra |
+|---|---|---|
+| 1 | Huellas de A4.5 y `git apply` limpio | salida de `sha256sum` |
+| 2 | Arnés verde **986/986 en 88 archivos**; ninguna prueba existente cambia | `npm run arnes` (base 935/85) y `git diff --stat` sin archivos de `tests/` previos |
+| 3 | Las 189 frases de desarrollo: la barrera retiene **exactamente 6** (5 notas o salidas ya erróneas y 1 sujeto adulto sin «que», `desarrollo-v7-1#14`) | `barrera-captura.test.ts` |
+| 4 | Los 60 casos del diagnóstico: retiene **exactamente 18** mal resueltos y **ninguno** de los 36 correctos o ambiguos bien resueltos | `barrera-captura.test.ts` |
+| 5 | Pregunta, hecho pasado y vocativo → `revisar`, **0 llamadas** al RPC; contraprueba: sin la barrera, esas pruebas fallan | `entender-barrera.test.ts`; pegar la contraprueba |
+| 6 | Ajustes sin plan visto, sobre otro plan, inválidos, repetidos o fuera de rango → `revisar`, **0 escrituras**; ajuste sobre el mismo plan → aplicado | `reconciliar-ajustes.test.ts` y `entender-barrera.test.ts` |
+| 7 | Monto en palabras o «y media» → nulo; con cifras → se conserva; duda de hora → `por_revisar=true` | `barrera-captura.test.ts` |
+| 8 | `npm run build` y navegador **completo** (19 scripts) en verde; `entendi.py` con el paso 8 en las 4 combinaciones, axe 0, 0 errores JS | `bash tests/navegador/ejecutar.sh` y CI |
+| 9 | CI del commit: arnés y navegador `success`; SQL no aplica (sin `supabase/**`) | IDs de los check-runs |
+| 10 | Diferencia con `fase-4` limitada a A4.3 y A4.6 | `git diff --stat origin/fase-4` |
+
+El auditor ya corrió los criterios 2 a 8 sobre esta misma diferencia: arnés 986/986 en 88 archivos; contraprueba del criterio 5 (4 pruebas rojas sin la barrera); navegador completo con build, 19 scripts en verde (salida 0), `ENTENDI_APROBADO` con el paso 8 en las 4 combinaciones y axe 0; y contraprueba de navegador (sin la barrera, la pregunta vuelve `aplicada` y el paso 8 falla).
+
+#### A4.8 · Cambios que esta adenda deja escritos para tareas posteriores (no se implementan ahora)
+
+- **V8-5:**
+  1. **Vista previa:** si `motivoRevision(texto, elementos, contexto)` no es nulo, no se dibuja la tarjeta previa (no se aplicaría).
+  2. **Al enviar:** además de `titulosVistos` y `ajustes`, se envía `vistos = vistosDe(elementos)`, con los elementos **antes** de los ajustes.
+  3. **Respuesta `revisar` con motivo `ajustes`:** si había ajustes, `avisar(textos.captura.revisarAjustes)`.
+  4. **Envío que queda en la cola con ajustes:** `avisar(textos.captura.ajustesSinConexion)`.
+  5. **Textos nuevos exactos** (dentro de `captura`, en `src/mensajes/es-CL.ts`, que se suma a la lista de archivos de V8-5):
+     - `revisarAjustes:"Algo cambió antes de guardar. Revisa la captura en Por revisar."`;
+     - `ajustesSinConexion:"Sin conexión: guardé la captura, pero no lo que elegiste. Revísala al reconectar."`.
+  6. **Prueba en `entendi.py`:** elegir «El hogar» en la vista previa, cambiar el texto antes de enviar y comprobar el aviso, sin tarjeta.
+- **V8-6:** el texto `aprendido.confirmar` pasa a `"¿Olvidar lo aprendido? remo deja de usar lo que aprendió de tus correcciones. Los apodos se quedan; los cambias en cada persona."`. Se suma `src/mensajes/es-CL.ts` a la lista de V8-6 solo para esta línea. «Olvidar» sigue llamando solo a `olvidar_pistas`.
+- **V8-7:** cada `entenderCapturaAccion` de la sincronización pasa por la misma barrera, sin cambios. Persistir ajustes en la cola sigue **rechazado** salvo un nuevo dictamen (D3).
+- **V8-8:** antes de sellar, cada frase lleva `intencion` ∈ {`crear`, `proponer`, `consultar`, `hecho`, `cambiar`, `nota`, `indeterminada`}, escrita por la persona. El informe agrega, sin umbral, dos cifras: frases creadoras retenidas por la barrera, y frases no creadoras que se habrían aplicado. Los 50/50, el ≥90 %, las 0 invenciones, «ningún caso peor que V6», ≤1,15× y ≤1,3× **no cambian**.
+- **V8-9:**
+  - si `ajustes.length>0`, **no se consulta la IA**: se aplica el plan local reconciliado;
+  - `motivoRevision` se evalúa sobre el plan local **antes** de llamar a la IA: si no es nulo, no hay llamada;
+  - `planSeguro` se aplica al plan final;
+  - la tabla de `fusionarConLocal` queda igual para el caso sin ajustes.
+- **V8-11:** la métrica de `entender` puede contar `revisar` por motivo (solo la categoría, sin texto ni ids).
+
+#### A4.9 · Puertas, reversión y punto de parada
+
+- **Mientras falta la prueba física de V8-4:** el ejecutor hace A4 completa en su rama:
+  - código;
+  - arnés;
+  - build;
+  - navegador completo;
+  - push;
+  - CI verde en el commit de la rama;
+  - documentos.
+
+  **No avanza `fase-4`**, para no cambiar la vista previa que la propietaria está probando.
+- **Integración:** solo cuando estén registradas, con sus palabras, la prueba física de V8-4 aprobada en oscuro y claro y el cierre de V8-4. Entonces avanza `fase-4` por avance rápido hasta la punta de A4 (incluye el PR #13) y verifica CI en el commit integrado. Si la prueba física falla: S-5 primero; A4 espera y se rehace sobre el arreglo.
+- **Hallazgo previo a A4 (no se corrige aquí):** en el recorrido de `entendi.py`, `router.refresh()` no vuelve a dibujar Hoy: la lista «Por revisar» y «Avance por persona a cargo» solo aparecen al recargar, aunque la base ya tiene los datos (comprobado por el auditor con la REST de prueba). Antes no se notaba porque la tarjeta «Entendí» tapa la lista. Por eso el paso 8 comprueba la persistencia recargando. **V8-5 debe resolverlo antes de su «Por revisar» de un toque**, que depende de ese refresco: es su primer punto, con prueba que falle sin el arreglo; si la causa no se encuentra, S-5. Causa NO VERIFICADA.
+- **Prueba física propia:** no hace falta, porque A4 no cambia la interfaz. Su efecto visible (una pregunta queda «Por revisar», sin tarjeta) lo cubre `entendi.py`. Se le informa a la propietaria en el apartado 7.
+- **Vuelta atrás:**
+  - `git revert` del commit de A4 en una rama nueva, con arnés y navegador, y avance rápido;
+  - sin datos, DDL ni variables que deshacer;
+  - `COMPRENSION_LOCAL=0` sigue apagando toda la comprensión;
+  - las capturas retenidas ya están en la base, «Por revisar».
+- **Punto de parada:** A4 integrada, CI verde en `fase-4` y documentos al día. No se empieza V8-5 en la misma respuesta. V8-5 requiere V8-4 cerrada y A4 integrada.
+
 ### V8-5 · Vista previa mientras escribe, pregunta previa y «Por revisar» de un toque
+
+> **Adenda A4 (V8-4.1):** lo primero es resolver el refresco de Hoy descrito en A4.9 (hallazgo previo). Después aplica los cambios de V8-5 escritos en A4.8 (barrera en la vista previa, `vistos`, dos avisos y `es-CL.ts`). El descarte de ajustes sin conexión se mantiene (D3).
 
 **Rama:** `ejecutor/v8-5-vista-previa`.
 
@@ -849,6 +1041,8 @@ El auditor **no** corrió la CI ni publicó nada en tu rama. Su Chromium local (
    - y un caso de «Por revisar»: capturar `Comprar pañales`, tocar Cerrar en la tarjeta sin responder, ver la fila en «Por revisar» de Hoy con la pregunta «¿Para quién es?», tocar «El hogar» y ver que la fila desaparece.
 
 ### V8-6 · Apodos y «Olvidar lo aprendido»
+
+> **Adenda A4 (V8-4.1):** el texto `aprendido.confirmar` cambia según A4.8; «Olvidar» borra solo pistas (D7).
 
 **Rama:** `ejecutor/v8-6-apodos`.
 
@@ -892,6 +1086,8 @@ El auditor **no** corrió la CI ni publicó nada en tu rama. Su Chromium local (
 
 ### V8-7 · Sin conexión: comprender todo lo que se envía
 
+> **Adenda A4 (V8-4.1):** cada comprensión pasa por la barrera de A4 sin cambios; persistir ajustes en la cola sigue rechazado (D3).
+
 **Rama:** `ejecutor/v8-7-sincronizar`.
 
 1. En `src/core/usecases/capturas.ts`, `sincronizarCapturas` devuelve **además** `guardadas:{entrada:EntradaCaptura;guardada:CapturaGuardada}[]`, en orden de envío. Es un cambio aditivo: `enviadas`, `ultima` y `pendientes` quedan iguales. Agrega una prueba en `tests/arnes/capturas.test.ts`. No cambies las pruebas existentes.
@@ -905,6 +1101,8 @@ El auditor **no** corrió la CI ni publicó nada en tu rama. Su Chromium local (
    - comprobar con `/qa/estado-capturas` (agrégalo) que ambas quedaron `interpretada`.
 
 ### V8-8 · Corpus humano nuevo y sellado (hito 1.4)
+
+> **Adenda A4 (V8-4.1):** agrega el campo informativo `intencion` de A4.8 antes de sellar; los 50 casos y los umbrales no cambian (D6).
 
 **Rama:** `ejecutor/v8-8-corpus`. **No uses ninguna IA para escribir ni completar frases.**
 
@@ -936,6 +1134,8 @@ El auditor **no** corrió la CI ni publicó nada en tu rama. Su Chromium local (
    - Si los inventados no son 0: S-2.
 
 ### V8-9 · Candidata V8 con IA y medición (requiere G-1 y G-2)
+
+> **Adenda A4 (V8-4.1):** con ajustes humanos no se consulta la IA; la barrera y `planSeguro` rigen también aquí (A4.8, D2).
 
 **Rama:** `ejecutor/v8-9-candidata`. **No empieces sin el corpus sellado (V8-8).** Antes de la primera consulta: S-3 (congelar candidata), con el paquete para el auditor.
 
@@ -1187,6 +1387,7 @@ Después de agregar los textos, corre la prueba de palabras prohibidas del arné
 | `codigo/comprension-a1.diff.txt` (adenda A1, solo lectura) | `8e822d44556b8537a4cf36b50078e9c6fe77b4f463cebd072541e4f1ecaba7a2` |
 | `codigo/adenda-a2.diff.txt` (adenda A2; se aplica con `git apply` sobre `8186e69`) | `da876ccea09963cc1bc4440d0108d787c87cde75c44a34690af0caa2e28903b6` |
 | `codigo/adenda-a3.diff.txt` (adenda A3; se aplica con `git apply` sobre `1d7cc15`) | `648a09849d66251b7c585b2009df823d13f8924846d4389d9d2de2afe62be12a` |
+| `codigo/adenda-a4.diff.txt` (adenda A4; se aplica con `git apply` sobre `3ca148c`) | `6624d45f3f9f95e66ba6f6e17fa11ff0f691cd57fe04df6da237a3e9fb4aef56` |
 
 **Cómo los probó el auditor (12-dic-2026):**
 - **SQL:** PostgreSQL 16 aislado, con los privilegios por omisión de Supabase simulados igual que la CI. Pasos:

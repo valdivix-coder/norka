@@ -1,0 +1,535 @@
+diff --git a/src/app/familia/entender-acciones.ts b/src/app/familia/entender-acciones.ts
+index 071e02f..2eae1f6 100644
+--- a/src/app/familia/entender-acciones.ts
++++ b/src/app/familia/entender-acciones.ts
+@@ -4,19 +4,29 @@ import {gestionarResultadosInterpretados} from "../../data/resultados-interpreta
+ import {ErrorEdicionCaptura} from "../../data/capturas-supabase";
+ import {esUuid} from "../../core/usecases/personas-reales";
+ import {entenderLocal} from "../../core/usecases/entender-cl";
+-import {aplicarAjustesPrevios,contextoLocal,fichasDesdeObjetos,type AjustePrevio,type FichaEntendida,type ResultadoAjuste} from "../../core/usecases/comprension";
++import {contextoLocal,fichasDesdeObjetos,type AjustePrevio,type FichaEntendida,type ResultadoAjuste} from "../../core/usecases/comprension";
++import {motivoRevision,planSeguro,type MotivoRevision} from "../../core/usecases/barrera-captura";
++import {CAMPOS_VISTOS,reconciliarAjustes,type ElementoVisto} from "../../core/usecases/reconciliar-ajustes";
+ import {ErrorComprension,leerContextoComprension,leerCapturaComprension,aplicarComprensionLocal,ajustarResultado,olvidarPistas} from "../../data/comprension-supabase";
+ import {cuentaActual} from "../../lib/familia/cuenta";
+ import {configuracion} from "../../lib/entrada/servidor";
+ 
+ const objeto=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+-function entradaEntender(d:unknown):d is {capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[]}{
++// Adenda A4: lo que la persona vio se compara campo por campo; sin un plan visto no hay ajustes que aplicar.
++const textoONulo=(v:unknown,max:number)=>v===null||typeof v==="string"&&v.length<=max;
++const visto=(v:unknown):v is ElementoVisto=>objeto(v)&&Object.keys(v).length===CAMPOS_VISTOS.length&&CAMPOS_VISTOS.every(k=>Object.hasOwn(v,k))&&
++  (v.tipo==="tarea"||v.tipo==="responsabilidad"||v.tipo==="propuesta")&&typeof v.titulo==="string"&&v.titulo.length<=200&&
++  ["persona_a_cargo_id","ambito_id","plazo_fecha","plazo_hora","dirigida_a_id"].every(k=>textoONulo(v[k],40));
++type EntradaEntender={capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[];vistos?:ElementoVisto[]};
++function entradaEntender(d:unknown):d is EntradaEntender{
+   if(!objeto(d)||!esUuid(d.capturaId)||!Array.isArray(d.titulosVistos)||d.titulosVistos.length>10||d.titulosVistos.some(t=>typeof t!=="string"||t.length>200)||!Array.isArray(d.ajustes)||d.ajustes.length>20)return false;
++  const titulos=d.titulosVistos as string[];
++  if(d.vistos!==undefined&&(!Array.isArray(d.vistos)||d.vistos.length!==titulos.length||!d.vistos.every(visto)||d.vistos.some((v,i)=>v.titulo!==titulos[i])))return false;
+   return d.ajustes.every(a=>objeto(a)&&Object.keys(a).length===3&&["indice","campo","valor"].every(k=>Object.hasOwn(a,k))&&
+     Number.isInteger(a.indice)&&Number(a.indice)>=0&&Number(a.indice)<=9&&typeof a.campo==="string"&&["persona_a_cargo_id","ambito_id","plazo_fecha","plazo_hora"].includes(a.campo)&&
+     (a.valor===null||typeof a.valor==="string"&&a.valor.length<=40));
+ }
+-export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:string,dato:{capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[]}):Promise<{ok:true;estado:"aplicada";fichas:FichaEntendida[]}|{ok:true;estado:"sin_cambios"}|{ok:false;motivo:"sesion"|"no_disponible"|"conexion"}>{
++export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:string,dato:EntradaEntender):Promise<{ok:true;estado:"aplicada";fichas:FichaEntendida[]}|{ok:true;estado:"sin_cambios"}|{ok:true;estado:"revisar";motivo:MotivoRevision|"ajustes"}|{ok:false;motivo:"sesion"|"no_disponible"|"conexion"}>{
+   try{
+     if(!esUuid(familiaId)||!entradaEntender(dato))return {ok:false,motivo:"no_disponible"};
+     const cuentaId=await cuentaActual();if(!esUuid(cuentaId)||cuentaId!==cuentaEsperada)return {ok:false,motivo:"sesion"};
+@@ -25,7 +35,13 @@ export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:stri
+     const captura=await leerCapturaComprension(c,dato.capturaId,ctx.autorId);
+     if(!captura)return {ok:false,motivo:"no_disponible"};
+     if(captura.estado==="interpretada")return {ok:true,estado:"sin_cambios"};
+-    const plan=aplicarAjustesPrevios(entenderLocal(contextoLocal(ctx,captura.texto_original)).elementos,dato.ajustes,ctx,dato.titulosVistos);
++    // Adenda A4: sin efectos interpretados ante una intención no creadora o un riesgo; la captura sigue «Por revisar».
++    const local=entenderLocal(contextoLocal(ctx,captura.texto_original)).elementos;
++    const motivo=motivoRevision(captura.texto_original,local,ctx);
++    if(motivo)return {ok:true,estado:"revisar",motivo};
++    const conciliado=reconciliarAjustes(local,dato.ajustes,ctx,dato.vistos??[]);
++    if(!conciliado.ok)return {ok:true,estado:"revisar",motivo:"ajustes"};
++    const plan=planSeguro(captura.texto_original,conciliado.plan);
+     try{
+       const r=await aplicarComprensionLocal(c,dato.capturaId,plan);
+       return r.estado==="ya_aplicada"?{ok:true,estado:"sin_cambios"}:{ok:true,estado:"aplicada",fichas:fichasDesdeObjetos(dato.capturaId,plan,r.objetos)};
+diff --git a/src/core/usecases/barrera-captura.ts b/src/core/usecases/barrera-captura.ts
+new file mode 100644
+index 0000000..964f0e3
+--- /dev/null
++++ b/src/core/usecases/barrera-captura.ts
+@@ -0,0 +1,73 @@
++// Adenda A4 (V8-4.1, dictamen S-10 D1, D4 y D5): decide si el plan local se aplica solo o si la captura queda «Por revisar».
++// No cambia el motor 8.0-local: lee su salida y el texto. Ante la duda no aplica nada; la captura original ya está guardada.
++import type { ElementoLocal } from "./entender-cl";
++import type { ContextoComprension } from "./comprension";
++
++export type MotivoRevision = "consulta" | "hecho" | "cambio" | "nota" | "negacion" | "destinatario" | "rectificacion" | "limite";
++type Contexto = Pick<ContextoComprension, "autorId" | "integrantes">;
++
++// Minúsculas sin tildes; conserva la puntuación para reconocer comas y signos.
++const plano = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
++const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
++const palabra = (s: string) => "(?<![a-z0-9])" + escapar(s) + "(?![a-z0-9])";
++const articulo = "(?:(?:el|la) )?";
++
++const CONSULTA = /^¿|\?\s*$/;
++const HECHO = /^(?:ya\s+\p{L}+(?:é|ó|amos|aron|ieron|imos|aste|iste)|ayer)(?=[\s,.;:!]|$)/iu;
++const CAMBIO = [
++  /^marca(?:r|la|lo)? (?:como )?(?:hech|list|termin)/,
++  /^(?:cambia|mueve|cancela|anula|borra|elimina|posterga|reprograma)(?:r)? (?:la|el|lo|las|los) (?:tarea|cita|hora|control|recordatorio|pendiente|reunion|turno)s?(?![a-z])/,
++];
++const NOTA = /^(?:(?:guarda|anota|apunta|toma)(?:r)? (?:una )?nota(?![a-z])|nota ?:)/;
++const NO_OLVIDAR = /^no (?:te |se )?olvid/;
++const TITULO_RECTIFICA = /^(?:ah,? )?(?:olvida(?:lo)?|borra|cancela|cambia|deja(?:lo)?|lo (?:primero|segundo|tercero|ultimo|anterior)|mejor|perdon|digo|corrijo)(?![a-z])/;
++const RECTIFICA_INTERNA = /, ?(?:no|mejor|perdon|digo),? /;
++
++function nombres(c: Contexto) {
++  return c.integrantes.filter(i => i.id !== c.autorId).map(i => ({ id: i.id, nombres: [i.nombre, ...i.apodos].map(plano).filter(n => /[a-z0-9]/.test(n)) }));
++}
++// Un integrante que no es el autor aparece como sujeto, destinatario o vocativo del mensaje.
++function mencionado(texto: string, nombre: string) {
++  const n = palabra(nombre);
++  return [
++    new RegExp("^" + articulo + n),
++    new RegExp("(?<![a-z0-9])que " + articulo + n),
++    new RegExp(n + " ?,"),
++    new RegExp("(?<![a-z0-9])(?:pidele|dile|avisale|recuerdale|encargale|preguntale) a " + articulo + n),
++    new RegExp("(?<![a-z0-9])a " + articulo + n + " que(?![a-z0-9])"),
++  ].some(r => r.test(texto));
++}
++
++export function motivoRevision(texto: string, plan: readonly ElementoLocal[], c: Contexto): MotivoRevision | null {
++  const crudo = texto.trim(), t = plano(texto), titulos = plan.map(e => plano(e.titulo));
++  if (CONSULTA.test(crudo)) return "consulta";
++  if (HECHO.test(crudo)) return "hecho";
++  if (CAMBIO.some(r => r.test(t))) return "cambio";
++  if (NOTA.test(t)) return "nota";
++  if (/^no /.test(t) && !NO_OLVIDAR.test(t) && titulos.some(x => /^no /.test(x))) return "negacion";
++  // El motor vuelve a la captura entera con más de diez instrucciones: no se colapsan sin avisar.
++  if (plan.some(e => /[;\n]/.test(e.titulo))) return "limite";
++  if (titulos.some(x => TITULO_RECTIFICA.test(x) || RECTIFICA_INTERNA.test(x))) return "rectificacion";
++  for (const i of nombres(c)) if (i.nombres.some(n => mencionado(t, n)) && !plan.some(e => e.dirigida_a_id === i.id)) return "destinatario";
++  return null;
++}
++
++// Montos escritos con cifras: «35 lucas», «35 mil», «$35.000», «35.000». Las cifras en palabras y «y media» no se confirman.
++function montosConCifras(texto: string): number[] {
++  const salida: number[] = [];
++  for (const m of plano(texto).matchAll(/(\$ ?)?(?<![\d.])(\d{1,3}(?:\.\d{3})+|\d+)(?: ?(lucas?|lukas?|mil)(?![a-z]))?(?! ?y medi)/g)) {
++    const n = Number(m[2].replace(/\./g, ""));
++    if (m[3]) salida.push(n * 1000); else if (m[1] || m[2].includes(".") || n >= 1000) salida.push(n);
++  }
++  return salida;
++}
++
++// Lo que se aplica no muestra un monto que el texto no respalda con cifras, y una hora dudosa deja la tarea «Por revisar».
++export function planSeguro(texto: string, plan: readonly ElementoLocal[]): ElementoLocal[] {
++  const montos = montosConCifras(texto);
++  return plan.map(e => ({
++    ...e, dudas: [...e.dudas],
++    monto: e.monto !== null && montos.includes(e.monto) ? e.monto : null,
++    por_revisar: e.por_revisar || e.dudas.includes("hora"),
++  }));
++}
+diff --git a/src/core/usecases/reconciliar-ajustes.ts b/src/core/usecases/reconciliar-ajustes.ts
+new file mode 100644
+index 0000000..8cb5a47
+--- /dev/null
++++ b/src/core/usecases/reconciliar-ajustes.ts
+@@ -0,0 +1,26 @@
++// Adenda A4 (V8-4.1, dictamen S-10 D2): un ajuste previo solo se aplica sobre el mismo plan que la persona vio.
++// Sin emparejamientos aproximados: si el plan cambió o un ajuste ya no vale, no se aplica nada interpretado.
++import type { ElementoLocal } from "./entender-cl";
++import { aplicarAjustesPrevios, type AjustePrevio, type ContextoComprension } from "./comprension";
++
++export const CAMPOS_VISTOS = ["tipo", "titulo", "persona_a_cargo_id", "ambito_id", "plazo_fecha", "plazo_hora", "dirigida_a_id"] as const;
++export type ElementoVisto = Pick<ElementoLocal, (typeof CAMPOS_VISTOS)[number]>;
++export type Reconciliacion = { ok: true; plan: ElementoLocal[] } | { ok: false };
++
++export function vistosDe(plan: readonly ElementoLocal[]): ElementoVisto[] {
++  return plan.map(e => ({ tipo: e.tipo, titulo: e.titulo, persona_a_cargo_id: e.persona_a_cargo_id, ambito_id: e.ambito_id, plazo_fecha: e.plazo_fecha, plazo_hora: e.plazo_hora, dirigida_a_id: e.dirigida_a_id }));
++}
++
++export function reconciliarAjustes(plan: ElementoLocal[], ajustes: readonly AjustePrevio[], c: ContextoComprension, vistos: readonly ElementoVisto[]): Reconciliacion {
++  if (ajustes.length === 0) return { ok: true, plan };
++  if (vistos.length !== plan.length || plan.some((e, i) => CAMPOS_VISTOS.some(k => e[k] !== vistos[i][k]))) return { ok: false };
++  const claves = ajustes.map(a => a.indice + "|" + a.campo);
++  if (new Set(claves).size !== claves.length || ajustes.some(a => a.indice >= plan.length)) return { ok: false };
++  const salida = aplicarAjustesPrevios(plan, ajustes, c, plan.map(e => e.titulo));
++  // Un ajuste que no quedó aplicado (persona archivada, ámbito retirado, hora sin fecha) pide revisión en vez de perderse.
++  const aplicado = (a: AjustePrevio) => {
++    const e = salida[a.indice];
++    return e[a.campo] === a.valor || (e.tipo === "responsabilidad" && plan[a.indice].tipo === "tarea" && (a.campo === "plazo_fecha" || a.campo === "plazo_hora"));
++  };
++  return ajustes.every(aplicado) ? { ok: true, plan: salida } : { ok: false };
++}
+diff --git a/tests/arnes/barrera-captura.test.ts b/tests/arnes/barrera-captura.test.ts
+new file mode 100644
+index 0000000..8b578ad
+--- /dev/null
++++ b/tests/arnes/barrera-captura.test.ts
+@@ -0,0 +1,139 @@
++// Adenda A4 (V8-4.1): barrera de efectos sobre el motor congelado. Frases sintéticas; ninguna sale del corpus sellado.
++import { readFileSync, readdirSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++import { entenderLocal, type AmbitoBase, type ContextoLocal } from "../../src/core/usecases/entender-cl";
++import type { ContextoComprension } from "../../src/core/usecases/comprension";
++import { motivoRevision, planSeguro } from "../../src/core/usecases/barrera-captura";
++
++const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
++const BASES: AmbitoBase[] = ["Salud", "Colegio", "Pagos y finanzas", "Crianza diaria", "Hogar", "Mascotas", "Trámites", "Compras"];
++const CON_PLAZO = ["Salud", "Colegio", "Pagos y finanzas", "Trámites"];
++const ctx: ContextoComprension = {
++  cuentaId: id(90), autorId: id(1), hoy: "2026-12-12", pistas: [],
++  integrantes: [["Ana", 1], ["Pedro", 2], ["Juan", 3]].map(([nombre, n]) => ({ id: id(n as number), nombre: nombre as string, color: "", icono: "", apodos: [], yo: n === 1 })),
++  personas: [
++    { id: id(11), nombre: "Sofía", tipo: "hija_hijo", color: "", icono: "", apodos: ["Sofi"] },
++    { id: id(12), nombre: "Tomás", tipo: "hija_hijo", color: "", icono: "", apodos: [] },
++    { id: id(13), nombre: "Toby", tipo: "mascota", color: "", icono: "", apodos: [] },
++    { id: id(14), nombre: "El hogar", tipo: "hogar", color: "", icono: "", apodos: [] },
++  ],
++  ambitos: BASES.map((b, i) => ({ id: id(20 + i), nombre: b, nombre_base: b, exige_plazo: CON_PLAZO.includes(b), color: "", icono: null })),
++};
++const local = (texto: string) => entenderLocal({ texto, autorId: ctx.autorId, hoy: ctx.hoy, pistas: [], personas: ctx.personas, integrantes: ctx.integrantes, ambitos: ctx.ambitos }).elementos;
++const motivo = (texto: string) => motivoRevision(texto, local(texto), ctx);
++
++describe("motivoRevision", () => {
++  it.each([
++    "Llevar a Sofía al dentista mañana",
++    "Que Pedro lleve a Sofía al dentista mañana",
++    "Pídele a Juan que saque la basura mañana",
++    "Que Ana lleve a Sofía al dentista mañana",
++    "La Sofi tiene dentista mañana",
++    "No olvidar llevar a Sofía al dentista mañana",
++    "No pagar el colegio de Tomás mañana; comprar pan para El hogar",
++    "Dentista de Sofía el martes, perdón, el miércoles",
++    "Ya, comprar pan para El hogar",
++    "Comprar un regalo para Juan el viernes",
++    "Cambiar las sábanas del hogar el sábado",
++    "Pagar 35 lucas del colegio de Tomás mañana",
++    "Todos los domingos limpiar el patio",
++    "Dentista de Sofía mañana a las siete",
++  ])("aplica sin revisión: %s", texto => expect(motivo(texto)).toBeNull());
++
++  it.each([
++    ["¿Quién lleva a Sofía al dentista mañana?", "consulta"],
++    ["Cuánto pagamos del colegio de Tomás este mes?", "consulta"],
++    ["Ya llevé a Sofía al dentista ayer", "hecho"],
++    ["Ya compramos el pan", "hecho"],
++    ["Ayer quedó listo el trámite de Tomás", "hecho"],
++    ["Marca como hecha la tarea del dentista de Sofía", "cambio"],
++    ["Cambia la cita del dentista de Sofía al miércoles", "cambio"],
++    ["Cancela la hora del control de Toby", "cambio"],
++    ["Guarda una nota: a Sofía le gusta leer", "nota"],
++    ["No llevar a Sofía al dentista mañana", "negacion"],
++    ["Pedro, lleva a Sofía al dentista mañana", "destinatario"],
++    ["Pedro lleva a Sofía al dentista mañana", "destinatario"],
++    ["Pedro no, Juan lleva a Sofía al dentista mañana", "destinatario"],
++    ["Que Pedro lleve a Sofía al dentista mañana y que Juan saque la basura el martes", "destinatario"],
++    ["Dentista de Sofía mañana a las cuatro, no, a las cinco", "rectificacion"],
++    ["Llevar a Sofía al dentista mañana; olvida lo último", "rectificacion"],
++    [Array.from({ length: 11 }, () => "Comprar pan para El hogar").join("; "), "limite"],
++  ])("queda «Por revisar»: %s → %s", (texto, esperado) => expect(motivo(texto)).toBe(esperado));
++
++  it("no usa al autor como destinatario ni confunde un nombre dentro de otra palabra", () => {
++    const otro = { ...ctx, integrantes: [...ctx.integrantes, { id: id(4), nombre: "Pía", color: "", icono: "", apodos: [], yo: false }] };
++    for (const texto of ["Ana, comprar pan para El hogar", "Comprar pan para El hogar y una pila nueva"]) expect(motivoRevision(texto, local(texto), otro)).toBeNull();
++    expect(motivoRevision("Pía, compra pan para El hogar", local("Pía, compra pan para El hogar"), otro)).toBe("destinatario");
++  });
++});
++
++describe("planSeguro", () => {
++  it("conserva montos con cifras y anula los que el texto no respalda", () => {
++    for (const texto of ["Pagar 35 lucas del colegio de Tomás mañana", "Pagar $35.000 del colegio de Tomás mañana", "Pagar 35 mil del colegio de Tomás mañana"]) {
++      const plan = local(texto);
++      expect(plan[0].monto).toBe(35000);
++      expect(planSeguro(texto, plan)[0].monto).toBe(35000);
++    }
++    for (const [texto, motor] of [["Pagar treinta y cinco lucas del colegio de Tomás mañana", 5000], ["Pagar 2 lucas y media del colegio de Tomás mañana", 2000]] as const) {
++      const plan = local(texto);
++      expect(plan[0].monto).toBe(motor);
++      expect(planSeguro(texto, plan)[0].monto).toBeNull();
++    }
++  });
++  it("una hora dudosa deja la tarea «Por revisar» y no modifica el plan recibido", () => {
++    const texto = "Dentista de Sofía mañana a las siete", plan = local(texto), antes = structuredClone(plan);
++    expect(plan[0].dudas).toContain("hora");
++    expect(plan[0].por_revisar).toBe(false);
++    const seguro = planSeguro(texto, plan);
++    expect(seguro[0].por_revisar).toBe(true);
++    expect(plan).toEqual(antes);
++    expect(seguro).not.toBe(plan);
++  });
++});
++
++// Guarda contra los corpus sintéticos de desarrollo: la barrera solo retiene estos seis casos (cinco notas o salidas erróneas y un sujeto adulto sin «que»).
++it("corpus de desarrollo: retiene exactamente los casos conocidos", () => {
++  const MASCOTAS = ["Pipa", "Rayo", "Canelo", "Nube", "Bruma", "Nimbo", "Bruno", "Rita", "Toby"];
++  const retenidos: string[] = [];
++  let total = 0;
++  for (const archivo of readdirSync("evals").filter(f => /^desarrollo-.*\.json$/.test(f)).sort()) {
++    const d = JSON.parse(readFileSync("evals/" + archivo, "utf8"));
++    const base: Omit<ContextoLocal, "texto"> = {
++      hoy: d.fecha.slice(0, 10), autorId: "i-" + d.autor, pistas: [],
++      personas: d.personas_a_cargo.map((n: string) => ({ id: n, nombre: n, tipo: n === "El hogar" ? "hogar" : MASCOTAS.includes(n) ? "mascota" : "hija_hijo", apodos: [] })),
++      integrantes: d.integrantes.map((n: string) => ({ id: "i-" + n, nombre: n, apodos: [] })),
++      ambitos: d.ambitos.map((n: string) => ({ id: n, nombre: n, nombre_base: (BASES as string[]).includes(n) ? n as AmbitoBase : null, exige_plazo: CON_PLAZO.includes(n) })),
++    };
++    const integrantes = base.integrantes.map(i => ({ ...i, apodos: [...i.apodos], color: "", icono: "", yo: i.id === base.autorId }));
++    for (const c of d.casos as { id: number; texto: string }[]) {
++      total++;
++      const m = motivoRevision(c.texto, entenderLocal({ ...base, texto: c.texto }).elementos, { autorId: base.autorId, integrantes });
++      if (m) retenidos.push(`${archivo}#${c.id}:${m}`);
++    }
++  }
++  expect(total).toBe(189);
++  expect(retenidos).toEqual([
++    "desarrollo-cl-v6.json#23:rectificacion", "desarrollo-cl-v6.json#25:rectificacion", "desarrollo-cl-v6.json#26:negacion",
++    "desarrollo-cl-v6.json#50:negacion", "desarrollo-v7-1.json#14:destinatario", "desarrollo-v7-1.json#16:negacion",
++  ]);
++});
++
++// Guarda con los 60 casos del diagnóstico V8-4.1 (PR #13). Se usaron para diseñar la barrera: son desarrollo, nunca aceptación.
++// Retiene 18 casos mal resueltos por el motor y ninguno de los 36 que el diagnóstico clasificó como correctos o ambigüedad bien resuelta.
++it("diagnóstico V8-4.1: retiene exactamente los 18 casos conocidos", () => {
++  const d = JSON.parse(readFileSync("docs/inteligencia/evidencia-v8-4-1/casos.json", "utf8"));
++  const integrantes = d.contexto_base.integrantes.map((i: { id: string; nombre: string; apodos: string[] }) => ({ ...i, color: "", icono: "", yo: i.id === d.contexto_base.autorId }));
++  const retenidos: Record<string, string> = {};
++  for (const c of d.casos as { id: string; frase: string; contexto?: string }[]) {
++    const base = structuredClone(d.contexto_base);
++    if (c.contexto === "alias_duplicado") base.personas.find((p: { nombre: string }) => p.nombre === "Tomás").apodos.push("Sofi");
++    const m = motivoRevision(c.frase, entenderLocal({ ...base, texto: c.frase }).elementos, { autorId: base.autorId, integrantes });
++    if (m) retenidos[c.id] = m;
++  }
++  expect(d.casos).toHaveLength(60);
++  expect(retenidos).toEqual({
++    I01: "consulta", I02: "hecho", I03: "cambio", I04: "cambio", I05: "cambio", I06: "nota", I10: "consulta",
++    D02: "destinatario", D03: "destinatario", D04: "destinatario", D08: "destinatario", M03: "destinatario",
++    N01: "negacion", N05: "rectificacion", N06: "rectificacion", N08: "rectificacion", N09: "rectificacion", M10: "rectificacion",
++  });
++});
+diff --git a/tests/arnes/entender-barrera.test.ts b/tests/arnes/entender-barrera.test.ts
+new file mode 100644
+index 0000000..d28bf76
+--- /dev/null
++++ b/tests/arnes/entender-barrera.test.ts
+@@ -0,0 +1,78 @@
++// Adenda A4 (V8-4.1): la acción no llama al RPC de aplicación cuando la barrera o la reconciliación piden revisión.
++import { beforeEach, expect, it, vi } from "vitest";
++import type { ContextoComprension } from "../../src/core/usecases/comprension";
++const mocks = vi.hoisted(() => ({ cuenta: vi.fn(), contexto: vi.fn(), captura: vi.fn(), aplicar: vi.fn() }));
++vi.mock("../../src/lib/familia/cuenta", () => ({ cuentaActual: mocks.cuenta }));
++vi.mock("../../src/lib/entrada/servidor", () => ({ configuracion: () => ({ url: "https://qa.example.invalid", claveServicio: "qa-local" }) }));
++vi.mock("../../src/data/comprension-supabase", () => ({
++  ErrorComprension: class extends Error { constructor(public readonly motivo: string) { super("COMPRENSION_" + motivo); } },
++  leerContextoComprension: mocks.contexto, leerCapturaComprension: mocks.captura, aplicarComprensionLocal: mocks.aplicar,
++  ajustarResultado: vi.fn(), olvidarPistas: vi.fn(),
++}));
++import { entenderCapturaAccion } from "../../src/app/familia/entender-acciones";
++import { vistosDe } from "../../src/core/usecases/reconciliar-ajustes";
++import { entenderLocal } from "../../src/core/usecases/entender-cl";
++
++const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
++const familia = id(1), cuenta = id(2), captura = id(3), hogar = id(14);
++const ctx: ContextoComprension = {
++  cuentaId: cuenta, autorId: id(5), hoy: "2026-12-12", pistas: [],
++  integrantes: [{ id: id(5), nombre: "Ana", color: "", icono: "", apodos: [], yo: true }, { id: id(6), nombre: "Pedro", color: "", icono: "", apodos: [], yo: false }],
++  personas: [{ id: id(11), nombre: "Sofía", tipo: "hija_hijo", color: "", icono: "", apodos: [] }, { id: id(12), nombre: "Tomás", tipo: "hija_hijo", color: "", icono: "", apodos: [] }, { id: hogar, nombre: "El hogar", tipo: "hogar", color: "", icono: "", apodos: [] }],
++  ambitos: [{ id: id(20), nombre: "Salud", nombre_base: "Salud", exige_plazo: true, color: "", icono: null }, { id: id(21), nombre: "Pagos y finanzas", nombre_base: "Pagos y finanzas", exige_plazo: true, color: "", icono: null }, { id: id(22), nombre: "Compras", nombre_base: "Compras", exige_plazo: false, color: "", icono: null }],
++};
++const texto = (t: string) => mocks.captura.mockResolvedValue({ id: captura, texto_original: t, estado: "pendiente" });
++const vacio = { capturaId: captura, titulosVistos: [], ajustes: [] };
++beforeEach(() => {
++  vi.clearAllMocks();
++  mocks.cuenta.mockResolvedValue(cuenta); mocks.contexto.mockResolvedValue(ctx);
++  mocks.aplicar.mockImplementation(async (_c: unknown, _id: string, plan: unknown[]) => ({ estado: "aplicada", objetos: plan.map((_, i) => ({ tarea_id: id(100 + i), responsabilidad_id: null, propuesta_id: null })) }));
++});
++
++it.each([
++  ["¿Quién lleva a Sofía al dentista mañana?", "consulta"],
++  ["Ya llevé a Sofía al dentista ayer", "hecho"],
++  ["Pedro, lleva a Sofía al dentista mañana", "destinatario"],
++])("«%s» queda «Por revisar» (%s) sin llamar a la aplicación", async (frase, motivo) => {
++  texto(frase);
++  expect(await entenderCapturaAccion(familia, cuenta, vacio)).toEqual({ ok: true, estado: "revisar", motivo });
++  expect(mocks.aplicar).not.toHaveBeenCalled();
++});
++
++it("una tarea clara se aplica igual que antes y el plan enviado pasa por planSeguro", async () => {
++  texto("Pagar treinta y cinco lucas del colegio de Tomás mañana");
++  const r = await entenderCapturaAccion(familia, cuenta, vacio);
++  expect(r).toMatchObject({ ok: true, estado: "aplicada", fichas: [{ captura_id: captura, monto: null }] });
++  expect(mocks.aplicar).toHaveBeenCalledTimes(1);
++  expect(mocks.aplicar.mock.calls[0][2][0].monto).toBeNull();
++});
++
++it("ajustes sin plan visto o sobre otro plan: revisión y ninguna escritura", async () => {
++  texto("Comprar pan");
++  const ajustes = [{ indice: 0, campo: "persona_a_cargo_id" as const, valor: hogar }];
++  expect(await entenderCapturaAccion(familia, cuenta, { capturaId: captura, titulosVistos: ["Comprar pan"], ajustes })).toEqual({ ok: true, estado: "revisar", motivo: "ajustes" });
++  const otro = vistosDe(entenderLocal({ texto: "Comprar pan", autorId: ctx.autorId, hoy: ctx.hoy, pistas: [], personas: ctx.personas, integrantes: ctx.integrantes, ambitos: ctx.ambitos }).elementos);
++  otro[0] = { ...otro[0], ambito_id: id(20) };
++  expect(await entenderCapturaAccion(familia, cuenta, { capturaId: captura, titulosVistos: ["Comprar pan"], ajustes, vistos: otro })).toEqual({ ok: true, estado: "revisar", motivo: "ajustes" });
++  expect(mocks.aplicar).not.toHaveBeenCalled();
++});
++
++it("ajuste sobre el mismo plan visto se aplica", async () => {
++  texto("Comprar pan");
++  const vistos = vistosDe(entenderLocal({ texto: "Comprar pan", autorId: ctx.autorId, hoy: ctx.hoy, pistas: [], personas: ctx.personas, integrantes: ctx.integrantes, ambitos: ctx.ambitos }).elementos);
++  const r = await entenderCapturaAccion(familia, cuenta, { capturaId: captura, titulosVistos: vistos.map(v => v.titulo), ajustes: [{ indice: 0, campo: "persona_a_cargo_id", valor: hogar }], vistos });
++  expect(r).toMatchObject({ ok: true, estado: "aplicada", fichas: [{ persona_a_cargo_id: hogar }] });
++});
++
++it("rechaza un plan visto mal formado o que no coincide con los títulos, antes de leer la base", async () => {
++  const bueno = { tipo: "tarea", titulo: "Comprar pan", persona_a_cargo_id: null, ambito_id: null, plazo_fecha: null, plazo_hora: null, dirigida_a_id: null };
++  const malos = [
++    { ...vacio, titulosVistos: ["Comprar pan"], vistos: [{ ...bueno, extra: 1 }] },
++    { ...vacio, titulosVistos: ["Comprar pan"], vistos: [{ ...bueno, tipo: "nota" }] },
++    { ...vacio, titulosVistos: ["Otra"], vistos: [bueno] },
++    { ...vacio, titulosVistos: [], vistos: [bueno] },
++    { ...vacio, titulosVistos: ["Comprar pan"], vistos: [{ ...bueno, ambito_id: "x".repeat(41) }] },
++  ];
++  for (const dato of malos) expect(await entenderCapturaAccion(familia, cuenta, dato as unknown as typeof vacio)).toEqual({ ok: false, motivo: "no_disponible" });
++  expect(mocks.contexto).not.toHaveBeenCalled();
++});
+diff --git a/tests/arnes/reconciliar-ajustes.test.ts b/tests/arnes/reconciliar-ajustes.test.ts
+new file mode 100644
+index 0000000..80bcf27
+--- /dev/null
++++ b/tests/arnes/reconciliar-ajustes.test.ts
+@@ -0,0 +1,67 @@
++// Adenda A4 (V8-4.1, S-10 D2): los ajustes previos se aplican solo sobre el plan que la persona vio, campo por campo.
++import { describe, expect, it } from "vitest";
++import { entenderLocal } from "../../src/core/usecases/entender-cl";
++import type { AjustePrevio, ContextoComprension } from "../../src/core/usecases/comprension";
++import { reconciliarAjustes, vistosDe } from "../../src/core/usecases/reconciliar-ajustes";
++
++const id = (n: number) => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
++const hogar = id(14), sofia = id(11), tomas = id(12), salud = id(20), compras = id(21);
++const ctx: ContextoComprension = {
++  cuentaId: id(90), autorId: id(1), hoy: "2026-12-12", pistas: [],
++  integrantes: [{ id: id(1), nombre: "Ana", color: "", icono: "", apodos: [], yo: true }],
++  personas: [
++    { id: sofia, nombre: "Sofía", tipo: "hija_hijo", color: "", icono: "", apodos: [] },
++    { id: tomas, nombre: "Tomás", tipo: "hija_hijo", color: "", icono: "", apodos: [] },
++    { id: hogar, nombre: "El hogar", tipo: "hogar", color: "", icono: "", apodos: [] },
++  ],
++  ambitos: [
++    { id: salud, nombre: "Salud", nombre_base: "Salud", exige_plazo: true, color: "", icono: null },
++    { id: compras, nombre: "Compras", nombre_base: "Compras", exige_plazo: false, color: "", icono: null },
++  ],
++};
++const local = (texto: string, c: ContextoComprension = ctx) => entenderLocal({ texto, autorId: c.autorId, hoy: c.hoy, pistas: [], personas: c.personas, integrantes: c.integrantes, ambitos: c.ambitos }).elementos;
++const persona = (indice: number, valor: string): AjustePrevio => ({ indice, campo: "persona_a_cargo_id", valor });
++
++describe("reconciliarAjustes", () => {
++  it("sin ajustes devuelve el mismo plan", () => {
++    const plan = local("Comprar pan");
++    expect(reconciliarAjustes(plan, [], ctx, [])).toEqual({ ok: true, plan });
++    expect((reconciliarAjustes(plan, [], ctx, []) as { plan: unknown }).plan).toBe(plan);
++  });
++  it("control: mismo plan visto, ajuste válido aplicado y duda resuelta", () => {
++    const plan = local("Comprar pan"), r = reconciliarAjustes(plan, [persona(0, hogar)], ctx, vistosDe(plan));
++    expect(r.ok).toBe(true);
++    if (r.ok) { expect(r.plan[0].persona_a_cargo_id).toBe(hogar); expect(r.plan[0].dudas).not.toContain("persona"); }
++  });
++  it("título distinto, otra cantidad o plan visto ausente: revisión, nunca pérdida silenciosa", () => {
++    const visto = vistosDe(local("Comprar pan"));
++    const cambiado = local("Comprar pan"); cambiado[0].titulo = "Comprar pan de molde";
++    expect(reconciliarAjustes(cambiado, [persona(0, hogar)], ctx, visto)).toEqual({ ok: false });
++    expect(reconciliarAjustes([...local("Comprar pan"), ...local("Comprar pan")], [persona(0, hogar)], ctx, visto)).toEqual({ ok: false });
++    expect(reconciliarAjustes(local("Comprar pan"), [persona(0, hogar)], ctx, [])).toEqual({ ok: false });
++  });
++  it("persona retirada del contexto: el ajuste no se ignora en silencio", () => {
++    const sinHogar = { ...ctx, personas: ctx.personas.filter(p => p.id !== hogar) }, plan = local("Comprar pan", sinHogar);
++    expect(reconciliarAjustes(plan, [persona(0, hogar)], sinHogar, vistosDe(plan))).toEqual({ ok: false });
++  });
++  it("mismo título con otra fecha porque cambió el día: revisión", () => {
++    const visto = vistosDe(local("Dentista de Sofía mañana")), otroDia = { ...ctx, hoy: "2026-12-13" }, plan = local("Dentista de Sofía mañana", otroDia);
++    expect(plan[0].titulo).toBe(visto[0].titulo);
++    expect(reconciliarAjustes(plan, [{ indice: 0, campo: "ambito_id", valor: compras }], otroDia, visto)).toEqual({ ok: false });
++  });
++  it("títulos iguales en otro orden: el índice no basta", () => {
++    const base = local("Dentista de Sofía mañana")[0];
++    const a = { ...structuredClone(base), titulo: "Dentista" }, b = { ...structuredClone(base), titulo: "Dentista", persona_a_cargo_id: tomas };
++    expect(reconciliarAjustes([b, a], [persona(0, sofia)], ctx, vistosDe([a, b]))).toEqual({ ok: false });
++  });
++  it("fecha corregida explícitamente sobre el mismo plan se conserva", () => {
++    const plan = local("Dentista de Sofía mañana"), r = reconciliarAjustes(plan, [{ indice: 0, campo: "plazo_fecha", valor: "2026-12-20" }], ctx, vistosDe(plan));
++    expect(r.ok && r.plan[0].plazo_fecha).toBe("2026-12-20");
++  });
++  it("ajustes repetidos, índice fuera del plan u hora sin fecha: revisión", () => {
++    const plan = local("Comprar pan"), visto = vistosDe(plan);
++    expect(reconciliarAjustes(plan, [persona(0, hogar), persona(0, sofia)], ctx, visto)).toEqual({ ok: false });
++    expect(reconciliarAjustes(plan, [persona(1, hogar)], ctx, visto)).toEqual({ ok: false });
++    expect(reconciliarAjustes(plan, [{ indice: 0, campo: "plazo_hora", valor: "10:00" }], ctx, visto)).toEqual({ ok: false });
++  });
++});
+diff --git a/tests/navegador/entendi.py b/tests/navegador/entendi.py
+index deadbbe..9a0b425 100644
+--- a/tests/navegador/entendi.py
++++ b/tests/navegador/entendi.py
+@@ -1,5 +1,5 @@
+-"""V8-4 y adenda A1: resultado local, corrección y recurrencias; datos sintéticos aislados."""
+-import asyncio,json,os,ssl,urllib.request
++"""V8-4, adendas A1 y A4: resultado local, corrección y recurrencias; datos sintéticos aislados."""
++import asyncio,json,os,ssl,urllib.parse,urllib.request
+ from pathlib import Path
+ from playwright.async_api import async_playwright,expect
+ from servidor_qa import FAMILIA_ENTENDI,TOKEN_ENTENDI
+@@ -16,7 +16,7 @@ const opciones=[...r.querySelectorAll('[role="group"]:not([aria-label="Datos de
+ const pastillas=[...r.querySelectorAll('article > span:first-child')].map(e=>({texto:e.textContent,color:getComputedStyle(e).color}));
+ return{fichas,opciones,pastillas}}"""
+ def qa(ruta,datos=None):
+-    req=urllib.request.Request(REST+ruta,data=json.dumps(datos).encode() if datos is not None else None,headers={"Content-Type":"application/json"})
++    req=urllib.request.Request(REST+ruta,data=json.dumps(datos).encode() if datos is not None else None,headers={"Content-Type":"application/json","apikey":"qa-local"})
+     with urllib.request.urlopen(req,context=ssl._create_unverified_context()) as r:return json.load(r)
+ async def main(red):
+     OUT.mkdir(parents=True,exist_ok=True);resultado={"casos":[],"errores_js":[]}
+@@ -43,6 +43,10 @@ async def main(red):
+                 assert not v,{"ancho":ancho,"tema":tema,"paso":paso,"violaciones":v}
+                 assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth"),"Desbordamiento horizontal"
+                 await medir_a2(paso)
++            async def auditar_sin_tarjeta(paso):
++                await page.add_script_tag(path=os.environ["NORKA_AXE"])
++                v=await page.evaluate("async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,nodos:v.nodes.map(n=>n.target)}))")
++                assert not v,{"ancho":ancho,"tema":tema,"paso":paso,"violaciones":v}
+             async def medir_a2(paso):
+                 m=await page.evaluate(MEDIDAS_A2)
+                 claro=tema=="claro";ctx_m={"ancho":ancho,"tema":tema,"paso":paso,"medidas":m}
+@@ -112,7 +116,36 @@ async def main(red):
+             await expect(region.get_by_role("group",name="¿Para cuándo?",exact=True)).to_have_count(0)
+             await auditar("7-propuesta")
+             await page.screenshot(path=str(OUT/f"entendi-{ancho}-{tema}-propuesta.png"),full_page=True)
+-            resultado["casos"].append({"ancho":ancho,"tema":tema,"pasos":"1-7 y 6a-6d","axe":0})
++            # Adenda A4 (S-10 D1): una pregunta no crea tareas interpretadas; la captura original queda «Por revisar».
++            pregunta="¿Quién lleva a la Sofi al dentista mañana?"
++            await page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True).click()
++            dialogo=page.get_by_role("dialog")
++            await dialogo.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill(pregunta)
++            cuerpo=[]
++            async def leer_comprension(ruta):
++                r=ruta.request
++                if r.method=="POST" and "next-action" in r.headers and "titulosVistos" in (r.post_data or ""):
++                    respuesta=await ruta.fetch();cuerpo.append(await respuesta.text());await ruta.fulfill(response=respuesta)
++                else:await ruta.fallback()
++            await page.route("**/familia/**",leer_comprension)
++            await dialogo.get_by_role("button",name="Enviar",exact=True).click()
++            for _ in range(200):
++                if cuerpo:break
++                await asyncio.sleep(0.1)
++            await page.unroute("**/familia/**",leer_comprension)
++            assert cuerpo and '"estado":"revisar","motivo":"consulta"' in cuerpo[0],cuerpo
++            # La acción ya respondió: la captura original sigue pendiente y por revisar; nada la descartó ni la reemplazó.
++            filas=qa(f"/rest/v1/tareas?familia_id=eq.{FAMILIA_ENTENDI}&titulo=eq.{urllib.parse.quote(pregunta)}")
++            assert [(f["estado"],f["por_revisar"]) for f in filas]==[("pendiente",True)],filas
++            await expect(dialogo).to_have_count(0)
++            await expect(page.get_by_role("region",name="Resultado de captura",exact=True).get_by_text(pregunta,exact=True)).to_be_visible()
++            assert await region.count()==0
++            await auditar_sin_tarjeta("8-pregunta")
++            # Persistencia: tras recargar, la captura original sigue en «Por revisar» (la lista no se refresca sola en este recorrido; ver adenda A4.9).
++            await page.reload()
++            await expect(page.get_by_role("region",name="Por revisar",exact=True).get_by_text(pregunta,exact=True)).to_be_visible()
++            await auditar_sin_tarjeta("8-pregunta-recarga")
++            resultado["casos"].append({"ancho":ancho,"tema":tema,"pasos":"1-8 y 6a-6d","axe":0})
+             await ctx.close()
+         assert not resultado["errores_js"],resultado["errores_js"]
+         (OUT/"entendi.json").write_text(json.dumps(resultado,ensure_ascii=False,indent=2))
