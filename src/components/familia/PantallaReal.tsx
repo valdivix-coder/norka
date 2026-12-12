@@ -22,16 +22,30 @@ export type PantallaReal = "hoy" | "equilibrio" | "actividad" | "avisos" | "busc
 type PersonaBusca = Pick<PersonaACargo,"id"|"nombre"|"tipo"|"color">;
 const contextos = { hoy:m.contextoHoy, familia:m.contextoFamilia, equilibrio:m.contextoEquilibrio,
   actividad:m.contextoActividad, avisos:m.contextoAvisos, buscar:m.contextoBuscar, perfil:m.contextoPerfil, persona:m.personas };
+// Clave (ruta y persona) del último encabezado presentado en este documento; null antes del primero.
+let encabezadoPresentado: string | null = null;
+function rutaDelDocumento() {
+  const carga = performance.getEntriesByType("navigation")[0];
+  try { return new URL(carga ? carga.name : location.href).pathname; } catch { return location.pathname; }
+}
 export function EncabezadoReal({ pantalla, titulo, contexto, persona }: {
   pantalla: keyof typeof contextos; titulo?: string; contexto?: string; persona?: PersonaBusca;
 }) {
   const ruta = usePathname();
   useLayoutEffect(() => {
-    if (!location.hash) {
+    const clave = ruta + "|" + (persona?.id ?? "");
+    // Solo una navegación lleva al inicio y al título. La primera presentación del documento
+    // (hidratada o renderizada tras una actualización en segundo plano) y volver a montar la
+    // misma pantalla no mueven nada: perderían el toque de quien ya está usando la pantalla (S-5).
+    const inicial = encabezadoPresentado === null && ruta === rutaDelDocumento();
+    if (!inicial && encabezadoPresentado !== clave && !location.hash) {
       window.scrollTo({top:0,behavior:"instant"});
       document.querySelector<HTMLElement>("main h1")?.focus({preventScroll:true});
     }
+    encabezadoPresentado = clave;
     pantallaLista();
+    // Al irse a otra ruta, la vuelta cuenta como navegación aunque la pantalla nueva no tenga encabezado.
+    return () => { if (location.pathname !== ruta) encabezadoPresentado = ""; };
   },[ruta,persona?.id]);
   return <>
     <div className={s.resplandor} aria-hidden="true" style={{

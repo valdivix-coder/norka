@@ -2,6 +2,8 @@
 
 ## 12-dic-2026 · S-5 · V8-4/A2, navegador completo se detiene en Plantillas
 
+Respuesta del auditor (12-dic-2026): causa confirmada en EncabezadoReal; ver ENCARGO-IA-V8, adenda A3 a V8-4
+
 ```text
 CONSULTA AL AUDITOR · 2026-12-12 · señal S-5 · V8-4/A2
 Rama: ejecutor/v8-4-tarjeta, código f318479aca0e2d5924a64c843093421c9c8bb99e. Fase-4 avanzó por autorización literal de 9ffae2a a 3b6c751131f36b2fb199cf3ba22d7d00ecc9b404 (solo adenda); no se integró la implementación con CI roja. El SHA documental posterior figura en la punta de la rama.

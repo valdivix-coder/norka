@@ -52,6 +52,8 @@ async def main(red):
         await page.get_by_role("dialog").get_by_role("button",name="Enviar dictado",exact=True).click(force=True)
         await expect(page.get_by_text("Medición: + → guardado",exact=False)).to_be_visible()
         # La captura por voz se sincroniza en segundo plano; se espera a que termine antes de observar otra acción.
+        # S-5: networkidle ya se alcanzó al cargar y vuelve al instante; el aviso marca el fin real de la sincronización.
+        await expect(page.get_by_role("status").filter(has_text="Tu captura quedó guardada. Por revisar.")).to_be_visible()
         await page.wait_for_load_state("networkidle")
         await ctx.clear_cookies(name="remo-ultima-familia")
         async with page.expect_response(lambda r: r.request.method == "POST" and "next-action" in r.request.headers) as recordada:
