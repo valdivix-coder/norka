@@ -41,3 +41,13 @@ Exigir arnés y navegador completos verdes en la rama y el commit integrado en f
 NO VERIFICADO: duración/frecuencia de cuadros en iPhone físico. Se puede comprobar con grabación de pantalla e inspector, sin datos reales. CI acredita el navegador aislado, no rendimiento de un dispositivo físico. No se aplican migraciones, no se consulta Supabase real ni se llama a Gemini. B5 de contacto se mantiene para su tarea.
 
 Vuelta atrás: revertir el cambio del lector con commit probado en fase-4; dejar la evidencia como historial. No revertir producción ni el cierre de fase 3: esta entrega solo va a vista previa. 4.1 sigue requiriendo inventario, SQL nuevo con huella y revisión del auditor antes de aplicar.
+
+## Bloqueo real S-5 · no se cierra 4.0
+
+[Arnés 48903813105](https://github.com/valdivix-coder/norka/actions/runs/48903813105) success, 802/802; Vercel **dpl_GvmWbTrM9YYT8xqVSWKkrRr4PCjk** READY con 9dcf69a, target null. [Navegador completo 48903813079](https://github.com/valdivix-coder/norka/actions/runs/48903813079) **failure**. La nueva prueba de movimiento y los recorridos hasta pagos pasaron; captura.py:51 fuerza un clic mientras la hoja aún está fuera del viewport. Error literal: `Locator.click: Element is outside of the viewport`. Contacto y semana posteriores no se ejecutaron.
+
+La guía exige la entrada con resorte. Acortarla de nuevo o suprimirla solo para satisfacer ese clic forzado mantendría el hallazgo o alteraría el diseño. La alternativa recomendada es sincronizar los tres clics de inicio de voz mediante el click normal de Playwright; conservar los envíos forzados mientras pulsa el botón de grabación, todas las comprobaciones, tiempos y demás casos. Eso toca una prueba anterior y exige **S-5**: no se aplica sin dictamen. No se proponen esperas fijas nuevas, saltar controles ni diferencias de producto para QA.
+
+[Evidencia CI de movimiento](evidencia-4-0/movimiento-ci.json), [medidas locales](evidencia-4-0/movimiento.json), [captura claro](evidencia-4-0/movimiento-hoja-claro-normal-360.png), [oscuro](evidencia-4-0/movimiento-hoja-oscuro-normal-360.png), [fallo](evidencia-4-0/CI-BLOQUEO-S5.txt), [parche propuesto NO aplicado](evidencia-4-0/PROPUESTA-S5-NO-APLICADA.patch). La consulta S-5 está registrada en CONSULTAS-AUDITOR.md.
+
+La rama fase-4 queda en b72485e (apertura documental), sin integrar 9dcf69a. Main y producción siguen en 5d08c63. El commit posterior de documentación conserva explícito el fallo: no sustituye ni oculta la CI de navegador roja. **4.0 permanece sin cerrar y el avance en 43 %**. No hubo reintento ciego, cambios de pruebas históricas ni migraciones.

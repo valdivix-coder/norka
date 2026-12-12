@@ -1,0 +1,10 @@
+Run: https://github.com/valdivix-coder/norka/actions/runs/48903813079
+Job: 150401400060
+Commit de código: 9dcf69a9e0f41c95ef691c2b61c39f3d6b8b3be0
+Conclusión: failure
+Prueba: tests/navegador/captura.py:51
+Acción: get_by_role("dialog").get_by_role("button",name="Capturar por voz",exact=True).click(force=True)
+Resultado literal: playwright._impl._errors.Error: Locator.click: Element is outside of the viewport
+El log incluye MOVIMIENTO_APROBADO, cuatro casos, axe 0 y JS 0; también pagos aprobado antes del fallo.
+Contacto y semana simulada están después de captura en el runner: no ejecutados en este run.
+No se relanzó a ciegas ni se integró el commit rojo. Propuesta adjunta NO aplicada.

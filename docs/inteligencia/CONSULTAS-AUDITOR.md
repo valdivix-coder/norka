@@ -1,5 +1,20 @@
 # Consultas al auditor
 
+## 12-dic-2026 · S-5 · sincronización de captura tras corregir H-3.5-1
+
+```text
+CONSULTA AL AUDITOR · 2026-12-12 · señal S-5 · 4.0
+Rama: ejecutor/fase4-4-0-movimiento-2026-12-12. Código: 9dcf69a9e0f41c95ef691c2b61c39f3d6b8b3be0. Registro documental posterior conserva el bloqueo; un arnés documental verde NO sustituye este navegador rojo.
+Estado: fase-4 sigue en b72485ed3836a074e968bbce756a75392f3ebe68, solo apertura y evidencia A5–A8. Main/producción siguen en 5d08c63870e9d60a5d5301254a54c857474c55c4. Avance 43 %, 11/30. No se inicia 4.1.
+Corrección: valorToken usa leerToken y msToken delega, por lo que .32s → 320 ms en hojas, resortes y transiciones existentes; no cambian tokens ni física. Arnés 48903813105 success (802/802), build y Vercel dpl_GvmWbTrM9YYT8xqVSWKkrRr4PCjk READY, target null.
+Fallo: navegador completo 48903813079, job 150401400060, tests/navegador/captura.py:51: click(force=True) en «Capturar por voz» → Locator.click: Element is outside of the viewport. Es el riesgo de interacción durante la entrada que se anticipó en DECISION-3-5-HOY.md, H-3.5-1.
+Evidencia: la prueba nueva de movimiento ya pasó en ese mismo run: hoja 329,7–332,2 ms, cierre 229,6–231,2 ms, retorno desde soltar 327,1–329,3 ms, detalle 338,8–339,4 ms; reducido solo opacidad 129,5–140,2 ms y retorno 2,2–2,5 ms; axe 0 y JS 0. Captura falla después de pagos; contacto/semana no alcanzaron a ejecutarse. Ver DECISION-4-0-MOVIMIENTO.md y evidencia-4-0/.
+Propuesta mínima NO APLICADA: en captura.py retirar force=True SOLO de los tres clics «Capturar por voz» (líneas 51, 93, 101). Playwright esperará visible/estable/dentro del viewport. Conservar force=True en «Enviar dictado» (el botón pulsa al grabar), todos los asserts, los tiempos y el resto de la prueba. Diff exacto en evidencia-4-0/PROPUESTA-S5-NO-APLICADA.patch.
+Alternativas: A) autorizar esta sincronización del test manteniendo íntegros criterios, y repetir suite completa antes de integrar; recomendada. B) si consideras un fallo del producto, especificar la corrección compatible con resorte de entrada y guía 9.1/9.4. No volver a .32 ms, no omitir el resorte normal ni agregar ramas especiales para QA.
+Qué NO hice: no cambié captura.py ni otra prueba anterior, no relancé el mismo fallo, no integré el código rojo, no apliqué migraciones ni toqué producción/datos reales.
+Pregunta: ¿autorizas el parche mínimo de sincronización y su verificación completa, o indicas una solución de producto compatible con la guía? Entrega el encargo concreto para cerrar 4.0 y detenerse, sin adelantar 4.1.
+```
+
 ## 11-dic-2026 · S-8 · puerta de fase 3 tras cerrar 3.11
 
 **Dictamen del auditor: puerta aprobada sin bloqueos.** Recibido en el mensaje de la propietaria al ejecutor, 2026-12-11. [Dictamen S-8 y procedimiento autorizado](../fases/DICTAMEN-S8-PUERTA-FASE-3.md). Aprobación de fase 3 y fusión en main expresas; 43 %, 11/30. Parte B pendiente de permiso posterior.

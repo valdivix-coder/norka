@@ -1,0 +1,311 @@
+{
+  "casos": [
+    {
+      "tema": "oscuro",
+      "reducir": false,
+      "cierre": {
+        "elemento": "DIALOG",
+        "inicio": 1889.5,
+        "duracion": 220,
+        "fotogramas": [
+          {
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "opacity": "0",
+            "transform": "translateY(100%)"
+          }
+        ],
+        "ms": 231.20000000001164,
+        "fin": 2120.7000000000116
+      },
+      "retorno": {
+        "tipo": "fila",
+        "inicio": 2331.2999999999884,
+        "muestras": 25,
+        "fin": 2920.7000000000116,
+        "ms": 589.4000000000233,
+        "desde_soltar": 327.1000000000058
+      },
+      "pestana": {
+        "elemento": "MAIN",
+        "inicio": 2968.5,
+        "duracion": 220,
+        "fotogramas": [
+          {
+            "opacity": "0",
+            "transform": "translateX(8px)"
+          },
+          {
+            "opacity": "1",
+            "transform": "translateX(0px)"
+          }
+        ],
+        "ms": 235.39999999999418,
+        "fin": 3203.899999999994
+      },
+      "detalle": {
+        "elemento": "MAIN",
+        "inicio": 3248.399999999994,
+        "duracion": 320,
+        "fotogramas": [
+          {
+            "opacity": "0",
+            "transform": "translateX(24px)"
+          },
+          {
+            "opacity": "1",
+            "transform": "translateX(0px)"
+          }
+        ],
+        "ms": 338.80000000001746,
+        "fin": 3587.2000000000116
+      },
+      "resortes": [
+        {
+          "tipo": "hoja",
+          "inicio": 1490.8999999999942,
+          "muestras": 20,
+          "fin": 1820.6000000000058,
+          "ms": 329.70000000001164
+        },
+        {
+          "tipo": "fila",
+          "inicio": 2331.2999999999884,
+          "muestras": 25,
+          "fin": 2920.7000000000116,
+          "ms": 589.4000000000233
+        }
+      ],
+      "axe": []
+    },
+    {
+      "tema": "claro",
+      "reducir": false,
+      "cierre": {
+        "elemento": "DIALOG",
+        "inicio": 2311.7999999999884,
+        "duracion": 220,
+        "fotogramas": [
+          {
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "opacity": "0",
+            "transform": "translateY(100%)"
+          }
+        ],
+        "ms": 229.60000000000582,
+        "fin": 2541.399999999994
+      },
+      "retorno": {
+        "tipo": "fila",
+        "inicio": 2751.7000000000116,
+        "muestras": 25,
+        "fin": 3341.2000000000116,
+        "ms": 589.5,
+        "desde_soltar": 329.30000000001746
+      },
+      "pestana": {
+        "elemento": "MAIN",
+        "inicio": 3389.100000000006,
+        "duracion": 220,
+        "fotogramas": [
+          {
+            "opacity": "0",
+            "transform": "translateX(8px)"
+          },
+          {
+            "opacity": "1",
+            "transform": "translateX(0px)"
+          }
+        ],
+        "ms": 235.29999999998836,
+        "fin": 3624.399999999994
+      },
+      "detalle": {
+        "elemento": "MAIN",
+        "inicio": 3668.399999999994,
+        "duracion": 320,
+        "fotogramas": [
+          {
+            "opacity": "0",
+            "transform": "translateX(24px)"
+          },
+          {
+            "opacity": "1",
+            "transform": "translateX(0px)"
+          }
+        ],
+        "ms": 339.3999999999942,
+        "fin": 4007.7999999999884
+      },
+      "resortes": [
+        {
+          "tipo": "hoja",
+          "inicio": 1909.1000000000058,
+          "muestras": 20,
+          "fin": 2241.2999999999884,
+          "ms": 332.19999999998254
+        },
+        {
+          "tipo": "fila",
+          "inicio": 2751.7000000000116,
+          "muestras": 25,
+          "fin": 3341.2000000000116,
+          "ms": 589.5
+        }
+      ],
+      "axe": []
+    },
+    {
+      "tema": "oscuro",
+      "reducir": true,
+      "cierre": {
+        "elemento": "DIALOG",
+        "inicio": 1659.2999999999884,
+        "duracion": 120,
+        "fotogramas": [
+          {
+            "opacity": "1",
+            "transform": null
+          },
+          {
+            "opacity": "0",
+            "transform": null
+          }
+        ],
+        "ms": 133.80000000001746,
+        "fin": 1793.1999999999825
+      },
+      "retorno": {
+        "tipo": "fila",
+        "inicio": 2119.899999999994,
+        "muestras": 5,
+        "fin": 2381.899999999994,
+        "ms": 262,
+        "desde_soltar": 2.5
+      },
+      "pestana": {
+        "elemento": "MAIN",
+        "inicio": 2423.5,
+        "duracion": 120,
+        "fotogramas": [
+          {
+            "opacity": "0",
+            "transform": null
+          },
+          {
+            "opacity": "1",
+            "transform": null
+          }
+        ],
+        "ms": 136.19999999998254,
+        "fin": 2559.6999999999825
+      },
+      "detalle": {
+        "elemento": "MAIN",
+        "inicio": 2603.1999999999825,
+        "duracion": 120,
+        "fotogramas": [
+          {
+            "opacity": "0",
+            "transform": null
+          },
+          {
+            "opacity": "1",
+            "transform": null
+          }
+        ],
+        "ms": 139.80000000001746,
+        "fin": 2743.100000000006
+      },
+      "resortes": [
+        {
+          "tipo": "fila",
+          "inicio": 2119.899999999994,
+          "muestras": 5,
+          "fin": 2381.899999999994,
+          "ms": 262
+        }
+      ],
+      "axe": []
+    },
+    {
+      "tema": "claro",
+      "reducir": true,
+      "cierre": {
+        "elemento": "DIALOG",
+        "inicio": 1675.3999999999942,
+        "duracion": 120,
+        "fotogramas": [
+          {
+            "opacity": "1",
+            "transform": null
+          },
+          {
+            "opacity": "0",
+            "transform": null
+          }
+        ],
+        "ms": 129.5,
+        "fin": 1804.8999999999942
+      },
+      "retorno": {
+        "tipo": "fila",
+        "inicio": 2130.8000000000175,
+        "muestras": 5,
+        "fin": 2395,
+        "ms": 264.19999999998254,
+        "desde_soltar": 2.1999999999825377
+      },
+      "pestana": {
+        "elemento": "MAIN",
+        "inicio": 2437.3000000000175,
+        "duracion": 120,
+        "fotogramas": [
+          {
+            "opacity": "0",
+            "transform": null
+          },
+          {
+            "opacity": "1",
+            "transform": null
+          }
+        ],
+        "ms": 134.09999999997672,
+        "fin": 2571.399999999994
+      },
+      "detalle": {
+        "elemento": "MAIN",
+        "inicio": 2614.600000000006,
+        "duracion": 120,
+        "fotogramas": [
+          {
+            "opacity": "0",
+            "transform": null
+          },
+          {
+            "opacity": "1",
+            "transform": null
+          }
+        ],
+        "ms": 140.20000000001164,
+        "fin": 2754.8000000000175
+      },
+      "resortes": [
+        {
+          "tipo": "fila",
+          "inicio": 2130.8000000000175,
+          "muestras": 5,
+          "fin": 2395,
+          "ms": 264.19999999998254
+        }
+      ],
+      "axe": []
+    }
+  ],
+  "errores_js": []
+}

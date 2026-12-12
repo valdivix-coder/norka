@@ -1,5 +1,11 @@
 # Fase 4 · Reparto
 
+## 12-dic-2026 · 4.0 bloqueada por S-5 · no integrada
+
+La corrección de H-3.5-1 está en `ejecutor/fase4-4-0-movimiento-2026-12-12`, código **9dcf69a**; arnés **802/802** en verde y las cuatro mediciones nuevas aprobadas también en CI. El navegador completo **48903813079 falló** en `captura.py:51`: el clic forzado intenta tocar «Capturar por voz» mientras la hoja está fuera del viewport durante su entrada correcta de 320 ms. Se requiere revisión S-5 antes de cambiar la sincronización de una prueba anterior; propuesta de tres líneas preparada y **NO aplicada**, sin quitar asserts ni reducir tiempos.
+
+[Decisión y evidencia](DECISION-4-0-MOVIMIENTO.md) · consulta S-5 en CONSULTAS-AUDITOR.md. **4.0 no cerrada, H-3.5-1 no acreditado como resuelto.** Fase-4 continúa en **b72485e**, solo apertura; main/producción siguen en **5d08c63**. Ningún commit con este navegador rojo se integra, aunque un registro solo documental tenga arnés verde. Se mantienen **43 % y 11/30**; 4.1 no iniciada. Sin migraciones, datos reales ni IA. Vuelta atrás: descartar/revertir el cambio de la rama sin afectar producción; conservar evidencias.
+
 ## 12-dic-2026 · 4.0 implementada, pendiente de CI completa
 
 Corregida la lectura compartida de tiempos: segundos calculados se convierten a milisegundos también en hojas, resortes y transiciones existentes. Arnés local **802/802** y build aprobados; cuatro recorridos locales claro/oscuro y normal/reducido con duración real medida, axe 0 y JS 0. [Decisiones y límites](DECISION-4-0-MOVIMIENTO.md). Falta CI completa e integración en fase-4 para cerrar H-3.5-1. Se mantienen **43 % y 11/30**; no se adelantan 4.1 ni contacto B5. Main y producción intactos; sin migraciones ni datos reales. Vuelta atrás: revert del lector mediante commit probado en fase-4, conservando evidencias.
