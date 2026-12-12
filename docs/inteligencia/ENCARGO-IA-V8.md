@@ -468,7 +468,7 @@ Estructura, en este orden y con estos roles:
    - la pastilla del ámbito: `span.pastillaEntendi` con el nombre del ámbito y su color (sección 8), o `sinAmbito` con `var(--tinta-suave)`;
    - el título (`p`);
    - la fila de fichas `div.fichasEntendi` con `role="group"` y `aria-label={textos.entendi.fichas}`. Fichas en orden fijo:
-     1. **Plazo:** `fechaCorta(plazo_fecha)` más « · HH:MM» si hay hora; si es repetición, `repeticionTexto(repeticion)`; si no hay nada, `textos.entendi.sinPlazo`.
+     1. **Plazo** (corregido por la adenda A1): con `frecuencia = frecuenciaDeFicha(ficha)`, si `frecuencia` no es `null`, `repeticionTexto(frecuencia)`; si no, y hay `plazo_fecha`, `fechaCorta(plazo_fecha)` más « · HH:MM» si hay hora; si no hay nada, `textos.entendi.sinPlazo`.
      2. **Ámbito:** el nombre, o `sinAmbito`.
      3. **Persona:** con `p = contexto.personas.find(x=>x.id===ficha.persona_a_cargo_id)`, `<AvatarPersona nombre={p.nombre} color={p.color} tipo={p.tipo}/>` (de `@/components/interfaz/Elementos`) seguido del nombre, o `sinPersona`. El tamaño de 24 px lo da la regla `.fichaEntendi .avatar` de la sección 8; no agregues props.
      4. **Titular:** si hay `dirigida_a_id`, `textos.entendi.propuestaPara(nombre)`, con el nombre tomado de `contexto.integrantes`; si no, `sinTitular`.
@@ -481,7 +481,7 @@ Estructura, en este orden y con estos roles:
      - **Plazo:** las `alternativas_fecha` (como máximo 2), y después Hoy, Mañana y «Otra…».
        - «Otra…» muestra un `<input type="date">` con `aria-label={textos.entendi.elegirFecha}`.
        - Si hay fecha y `alternativas_hora`, agrega las dos horas.
-       - Si la ficha es una responsabilidad, el Plazo no es interactivo.
+       - Si la ficha es una responsabilidad, o si `frecuenciaDeFicha(ficha)` no es `null`, el Plazo no es interactivo (`span.fichaEntendi`, sin `aria-expanded`) (adenda A1).
      - **Ámbito:** como máximo 5 ámbitos, en el orden de `contexto.ambitos` y con el ámbito sugerido primero, más «Otra…», que muestra todos.
      - **Persona:** como máximo 5 personas (El hogar al final), más «Otra…», que muestra todas.
      - **Titular:** como máximo 5 integrantes con `yo===false`, más «Otra…». Está deshabilitada (`aria-disabled="true"` y el texto `textos.entendi.antesCompleta`) mientras la ficha tenga `dudas`, y también si es `modo="previa"`.
@@ -499,12 +499,10 @@ Opciones como pastillas de 44 px (§7.10): cada una es `<button type="button" ar
    - Si responde otra cosa: deja `resultado` como hoy (la fila «Por revisar» actual).
 3. Si `entendidas` no es `null`, dibuja `TarjetaEntendi modo="resultado"` en el lugar exacto de `ResultadoCaptura`.
 4. **Elegir** (`elegir`) llama `ajustarResultadoAccion` con:
-   - `tipo = tipoObjeto`, `id`, `revision`, `datos={[campo]:valor}`;
-   - si el campo es `persona_a_cargo_id` o `ambito_id` y la ficha tiene `repeticion`, y con ese cambio quedan persona y ámbito, agrega `recurrencia: repeticion`;
+   - `tipo = tipoObjeto`, `id`, `revision` y `datos = datosAjuste(ficha, campo, valor)` (adenda A1: esa función decide sola cuándo agrega `recurrencia`; no escribas esa regla en `MarcoReal`);
    - `palabras`: si el campo es `ambito_id`, `palabrasPista(titulo, contextoLocal(...))`; si no, `[]`.
    - Con `ok`:
-     - actualiza la ficha con `resultado` (revision, persona, ámbito, plazo, `faltan` como `dudas`);
-     - si `resultado.reemplaza`, cambia `id` y `tipoObjeto` a `"responsabilidad"`, y deja `repeticion=null`;
+     - reemplaza la ficha por `fichaTrasAjuste(ficha, datos, resultado)`, con los **mismos** `datos` que enviaste (adenda A1: esa función aplica revisión, persona, ámbito, plazo y dudas y, si `resultado.reemplaza`, la conversión a responsabilidad conservando la frecuencia en `recurrencia`);
      - si `aprendido`, `avisar(textos.entendi.aprendido)`;
      - después `router.refresh()`.
    - Con `conflicto`: muestra `textos.entendi.errorConflicto`. Con otro error: `textos.entendi.errorGuardar`.
@@ -548,13 +546,71 @@ Opciones como pastillas de 44 px (§7.10): cada una es `<button type="button" ar
   3. Toca la ficha Ámbito, elige «Colegio» y espera el aviso «Anotado. La próxima vez lo ordeno así.».
   4. Toca Deshacer. La región desaparece y aparece el aviso de deshecha.
   5. Captura `Comprar pan`. Aparece la pregunta «¿Para quién es?». Toca «El hogar»; la pregunta desaparece y la ficha de persona dice «El hogar».
-  6. Captura `Todos los domingos hacer las mochilas`. Aparece «¿Para quién es?». Toca «Sofía». La ficha de plazo dice «Todos los domingos» y el RPC emulado recibió `recurrencia`. Compruébalo con un endpoint GET `/qa/ultimo-ajuste`, que tienes que agregar a `servidor_qa.py` y que devuelve el último cuerpo recibido por `ajustar_resultado`.
+  6. Captura `Todos los domingos hacer las mochilas`. Aparece «¿Para quién es?». Toca «Sofía». La ficha de plazo dice «Todos los domingos» y el RPC emulado recibió `recurrencia`. Compruébalo con un endpoint GET `/qa/ultimo-ajuste`, que tienes que agregar a `servidor_qa.py` y que devuelve el último cuerpo recibido por `ajustar_resultado`. Sigue con los pasos 6a a 6d de la adenda A1.
   7. Captura `Que el Pablo vea lo de la revisión técnica`. La ficha Titular dice «Propuesta para Pablo», la ficha de ámbito dice «Trámites» y aparece la pregunta «¿Para cuándo?» (Trámites exige plazo). Toca «Mañana»; la pregunta desaparece.
   8. Capturas de pantalla de cada combinación en la carpeta de salida, como hacen los otros scripts.
 
 **Hecho cuando:**
 - arnés, `build` y navegador completo están en verde, con todos los scripts anteriores más `entendi.py`;
 - la propietaria lo prueba en la vista previa de `fase-4` (apartado 2 de tu respuesta).
+
+### Adenda A1 a V8-4 · La frecuencia llega a la ficha (respuesta a la consulta S-10 del 12-dic-2026)
+
+**Dictamen:** la consulta tiene razón. El encargo se contradecía: la ficha se dibujaba con `repeticion`, la conversión la dejaba en `null` y la prueba exigía «Todos los domingos». Además, una responsabilidad completa al guardar no traía su frecuencia a la ficha. Se aprueba la **opción A**, con el código ya escrito y probado por el auditor. La adenda reemplaza las reglas que se oponen a ella en V8-4 (puntos (b)4.1, (b) opciones de Plazo y (c)4, ya corregidos arriba).
+
+**Qué significa cada campo desde ahora:**
+- `recurrencia`: la frecuencia **ya guardada** de una responsabilidad. Sale del plan (`e.recurrencia`) o de la conversión. Es solo para mostrar: **nunca** se envía de nuevo a la base.
+- `repeticion`: la frecuencia de una **tarea** que todavía no es responsabilidad porque le falta persona o ámbito. Se envía **una sola vez**, como `recurrencia`, en el ajuste que la completa, y después pasa a `null`.
+- Lo que se muestra: `frecuenciaDeFicha(ficha) = recurrencia ?? repeticion`.
+
+**Archivos autorizados y cómo se hacen** (copias exactas, regla 3 de la sección 3; huellas en la sección 13):
+1. `cp docs/inteligencia/v8/codigo/comprension-a1.ts.txt src/core/usecases/comprension.ts`. Este archivo reemplaza el `comprension.ts` de V8-3, cuya huella en `fase-4` @ `06458f6` es `106ad1bac444c53186eff27a0a792ba6e122def229644ff6ad5535b59793dffc`. Antes de copiar, comprueba esa huella; si tu archivo no la tiene: V-1. El cambio completo, para que lo leas, está en `docs/inteligencia/v8/codigo/comprension-a1.diff.txt`. Agrega exactamente esto:
+   - `export type Recurrencia` (antes no se exportaba);
+   - el campo `recurrencia: Recurrencia | null` en `FichaEntendida`, antes de `repeticion`;
+   - `ficha()` copia `recurrencia` y `repeticion` del elemento del plan, como copias nuevas. Con eso, `fichasDesdeObjetos` y `fichasPrevias` traen la frecuencia;
+   - `frecuenciaDeFicha(f)`: devuelve `recurrencia ?? repeticion`;
+   - `datosAjuste(f, campo, valor)`: devuelve `{[campo]: valor}` y agrega `recurrencia: repeticion` **solo** si se cumplen las cinco condiciones: `tipoObjeto === "tarea"`, `propuesta_id === null`, `repeticion !== null`, el campo es persona o ámbito, y con ese valor quedan persona y ámbito. Una responsabilidad nunca recibe `recurrencia`, porque la 0021 la rechaza;
+   - `fichaTrasAjuste(f, datos, resultado)`: aplica revisión, persona y ámbito. Toma `plazo_fecha` y `plazo_hora` del resultado solo si vienen. Las dudas son las de `faltan`, más `"hora"` si ya estaba y sigue faltando. Si `resultado.reemplaza` existe, devuelve la responsabilidad nueva: `id = resultado.id`, `tipo` y `tipoObjeto` igual a `"responsabilidad"`, `recurrencia` igual a la enviada (o la `repeticion` anterior), `repeticion = null`, sin plazo y sin dudas.
+2. `cp docs/inteligencia/v8/codigo/comprension-recurrencia.test.ts.txt tests/arnes/comprension-recurrencia.test.ts`. Son 7 pruebas:
+   1. responsabilidad completa al guardar;
+   2. ajuste previo que la completa;
+   3. tarea con repetición pendiente y cuándo se envía `recurrencia`;
+   4. conversión tras ajustar;
+   5. edición posterior de ámbito y de persona: nunca reenvía y conserva la frecuencia;
+   6. editar el título y deshacer, con el contrato de 0008 intacto;
+   7. ajuste sin conversión que conserva la duda de hora.
+   Las pruebas de V8-3 (`comprension.test.ts`, `comprension-supabase.test.ts`) **no se tocan** y siguen verdes.
+3. `TarjetaEntendi.tsx` y `MarcoReal.tsx`: solo como dicen los puntos (b)4.1, las opciones de Plazo y (c)4 de V8-4, ya corregidos. `repeticionTexto` (en `src/lib/familia/formato-entendi.ts`) recibe `Recurrencia`, importado como tipo desde `@/core/usecases/comprension`.
+4. **Editar el título** (V8-4 (c)7): al guardar, la ficha nueva es `{...ficha, titulo, revision: ficha.revision + 1}`. La frecuencia no se toca.
+5. **Emulador QA** (`servidor_qa.py`, familia `FAMILIA_ENTENDI`):
+   - `ajustar_resultado` responde `400` con `{"message":"DATOS_INVALIDOS"}` si la responsabilidad recibe cualquier clave que no sea `persona_a_cargo_id` o `ambito_id` (igual que la 0021);
+   - la respuesta de una responsabilidad **no** trae `plazo_fecha` ni `plazo_hora`.
+
+**Pasos de navegador agregados**, después del paso 6 de V8-4(d), en las 4 combinaciones:
+- **6a.** Toca la ficha Ámbito de esa misma tarjeta y elige «Hogar». El plazo sigue diciendo «Todos los domingos». `/qa/ultimo-ajuste` muestra `p_tipo` igual a `"responsabilidad"` y un `p_datos` **sin** la clave `recurrencia`.
+- **6b.** Toca la ficha Persona y elige «Benjamín». Mismo resultado que en 6a: el plazo sigue en «Todos los domingos» y `p_datos` va sin `recurrencia`.
+- **6c.** Toca Editar, cambia el título a «Mochilas del colegio» y guarda. El título nuevo se ve y el plazo sigue diciendo «Todos los domingos».
+- **6d.** Captura `Todos los domingos hacer las mochilas de la Sofi`. El motor ya la entiende completa: es una responsabilidad de Sofía en Crianza diaria (el auditor lo comprobó). No aparece ninguna pregunta, el plazo dice «Todos los domingos» desde el primer momento y la ficha Plazo no es un botón.
+
+**Qué NO cambia** (confirmado por el auditor):
+- no se necesita migración: la 0021 ya convierte con la persona y el ámbito guardados, porque une `previo || p_datos`; lo comprobó en PostgreSQL aislado;
+- no cambian el motor `entender-cl.ts`, los contratos congelados, `cambiosDeshacer`, las acciones de servidor ni el SQL;
+- **límite conocido, aceptado:** una propuesta con repetición pendiente (`propuesta_id` no nulo) queda como tarea con su frecuencia a la vista y no se convierte desde la tarjeta. Así se evita que la 0021 descarte una tarea que tiene una propuesta abierta.
+
+**Evidencia del auditor, con el código de la adenda puesto en `src` y `tests` sobre `fase-4` @ `06458f6`:**
+- `npx vitest run tests/arnes/comprension-recurrencia.test.ts tests/arnes/comprension.test.ts tests/arnes/comprension-supabase.test.ts`: 75/75;
+- `npm run arnes`: 83 archivos, 913/913, «Arnés mínimo aprobado» (las 906 de antes más las 7 nuevas), con `tsc` y ESLint sin avisos.
+Después dejó `src` y `tests` como estaban: solo publica las copias en `docs/`.
+
+**Cómo continúas V8-4** (en `ejecutor/v8-4-tarjeta`):
+1. trae `fase-4` con la adenda: `git fetch origin fase-4 && git merge --no-edit origin/fase-4`. Si hay conflicto: S-10;
+2. bajo tu consulta en `docs/inteligencia/CONSULTAS-AUDITOR.md` anota: «Respuesta del auditor (12-dic-2026): opción A aprobada; ver ENCARGO-IA-V8, adenda A1 a V8-4»;
+3. haz los puntos 1 y 2 de la adenda, con `sha256sum`, y corre `npm run arnes` (lo esperado: 913 o más, todo verde);
+4. implementa V8-4 completa: (0), (a), (b), (c) y (d), con los puntos corregidos y los pasos 6a a 6d;
+5. `npm run build`, el navegador completo y la CI (`arnes`, `navegador-fase-1`) en verde;
+6. integra en `fase-4` (A-6) y pide a la propietaria la prueba del apartado 2.
+
+**No adelantes V8-5.** El límite S-14 de V8-4 (16 archivos y 1600 líneas) no cuenta los dos archivos copiados.
 
 ### V8-5 · Vista previa mientras escribe, pregunta previa y «Por revisar» de un toque
 
@@ -916,6 +972,9 @@ Después de agregar los textos, corre la prueba de palabras prohibidas del arné
 | `codigo/entender-cl.ts.txt` | `b1daa59d17e7702835b297c80afbb5b396eef8adb14fffd63c5e0859a91961c3` |
 | `codigo/entender-cl.test.ts.txt` | `c4491be105717146f4a23187ea5aeb3555a11db2b5ca4c3a6ec34b34d291289d` |
 | `codigo/entender-cl-corpus.test.ts.txt` | `67c1423ec02dd1103f614b5624529de621b2d4b309cfef9d8b558fab50abd50d` |
+| `codigo/comprension-a1.ts.txt` (adenda A1) | `ac3fab78f36e1245a96c23d552480c9e3d893cdc40e7e610559d335e83e325b5` |
+| `codigo/comprension-recurrencia.test.ts.txt` (adenda A1) | `1b455289b570a3395b33270f06e06b4f1c30908bf920c20108a48bfc9006b713` |
+| `codigo/comprension-a1.diff.txt` (adenda A1, solo lectura) | `8e822d44556b8537a4cf36b50078e9c6fe77b4f463cebd072541e4f1ecaba7a2` |
 
 **Cómo los probó el auditor (12-dic-2026):**
 - **SQL:** PostgreSQL 16 aislado, con los privilegios por omisión de Supabase simulados igual que la CI. Pasos:
