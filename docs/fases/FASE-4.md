@@ -1,0 +1,19 @@
+# Fase 4 · Reparto
+
+## 12-dic-2026 · Fase 4 abierta · evidencia de cierre de producción registrada
+
+La propietaria autorizó continuar: «Continúa con lo siguiente de acuerdo a las instrucciones y documentos disponibles» (mensaje al ejecutor, 12-dic-2026). Se abre fase-4 desde el SHA de fusión **5d08c63870e9d60a5d5301254a54c857474c55c4**, conforme al dictamen S-8, Parte B. Primera tarea **4.0 · H-3.5-1**; 4.1–4.7 todavía no se implementan. Se mantiene **43 % (11/30 hitos)**, fase 3 aprobada.
+
+Evidencia A5–A8: F3 **97063665f22b688649cb112edc40ce3616855109**; [PR #11](https://github.com/valdivix-coder/norka/pull/11), merge commit del 11-dic 23:24:22 UTC. Padres: main anterior **75f8600545dc6a7bc5a920a840146f33b880b21c** y F3; árbol de F3/fusión idéntico **c7de9d50556399243351b42ca70f72410f87dd2a**, sin conflictos, solo docs desde d05b046. CI success: cierre **48896965842**, fase-3 **48897141235**, PR **48897333523**, main **48897581080**; arnés 796/796. Código ya probado: arnés **48883555611**, SQL **48883555529**, navegador **48883555398**, success.
+
+Producción **dpl_DW6qpj1WPmPEsz4rMpheQCzPWpks**, READY, target production, **gru1**, SHA de fusión y /version HTTP 200 coincidentes. Primeros 15 minutos **2026-12-11T23:25:16.594Z → 23:40:16.594Z: 0 errores/fatales registrados**; consulta agregada final 23:40:32 UTC, sin mensajes ni filas familiares. GEMINI_API_KEY y LABORATORIO_INVITADOS ausentes en producción, sin variables ocultas, sin cambios de variables/credenciales/protecciones. No se aplicaron migraciones ni hubo commits posteriores en main. Vuelta atrás prevista **dpl_HciqZeCUunEJYqSLcnptWMVRVh5D**; no fue necesaria. Cualquier revert de main sería mediante PR, sin forzar.
+
+NO VERIFICADO: Google en producción (solo la propietaria puede probarlo con su cuenta), iPhone físico, envíos externos, proceso diario real y Web Push (4.3). Migraciones futuras ya autorizadas con revisión del auditor; no se reaplica ninguna en 4.0. B5 de contacto se conserva para su tarea correspondiente. Vuelta atrás de esta apertura: revertir únicamente este registro documental con commit nuevo, sin tocar main ni producción. Antecedentes conservados.
+
+## Orden de trabajo
+
+1. **4.0** Corregir H-3.5-1: duración real en hojas y resortes entregados; prueba de navegador y reducir movimiento. Detenerse con evidencia.
+2. **4.1** Inventario de propuestas/avisos existentes; extender con migración 0021 o posterior, con revisión y huella aprobada antes de aplicar.
+3. **4.2** Avisos y contador; **4.3** avisos al teléfono; **4.4** núcleo de carga; **4.5** Equilibrio; **4.6** sugerencia de traspaso; **4.7** prueba de comprensión con cinco personas.
+
+B5 aceptadas y diferidas: fechas legibles y saludo de teléfono propio en contacto de tarea, recorrido del wa.me real; aclarar en DECISION-3-10 el límite semanal por destinatario. No se adelantan en 4.0. La puerta de fase 4 exige 4.7 y la frase de aprobación de la propietaria. No se da por recibida.
