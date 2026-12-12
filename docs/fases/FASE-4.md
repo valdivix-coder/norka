@@ -161,10 +161,14 @@ Producción **dpl_DW6qpj1WPmPEsz4rMpheQCzPWpks**, READY, target production, **gr
 
 NO VERIFICADO: Google en producción (solo la propietaria puede probarlo con su cuenta), iPhone físico, envíos externos, proceso diario real y Web Push (4.3). Migraciones futuras ya autorizadas con revisión del auditor; no se reaplica ninguna en 4.0. B5 de contacto se conserva para su tarea correspondiente. Vuelta atrás de esta apertura: revertir únicamente este registro documental con commit nuevo, sin tocar main ni producción. Antecedentes conservados.
 
+## Ajuste propuesto · 12 dic 2026 · pendiente de dictamen
+
+Ver [auditoría y plan de continuidad](../inteligencia/AUDITORIA-REMO-VOZ-20261212.md). Mantener la prueba física de V8-4. Antes de V8-5 resolver S-10 sobre preguntas, hechos pasados y destinatarios ambiguos. Antes de sellar V8-8 revisar la anotación de destinatario y recurrencia. No cambia acreditaciones, contratos ni permisos.
+
 ## Orden de trabajo
 
 1. **4.0** Corregir H-3.5-1: duración real en hojas y resortes entregados; prueba de navegador y reducir movimiento. Detenerse con evidencia.
-2. **4.1** Inventario de propuestas/avisos existentes; extender con migración 0021 o posterior, con revisión y huella aprobada antes de aplicar.
+2. **4.1** Inventario de propuestas/avisos existentes; si es necesario, extender con el siguiente número libre tras las migraciones ya aplicadas (0021 y 0022), con revisión y huella aprobada antes de aplicar.
 3. **4.2** Avisos y contador; **4.3** avisos al teléfono; **4.4** núcleo de carga; **4.5** Equilibrio; **4.6** sugerencia de traspaso; **4.7** prueba de comprensión con cinco personas.
 
 B5 aceptadas y diferidas: fechas legibles y saludo de teléfono propio en contacto de tarea, recorrido del wa.me real; aclarar en DECISION-3-10 el límite semanal por destinatario. No se adelantan en 4.0. La puerta de fase 4 exige 4.7 y la frase de aprobación de la propietaria. No se da por recibida.
