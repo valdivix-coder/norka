@@ -612,6 +612,88 @@ Después dejó `src` y `tests` como estaban: solo publica las copias en `docs/`.
 
 **No adelantes V8-5.** El límite S-14 de V8-4 (16 archivos y 1600 líneas) no cuenta los dos archivos copiados.
 
+### Adenda A2 a V8-4 · Contraste en claro y zona táctil de 44 px (respuesta a la consulta S-10 visual del 12-dic-2026)
+
+**Dictamen:** la consulta tiene razón y el error es del auditor. El CSS de la sección 8 no cumplía tres reglas de la guía 4.0. Las tres se corrigen aquí con CSS exacto, ya probado. La sección 8 queda actualizada con este mismo texto: sigue siendo «cópialo tal cual».
+
+**Qué fallaba:**
+
+1. **Pastilla del ámbito en claro.** El texto en el color del ámbito sobre su propio fondo al 16 % no llega a 4,5:1 (guía §4 y §12). Fallan los 8 ámbitos, no solo Salud:
+
+   | Ámbito | Oscuro, color sobre su mezcla | Claro, color sobre su mezcla (antes) | Claro, tinta sobre su mezcla (A2) |
+   |---|---|---|---|
+   | Salud | 7,89 | 3,99 | 15,75 |
+   | Colegio | 5,57 | 3,93 | 15,54 |
+   | Pagos y finanzas | 7,01 | 3,96 | 15,70 |
+   | Crianza diaria | 5,53 | 4,40 | 15,50 |
+   | Hogar | 6,94 | 4,00 | 15,82 |
+   | Mascotas | 5,59 | 3,75 | 14,89 |
+   | Trámites | 5,38 | 4,06 | 15,94 |
+   | Compras | 8,67 | 4,02 | 15,83 |
+   | Sin ámbito (tinta-suave) | 5,62 | 5,14 | 15,59 |
+
+   Los colores claros de ámbito de la guía (§4.3) están verificados solo sobre `#F6F4FB`, no sobre su propia pastilla. En oscuro todo pasa, así que el oscuro no cambia. En claro, el texto pasa a `tinta` y el color del ámbito sigue en el fondo de la pastilla.
+2. **Zona táctil.** Las fichas tenían 36 px de alto total. La guía §6.1 y §12 piden «zona táctil mínima de 44 × 44 px, aunque el dibujo sea más chico». La §7.33 pide una ficha **dibujada** de 36 px. Las dos reglas se cumplen así: caja de 44 px con 4 px de borde transparente arriba y abajo, y el fondo recortado a la caja interior (`background-clip: padding-box`). Se ve una ficha de 36 px y se toca en 44 px. Se aplica a **toda** `.fichaEntendi`, también a las que no son botón (plazo de una responsabilidad, monto), para que la fila mida lo mismo.
+3. **Borde de controles en claro (no estaba en la consulta; lo encontró el auditor).** Guía §4.1, fila `superficie-alta`: «En claro, todo control con relleno superficie-alta (… opción de un toque, ficha …) lleva borde de 1 px borde-control». En claro, `superficie` y `superficie-alta` son ambas `#FFFFFF`, así que sin ese borde la ficha y la opción no tienen forma visible. El borde se dibuja con una sombra interior de 1 px, que queda **dentro** del borde transparente de la ficha. La opción elegida (`aria-pressed="true"`, fondo marca) no lleva borde.
+
+**Una trampa que el auditor encontró al probar:** si `background-clip` va **antes** del atajo `background:` en la misma regla, el atajo lo reinicia y la ficha se pinta de 44 px. Por eso en la línea nueva `background-clip:padding-box` va **después** de `background:var(--superficie-alta)`. No cambies ese orden.
+
+**CSS exacto.** En `src/components/interfaz/interfaz.module.css` (y en la sección 8):
+- la línea `.fichaEntendi{…}` queda así:
+  ```css
+  .fichaEntendi{display:inline-flex;align-items:center;gap:var(--e-1);min-height:var(--toque-minimo);padding:0 var(--e-3);border:0;border-block:var(--e-1) solid transparent;border-radius:var(--radio-completo);background:var(--superficie-alta);background-clip:padding-box;color:var(--tinta);font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-texto)}
+  ```
+- después de la línea `.siluetaEntendi{…}`, al final del archivo, van estas cuatro líneas:
+  ```css
+  /* Adenda A2 (S-10): AA en claro, zona táctil de 44 px con ficha pintada de 36 px y borde de controles en claro (guía 4.0 §4.1, §4.3, §6.1, §7.33 y §12). */
+  :global(:root[data-tema="claro"]) .pastillaEntendi{color:var(--tinta)}
+  :global(:root[data-tema="claro"]) .fichaEntendi,:global(:root[data-tema="claro"]) .opcionesEntendi button{box-shadow:inset 0 0 0 var(--borde-fino) var(--borde-control)}
+  :global(:root[data-tema="claro"]) .opcionesEntendi button[aria-pressed="true"]{box-shadow:none}
+  ```
+
+El selector `:global(:root[data-tema="claro"])` es el correcto: el tema claro se activa **solo** con ese atributo (`src/app/tokens.css` línea 50; no hay `prefers-color-scheme`). El mismo patrón ya se usa en este archivo, en las líneas 10 y 223. Todos los tokens existen: `--toque-minimo` 44px, `--e-1` 4px, `--borde-fino` 1px, `--borde-control`, `--tinta`. `box-sizing: border-box` ya rige dentro de `.app` y `.hoja` (líneas 14 a 23).
+
+**Prueba nueva obligatoria** en `tests/navegador/entendi.py`. No se quita ni se afloja ninguna aserción existente. Se agrega:
+- `TINTA_CLARO = "rgb(11, 10, 26)"`, `BORDE_CONTROL_CLARO = "rgb(143, 139, 155)"` y `MEDIDAS_A2`, un `page.evaluate` que mide dentro de la región «Lo que entendí»:
+  - cada hijo del grupo «Datos de la tarea»: alto, bordes, alto pintado, `background-clip` y `box-shadow`;
+  - cada botón de los otros grupos (filas de opciones): alto, `aria-pressed` y `box-shadow`;
+  - cada pastilla (`article > span:first-child`): color.
+- `medir_a2(paso)`, que `auditar` llama justo después de axe. Exige:
+  - que haya fichas y pastillas;
+  - cada ficha: alto ≥ 44, borde de arriba y de abajo = 4, alto pintado ≥ 36, recorte `padding-box`; la sombra trae `BORDE_CONTROL_CLARO` **solo** en claro;
+  - cada opción: alto ≥ 44; sombra con `BORDE_CONTROL_CLARO` solo en claro y solo si no está elegida;
+  - cada pastilla: color `TINTA_CLARO` en claro y **distinto** de `TINTA_CLARO` en oscuro.
+
+Corre en los 5 puntos donde ya se llama `auditar` (1, 5, 6c, 6d, 7) y en las 4 combinaciones.
+
+**Archivos** (copia exacta; huellas en la sección 13): todo el cambio está en `docs/inteligencia/v8/codigo/adenda-a2.diff.txt`. Toca **solo** `src/components/interfaz/interfaz.module.css` (+5 −1) y `tests/navegador/entendi.py` (+22). No toca TSX, mensajes, núcleo, datos, SQL, motor ni contratos congelados. No hay archivos nuevos (S-14 sigue cumplido).
+
+**Evidencia del auditor** (12-dic-2026), con el parche aplicado sobre `ejecutor/v8-4-tarjeta` @ `8186e699d17da7765e0b843aa0cde44b9da9f890`:
+- `npm run build`: correcto;
+- `entendi.py` con el `ejecutar.sh` de la rama, reducido a ese script; Chromium de Playwright, axe-core 4.10.3, REST QA sintético. Resultado: `ENTENDI_APROBADO`, 4 de 4 combinaciones (390/360 × oscuro/claro), pasos 1–7 y 6a–6d, axe 0, sin errores de JavaScript;
+- **contraprueba:** con el CSS anterior y la prueba nueva, `entendi.py` falla en 390 oscuro, paso 1, por fichas de 36 px sin borde transparente. Las aserciones nuevas sí detectan el error;
+- `npm run arnes`: 85 archivos, 935/935, verde;
+- capturas revisadas a ojo: en claro, las fichas y opciones tienen borde visible y la pastilla se lee en tinta sobre su color; en oscuro, la pastilla conserva el color del ámbito.
+
+El auditor **no** corrió el navegador completo (los otros 17 scripts) ni la CI: eso te toca a ti. Tampoco publicó nada en tu rama.
+
+**Cómo continúas V8-4** (en `ejecutor/v8-4-tarjeta`):
+1. Trae `fase-4` con esta adenda: `git fetch origin fase-4 && git merge --no-edit origin/fase-4`. Si hay conflicto: S-10.
+2. Bajo tu consulta visual en `docs/inteligencia/CONSULTAS-AUDITOR.md`, anota: «Respuesta del auditor (12-dic-2026): CSS exacto alternativo aprobado; ver ENCARGO-IA-V8, adenda A2 a V8-4».
+3. Comprueba las huellas **antes** de aplicar: `sha256sum src/components/interfaz/interfaz.module.css tests/navegador/entendi.py` debe dar `86626b7f4957fc5ba9b2fe259ea916a6eb99ca32c9644e4c6514508c58388f32` y `3cb4408dcaad5042c901be3d278c2e74c2b143533b7069b9e5bca6afc5d20523`, los de tu `8186e69`. Si no coinciden: V-1, y no apliques nada.
+4. `git apply docs/inteligencia/v8/codigo/adenda-a2.diff.txt`. Comprueba **después**: `d26a3e79c9bb538a1271bad0f487341820d359940707a3f08f0b760dbdbbe6d2` (CSS) y `cdd46d00ec5ea2e202d6c90550f6357b0767ee255c33c1b6cde51383c6bb2d5c` (`entendi.py`). Si `git apply` no está a tu alcance (nivel N2), haz a mano los mismos cambios que muestra el parche, línea por línea, y verifica las mismas huellas.
+5. `npm run arnes`: lo esperado es 935 o más, todo verde.
+6. `npm run build` y el **navegador completo** (`tests/navegador/ejecutar.sh`, los 18 scripts) en verde. En la salida, `entendi.json` trae las 4 combinaciones con `"axe": 0`. Deja `docs/fases/evidencia-v8-4/S10-A2-CONTRASTE.json` como está (es el antecedente) y agrega al lado `S10-A2-RESUELTO.json` con: la salida de `entendi.json`, las cuatro huellas del punto 3 y 4, y el SHA de tu commit.
+7. CI (`arnes` y `navegador-fase-1`) en verde sobre tu commit, y la vista previa de Vercel en READY.
+8. Integra en `fase-4` por avance rápido (A-6): `PATCH /repos/valdivix-coder/norka/git/refs/heads/fase-4` con `{"sha":"<sha de tu rama>","force":false}`. Si no es avance rápido: S-13.
+9. Actualiza `docs/IMPLEMENTATION_STATUS.md`, `docs/AHORA.md` y `docs/fases/FASE-4.md` con evidencia, límites y vuelta atrás. Pide a la propietaria la prueba del apartado 2 en el teléfono, **en los dos temas** (Perfil › Apariencia).
+
+**Hecho cuando:** se cumple todo el «Hecho cuando» de V8-4, más las medidas A2 en verde en las 4 combinaciones. V8-4 **no se acredita** hasta que la propietaria escriba que su prueba en el teléfono salió bien.
+
+**Vuelta atrás:** `git revert` del commit que aplica la adenda en tu rama. Es solo CSS y una prueba; no hay datos ni migraciones que deshacer.
+
+**No adelantes V8-5.**
+
 ### V8-5 · Vista previa mientras escribe, pregunta previa y «Por revisar» de un toque
 
 **Rama:** `ejecutor/v8-5-vista-previa`.
@@ -845,7 +927,7 @@ Después dejó `src` y `tests` como estaban: solo publica las copias en `docs/`.
 
 ## 8. Estilos nuevos (al final de `interfaz.module.css`, en V8-4)
 
-Copia este bloque tal cual. Todos los tokens existen en `src/app/tokens.css` (el auditor lo comprobó el 12-dic-2026). Los nombres de clase no chocan con ninguno existente: **no** uses `.opciones` ni `.pastillaAmbito`, que ya existen y significan otra cosa.
+Copia este bloque tal cual (actualizado por la adenda A2 a V8-4: la línea `.fichaEntendi` y las cuatro últimas). Todos los tokens existen en `src/app/tokens.css` (el auditor lo comprobó el 12-dic-2026). Los nombres de clase no chocan con ninguno existente: **no** uses `.opciones` ni `.pastillaAmbito`, que ya existen y significan otra cosa.
 
 ```css
 /* V8 · Hoja Capturar «Entendí» (guía 4.0 §7.33 y §7.10) */
@@ -853,7 +935,7 @@ Copia este bloque tal cual. Todos los tokens existen en `src/app/tokens.css` (el
 .tarjetaEntendi{display:grid;gap:var(--e-2)}
 .pastillaEntendi{justify-self:start;padding:var(--e-1) var(--e-2);border-radius:var(--radio-completo);font-family:var(--fuente-texto);font-size:var(--t-12);font-weight:var(--peso-boton);letter-spacing:var(--espaciado-etiqueta);text-transform:uppercase;color:var(--color-ambito);background:color-mix(in srgb,var(--color-ambito) 16%,transparent)}
 .fichasEntendi,.opcionesEntendi{display:flex;flex-wrap:wrap;gap:var(--e-2)}
-.fichaEntendi{display:inline-flex;align-items:center;gap:var(--e-1);min-height:36px;padding:0 var(--e-3);border:0;border-radius:var(--radio-completo);background:var(--superficie-alta);color:var(--tinta);font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-texto)}
+.fichaEntendi{display:inline-flex;align-items:center;gap:var(--e-1);min-height:var(--toque-minimo);padding:0 var(--e-3);border:0;border-block:var(--e-1) solid transparent;border-radius:var(--radio-completo);background:var(--superficie-alta);background-clip:padding-box;color:var(--tinta);font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-texto)}
 .fichaEntendi :global(.icono){width:16px;height:16px}
 .fichaEntendi .avatar{width:24px;height:24px;font-size:var(--t-12)}
 .fichaVacia{color:var(--tinta-suave)}
@@ -862,6 +944,10 @@ Copia este bloque tal cual. Todos los tokens existen en `src/app/tokens.css` (el
 .opcionesEntendi button[aria-disabled="true"]{color:var(--tinta-suave)}
 .preguntaEntendi{margin:0;font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-boton);color:var(--tinta)}
 .siluetaEntendi{height:88px;border-radius:var(--radio-tarjeta);background:var(--superficie-alta)}
+/* Adenda A2 (S-10): AA en claro, zona táctil de 44 px con ficha pintada de 36 px y borde de controles en claro (guía 4.0 §4.1, §4.3, §6.1, §7.33 y §12). */
+:global(:root[data-tema="claro"]) .pastillaEntendi{color:var(--tinta)}
+:global(:root[data-tema="claro"]) .fichaEntendi,:global(:root[data-tema="claro"]) .opcionesEntendi button{box-shadow:inset 0 0 0 var(--borde-fino) var(--borde-control)}
+:global(:root[data-tema="claro"]) .opcionesEntendi button[aria-pressed="true"]{box-shadow:none}
 ```
 
 Uso de cada clase:
@@ -975,6 +1061,7 @@ Después de agregar los textos, corre la prueba de palabras prohibidas del arné
 | `codigo/comprension-a1.ts.txt` (adenda A1) | `ac3fab78f36e1245a96c23d552480c9e3d893cdc40e7e610559d335e83e325b5` |
 | `codigo/comprension-recurrencia.test.ts.txt` (adenda A1) | `1b455289b570a3395b33270f06e06b4f1c30908bf920c20108a48bfc9006b713` |
 | `codigo/comprension-a1.diff.txt` (adenda A1, solo lectura) | `8e822d44556b8537a4cf36b50078e9c6fe77b4f463cebd072541e4f1ecaba7a2` |
+| `codigo/adenda-a2.diff.txt` (adenda A2; se aplica con `git apply` sobre `8186e69`) | `da876ccea09963cc1bc4440d0108d787c87cde75c44a34690af0caa2e28903b6` |
 
 **Cómo los probó el auditor (12-dic-2026):**
 - **SQL:** PostgreSQL 16 aislado, con los privilegios por omisión de Supabase simulados igual que la CI. Pasos:
