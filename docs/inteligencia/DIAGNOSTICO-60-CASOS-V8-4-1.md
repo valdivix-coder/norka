@@ -921,3 +921,11 @@ Node v24.22.3, 600 mediciones (60 frases × 10 repeticiones): p50 **0.073 ms**, 
 El arnés oficial debe seguir 935/935 sin alterar pruebas. La primera comprobación detectó una importación no usada en el runner nuevo; se corrigió el runner, no una prueba existente. Las comprobaciones finales y CI se citan en la entrega/PR. Navegador aplicable de la base: 49013029734 success, 19 scripts; no se modificó interfaz. SQL: 48941465218 success, sin cambios posteriores de SQL en esta tarea. No se consultó Supabase. NO VERIFICADO: precisión de voz real, exactitud poblacional, permisos transaccionales en este diagnóstico, contexto familiar real, proveedor/piloto.
 
 El informe se genera desde resultados.json. Una nueva ejecución mide tiempos distintos y registra su SHA: no sumar corridas como nuevas frases, ni elegir la que dé mejor nota. Conservar el resultado versionado. La reversión es documental; no hay datos ni DDL.
+
+## Fe de erratas del auditor (12-dic-2026)
+
+Dictamen A4.1: N07 sale **CORRECTO** en el evaluador mecánico, pero el título aplicado es «Pagar 35 lucas del colegio de Tomás y no comprar útiles para Tomás»: conserva la parte negada. El evaluador solo mira palabras del título; su resultado no basta para acreditar comprensión completa. **N07 debe leerse como PARCIAL.**
+
+Lectura corregida por el auditor: **29 CORRECTO / 7 PARCIAL / 12 INCORRECTO / 6 AMBIGÜEDAD BIEN RESUELTA / 6 MAL RESUELTA / 0 NO EJECUTADO**. Los 60 casos se ejecutaron; no cambian sus salidas ni se reescribe la clasificación automatizada anterior. No se editan casos.json, diagnostico.mjs ni resultados.json.
+
+**Los 60 casos pasan a ser desarrollo: la adenda A4 se diseñó con ellos a la vista.** Nunca sirven como aceptación independiente ni entran al examen humano. A4.7 conserva sus guardas exactas de la partición mecánica original (18 retenidos, ninguno de los 36 correctos/ambiguos bien resueltos originales); la fe de erratas no recalifica esas pruebas ni altera umbrales oficiales. 43 % (11/30), sin acreditar nada nuevo.

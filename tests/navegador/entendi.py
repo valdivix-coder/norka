@@ -1,5 +1,5 @@
-"""V8-4 y adenda A1: resultado local, corrección y recurrencias; datos sintéticos aislados."""
-import asyncio,json,os,ssl,urllib.request
+"""V8-4, adendas A1 y A4: resultado local, corrección y recurrencias; datos sintéticos aislados."""
+import asyncio,json,os,ssl,urllib.parse,urllib.request
 from pathlib import Path
 from playwright.async_api import async_playwright,expect
 from servidor_qa import FAMILIA_ENTENDI,TOKEN_ENTENDI
@@ -16,7 +16,7 @@ const opciones=[...r.querySelectorAll('[role="group"]:not([aria-label="Datos de 
 const pastillas=[...r.querySelectorAll('article > span:first-child')].map(e=>({texto:e.textContent,color:getComputedStyle(e).color}));
 return{fichas,opciones,pastillas}}"""
 def qa(ruta,datos=None):
-    req=urllib.request.Request(REST+ruta,data=json.dumps(datos).encode() if datos is not None else None,headers={"Content-Type":"application/json"})
+    req=urllib.request.Request(REST+ruta,data=json.dumps(datos).encode() if datos is not None else None,headers={"Content-Type":"application/json","apikey":"qa-local"})
     with urllib.request.urlopen(req,context=ssl._create_unverified_context()) as r:return json.load(r)
 async def main(red):
     OUT.mkdir(parents=True,exist_ok=True);resultado={"casos":[],"errores_js":[]}
@@ -43,6 +43,10 @@ async def main(red):
                 assert not v,{"ancho":ancho,"tema":tema,"paso":paso,"violaciones":v}
                 assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth"),"Desbordamiento horizontal"
                 await medir_a2(paso)
+            async def auditar_sin_tarjeta(paso):
+                await page.add_script_tag(path=os.environ["NORKA_AXE"])
+                v=await page.evaluate("async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,nodos:v.nodes.map(n=>n.target)}))")
+                assert not v,{"ancho":ancho,"tema":tema,"paso":paso,"violaciones":v}
             async def medir_a2(paso):
                 m=await page.evaluate(MEDIDAS_A2)
                 claro=tema=="claro";ctx_m={"ancho":ancho,"tema":tema,"paso":paso,"medidas":m}
@@ -112,7 +116,36 @@ async def main(red):
             await expect(region.get_by_role("group",name="¿Para cuándo?",exact=True)).to_have_count(0)
             await auditar("7-propuesta")
             await page.screenshot(path=str(OUT/f"entendi-{ancho}-{tema}-propuesta.png"),full_page=True)
-            resultado["casos"].append({"ancho":ancho,"tema":tema,"pasos":"1-7 y 6a-6d","axe":0})
+            # Adenda A4 (S-10 D1): una pregunta no crea tareas interpretadas; la captura original queda «Por revisar».
+            pregunta="¿Quién lleva a la Sofi al dentista mañana?"
+            await page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True).click()
+            dialogo=page.get_by_role("dialog")
+            await dialogo.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill(pregunta)
+            cuerpo=[]
+            async def leer_comprension(ruta):
+                r=ruta.request
+                if r.method=="POST" and "next-action" in r.headers and "titulosVistos" in (r.post_data or ""):
+                    respuesta=await ruta.fetch();cuerpo.append(await respuesta.text());await ruta.fulfill(response=respuesta)
+                else:await ruta.fallback()
+            await page.route("**/familia/**",leer_comprension)
+            await dialogo.get_by_role("button",name="Enviar",exact=True).click()
+            for _ in range(200):
+                if cuerpo:break
+                await asyncio.sleep(0.1)
+            await page.unroute("**/familia/**",leer_comprension)
+            assert cuerpo and '"estado":"revisar","motivo":"consulta"' in cuerpo[0],cuerpo
+            # La acción ya respondió: la captura original sigue pendiente y por revisar; nada la descartó ni la reemplazó.
+            filas=qa(f"/rest/v1/tareas?familia_id=eq.{FAMILIA_ENTENDI}&titulo=eq.{urllib.parse.quote(pregunta)}")
+            assert [(f["estado"],f["por_revisar"]) for f in filas]==[("pendiente",True)],filas
+            await expect(dialogo).to_have_count(0)
+            await expect(page.get_by_role("region",name="Resultado de captura",exact=True).get_by_text(pregunta,exact=True)).to_be_visible()
+            assert await region.count()==0
+            await auditar_sin_tarjeta("8-pregunta")
+            # Persistencia: tras recargar, la captura original sigue en «Por revisar» (la lista no se refresca sola en este recorrido; ver adenda A4.9).
+            await page.reload()
+            await expect(page.get_by_role("region",name="Por revisar",exact=True).get_by_text(pregunta,exact=True)).to_be_visible()
+            await auditar_sin_tarjeta("8-pregunta-recarga")
+            resultado["casos"].append({"ancho":ancho,"tema":tema,"pasos":"1-8 y 6a-6d","axe":0})
             await ctx.close()
         assert not resultado["errores_js"],resultado["errores_js"]
         (OUT/"entendi.json").write_text(json.dumps(resultado,ensure_ascii=False,indent=2))

@@ -4,19 +4,29 @@ import {gestionarResultadosInterpretados} from "../../data/resultados-interpreta
 import {ErrorEdicionCaptura} from "../../data/capturas-supabase";
 import {esUuid} from "../../core/usecases/personas-reales";
 import {entenderLocal} from "../../core/usecases/entender-cl";
-import {aplicarAjustesPrevios,contextoLocal,fichasDesdeObjetos,type AjustePrevio,type FichaEntendida,type ResultadoAjuste} from "../../core/usecases/comprension";
+import {contextoLocal,fichasDesdeObjetos,type AjustePrevio,type FichaEntendida,type ResultadoAjuste} from "../../core/usecases/comprension";
+import {motivoRevision,planSeguro,type MotivoRevision} from "../../core/usecases/barrera-captura";
+import {CAMPOS_VISTOS,reconciliarAjustes,type ElementoVisto} from "../../core/usecases/reconciliar-ajustes";
 import {ErrorComprension,leerContextoComprension,leerCapturaComprension,aplicarComprensionLocal,ajustarResultado,olvidarPistas} from "../../data/comprension-supabase";
 import {cuentaActual} from "../../lib/familia/cuenta";
 import {configuracion} from "../../lib/entrada/servidor";
 
 const objeto=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==="object"&&!Array.isArray(v);
-function entradaEntender(d:unknown):d is {capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[]}{
+// Adenda A4: lo que la persona vio se compara campo por campo; sin un plan visto no hay ajustes que aplicar.
+const textoONulo=(v:unknown,max:number)=>v===null||typeof v==="string"&&v.length<=max;
+const visto=(v:unknown):v is ElementoVisto=>objeto(v)&&Object.keys(v).length===CAMPOS_VISTOS.length&&CAMPOS_VISTOS.every(k=>Object.hasOwn(v,k))&&
+  (v.tipo==="tarea"||v.tipo==="responsabilidad"||v.tipo==="propuesta")&&typeof v.titulo==="string"&&v.titulo.length<=200&&
+  ["persona_a_cargo_id","ambito_id","plazo_fecha","plazo_hora","dirigida_a_id"].every(k=>textoONulo(v[k],40));
+type EntradaEntender={capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[];vistos?:ElementoVisto[]};
+function entradaEntender(d:unknown):d is EntradaEntender{
   if(!objeto(d)||!esUuid(d.capturaId)||!Array.isArray(d.titulosVistos)||d.titulosVistos.length>10||d.titulosVistos.some(t=>typeof t!=="string"||t.length>200)||!Array.isArray(d.ajustes)||d.ajustes.length>20)return false;
+  const titulos=d.titulosVistos as string[];
+  if(d.vistos!==undefined&&(!Array.isArray(d.vistos)||d.vistos.length!==titulos.length||!d.vistos.every(visto)||d.vistos.some((v,i)=>v.titulo!==titulos[i])))return false;
   return d.ajustes.every(a=>objeto(a)&&Object.keys(a).length===3&&["indice","campo","valor"].every(k=>Object.hasOwn(a,k))&&
     Number.isInteger(a.indice)&&Number(a.indice)>=0&&Number(a.indice)<=9&&typeof a.campo==="string"&&["persona_a_cargo_id","ambito_id","plazo_fecha","plazo_hora"].includes(a.campo)&&
     (a.valor===null||typeof a.valor==="string"&&a.valor.length<=40));
 }
-export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:string,dato:{capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[]}):Promise<{ok:true;estado:"aplicada";fichas:FichaEntendida[]}|{ok:true;estado:"sin_cambios"}|{ok:false;motivo:"sesion"|"no_disponible"|"conexion"}>{
+export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:string,dato:EntradaEntender):Promise<{ok:true;estado:"aplicada";fichas:FichaEntendida[]}|{ok:true;estado:"sin_cambios"}|{ok:true;estado:"revisar";motivo:MotivoRevision|"ajustes"}|{ok:false;motivo:"sesion"|"no_disponible"|"conexion"}>{
   try{
     if(!esUuid(familiaId)||!entradaEntender(dato))return {ok:false,motivo:"no_disponible"};
     const cuentaId=await cuentaActual();if(!esUuid(cuentaId)||cuentaId!==cuentaEsperada)return {ok:false,motivo:"sesion"};
@@ -25,7 +35,13 @@ export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:stri
     const captura=await leerCapturaComprension(c,dato.capturaId,ctx.autorId);
     if(!captura)return {ok:false,motivo:"no_disponible"};
     if(captura.estado==="interpretada")return {ok:true,estado:"sin_cambios"};
-    const plan=aplicarAjustesPrevios(entenderLocal(contextoLocal(ctx,captura.texto_original)).elementos,dato.ajustes,ctx,dato.titulosVistos);
+    // Adenda A4: sin efectos interpretados ante una intención no creadora o un riesgo; la captura sigue «Por revisar».
+    const local=entenderLocal(contextoLocal(ctx,captura.texto_original)).elementos;
+    const motivo=motivoRevision(captura.texto_original,local,ctx);
+    if(motivo)return {ok:true,estado:"revisar",motivo};
+    const conciliado=reconciliarAjustes(local,dato.ajustes,ctx,dato.vistos??[]);
+    if(!conciliado.ok)return {ok:true,estado:"revisar",motivo:"ajustes"};
+    const plan=planSeguro(captura.texto_original,conciliado.plan);
     try{
       const r=await aplicarComprensionLocal(c,dato.capturaId,plan);
       return r.estado==="ya_aplicada"?{ok:true,estado:"sin_cambios"}:{ok:true,estado:"aplicada",fichas:fichasDesdeObjetos(dato.capturaId,plan,r.objetos)};

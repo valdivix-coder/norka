@@ -1,5 +1,22 @@
 # Estado de la implementación
 
+## 12-dic-2026 · Adenda A4 / V8-4.1 preparada en rama · integración pendiente de teléfono
+
+Dictamen oficial **S-10 D1–D8 resuelto por Adenda A4** de ENCARGO-IA-V8, rama claude/adenda-v8-4-1 @443cb16. Rama ejecutora **ejecutor/v8-4-1-barrera** desde esa punta, que contiene fase-4 @33606f1 y el PR #13 @3ca148c. Las propuestas anteriores se conservan como antecedentes: rigen las decisiones A4, incluido el descarte offline actual (sin persistencia nueva) y el rechazo de sobre con offsets. No se implementa V8-5.
+
+Aplicado `adenda-a4.diff.txt` con `git apply`; SHA-256 **6624d45f3f9f95e66ba6f6e17fa11ff0f691cd57fe04df6da237a3e9fb4aef56**, siete huellas posteriores idénticas a A4.5. Barrera antes del RPC para intención/riesgo, reconciliación exacta de lo visto y saneado de monto/hora. La captura original queda «Por revisar»; no es una bandeja nueva ni ejecución de consultas. Sin ajustes se conserva compatibilidad con V8-4.
+
+**986/986 en 88 archivos**, TypeScript/linter y build aprobados. Guardas exactas: 6 de las 189 frases de desarrollo retenidas, 18 mal resueltas de los 60 y ninguna de las 36 favorables de la partición mecánica original. Contraprueba en copia temporal de src y de entender-barrera.test.ts sin alterar la prueba: desactivar solo motivoRevision y planSeguro en el controlador temporal → **4 failed / 3 passed (7), exit 1**; fallan pregunta, hecho pasado, vocativo y saneado de monto. Controlador real intacto: **445785ff7243a9654dbe7fd18bc784e6da06426a325bb6fc27ea43b056eb4780**. Contraprueba negativa deliberada, no CI roja de la rama. La CI, el navegador completo (19 scripts, paso 8 Entendí en cuatro combinaciones, axe 0) y los SHA/runs finales se comprueban en el informe; no se afirman verdes por anticipado.
+
+A4.6: matriz sincronizada con actas de fase 3 (**43 %, 11/30; 36,7 % simple**, pesos 3+20+20), sin acreditar ningún hito nuevo ni cambiar otros renglones. Fe de erratas del auditor agregada al diagnóstico: N07 debe leerse PARCIAL; lectura corregida **29/7/12/6/6/0**, sin editar casos.json, diagnostico.mjs ni resultados.json. Los 60 son desarrollo porque A4 se diseñó con ellos: no aceptación ni examen humano.
+
+**No se avanza fase-4**: V8-4 sigue pendiente de aprobación física literal en **oscuro y claro** y de su cierre. La vista previa de fase-4 @33606f1 se conserva para esa prueba: Familia al cargar/desplazarse/Agregar desde plantillas al primer toque, captura voz/texto, Entendí, ajuste, edición, Deshacer y «Todos los domingos». **A4 no requiere prueba física propia**. Tras esa confirmación y con esta rama verde: avance rápido a la punta A4, CI del commit integrado, documentación y cierre del PR #13 con comentario del SHA integrado, **sin fusionarlo por GitHub**. Hasta entonces PR #13 permanece abierto; PR #12 no se integra.
+
+**43 % (11/30), 4/12 V8 cerradas, sin nuevos porcentajes.** Sin Gemini, migraciones, SQL 0001–0022, motor entender-cl.ts, comprension.ts, interpretacion.ts, prompts, validadores, corpus, solicitudes, variables, main ni producción. A4 solo siete archivos técnicos aprobados y estos cinco documentos. SQL no aplica por ausencia de supabase/**. NO VERIFICADO: teléfono, integración A4 y actualización inmediata de Hoy. Este último hallazgo es previo y diferido por A4.9: V8-5 debe corregirlo primero con prueba que falle sin el arreglo; no se corrige ahora.
+
+Vuelta atrás prevista: nuevo git revert del commit A4 en rama, arnés/navegador y avance rápido autorizado; no hay datos/DDL/variables que deshacer y COMPRENSION_LOCAL=0 conserva el apagado. Antes de integración basta mantener esta rama sin publicar en fase-4. Capturas retenidas permanecen en Por revisar. Punto actual: terminar comprobaciones y esperar confirmación física; no cerrar/integrar por anticipado ni comenzar V8-5.
+
+
 ## 12-dic-2026 · V8-4.1 · diagnóstico y continuidad propuestos, pendiente S-10
 
 Encargo oficial de la propietaria: consolidación semántica **documental**, 60 casos sintéticos y propuesta al auditor, sin modificar motor/contratos congelados ni adelantar V8-5. Rama **ejecutor/v8-4-1-consolidacion-semantica** desde **fase-4 @33606f1**. PR #12 **abierto y en borrador, no fusionado**, auditoría leída en 7426da59b323a8cd615834d2a87f0eed399b1bba; no se integra su rama. No se encontró V8-5 integrada ni confirmación física posterior.
