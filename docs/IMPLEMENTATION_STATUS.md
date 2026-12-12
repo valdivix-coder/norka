@@ -1,5 +1,17 @@
 # Estado de la implementación
 
+## 12-dic-2026 · V8-2 · registro de cierre y puerta de integración
+
+Motor y pruebas exactos del auditor, código **807fcd4795b03616b5ab0adf046275f7ffeb91db**, rama ejecutor/v8-2-motor-local. Local: **36/36** específicas y **838/838, 80 archivos**, tipos/lint aprobados; métrica MEDICION_LOCAL_V8 idéntica a la línea base (189 casos / 236 acciones, cero personas/fechas/horas inventadas). No es aceptación ni adopción: el corpus humano sellado sigue en V8-8.
+
+Evidencia: [arnés 48941605699](https://github.com/valdivix-coder/norka/actions/runs/48941605699) **success**; [navegador completo 48941605753](https://github.com/valdivix-coder/norka/actions/runs/48941605753), comprobación obligatoria de la entrega. Vercel **dpl_Acyx3EMXKEFKJKAz1AXE1ANuo69q**, READY, SHA 807fcd4, target null. SQL no cambia en V8-2: [48941465218](https://github.com/valdivix-coder/norka/actions/runs/48941465218) **success** en fase-4 @ 8523bff (V8-1 integrada). Las ocho huellas SQL y tres pares fuente/copia del motor se conservan en las entradas inferiores; son idénticos al encargo §13.
+
+Este registro solo documental se integra por avance rápido después de su arnés verde y del navegador completo verde del código idéntico; el cierre queda sujeto a la verificación final de la punta integrada, con SHA y ejecuciones en el informe de la entrega. No se integra un commit rojo. Antecedentes conservados; ninguna prueba se edita para que pase.
+
+**43 % (11/30), sin hito nuevo.** V8-1 aplicó/verificó 0021/0022 con las autorizaciones exactas; V8-2 no aplica migraciones adicionales. NO VERIFICADO: motor conectado a captura/servidor (V8-3), tarjeta (V8-4), corpus humano (V8-8), iPhone físico. SQL local no pudo iniciar por falta de espacio; sí pasó PostgreSQL aislado en CI. Un arnés local quedó bloqueado por spawnSync EPERM del sandbox y pasó con procesos habilitados, sin cambiar archivos de pruebas. Sin Gemini, datos familiares, main ni producción Vercel.
+
+Vuelta atrás: revertir V8-2 con arnés/navegador verdes; nadie llama todavía al motor. Conservar funciones/filas de 0021/0022; DDL de reversión solo por migración revisada. Sigue V8-3, sin adelantarla. Consulta de olas: bienvenida ya implementada en fase 2; mar calculado de Hoy/Pronóstico (§7.30/7.31/8.4) aún sin tarea explícita en el plan; requiere asignación del auditor, sin bloquear V8.
+
 ## 12-dic-2026 · V8-2 · motor local copiado y probado
 
 La propietaria autorizó V8-1 y continuar V8-2 tras terminarla, en su mensaje al ejecutor del 12-dic-2026. Se ejerce esa autorización explícita para estas dos tareas en esta respuesta, conservando ramas y puertas separadas. **V8-1 cerrada**: avance rápido **550b27f → 8523bffdaeb53295ae125743bd5d4c46534435e3**, con [arnés 48940768977](https://github.com/valdivix-coder/norka/actions/runs/48940768977), [SQL 48940769007](https://github.com/valdivix-coder/norka/actions/runs/48940769007) y [navegador completo 48940767707](https://github.com/valdivix-coder/norka/actions/runs/48940767707), success. Vercel **dpl_7siGP652dbqo4ZwMGDoc21xRX29M**, READY, SHA 8523bff, target null, gru1. 0021/0022 aplicadas y verificadas, versiones 20261212061438 y 20261212061506; historial con huellas completas, cinco cuerpos md5 idénticos y solo dos INFO nuevos esperados. No se ejecutaron pruebas ni se leyeron filas familiares en Supabase.
