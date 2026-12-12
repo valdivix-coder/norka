@@ -1,0 +1,968 @@
+# Encargo IA V8 · remo entiende a tu familia en un toque
+
+**Fecha:** 12-dic-2026. **Autor:** modelo auditor. **Para:** modelo ejecutor.
+**Base:** este archivo llega en la rama `claude/encargo-ia-v8` (un solo commit sobre `fase-4` @ `b72485e`). El primer paso del mensaje de inicio es integrarla en `fase-4` por avance rápido; desde ahí, toda rama V8 sale del `fase-4` más reciente.
+**Material listo para copiar:** `docs/inteligencia/v8/` (SQL probado y código del núcleo probado, con huellas SHA-256 en la sección 13).
+**Reemplaza** la propuesta de apodos como columna de arreglo de `RUTA-IA-UNIVERSAL-V8.md` (rama `claude/plan-ia-universal`): manda la tabla `apodos` de la migración 0022.
+
+Este encargo **manda en todo lo que toca la inteligencia V8**. Para todo lo demás sigue rigiendo `docs/ENCARGO-EJECUTOR.md`, y sus reglas absolutas (sección 2) se aplican **siempre**, también aquí. Si encuentras un choque entre los dos documentos, aplica la señal S-10 y no decidas.
+
+**Cómo leer este encargo:** completo, una vez, antes de la primera tarea. Después, en cada respuesta, relee solo la sección de la tarea en curso y las secciones 3, 4 y 12.
+
+---
+
+## 0. Qué tienes que lograr, en una frase
+
+Que cualquier familia escriba o dicte como habla en Chile («pídele al Pancho que saque la basura el martes», «dentista de la Sofi mañana a las 4») y remo lo deje **ordenado al tiro**: con persona, ámbito, fecha y hora correctos o, si falta algo, **una sola pregunta que se responde con un toque**. Sin inventar nada, sin enviar datos fuera de remo y sin costo.
+
+## 1. Autorizaciones de la propietaria, ya registradas
+
+El 12-dic-2026, en la conversación con el auditor, la propietaria escribió:
+
+> «Apruebo la sugerencia. También autorizo la aceptación de todas las recomendaciones. Apruebo la implementación de migraciones […]»
+
+El auditor las registra así, y el mensaje de inicio que te pegará la propietaria (sección 14) las repite con sus frases exactas:
+
+| ID | Qué queda autorizado | Alcance exacto |
+|---|---|---|
+| A-1 | **P3:** no correr el C6 de V7.7 por separado; su regla («recurrencia sin fecha explícita → `plazo_fecha` null») pasa a V8 | Ya está dentro del motor local (`entender-cl.ts`) |
+| A-2 | **P4:** la línea V7.8.x / R1 / R2 / D2 queda como antecedente cerrado | No se borra ninguna rama; no se retoma; la reserva R2 sigue cerrada |
+| A-3 | **P5:** apodos opcionales escritos por la familia | Tabla `apodos` (migración 0022). La IA nunca crea ni infiere apodos |
+| A-4 | **P1:** piloto de IA **solo para la familia de la propietaria**, con seudonimización y consentimiento | Solo en las tareas V8-9 y V8-10, y solo después de las frases de Gemini de la sección 12 |
+| A-5 | Migraciones **0021** y **0022** | El auditor ya las revisó y probó (sección 13). Se aplican con las frases «Autorizo aplicar la migración 0021» y «Autorizo aplicar la migración 0022», que vienen en el mensaje de inicio |
+| A-6 | Integrar cada entrega V8 en `fase-4` | Solo por avance rápido, con arnés, navegador y SQL en verde, sin tocar `evals/solicitud*.json`. Frase en el mensaje de inicio |
+| A-7 | Dictamen S-5 pendiente de la tarea 4.0 (rama `ejecutor/fase4-4-0-movimiento-2026-12-12`) | **Aprobada la opción A** (tarea V8-0) |
+
+**No queda autorizado (necesita otra frase, en su momento):**
+- ninguna consulta a Gemini (sección 12, frases G-1, G-2 y G-3);
+- adoptar V8 como versión por defecto de la IA (G-3);
+- fusionar en `main` o desplegar producción (regla absoluta 5; S-9);
+- la credencial de Gemini: **la agrega la propietaria**, nunca tú (tarea V8-10).
+
+## 2. La experiencia que vas a construir
+
+Todo esto ya está decidido. No lo cambies, no lo «mejores» y no agregues nada.
+
+**2.1 Mientras escribe (hoja Capturar, guía 4.0 §7.33).** 400 ms después de que la persona deja de escribir, bajo el campo aparece la etiqueta **«ENTENDÍ»** (tinta-suave, nunca lima) y una tarjeta por cada acción entendida. Cada tarjeta muestra:
+- la pastilla del ámbito;
+- el **título limpio**, sin las palabras de fecha u hora que ya quedaron como dato;
+- **fichas en orden fijo:** Plazo · Ámbito · Persona a cargo · Titular, más Monto si el ámbito es Pagos y finanzas.
+
+El motor corre **en el teléfono**: es instantáneo y funciona sin conexión. Mientras espera los 400 ms se ve la silueta.
+
+**2.2 Una sola pregunta.** Si a una acción le falta un dato, bajo sus fichas aparece **una** fila de opciones de un toque (§7.10). La prioridad es:
+1. «¿Para quién es?», con los avatares;
+2. «¿De qué se trata?», con los ámbitos;
+3. «¿Para cuándo?», con las alternativas o Hoy, Mañana y «Otra…»;
+4. «¿A qué hora?», con las dos horas posibles.
+
+La pregunta **nunca bloquea el envío**. Lo que se toque antes de enviar se aplica al guardar.
+
+**2.3 Enviar guarda siempre**, como hoy (con o sin conexión). Después, el servidor aplica la misma comprensión y la tarjeta «Entendí» queda sobre la pantalla con los objetos reales.
+
+**2.4 Corregir con un toque.** Tocar una ficha reemplaza la fila de fichas por sus opciones (máximo 5 más «Otra…»). Un toque guarda el cambio. **Si la persona cambia el ámbito, remo aprende la palabra para esa familia** y muestra «Anotado. La próxima vez lo ordeno así.».
+
+**2.5 Para quién va.**
+- **Persona a cargo:** los avatares de hijas e hijos, mascotas y El hogar.
+- **Titular:** «Pedírselo a…» con los avatares de los otros adultos. Crea una **propuesta**, nunca una asignación. Solo se habilita cuando la acción ya no tiene preguntas.
+- Si el texto ya lo pide («que el Pablo…», «pídele al Pancho…», «Pablo, ¿puedes…?»), la propuesta se crea sola.
+
+**2.6 Apodos.**
+- En la ficha de cada persona hay un campo opcional «Apodos».
+- Si la persona elige con un toque a quién se refería un nombre que remo no conocía («el Benja»), la tarjeta ofrece «¿«Benja» es Benjamín? Sí, guardar apodo». Un toque lo guarda y desde ahí remo lo entiende.
+
+**2.7 Deshacer** deja todo como antes, con un toque.
+
+**2.8 Voz.** Como hoy: un toque graba y otro envía. La tarjeta «Entendí» queda 5 s junto al aviso; si se toca una ficha, queda abierta.
+
+**2.9 Privacidad.** El motor local no envía nada fuera de remo. Lo aprendido (apodos y pistas) queda solo dentro de esa familia y se borra con «Olvidar lo aprendido». La IA de Gemini es **opcional y solo piloto** (tareas V8-9 y V8-10).
+
+**2.10 Lenguaje.** Español de Chile, cálido y neutro. La app habla de tareas, nunca de conductas. Sin las palabras prohibidas de §6.19. Los textos exactos están en la sección 9: **no escribas textos propios**.
+
+## 3. Reglas fijas de este encargo
+
+1. **Una tarea por respuesta,** en el orden de la sección 5. No adelantes tareas.
+2. **Rama por tarea:** `ejecutor/v8-<número>-<tema>`, por ejemplo `ejecutor/v8-1-migraciones`, creada desde el `fase-4` más reciente.
+3. **Copias exactas:** los archivos de `docs/inteligencia/v8/` se copian **byte a byte** con `cp`. Después corres `sha256sum` sobre el original y la copia y pegas las dos salidas, que deben coincidir con la sección 13.
+   - **No edites ni una coma** de un archivo copiado.
+   - Si no compila o una prueba copiada falla: **V-1**. No lo arregles tú.
+4. **Archivos que no tocas en todo el encargo:**
+   - `src/core/contracts/interpretacion.ts` (contrato §6.2);
+   - `src/data/prompt-captura.ts`;
+   - `src/core/usecases/revisar-interpretacion.ts`;
+   - todos los `validar-interpretacion-v7*.ts` y `seudonimizar.ts`;
+   - `evals/captura-cl.json` y todo `evals/solicitud*.json` (única excepción: `evals/solicitud-v8.json`, en V8-9 y solo con su frase);
+   - las migraciones 0001 a 0020;
+   - `ConsentimientoCaptura.tsx`, salvo lo que diga V8-10.
+5. **Límite S-14 de este encargo**, sin contar los archivos copiados de `docs/inteligencia/v8/` ni los documentos de la regla 12:
+
+   | Tareas | Archivos | Líneas agregadas o cambiadas |
+   |---|---|---|
+   | V8-4 | 16 | 1600 |
+   | V8-3, V8-5, V8-6, V8-9, V8-10 | 14 | 1100 |
+   | Las demás | 10 | 600 |
+
+   **Ninguna dependencia nueva.** Si lo superas: S-14.
+6. **Nunca registres texto** de capturas, títulos, nombres ni apodos en `console.*`, en errores ni en métricas. Solo categorías técnicas (`"conflicto"`, `"conexion"`, etc.).
+7. **Todo lo que hable con la base** pasa por un adaptador en `src/data/`, con la forma de `src/data/capturas-supabase.ts`:
+   - solo servidor (`typeof window!=="undefined"` → error);
+   - URL `https:`;
+   - `cache:"no-store"`, `redirect:"error"`, `AbortSignal.timeout(10000)`;
+   - filtros `familia_id=eq.` y comprobación de que cada fila trae ese `familia_id`.
+8. **Acciones de servidor** con la forma de `src/app/familia/captura-acciones.ts`:
+   - `esUuid` en cada id;
+   - `cuentaActual()` igual a `cuentaEsperada`;
+   - `try/catch` que devuelve `{ok:false,motivo}` con un motivo de una lista cerrada.
+9. **Interfaz:**
+   - solo tokens y clases de `src/app/tokens.css` y `src/components/interfaz/interfaz.module.css`;
+   - las clases nuevas van al final de `interfaz.module.css`, con los valores exactos de la sección 8;
+   - íconos con `Icono` (`src/components/Icono.tsx`);
+   - avatares con el componente de avatar que ya usa `PersonasReales.tsx` (`AvatarPersona`).
+10. **Fecha de hoy en el servidor** (zona de Santiago). Usa exactamente esta línea:
+    `new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())`.
+11. **Verificación de cada tarea:**
+    - `npm run arnes`;
+    - si tocaste interfaz, `npm run build` y el navegador (`bash tests/navegador/ejecutar.sh`);
+    - si tocaste `supabase/**`, la CI `sql-fase-2`.
+    Pega las salidas reales.
+12. **Documentar** al cerrar cada tarea: `docs/AHORA.md` (entrada nueva arriba), `docs/IMPLEMENTATION_STATUS.md` y `docs/fases/FASE-4.md` (créalo si no existe, con una sección «Pista V8»). Cada entrada lleva evidencia, límites y vuelta atrás.
+13. **Integración:**
+    - con la tarea verde, avanza `fase-4` por avance rápido hasta tu rama (A-6): con git, o por la API con `PATCH /repos/valdivix-coder/norka/git/refs/heads/fase-4` y `{"sha":"<sha de tu rama>","force":false}`;
+    - si no es avance rápido, **no fuerces** ni hagas rebase de `fase-4`: S-13, como dice el encargo base.
+14. **Formato de respuesta:** el de `docs/ENCARGO-EJECUTOR.md` §7, con sus 7 apartados.
+15. **Si la propietaria tarda en algo que bloquea V8** (corpus, credencial, frases de Gemini): avanza la siguiente tarea V8 desbloqueada, en orden. Las tareas V8-0 a V8-7 no dependen de nadie más que de las frases del mensaje de inicio. Si no queda ninguna desbloqueada, sigue lo que indique `docs/AHORA.md` para la fase 4; si no indica nada que se pueda implementar, detente y dilo en el apartado 7. La V8 tiene prioridad sobre las tareas 4.1 a 4.7.
+
+## 4. Señales propias de V8 (además de S-1 a S-17)
+
+| Código | Detente y consulta al auditor si… |
+|---|---|
+| V-1 | Una prueba copiada de `docs/inteligencia/v8/` falla, o `sha256sum` no coincide |
+| V-2 | `_antes.sql` no devuelve todo `true`, o `_despues.sql` falla en Supabase |
+| V-3 | La guarda `entender-cl-corpus.test.ts` baja de su línea base |
+| V-4 | Necesitas un texto de interfaz que no está en la sección 9 |
+| V-5 | Algo de la sección 2 parece imposible con los componentes actuales |
+| V-6 | Ibas a dar un paso de V8-9 o V8-10 que llama a Gemini sin que exista su frase (G-1, G-2) o, en el piloto, sin consentimiento |
+
+## 5. Mapa de tareas
+
+| Tarea | Qué | Gemini | Migración | Apoya hitos (no los declares acreditados) |
+|---|---|---|---|---|
+| V8-0 | Cerrar 4.0 (S-5 aprobado) y CI de `fase-4` | No | No | — |
+| V8-1 | Migraciones 0021 y 0022, copia, CI y aplicación | No | **Sí (A-5)** | — |
+| V8-2 | Motor local `entender-cl.ts` y su guarda | No | No | 1.2 |
+| V8-3 | Datos y acciones de servidor de la comprensión local | No | No | — |
+| V8-4 | Tarjeta «Entendí» después de enviar | No | No | 5.1, 5.3 |
+| V8-5 | Vista previa en la hoja, pregunta previa y «Por revisar» de un toque | No | No | 5.1, 5.2 |
+| V8-6 | Apodos y «Olvidar lo aprendido» | No | No | 6.1 |
+| V8-7 | Sincronización sin conexión: comprender todo lo enviado | No | No | 5.3 |
+| V8-8 | Corpus humano nuevo, sellado (lo escriben personas) | No | No | 1.4 |
+| V8-9 | Candidata V8 con IA (seudonimización con apodos, fusión con local) y medición | **Sí (G-1, G-2)** | No | 1.3, 1.5 |
+| V8-10 | Piloto privado: consentimiento, interruptores y credencial | Sí (G-3 previo) | No | 6.1, 6.3 |
+| V8-11 | Métricas no sensibles y acta V8 | No | No | 6.4 |
+
+---
+
+## 6. Tareas en detalle
+
+### V8-0 · Cerrar 4.0 y preparar la CI de `fase-4`
+
+**Rama:** sigue en `ejecutor/fase4-4-0-movimiento-2026-12-12` (su punta es `d355565`, que ya contiene `9dcf69a`). Si la punta remota no es `d355565`: S-10.
+
+0. Trae a la rama lo que ya está en `fase-4` (incluye este encargo): `git fetch origin fase-4 && git merge --no-edit origin/fase-4`. El auditor comprobó que la fusión es limpia: este encargo no toca ningún archivo de la rama 4.0. Si git muestra un conflicto: S-10.
+1. En `tests/navegador/captura.py`, quita `force=True` **solo** de los `click(force=True)` del botón «Capturar por voz».
+   - Antes: `grep -n 'Capturar por voz",exact=True).click(force=True)' tests/navegador/captura.py` debe mostrar **3** líneas.
+   - Después: el mismo `grep` muestra **0** líneas.
+   - Los clics de «Enviar dictado» **conservan** `force=True`. Comprueba con `grep -c 'Enviar dictado",exact=True).click(force=True)' tests/navegador/captura.py`: antes y después debe dar **2**.
+   - Motivo, dictado por el auditor: quitar `force` hace la prueba más estricta, porque el botón debe estar realmente a la vista. No es debilitar una prueba.
+2. En `.github/workflows/sql-fase-2.yml`, línea `branches:`, agrega `fase-4` después de `fase-3`. Queda: `branches: [fase-2, fase-3, fase-4, 'ejecutor/**', 'claude/**']`.
+3. En `.github/workflows/navegador-fase-1.yml`, línea `branches:`, agrega `fase-4` después de `fase-3`.
+4. Corre `npm run arnes` y el navegador completo. Haz push y espera los check-runs `arnes`, `navegador-fase-1` y (si aplica) `sql-fase-2` en verde.
+5. Anota bajo la consulta S-5 de `docs/inteligencia/CONSULTAS-AUDITOR.md`: «Respuesta del auditor (12-dic-2026): opción A aprobada; ver ENCARGO-IA-V8 §6 V8-0».
+6. Agrega arriba de `docs/AHORA.md` y de `docs/IMPLEMENTATION_STATUS.md` (como sección `##`, antes de tu entrada de cierre de 4.0) el registro del auditor del anexo A, copiado tal cual.
+7. Integra en `fase-4` (A-6).
+
+**Hecho cuando:**
+- los tres check-runs están en `success` en el commit integrado;
+- `fase-4` apunta a ese commit.
+
+**Vuelta atrás:** `git revert` del commit.
+
+### V8-1 · Migraciones 0021 (comprensión local) y 0022 (apodos)
+
+**Rama:** `ejecutor/v8-1-migraciones`.
+
+**Qué hacen (para que lo expliques a la propietaria):**
+- **0021:**
+  - `aplicar_comprension_local`: aplica el plan del motor local sin consentimiento de IA, porque nada sale de remo;
+  - `ajustar_resultado`: ajuste de un toque, con aprendizaje acotado de palabras;
+  - `olvidar_pistas`;
+  - tabla `pistas_ambito`.
+- **0022:**
+  - tabla `apodos`;
+  - `guardar_apodos`;
+  - `clave_apodo`.
+- Todas las funciones son `security invoker` con `search_path` vacío, solo para `service_role`, con RLS sin políticas. Son aditivas: no cambian nada existente.
+- **La señal S-4 ya está resuelta para estas dos migraciones:** el auditor las escribió, las revisó y las probó (sección 13). No la levantes de nuevo por ellas. Cualquier **otra** migración sí es S-4.
+
+1. Antes de copiar, confirma que `supabase/migrations/` llega hasta `0020_pedir_telefono.sql` y que **no existe** ningún `0021_*` ni `0022_*`. Si existe: S-10.
+2. Copia, exactamente:
+   ```
+   cp docs/inteligencia/v8/sql/0021_comprension_local.sql supabase/migrations/0021_comprension_local.sql
+   cp docs/inteligencia/v8/sql/0022_apodos.sql            supabase/migrations/0022_apodos.sql
+   cp docs/inteligencia/v8/sql/0021_antes.sql   supabase/verificaciones/0021_antes.sql
+   cp docs/inteligencia/v8/sql/0021_despues.sql supabase/verificaciones/0021_despues.sql
+   cp docs/inteligencia/v8/sql/0021_prueba.sql  supabase/verificaciones/0021_prueba.sql
+   cp docs/inteligencia/v8/sql/0022_antes.sql   supabase/verificaciones/0022_antes.sql
+   cp docs/inteligencia/v8/sql/0022_despues.sql supabase/verificaciones/0022_despues.sql
+   cp docs/inteligencia/v8/sql/0022_prueba.sql  supabase/verificaciones/0022_prueba.sql
+   sha256sum supabase/migrations/0021_comprension_local.sql supabase/migrations/0022_apodos.sql supabase/verificaciones/002[12]_*.sql
+   ```
+   Compara con la sección 13. Si algo difiere: V-1.
+3. En `.github/workflows/sql-fase-2.yml`, en la lista del paso «Verificar y probar sin datos reales», agrega **al final de la lista, justo antes de** `supabase/verificaciones/semana_simulada_prueba.sql`, en este orden:
+   - `supabase/verificaciones/0021_despues.sql`
+   - `supabase/verificaciones/0021_prueba.sql`
+   - `supabase/verificaciones/0022_despues.sql`
+   - `supabase/verificaciones/0022_prueba.sql`
+4. Haz push y espera `sql-fase-2` en verde. Pega del registro estas 4 líneas, que deben aparecer tal cual:
+   - `QA 0021: RLS cerrada, invoker, search_path vacío, privilegios mínimos aprobados`
+   - `QA 0021: plan local, idempotencia, aislamiento, ajuste en un toque, aprendizaje acotado, deshacer y olvido aprobados`
+   - `QA 0022: RLS cerrada, invoker, search_path vacío, privilegios mínimos aprobados`
+   - `QA 0022: clave, reemplazo, propios, unicidad, nombres reservados y aislamiento aprobados`
+5. **Aplicar en Supabase** (proyecto `yplhlooidqzqhrjbwrdp`), en este orden exacto, solo si el mensaje de inicio trae las dos frases.
+   **Si no tienes conector de Supabase** (nivel N2 del encargo base): no apliques nada. Escribe «NO VERIFICADO: 0021 y 0022 sin aplicar en Supabase; falta conector» en el apartado 4 y pide en el apartado 7 que el auditor las aplique con las mismas frases. Sigue con V8-2 y V8-3, que no dependen de eso. **V8-4 no se puede probar en la vista previa hasta que las dos estén aplicadas**: dilo en su apartado 2.
+   1. ejecuta `0021_antes.sql` con `execute_sql`; deben salir 6 columnas `true`. Si no: V-2;
+   2. `apply_migration` con nombre `0021_comprension_local` y el contenido **exacto** del archivo;
+   3. ejecuta `0021_despues.sql`; debe terminar sin error;
+   4. repite los pasos 1 a 3 con `0022_antes.sql` (4 columnas `true`), `0022_apodos` y `0022_despues.sql`;
+   5. **No ejecutes los `_prueba.sql` en Supabase.** Esos solo corren en la CI aislada;
+   6. corre `get_advisors` (security) y pega los hallazgos nuevos. Lo esperado son avisos INFO de «RLS sin políticas» para `pistas_ambito` y `apodos`, iguales a los de las tablas anteriores.
+6. Agrega dos filas a `supabase/migrations/HISTORIAL.md`, con el formato de las filas 0018 a 0020:
+   - versión que devolvió Supabase;
+   - fecha;
+   - frase de autorización;
+   - SHA-256 completo;
+   - resultado de antes y después;
+   - advisors.
+7. Integra en `fase-4`.
+
+**Vuelta atrás:** las funciones quedan sin llamar hasta V8-3. Una reversión DDL requiere otra migración, revisada por el auditor. Nunca borres filas.
+
+### V8-2 · Motor local de comprensión en español de Chile
+
+**Rama:** `ejecutor/v8-2-motor-local`.
+
+1. Copia, exactamente:
+   ```
+   cp docs/inteligencia/v8/codigo/entender-cl.ts.txt          src/core/usecases/entender-cl.ts
+   cp docs/inteligencia/v8/codigo/entender-cl.test.ts.txt     tests/arnes/entender-cl.test.ts
+   cp docs/inteligencia/v8/codigo/entender-cl-corpus.test.ts.txt tests/arnes/entender-cl-corpus.test.ts
+   sha256sum docs/inteligencia/v8/codigo/*.txt src/core/usecases/entender-cl.ts tests/arnes/entender-cl.test.ts tests/arnes/entender-cl-corpus.test.ts
+   ```
+2. Corre `npx vitest run tests/arnes/entender-cl.test.ts tests/arnes/entender-cl-corpus.test.ts --silent=false`. Lo esperado:
+   - **36 pruebas** en verde;
+   - la línea `MEDICION_LOCAL_V8 {"casos":189,"conteo":189,"acciones":236,"ambito":212,"persona":223,"fecha":224,"hora":219,"personaInventada":0,"fechaInventada":0,"horaInventada":0}`.
+3. Corre `npm run arnes`. Lo esperado: 79 archivos o más, todos en verde.
+
+**Qué hace el motor (para explicarlo, no para cambiarlo):**
+- **Divide acciones:** por línea, «;», punto con mayúscula, «y hay que…» y «y + verbo».
+- **Descarta:** lo negado («no compren…») y las instrucciones a la máquina, siempre que quede otra acción.
+- **Personas:** reconoce nombres, apodos y primer nombre único, con o sin artículo («la Sofi»).
+- **Pedidos a otro adulto:** los convierte en propuesta, nunca para quien escribe.
+- **Persona que sigue a la acción siguiente:** solo dentro de la misma frase, y nunca en compras genéricas.
+- **El hogar:** se asigna por palabras de la casa.
+- **Ámbito:**
+  1. el nombre de un ámbito propio de la familia;
+  2. si no, lo que la familia enseñó (pistas);
+  3. si no, el diccionario en orden fijo, con las reglas «traslado al colegio = Crianza diaria» (prompt maestro §3) y «mascota → Mascotas».
+- **Fechas y horas:** con `resolverTiempo` de V7, sin cambiarlo. Entiende correcciones habladas («el martes, no, el jueves»).
+- **Alternativas:** de fecha («el lunes» siendo lunes; «el finde») y de hora («a las 7»).
+- **Recurrencias:** con la regla V7.7.
+- **Título limpio:** quita solo las palabras de tiempo que quedaron guardadas.
+- **Monto:** lo detecta para la ficha.
+- **Nombre desconocido con mayúscula:** lo propone como candidato a apodo y nunca lo asigna.
+
+**Nota:** el comentario de la cabecera de `entender-cl-corpus.test.ts` dice «tarea V8-9» para la aceptación; en este encargo esa tarea es **V8-8**. No edites el archivo por eso: el comentario no cambia el comportamiento.
+
+**Limitación conocida, ya decidida:** una tarea que se repite y no nombra persona queda como tarea con `repeticion`. Al elegir la persona en la tarjeta, se convierte en responsabilidad (0021). La razón es que la base exige persona en las responsabilidades, y nunca se inventa.
+
+**Vuelta atrás:** `git revert`. Nadie llama al motor todavía.
+
+### V8-3 · Datos y acciones de servidor
+
+**Rama:** `ejecutor/v8-3-datos-locales`. Archivos nuevos y exactos.
+
+**Regla de fronteras:** los tipos que comparten el núcleo, los datos y la interfaz viven en el núcleo, en `src/core/usecases/comprension.ts`, punto (b). `src/data/comprension-supabase.ts` los **importa** desde ahí. Nunca al revés: la regla `norka/fronteras` lo prohíbe. Por eso **escribe primero (b) y después (a)**.
+
+**(a) `src/data/comprension-supabase.ts`** (solo servidor). Importa `ContextoComprension`, `OpcionPersona`, `OpcionIntegrante`, `OpcionAmbito` y `ResultadoAjuste` desde `../core/usecases/comprension`, `PistaLocal` desde `../core/usecases/entender-cl` y `ElementoAplicable` desde `../core/usecases/interpretacion`. Exporta:
+
+```ts
+export type ConfigComprension={url:string;claveServicio:string;familiaId:string;cuentaId:string;solicitar?:typeof fetch};
+export async function leerContextoComprension(c:ConfigComprension):Promise<ContextoComprension>;
+export async function aplicarComprensionLocal(c:ConfigComprension,capturaId:string,plan:readonly ElementoAplicable[]):Promise<{estado:"aplicada";objetos:{tarea_id:string|null;responsabilidad_id:string|null;propuesta_id:string|null}[]}|{estado:"ya_aplicada"}>;
+export async function ajustarResultado(c:ConfigComprension,d:{tipo:"tarea"|"responsabilidad";id:string;revision:number;datos:Record<string,unknown>;palabras:string[]}):Promise<ResultadoAjuste>;
+export async function olvidarPistas(c:ConfigComprension):Promise<number>;
+export async function guardarApodos(c:ConfigComprension,d:{personaId:string|null;integranteId:string|null;apodos:string[]}):Promise<string[]>;
+export class ErrorComprension extends Error{constructor(public readonly motivo:"conflicto"|"no_disponible"|"datos"|"apodo_es_nombre"|"apodo_en_uso"|"apodo_invalido"|"apodo_repetido"|"conexion"){super("COMPRENSION_"+motivo);}}
+```
+
+Lecturas de `leerContextoComprension`, todas con `familia_id=eq.<familia>` y la comprobación de familia de cada fila:
+
+| Tabla | `select` y filtros exactos |
+|---|---|
+| `integrantes` | `id,familia_id,cuenta_id,color,icono,cuentas(nombre)` · `estado=eq.activo` · `order=creado_en.asc` |
+| `personas_a_cargo` | `id,familia_id,nombre,tipo,color,icono` · `archivada_en=is.null` · `order=creado_en.asc` |
+| `ambitos` | `id,familia_id,nombre,nombre_base,exige_plazo,color,icono` · `archivada=eq.false` · `order=orden.asc` |
+| `pistas_ambito` | `familia_id,palabra,ambito_id,veces` · `order=veces.desc` · `limit=500` |
+| `apodos` | `familia_id,persona_a_cargo_id,integrante_id,texto` · `limit=200` |
+
+- `cuentaId` es el de la configuración. `autorId` es el integrante cuya `cuenta_id` es `cuentaId`. Si no existe: `ErrorComprension("no_disponible")`.
+- `yo` es `true` en esa fila.
+- El `nombre` de cada integrante es `cuentas.nombre`.
+- `apodos` de cada persona o integrante: los `texto` de las filas de `apodos` con su `persona_a_cargo_id` o `integrante_id`, en el orden recibido.
+- Colores e íconos, reutilizando lo que ya existe (no escribas reglas nuevas):
+  - personas a cargo: `color = colorPersona(p.color, p.tipo)`, de `../core/usecases/personas-reales`; `icono` tal cual;
+  - integrantes: `color = /^persona-[1-8]$/.test(i.color) ? "var(--"+i.color+")" : "var(--persona-1)"` (la regla de `layout.tsx`); `icono` tal cual;
+  - ámbitos: `const v = ambitoEnHoy(a)` (de `../lib/familia/hoy-presentacion`), y después `color = v.color` e `icono = v.icono`.
+- `hoy` sale de la regla 10 de la sección 3.
+
+Errores de los RPC: lee `message` del cuerpo y tradúcelo así; cualquier otro mensaje es `conexion`.
+
+| Mensaje del RPC | Motivo |
+|---|---|
+| `CONFLICTO_REVISION` | `conflicto` |
+| `REGISTRO_AUSENTE`, `SOLO_AUTOR`, `OBJETO_CERRADO`, `CAPTURA_NO_DISPONIBLE`, `CAPTURA_MODIFICADA`, `CAPTURA_EN_PROCESO`, `CAPTURA_CONFLICTO`, `CAPTURA_INVALIDA`, `FUERA_DE_FAMILIA` | `no_disponible` |
+| `DATOS_INVALIDOS`, `PLAN_INVALIDO`, `PERSONA_INVALIDA`, `AMBITO_INVALIDO`, `DESTINATARIO_INVALIDO`, `RESPONSABILIDAD_INVALIDA`, `SOLO_PROPIOS` | `datos` |
+| `APODO_ES_NOMBRE`, `APODO_EN_USO`, `APODO_INVALIDO`, `APODO_REPETIDO` | el motivo de apodo correspondiente |
+
+El cuerpo enviado a `aplicar_comprension_local` usa `p_plan`, que es el plan **sin** los campos extra de `ElementoLocal`. Solo van: `tipo, titulo, persona_a_cargo_id, ambito_id, plazo_fecha, plazo_hora, recurrencia, dirigida_a_id, ejecutor_id, por_revisar`.
+
+**(b) `src/core/usecases/comprension.ts`** (núcleo, sin dependencias externas). Importa los tipos `AmbitoBase`, `PistaLocal`, `ContextoLocal`, `ElementoLocal` y `Duda` desde `./entender-cl`, y `ElementoAplicable` desde `./interpretacion`. Define `type Recurrencia = NonNullable<ElementoLocal["repeticion"]>` (no la importes de otro archivo). Exporta:
+
+```ts
+export type OpcionPersona={id:string;nombre:string;tipo:"hija_hijo"|"mascota"|"adulto_dependiente"|"hogar";color:string;icono:string;apodos:string[]};
+export type OpcionIntegrante={id:string;nombre:string;color:string;icono:string;apodos:string[];yo:boolean};
+export type OpcionAmbito={id:string;nombre:string;nombre_base:AmbitoBase|null;exige_plazo:boolean;color:string;icono:"salud"|"colegio"|"pagos"|"crianza"|"puerta"|"mascota"|"tramites"|"compras"|null};
+export type ContextoComprension={cuentaId:string;autorId:string;hoy:string;personas:OpcionPersona[];integrantes:OpcionIntegrante[];ambitos:OpcionAmbito[];pistas:PistaLocal[]};
+export type ResultadoAjuste={id:string;tipo:"tarea"|"responsabilidad";revision:number;persona_a_cargo_id:string|null;ambito_id:string|null;plazo_fecha?:string|null;plazo_hora?:string|null;por_revisar:boolean;faltan:("persona"|"ambito"|"fecha")[];reemplaza?:string};
+export type FichaEntendida={indice:number;captura_id:string;tipo:"tarea"|"responsabilidad"|"propuesta";id:string;tipoObjeto:"tarea"|"responsabilidad";revision:number;
+  titulo:string;persona_a_cargo_id:string|null;ambito_id:string|null;plazo_fecha:string|null;plazo_hora:string|null;dirigida_a_id:string|null;propuesta_id:string|null;
+  dudas:Duda[];alternativas_fecha:string[];alternativas_hora:string[];repeticion:Recurrencia|null;apodo_candidato:string|null;monto:number|null};
+export type AjustePrevio={indice:number;campo:"persona_a_cargo_id"|"ambito_id"|"plazo_fecha"|"plazo_hora";valor:string|null};
+export function contextoLocal(c:ContextoComprension,texto:string):ContextoLocal;
+export function aplicarAjustesPrevios(plan:ElementoLocal[],ajustes:readonly AjustePrevio[],c:ContextoComprension,titulosVistos:readonly string[]):ElementoLocal[];
+export function fichasDesdeObjetos(capturaId:string,plan:readonly ElementoLocal[],objetos:readonly {tarea_id:string|null;responsabilidad_id:string|null;propuesta_id:string|null}[]):FichaEntendida[];
+export function fichasPrevias(plan:readonly ElementoLocal[]):FichaEntendida[];
+export function cambiosDeshacer(fichas:readonly FichaEntendida[]):{id:string;tipo:"tarea"|"responsabilidad";revision:number;revision_propuesta:number|null;titulo:null}[];
+export function preguntaDe(f:Pick<FichaEntendida,"dudas">):Duda|null;
+```
+
+Reglas exactas:
+- **`contextoLocal`:**
+  - copia `autorId`, `hoy` y `pistas`;
+  - personas: `{id,nombre,tipo,apodos}`;
+  - integrantes: `{id,nombre,apodos}`;
+  - ámbitos: `{id,nombre,nombre_base,exige_plazo}`;
+  - `texto`.
+- **`aplicarAjustesPrevios`:**
+  - si `titulosVistos.length!==plan.length`, o algún `titulosVistos[i]!==plan[i].titulo`, devuelve `plan` **sin cambios**;
+  - si no, aplica cada ajuste cuyo índice exista y cuyo valor sea válido:
+    - persona: un id de `c.personas`;
+    - ámbito: un id de `c.ambitos`;
+    - `plazo_fecha`: `^\d{4}-\d{2}-\d{2}$`, o `null`;
+    - `plazo_hora`: `^([01]\d|2[0-3]):[0-5]\d$`, y solo si el elemento tiene fecha;
+  - los ajustes inválidos se ignoran en silencio;
+  - después recalcula, con el ámbito elegido: `dudas` (quita la duda resuelta; agrega `"fecha"` si el ámbito exige plazo y no hay fecha) y `por_revisar = persona===null || ambito===null || dudas.includes("fecha")`;
+  - si el elemento tiene `repeticion`, persona y ámbito, y su `tipo` es `"tarea"`, cambia `tipo` a `"responsabilidad"`, pasa `repeticion` a `recurrencia` y deja `repeticion=null`, `plazo_fecha=null`, `plazo_hora=null`, `dudas=[]` y `por_revisar=false`;
+  - nunca cambia `titulo`, `dirigida_a_id` ni el orden de los elementos.
+- **`fichasDesdeObjetos`:**
+  - si `plan.length!==objetos.length`, lanza `Error("FICHAS_DESALINEADAS")`;
+  - mismo índice en `plan` y en `objetos`;
+  - `captura_id = capturaId`;
+  - `id = tarea_id ?? responsabilidad_id`;
+  - `tipoObjeto = tarea_id ? "tarea" : "responsabilidad"`;
+  - `revision = 0` (la base crea cada objeto con revisión 0);
+  - `propuesta_id` tal cual;
+  - los demás campos se copian del elemento del plan.
+- **`fichasPrevias`:** igual que `fichasDesdeObjetos`, pero con `captura_id=""`, `id="previa-"+indice`, `tipoObjeto="tarea"`, `revision=0` y `propuesta_id=null`. Solo sirve para la vista previa (V8-5).
+- **`cambiosDeshacer`:** por cada ficha, `{id, tipo:tipoObjeto, revision, revision_propuesta: propuesta_id ? 0 : null, titulo:null}`. El contrato `cambioResultado` de `src/core/contracts/resultados-interpretados.ts` exige las cinco claves; por eso van `revision_propuesta` y `titulo` aunque sean `null`.
+- **`preguntaDe`:** la primera de `["persona","ambito","fecha","hora"]` que esté en `dudas`; si no hay, `null`.
+
+**(c) `src/app/familia/entender-acciones.ts`** (`"use server"`). Exporta:
+
+```ts
+export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:string,dato:{capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[]}):
+  Promise<{ok:true;estado:"aplicada";fichas:FichaEntendida[]}|{ok:true;estado:"sin_cambios"}|{ok:false;motivo:"sesion"|"no_disponible"|"conexion"}>;
+export async function ajustarResultadoAccion(familiaId:string,cuentaEsperada:string,dato:{tipo:"tarea"|"responsabilidad";id:string;revision:number;datos:Record<string,unknown>;palabras:string[]}):
+  Promise<{ok:true;resultado:ResultadoAjuste;aprendido:boolean}|{ok:false;motivo:"sesion"|"conflicto"|"no_disponible"|"datos"|"conexion"}>;
+export async function olvidarPistasAccion(familiaId:string,cuentaEsperada:string):Promise<{ok:true;borradas:number}|{ok:false;motivo:"sesion"|"conexion"}>;
+```
+
+`entenderCapturaAccion`, paso a paso:
+1. Valida, y si algo falla devuelve `no_disponible` sin llamar a la base:
+   - `familiaId` y `capturaId` con `esUuid`; la sesión, como en la regla 8 (si falla: `sesion`);
+   - `titulosVistos`: arreglo de 0 a 10 textos de hasta 200 caracteres;
+   - `ajustes`: arreglo de 0 a 20 objetos con exactamente `indice` (entero de 0 a 9), `campo` (uno de los cuatro de `AjustePrevio`) y `valor` (texto de hasta 40 caracteres, o `null`).
+2. Si `process.env.COMPRENSION_LOCAL==="0"`, devuelve `{ok:true,estado:"sin_cambios"}`.
+3. Lee el contexto y lee la captura: `capturas`, con `select=id,familia_id,autor_id,texto_original,estado`, `id=eq.<capturaId>` y `autor_id=eq.<autorId>`.
+   - Si no existe: `no_disponible`.
+   - Si `estado` es `interpretada`: `sin_cambios`.
+4. (Aquí irá el camino de IA de V8-10. En V8-3 **no** escribas nada para eso.)
+5. `plan = aplicarAjustesPrevios(entenderLocal(contextoLocal(ctx,texto_original)).elementos, ajustes, ctx, titulosVistos)`.
+6. `aplicarComprensionLocal`.
+   - Si responde `ya_aplicada`: `sin_cambios`.
+   - Si responde `aplicada`: `fichasDesdeObjetos(capturaId, plan, objetos)`.
+   - Si lanza `no_disponible` (captura editada a mano, en proceso, etc.): `sin_cambios`. La tarea queda «por revisar», como hoy.
+7. Cualquier otro error: `console.warn("comprension_entender", categoría)` y `{ok:false,motivo:"conexion"}`. La captura ya quedó guardada antes, así que no se pierde nada.
+
+`ajustarResultadoAccion`:
+1. Valida, y si algo falla devuelve `datos` sin llamar a la base:
+   - `id` con `esUuid`; `revision` entero ≥ 0;
+   - `datos` con al menos una clave, y solo estas: para `tarea`, `persona_a_cargo_id`, `ambito_id`, `plazo_fecha`, `plazo_hora` y `recurrencia`; para `responsabilidad`, `persona_a_cargo_id` y `ambito_id`. El formato fino lo valida la 0021;
+   - `palabras`: como máximo 6, cada una `^[a-z0-9]{4,24}$`.
+2. Llama `ajustarResultado`. Traduce `ErrorComprension`: `conflicto`, `no_disponible` y `datos` pasan tal cual; los motivos de apodo pasan a `datos`; todo lo demás es `conexion`.
+3. `aprendido = datos` trae `ambito_id` y `palabras.length>0`.
+4. `console.warn("comprension_ajuste",motivo)`, solo con la categoría.
+
+**(d) Pruebas nuevas** (`tests/arnes/comprension-supabase.test.ts` y `tests/arnes/comprension.test.ts`), con `solicitar` falso, como `tests/arnes/interpretacion-supabase.test.ts`. Deben comprobar:
+- solo servidor y solo `https:`;
+- que cada lectura lleva `familia_id=eq.`, y que una fila de otra familia lanza error;
+- el cuerpo exacto de cada RPC (nombres `p_*`);
+- la traducción de cada mensaje de error de la tabla de arriba;
+- `aplicarAjustesPrevios`:
+  - aplica una persona válida;
+  - ignora un id ajeno;
+  - ignora todo si cambian los títulos;
+  - convierte una repetición completa en responsabilidad;
+  - agrega la duda `"fecha"` al elegir un ámbito con plazo;
+- `preguntaDe`, con su orden.
+
+**Hecho cuando:** pruebas y arnés en verde. Nada visible todavía.
+
+### V8-4 · Tarjeta «Entendí» después de enviar
+
+**Rama:** `ejecutor/v8-4-tarjeta`.
+
+**(0) Primero, lo fijo:**
+- agrega a `src/mensajes/es-CL.ts`, dentro de `captura`, los bloques `entendi`, `apodos` y `aprendido` de la sección 9, exactos (el texto del consentimiento **no**: ese va en V8-10);
+- agrega al final de `src/components/interfaz/interfaz.module.css` el bloque de la sección 8, exacto;
+- crea `src/lib/familia/formato-entendi.ts` con `fechaCorta` y `repeticionTexto` (sección 9) y su prueba `tests/arnes/formato-entendi.test.ts`, con un caso por fila de la tabla de `repeticionTexto` más `fechaCorta("2026-12-14")==="lun 14"`.
+
+**(a) `src/app/familia/[familiaId]/layout.tsx`:**
+- después de `verFamilia`, lee `const {url,claveServicio}=configuracion()` (de `@/lib/entrada/servidor`) y llama `leerContextoComprension({url,claveServicio,familiaId,cuentaId:cuenta})` dentro de `try/catch`;
+- pasa a `MarcoReal` el prop nuevo `contextoComprension`, con el contexto leído o con `null` si falló. Con `null` no se dibuja nada nuevo y la app sigue exactamente como hoy.
+
+**(b) `src/components/familia/TarjetaEntendi.tsx`** (nuevo, `"use client"`). Props exactos:
+
+```ts
+{fichas:readonly FichaEntendida[];contexto:ContextoComprension;ocupada:boolean;modo:"previa"|"resultado";
+ elegir:(indice:number,campo:"persona_a_cargo_id"|"ambito_id"|"plazo_fecha"|"plazo_hora",valor:string|null)=>void;
+ pedirA?:(indice:number,integranteId:string)=>void; guardarApodo?:(indice:number,personaId:string,apodo:string)=>void;
+ editar?:(indice:number)=>void; deshacer?:()=>void; cerrar?:()=>void; error?:ReactNode}
+```
+
+Estructura, en este orden y con estos roles:
+1. `<section aria-label={textos.entendi.region}>` con la clase `tarjeta pila resultadoCaptura`.
+2. Etiqueta `<p className={s.etiquetaEntendi}>{textos.entendi.etiqueta}</p>`.
+3. Si es `modo="resultado"`, la fila de botones, copiada de `ResultadoCaptura.tsx` (líneas 20 a 23): `<div className={s.repartida}><Boton disabled={ocupada} onClick={deshacer}>{m.deshacer}</Boton><Boton texto onClick={cerrar}>{m.cerrar}</Boton></div>`. `Boton` se importa de `@/components/interfaz/Elementos` y `m` es `interfaz` de `@/mensajes/es-CL`.
+4. Por cada ficha, un `<article className={s.tarjetaEntendi} aria-label={ficha.titulo}>` con:
+   - la pastilla del ámbito: `span.pastillaEntendi` con el nombre del ámbito y su color (sección 8), o `sinAmbito` con `var(--tinta-suave)`;
+   - el título (`p`);
+   - la fila de fichas `div.fichasEntendi` con `role="group"` y `aria-label={textos.entendi.fichas}`. Fichas en orden fijo:
+     1. **Plazo:** `fechaCorta(plazo_fecha)` más « · HH:MM» si hay hora; si es repetición, `repeticionTexto(repeticion)`; si no hay nada, `textos.entendi.sinPlazo`.
+     2. **Ámbito:** el nombre, o `sinAmbito`.
+     3. **Persona:** con `p = contexto.personas.find(x=>x.id===ficha.persona_a_cargo_id)`, `<AvatarPersona nombre={p.nombre} color={p.color} tipo={p.tipo}/>` (de `@/components/interfaz/Elementos`) seguido del nombre, o `sinPersona`. El tamaño de 24 px lo da la regla `.fichaEntendi .avatar` de la sección 8; no agregues props.
+     4. **Titular:** si hay `dirigida_a_id`, `textos.entendi.propuestaPara(nombre)`, con el nombre tomado de `contexto.integrantes`; si no, `sinTitular`.
+     5. **Monto:** solo si el ámbito tiene `nombre_base==="Pagos y finanzas"` y `monto!==null`. Es un `span.fichaEntendi` no interactivo con `textos.entendi.monto(monto)`.
+   - Cada ficha 1 a 4 es un `<button type="button" className={s.fichaEntendi} aria-expanded={abierta}>`.
+     - Con dato: clase `fichaEntendi`.
+     - Sin dato: además, `fichaVacia`.
+     - Cada ficha lleva su `Icono` de 16 px antes del texto: Plazo `reloj`; Ámbito el `icono` del ámbito, o ninguno si es `null`; Persona el avatar; Titular `persona`. Si un nombre de ícono no existe en `src/components/Icono.tsx`: V-5.
+   - Tocar una ficha **reemplaza la fila de fichas** por la fila de opciones de esa ficha (`div.opcionesEntendi`, `role="group"`, `aria-label` igual a la pregunta), con un botón final «Volver» (`textos.entendi.volver`). Opciones:
+     - **Plazo:** las `alternativas_fecha` (como máximo 2), y después Hoy, Mañana y «Otra…».
+       - «Otra…» muestra un `<input type="date">` con `aria-label={textos.entendi.elegirFecha}`.
+       - Si hay fecha y `alternativas_hora`, agrega las dos horas.
+       - Si la ficha es una responsabilidad, el Plazo no es interactivo.
+     - **Ámbito:** como máximo 5 ámbitos, en el orden de `contexto.ambitos` y con el ámbito sugerido primero, más «Otra…», que muestra todos.
+     - **Persona:** como máximo 5 personas (El hogar al final), más «Otra…», que muestra todas.
+     - **Titular:** como máximo 5 integrantes con `yo===false`, más «Otra…». Está deshabilitada (`aria-disabled="true"` y el texto `textos.entendi.antesCompleta`) mientras la ficha tenga `dudas`, y también si es `modo="previa"`.
+   - **Pregunta:** si `preguntaDe(ficha)` no es `null` y no hay ninguna ficha abierta, bajo las fichas se muestra **directamente** la fila de opciones de esa duda, con su título visible (`<p className={s.preguntaEntendi}>{textos.entendi.pregunta[duda]}</p>`). Para «hora» son las dos alternativas.
+   - **Apodo:** si es `modo="resultado"`, `apodo_candidato` no es `null` y la persona **acaba de ser elegida con un toque** en esta tarjeta (estado local), aparece `p` con `textos.entendi.apodoPregunta(apodo,nombre)` y los botones «Sí, guardar apodo» y «No».
+   - Si es `modo="resultado"`, se muestra el botón Editar (`textos.editar`), igual que hoy.
+5. `error` al final.
+
+Opciones como pastillas de 44 px (§7.10): cada una es `<button type="button" aria-pressed>`; la elegida lleva `aria-pressed="true"`.
+
+**(c) Cambios en `MarcoReal.tsx`** (sin tocar la grabadora ni la cola sin conexión):
+1. Estado nuevo: `const [entendidas,ponerEntendidas]=useState<FichaEntendida[]|null>(null)`.
+2. Después de cada guardado confirmado en el servidor (el camino `!local` de `enviar` y el `r.ultima` de `sincronizar`), llama `entenderCapturaAccion(familiaId,cuentaId,{capturaId,titulosVistos,ajustes})`. `titulosVistos` y `ajustes` vienen de la vista previa (V8-5); en V8-4 envía `[]` y `[]`.
+   - Si responde `aplicada`: `ponerEntendidas(fichas)` y `ponerResultado(null)`.
+   - Si responde otra cosa: deja `resultado` como hoy (la fila «Por revisar» actual).
+3. Si `entendidas` no es `null`, dibuja `TarjetaEntendi modo="resultado"` en el lugar exacto de `ResultadoCaptura`.
+4. **Elegir** (`elegir`) llama `ajustarResultadoAccion` con:
+   - `tipo = tipoObjeto`, `id`, `revision`, `datos={[campo]:valor}`;
+   - si el campo es `persona_a_cargo_id` o `ambito_id` y la ficha tiene `repeticion`, y con ese cambio quedan persona y ámbito, agrega `recurrencia: repeticion`;
+   - `palabras`: si el campo es `ambito_id`, `palabrasPista(titulo, contextoLocal(...))`; si no, `[]`.
+   - Con `ok`:
+     - actualiza la ficha con `resultado` (revision, persona, ámbito, plazo, `faltan` como `dudas`);
+     - si `resultado.reemplaza`, cambia `id` y `tipoObjeto` a `"responsabilidad"`, y deja `repeticion=null`;
+     - si `aprendido`, `avisar(textos.entendi.aprendido)`;
+     - después `router.refresh()`.
+   - Con `conflicto`: muestra `textos.entendi.errorConflicto`. Con otro error: `textos.entendi.errorGuardar`.
+5. **Pedir a** (`pedirA`) llama la `proponerObjetoAccion(familiaId, cuentaId, pedido)` que ya existe (`src/app/familia/propuestas-acciones.ts`), con `pedido = {objeto: ficha.tipoObjeto, objetoId: ficha.id, revision: ficha.revision, paraId: integranteId, propuestaId: crypto.randomUUID()}` (esquema `esquemaPropuestaObjeto`).
+   - Con `ok`: pone `dirigida_a_id=integranteId` y `propuesta_id=pedido.propuestaId`. La `revision` del objeto no cambia (0016 no la sube).
+   - Con `CONFLICTO_REVISION`: `textos.entendi.errorConflicto`. Con otro motivo: `textos.entendi.errorGuardar`.
+6. **Deshacer:** llama la acción nueva `deshacerEntendidasAccion(familiaId,cuentaId,{capturaId,cambios})`, que tienes que agregar a `entender-acciones.ts`.
+   - Usa `gestionarResultadosInterpretados` (de `src/data/resultados-interpretados-supabase.ts`) con `{capturaId, deshacer:true, cambios}`.
+   - Con `ok`: `ponerEntendidas(null)`, `avisar(textos.deshecha)` y `router.refresh()`.
+   - `capturaId` es `fichas[0].captura_id` y `cambios` es `cambiosDeshacer(fichas)` (V8-3).
+7. **Editar título:** estado nuevo `const [editandoEntendida,ponerEditandoEntendida]=useState<number|null>(null)` (índice de la ficha). En el prop `extra` de `Marco`, antes de la condición de `objetivo`, si `editandoEntendida!==null` dibuja una `HojaInferior` con `titulo={textos.editar}` y **el mismo formulario** de título que ya existe para `objetivo` (líneas 172 a 176 de `MarcoReal.tsx`: `textarea` con `borrador`, error y botón `m.guardar`). Al abrirla: `ponerBorrador(ficha.titulo)` y `ponerErrorEdicion("")`. Al guardar, llama la acción nueva `editarEntendidaAccion(familiaId,cuentaId,{capturaId:ficha.captura_id,cambio:{id:ficha.id,tipo:ficha.tipoObjeto,revision:ficha.revision,revision_propuesta:ficha.propuesta_id?0:null,titulo}})`, que tienes que agregar a `entender-acciones.ts`. Esa acción llama `gestionarResultadosInterpretados` con `{capturaId, deshacer:false, cambios:[cambio]}`.
+   - Con `ok`: actualiza `titulo` y `revision = revision + 1` en la ficha, cierra la hoja y llama `router.refresh()`.
+   - Con error `conflicto`: `ponerErrorEdicion(textos.errorConflicto)` (el texto que ya existe). Con otro: `ponerErrorEdicion(textos.errorEdicion)`.
+8. **Guardar apodo:** se conecta en V8-6. En V8-4, no pases `guardarApodo`.
+9. Si el envío fue **por voz**, `entendidas` se cierra sola a los 5 s, salvo que se haya tocado una ficha. Usa un `useRef` para saber si hubo toque.
+
+**(d) Navegador: `tests/navegador/entendi.py`** (nuevo), agregado en `tests/navegador/ejecutar.sh` justo después de la línea de `captura.py`.
+- Antes, en `servidor_qa.py`:
+  - agrega una familia de QA nueva, `FAMILIA_ENTENDI`, siguiendo el patrón de `FAMILIA_GESTOS`, con:
+    - integrantes «Ana» (la cuenta de QA nueva `CUENTA_ENTENDI`, que es quien entra) y «Pablo» (otra cuenta nueva). Aquí los nombres **no** llevan el prefijo «QA», porque el motor reconoce a las personas por su nombre escrito;
+    - personas El hogar (`hogar`), «Sofía» (`hija_hijo`, color `persona-3`), «Benjamín» (`hija_hijo`, color `persona-4`) y «Toby» (`mascota`, color `persona-5`);
+    - un apodo precargado: «Sofi» para Sofía (tabla `apodos`);
+    - los 8 ámbitos base, con el `nombre_base`, el `color`, el `icono`, el `orden` y el `exige_plazo` de la 0002 (Salud, Colegio, Pagos y finanzas y Trámites exigen plazo; los otros cuatro no);
+    - ninguna pista;
+  - emula los RPC, con el mismo nombre de parámetros `p_*` que la 0021 y la 0022:
+    - `aplicar_comprension_local`: inserta las tareas y responsabilidades del plan, descarta la tarea original, pasa la captura a `interpretada` y devuelve `objetos`;
+    - `ajustar_resultado`: mismas reglas de `faltan` y `reemplaza` que la 0021, y sube `revision` en 1;
+    - `olvidar_pistas`: borra las pistas de la familia y devuelve el número;
+    - `guardar_apodos`: **reemplaza** las filas de `apodos` de esa persona o integrante, para que la lectura siguiente devuelva la lista nueva;
+    - `gestionar_resultados_interpretados`, para la familia nueva: si `p_deshacer`, descarta las tareas y archiva las responsabilidades de la lista; si no, cambia el título. En los dos casos sube `revision` en 1 y devuelve `[{id,tipo,revision}]`;
+  - emula las lecturas REST de `pistas_ambito`, `apodos` y las columnas nuevas.
+- **No cambies** el comportamiento de las familias de QA existentes.
+- Recorrido, a 390 px y 360 px, en claro y oscuro (4 combinaciones), con axe 0 en cada pantalla, como en los demás scripts:
+  1. Entra como `CUENTA_ENTENDI`, abre Capturar, escribe `Dentista de la Sofi mañana a las 4` y envía.
+  2. Espera la región «Lo que entendí». Comprueba:
+     - el título exacto «Dentista de la Sofi»;
+     - la ficha de persona con «Sofía»;
+     - la ficha de ámbito con «Salud»;
+     - la ficha de plazo con «16:00» (el motor resuelve «a las 4» como 16:00; el auditor lo comprobó);
+     - ninguna fila de pregunta.
+  3. Toca la ficha Ámbito, elige «Colegio» y espera el aviso «Anotado. La próxima vez lo ordeno así.».
+  4. Toca Deshacer. La región desaparece y aparece el aviso de deshecha.
+  5. Captura `Comprar pan`. Aparece la pregunta «¿Para quién es?». Toca «El hogar»; la pregunta desaparece y la ficha de persona dice «El hogar».
+  6. Captura `Todos los domingos hacer las mochilas`. Aparece «¿Para quién es?». Toca «Sofía». La ficha de plazo dice «Todos los domingos» y el RPC emulado recibió `recurrencia`. Compruébalo con un endpoint GET `/qa/ultimo-ajuste`, que tienes que agregar a `servidor_qa.py` y que devuelve el último cuerpo recibido por `ajustar_resultado`.
+  7. Captura `Que el Pablo vea lo de la revisión técnica`. La ficha Titular dice «Propuesta para Pablo», la ficha de ámbito dice «Trámites» y aparece la pregunta «¿Para cuándo?» (Trámites exige plazo). Toca «Mañana»; la pregunta desaparece.
+  8. Capturas de pantalla de cada combinación en la carpeta de salida, como hacen los otros scripts.
+
+**Hecho cuando:**
+- arnés, `build` y navegador completo están en verde, con todos los scripts anteriores más `entendi.py`;
+- la propietaria lo prueba en la vista previa de `fase-4` (apartado 2 de tu respuesta).
+
+### V8-5 · Vista previa mientras escribe, pregunta previa y «Por revisar» de un toque
+
+**Rama:** `ejecutor/v8-5-vista-previa`.
+
+1. **Vista previa** en la hoja Capturar de `MarcoReal`:
+   - con `contextoComprension` no nulo, cuando cambia `texto` (y no se está grabando), espera **400 ms** sin cambios y calcula, en el cliente, `entenderLocal(contextoLocal(contexto,texto)).elementos`;
+   - con texto vacío, no muestra nada;
+   - **la fecha de hoy en el cliente** se calcula con la misma línea de la regla 10, porque el teléfono también puede estar en otra zona;
+   - dibuja `TarjetaEntendi modo="previa"` bajo `GrabadoraVoz`, con `fichas = fichasPrevias(aplicarAjustesPrevios(elementos, ajustesPrevios, contexto, elementos.map(e=>e.titulo)))` (las dos funciones son de V8-3);
+   - mientras espera los 400 ms, muestra `div.siluetaEntendi` con `aria-hidden="true"`;
+   - en modo previa, la ficha Titular nunca es interactiva.
+2. **Pregunta previa:** `elegir` en modo previa no llama al servidor. Guarda un `AjustePrevio` en el estado `ajustesPrevios` y refleja el cambio en la ficha. Al enviar:
+   - se pasan `titulosVistos = elementos.map(e=>e.titulo)` y `ajustes` a `entenderCapturaAccion`;
+   - después se vacían.
+   - Si el envío queda en la cola sin conexión, los ajustes previos **se descartan** (decidido: la tarjeta del resultado permite corregir).
+3. **«Por revisar» de un toque** en `PantallaReal.tsx` (sección `capturas.length>0`, hoy en las líneas 66 a 76):
+   - **Datos:**
+     - en `src/data/capturas-supabase.ts`, `listarCapturasPendientes` agrega al `select` las columnas `persona_a_cargo_id,ambito_id,plazo_fecha,plazo_hora` y las devuelve;
+     - en `src/core/domain/captura.ts`, `TareaCapturadaVisible` agrega los campos opcionales `persona_a_cargo_id?:string|null; ambito_id?:string|null; plazo_fecha?:string|null; plazo_hora?:string|null; propia?:boolean`. `listarCapturasPendientes` llena `propia = capturas?.autor_id===integranteId`. Las pruebas existentes de `capturas-visibles` deben seguir verdes sin cambiarlas;
+     - en `src/app/familia/[familiaId]/[pantalla]/page.tsx`, donde ya se leen `capturas`, lee también `leerContextoComprension` dentro de `try/catch` (si falla, `null`) y pásalo a `PantallaRealVacia` como prop nuevo `contexto?: ContextoComprension | null`.
+   - **Interfaz:** amplía el tipo de `modo` de `TarjetaEntendi` a `"previa"|"resultado"|"lista"`. Las acciones se llaman con `familiaId` y `contexto.cuentaId`. Si `contexto` no es nulo, cada fila de «Por revisar» con `t.propia===true` muestra, bajo el título, **solo la fila de fichas y la pregunta** de `TarjetaEntendi`, en un modo nuevo `"lista"`: sin etiqueta «ENTENDÍ», sin pastilla, sin título repetido, sin Deshacer ni Cerrar. Los botones Editar, Deshacer y Eliminar actuales se conservan como están.
+   - **Ficha de la fila:** se construye con `completarDudas({tipo:"tarea", titulo:t.titulo, persona_a_cargo_id:t.persona_a_cargo_id??null, ambito_id:t.ambito_id??null, plazo_fecha:t.plazo_fecha??null, plazo_hora:t.plazo_hora??null, recurrencia:null, dirigida_a_id:null, ejecutor_id:null, por_revisar:true}, contexto.ambitos)` y después con `fichasDesdeObjetos(t.captura_id, [eso], [{tarea_id:t.id, responsabilidad_id:null, propuesta_id:null}])[0]`, poniendo `revision = t.revision`.
+   - **Elegir:** llama `ajustarResultadoAccion`, igual que en V8-4 punto 4, y después `router.refresh()`. Cuando ya no quedan dudas, la tarea deja de estar «por revisar» en la base y la fila sale sola de la lista con el refresco.
+4. **Pruebas:** agrega a `entendi.py`:
+   - escribir `Comprar pan` sin enviar;
+   - esperar 600 ms y ver la región «Lo que entendí» dentro del diálogo, con la pregunta «¿Para quién es?»;
+   - tocar «El hogar» y enviar;
+   - comprobar que la tarjeta del resultado ya muestra «El hogar» sin preguntar;
+   - y un caso de «Por revisar»: capturar `Comprar pañales`, tocar Cerrar en la tarjeta sin responder, ver la fila en «Por revisar» de Hoy con la pregunta «¿Para quién es?», tocar «El hogar» y ver que la fila desaparece.
+
+### V8-6 · Apodos y «Olvidar lo aprendido»
+
+**Rama:** `ejecutor/v8-6-apodos`.
+
+1. **Acción** en `entender-acciones.ts`:
+   ```ts
+   export async function guardarApodosAccion(familiaId:string,cuentaEsperada:string,dato:{personaId:string|null;integranteId:string|null;apodos:string[]}):
+     Promise<{ok:true;apodos:string[]}|{ok:false;motivo:"sesion"|"datos"|"apodo_es_nombre"|"apodo_en_uso"|"apodo_invalido"|"apodo_repetido"|"conexion"}>;
+   ```
+   - Exactamente uno de `personaId` e `integranteId` es un uuid; el otro es `null`. Si no: `datos`.
+   - Hace `trim` de cada apodo, quita los vacíos, y si quedan más de 5 devuelve `apodo_invalido` sin llamar a la base.
+   - Llama `guardarApodos` (V8-3) y traduce `ErrorComprension` a su motivo (`no_disponible` pasa a `datos`).
+   - **La base reemplaza la lista completa.** Por eso siempre se envía la lista entera, nunca un apodo suelto.
+2. **Lectura de apodos para las pantallas:** las páginas que dibujan `PersonasReales` y el Perfil leen `leerContextoComprension` dentro de `try/catch`. Si falla, no se muestra el campo de apodos y el resto de la pantalla sigue igual. Pasan al componente el prop nuevo `apodos: Record<string,string[]>`, con id de persona o integrante como clave y sus apodos como valor.
+3. **Ficha de persona** (`PersonasReales.tsx`, en la hoja de **editar** persona; no en la de crear):
+   - campo `<label className={s.campo}><span>{textos.apodos.etiqueta}</span><input type="text" className={s.entradaCampo} …/></label>`, con `<p className={s.suave}>{textos.apodos.ayuda}</p>` debajo;
+   - el valor inicial es `apodos[persona.id]?.join(", ") ?? ""`; al guardar se separa por comas;
+   - se guarda con el mismo botón «Guardar» de la hoja: primero la persona, como hoy, y después `guardarApodosAccion` **solo si el texto cambió**. Si la persona se guardó y los apodos fallan, muestra el texto de error de la sección 9 en un `<p role="alert">` y deja la hoja abierta;
+   - El hogar (`tipo==="hogar"`) no muestra el campo.
+4. **Mis apodos** (Perfil, `src/app/familia/[familiaId]/perfil/page.tsx` y su componente): el mismo campo, con un botón propio `Guardar` (`Boton` normal), para el integrante propio (`integranteId` igual a su id), bajo el nombre.
+5. **Tarjeta:** conecta `guardarApodo(indice, personaId, apodo)` en `MarcoReal` (V8-4, punto 8):
+   - envía `apodos = [...(persona.apodos), apodo]`, con `persona` tomada de `contextoComprension.personas`;
+   - la pregunta de apodo **no se muestra** si la persona ya tiene 5 apodos;
+   - con `ok`: `avisar(textos.apodos.guardado(apodo))`, oculta la pregunta y llama `router.refresh()`;
+   - con `apodo_es_nombre`, `apodo_en_uso`, `apodo_invalido` o `apodo_repetido`: muestra su texto en `error` de la tarjeta y oculta la pregunta. Con otro motivo: `textos.entendi.errorGuardar`;
+   - «No» solo oculta la pregunta.
+6. **«Lo que remo aprendió»** en Ajustes (`AjustesRecorrido` de `PantallaReal.tsx`, bajo el consentimiento):
+   - título `textos.aprendido.titulo`, texto `textos.aprendido.texto` y botón `textos.aprendido.olvidar`;
+   - confirmación en `HojaInferior`, con `textos.aprendido.confirmar` y los botones `olvidarSi` (principal) y `cancelar`;
+   - al confirmar llama `olvidarPistasAccion` (V8-3); al terminar avisa `textos.aprendido.listo`; con error, `textos.entendi.errorGuardar`.
+   - Este bloque se muestra siempre que haya sesión. No depende de Gemini ni del consentimiento.
+7. **Pruebas:**
+   - de la acción, con `solicitar` falso: lista de 6 rechazada sin red, `trim`, vacíos fuera, cada traducción de error;
+   - en `entendi.py`, en este orden:
+     1. abrir la ficha de Sofía: el campo de apodos muestra «Sofi»;
+     2. escribir «Sofi, Sofita» y guardar; volver a abrir y ver «Sofi, Sofita»;
+     3. capturar `El Benja tiene control el miércoles`; aparece «¿Para quién es?»;
+     4. tocar «Benjamín»; aparece «¿«Benja» es Benjamín?»;
+     5. tocar «Sí, guardar apodo»; aparece el aviso «Listo, la próxima vez entiendo «Benja».»;
+     6. capturar `Control del Benja el jueves`: la ficha de persona dice «Benjamín» y no hay pregunta (el auditor comprobó que el motor lo entiende así cuando el apodo existe);
+     7. en Ajustes, «Olvidar lo aprendido» › «Olvidar»; aparece «Listo, lo olvidé.».
+
+### V8-7 · Sin conexión: comprender todo lo que se envía
+
+**Rama:** `ejecutor/v8-7-sincronizar`.
+
+1. En `src/core/usecases/capturas.ts`, `sincronizarCapturas` devuelve **además** `guardadas:{entrada:EntradaCaptura;guardada:CapturaGuardada}[]`, en orden de envío. Es un cambio aditivo: `enviadas`, `ultima` y `pendientes` quedan iguales. Agrega una prueba en `tests/arnes/capturas.test.ts`. No cambies las pruebas existentes.
+2. En `MarcoReal`, después de `sincronizar`, llama `entenderCapturaAccion` para **cada** captura de `guardadas`, una tras otra (no en paralelo), con como máximo 5 por vuelta.
+   - Solo la **última** con `aplicada` se muestra en la tarjeta.
+   - Las demás quedan en la lista «Por revisar» si tienen dudas.
+3. **Prueba:** en `entendi.py`, con la red cortada (`context.set_offline(True)`, como en `captura.py`):
+   - dos capturas;
+   - reconectar;
+   - ver la tarjeta de la segunda;
+   - comprobar con `/qa/estado-capturas` (agrégalo) que ambas quedaron `interpretada`.
+
+### V8-8 · Corpus humano nuevo y sellado (hito 1.4)
+
+**Rama:** `ejecutor/v8-8-corpus`. **No uses ninguna IA para escribir ni completar frases.**
+
+1. Crea `docs/inteligencia/v8/CORPUS-V8-INSTRUCCIONES.md` con la planilla para la propietaria y una segunda persona (ella elige quién; no se registra el nombre de esa persona). Debe pedir **50 frases inventadas**, sin nombres reales de su familia:
+   - 20 de la vida diaria de una familia (salud, colegio, pagos, compras, hogar, mascotas y trámites), con una o dos acciones por frase;
+   - 15 dictadas en voz alta y copiadas tal como las transcribió el teléfono, con errores incluidos;
+   - 15 de crianza en dos casas, con lenguaje neutro.
+   Una familia ficticia fija, para que todas usen los mismos nombres:
+   - personas: Martina, Lucas, Canela (perra), El hogar;
+   - integrantes: Carla (quien escribe) y Andrés;
+   - fecha: lunes 15-mar-2027, 09:00, zona America/Santiago.
+   La planilla es una tabla con estas columnas: n.º, frase, y por cada acción de la frase: tipo (tarea, responsabilidad, propuesta o nota), persona a cargo, ámbito, fecha (AAAA-MM-DD o vacío), hora (HH:MM o vacío). Incluye 3 filas de ejemplo ya llenas, escritas por ti con la familia ficticia, que **no** entran al corpus.
+2. Cuando la propietaria te entregue las frases, crea `evals/corpus-v8-humano.json` con el formato de `evals/desarrollo-v7-7.json`. El `esperado` **lo etiqueta la propietaria** con la planilla; tú solo lo transcribes.
+3. **Sellado:**
+   - commit propio, con el mensaje «corpus V8 humano sellado»;
+   - anota el blob con `git rev-parse HEAD:evals/corpus-v8-humano.json` en `docs/inteligencia/HISTORIAL-VERSIONES.md`.
+   Desde ese commit, el archivo **no se cambia nunca** y no se usa para ajustar nada (regla absoluta 6).
+4. **Prueba anticopia** en un archivo nuevo, `tests/arnes/corpus-v8.test.ts`:
+   - ninguna frase de `corpus-v8-humano.json` aparece en `entender-cl.test.ts` ni en `evals/desarrollo-*.json`;
+   - el blob coincide con el anotado.
+5. **Medición local, sin Gemini:**
+   - crea `evals/medir-local-v8.eval.ts`, copiando `tests/arnes/entender-cl-corpus.test.ts` y cambiando **solo** tres cosas:
+     1. la lista de archivos de casos pasa a ser `["corpus-v8-humano.json"]`;
+     2. agrega `"Canela"` a `MASCOTAS`;
+     3. las expectativas se reemplazan por un único `console.log("MEDICION_LOCAL_V8_HUMANO "+JSON.stringify(t))`, sin umbrales;
+   - crea `evals/vitest.local-v8.mts`, con `defineConfig({test:{include:["evals/medir-local-v8.eval.ts"]}})`;
+   - córrelo una vez con `npx vitest run --config evals/vitest.local-v8.mts --silent=false`.
+   - Pega el resultado. **Ese es el número honesto del motor local.**
+   - Si los inventados no son 0: S-2.
+
+### V8-9 · Candidata V8 con IA y medición (requiere G-1 y G-2)
+
+**Rama:** `ejecutor/v8-9-candidata`. **No empieces sin el corpus sellado (V8-8).** Antes de la primera consulta: S-3 (congelar candidata), con el paquete para el auditor.
+
+**Diseño fijo de V8** (no lo cambies):
+1. **Entrada:** la de V6 (`src/data/prompt-captura.ts`, sin tocarlo) más un bloque nuevo en un archivo nuevo, `src/data/prompt-captura-v8.ts`, que exporta:
+   - `VERSION_PROMPT_CAPTURA_V8="8.0"`;
+   - `instruccionesCapturaV8 = instruccionesCaptura + "\n" + BLOQUE_V8`, con `BLOQUE_V8` exactamente igual a:
+     ```
+     8. Contexto de la familia: «apodos» relaciona otros nombres con personas ya listadas; si el texto usa un apodo, persona_a_cargo y dirigida_a usan el nombre listado, nunca el apodo. «pistas» dice cómo esta familia clasifica algunas palabras; úsalas solo si la palabra aparece en el texto. «calendario» trae la fecha de los próximos 14 días; úsalo para los días de la semana.
+     9. Una recurrencia sin fecha explícita de inicio deja plazo_fecha y plazo_hora en null.
+     ```
+   - La entrada JSON de cada caso agrega `apodos` (objeto apodo→nombre, **ya seudonimizado**), `pistas` (objeto palabra→ámbito, solo de palabras presentes en el texto) y `calendario` (`calendarioContexto(fecha)`, de `src/core/usecases/validar-interpretacion-v7.ts`).
+2. **Seudonimización con apodos:** un archivo nuevo, `src/core/usecases/seudonimizar-v8.ts`, que usa `crearSeudonimos` (sin modificarlo).
+   - Pasa como nombres los nombres reales **y** los apodos.
+   - Antes de restaurar, cada apodo se traduce al nombre de su persona.
+   - Un apodo que pertenece a dos personas no puede existir (0022 lo impide). Si llega igual, el caso va al camino local.
+3. **Validación:** primero la V6 de siempre (`revisarInterpretacion` de `src/core/usecases/revisar-interpretacion.ts`, y después `planInterpretacion` de `src/core/usecases/interpretacion.ts`, igual que hoy); después `fusionarConLocal`.
+4. **`fusionarConLocal(ia:readonly ElementoAplicable[], local:readonly ElementoLocal[], ambitos:readonly AmbitoLocal[]):ElementoLocal[]`,** en un archivo nuevo, `src/core/usecases/fusionar-v8.ts`, con esta tabla exacta:
+   - si `ia.length!==local.length`, devuelve `ia.map(e=>completarDudas(e,ambitos))`;
+   - si no, por índice:
+
+     | Campo | Regla |
+     |---|---|
+     | persona | `ia ?? local` |
+     | ámbito | `ia ?? local` |
+     | plazo_fecha | `local.plazo_fecha ?? (local.alternativas_fecha.length>0 || local.repeticion || local.recurrencia ? null : ia.plazo_fecha)` |
+     | plazo_hora | `fecha===null ? null : local.plazo_hora ?? (local.alternativas_hora.length>0 ? null : ia.plazo_hora)` |
+     | dirigida | `ia ?? local` |
+     | tipo | el de la IA, salvo que la persona o el ámbito queden en null y el tipo sea responsabilidad: entonces `"tarea"`, con `repeticion = ia.recurrencia` |
+     | título | el limpio del local |
+     | dudas, alternativas, apodo_candidato, monto | del local, recalculados con los valores finales |
+
+   - Prueba de tabla con un caso por fila.
+5. **Evaluación:**
+   - flujo nuevo, `.github/workflows/evaluacion-v8.yml`, copiado de `evaluacion-v7-5.yml`, que se dispara con un push de `evals/solicitud-v8.json` en `fase-4`;
+   - **`evals/solicitud-v8.json` es lo que gasta consultas.** Es la única excepción a la regla 4 sobre `evals/solicitud*.json`: lo creas o cambias **solo** después de la frase G-1 (para el desarrollo) o G-2 (para el examen oficial), en un commit propio que no contiene nada más. Su integración en `fase-4` queda cubierta por esa misma frase, no por A-6. Todo lo demás de V8-9 (prompt, seudonimización, fusión, flujo, pruebas) se integra antes, con A-6, sin el archivo de solicitud;
+   - prueba `evals/ab-v8.eval.ts` y config `evals/vitest.v8.mts`;
+   - modelo por defecto `gemini-3.8-flash` y los respaldos de `MODELOS_GEMINI`;
+   - el mismo protocolo D-19/D-21;
+   - V6 contra V8 sobre el **mismo** corpus;
+   - desarrollo con 30 frases nuevas de desarrollo, que **escribes tú** y no están en el corpus sellado: `evals/ensayo-v8.json`, con el formato de `evals/desarrollo-v7-7.json`. **No lo llames `desarrollo-*.json`:** la guarda `entender-cl-corpus.test.ts` lee todos los archivos con ese nombre y su línea base cambiaría (V-3).
+6. **Orden de corridas:**
+   - G-1: 30 de desarrollo;
+   - después S-2 si hay algo raro;
+   - después **S-1 siempre**, con el informe al auditor;
+   - G-2: examen oficial sobre `corpus-v8-humano.json`;
+   - después S-1 con el informe C9;
+   - G-3 solo después de la revisión del auditor.
+
+**Puerta de aceptación de V8**, toda junta:
+- 50/50 válidas;
+- principal ≥ 90 %;
+- 0 inventados confirmados a mano;
+- ningún caso peor que V6;
+- tokens de entrada ≤ V6 × 1,15;
+- mediana ≤ V6 × 1,3.
+
+### V8-10 · Piloto privado (requiere G-3 y la credencial)
+
+**Rama:** `ejecutor/v8-10-piloto`. **Antes de escribir código: S-4** (cambia qué datos salen de remo). En el paquete para el auditor incluye tu diseño de cómo obtienes las fichas desde el resultado de `procesarCaptura` (punto 2). El auditor responde con el detalle que falte; no lo decidas tú.
+
+1. **Interruptores**, todos leídos en el servidor:
+   - `IA_FAMILIA_ACTIVA==="1"`;
+   - `IA_FAMILIAS_PILOTO`: uuid separados por coma;
+   - `GEMINI_API_KEY`.
+   El camino de IA corre **solo** si se cumplen las tres cosas, la familia está en la lista y el integrante tiene `consentimiento_ia=true`. Si no, corre el camino local de siempre.
+2. **Camino de IA** en `entenderCapturaAccion` (el punto 4 que quedó reservado en V8-3):
+   - usa `procesarCaptura` y la cola `crearColaInterpretacionSupabase`, con un `InterpretadorCaptura` V8 que seudonimiza, llama a Gemini (`src/data/laboratorio-gemini.ts` como guía, sin registrar texto), restaura y fusiona con el local;
+   - si devuelve `aplicada`, calcula las fichas desde los objetos con `completarDudas`;
+   - en **cualquier** otro resultado o error, sigue por el camino local, que acepta capturas `fallida` (0021).
+3. **Consentimiento:**
+   - `ConsentimientoCaptura` en Ajustes pasa a `disponible={pilotoActivoParaEstaFamilia}`;
+   - acción nueva, `decidirConsentimientoIaAccion`, que llama al RPC `decidir_consentimiento_ia` de la 0007;
+   - el texto `iaEnvio` se reemplaza por el de la sección 9 (P1).
+4. **QA:**
+   - un Gemini falso en `servidor_qa.py`, en una ruta `/qa/gemini`;
+   - la URL de Gemini solo se puede cambiar con `SUPABASE_SECRET_KEY==="qa-local"`, con el mismo patrón que `reloj-semana.mjs`;
+   - un recorrido en `entendi.py` con el interruptor encendido y otro apagado.
+5. **Tu parte termina aquí.** Le pides a la propietaria (apartado 7) que agregue en Vercel, en **Preview, rama `fase-4`**, **nunca en Production**, estas tres variables, con los pasos de la sección 14.2:
+   - `GEMINI_API_KEY`;
+   - `IA_FAMILIA_ACTIVA=1`;
+   - `IA_FAMILIAS_PILOTO=<el id de su familia>` (lo copia de la dirección: `/familia/<id>/hoy`).
+6. **Prueba física:** la hace la propietaria en su teléfono, con la vista previa de `fase-4`. Probar el apagado: borrar `IA_FAMILIA_ACTIVA`, volver a desplegar y ver que sigue funcionando con el camino local.
+
+### V8-11 · Métricas no sensibles y acta V8
+
+**Rama:** `ejecutor/v8-11-metricas`.
+
+1. **Métricas:** una línea de registro por captura entendida, en el servidor, solo con esta forma:
+   `console.info("comprension",JSON.stringify({camino:"local"|"ia",acciones:n,dudas:{persona:a,ambito:b,fecha:c,hora:d},ms:t}))`
+   Sin ids, textos, nombres ni familia.
+2. **Ajustes:** `console.info("comprension_ajuste",JSON.stringify({campo,aprendido}))`.
+3. **Acta:** `docs/inteligencia/ACTA-V8.md`, con:
+   - qué quedó;
+   - la medición local sobre el corpus sellado;
+   - el resultado del examen (si corrió);
+   - el piloto;
+   - la vuelta atrás probada;
+   - los hitos que **propones** al auditor (S-6). No los declares acreditados.
+
+---
+
+## 7. Qué NO haces en V8
+
+- No cambias el motor local ni sus pruebas: si crees que una regla está mal, S-10 con el ejemplo.
+- No agregas campos a la hoja Capturar. §6.2 lo prohíbe: la vista previa no es un campo.
+- No asignas personas responsables: siempre es propuesta.
+- No guardas apodos ni pistas sin un toque de la persona.
+- No muestras ni registras lo aprendido de una familia en otra.
+- No usas el corpus sellado para nada que no sea medir.
+- No conectas Gemini en producción. El piloto es solo en la vista previa de `fase-4` y solo para la familia de la propietaria.
+- No abres la reserva R2, no corres ningún examen V7.x y no tocas `evals/solicitud-v7-5.json`.
+
+## 8. Estilos nuevos (al final de `interfaz.module.css`, en V8-4)
+
+Copia este bloque tal cual. Todos los tokens existen en `src/app/tokens.css` (el auditor lo comprobó el 12-dic-2026). Los nombres de clase no chocan con ninguno existente: **no** uses `.opciones` ni `.pastillaAmbito`, que ya existen y significan otra cosa.
+
+```css
+/* V8 · Hoja Capturar «Entendí» (guía 4.0 §7.33 y §7.10) */
+.etiquetaEntendi{margin:0;font-family:var(--fuente-texto);font-size:var(--t-12);font-weight:var(--peso-boton);letter-spacing:var(--espaciado-etiqueta);text-transform:uppercase;color:var(--tinta-suave)}
+.tarjetaEntendi{display:grid;gap:var(--e-2)}
+.pastillaEntendi{justify-self:start;padding:var(--e-1) var(--e-2);border-radius:var(--radio-completo);font-family:var(--fuente-texto);font-size:var(--t-12);font-weight:var(--peso-boton);letter-spacing:var(--espaciado-etiqueta);text-transform:uppercase;color:var(--color-ambito);background:color-mix(in srgb,var(--color-ambito) 16%,transparent)}
+.fichasEntendi,.opcionesEntendi{display:flex;flex-wrap:wrap;gap:var(--e-2)}
+.fichaEntendi{display:inline-flex;align-items:center;gap:var(--e-1);min-height:36px;padding:0 var(--e-3);border:0;border-radius:var(--radio-completo);background:var(--superficie-alta);color:var(--tinta);font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-texto)}
+.fichaEntendi :global(.icono){width:16px;height:16px}
+.fichaEntendi .avatar{width:24px;height:24px;font-size:var(--t-12)}
+.fichaVacia{color:var(--tinta-suave)}
+.opcionesEntendi button{min-height:var(--toque-minimo);padding:0 var(--e-4);border:0;border-radius:var(--radio-completo);background:var(--superficie-alta);color:var(--tinta);font-family:var(--fuente-texto);font-size:var(--t-16);font-weight:var(--peso-texto)}
+.opcionesEntendi button[aria-pressed="true"],.opcionElegida{background:var(--marca);color:var(--sobre-marca)}
+.opcionesEntendi button[aria-disabled="true"]{color:var(--tinta-suave)}
+.preguntaEntendi{margin:0;font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-boton);color:var(--tinta)}
+.siluetaEntendi{height:88px;border-radius:var(--radio-tarjeta);background:var(--superficie-alta)}
+```
+
+Uso de cada clase:
+- `tarjetaEntendi`: el `<article>` de cada ficha.
+- `pastillaEntendi`: la pastilla del ámbito, con `style={{"--color-ambito": ambito?.color ?? "var(--tinta-suave)"} as CSSProperties}`, el mismo patrón de `FilaTarea.tsx` línea 138.
+- `fichasEntendi`: la fila de fichas.
+- `fichaEntendi`: cada ficha; si falta el dato, agrega también `fichaVacia`.
+- `opcionesEntendi`: la fila de opciones.
+- `preguntaEntendi`: el título visible de la pregunta.
+- `siluetaEntendi`: la silueta de espera.
+
+## 9. Textos exactos (en `src/mensajes/es-CL.ts`, dentro del objeto `captura`)
+
+```ts
+entendi:{
+  region:"Lo que entendí", etiqueta:"ENTENDÍ", fichas:"Datos de la tarea", volver:"Volver", otra:"Otra…",
+  sinPlazo:"Sin plazo", sinAmbito:"Sin ámbito", sinPersona:"¿Para quién?", sinTitular:"Sin titular",
+  hoy:"Hoy", manana:"Mañana", elegirFecha:"Elegir fecha",
+  pregunta:{persona:"¿Para quién es?",ambito:"¿De qué se trata?",fecha:"¿Para cuándo?",hora:"¿A qué hora?"},
+  propuestaPara:(nombre:string)=>"Propuesta para "+nombre,
+  pedirA:"Pedírselo a…", antesCompleta:"Primero completa los datos",
+  monto:(n:number)=>"$"+n.toLocaleString("es-CL"),
+  aprendido:"Anotado. La próxima vez lo ordeno así.",
+  apodoPregunta:(apodo:string,nombre:string)=>"¿«"+apodo+"» es "+nombre+"?", apodoSi:"Sí, guardar apodo", apodoNo:"No",
+  errorGuardar:"No se pudo guardar el cambio. Prueba de nuevo.",
+  errorConflicto:"Esto cambió en otro teléfono. Ciérralo y vuelve a abrirlo.",
+},
+apodos:{
+  etiqueta:"Apodos (opcional)", ayuda:"Cómo le dicen en la casa. Hasta 5, separados por coma.",
+  guardado:(apodo:string)=>"Listo, la próxima vez entiendo «"+apodo+"».",
+  apodo_es_nombre:"Ese apodo ya es el nombre de otra persona de la familia.",
+  apodo_en_uso:"Ese apodo ya lo tiene otra persona.",
+  apodo_invalido:"Usa entre 2 y 30 letras o números.",
+  apodo_repetido:"Hay un apodo repetido.",
+},
+aprendido:{
+  titulo:"Lo que remo aprendió",
+  texto:"remo aprende de tus correcciones solo dentro de esta familia. Nada sale de remo.",
+  olvidar:"Olvidar lo aprendido", confirmar:"¿Olvidar lo aprendido? remo vuelve a ordenar como al principio.",
+  olvidarSi:"Olvidar", cancelar:"Cancelar", listo:"Listo, lo olvidé.",
+},
+```
+
+**Funciones de formato** (en `src/lib/familia/formato-entendi.ts`, nuevo, con su prueba):
+- **`fechaCorta(iso)`:** `new Intl.DateTimeFormat("es-CL",{weekday:"short",day:"numeric",timeZone:"UTC"}).format(new Date(iso+"T12:00:00Z"))`, sin el punto final. Ejemplo: «lun 14».
+- **`repeticionTexto(r)`:**
+
+  | Repetición | Texto |
+  |---|---|
+  | diaria cada 1 | «Todos los días» |
+  | diaria cada 2 | «Día por medio» |
+  | diaria cada n | «Cada n días» |
+  | semanal cada 1 con días | «Todos los » + días en plural unidos con «, » y « y » (sábado→sábados, domingo→domingos, los demás iguales) |
+  | semanal cada 1 sin días | «Todas las semanas» |
+  | semanal cada 2 | «Semana por medio», más « los …» si hay días |
+  | semanal cada n | «Cada n semanas» |
+  | mensual cada 1 | «Todos los meses» |
+  | mensual cada n | «Cada n meses» |
+  | anual cada 1 | «Todos los años» |
+  | anual cada n | «Cada n años» |
+  | cada_n | «Cada n días» |
+
+**Texto del consentimiento del piloto** (V8-10). Reemplaza `iaEnvio` por:
+
+«Para ordenar mejor lo que escribes, remo puede enviar tu texto a Gemini, de Google, con los nombres cambiados por otros. En el plan gratuito, Google puede usar ese texto para mejorar sus productos y personas de Google pueden leerlo. No escribas datos sensibles. Puedes desactivarlo cuando quieras.»
+
+Después de agregar los textos, corre la prueba de palabras prohibidas del arnés: debe seguir en verde.
+
+## 10. Evidencia mínima por tarea (apartado 3 de tu respuesta)
+
+- salida de `sha256sum` (si copiaste algo);
+- resumen de `npm run arnes`;
+- check-runs con conclusión;
+- si hubo interfaz: capturas de 360 px oscuro y 390 px claro, adjuntas o con su ruta del artefacto de la CI;
+- si hubo Supabase: las salidas de antes y después;
+- `git log --oneline -3` de `fase-4` después de integrar.
+
+## 11. Vuelta atrás general
+
+| Qué apagar | Cómo |
+|---|---|
+| Comprensión local | Variable `COMPRENSION_LOCAL=0` en Vercel (la agrega la propietaria) o `git revert`. Las capturas vuelven a quedar «por revisar», como hoy |
+| Piloto de IA | Borrar `IA_FAMILIA_ACTIVA`. Sigue funcionando el camino local |
+| Apodos y pistas | Dejar de leerlos (`git revert`). Las filas se conservan; «Olvidar lo aprendido» borra las pistas |
+| Migraciones | No se revierten. Otra migración aditiva, solo con el auditor |
+
+## 12. Frases que todavía faltan (pídelas solo en su momento, en el apartado 7)
+
+| ID | Frase exacta | Cuándo pedirla |
+|---|---|---|
+| G-1 | «Autorizo 30 consultas a Gemini con corpus de desarrollo para V8» | Después de S-3 aprobado (V8-9) |
+| G-2 | «Autorizo el examen oficial V8 con la puerta del protocolo» | Después del S-1 de la corrida de desarrollo |
+| G-3 | «Autorizo adoptar V8» | Después del informe C9 revisado por el auditor |
+| F-4 | «Autorizo fusionar fase-4 en main» | Solo al cerrar la fase 4, con S-9 |
+
+## 13. Huellas SHA-256 de lo que se copia (comprobadas por el auditor)
+
+| Archivo en `docs/inteligencia/v8/` | SHA-256 |
+|---|---|
+| `sql/0021_comprension_local.sql` | `913a21d852acc1ae7c994aec3ecb295bcbad875d37f618c5ed41cf7be2077844` |
+| `sql/0021_antes.sql` | `f7e5317b974d87ce95d60e62931b918342286492857337dd621ed79e0f308a81` |
+| `sql/0021_despues.sql` | `dc5c96412ba41102ff95b8d13be6259bf9f40c0c21ce0fc195ea2b22b29b2bfd` |
+| `sql/0021_prueba.sql` | `8cdb8f5ac4192ad77644294ab0bf88424ee1324e217937f37581d8f7643afb8a` |
+| `sql/0022_apodos.sql` | `3e625da647855110a661e802890e5bdb927de305b905e55be9e2b710ea878c1e` |
+| `sql/0022_antes.sql` | `6df7f7d5521599b59c93130eb06e88ee8a7ece695a1e43ff3e1a3bc59271292a` |
+| `sql/0022_despues.sql` | `f0d4b3b609c54ff0398bd947c8ad601f95043c428fea767c7159716612e3a9b7` |
+| `sql/0022_prueba.sql` | `2697c0dd28da2f49b5e1897dfbfe3ecdfcecccf633ec62ad823c6d95f3fa055f` |
+| `codigo/entender-cl.ts.txt` | `b1daa59d17e7702835b297c80afbb5b396eef8adb14fffd63c5e0859a91961c3` |
+| `codigo/entender-cl.test.ts.txt` | `c4491be105717146f4a23187ea5aeb3555a11db2b5ca4c3a6ec34b34d291289d` |
+| `codigo/entender-cl-corpus.test.ts.txt` | `67c1423ec02dd1103f614b5624529de621b2d4b309cfef9d8b558fab50abd50d` |
+
+**Cómo los probó el auditor (12-dic-2026):**
+- **SQL:** PostgreSQL 16 aislado, con los privilegios por omisión de Supabase simulados igual que la CI. Pasos:
+  1. migraciones 0001 a 0020 (sin 0012/0014);
+  2. 0021 y 0022;
+  3. sus `_despues` y `_prueba`;
+  4. **todas** las verificaciones de la lista de la CI más `0010_atomicidad`.
+  Resultado: todo sin error.
+- **Código:** con el motor dentro de `src/`, `npm run arnes` pasó con 79 archivos y 832 pruebas en verde; `tsc` y ESLint, sin avisos.
+- **Medición local en los 189 casos sintéticos de desarrollo (236 acciones):**
+
+  | Medida | Resultado |
+  |---|---|
+  | Cantidad de acciones correcta | 189/189 |
+  | Ámbito | 212/236 (90 %) |
+  | Persona | 223/236 (94 %) |
+  | Fecha | 224/236 (95 %) |
+  | Hora | 219/236 (93 %) |
+  | Personas, fechas u horas inventadas | 0 |
+
+  Son corpus de desarrollo, que se usaron para afinar: **no es aceptación**. La aceptación es V8-8.
+
+## 14. Para la propietaria
+
+### 14.1 Cómo empezar
+
+Pega al ejecutor el mensaje que te entregó el auditor. Ya trae las frases de autorización exactas.
+
+### 14.2 Cómo agregar las variables del piloto en Vercel (solo cuando el ejecutor te lo pida, en V8-10)
+
+1. Entra a vercel.com › proyecto **norka** › Settings › Environment Variables.
+2. Presiona **Add New**. En **Key** escribe `GEMINI_API_KEY`; en **Value**, la clave de Google AI Studio.
+3. En **Environments** marca **solo Preview**, y en «Git Branch» escribe `fase-4`. **No marques Production.**
+4. Guarda. Repite con `IA_FAMILIA_ACTIVA` (valor `1`) y con `IA_FAMILIAS_PILOTO` (el id de tu familia, que está en la dirección de remo después de `/familia/`).
+5. Avísale al ejecutor «Variables del piloto agregadas en Preview de fase-4».
+
+## Anexo A · Registro del auditor para `docs/AHORA.md` y `docs/IMPLEMENTATION_STATUS.md` (lo copias en V8-0)
+
+Cópialo cambiando solo `###` por `##`.
+
+### 12-dic-2026 · Encargo IA V8 listo para el ejecutor (auditor)
+
+La propietaria aprobó la sugerencia de IA universal familiar, aceptó todas las recomendaciones y aprobó las migraciones: «Apruebo la sugerencia. También autorizo la aceptación de todas las recomendaciones. Apruebo la implementación de migraciones…» (conversación con el auditor, 12-dic-2026). El auditor dejó el encargo **`docs/inteligencia/ENCARGO-IA-V8.md`** (tareas V8-0 a V8-11) y el material probado en `docs/inteligencia/v8/`:
+- migraciones **0021** (comprensión local, ajuste de un toque, pistas por familia) y **0022** (apodos), con sus verificaciones. Probadas en PostgreSQL 16 aislado con los privilegios por omisión de Supabase, junto con todas las verificaciones de la CI: sin fallas. **Todavía no están aplicadas en Supabase**;
+- motor local `entender-cl` en español de Chile, con 35 pruebas propias y una guarda de corpus. Con el motor dentro de `src/`, el arnés pasó: 79 archivos, 832 pruebas;
+- medición de desarrollo en los 189 casos sintéticos: 189/189 acciones bien contadas, persona 94 %, fecha 95 %, hora 93 %, ámbito 90 %, **0 datos inventados**. Es una línea base de desarrollo, **no** una aceptación: la aceptación es el corpus humano sellado de V8-8.
+
+Sin Gemini, sin costo, sin datos familiares, sin tocar `main`, producción ni `evals/solicitud*.json`. Dictamen S-5 de la tarea 4.0: opción A aprobada (encargo V8, tarea V8-0). La tabla de apodos de 0022 reemplaza la columna de arreglo que proponía `RUTA-IA-UNIVERSAL-V8.md` (rama `claude/plan-ia-universal`). Se mantiene **43 % (11/30)**; ningún hito cambia.
+
+NO VERIFICADO: comportamiento en Supabase real de 0021 y 0022 (se verifica en V8-1 con `_antes` y `_despues`); interfaz «Entendí» (aún no existe; V8-4). Vuelta atrás: revertir el commit del encargo; no cambia código ejecutable.
