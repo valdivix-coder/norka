@@ -2,7 +2,10 @@
 
 ## 12-dic-2026 · S-5 · sincronización de captura tras corregir H-3.5-1
 
-Respuesta del auditor (12-dic-2026): opción A aprobada; ver ENCARGO-IA-V8 §6 V8-0.
+Respuesta del auditor (12-dic-2026): opción A aprobada; ver ENCARGO-IA-V8 §6 V8-0
+
+Ejecución V8-0: tres clics de voz sin force y dos envíos forzados conservados, sin cambiar criterios. Código d92a089: arnés 48918365863, SQL 48918365849 y navegador completo 48918365895 success; Vercel READY target null. Cierre documental preparado; la integración por avance rápido exige verificar los tres flujos en la punta integrada. Detalle en DECISION-4-0-MOVIMIENTO.md. Los registros del fallo anterior se conservan. Sin nueva consulta: S-5 resuelta por el dictamen anterior.
+.
 
 El parche de sincronización se aplica en V8-0 con esta aprobación; los antecedentes y el fallo original se conservan.
 

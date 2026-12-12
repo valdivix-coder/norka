@@ -11,11 +11,15 @@ Sin Gemini, sin costo, sin datos familiares, sin tocar `main`, producción ni `e
 
 NO VERIFICADO: comportamiento en Supabase real de 0021 y 0022 (se verifica en V8-1 con `_antes` y `_despues`); interfaz «Entendí» (aún no existe; V8-4). Vuelta atrás: revertir el commit del encargo; no cambia código ejecutable.
 
-## 12-dic-2026 · V8-0 en validación · S-5 resuelta por el auditor
+## 12-dic-2026 · V8-0 · cierre de 4.0 preparado para integración
 
-Integración autorizada del encargo: **b72485e → 50f35a15c461b5f7e18ee60a6bf8d04c36d2bf91** por avance rápido de fase-4; arnés del auditor **48917318304 success**. Se conserva la rama de 4.0, punta inicial d355565, y se incorpora el encargo con la fusión limpia **67d1e8c41b3969e613d1359ed614d05b24641a01**, prescrita por V8-0.
+S-5 resuelta: opción A aprobada y aplicada solo a los tres clics «Capturar por voz» (forzados 3 → 0); «Enviar dictado» conserva sus dos clics forzados (2 → 2). Sin modificar aserciones, tiempos ni otras pruebas históricas. Los flujos SQL y navegador incluyen fase-4. La corrección H-3.5-1 conserva los tiempos de guía 120/220/320 ms y reducir movimiento (guía 4.0 §9.1, §9.2 y §9.4).
 
-Opción A aplicada exactamente: tres clics de inicio de voz pasan a espera normal (3 → 0 forzados); los dos envíos mantienen force=True (2 → 2), sin cambiar aserciones ni tiempos. fase-4 queda habilitada en SQL y navegador. Arnés local **802/802** y SQL aislado aprobados; navegador completo en ejecución. V8-0 no se cierra hasta comprobar los tres flujos en success en la punta integrada. Se mantiene **43 % (11/30)**; sin migraciones, Gemini, main ni producción. Vuelta atrás: git revert del commit de V8-0.
+Punta de código y pruebas **d92a08943ba4668c9cfa35a70f9bfac375fac4f7**: [arnés 48918365863](https://github.com/valdivix-coder/norka/actions/runs/48918365863), [SQL aislado 48918365849](https://github.com/valdivix-coder/norka/actions/runs/48918365849) y [navegador completo 48918365895](https://github.com/valdivix-coder/norka/actions/runs/48918365895), todos **success**. Arnés local **802/802, 78 archivos**, tipos/lint y build aprobados; SQL completo aislado aprobado. Navegador CI: movimiento claro/oscuro × normal/reducido, captura, contacto y semana sintética completos; axe 0 y JS 0 en sus recorridos. Artefacto **recorrido-norka-1-9, 16593100789** con capturas y mediciones; job **150451009110**. Vercel **dpl_96FgBeBznEjUSHmE99EVS7MLkihP**, READY, SHA d92a089, target null, gru1.
+
+Este registro documental se integra por avance rápido únicamente tras su arnés verde; el cierre efectivo exige **los tres flujos success en este mismo commit integrado en fase-4**, comprobación posterior que se entrega con sus IDs en el informe final. No se sustituyen las evidencias rojas históricas por una comprobación documental. **43 % (11/30)**, sin hito nuevo. No se adelantan V8-1 ni 4.1. Sin migraciones, Gemini, datos familiares, main ni producción.
+
+NO VERIFICADO localmente: la suite completa de navegador se interrumpió por `Page crashed` antes del primer recorrido; la suite completa sí está verificada en CI, sin omitir casos. NO VERIFICADO: iPhone físico; comprobar solo con datos de QA si se requiere medir el dispositivo. Vuelta atrás: git revert de la entrega con arnés, navegador y SQL verdes, conservando antecedentes y evidencias; sin cambios de base de datos.
 
 ## 12-dic-2026 · 4.0 bloqueada por S-5 · no integrada
 

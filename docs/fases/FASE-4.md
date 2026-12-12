@@ -1,5 +1,15 @@
 # Fase 4 · Reparto
 
+
+## 12-dic-2026 · V8-0 · cierre de 4.0 preparado para integración
+
+S-5 resuelta: opción A aprobada y aplicada solo a los tres clics «Capturar por voz» (forzados 3 → 0); «Enviar dictado» conserva sus dos clics forzados (2 → 2). Sin modificar aserciones, tiempos ni otras pruebas históricas. Los flujos SQL y navegador incluyen fase-4. La corrección H-3.5-1 conserva los tiempos de guía 120/220/320 ms y reducir movimiento (guía 4.0 §9.1, §9.2 y §9.4).
+
+Punta de código y pruebas **d92a08943ba4668c9cfa35a70f9bfac375fac4f7**: [arnés 48918365863](https://github.com/valdivix-coder/norka/actions/runs/48918365863), [SQL aislado 48918365849](https://github.com/valdivix-coder/norka/actions/runs/48918365849) y [navegador completo 48918365895](https://github.com/valdivix-coder/norka/actions/runs/48918365895), todos **success**. Arnés local **802/802, 78 archivos**, tipos/lint y build aprobados; SQL completo aislado aprobado. Navegador CI: movimiento claro/oscuro × normal/reducido, captura, contacto y semana sintética completos; axe 0 y JS 0 en sus recorridos. Artefacto **recorrido-norka-1-9, 16593100789** con capturas y mediciones; job **150451009110**. Vercel **dpl_96FgBeBznEjUSHmE99EVS7MLkihP**, READY, SHA d92a089, target null, gru1.
+
+Este registro documental se integra por avance rápido únicamente tras su arnés verde; el cierre efectivo exige **los tres flujos success en este mismo commit integrado en fase-4**, comprobación posterior que se entrega con sus IDs en el informe final. No se sustituyen las evidencias rojas históricas por una comprobación documental. **43 % (11/30)**, sin hito nuevo. No se adelantan V8-1 ni 4.1. Sin migraciones, Gemini, datos familiares, main ni producción.
+
+NO VERIFICADO localmente: la suite completa de navegador se interrumpió por `Page crashed` antes del primer recorrido; la suite completa sí está verificada en CI, sin omitir casos. NO VERIFICADO: iPhone físico; comprobar solo con datos de QA si se requiere medir el dispositivo. Vuelta atrás: git revert de la entrega con arnés, navegador y SQL verdes, conservando antecedentes y evidencias; sin cambios de base de datos.
 ## 12-dic-2026 · 4.0 bloqueada por S-5 · no integrada
 
 La corrección de H-3.5-1 está en `ejecutor/fase4-4-0-movimiento-2026-12-12`, código **9dcf69a**; arnés **802/802** en verde y las cuatro mediciones nuevas aprobadas también en CI. El navegador completo **48903813079 falló** en `captura.py:51`: el clic forzado intenta tocar «Capturar por voz» mientras la hoja está fuera del viewport durante su entrada correcta de 320 ms. Se requiere revisión S-5 antes de cambiar la sincronización de una prueba anterior; propuesta de tres líneas preparada y **NO aplicada**, sin quitar asserts ni reducir tiempos.
@@ -46,4 +56,4 @@ Rige docs/inteligencia/ENCARGO-IA-V8.md, leído completo. Autorizaciones textual
 >
 > Acepto el glosario familiar opcional
 
-V7.8.x/R1/R2/D2 se conservan como antecedente cerrado, sin borrar ramas ni abrir la reserva R2. El piloto queda reservado a V8-9/V8-10 con sus frases de Gemini y consentimiento; no se activa en V8-0. Las migraciones 0021/0022 quedan autorizadas para V8-1, sin aplicarlas ahora. V8-0 resuelve S-5 y prepara la CI. Estado en validación: no se cierra 4.0 hasta que arnés, navegador y SQL estén verdes en el commit integrado. Avance 43 % (11/30); ningún hito nuevo acreditado. Vuelta atrás de V8-0: git revert del commit; sin cambios de base de datos.
+V7.8.x/R1/R2/D2 se conservan como antecedente cerrado, sin borrar ramas ni abrir la reserva R2. El piloto queda reservado a V8-9/V8-10 con sus frases de Gemini y consentimiento; no se activa en V8-0. Las migraciones 0021/0022 quedan autorizadas para V8-1, sin aplicarlas ahora. V8-0 resuelve S-5 y prepara la CI. Arnés, SQL y navegador completos success en d92a089; cierre preparado para integración: no se cierra 4.0 hasta que arnés, navegador y SQL estén verdes en el commit integrado. Avance 43 % (11/30); ningún hito nuevo acreditado. Vuelta atrás de V8-0: git revert del commit; sin cambios de base de datos.
