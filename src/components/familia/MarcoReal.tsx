@@ -7,6 +7,11 @@ import { useRouter } from "next/navigation";
 import { useDictado } from "@/components/voz/useDictado";
 import { GrabadoraVoz } from "@/components/laboratorio/GrabadoraVoz";
 import { Marco } from "@/components/recorrido/MarcoRecorrido";
+import {TarjetaEntendi} from "./TarjetaEntendi";
+import {entenderCapturaAccion,ajustarResultadoAccion,deshacerEntendidasAccion,editarEntendidaAccion} from "@/app/familia/entender-acciones";
+import {proponerObjetoAccion} from "@/app/familia/propuestas-acciones";
+import {datosAjuste,fichaTrasAjuste,cambiosDeshacer,contextoLocal,type ContextoComprension,type FichaEntendida,type AjustePrevio} from "@/core/usecases/comprension";
+import {palabrasPista} from "@/core/usecases/entender-cl";
 import { ResultadoCaptura } from "./ResultadoCaptura";
 import { Boton } from "@/components/interfaz/Elementos";
 import { HojaInferior } from "@/components/interfaz/HojaInferior";
@@ -30,8 +35,8 @@ function escucharConexion(cambio: () => void) {
 }
 const conectado = () => navigator.onLine;
 const conectadoServidor = () => true;
-export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logotipo, isotipo }: {
-  children:ReactNode;familiaId:string;cuentaId:string;nombre:string;color:string;logotipo:ReactNode;isotipo:ReactNode;
+export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logotipo, isotipo, contextoComprension=null }: {
+  contextoComprension?:ContextoComprension|null;children:ReactNode;familiaId:string;cuentaId:string;nombre:string;color:string;logotipo:ReactNode;isotipo:ReactNode;
 }) {
   useEffect(()=>{void recordarFamiliaAccion(familiaId,cuentaId).catch(()=>{});},[familiaId,cuentaId]);
   const campoCaptura=useRef<HTMLTextAreaElement>(null);
@@ -50,9 +55,17 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   const [borradores,ponerBorradores]=useState<CapturaPendiente[]>([]);
   const [revisarBorradores,ponerRevisarBorradores]=useState(false);
   const [moviendo,ponerMoviendo]=useState(false);
+  const [entendidas,ponerEntendidas]=useState<FichaEntendida[]|null>(null);
+  const [editandoEntendida,ponerEditandoEntendida]=useState<number|null>(null);
+  const [errorEntendi,ponerErrorEntendi]=useState("");
+  const [origenEntendida,ponerOrigenEntendida]=useState<"texto"|"voz">("texto");
+  const tocadaEntendida=useRef(false),ultimaComprension=useRef(0);
+  const contextoActual=useRef(contextoComprension);
+  useLayoutEffect(()=>{contextoActual.current=contextoComprension;});
+  useEffect(()=>{if(!entendidas||origenEntendida!=="voz")return;const reloj=setTimeout(()=>{if(!tocadaEntendida.current)ponerEntendidas(null);},5000);return()=>clearTimeout(reloj);},[entendidas,origenEntendida]);
   const [resultado,ponerResultado]=useState<TareaCapturada|null>(null);
   const [objetivo,ponerObjetivo]=useState<{tarea:TareaCapturada;descartar:boolean}|null>(null);
-  const editando=objetivo!==null;
+  const editando=objetivo!==null||editandoEntendida!==null;
   const [borrador,ponerBorrador]=useState("");
   const [errorEdicion,ponerErrorEdicion]=useState("");
   const cambiando=useRef(false);
@@ -67,19 +80,29 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     if(!r.ok) throw new Error("CAPTURA_NO_GUARDADA");
     return r.guardada;
   },[familiaId,cuentaId]);
-  const sincronizar=useMemo(()=>coordinarSincronizacionCaptura(async ()=>{
+  const comprender=useCallback(async(capturaId:string,fuente:"texto"|"voz")=>{
+    if(!contextoActual.current)return;
+    const intento=++ultimaComprension.current;
+    try{const r=await entenderCapturaAccion(familiaId,cuentaId,{capturaId,titulosVistos:[],ajustes:[]});
+      if(intento!==ultimaComprension.current)return;
+      if(r.ok&&r.estado==="aplicada"){tocadaEntendida.current=false;ponerErrorEntendi("");ponerOrigenEntendida(fuente);ponerEntendidas(r.fichas);ponerResultado(null);router.refresh();}
+    }catch{/* El recibo guardado y el resultado anterior permanecen disponibles. */}
+  },[familiaId,cuentaId,router]);
+  const sincronizador=useRef<ReturnType<typeof coordinarSincronizacionCaptura>|null>(null);
+  useLayoutEffect(()=>{sincronizador.current=coordinarSincronizacionCaptura(async ()=>{
     try{
       if(navigator.onLine){
         ponerBorradores(await listarBorradoresLocales().catch(()=>[]));
         const r=await sincronizarCapturas(colaCapturasWeb,cuentaId,familiaId,{guardar});
         ponerPendientes(r.pendientes);
         if(r.enviadas){
-          if(r.ultima) ponerResultado({id:r.ultima.guardada.tarea_id,captura_id:r.ultima.guardada.captura_id,familia_id:familiaId,titulo:r.ultima.entrada.texto,revision:0});
+          if(r.ultima){ponerEntendidas(null);ponerResultado({id:r.ultima.guardada.tarea_id,captura_id:r.ultima.guardada.captura_id,familia_id:familiaId,titulo:r.ultima.entrada.texto,revision:0});await comprender(r.ultima.guardada.captura_id,r.ultima.entrada.origen);}
           avisar(textos.guardada);router.refresh();
         }
       }else ponerPendientes((await colaCapturasWeb.listar(cuentaId,familiaId)).length);
     }catch{/* La cola persistente se conserva; no se confirma un envío fallido. */}
-  }),[cuentaId,familiaId,guardar,router]);
+  });return()=>{sincronizador.current=null;};},[cuentaId,familiaId,guardar,router,comprender]);
+  const sincronizar=useCallback(()=>sincronizador.current?.()??Promise.resolve(),[]);
   useEffect(()=>{
     const iniciar=()=>void sincronizar();
     const visible=()=>{if(document.visibilityState==="visible") iniciar();};
@@ -100,7 +123,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
       // confirmar tras respuesta del servidor; si falla, conservar el texto.
       let local=false;
       try{await colaCapturasWeb.guardar(entrada);local=true;}catch{/* alternativa en línea */}
-      if(!local){const r=await guardar(entrada);ponerResultado({id:r.tarea_id,captura_id:r.captura_id,familia_id:familiaId,titulo:entrada.texto,revision:0});avisar(textos.guardada);router.refresh();}
+      if(!local){const r=await guardar(entrada);ponerEntendidas(null);ponerResultado({id:r.tarea_id,captura_id:r.captura_id,familia_id:familiaId,titulo:entrada.texto,revision:0});avisar(textos.guardada);router.refresh();await comprender(r.captura_id,fuente);}
       else {ponerPendientes((await colaCapturasWeb.listar(cuentaId,familiaId)).length);avisar(textos.enCola);}
       ponerReciboMedido(r=>({numero:(r?.numero??0)+1,origen:fuente}));
       escribir("");id.current=null;origen.current="texto";abrir(false);
@@ -144,6 +167,39 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     }catch{ponerErrorEdicion(textos.errorEdicion);}
     finally{cambiando.current=false;ocupar(false);}
   }
+  async function elegirEntendida(indice:number,campo:AjustePrevio["campo"],valor:string|null){
+    const f=entendidas?.find(f=>f.indice===indice),ctx=contextoActual.current;if(!f||!ctx||cambiando.current||!enLinea)return;
+    tocadaEntendida.current=true;cambiando.current=true;ocupar(true);ponerErrorEntendi("");
+    try{const datos=datosAjuste(f,campo,valor),r=await ajustarResultadoAccion(familiaId,cuentaId,{tipo:f.tipoObjeto,id:f.id,revision:f.revision,datos,palabras:campo==="ambito_id"?palabrasPista(f.titulo,contextoLocal(ctx,f.titulo)):[]});
+      if(!r.ok){ponerErrorEntendi(r.motivo==="conflicto"?textos.entendi.errorConflicto:textos.entendi.errorGuardar);return;}
+      ponerEntendidas(actual=>actual?.map(v=>v.id===f.id?fichaTrasAjuste(v,datos,r.resultado):v)??null);
+      if(r.aprendido)avisar(textos.entendi.aprendido);router.refresh();
+    }catch{ponerErrorEntendi(textos.entendi.errorGuardar);}finally{cambiando.current=false;ocupar(false);}
+  }
+  async function pedirEntendida(indice:number,integranteId:string){
+    const f=entendidas?.find(f=>f.indice===indice);if(!f||f.dudas.length||cambiando.current||!enLinea)return;
+    tocadaEntendida.current=true;cambiando.current=true;ocupar(true);ponerErrorEntendi("");
+    const pedido={objeto:f.tipoObjeto,objetoId:f.id,revision:f.revision,paraId:integranteId,propuestaId:crypto.randomUUID()};
+    try{const r=await proponerObjetoAccion(familiaId,cuentaId,pedido);
+      if(!r.ok){ponerErrorEntendi(r.motivo==="CONFLICTO_REVISION"?textos.entendi.errorConflicto:textos.entendi.errorGuardar);return;}
+      ponerEntendidas(actual=>actual?.map(v=>v.id===f.id?{...v,dirigida_a_id:integranteId,propuesta_id:pedido.propuestaId}:v)??null);router.refresh();
+    }catch{ponerErrorEntendi(textos.entendi.errorGuardar);}finally{cambiando.current=false;ocupar(false);}
+  }
+  async function deshacerEntendidas(){
+    if(!entendidas?.length||cambiando.current||!enLinea)return;cambiando.current=true;ocupar(true);ponerErrorEntendi("");
+    try{const r=await deshacerEntendidasAccion(familiaId,cuentaId,{capturaId:entendidas[0].captura_id,cambios:cambiosDeshacer(entendidas)});
+      if(!r.ok){ponerErrorEntendi(r.motivo==="conflicto"?textos.entendi.errorConflicto:textos.entendi.errorGuardar);return;}
+      ponerEntendidas(null);avisar(textos.deshecha);router.refresh();
+    }catch{ponerErrorEntendi(textos.entendi.errorGuardar);}finally{cambiando.current=false;ocupar(false);}
+  }
+  async function editarEntendida(){
+    const f=entendidas?.find(f=>f.indice===editandoEntendida);if(!f||cambiando.current||!borrador.trim())return;
+    cambiando.current=true;ocupar(true);ponerErrorEdicion("");
+    try{const r=await editarEntendidaAccion(familiaId,cuentaId,{capturaId:f.captura_id,cambio:{id:f.id,tipo:f.tipoObjeto,revision:f.revision,revision_propuesta:f.propuesta_id?0:null,titulo:borrador}});
+      if(!r.ok){ponerErrorEdicion(r.motivo==="conflicto"?textos.errorConflicto:textos.errorEdicion);return;}
+      ponerEntendidas(actual=>actual?.map(v=>v.id===f.id?{...v,titulo:borrador,revision:v.revision+1}:v)??null);ponerEditandoEntendida(null);router.refresh();
+    }catch{ponerErrorEdicion(textos.errorEdicion);}finally{cambiando.current=false;ocupar(false);}
+  }
   function abrirCaptura(){
     tocarCapturaMedida();
     // El campo y el diálogo se montan antes de salir del gesto que autoriza el teclado.
@@ -163,7 +219,12 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     <gestionCaptura.Provider value={valorGestion}>
     <Marco baseRuta={`/familia/${familiaId}`} nombrePerfil={nombre} colorPerfil={color}
       logotipo={logotipo} isotipo={isotipo} abrirCaptura={abrirCaptura}
-      extra={objetivo?<HojaInferior titulo={objetivo.descartar?textos.eliminar:textos.editar} cerrar={()=>{if(!cambiando.current){ponerObjetivo(null);ponerErrorEdicion("");}}}>
+      extra={editandoEntendida!==null?<HojaInferior titulo={textos.editar} cerrar={()=>{if(!cambiando.current){ponerEditandoEntendida(null);ponerErrorEdicion("");}}}>
+        <form className={s.pila} onSubmit={e=>{e.preventDefault();void editarEntendida();}}>
+          <label className={s.campo}><span>{textos.titulo}</span><textarea data-enfoque-inicial="" className={s.entradaCampo} rows={3} value={borrador} onChange={e=>ponerBorrador(e.target.value)} disabled={ocupada}/></label>
+          {errorEdicion&&<p role="alert">{errorEdicion}</p>}<Boton principal type="submit" disabled={ocupada||!borrador.trim()}>{m.guardar}</Boton>
+        </form>
+      </HojaInferior>:objetivo?<HojaInferior titulo={objetivo.descartar?textos.eliminar:textos.editar} cerrar={()=>{if(!cambiando.current){ponerObjetivo(null);ponerErrorEdicion("");}}}>
         {objetivo.descartar?<div className={s.pila}>
           <p>{textos.confirmarEliminar}</p><p className={s.suave}>{objetivo.tarea.titulo}</p>
           {errorEdicion&&<p role="alert">{errorEdicion}</p>}
@@ -200,7 +261,11 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
       </section>}
       {!abierta&&!editando&&aviso&&<p role="status" className={`${s.aviso} ${s.avisoCaptura}`}>{aviso}</p>}
       {!abierta&&!editando&&(aviso===textos.guardada||aviso===textos.enCola)&&reciboMedido&&<MedicionRecibo key={reciboMedido.numero} origen={reciboMedido.origen}/>}
-      {resultado&&<ResultadoCaptura filas={[{id:resultado.id,titulo:resultado.titulo,tipo:"tarea",porRevisar:true}]}
+      {entendidas&&contextoComprension&&<div onClickCapture={()=>{tocadaEntendida.current=true;}}><TarjetaEntendi key={entendidas[0]?.captura_id} fichas={entendidas} contexto={contextoComprension} modo="resultado" ocupada={ocupada||!enLinea}
+        elegir={(i,c,v)=>void elegirEntendida(i,c,v)} pedirA={(i,id)=>void pedirEntendida(i,id)} deshacer={()=>void deshacerEntendidas()}
+        cerrar={()=>{ponerEntendidas(null);ponerErrorEntendi("");}} editar={indice=>{const f=entendidas.find(f=>f.indice===indice);if(f){ponerBorrador(f.titulo);ponerErrorEdicion("");ponerEditandoEntendida(indice);}}}
+        error={errorEntendi&&<p role="alert">{errorEntendi}</p>}/></div>}
+      {!entendidas&&resultado&&<ResultadoCaptura filas={[{id:resultado.id,titulo:resultado.titulo,tipo:"tarea",porRevisar:true}]}
         ocupada={ocupada||!enLinea} editar={id=>{if(id===resultado.id)abrirGestion(resultado);}}
         deshacer={()=>void cambiar(true,resultado)} cerrar={()=>{ponerResultado(null);ponerErrorEdicion("");}}
         error={errorEdicion&&!editando&&<p role="alert">{errorEdicion}</p>}/>}

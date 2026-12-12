@@ -1,6 +1,24 @@
 # Consultas al auditor
 
+## 12-dic-2026 · S-10 · V8-4, CSS exacto frente a contraste AA y objetivos de 44 px
+
+```text
+CONSULTA AL AUDITOR · 2026-12-12 · señal S-10 · V8-4 · solicitud de adenda A2 visual
+Rama: ejecutor/v8-4-tarjeta; fase-4 avanzó sin fusión de 06458f6 a 9ffae2a por autorización literal de la propietaria. La rama de trabajo incorporó esa punta sin conflictos (merge 032efaa); no se integra esta implementación mientras el navegador no esté en verde.
+A1 resuelta: respuesta anotada bajo la consulta anterior y dos copias byte a byte verificadas. comprension.ts = ac3fab78f36e1245a96c23d552480c9e3d893cdc40e7e610559d335e83e325b5; comprension-recurrencia.test.ts = 1b455289b570a3395b33270f06e06b4f1c30908bf920c20108a48bfc9006b713. Original y copia idénticos.
+Choque preciso: ENCARGO-IA-V8 §8 ordena «Copia este bloque tal cual» y §3.9 exige valores exactos; .pastillaEntendi usa tinta de ámbito sobre fondo al 16 %, .fichaEntendi min-height:36px. La guía 4.0 §§6.1/12 exige AA y objetivos 44×44. No se decide una excepción por cuenta propia.
+Reproducción: entendi.py, 390 px claro, primera captura sintética «Dentista de la Sofi mañana a las 4», axe-core 4.10.3: color-contrast. Texto Salud #038058, fondo compuesto #d7ebe4, 12 px, contraste 3.99:1 frente a 4.5:1. Los cuatro botones de datos miden 36 px de alto. Salida estructurada: docs/fases/evidencia-v8-4/S10-A2-CONTRASTE.json. Los casos de recurrencia 6a–6d y todo el recorrido específico pasan a 390/360 oscuro; el claro se detiene en ese contraste, sin alterar aserciones. Build aprobado, arnés 935/935 en 85 archivos, tipos/linter aprobados.
+Propuesta mínima A2 (NO aplicada al producto): conservar el bloque exacto y autorizar estas dos reglas adicionales con tokens existentes:
+:global(:root[data-tema="claro"]) .pastillaEntendi{color:var(--tinta)}
+button.fichaEntendi{min-height:var(--toque-minimo);border-block:var(--e-1) solid transparent;background-clip:padding-box}
+La segunda mantiene 36 px de superficie pintada dentro de un objetivo de 44 px. Una inyección temporal equivalente en el DOM de la misma pantalla da axe 0 y botones de 44 px; es diagnóstico, no aprobación ni aceptación de las cuatro combinaciones.
+Solicito: adenda A2 que apruebe esas reglas o entregue CSS exacto alternativo coherente con AA/44 px, sin bajar pruebas; confirme el alcance para continuar V8-4, navegador completo, CI verde, avance rápido a fase-4 y prueba en el teléfono. No se necesitan cambios SQL, del motor ni de los contratos congelados. No adelantar V8-5.
+Estado: implementación para revisión, NO cierre ni candidata a integración con el navegador rojo. Se conserva todo antecedente y prueba histórica. 43 % (11/30), 4/12 entregas V8 cerradas. No se llama a Gemini, no se toca main/producción ni se accede a datos familiares reales.
+```
+
 ## 12-dic-2026 · S-10 · V8-4 pierde la recurrencia en la ficha
+
+Respuesta del auditor (12-dic-2026): opción A aprobada; ver ENCARGO-IA-V8, adenda A1 a V8-4
 
 ```text
 CONSULTA AL AUDITOR · 2026-12-12 · señal S-10 · V8-4

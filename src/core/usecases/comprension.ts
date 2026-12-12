@@ -1,6 +1,6 @@
 import type { AmbitoBase, PistaLocal, ContextoLocal, ElementoLocal, Duda } from "./entender-cl";
 import type { ElementoAplicable } from "./interpretacion";
-type Recurrencia = NonNullable<ElementoLocal["repeticion"]>;
+export type Recurrencia = NonNullable<ElementoLocal["repeticion"]>;
 export type OpcionPersona = {id:string;nombre:string;tipo:"hija_hijo"|"mascota"|"adulto_dependiente"|"hogar";color:string;icono:string;apodos:string[]};
 export type OpcionIntegrante = {id:string;nombre:string;color:string;icono:string;apodos:string[];yo:boolean};
 export type OpcionAmbito = {id:string;nombre:string;nombre_base:AmbitoBase|null;exige_plazo:boolean;color:string;icono:"salud"|"colegio"|"pagos"|"crianza"|"puerta"|"mascota"|"tramites"|"compras"|null};
@@ -8,7 +8,7 @@ export type ContextoComprension = {cuentaId:string;autorId:string;hoy:string;per
 export type ResultadoAjuste = {id:string;tipo:"tarea"|"responsabilidad";revision:number;persona_a_cargo_id:string|null;ambito_id:string|null;plazo_fecha?:string|null;plazo_hora?:string|null;por_revisar:boolean;faltan:("persona"|"ambito"|"fecha")[];reemplaza?:string};
 export type FichaEntendida = {indice:number;captura_id:string;tipo:ElementoAplicable["tipo"];id:string;tipoObjeto:"tarea"|"responsabilidad";revision:number;
   titulo:string;persona_a_cargo_id:string|null;ambito_id:string|null;plazo_fecha:string|null;plazo_hora:string|null;dirigida_a_id:string|null;propuesta_id:string|null;
-  dudas:Duda[];alternativas_fecha:string[];alternativas_hora:string[];repeticion:Recurrencia|null;apodo_candidato:string|null;monto:number|null};
+  dudas:Duda[];alternativas_fecha:string[];alternativas_hora:string[];recurrencia:Recurrencia|null;repeticion:Recurrencia|null;apodo_candidato:string|null;monto:number|null};
 export type AjustePrevio = {indice:number;campo:"persona_a_cargo_id"|"ambito_id"|"plazo_fecha"|"plazo_hora";valor:string|null};
 
 export function contextoLocal(c:ContextoComprension,texto:string):ContextoLocal {
@@ -42,11 +42,35 @@ export function aplicarAjustesPrevios(plan:ElementoLocal[],ajustes:readonly Ajus
     return e;
   });
 }
+// Adenda A1 (S-10 de V8-4): «recurrencia» es la frecuencia ya guardada de una responsabilidad; «repeticion», la de una tarea que todavía no la tiene.
+function copiaRecurrencia(r:ElementoAplicable["recurrencia"]|Recurrencia|null):Recurrencia|null {
+  return r?{tipo:r.tipo,cada:r.cada,dias:[...r.dias]}:null;
+}
+export function frecuenciaDeFicha(f:Pick<FichaEntendida,"recurrencia"|"repeticion">):Recurrencia|null {
+  return f.recurrencia??f.repeticion;
+}
+export function datosAjuste(f:FichaEntendida,campo:AjustePrevio["campo"],valor:string|null):Record<string,unknown> {
+  const datos:Record<string,unknown>={[campo]:valor};
+  if(f.tipoObjeto==="tarea"&&f.propuesta_id===null&&f.repeticion!==null&&(campo==="persona_a_cargo_id"||campo==="ambito_id")){
+    const persona=campo==="persona_a_cargo_id"?valor:f.persona_a_cargo_id,ambito=campo==="ambito_id"?valor:f.ambito_id;
+    if(persona!==null&&ambito!==null)datos.recurrencia=copiaRecurrencia(f.repeticion);
+  }
+  return datos;
+}
+export function fichaTrasAjuste(f:FichaEntendida,datos:Readonly<Record<string,unknown>>,r:ResultadoAjuste):FichaEntendida {
+  const plazo_fecha="plazo_fecha" in r?r.plazo_fecha??null:f.plazo_fecha,plazo_hora="plazo_hora" in r?r.plazo_hora??null:f.plazo_hora;
+  const dudas:Duda[]=[...r.faltan];
+  if(f.dudas.includes("hora")&&plazo_fecha!==null&&plazo_hora===null)dudas.push("hora");
+  const base:FichaEntendida={...f,revision:r.revision,persona_a_cargo_id:r.persona_a_cargo_id,ambito_id:r.ambito_id,plazo_fecha,plazo_hora,dudas};
+  if(!r.reemplaza)return base;
+  const enviada=datos.recurrencia as Recurrencia|undefined;
+  return {...base,id:r.id,tipo:"responsabilidad",tipoObjeto:"responsabilidad",recurrencia:copiaRecurrencia(enviada??f.repeticion),repeticion:null,plazo_fecha:null,plazo_hora:null,dudas:[]};
+}
 type Objetos = {tarea_id:string|null;responsabilidad_id:string|null;propuesta_id:string|null};
 function ficha(indice:number,captura_id:string,e:ElementoLocal,id:string,tipoObjeto:"tarea"|"responsabilidad",propuesta_id:string|null):FichaEntendida {
   return {indice,captura_id,id,tipoObjeto,revision:0,propuesta_id,tipo:e.tipo,titulo:e.titulo,persona_a_cargo_id:e.persona_a_cargo_id,ambito_id:e.ambito_id,
     plazo_fecha:e.plazo_fecha,plazo_hora:e.plazo_hora,dirigida_a_id:e.dirigida_a_id,dudas:[...e.dudas],alternativas_fecha:[...e.alternativas_fecha],
-    alternativas_hora:[...e.alternativas_hora],repeticion:e.repeticion,apodo_candidato:e.apodo_candidato,monto:e.monto};
+    alternativas_hora:[...e.alternativas_hora],recurrencia:copiaRecurrencia(e.recurrencia),repeticion:copiaRecurrencia(e.repeticion),apodo_candidato:e.apodo_candidato,monto:e.monto};
 }
 export function fichasDesdeObjetos(capturaId:string,plan:readonly ElementoLocal[],objetos:readonly Objetos[]):FichaEntendida[] {
   if(plan.length!==objetos.length)throw new Error("FICHAS_DESALINEADAS");

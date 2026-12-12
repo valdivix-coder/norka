@@ -1,4 +1,7 @@
 "use server";
+import {cambiosResultados,type CambiosResultados} from "../../core/contracts/resultados-interpretados";
+import {gestionarResultadosInterpretados} from "../../data/resultados-interpretados-supabase";
+import {ErrorEdicionCaptura} from "../../data/capturas-supabase";
 import {esUuid} from "../../core/usecases/personas-reales";
 import {entenderLocal} from "../../core/usecases/entender-cl";
 import {aplicarAjustesPrevios,contextoLocal,fichasDesdeObjetos,type AjustePrevio,type FichaEntendida,type ResultadoAjuste} from "../../core/usecases/comprension";
@@ -55,4 +58,20 @@ export async function olvidarPistasAccion(familiaId:string,cuentaEsperada:string
     const cuentaId=await cuentaActual();if(!esUuid(cuentaId)||cuentaId!==cuentaEsperada)return {ok:false,motivo:"sesion"};
     return {ok:true,borradas:await olvidarPistas({...configuracion(),familiaId,cuentaId})};
   }catch{return {ok:false,motivo:"conexion"};}
+}
+
+async function gestionarEntendidas(familiaId:string,cuentaEsperada:string,entrada:unknown){
+  try{
+    if(!esUuid(familiaId))return {ok:false as const,motivo:"datos" as const};
+    const cuentaId=await cuentaActual();if(!esUuid(cuentaId)||cuentaId!==cuentaEsperada)return {ok:false as const,motivo:"sesion" as const};
+    const d=cambiosResultados.safeParse(entrada);if(!d.success)return {ok:false as const,motivo:"datos" as const};
+    const resultado=await gestionarResultadosInterpretados({...configuracion(),familiaId,cuentaId},d.data);
+    return {ok:true as const,resultado};
+  }catch(e){return {ok:false as const,motivo:e instanceof ErrorEdicionCaptura&&e.motivo==="conflicto"?"conflicto" as const:"conexion" as const};}
+}
+export async function deshacerEntendidasAccion(familiaId:string,cuentaEsperada:string,dato:{capturaId:string;cambios:CambiosResultados["cambios"]}){
+  return gestionarEntendidas(familiaId,cuentaEsperada,{capturaId:dato?.capturaId,deshacer:true,cambios:dato?.cambios});
+}
+export async function editarEntendidaAccion(familiaId:string,cuentaEsperada:string,dato:{capturaId:string;cambio:CambiosResultados["cambios"][number]}){
+  return gestionarEntendidas(familiaId,cuentaEsperada,{capturaId:dato?.capturaId,deshacer:false,cambios:[dato?.cambio]});
 }

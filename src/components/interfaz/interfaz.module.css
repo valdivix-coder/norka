@@ -1226,3 +1226,18 @@
 }
 .menuTarea { display: grid; }
 .menuTarea > button { justify-content: flex-start; color: var(--tinta); }
+
+/* V8 · Hoja Capturar «Entendí» (guía 4.0 §7.33 y §7.10) */
+.etiquetaEntendi{margin:0;font-family:var(--fuente-texto);font-size:var(--t-12);font-weight:var(--peso-boton);letter-spacing:var(--espaciado-etiqueta);text-transform:uppercase;color:var(--tinta-suave)}
+.tarjetaEntendi{display:grid;gap:var(--e-2)}
+.pastillaEntendi{justify-self:start;padding:var(--e-1) var(--e-2);border-radius:var(--radio-completo);font-family:var(--fuente-texto);font-size:var(--t-12);font-weight:var(--peso-boton);letter-spacing:var(--espaciado-etiqueta);text-transform:uppercase;color:var(--color-ambito);background:color-mix(in srgb,var(--color-ambito) 16%,transparent)}
+.fichasEntendi,.opcionesEntendi{display:flex;flex-wrap:wrap;gap:var(--e-2)}
+.fichaEntendi{display:inline-flex;align-items:center;gap:var(--e-1);min-height:36px;padding:0 var(--e-3);border:0;border-radius:var(--radio-completo);background:var(--superficie-alta);color:var(--tinta);font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-texto)}
+.fichaEntendi :global(.icono){width:16px;height:16px}
+.fichaEntendi .avatar{width:24px;height:24px;font-size:var(--t-12)}
+.fichaVacia{color:var(--tinta-suave)}
+.opcionesEntendi button{min-height:var(--toque-minimo);padding:0 var(--e-4);border:0;border-radius:var(--radio-completo);background:var(--superficie-alta);color:var(--tinta);font-family:var(--fuente-texto);font-size:var(--t-16);font-weight:var(--peso-texto)}
+.opcionesEntendi button[aria-pressed="true"],.opcionElegida{background:var(--marca);color:var(--sobre-marca)}
+.opcionesEntendi button[aria-disabled="true"]{color:var(--tinta-suave)}
+.preguntaEntendi{margin:0;font-family:var(--fuente-texto);font-size:var(--t-14);font-weight:var(--peso-boton);color:var(--tinta)}
+.siluetaEntendi{height:88px;border-radius:var(--radio-tarjeta);background:var(--superficie-alta)}

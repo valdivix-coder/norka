@@ -336,6 +336,97 @@ def cambiar_tarea(d):
 tablas["avisos"]=[]
 pedidos_contacto=[]
 
+# V8-4: familia sintética aislada; nunca cambia las familias de recorridos anteriores.
+FAMILIA_ENTENDI="00000000-0000-4000-8000-000000008101"
+CUENTA_ENTENDI="00000000-0000-4000-8000-000000008102"
+ANA_ENTENDI="00000000-0000-4000-8000-000000008105"
+PABLO_ENTENDI="00000000-0000-4000-8000-000000008106"
+TOKEN_ENTENDI="v"*43
+ultimo_ajuste_entendi={}
+tablas.update(pistas_ambito=[],apodos=[],capturas=[])
+tablas["sesiones"].append(dict(tablas["sesiones"][0],cuenta_id=CUENTA_ENTENDI,hash_token=hashlib.sha256(TOKEN_ENTENDI.encode()).hexdigest()))
+tablas["familias"].append(dict(id=FAMILIA_ENTENDI,nombre="Familia sintética Entendí"))
+for ident,cuenta,nombre in [(ANA_ENTENDI,CUENTA_ENTENDI,"Ana"),(PABLO_ENTENDI,"00000000-0000-4000-8000-000000008107","Pablo")]:
+    tablas["cuentas"].append(dict(id=cuenta,nombre=nombre,correo=nombre.lower()+"-entendi@example.invalid"))
+    tablas["integrantes"].append(dict(tablas["integrantes"][0],id=ident,cuenta_id=cuenta,familia_id=FAMILIA_ENTENDI,cuentas={"nombre":nombre},familias={"nombre":"Familia sintética Entendí"},cuota_objetivo=50))
+for n,nombre,tipo,color in [(8104,"El hogar","hogar","persona-hogar"),(8103,"Sofía","hija_hijo","persona-3"),(8108,"Benjamín","hija_hijo","persona-4"),(8109,"Toby","mascota","persona-5")]:
+    tablas["personas_a_cargo"].append(dict(base,id=f"00000000-0000-4000-8000-{n:012d}",familia_id=FAMILIA_ENTENDI,nombre=nombre,tipo=tipo,color=color,icono="mascota" if tipo=="mascota" else "puerta" if tipo=="hogar" else "persona"))
+for n,a in enumerate(list(tablas["ambitos"])[:8]):
+    tablas["ambitos"].append(dict(a,id=f"00000000-0000-4000-8000-{8200+n:012d}",familia_id=FAMILIA_ENTENDI,nombre_base=a["nombre"],archivada=False,exige_plazo=n in (0,1,2,6)))
+def reiniciar_entendi():
+    for t in ("tareas","responsabilidades","propuestas","capturas","pistas_ambito","apodos"):
+        tablas[t][:]=[r for r in tablas[t] if r.get("familia_id")!=FAMILIA_ENTENDI]
+    for cap in [k for k,v in capturas.items() if v.get("p_familia")==FAMILIA_ENTENDI]:del capturas[cap]
+    tablas["apodos"].append(dict(familia_id=FAMILIA_ENTENDI,persona_a_cargo_id="00000000-0000-4000-8000-000000008103",integrante_id=None,texto="Sofi"))
+    ultimo_ajuste_entendi.clear()
+reiniciar_entendi()
+def objeto_entendi(**valores):
+    return dict(dict(id=str(uuid.uuid4()),familia_id=FAMILIA_ENTENDI,persona_a_cargo_id=None,ambito_id=None,ejecutor_id=None,titular_id=None,
+        plazo_fecha=None,plazo_hora=None,cerrada_por=None,cerrada_en=None,revision=0,estado="pendiente",por_revisar=False,creado_en=ahora.isoformat(),recurrencia=None,minutos_estimados=None,seguimiento_meses=None),**valores)
+def rpc_entendi(nombre,d):
+    if d.get("p_familia")!=FAMILIA_ENTENDI:return 404,{"message":"FUERA_DE_FAMILIA"}
+    autor=next((i for i in tablas["integrantes"] if i["familia_id"]==FAMILIA_ENTENDI and i["cuenta_id"]==d["p_cuenta"] and i["estado"]=="activo"),None)
+    if not autor:return 400,{"message":"FUERA_DE_FAMILIA"}
+    if nombre=="olvidar_pistas":
+        previas=len(tablas["pistas_ambito"]);tablas["pistas_ambito"][:]=[p for p in tablas["pistas_ambito"] if p["familia_id"]!=FAMILIA_ENTENDI];return 200,previas-len(tablas["pistas_ambito"])
+    if nombre=="guardar_apodos":
+        tablas["apodos"][:]=[a for a in tablas["apodos"] if not(a["familia_id"]==FAMILIA_ENTENDI and a["persona_a_cargo_id"]==d["p_persona"] and a["integrante_id"]==d["p_integrante"])]
+        tablas["apodos"].extend(dict(familia_id=FAMILIA_ENTENDI,persona_a_cargo_id=d["p_persona"],integrante_id=d["p_integrante"],texto=a) for a in d["p_apodos"]);return 200,d["p_apodos"]
+    if nombre=="aplicar_comprension_local":
+        cap=next((c for c in tablas["capturas"] if c["familia_id"]==FAMILIA_ENTENDI and c["id"]==d["p_captura"] and c["autor_id"]==autor["id"]),None)
+        if not cap:return 400,{"message":"CAPTURA_NO_DISPONIBLE"}
+        if cap["estado"]=="interpretada":return 200,{"estado":"ya_aplicada"}
+        original=next((t for t in tablas["tareas"] if t.get("captura_id")==cap["id"] and t["revision"]==0 and t["estado"]=="pendiente"),None)
+        if not original:return 400,{"message":"CAPTURA_MODIFICADA"}
+        objetos=[]
+        for e in d["p_plan"]:
+            responsabilidad=e["tipo"]=="responsabilidad" or(e["tipo"]=="propuesta" and e["recurrencia"] and e["persona_a_cargo_id"] and e["ambito_id"])
+            tabla="responsabilidades" if responsabilidad else "tareas"
+            obj=objeto_entendi(titulo=e["titulo"],captura_id=cap["id"],persona_a_cargo_id=e["persona_a_cargo_id"],ambito_id=e["ambito_id"],plazo_fecha=e["plazo_fecha"],plazo_hora=e["plazo_hora"],recurrencia=e["recurrencia"],por_revisar=e["por_revisar"],estado=("pausada" if e["tipo"]=="propuesta" else "activa") if responsabilidad else "pendiente")
+            tablas[tabla].append(obj);propuesta=None
+            if e["tipo"]=="propuesta":
+                propuesta=str(uuid.uuid4());tablas["propuestas"].append(dict(id=propuesta,familia_id=FAMILIA_ENTENDI,de_id=autor["id"],para_id=e["dirigida_a_id"],tipo="nueva_responsabilidad" if responsabilidad else "tarea",responsabilidad_id=obj["id"] if responsabilidad else None,tarea_id=None if responsabilidad else obj["id"],estado="enviada",revision=0))
+            objetos.append(dict(tarea_id=None if responsabilidad else obj["id"],responsabilidad_id=obj["id"] if responsabilidad else None,propuesta_id=propuesta))
+        original["estado"]="descartada";original["revision"]+=1;cap["estado"]="interpretada";return 200,dict(estado="aplicada",objetos=objetos)
+    if nombre=="gestionar_resultados_interpretados":
+        cambios=[]
+        for cambio in d["p_cambios"]:
+            tabla="tareas" if cambio["tipo"]=="tarea" else "responsabilidades"
+            obj=next((o for o in tablas[tabla] if o["familia_id"]==FAMILIA_ENTENDI and o["id"]==cambio["id"] and o.get("captura_id")==d["p_captura"]),None)
+            if not obj or obj["revision"]!=cambio["revision"]:return 400,{"message":"CONFLICTO_REVISION"}
+            cambios.append((obj,cambio))
+        for obj,cambio in cambios:
+            if d["p_deshacer"]:obj["estado"]="descartada" if cambio["tipo"]=="tarea" else "archivada"
+            else:obj["titulo"]=cambio["titulo"]
+            obj["revision"]+=1
+        return 200,[dict(id=o["id"],tipo=c["tipo"],revision=o["revision"]) for o,c in cambios]
+    ultimo_ajuste_entendi.clear();ultimo_ajuste_entendi.update(d)
+    tabla="tareas" if d["p_tipo"]=="tarea" else "responsabilidades"
+    obj=next((r for r in tablas[tabla] if r["familia_id"]==FAMILIA_ENTENDI and r["id"]==d["p_id"]),None)
+    if not obj:return 400,{"message":"REGISTRO_AUSENTE"}
+    if obj["revision"]!=d["p_revision"]:return 400,{"message":"CONFLICTO_REVISION"}
+    datos=d["p_datos"]
+    if tabla=="responsabilidades" and any(k not in("persona_a_cargo_id","ambito_id") for k in datos):return 400,{"message":"DATOS_INVALIDOS"}
+    reemplaza=None
+    if tabla=="tareas" and datos.get("recurrencia"):
+        anterior=obj;anterior["estado"]="descartada";anterior["revision"]+=1;reemplaza=anterior["id"]
+        obj=objeto_entendi(titulo=anterior["titulo"],captura_id=anterior["captura_id"],persona_a_cargo_id=datos.get("persona_a_cargo_id",anterior["persona_a_cargo_id"]),ambito_id=datos.get("ambito_id",anterior["ambito_id"]),recurrencia=datos["recurrencia"],estado="activa");tablas["responsabilidades"].append(obj);tabla="responsabilidades"
+    else:obj.update(datos);obj["revision"]+=1
+    faltan=[]
+    if not obj["persona_a_cargo_id"]:faltan.append("persona")
+    if not obj["ambito_id"]:faltan.append("ambito")
+    ambito=next((a for a in tablas["ambitos"] if a["familia_id"]==FAMILIA_ENTENDI and a["id"]==obj["ambito_id"]),None)
+    if tabla=="tareas" and ambito and ambito["exige_plazo"] and not obj["plazo_fecha"]:faltan.append("fecha")
+    obj["por_revisar"]=obj["persona_a_cargo_id"] is None or obj["ambito_id"] is None
+    if "ambito_id" in datos:
+        for palabra in d.get("p_palabras",[]):
+            if palabra in obj["titulo"].lower():tablas["pistas_ambito"].append(dict(familia_id=FAMILIA_ENTENDI,palabra=palabra,ambito_id=obj["ambito_id"],veces=1))
+    resultado={k:obj[k] for k in("id","revision","persona_a_cargo_id","ambito_id","por_revisar")};resultado.update(tipo="tarea" if tabla=="tareas" else "responsabilidad",faltan=faltan)
+    if tabla=="tareas":resultado.update(plazo_fecha=obj["plazo_fecha"],plazo_hora=obj["plazo_hora"])
+    if reemplaza:resultado["reemplaza"]=reemplaza
+    return 200,resultado
+
+
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
         cuerpo = json.dumps(datos).encode()
@@ -347,6 +438,13 @@ class REST(BaseHTTPRequestHandler):
 
     def do_POST(self):
         ruta = urlparse(self.path)
+        if ruta.path == "/qa/entendi-reset":
+            with lock:reiniciar_entendi()
+            self.responder_json(200,{});return
+        if ruta.path.removeprefix("/rest/v1/rpc/") in ("aplicar_comprension_local","ajustar_resultado","olvidar_pistas","guardar_apodos","gestionar_resultados_interpretados"):
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:estado,datos=rpc_entendi(ruta.path.rsplit("/",1)[1],d)
+            self.responder_json(estado,datos);return
         if ruta.path == "/qa/semana":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:
@@ -517,14 +615,18 @@ class REST(BaseHTTPRequestHandler):
         if self.path != "/rest/v1/rpc/guardar_captura":
             self.send_error(404); return
         d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-        if d["p_familia"]!=FAMILIA or d["p_cuenta"]!=CUENTA:
+        if (d["p_familia"],d["p_cuenta"]) not in ((FAMILIA,CUENTA),(FAMILIA_ENTENDI,CUENTA_ENTENDI)):
             self.send_error(403); return
         with lock:
             cap=d["p_captura"]
             if cap not in capturas:
                 tarea=str(uuid.uuid4())
                 capturas[cap]=dict(d,tarea_id=tarea)
-                tablas["tareas"].append(dict(id=tarea,familia_id=FAMILIA,titulo=d["p_texto"],revision=0,captura_id=cap,estado="pendiente",por_revisar="true",creado_en=datetime.now(timezone.utc).isoformat(),capturas={"autor_id":tablas["integrantes"][0]["id"],"estado":"pendiente"}))
+                if d["p_familia"]==FAMILIA_ENTENDI:
+                    tablas["capturas"].append(dict(id=cap,familia_id=FAMILIA_ENTENDI,autor_id=ANA_ENTENDI,texto_original=d["p_texto"],estado="pendiente"))
+                    tablas["tareas"].append(objeto_entendi(id=tarea,titulo=d["p_texto"],captura_id=cap,por_revisar=True,capturas={"autor_id":ANA_ENTENDI,"estado":"pendiente"}))
+                else:
+                    tablas["tareas"].append(dict(id=tarea,familia_id=FAMILIA,titulo=d["p_texto"],revision=0,captura_id=cap,estado="pendiente",por_revisar="true",creado_en=datetime.now(timezone.utc).isoformat(),capturas={"autor_id":tablas["integrantes"][0]["id"],"estado":"pendiente"}))
             elif capturas[cap]["p_texto"]!=d["p_texto"]:
                 self.send_error(409); return
             cuerpo=json.dumps(dict(captura_id=cap,tarea_id=capturas[cap]["tarea_id"])).encode()
@@ -547,6 +649,9 @@ class REST(BaseHTTPRequestHandler):
             self.send_header("Location", retorno + "?code=codigo-solo-qa")
             self.send_header("Content-Length", "0")
             self.end_headers()
+            return
+        if u.path == "/qa/ultimo-ajuste":
+            with lock:self.responder_json(200,ultimo_ajuste_entendi)
             return
         if u.path == "/qa/semana":
             with lock:self.responder_json(200,semana_qa.estado(tablas))
@@ -573,7 +678,7 @@ class REST(BaseHTTPRequestHandler):
             if campo in ("select","order","limit"):
                 continue
             if valor.startswith("eq."):
-                filas = [f for f in filas if str(f.get(campo)) == valor[3:]]
+                filas = [f for f in filas if (str(f.get(campo)).lower() if f.get("familia_id")==FAMILIA_ENTENDI and isinstance(f.get(campo),bool) else str(f.get(campo))) == valor[3:]]
             elif valor.startswith("in.(") and valor.endswith(")"):
                 ids = set(valor[4:-1].split(","))
                 filas = [f for f in filas if str(f.get(campo)) in ids]

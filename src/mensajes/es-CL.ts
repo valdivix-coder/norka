@@ -622,6 +622,34 @@ export const laboratorio = {
 } as const;
 
 export const captura = {
+entendi:{
+  region:"Lo que entendí", etiqueta:"ENTENDÍ", fichas:"Datos de la tarea", volver:"Volver", otra:"Otra…",
+  sinPlazo:"Sin plazo", sinAmbito:"Sin ámbito", sinPersona:"¿Para quién?", sinTitular:"Sin titular",
+  hoy:"Hoy", manana:"Mañana", elegirFecha:"Elegir fecha",
+  pregunta:{persona:"¿Para quién es?",ambito:"¿De qué se trata?",fecha:"¿Para cuándo?",hora:"¿A qué hora?"},
+  propuestaPara:(nombre:string)=>"Propuesta para "+nombre,
+  pedirA:"Pedírselo a…", antesCompleta:"Primero completa los datos",
+  monto:(n:number)=>"$"+n.toLocaleString("es-CL"),
+  aprendido:"Anotado. La próxima vez lo ordeno así.",
+  apodoPregunta:(apodo:string,nombre:string)=>"¿«"+apodo+"» es "+nombre+"?", apodoSi:"Sí, guardar apodo", apodoNo:"No",
+  errorGuardar:"No se pudo guardar el cambio. Prueba de nuevo.",
+  errorConflicto:"Esto cambió en otro teléfono. Ciérralo y vuelve a abrirlo.",
+},
+apodos:{
+  etiqueta:"Apodos (opcional)", ayuda:"Cómo le dicen en la casa. Hasta 5, separados por coma.",
+  guardado:(apodo:string)=>"Listo, la próxima vez entiendo «"+apodo+"».",
+  apodo_es_nombre:"Ese apodo ya es el nombre de otra persona de la familia.",
+  apodo_en_uso:"Ese apodo ya lo tiene otra persona.",
+  apodo_invalido:"Usa entre 2 y 30 letras o números.",
+  apodo_repetido:"Hay un apodo repetido.",
+},
+aprendido:{
+  titulo:"Lo que remo aprendió",
+  texto:"remo aprende de tus correcciones solo dentro de esta familia. Nada sale de remo.",
+  olvidar:"Olvidar lo aprendido", confirmar:"¿Olvidar lo aprendido? remo vuelve a ordenar como al principio.",
+  olvidarSi:"Olvidar", cancelar:"Cancelar", listo:"Listo, lo olvidé.",
+},
+
   cronometro:"Cronómetro de pruebas",
   cronometroAyuda:"Solo en este teléfono. Al guardar una captura, verás sus tiempos sobre la tarjeta. No se guardan ni se envían. Para cada intento, vuelve al inicio del teléfono y abre remo desde su ícono.",
   cronometroActivar:"Activar cronómetro",

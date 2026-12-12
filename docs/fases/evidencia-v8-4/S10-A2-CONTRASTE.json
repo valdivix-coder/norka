@@ -1,0 +1,82 @@
+{
+  "actual": {
+    "paso": "CSS exacto del encargo, sin correcciones",
+    "pastilla": {
+      "texto": "Salud",
+      "color": "rgb(3, 128, 88)",
+      "fondo": "color(srgb 0.0117647 0.501961 0.345098 / 0.16)"
+    },
+    "fichas": [
+      {
+        "texto": "dom 13 · 16:00",
+        "alto": 36,
+        "ancho": 135.1875
+      },
+      {
+        "texto": "Salud",
+        "alto": 36,
+        "ancho": 79.0625
+      },
+      {
+        "texto": "SSofía",
+        "alto": 36,
+        "ancho": 84.546875
+      },
+      {
+        "texto": "Sin titular",
+        "alto": 36,
+        "ancho": 104.453125
+      }
+    ],
+    "violaciones": [
+      {
+        "id": "color-contrast",
+        "nodos": [
+          {
+            "target": [
+              "._5SVhQa_pastillaEntendi"
+            ],
+            "resumen": "Fix any of the following:\n  Element has insufficient color contrast of 3.99 (foreground color: #038058, background color: #d7ebe4, font size: 9.0pt (12px), font weight: normal). Expected contrast ratio of 4.5:1",
+            "any": [
+              {
+                "fgColor": "#038058",
+                "bgColor": "#d7ebe4",
+                "contrastRatio": 3.99,
+                "fontSize": "9.0pt (12px)",
+                "fontWeight": "normal",
+                "messageKey": null,
+                "expectedContrastRatio": "4.5:1",
+                "shadowColor": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "candidato": {
+    "paso": "Experimento temporal de dos correcciones; NO aplicado al producto",
+    "fichas": [
+      {
+        "texto": "dom 13 · 16:00",
+        "alto": 44
+      },
+      {
+        "texto": "Salud",
+        "alto": 44
+      },
+      {
+        "texto": "SSofía",
+        "alto": 44
+      },
+      {
+        "texto": "Sin titular",
+        "alto": 44
+      }
+    ],
+    "violaciones": []
+  },
+  "fecha": "2026-12-12",
+  "entorno": "PostgreSQL/REST no real: REST de QA sintético y build Next local; Chromium 156.0.8078.79, axe-core 4.10.3; 390 px, modo claro.",
+  "limite": "El candidato es una inyección CSS temporal de diagnóstico en una sola pantalla. No modifica el producto y no acredita el recorrido completo ni el teléfono."
+}

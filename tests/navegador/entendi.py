@@ -1,0 +1,98 @@
+"""V8-4 y adenda A1: resultado local, corrección y recurrencias; datos sintéticos aislados."""
+import asyncio,json,os,ssl,urllib.request
+from pathlib import Path
+from playwright.async_api import async_playwright,expect
+from servidor_qa import FAMILIA_ENTENDI,TOKEN_ENTENDI
+from red_qa import RedQA
+OUT=Path(os.environ["NORKA_QA_OUT"])
+REST="https://127.0.0.1:3193"
+def qa(ruta,datos=None):
+    req=urllib.request.Request(REST+ruta,data=json.dumps(datos).encode() if datos is not None else None,headers={"Content-Type":"application/json"})
+    with urllib.request.urlopen(req,context=ssl._create_unverified_context()) as r:return json.load(r)
+async def main(red):
+    OUT.mkdir(parents=True,exist_ok=True);resultado={"casos":[],"errores_js":[]}
+    async with async_playwright() as p:
+        browser=await p.chromium.launch(executable_path=os.environ.get("REMO_QA_CHROMIUM"))
+        for ancho,tema in [(390,"oscuro"),(360,"oscuro"),(390,"claro"),(360,"claro")]:
+            qa("/qa/entendi-reset",{})
+            ctx=await browser.new_context(viewport={"width":ancho,"height":850},is_mobile=True,has_touch=True)
+            await ctx.add_cookies([{"name":"norka_sesion","value":TOKEN_ENTENDI,"url":red.url,"httpOnly":True}])
+            page=await ctx.new_page();page.on("pageerror",lambda e:resultado["errores_js"].append(str(e)))
+            await page.goto(f"{red.url}/familia/{FAMILIA_ENTENDI}/hoy")
+            await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+            region=page.get_by_role("region",name="Lo que entendí",exact=True)
+            async def capturar(frase):
+                await page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True).click()
+                dialogo=page.get_by_role("dialog")
+                await dialogo.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill(frase)
+                await dialogo.get_by_role("button",name="Enviar",exact=True).click()
+                await expect(dialogo).to_have_count(0)
+                await expect(region).to_be_visible(timeout=20000)
+            async def auditar(paso):
+                await page.add_script_tag(path=os.environ["NORKA_AXE"])
+                v=await page.evaluate("async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,nodos:v.nodes.map(n=>n.target)}))")
+                assert not v,{"ancho":ancho,"tema":tema,"paso":paso,"violaciones":v}
+                assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth"),"Desbordamiento horizontal"
+            await capturar("Dentista de la Sofi mañana a las 4")
+            await expect(region.get_by_role("article",name="Dentista de la Sofi",exact=True)).to_be_visible()
+            datos=region.get_by_role("group",name="Datos de la tarea")
+            await expect(datos.get_by_role("button",name="Sofía",exact=True)).to_be_visible()
+            await expect(datos.get_by_role("button",name="Salud",exact=True)).to_be_visible()
+            await expect(datos.get_by_role("button",name="16:00",exact=False)).to_be_visible()
+            assert await region.get_by_role("group",name="¿Para quién es?",exact=True).count()==0
+            await auditar("1-dentista")
+            await page.screenshot(path=str(OUT/f"entendi-{ancho}-{tema}-dentista.png"),full_page=True)
+            await datos.get_by_role("button",name="Salud",exact=True).click()
+            await region.get_by_role("group",name="¿De qué se trata?",exact=True).get_by_role("button",name="Colegio",exact=True).click()
+            await expect(page.get_by_role("status").filter(has_text="Anotado. La próxima vez lo ordeno así.")).to_be_visible()
+            await region.get_by_role("button",name="Deshacer",exact=True).click()
+            await expect(region).to_have_count(0)
+            await expect(page.get_by_role("status").filter(has_text="Captura deshecha")).to_be_visible()
+            await capturar("Comprar pan")
+            await region.get_by_role("group",name="¿Para quién es?",exact=True).get_by_role("button",name="El hogar",exact=True).click()
+            await expect(region.get_by_role("group",name="¿Para quién es?",exact=True)).to_have_count(0)
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="El hogar",exact=True)).to_be_visible()
+            await auditar("5-hogar")
+            await capturar("Todos los domingos hacer las mochilas")
+            await region.get_by_role("group",name="¿Para quién es?",exact=True).get_by_role("button",name="Sofía",exact=True).click()
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Sofía",exact=True)).to_be_visible()
+            await expect(region.get_by_text("Todos los domingos",exact=True)).to_be_visible()
+            assert "recurrencia" in qa("/qa/ultimo-ajuste")["p_datos"]
+            await region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Crianza diaria",exact=True).click()
+            await region.get_by_role("group",name="¿De qué se trata?",exact=True).get_by_role("button",name="Hogar",exact=True).click()
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Hogar",exact=True)).to_be_visible()
+            d=qa("/qa/ultimo-ajuste");assert d["p_tipo"]=="responsabilidad" and "recurrencia" not in d["p_datos"],d
+            await expect(region.get_by_text("Todos los domingos",exact=True)).to_be_visible()
+            await region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Sofía",exact=True).click()
+            await region.get_by_role("group",name="¿Para quién es?",exact=True).get_by_role("button",name="Benjamín",exact=True).click()
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Benjamín",exact=True)).to_be_visible()
+            d=qa("/qa/ultimo-ajuste");assert d["p_tipo"]=="responsabilidad" and "recurrencia" not in d["p_datos"],d
+            await expect(region.get_by_text("Todos los domingos",exact=True)).to_be_visible()
+            await region.get_by_role("button",name="Editar",exact=True).click()
+            dialogo=page.get_by_role("dialog",name="Editar",exact=True)
+            await dialogo.get_by_role("textbox",name="Título de la tarea",exact=True).fill("Mochilas del colegio")
+            await auditar("6c-editar")
+            await dialogo.get_by_role("button",name="Guardar",exact=True).click()
+            await expect(dialogo).to_have_count(0)
+            await expect(region.get_by_role("article",name="Mochilas del colegio",exact=True)).to_be_visible()
+            await expect(region.get_by_text("Todos los domingos",exact=True)).to_be_visible()
+            await capturar("Todos los domingos hacer las mochilas de la Sofi")
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Sofía",exact=True)).to_be_visible()
+            await expect(region.get_by_text("Todos los domingos",exact=True)).to_be_visible()
+            assert await region.get_by_role("group",name="¿Para quién es?",exact=True).count()==0
+            assert await region.get_by_role("button",name="Todos los domingos",exact=True).count()==0
+            await auditar("6d-responsabilidad-completa")
+            await page.screenshot(path=str(OUT/f"entendi-{ancho}-{tema}-recurrencia.png"),full_page=True)
+            await capturar("Que el Pablo vea lo de la revisión técnica")
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Propuesta para Pablo",exact=False)).to_be_visible()
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Trámites",exact=True)).to_be_visible()
+            await region.get_by_role("group",name="¿Para cuándo?",exact=True).get_by_role("button",name="Mañana",exact=True).click()
+            await expect(region.get_by_role("group",name="¿Para cuándo?",exact=True)).to_have_count(0)
+            await auditar("7-propuesta")
+            await page.screenshot(path=str(OUT/f"entendi-{ancho}-{tema}-propuesta.png"),full_page=True)
+            resultado["casos"].append({"ancho":ancho,"tema":tema,"pasos":"1-7 y 6a-6d","axe":0})
+            await ctx.close()
+        assert not resultado["errores_js"],resultado["errores_js"]
+        (OUT/"entendi.json").write_text(json.dumps(resultado,ensure_ascii=False,indent=2))
+        await browser.close();print("ENTENDI_APROBADO",json.dumps(resultado,ensure_ascii=False))
+with RedQA(os.environ.get("NORKA_URL","http://127.0.0.1:3191")) as red:asyncio.run(main(red))
