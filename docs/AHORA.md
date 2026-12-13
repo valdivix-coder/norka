@@ -1,5 +1,21 @@
 # Ahora
 
+## 13-dic-2026 · S-5 resuelta · A4 verde sobre fase-4 publicada, en espera de la prueba física
+
+Dictamen del auditor recibido el 13-dic-2026 e incorporado por avance rápido desde `claude/dictamen-s5-v8-4-1` **@5ba2de19de3a41b1677affc9c23d21e6c1603c79**; resolución íntegra en [CONSULTAS-AUDITOR](inteligencia/CONSULTAS-AUDITOR.md). No requiere cambios de código, pruebas, límites ni configuración. Esta entrada documental conserva los antecedentes de la parada sin sustituirlos.
+
+Evidencia canónica del commit combinado **348026ebb4ffe187a1a334ca798ff343b6293843** (padres 22fd3f7 y eb96fd9), comprobada nuevamente por el ejecutor mediante la API de GitHub:
+
+- Arnés [49155544096](https://github.com/valdivix-coder/norka/actions/runs/49155544096): **success**, intento 1; **1001/1001, 91 archivos**; fronteras, 20 pruebas en 2700 ms, según el registro verificado por el auditor.
+- Navegador completo [49155544123](https://github.com/valdivix-coder/norka/actions/runs/49155544123): **success**, intento 1; **21 guiones** con `set -euo pipefail`; «Arnés completo aprobado.» 1001/1001; `ENTENDI_APROBADO`, pasos 1–8 y 6a–6d en 390/360 × oscuro/claro, axe 0 y `errores_js=[]`; `VERSION_APROBADA` y `ELEGIR_FAMILIA_APROBADO`, según el registro verificado por el auditor.
+- **Las siete huellas SHA-256 de A4.5 son idénticas**. Alcance técnico distinto de eb96fd9: **7 archivos / 448 líneas** (440 añadidas y 8 eliminadas, límite 450). Parche A4: `6624d45f3f9f95e66ba6f6e17fa11ff0f691cd57fe04df6da237a3e9fb4aef56`. Esta actualización modifica únicamente AHORA, IMPLEMENTATION_STATUS y FASE-4.
+
+Tiempo agotado local en fronteras.test.mjs (5584/7807/6650 ms) documentado como limitación del entorno; CI canónica 2700 ms; prueba y límite intactos.
+
+**NO VERIFICADO:** causa concreta en la máquina local; el auditor establece que no hace falta para continuar. No se relanza a ciegas ni se modifica el arnés. Los resultados de la CI que se dispare por este commit documental se consignan en el informe de entrega; no se presuponen verdes.
+
+**Punto de parada:** A4 preparada y S-5 resuelta; falta registrar con las palabras de la propietaria la aprobación física de V8-4 en **claro y oscuro** y su cierre. No integrar en fase-4, no avanzar main, no cerrar PR #13 y no iniciar V8-5. Tras esa aprobación: comprobar la punta vigente, conservar A4 sobre ella si avanzó con las mismas huellas y nueva CI; avance rápido de fase-4, comprobaciones del commit integrado y después main según DECISION-PUBLICACION. PR #12 no se integra. **43 % (11/30), 4/12 V8**, sin hitos nuevos. Sin Gemini, migraciones ni acceso a datos familiares. Vuelta atrás de este registro: nuevo commit documental que revierta esta entrada, conservando dictamen y antecedentes; nunca reescribir historia ni modificar las ramas publicadas durante esta espera.
+
 ## 13-dic-2026 · A4 sobre eb96fd9: parada S-5, sin integración
 
 Se completó la combinación en la rama ejecutora, conservando las siete huellas exactas de A4 y todos los arreglos publicados de fase-4 @eb96fd9. **No está aceptada esta combinación**: TypeScript y linter pasan, pero `npm run arnes` termina con **1 failed / 1000 passed (1001), 1 failed / 90 passed (91 archivos)**. La única falla es `tests/arnes/fronteras.test.mjs:16`, `TestTimeoutError: Test timed out in 5000ms`, al ejecutar `eslint.lintFiles` del núcleo: 5584 ms y 7807 ms en dos ejecuciones normales. Una comprobación diagnóstica con afinidad de una CPU (`taskset -c 0 npm run arnes`) conserva el límite y las aserciones y falla igual, 6650 ms. No hay infracción de fronteras informada antes del vencimiento; la causa exacta y su reproducibilidad en CI están **NO VERIFICADAS**. No se cambian pruebas, tiempos, configuración, dependencias ni código aprobado. Parada S-5; sin más reintentos locales.
