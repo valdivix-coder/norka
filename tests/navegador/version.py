@@ -18,7 +18,7 @@ async def main():
             perfil=f"{URL}/familia/{FAMILIA}/perfil"
             async def abrir():
                 await page.goto(perfil);await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
-                return page.locator("[data-version]")
+                return page.locator("[data-version]:visible")
             async def auditar(paso):
                 await page.add_script_tag(path=os.environ["NORKA_AXE"])
                 v=await page.evaluate("async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,nodos:v.nodes.map(n=>n.target)}))")

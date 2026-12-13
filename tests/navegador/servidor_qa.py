@@ -199,8 +199,9 @@ for ident,cuenta,nombre in [(INTEGRANTE_GESTION,CUENTA_GESTION,"QA Mar"),(OTRO_G
 tablas["personas_a_cargo"].append(dict(base,id=PERSONA_GESTION,familia_id=FAMILIA_GESTION,tipo="hogar",nombre="El hogar",color="ambito-hogar",icono="puerta"))
 tablas["ambitos"].append(dict(id=AMBITO_GESTION,familia_id=FAMILIA_GESTION,nombre="Hogar",nombre_base="Hogar",color="ambito-hogar",icono="puerta",orden=1,exige_plazo=False,revision=0,archivada=False))
 tablas["responsabilidades"].append(dict(id=RESP_GESTION,familia_id=FAMILIA_GESTION,titulo="QA ordenar patio",persona_a_cargo_id=PERSONA_GESTION,ambito_id=AMBITO_GESTION,titular_id=INTEGRANTE_GESTION,estado="activa",revision=0,recurrencia=None,minutos_estimados=15,seguimiento_meses=None,telefono="+56911111111",enlace="https://example.invalid/qa",plantilla=None))
-for n,titulo in enumerate(["QA llamar al jardín","QA ordenar la mesa","QA preparar materiales"]):
-    tablas["tareas"].append(dict(id=f"00000000-0000-4000-8000-{820+n:012d}",familia_id=FAMILIA_GESTION,titulo=titulo,persona_a_cargo_id=PERSONA_GESTION,ambito_id=AMBITO_GESTION,ejecutor_id=INTEGRANTE_GESTION,plazo_fecha=(HOY_CHILE+timedelta(days=n-1)).isoformat(),plazo_hora=None,estado="pendiente",por_revisar=False,revision=0,responsabilidad_id=RESP_GESTION,minutos_estimados=15,cerrada_por=None,cerrada_en=None,creado_en=ahora.isoformat()))
+# Las tres caen siempre en la semana en curso (lunes, hoy y domingo), como en 3.4: el avance «0 de 3» vale cualquier día.
+for n,(titulo,fecha) in enumerate([("QA llamar al jardín",LUNES),("QA ordenar la mesa",HOY_CHILE),("QA preparar materiales",LUNES+timedelta(days=6))]):
+    tablas["tareas"].append(dict(id=f"00000000-0000-4000-8000-{820+n:012d}",familia_id=FAMILIA_GESTION,titulo=titulo,persona_a_cargo_id=PERSONA_GESTION,ambito_id=AMBITO_GESTION,ejecutor_id=INTEGRANTE_GESTION,plazo_fecha=fecha.isoformat(),plazo_hora=None,estado="pendiente",por_revisar=False,revision=0,responsabilidad_id=RESP_GESTION,minutos_estimados=15,cerrada_por=None,cerrada_en=None,creado_en=ahora.isoformat()))
 
 PERSONA_GESTION_NINA="00000000-0000-4000-8000-000000000813"
 SALUD_GESTION="00000000-0000-4000-8000-000000000814"
