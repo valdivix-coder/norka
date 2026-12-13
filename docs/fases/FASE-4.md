@@ -1,5 +1,27 @@
 # Fase 4 · Reparto
 
+## 13-dic-2026 · V8-4 cerrada por validación física · integración A4 autorizada
+
+Mensaje de la propietaria al ejecutor, 13-dic-2026, transcripción literal:
+
+> He realizado las pruebas A, B y C en mi iPhone,
+> en tema claro y oscuro.
+>
+> Todas funcionan correctamente.
+>
+> Apruebo el cierre de V8-4 y autorizo continuar
+> con la integración de A4 y posteriormente V8-5.
+
+**V8-4 cerrada**: navegación al primer toque, voz y permanencia de Entendí ante preguntas, selección, Deshacer, frecuencia semanal y edición confirmadas por la propietaria en ambos temas. Se satisface la puerta física de A4.9. **5/12 entregas V8 (41,7 % simple de entregas)**. El avance transversal sigue en **43 % ponderado (11/30 hitos)**. La fase 4 general continúa abierta.
+
+Comprobación local previa al commit documental: vuelve a exceder 5000 ms la misma prueba de fronteras (6139 ms). Se conserva como limitación ambiental ya resuelta por el auditor, sin relanzar ni tocar pruebas. La comprobación canónica de este registro será la CI normal antes de integrar.
+
+A4 conserva las siete huellas A4.5, 7 archivos técnicos y 448 líneas. Código combinado probado @348026e: arnés 49155544096 success (1001/1001, 91 archivos), navegador 49155544123 success (21 guiones, cuatro combinaciones, axe 0, errores JS 0). Registro documental @d50745f: arnés 49158370877 success. Dictamen S-5 incorporado @5ba2de1: tiempo agotado local ambiental, sin cambiar prueba ni límite. Las puntas fase-4/main verificadas antes de integrar son eb96fd9, ancestro de esta rama.
+
+Se autoriza y prepara el avance rápido de fase-4 hasta el commit de este registro, comprobación de CI del commit integrado y luego main según DECISION-PUBLICACION. El SHA final, runs, publicación y cierre del PR #13 se consignan en el informe de entrega, sin presumir resultados. PR #12 no se integra. Sin Gemini, migraciones ni lecturas familiares reales. La confirmación física procede exclusivamente del mensaje anterior.
+
+**Parada A4.9:** no iniciar V8-5 en esta respuesta. Autorización posterior de V8-5 recibida, sin volver a pedirla. Su primer punto será resolver el refresco de Hoy con prueba de regresión, después la vista previa y Por revisar de un toque. Vuelta atrás: revertir A4 mediante nuevo commit y revisión conforme a DECISION-PUBLICACION, sin reescribir historia, datos, DDL ni variables.
+
 ## 13-dic-2026 · S-5 resuelta · A4 verde sobre fase-4 publicada, en espera de la prueba física
 
 Dictamen del auditor recibido el 13-dic-2026 e incorporado por avance rápido desde `claude/dictamen-s5-v8-4-1` **@5ba2de19de3a41b1677affc9c23d21e6c1603c79**; resolución íntegra en [CONSULTAS-AUDITOR](../inteligencia/CONSULTAS-AUDITOR.md). No requiere cambios de código, pruebas, límites ni configuración. Esta entrada documental conserva los antecedentes de la parada sin sustituirlos.
