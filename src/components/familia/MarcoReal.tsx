@@ -8,6 +8,7 @@ import { useDictado } from "@/components/voz/useDictado";
 import { GrabadoraVoz } from "@/components/laboratorio/GrabadoraVoz";
 import { Marco } from "@/components/recorrido/MarcoRecorrido";
 import {TarjetaEntendi} from "./TarjetaEntendi";
+import {cierraSola,ESPERA_CIERRE_VOZ_MS} from "@/core/usecases/cierre-entendi";
 import {entenderCapturaAccion,ajustarResultadoAccion,deshacerEntendidasAccion,editarEntendidaAccion} from "@/app/familia/entender-acciones";
 import {proponerObjetoAccion} from "@/app/familia/propuestas-acciones";
 import {datosAjuste,fichaTrasAjuste,cambiosDeshacer,contextoLocal,type ContextoComprension,type FichaEntendida,type AjustePrevio} from "@/core/usecases/comprension";
@@ -62,7 +63,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   const tocadaEntendida=useRef(false),ultimaComprension=useRef(0);
   const contextoActual=useRef(contextoComprension);
   useLayoutEffect(()=>{contextoActual.current=contextoComprension;});
-  useEffect(()=>{if(!entendidas||origenEntendida!=="voz")return;const reloj=setTimeout(()=>{if(!tocadaEntendida.current)ponerEntendidas(null);},5000);return()=>clearTimeout(reloj);},[entendidas,origenEntendida]);
+  useEffect(()=>{if(!entendidas||!cierraSola(entendidas,origenEntendida))return;const reloj=setTimeout(()=>{if(!tocadaEntendida.current)ponerEntendidas(null);},ESPERA_CIERRE_VOZ_MS);return()=>clearTimeout(reloj);},[entendidas,origenEntendida]);
   const [resultado,ponerResultado]=useState<TareaCapturada|null>(null);
   const [objetivo,ponerObjetivo]=useState<{tarea:TareaCapturada;descartar:boolean}|null>(null);
   const editando=objetivo!==null||editandoEntendida!==null;
