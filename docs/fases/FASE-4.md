@@ -209,3 +209,15 @@ dc5c96412ba41102ff95b8d13be6259bf9f40c0c21ce0fc195ea2b22b29b2bfd  supabase/verif
 f0d4b3b609c54ff0398bd947c8ad601f95043c428fea767c7159716612e3a9b7  supabase/verificaciones/0022_despues.sql
 2697c0dd28da2f49b5e1897dfbfe3ecdfcecccf633ec62ad823c6d95f3fa055f  supabase/verificaciones/0022_prueba.sql
 ```
+
+## Registro · 13-dic-2026 · Publicación en la app, «Entendí» por voz, versión visible y elegir familia
+
+Pedido de la propietaria: «El modelo ejecutor no está funcionando por temas de señal, así que ejecuta tú la acción para que pueda estar funcional en el icono que yo vaya a instalar.» Ejecutado por el auditor según [DECISION-PUBLICACION](DECISION-PUBLICACION.md).
+
+- Integrados en fase-4 (cherry-pick, sin conflictos): decisión de publicación (8ccf59e), versión en Perfil (5d7206a, [VERSION-VISIBLE](VERSION-VISIBLE.md)), «Entendí» no se cierra por voz con pregunta pendiente (99c6c06, [AJUSTE-ENTENDI-VOZ](AJUSTE-ENTENDI-VOZ.md)) y etiqueta real «v1.15 · 13 dic 2026 · <commit>» (49505f5).
+- La CI del navegador falló en 49505f5 por dos causas de las pruebas, no de la app: (1) los datos sintéticos de 3.7 ponían una tarea «mañana», que los domingos cae en la semana siguiente (la app mostraba correctamente «0 de 2»); se anclan a lunes/hoy/domingo como en 3.4 y la comprobación sigue exigiendo «0 de 3»; (2) `version.py` encontraba también la copia oculta que Next deja al transmitir; se acota a `:visible`. Commit 029fa92: arnés, navegador y Vercel **success**; `main` avanzado 33606f1 → 029fa92 (solo avance rápido); producción **dpl_BrUHhcV1hveH7fEDMexr7GUBtwaK READY**, alias norka-kappa.vercel.app apunta a ella.
+- Prueba de la propietaria en norka-kappa: la tarjeta asigna ámbito y fecha y ofrece elegir para quién es.
+- **Elegir familia** ([ELEGIR-FAMILIA](ELEGIR-FAMILIA.md)): «Tu cuenta» lista las familias de la cuenta cuando hay más de una, con la abierta marcada; Perfil ofrece «Cambiar de familia». Sin migraciones ni cambios de datos. Arnés local con 3 pruebas nuevas; `ELEGIR_FAMILIA_APROBADO` en 390/360 × oscuro/claro, axe 0. Renombrar (administrador) queda como tarea siguiente; salir o eliminar una familia es la 10.2 y requiere autorización y migración.
+
+Sin Gemini, sin lecturas de texto familiar real (solo metadatos), sin migraciones. Avance sin cambios: 43 % (11/30); no se acredita ningún hito. NO VERIFICADO: iPhone físico tras reinstalar. Vuelta atrás: Vercel Instant Rollback a dpl_4yPp2UQo6VmS9md5ZqHaFUQseNMB, o `git revert` de los commits citados.
+

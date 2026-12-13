@@ -209,6 +209,19 @@ tablas["personas_a_cargo"].append(dict(base,id=PERSONA_GESTION_NINA,familia_id=F
 tablas["ambitos"].append(dict(id=SALUD_GESTION,familia_id=FAMILIA_GESTION,nombre="Salud",nombre_base="Salud",color="ambito-salud",icono="cruz",orden=2,exige_plazo=True,revision=0,archivada=False))
 
 
+# Elegir familia: una cuenta en dos familias independientes (no toca las demás).
+CUENTA_DOS="00000000-0000-4000-8000-000000000a02"
+FAMILIAS_DOS=[("00000000-0000-4000-8000-000000000a11","Familia QA Ríos"),("00000000-0000-4000-8000-000000000a21","Familia QA Valle")]
+TOKEN_DOS="k"*43
+tablas["sesiones"].append(dict(tablas["sesiones"][0],cuenta_id=CUENTA_DOS,hash_token=hashlib.sha256(TOKEN_DOS.encode()).hexdigest()))
+tablas["cuentas"].append(dict(id=CUENTA_DOS,nombre="QA Sol",correo="dos@example.invalid"))
+for n,(fam,nombre) in enumerate(FAMILIAS_DOS):
+    pre=fam[:-2]
+    tablas["familias"].append(dict(id=fam,nombre=nombre))
+    tablas["integrantes"].append(dict(tablas["integrantes"][0],id=pre+"05",cuenta_id=CUENTA_DOS,familia_id=fam,nombre="QA Sol",cuentas={"nombre":"QA Sol"},familias={"nombre":nombre}))
+    tablas["personas_a_cargo"].append(dict(base,id=pre+"03",familia_id=fam,tipo="hogar",nombre="El hogar",color="ambito-hogar",icono="puerta"))
+    tablas["ambitos"].append(dict(id=pre+"04",familia_id=fam,nombre="Hogar",nombre_base="Hogar",color="ambito-hogar",icono="puerta",orden=1,exige_plazo=False,revision=0,archivada=False))
+
 # 3.8: familia independiente para fichas de pago. Datos bancarios inventados (RUT de ejemplo, dominio .invalid).
 FAMILIA_PAGOS="00000000-0000-4000-8000-000000000901"
 CUENTA_PAGOS="00000000-0000-4000-8000-000000000902"

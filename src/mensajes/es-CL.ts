@@ -469,7 +469,16 @@ export const familia = {
     fallo: "Algo salió mal de nuestro lado. Intenta de nuevo en un momento.",
   },
   meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
-  cuenta: { miFamilia: "Mi familia", crearFamilia: "Crear mi familia" },
+  cuenta: {
+    miFamilia: "Mi familia",
+    crearFamilia: "Crear mi familia",
+    tusFamilias: "Tus familias",
+    ayudaFamilias: "Elige con cuál trabajar. remo recuerda la última que abriste.",
+    abiertaAhora: "Abierta ahora",
+    sinNombre: "Familia sin nombre",
+    abrir: (nombre: string, actual: boolean) => (actual ? `Abrir ${nombre}, abierta ahora` : `Abrir ${nombre}`),
+    cambiar: "Cambiar de familia",
+  },
 } as const;
 
 export const laboratorio = {
