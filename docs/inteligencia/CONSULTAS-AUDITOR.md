@@ -1,6 +1,35 @@
 # Consultas al auditor
 
-## 13-dic-2026 · S-5 · tiempo agotado en fronteras al conservar A4 sobre fase-4 publicada (pendiente)
+## 13-dic-2026 · S-5 · tiempo agotado en fronteras al conservar A4 sobre fase-4 publicada (respondida)
+
+### Dictamen del auditor (13-dic-2026) · S-5 resuelta sin cambios de código ni de pruebas
+
+**Veredicto:** la CI normal del commit combinado **348026ebb4ffe187a1a334ca798ff343b6293843** es la comprobación canónica, y **pasa**. El tiempo agotado local es **ambiental**: no lo causa A4 y no se corrige. No se autoriza ningún cambio en `fronteras.test.mjs`, su límite de 5000 ms, `vitest`/`eslint` ni el ejecutor del arnés.
+
+Comprobado por el auditor, no por declaración:
+
+| Control | Resultado |
+|---|---|
+| Arnés [49155544096](https://github.com/valdivix-coder/norka/actions/runs/49155544096) | **success**, intento 1; **1001/1001, 91 archivos**; `fronteras.test.mjs` 20 pruebas en 2700 ms |
+| Navegador completo [49155544123](https://github.com/valdivix-coder/norka/actions/runs/49155544123) | **success**, intento 1; `ejecutar.sh` con `set -euo pipefail` y **21 guiones** (los 19 heredados más `version.py` y `elegir-familia.py`); «Arnés completo aprobado.» 1001/1001; `ENTENDI_APROBADO` con **pasos 1–8 y 6a–6d** en 390/360 × oscuro/claro, axe 0, `errores_js=[]`; `VERSION_APROBADA`, `ELEGIR_FAMILIA_APROBADO` |
+| Padres de 348026e | 22fd3f7 (A4) y eb96fd9 (fase-4 publicada) |
+| Código distinto de eb96fd9 fuera de `docs/` | exactamente los **7 archivos** de A4.3; **440+8 = 448 líneas** (≤ 450, S-14) |
+| Huellas SHA-256 de los 7 archivos | idénticas a la tabla de ENCARGO-IA-V8 (A4.5) en `claude/adenda-v8-4-1`; `adenda-a4.diff.txt` = `6624d45f…aef56` |
+| Arnés local del auditor sobre 348026e (4 CPU) | `npm run arnes` dos veces: **1001/1001, 91 archivos**, ~7,2 s; la prueba de fronteras sola, 2379 ms |
+
+Diagnóstico: la prueba que se agotó lanza `eslint.lintFiles` sobre todo `src/core` con un ESLint nuevo; A4 añade dos archivos pequeños al núcleo. En el runner canónico y en el entorno del auditor tarda entre 2,4 y 2,7 s. Los 5584, 7807 y 6650 ms del ejecutor (incluida la corrida con `taskset -c 0`, un solo núcleo) reflejan la carga de su máquina, no un defecto. Se registra como **limitación del entorno local** y no como falla del arnés. NO VERIFICADO: la causa concreta en la máquina del ejecutor (CPU, memoria u otros procesos); no hace falta averiguarla para continuar.
+
+**Encargo ejecutable (en este orden, una respuesta):**
+
+1. `git fetch origin claude/dictamen-s5-v8-4-1` y avanzar `ejecutor/v8-4-1-barrera` por **avance rápido** hasta su punta (solo agrega este dictamen). No reescribir historia.
+2. Agregar en `docs/AHORA.md`, `docs/IMPLEMENTATION_STATUS.md` y `docs/fases/FASE-4.md` una entrada «13-dic-2026 · S-5 resuelta · A4 verde sobre fase-4 publicada, en espera de la prueba física», con: SHA 348026e, los dos run ids y sus resultados de la tabla, las siete huellas «idénticas», 7 archivos/448 líneas, y la línea literal: «Tiempo agotado local en fronteras.test.mjs (5584/7807/6650 ms) documentado como limitación del entorno; CI canónica 2700 ms; prueba y límite intactos.» Sin tocar código, pruebas ni configuración.
+3. Push de la rama. Si la CI de ese commit documental vuelve a ejecutarse, solo se registra su resultado; **no se relanza a ciegas**. Si fallara, se detiene con S-5 citando el registro.
+4. **Punto de parada.** No integrar en `fase-4` ni avanzar `main`. No cerrar el PR #13. No empezar V8-5.
+
+**Sigue vigente A4.9:** A4 se integra (avance rápido de `fase-4` hasta la punta de esta rama, CI en el commit integrado y después `main` según DECISION-PUBLICACION) **solo** cuando conste, con sus palabras, la aprobación física de V8-4 en **claro y oscuro** por la propietaria. Si en el ínterin `fase-4` avanza de nuevo, A4 se vuelve a conservar sobre la nueva punta con el mismo procedimiento y las mismas huellas, y requiere CI nueva.
+
+No se acreditan hitos ni porcentajes: **43 % (11/30)** y **4/12 V8** sin cambios. No se autorizan Gemini, migraciones, cambios del motor, contratos, corpus, prompts, validadores, datos familiares reales ni V8-5.
+
 
 ```text
 CONSULTA AL AUDITOR · 2026-12-13 · señal S-5
