@@ -1,5 +1,19 @@
 # Consultas al auditor
 
+## 13-dic-2026 · S-5 · tiempo agotado en fronteras al conservar A4 sobre fase-4 publicada (pendiente)
+
+```text
+CONSULTA AL AUDITOR · 2026-12-13 · señal S-5
+Rama: ejecutor/v8-4-1-barrera. Padres de la combinación: A4 @22fd3f7df8e2e7d76b9fa9b95fea2ac2dd81aae7 y fase-4 publicada @eb96fd93a532fb2b912f92928c3baf153c79c8f8. El SHA de la punta que contiene esta consulta consta en el historial de esta rama.
+Contexto: A4.9 exige rehacer A4 sobre el arreglo de la prueba física; se conservan autocierre por voz, versión y selección de familia. Las siete huellas A4.5 siguen idénticas; diferencia técnica vs fase-4: solo siete archivos A4, 448 líneas. Sin integración ni publicación.
+Qué pasó: TypeScript y linter pasan. Dos npm run arnes: 1000 passed / 1 failed (1001), 90 passed / 1 failed archivos (91). Única falla: tests/arnes/fronteras.test.mjs:16, TestTimeoutError: Test timed out in 5000ms, en eslint.lintFiles del núcleo; 5584 y 7807 ms. Diagnóstico taskset -c 0 npm run arnes: igual resultado, 6650 ms. Ninguna prueba ni límite fueron modificados. Causa exacta NO VERIFICADA; no afirmar infracción de arquitectura ni atribuirlo definitivamente al runner.
+Evidencia previa, distinta base: A4 @22fd3f7, arnés 49033132882 success y navegador 49033132843 success, 986/986 y 19 scripts. La base posterior añade 15 pruebas y 2 scripts: exige comprobar 1001 pruebas y 21 scripts, sin eliminar los heredados. No presentar las CI antiguas como comprobación de esta combinación.
+Qué propongo: comprobar la CI normal del commit de esta combinación, sin relanzadas a ciegas ni cambios en pruebas. Si pasa, conservar esa evidencia del entorno canónico y documentar el timeout local; si falla, que el auditor determine la corrección admisible y su alcance. Mantener la puerta física independiente.
+Alternativas: 1) verificación en el runner canónico con las pruebas intactas (recomendada); 2) diagnóstico de rendimiento autorizado por el auditor, con límite y aserciones intactos; cualquier cambio de prueba/configuración requiere dictamen expreso, no hacerlo por nuestra cuenta.
+Qué NO hice: no amplié timeout, no omití pruebas, no cambié configuración ni huellas A4; sin motor/contratos/corpus/SQL, Gemini, datos reales, integración fase-4/main, cierre PR13 ni V8-5. Se detuvieron nuevos intentos locales; build/navegador de esta combinación NO VERIFICADOS. 43 %/11 de 30 y 4/12 V8 sin cambios; falta cierre físico V8-4 claro/oscuro.
+Pregunta: ¿Confirmas usar la CI normal del commit combinado como comprobación canónica manteniendo todas las pruebas y límites, o qué diagnóstico/corrección exactos autorizas si también falla allí? La entrada obligatoria en CONSULTAS se agrega por ENCARGO-EJECUTOR §6; no amplía los siete archivos técnicos de A4.
+```
+
 ## 12-dic-2026 · S-10 · propuesta V8-4.1, consolidación semántica (respondida)
 
 Respuesta del auditor (12-dic-2026): D1 aprobado mínimo (barrera antes de aplicar; bandeja con SQL diferida); D2 aprobado (igualdad exacta con el plan visto, sin emparejamiento aproximado); D3 rechazado persistir ajustes ahora, se mantiene el descarte con aviso; D4 aprobado parcial por abstención, analizador nuevo diferido tras V8-8; D5 aprobado parcial (monto solo con cifras, duda de hora «Por revisar»; guardar montos y hora de recurrencia rechazados); D6 aprobado mínimo (campo `intencion` informativo en V8-8; 50 casos y umbrales intactos); D7 aprobado (olvidar = solo pistas; contexto incompleto aceptado; sin afirmar voz local); D8 aprobado (adenda A4, 7 archivos/450 líneas; matriz sincronizada a 43 % sin acreditar). Ver ENCARGO-IA-V8, «Adenda A4 · V8-4.1». PR #13 aceptado como evidencia diagnóstica, no como aceptación; entra a fase-4 solo con A4 y tras la prueba física de V8-4. Sin Gemini, migraciones ni cambios de contratos congelados.

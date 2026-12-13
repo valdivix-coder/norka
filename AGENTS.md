@@ -14,7 +14,7 @@
 - **La primera respuesta es solo la Fase 0 (sección 13.0 del prompt maestro), sin código.**
 - **Nunca inventes** datos, APIs, precios ni políticas. Lo que no pudiste comprobar va como «NO VERIFICADO: …» con la forma de comprobarlo. Nunca digas «listo» sin evidencia.
 - Si algo no está escrito, **pregunta** (regla 0.7 del prompt maestro). No lo decidas solo.
-- **Ramas:** cada fase va en su rama (`fase-0`, `fase-1`, …). Nada se fusiona en `main` sin su aprobación escrita.
+- **Ramas y publicación:** cada fase va en su rama (`fase-0`, `fase-1`, …). Desde el 12-dic-2026, por decisión escrita de la propietaria, cada integración en la rama de fase con comprobaciones verdes avanza también `main` al mismo commit (solo avance rápido), y Vercel la publica en la app del ícono. No se usan vistas previas ni se agregan direcciones en Supabase. Detalle: [DECISION-PUBLICACION](docs/fases/DECISION-PUBLICACION.md).
 - **Marca:** logotipo «remo» e isotipo «Horizonte», ya decididos. Se copian de los archivos de `docs/marca/svg/` (son el código de la sección 3.4 de la guía; no copies el código desde el PDF, porque se corta). Nunca se redibujan, optimizan ni modifican. Todo se dibuja con el componente `Marca`.
 - **Reacciones:** son 5 y todas de apoyo. No existe «Tengo una duda» ni la cara con monóculo.
 - **Buen trato:** la app habla de tareas, no de personas, y no toma partido. Sirve igual a adultos separados. Palabras prohibidas y reglas: sección 6.19.

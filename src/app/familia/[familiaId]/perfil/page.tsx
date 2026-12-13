@@ -1,3 +1,4 @@
+import {VersionApp} from "@/components/familia/VersionApp";
 import {ContactoIntegrante} from "@/components/familia/ContactoFamilia";
 import { ControlMedicionCaptura } from "@/lib/medicion-captura-web";
 import { accesoLaboratorio } from "@/lib/familia/laboratorio";
@@ -31,8 +32,10 @@ export default async function Perfil({
   if (!cuenta) redirect("/entrar");
   if (!uuid.test(familiaId)) notFound();
   let yo;
+  let variasFamilias = false;
   try {
     ({ yo } = await verFamilia(cuenta, familiaId, almacenFamilias()));
+    variasFamilias = (await almacenFamilias().familiasDeCuenta(cuenta)).length > 1;
   } catch (e) {
     if (e instanceof NoEsIntegrante) notFound();
     throw e;
@@ -92,6 +95,12 @@ export default async function Perfil({
           {m.perfil.guardar}
         </button>
       </form>
+      {variasFamilias && (
+        <Link className={`${s.boton} ${s.ancho}`} href="/cuenta">
+          {m.cuenta.cambiar}
+        </Link>
+      )}
+      <VersionApp/>
       <AjustesRecorrido/>
       <Link className={`${s.boton} ${s.texto}`} href={`/familia/${familiaId}`}>
         {m.perfil.volver}

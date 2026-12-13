@@ -1,5 +1,24 @@
 # Fase 4 · Reparto
 
+## 13-dic-2026 · A4 sobre eb96fd9: parada S-5, sin integración
+
+Se completó la combinación en la rama ejecutora, conservando las siete huellas exactas de A4 y todos los arreglos publicados de fase-4 @eb96fd9. **No está aceptada esta combinación**: TypeScript y linter pasan, pero `npm run arnes` termina con **1 failed / 1000 passed (1001), 1 failed / 90 passed (91 archivos)**. La única falla es `tests/arnes/fronteras.test.mjs:16`, `TestTimeoutError: Test timed out in 5000ms`, al ejecutar `eslint.lintFiles` del núcleo: 5584 ms y 7807 ms en dos ejecuciones normales. Una comprobación diagnóstica con afinidad de una CPU (`taskset -c 0 npm run arnes`) conserva el límite y las aserciones y falla igual, 6650 ms. No hay infracción de fronteras informada antes del vencimiento; la causa exacta y su reproducibilidad en CI están **NO VERIFICADAS**. No se cambian pruebas, tiempos, configuración, dependencias ni código aprobado. Parada S-5; sin más reintentos locales.
+
+Registros locales: `/tmp/remo-a4-actual-arnes.log`, `/tmp/remo-a4-actual-arnes-2.log`, `/tmp/remo-a4-arnes-un-cpu.log`. La evidencia verde anterior (22fd3f7: arnés 49033132882 y navegador 49033132843) no acredita la combinación actual. No se repitieron build ni navegador sobre esta combinación tras la parada; faltan comprobaciones de su commit. SQL no aplica: sin cambios supabase. Se conserva el trabajo en un commit de la rama ejecutora para revisión; nunca se integra un commit rojo ni se cambia main/fase-4/producción. Consulta documentada conforme al §6 de ENCARGO-EJECUTOR, sin ampliar el alcance técnico de A4 (7 archivos, 448 líneas).
+
+Continúa la puerta física de V8-4: falta confirmación literal en claro y oscuro, incluida la corrección de voz publicada. **43 % (11/30), 4/12 V8**; no se acredita ni inicia V8-5. La vuelta atrás sigue siendo conservar las ramas publicadas y revertir en una rama nueva si lo ordena el auditor; no se aplica DDL ni se altera el historial.
+
+## 13-dic-2026 · A4 retomada sobre fase-4 publicada · sin integrar, falta cierre físico
+
+Al retomar, A4 @22fd3f7 ya tenía **arnés 49033132882 y navegador completo 49033132843 success** (986/986, 88 archivos y 19 scripts; primera ejecución normal). Build y contraprueba aprobados; Vercel dpl_5AgwfXCQZUFPTH4YFjBJzkLYekon READY, target null. Es la evidencia de la base anterior, no de los cambios posteriores.
+
+Mientras tanto, el auditor publicó otros avances: **fase-4 y main @eb96fd93a532fb2b912f92928c3baf153c79c8f8**, con corrección del autocierre por voz, versión visible, datos de navegador ajustados a semana civil y selección de familia. Se conserva íntegro ese trabajo. Conforme a A4.9 («A4 espera y se rehace sobre el arreglo»), se incorpora fase-4 actual **solo en ejecutor/v8-4-1-barrera**, sin rebase, push forzado ni cambios en main/fase-4. Solo hubo conflictos en AHORA/IMPLEMENTATION_STATUS: se conservaron ambos registros históricos. **Las siete huellas técnicas de A4 siguen idénticas**; no se corrige a mano ningún archivo aprobado. Se repiten arnés/build y navegador completo sobre la combinación; los totales incluirán las nuevas pruebas heredadas de versión/familias y los resultados se informarán al terminar. No se presentan como si fueran la antigua base 986/19.
+
+La instrucción vigente de uso de la propietaria está en **DECISION-PUBLICACION.md**: teléfono mediante el ícono/la dirección única **https://norka-kappa.vercel.app**, sin pedir vistas previas distintas. Esta rama no se publica ni integra mientras falte la puerta física. El registro de una prueba parcial de la tarjeta no equivale a aprobación completa en **oscuro y claro** ni a cierre de V8-4. A4 no requiere otra prueba física propia. PR #13 sigue abierto hasta la integración condicionada; PR #12 no se integra. No se inicia V8-5; su primer trabajo sigue siendo el refresco de Hoy de A4.9.
+
+**43 % (11/30), 4/12 V8**, sin acreditación nueva; matriz y fe de erratas N07 de A4 conservadas. Sin Gemini, DDL/migraciones, edición del motor/contratos/corpus ni acceso familiar real. NO VERIFICADO: confirmación física completa e integración A4. Vuelta atrás de esta preparación: conservar fase-4/main publicados, descartar/revertir el merge solo en la rama ejecutora mediante commit nuevo si fuera necesario; nunca reescribir referencias remotas ni retirar avances ajenos. El informe de entrega registra SHA y CI finales de esta rama.
+
+
 ## 12-dic-2026 · Adenda A4 / V8-4.1 preparada en rama · integración pendiente de teléfono
 
 Dictamen oficial **S-10 D1–D8 resuelto por Adenda A4** de ENCARGO-IA-V8, rama claude/adenda-v8-4-1 @443cb16. Rama ejecutora **ejecutor/v8-4-1-barrera** desde esa punta, que contiene fase-4 @33606f1 y el PR #13 @3ca148c. Las propuestas anteriores se conservan como antecedentes: rigen las decisiones A4, incluido el descarte offline actual (sin persistencia nueva) y el rechazo de sobre con offsets. No se implementa V8-5.
@@ -256,3 +275,15 @@ dc5c96412ba41102ff95b8d13be6259bf9f40c0c21ce0fc195ea2b22b29b2bfd  supabase/verif
 f0d4b3b609c54ff0398bd947c8ad601f95043c428fea767c7159716612e3a9b7  supabase/verificaciones/0022_despues.sql
 2697c0dd28da2f49b5e1897dfbfe3ecdfcecccf633ec62ad823c6d95f3fa055f  supabase/verificaciones/0022_prueba.sql
 ```
+
+## Registro · 13-dic-2026 · Publicación en la app, «Entendí» por voz, versión visible y elegir familia
+
+Pedido de la propietaria: «El modelo ejecutor no está funcionando por temas de señal, así que ejecuta tú la acción para que pueda estar funcional en el icono que yo vaya a instalar.» Ejecutado por el auditor según [DECISION-PUBLICACION](DECISION-PUBLICACION.md).
+
+- Integrados en fase-4 (cherry-pick, sin conflictos): decisión de publicación (8ccf59e), versión en Perfil (5d7206a, [VERSION-VISIBLE](VERSION-VISIBLE.md)), «Entendí» no se cierra por voz con pregunta pendiente (99c6c06, [AJUSTE-ENTENDI-VOZ](AJUSTE-ENTENDI-VOZ.md)) y etiqueta real «v1.15 · 13 dic 2026 · <commit>» (49505f5).
+- La CI del navegador falló en 49505f5 por dos causas de las pruebas, no de la app: (1) los datos sintéticos de 3.7 ponían una tarea «mañana», que los domingos cae en la semana siguiente (la app mostraba correctamente «0 de 2»); se anclan a lunes/hoy/domingo como en 3.4 y la comprobación sigue exigiendo «0 de 3»; (2) `version.py` encontraba también la copia oculta que Next deja al transmitir; se acota a `:visible`. Commit 029fa92: arnés, navegador y Vercel **success**; `main` avanzado 33606f1 → 029fa92 (solo avance rápido); producción **dpl_BrUHhcV1hveH7fEDMexr7GUBtwaK READY**, alias norka-kappa.vercel.app apunta a ella.
+- Prueba de la propietaria en norka-kappa: la tarjeta asigna ámbito y fecha y ofrece elegir para quién es.
+- **Elegir familia** ([ELEGIR-FAMILIA](ELEGIR-FAMILIA.md)): «Tu cuenta» lista las familias de la cuenta cuando hay más de una, con la abierta marcada; Perfil ofrece «Cambiar de familia». Sin migraciones ni cambios de datos. Arnés local con 3 pruebas nuevas; `ELEGIR_FAMILIA_APROBADO` en 390/360 × oscuro/claro, axe 0. Renombrar (administrador) queda como tarea siguiente; salir o eliminar una familia es la 10.2 y requiere autorización y migración.
+
+Sin Gemini, sin lecturas de texto familiar real (solo metadatos), sin migraciones. Avance sin cambios: 43 % (11/30); no se acredita ningún hito. NO VERIFICADO: iPhone físico tras reinstalar. Vuelta atrás: Vercel Instant Rollback a dpl_4yPp2UQo6VmS9md5ZqHaFUQseNMB, o `git revert` de los commits citados.
+

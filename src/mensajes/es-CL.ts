@@ -469,7 +469,16 @@ export const familia = {
     fallo: "Algo salió mal de nuestro lado. Intenta de nuevo en un momento.",
   },
   meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
-  cuenta: { miFamilia: "Mi familia", crearFamilia: "Crear mi familia" },
+  cuenta: {
+    miFamilia: "Mi familia",
+    crearFamilia: "Crear mi familia",
+    tusFamilias: "Tus familias",
+    ayudaFamilias: "Elige con cuál trabajar. remo recuerda la última que abriste.",
+    abiertaAhora: "Abierta ahora",
+    sinNombre: "Familia sin nombre",
+    abrir: (nombre: string, actual: boolean) => (actual ? `Abrir ${nombre}, abierta ahora` : `Abrir ${nombre}`),
+    cambiar: "Cambiar de familia",
+  },
 } as const;
 
 export const laboratorio = {
@@ -856,4 +865,17 @@ export const contactoFamilia={
  perfil:(nombre:string)=>`Hola ${nombre}`,
  tarea:(nombre:string,titulo:string,plazo:string|null)=>`Hola ${nombre}, te escribo por “${titulo}”${plazo?` (${plazo})`:''}.`,
  propuesta:(nombre:string,titulo:string)=>`Hola ${nombre}, te propuse “${titulo}” en remo.`,
+};
+
+// Versión de la app en Perfil (12-dic-2026): saber si el teléfono tiene lo último publicado.
+export const version = {
+  titulo: "Versión de remo",
+  enTuTelefono: (v: string) => `En tu teléfono: ${v}`,
+  ultima: (v: string) => `Última publicada: ${v}`,
+  comprobando: "Comprobando…",
+  alDia: "Estás al día.",
+  nueva: "Hay una versión nueva. Toca «Actualizar ahora».",
+  sinComprobar: "No se pudo comprobar. Revisa tu conexión.",
+  actualizar: "Actualizar ahora",
+  comprobar: "Volver a comprobar",
 };

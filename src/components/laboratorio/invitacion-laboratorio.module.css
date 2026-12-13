@@ -61,3 +61,10 @@
   color: var(--sobre-acento);
   border-color: transparent;
 }
+
+/* Cuenta: elegir entre varias familias. */
+.familias { display: grid; gap: var(--e-2); }
+.familias h2 { margin: 0; font: var(--peso-seccion) var(--t-16) / 1.3 inherit; }
+.familias ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-2); }
+.familias a { justify-content: space-between; text-align: start; }
+.familiaActual { font: var(--peso-secundario) var(--t-13) / 1.3 inherit; }
