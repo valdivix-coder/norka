@@ -1,0 +1,121 @@
+"""V8-8 · Modo examen de comprensión: hojas, guardar sin IA, repetida, nota, propuesta y borrar. Datos sintéticos."""
+import asyncio,json,os,ssl,urllib.request
+from pathlib import Path
+from playwright.async_api import async_playwright,expect
+from servidor_qa import FAMILIA_ENTENDI,TOKEN_ENTENDI,ANA_ENTENDI,PABLO_ENTENDI
+from red_qa import RedQA
+OUT=Path(os.environ["NORKA_QA_OUT"])
+REST="https://127.0.0.1:3193"
+SOFIA="00000000-0000-4000-8000-000000008103"
+def qa(ruta,datos=None):
+    req=urllib.request.Request(REST+ruta,data=json.dumps(datos if datos is not None else {}).encode(),headers={"Content-Type":"application/json","apikey":"qa-local"})
+    with urllib.request.urlopen(req,context=ssl._create_unverified_context()) as r:return json.load(r)
+async def main(red):
+    OUT.mkdir(parents=True,exist_ok=True);resultado={"casos":[],"errores_js":[]}
+    async with async_playwright() as p:
+        browser=await p.chromium.launch(executable_path=os.environ.get("REMO_QA_CHROMIUM"))
+        for ancho,tema in [(390,"oscuro"),(360,"oscuro"),(390,"claro"),(360,"claro")]:
+            qa("/qa/entendi-reset");print("COMBINACION",ancho,tema,flush=True)
+            ctx=await browser.new_context(viewport={"width":ancho,"height":850},is_mobile=True,has_touch=True)
+            await ctx.add_cookies([{"name":"norka_sesion","value":TOKEN_ENTENDI,"url":red.url,"httpOnly":True}])
+            page=await ctx.new_page();page.on("pageerror",lambda e:resultado["errores_js"].append(str(e)))
+            async def auditar(paso):
+                await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+                await page.add_script_tag(path=os.environ["NORKA_AXE"])
+                v=await page.evaluate("async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,nodos:v.nodes.map(n=>n.target)}))")
+                assert not v,{"ancho":ancho,"tema":tema,"paso":paso,"violaciones":v}
+                assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth"),{"paso":paso,"error":"desbordamiento horizontal"}
+            # Perfil lleva al examen.
+            await page.goto(f"{red.url}/familia/{FAMILIA_ENTENDI}/perfil")
+            await page.get_by_role("link",name="Examen de comprensión",exact=True).click()
+            await expect(page).to_have_url(f"{red.url}/familia/{FAMILIA_ENTENDI}/examen")
+            # Tres hojas antes de la primera frase.
+            hojas=page.get_by_role("region",name="Ver instrucciones")
+            await expect(hojas.get_by_text("Hoja 1 de 3")).to_be_visible()
+            await expect(page.get_by_text("Van 0 de 50",exact=True)).to_be_visible()
+            await auditar("hoja 1")
+            await page.screenshot(path=OUT/f"examen-{ancho}-{tema}-hoja-1.png",full_page=True)
+            await hojas.get_by_role("button",name="Siguiente").click();await expect(hojas.get_by_text("Hoja 2 de 3")).to_be_visible()
+            await hojas.get_by_role("button",name="Siguiente").click();await expect(hojas.get_by_text("Hoja 3 de 3")).to_be_visible()
+            await expect(hojas.get_by_text("Si la frase no lo dice, toca «No lo dice».",exact=False)).to_be_visible()
+            await page.screenshot(path=OUT/f"examen-{ancho}-{tema}-hoja-3.png",full_page=True)
+            await hojas.get_by_role("button",name="Empezar").click()
+            form=page.get_by_role("region",name="La frase")
+            await expect(form).to_be_visible()
+            # Sin IA: solo viene elegido el grupo con espacio; los datos parten en «No lo dice» y nada más.
+            grupo=form.get_by_role("group",name="Grupo")
+            await expect(grupo.get_by_role("button",name="Día a día")).to_have_attribute("aria-pressed","true")
+            marcados=await form.locator('button[aria-pressed="true"]').all_inner_texts()
+            assert marcados==["Día a día","No lo dice","No lo dice","No lo dice"],marcados
+            # Guardar con datos faltantes avisa y no envía (aria-disabled: el toque llega y explica qué falta).
+            await expect(form.get_by_role("button",name="Guardar frase")).to_have_attribute("aria-disabled","true")
+            await form.get_by_role("button",name="Guardar frase").click(force=True)
+            await expect(page.locator("p[role=alert]")).to_contain_text("Falta elegir")
+            assert qa("/qa/examen")==[]
+            # Una frase completa: primera persona, beneficia a Sofía, Salud, fecha y hora.
+            await form.get_by_role("textbox",name="La frase").fill("Tengo que llevar a la Sofi al dentista mañana a las 4")
+            await form.get_by_role("group",name="¿Qué quieres con esta frase?").get_by_role("button",name="Que quede algo por hacer").click()
+            accion=form.get_by_role("group",name="Cosa por hacer 1")
+            await accion.get_by_role("group",name="Tipo").get_by_role("button",name="Una vez").click()
+            await accion.get_by_role("group",name="A quién beneficia").get_by_role("button",name="Sofía").click()
+            await accion.get_by_role("group",name="Quién lo hace").get_by_role("button",name="Yo (Ana)").click()
+            await accion.get_by_role("group",name="Ámbito").get_by_role("button",name="Salud").click()
+            await accion.get_by_label("Fecha",exact=True).fill("2026-12-15")
+            await accion.get_by_label("Hora",exact=True).fill("16:00")
+            # Segunda cosa por hacer: una nota sin datos.
+            await form.get_by_role("button",name="Agregar otra cosa por hacer").click()
+            nota=form.get_by_role("group",name="Cosa por hacer 2")
+            await nota.get_by_role("group",name="Tipo").get_by_role("button",name="Solo un dato").click()
+            await expect(nota.get_by_text("Una nota no lleva a quién beneficia")).to_be_visible()
+            await auditar("formulario lleno")
+            await page.screenshot(path=OUT/f"examen-{ancho}-{tema}-formulario.png",full_page=True)
+            await form.get_by_role("button",name="Guardar frase").click()
+            await expect(page.get_by_role("status").filter(has_text="Frase guardada. Van 1 de 50.")).to_be_visible()
+            guardadas=qa("/qa/examen")
+            assert len(guardadas)==1 and guardadas[0]["grupo"]=="diaria" and guardadas[0]["intencion"]=="crear" and guardadas[0]["integrante_id"]==ANA_ENTENDI,guardadas
+            assert guardadas[0]["elementos"]==[
+                {"tipo":"tarea","persona_a_cargo_id":SOFIA,"ejecutor_id":ANA_ENTENDI,"ambito_id":"00000000-0000-4000-8000-000000008200","plazo_fecha":"2026-12-15","plazo_hora":"16:00"},
+                {"tipo":"nota","persona_a_cargo_id":None,"ejecutor_id":None,"ambito_id":None,"plazo_fecha":None,"plazo_hora":None}],guardadas
+            # El formulario queda limpio y la frase aparece en «Mis frases».
+            await expect(form.get_by_role("textbox",name="La frase")).to_have_value("")
+            mias=page.get_by_role("region",name="Mis frases")
+            await expect(mias.get_by_text("Tengo que llevar a la Sofi al dentista mañana a las 4")).to_be_visible()
+            await expect(mias.get_by_text("Día a día",exact=True)).to_be_visible()
+            # Repetida: se avisa y no se guarda.
+            await form.get_by_role("textbox",name="La frase").fill("tengo que llevar a la Sofi al dentista mañana a las 4")
+            await form.get_by_role("group",name="¿Qué quieres con esta frase?").get_by_role("button",name="Que quede algo por hacer").click()
+            await form.get_by_role("group",name="Cosa por hacer 1").get_by_role("group",name="Tipo").get_by_role("button",name="Una vez").click()
+            await form.get_by_role("button",name="Guardar frase").click()
+            await expect(page.locator("p[role=alert]")).to_have_text("Esa frase ya está en el examen. Escribe otra.")
+            assert len(qa("/qa/examen"))==1
+            # Propuesta en coordinación: quién lo hace no ofrece a quien escribe.
+            await form.get_by_role("group",name="Grupo").get_by_role("button",name="Coordinación").click()
+            await form.get_by_role("textbox",name="La frase").fill("Pablo, ¿puedes comprar la comida del Toby?")
+            await form.get_by_role("group",name="¿Qué quieres con esta frase?").get_by_role("button",name="Pedirle algo a la otra persona").click()
+            a1=form.get_by_role("group",name="Cosa por hacer 1")
+            await a1.get_by_role("group",name="Tipo").get_by_role("button",name="Se le pide al otro").click()
+            await expect(a1.get_by_role("group",name="Quién lo hace").get_by_role("button",name="Yo (Ana)")).to_have_count(0)
+            await a1.get_by_role("group",name="Quién lo hace").get_by_role("button",name="Pablo").click()
+            await a1.get_by_role("group",name="A quién beneficia").get_by_role("button",name="Toby").click()
+            await form.get_by_role("button",name="Guardar frase").click()
+            await expect(page.get_by_role("status").filter(has_text="Van 2 de 50")).to_be_visible()
+            g=qa("/qa/examen")
+            assert g[1]["grupo"]=="coordinacion" and g[1]["elementos"][0]["tipo"]=="propuesta" and g[1]["elementos"][0]["ejecutor_id"]==PABLO_ENTENDI and g[1]["elementos"][0]["ambito_id"] is None,g
+            await auditar("dos guardadas")
+            await page.screenshot(path=OUT/f"examen-{ancho}-{tema}-guardadas.png",full_page=True)
+            # Borrar la primera.
+            await mias.get_by_role("button",name="Borrar la frase «Tengo que llevar a la Sofi al dentista mañana a las 4»").click()
+            await expect(page.get_by_role("status").filter(has_text="Frase borrada.")).to_be_visible()
+            assert [f["grupo"] for f in qa("/qa/examen")]==["coordinacion"]
+            await expect(page.get_by_text("Van 1 de 50",exact=True)).to_be_visible()
+            # Al recargar, el estado viene del servidor y no se muestran las hojas otra vez.
+            await page.reload()
+            await expect(page.get_by_text("Van 1 de 50",exact=True)).to_be_visible()
+            await expect(page.get_by_role("region",name="La frase")).to_be_visible()
+            resultado["casos"].append({"ancho":ancho,"tema":tema,"axe":0})
+            await ctx.close()
+        await browser.close()
+    assert not resultado["errores_js"],resultado["errores_js"]
+    (OUT/"examen.json").write_text(json.dumps(resultado,ensure_ascii=False,indent=1))
+    print("EXAMEN_APROBADO",json.dumps(resultado,ensure_ascii=False))
+with RedQA(os.environ.get("NORKA_URL","http://127.0.0.1:3191")) as red:asyncio.run(main(red))

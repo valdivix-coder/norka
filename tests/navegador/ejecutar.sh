@@ -46,6 +46,7 @@ NORKA_URL=http://localhost:3191 "$PYTHON" tests/navegador/marca-remo.py
 "$PYTHON" tests/navegador/pagos.py
 "$PYTHON" tests/navegador/captura.py
 "$PYTHON" tests/navegador/entendi.py
+"$PYTHON" tests/navegador/examen.py
 "$PYTHON" tests/navegador/version.py
 "$PYTHON" tests/navegador/elegir-familia.py
 

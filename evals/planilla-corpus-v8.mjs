@@ -22,10 +22,10 @@ export const TIPOS_FAMILIA = {
 };
 // Nombres inventados que reemplazan a los reales. Cada uno trae apodos inventados para los apodos reales.
 export const SEUDONIMOS = {
-  hija_hijo: [["Martina", "Marti", "Tina", "Martu"], ["Lucas", "Lucho", "Luqui", "Lu"], ["Emilia", "Emi", "Mila", "Emita"], ["Vicente", "Vicho", "Vice", "Chente"], ["Josefa", "Jose", "Pepa", "Jo"], ["Gaspar", "Gaspi", "Gas", "Pachi"]],
-  mascota: [["Canela", "Cane", "Nela", "Canelita"], ["Rayo", "Rayito", "Ray", "Rayín"], ["Nube", "Nubecita", "Nubi", "Nu"]],
-  adulto_dependiente: [["Rosa", "Rosita", "Ro", "Rosi"], ["Hernán", "Nano", "Herni", "Nanito"]],
-  integrante: [["Carla", "Carli", "Caro", "Carlita"], ["Andrés", "Andy", "Andresito", "Dre"], ["Paula", "Pau", "Paulita", "Pauli"], ["Diego", "Dieguito", "Die", "Dieguín"]],
+  hija_hijo: [["Martina", "Marti", "Tina", "Martu", "Martinita", "Mati"], ["Lucas", "Lucho", "Luqui", "Lu", "Luquitas", "Lucky"], ["Emilia", "Emi", "Mila", "Emita", "Milita", "Emilita"], ["Vicente", "Vicho", "Vice", "Chente", "Vichito", "Vicentito"], ["Josefa", "Jose", "Pepa", "Jo", "Pepita", "Josefita"], ["Gaspar", "Gaspi", "Gas", "Pachi", "Gaspita", "Gasparito"]],
+  mascota: [["Canela", "Cane", "Nela", "Canelita", "Canelucha", "Nelita"], ["Rayo", "Rayito", "Ray", "Rayín", "Rayitos", "Rayucho"], ["Nube", "Nubecita", "Nubi", "Nu", "Nubita", "Nubesita"]],
+  adulto_dependiente: [["Rosa", "Rosita", "Ro", "Rosi", "Rosalía", "Rosiña"], ["Hernán", "Nano", "Herni", "Nanito", "Hernancito", "Nanín"]],
+  integrante: [["Carla", "Carli", "Caro", "Carlita", "Carlucha", "Carlota"], ["Andrés", "Andy", "Andresito", "Dre", "Andi", "Andresín"], ["Paula", "Pau", "Paulita", "Pauli", "Pauly", "Paulina"], ["Diego", "Dieguito", "Die", "Dieguín", "Diegol", "Didi"]],
 };
 // Ejemplos de las instrucciones: nunca entran al corpus.
 export const EJEMPLOS = [
@@ -94,7 +94,7 @@ export function leerFamilia(texto) {
     const apodos = v("Apodos").split(",").map(normal).filter(Boolean);
     if (!nombre) { errores.push("Familia: hay una fila sin nombre."); continue; }
     if (!tipo) { errores.push(`Familia, ${nombre}: el tipo debe ser hija, hijo, mascota, adulto dependiente, casa o integrante.`); continue; }
-    if (apodos.length > 3) errores.push(`Familia, ${nombre}: como máximo 3 apodos.`);
+    if (apodos.length > 5) errores.push(`Familia, ${nombre}: como máximo 5 apodos (como en remo).`);
     for (const n of [nombre, ...apodos]) { if (vistos.has(plano(n))) errores.push(`Familia: «${n}» aparece dos veces; cada nombre o apodo debe ser de una sola persona.`); vistos.add(plano(n)); }
     // La casa no es un dato privado y «casa» es una palabra común: se conserva tal cual y no se toca el texto.
     if (tipo === "hogar") { personas.push({ nombre, apodos, tipo }); quien.push(...[nombre, ...apodos].map(n => [n, nombre])); continue; }

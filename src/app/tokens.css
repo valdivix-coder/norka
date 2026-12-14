@@ -159,6 +159,8 @@
 
 /* Guía 4.0 §9.2: se anula el «actualizar» del navegador; remo tiene el suyo (ActualizarTirando, §9.7). */
 html { overscroll-behavior-y: contain; }
+/* WCAG 2.4.11: al enfocar o desplazar hacia un control, que no quede bajo la barra fija ni el botón central. */
+html { scroll-padding-bottom: calc(var(--alto-nav) + env(safe-area-inset-bottom) + var(--e-6)); }
 
 /* La entrante empieza cuando la saliente ya se fue (120 ms), para que los textos nunca se encimen.
    Transiciones entre secciones y pasos del tutorial (guía 4.0 §9.4), con clases de React <ViewTransition>.

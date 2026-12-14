@@ -443,6 +443,26 @@ def rpc_entendi(nombre,d):
     return 200,resultado
 
 
+# V8-8 · Modo examen (0024): frases en memoria, solo de la familia sintética de «Entendí».
+examen_frases=[]
+CUPOS_EXAMEN={"diaria":20,"voz":15,"coordinacion":15}
+def rpc_examen(nombre,d):
+    autor=next((i for i in tablas["integrantes"] if i["familia_id"]==d.get("p_familia") and i["cuenta_id"]==d.get("p_cuenta") and i["estado"]=="activo"),None)
+    if not autor or d["p_familia"]!=FAMILIA_ENTENDI:return 400,{"message":"NO_ES_INTEGRANTE"}
+    propias=lambda:[dict(id=f["id"],grupo=f["grupo"],texto=f["texto"],escrita_el=f["escrita_el"]) for f in examen_frases if f["integrante_id"]==autor["id"]]
+    if nombre=="leer_examen":
+        return 200,dict(conteo={g:sum(1 for f in examen_frases if f["grupo"]==g) for g in CUPOS_EXAMEN},propias=propias())
+    if nombre=="borrar_frase_examen":
+        antes=len(examen_frases);examen_frases[:]=[f for f in examen_frases if not(f["id"]==d["p_id"] and f["integrante_id"]==autor["id"])];return 200,len(examen_frases)<antes
+    if d["p_grupo"] not in CUPOS_EXAMEN:return 400,{"message":"DATOS"}
+    for e in d["p_elementos"]:
+        if e["tipo"]=="nota" and (e["persona_a_cargo_id"] or e["ejecutor_id"] or e["ambito_id"]):return 400,{"message":"DATOS"}
+        if e["tipo"]=="propuesta" and e["ejecutor_id"]==autor["id"]:return 400,{"message":"DATOS"}
+    if sum(1 for f in examen_frases if f["grupo"]==d["p_grupo"])>=CUPOS_EXAMEN[d["p_grupo"]]:return 400,{"message":"GRUPO_COMPLETO"}
+    if any(f["texto"].strip().lower()==d["p_texto"].strip().lower() for f in examen_frases):return 400,{"message":"REPETIDA"}
+    nuevo=str(uuid.uuid4());examen_frases.append(dict(id=nuevo,integrante_id=autor["id"],grupo=d["p_grupo"],intencion=d["p_intencion"],texto=d["p_texto"].strip(),elementos=d["p_elementos"],escrita_el=datetime.now(ZoneInfo("America/Santiago")).date().isoformat()))
+    return 200,nuevo
+
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
         cuerpo = json.dumps(datos).encode()
@@ -455,12 +475,19 @@ class REST(BaseHTTPRequestHandler):
     def do_POST(self):
         ruta = urlparse(self.path)
         if ruta.path == "/qa/entendi-reset":
-            with lock:reiniciar_entendi()
+            with lock:reiniciar_entendi();examen_frases.clear()
             self.responder_json(200,{});return
         if ruta.path.removeprefix("/rest/v1/rpc/") in ("aplicar_comprension_local","ajustar_resultado","olvidar_pistas","guardar_apodos","gestionar_resultados_interpretados"):
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:estado,datos=rpc_entendi(ruta.path.rsplit("/",1)[1],d)
             self.responder_json(estado,datos);return
+        if ruta.path.removeprefix("/rest/v1/rpc/") in ("leer_examen","guardar_frase_examen","borrar_frase_examen"):
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:estado,datos=rpc_examen(ruta.path.rsplit("/",1)[1],d)
+            self.responder_json(estado,datos);return
+        if ruta.path == "/qa/examen":
+            with lock:datos=list(examen_frases)
+            self.responder_json(200,datos);return
         if ruta.path == "/qa/semana":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:

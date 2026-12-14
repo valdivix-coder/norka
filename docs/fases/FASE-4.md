@@ -606,3 +606,36 @@ Arnés local en verde. Sin Gemini, sin datos reales, sin migraciones y sin cambi
 Vuelta atrás: `git revert` del commit.
 
 Siguiente: la propietaria y la otra persona adulta llenan las dos planillas y las adjuntan; se convierten, revisan, sellan y miden.
+
+## Registro · 14-dic-2026 · V8-8 · modo examen dentro de remo (0024)
+
+Decisión de la propietaria: «Sí, construí el modo examen y avancemos con eso de la mejor forma posible. Me interesa que podamos cerrar la fase 4 lo antes posible […] Pon las mejores instrucciones posibles, quizá un breve tutorial con un par de hojitas».
+
+**Qué es.** En **Perfil → Examen de comprensión**, las dos personas adultas escriben o dictan las 50 frases y marcan desde cero la respuesta correcta. No interviene ninguna IA ni el motor local, y no se crea ninguna tarea. El laboratorio no sirve para esto: usa Gemini, ancla a quien corrige y no mide intención ni grupo.
+
+- **Instrucciones en tres hojas.** Aparecen la primera vez y se pueden volver a abrir desde «Ver instrucciones». Además hay una guía imprimible: `docs/inteligencia/v8/GUIA-EXAMEN.md`.
+- **Avance.** Muestra «Van N de 50» con los cupos por grupo: día a día 20, por voz 15 (dictado sin corregir) y coordinación 15. Cada grupo se cierra al llenarse.
+- **«No lo dice» por defecto.** Cada dato parte en «No lo dice», que es la regla de oro: no completar con lo que se sabe de la casa.
+- **Correcciones.** Cada persona ve y borra solo sus frases; el contador suma las de ambas. Las frases repetidas se rechazan.
+
+**Base de datos · 0024 aplicada en producción** (versión 20261214201355). Agrega la tabla `examen_frases` con RLS cerrada y solo el servidor, y tres funciones (guardar, leer y borrar).
+
+- Antes de aplicar se comprobó que la tabla y las funciones no existían (5/5).
+- Después: privilegios mínimos aprobados y huellas idénticas al PostgreSQL aislado.
+- La prueba aislada cubre pertenencia, catálogo de la familia, coherencia, cupos, repetidas, lectura solo de lo propio, borrado y persona retirada.
+- Asesores: solo el INFO esperado de la tabla nueva.
+
+**Al sellar.** `exportar-examen.sql` es de solo lectura y deja el resultado en `evals/privado/`, que no entra al repositorio. Luego `evals/examen-a-corpus.mjs` arma las mismas planillas y usa el mismo conversor, que seudonimiza. El conversor ahora reemplaza hasta 5 apodos, el máximo que admite remo. La planilla manual queda como alternativa.
+
+**Otra corrección.** La página reserva el espacio de la barra inferior al desplazarse (`scroll-padding-bottom`). Así un botón enfocado nunca queda tapado por la barra (WCAG 2.4.11); la prueba de navegador lo detectó a 360 px.
+
+**Evidencia**
+
+- Arnés 1130/1130 antes del exportador, y luego 5/5 del exportador, 10/10 de la planilla y 28/28 del examen.
+- `tests/navegador/examen.py` aprobado en 390/360 × oscuro/claro, con axe en 0 y sin errores JS.
+- Las métricas V8-11 no cambian; el texto de las frases nunca va a registros.
+
+**Avance.** Sin cambios: 43 % (11/30). El examen solo es la herramienta. Cuando estén las 50 frases, se sella y se mide (V8-8 a V8-10). El hito 1.4 se acredita solo si se cumplen íntegramente sus criterios.
+
+**Vuelta atrás.** `git revert` del commit. En la base, `drop function` de las cuatro funciones y `drop table public.examen_frases`; no hay otros datos afectados.
+

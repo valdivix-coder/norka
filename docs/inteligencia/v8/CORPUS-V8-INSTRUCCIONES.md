@@ -8,6 +8,8 @@ Una vez entregado y sellado, el examen **no se cambia nunca** y no se usa para a
 >
 > **Privacidad:** el repositorio de remo es público. Por eso las planillas que ustedes llenen **nunca se suben**. Al convertirlas, cada nombre y apodo real se cambia por uno inventado y fijo, tanto en las frases como en las respuestas. Lo que queda guardado no tiene sus nombres. Ustedes escriben con naturalidad; el cambio lo hace el conversor.
 
+> **Desde el 14-dic-2026 la forma principal es el modo examen dentro de remo** (Perfil → Examen de comprensión), explicado en [GUIA-EXAMEN.md](GUIA-EXAMEN.md). Estas planillas quedan como alternativa, por ejemplo si no hay conexión; el resultado y el sellado son los mismos.
+
 ## Son dos planillas
 
 ### 1 · Planilla de familia (`familia-corpus-v8.csv`)

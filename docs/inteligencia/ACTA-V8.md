@@ -28,6 +28,8 @@ Ver [DIAGNOSTICO-SINTETICO-V8-8](DIAGNOSTICO-SINTETICO-V8-8.md).
 
 ## 3 · Examen y piloto
 
+- Herramienta del corpus: **modo examen** en remo (0024, 14-dic-2026). Lo escriben las personas adultas desde cero, sin IA, y se exporta seudonimizado al sellar. Frases escritas: ninguna a la fecha del acta.
+
 - Examen oficial V8: **no corrió**. No hay corpus sellado ni frases G-1 o G-2, y no hubo consultas a Gemini.
 - Piloto: **no existe**. No hay frase G-3, ni credencial, ni interruptores.
 
