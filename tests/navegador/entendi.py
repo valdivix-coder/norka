@@ -269,7 +269,49 @@ async def main(red):
             await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
             await expect(page.get_by_label("Apodos (opcional)",exact=True)).to_have_value("Ani QA")
             await auditar_sin_tarjeta("v86-perfil")
-            resultado["casos"].append({"ancho":ancho,"tema":tema,"pasos":"1-8 y 6a-6d","axe":0})
+            # V8-7: UUID de prueba crecientes para fijar el orden de envío de la cola.
+            await page.goto(base+"/hoy")
+            await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+            await expect(page.get_by_text("Captura sin conexión preparada.",exact=True)).to_be_visible(timeout=20000)
+            anteriores={c["id"] for c in qa("/qa/estado-capturas")}
+            await page.evaluate("""()=>{window.__uuidOriginal=crypto.randomUUID.bind(crypto);let n=0;
+                crypto.randomUUID=()=>`00000000-0000-4000-8000-${String(8900+(++n)).padStart(12,'0')}`;
+                window.__sinRecarga=1;}""")
+            red.cortada.set()
+            await ctx.set_offline(True)
+            for frase in ["Comprar pan","Comprar leche"]:
+                await page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True).click()
+                hoja=page.get_by_role("dialog")
+                await hoja.get_by_role("textbox",name="Escribe lo que quieres recordar.").fill(frase)
+                if frase=="Comprar pan":
+                    previa=hoja.get_by_role("region",name="Lo que entendí",exact=True)
+                    await previa.get_by_role("group",name="¿Para quién es?",exact=True).get_by_role("button",name="El hogar",exact=True).click()
+                await hoja.get_by_role("button",name="Enviar",exact=True).click()
+                await expect(hoja).to_have_count(0)
+                if frase=="Comprar pan":
+                    await expect(page.get_by_role("status").filter(has_text="Sin conexión: guardé la captura, pero no lo que elegiste. Revísala al reconectar.")).to_be_visible()
+            await expect(page.get_by_text("2 capturas por enviar",exact=True)).to_be_visible()
+            assert {c["id"] for c in qa("/qa/estado-capturas")}==anteriores
+            en_cola=await page.evaluate("""()=>new Promise((resolve,reject)=>{const r=indexedDB.open('norka-capturas',1);
+                r.onsuccess=()=>{const db=r.result,q=db.transaction('pendientes').objectStore('pendientes').getAll();
+                    q.onsuccess=()=>{resolve(q.result.map(v=>Object.keys(v).sort()));db.close();};q.onerror=()=>reject(q.error);};r.onerror=()=>reject(r.error);})""")
+            assert en_cola==[sorted(["id","texto","origen","familiaId","cuentaId","llave"])]*2,en_cola
+            red.cortada.clear()
+            await ctx.set_offline(False)
+            await expect(region.get_by_role("article",name="Comprar leche",exact=True)).to_be_visible(timeout=25000)
+            await expect(region.get_by_role("article",name="Comprar pan",exact=True)).to_have_count(0)
+            nuevas=[c for c in qa("/qa/estado-capturas") if c["id"] not in anteriores]
+            assert [c["id"] for c in nuevas]==["00000000-0000-4000-8000-000000008901","00000000-0000-4000-8000-000000008902"],nuevas
+            assert [c["estado"] for c in nuevas]==["interpretada","interpretada"],nuevas
+            assert await page.evaluate("window.__sinRecarga===1"),"hubo recarga completa"
+            await page.evaluate("crypto.randomUUID=window.__uuidOriginal")
+            await region.get_by_role("button",name="Cerrar",exact=True).click()
+            pendientes=page.get_by_role("region",name="Por revisar",exact=True)
+            for titulo in ["Comprar pan","Comprar leche"]:
+                await expect(pendientes.get_by_text(titulo,exact=True)).to_be_visible()
+            await auditar_sin_tarjeta("v87-dos-sincronizadas")
+            await page.screenshot(path=str(OUT/f"v87-sincronizadas-{ancho}-{tema}.png"),full_page=True)
+            resultado["casos"].append({"ancho":ancho,"tema":tema,"pasos":"1-8 y 6a-6d","axe":0,"v87_interpretadas":2,"v87_ajustes_persistidos":0})
             await ctx.close()
         assert not resultado["errores_js"],resultado["errores_js"]
         (OUT/"entendi.json").write_text(json.dumps(resultado,ensure_ascii=False,indent=2))

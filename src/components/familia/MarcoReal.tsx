@@ -88,30 +88,41 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     if(!r.ok) throw new Error("CAPTURA_NO_GUARDADA");
     return r.guardada;
   },[familiaId,cuentaId]);
-  const comprender=useCallback(async(capturaId:string,fuente:"texto"|"voz",e?:EleccionPrevia)=>{
+  const mostrarComprension=useCallback((fichas:FichaEntendida[],fuente:"texto"|"voz")=>{
+    tocadaEntendida.current=false;ponerErrorEntendi("");ponerOrigenEntendida(fuente);ponerEntendidas(fichas);ponerResultado(null);
+  },[]);
+  const comprender=useCallback(async(capturaId:string,fuente:"texto"|"voz",e?:EleccionPrevia,mostrar=true)=>{
     if(!contextoActual.current)return;
     const intento=++ultimaComprension.current;
     try{const r=await entenderCapturaAccion(familiaId,cuentaId,{capturaId,titulosVistos:e?.titulosVistos??[],vistos:e?.vistos??[],ajustes:e?.ajustes??[]});
       if(intento!==ultimaComprension.current)return;
       if(r.ok&&r.estado==="revisar"&&r.motivo==="ajustes"&&e?.ajustes.length){ponerEntendidas(null);avisar(textos.revisarAjustes);}
-      if(r.ok&&r.estado==="aplicada"){tocadaEntendida.current=false;ponerErrorEntendi("");ponerOrigenEntendida(fuente);ponerEntendidas(r.fichas);ponerResultado(null);router.refresh();}
+      if(r.ok&&r.estado==="aplicada"){if(mostrar){mostrarComprension(r.fichas,fuente);router.refresh();}return r.fichas;}
     }catch{/* El recibo guardado y el resultado anterior permanecen disponibles. */}
-  },[familiaId,cuentaId,router]);
+  },[familiaId,cuentaId,router,mostrarComprension]);
   const sincronizador=useRef<ReturnType<typeof coordinarSincronizacionCaptura>|null>(null);
   useLayoutEffect(()=>{sincronizador.current=coordinarSincronizacionCaptura(async ()=>{
     try{
       if(navigator.onLine){
         ponerBorradores(await listarBorradoresLocales().catch(()=>[]));
-        const r=await sincronizarCapturas(colaCapturasWeb,cuentaId,familiaId,{guardar});
+        const r=await sincronizarCapturas(colaCapturasWeb,cuentaId,familiaId,{guardar},5);
         ponerPendientes(r.pendientes);
         if(r.enviadas){
           avisar(textos.guardada);
-          if(r.ultima){ponerEntendidas(null);ponerResultado({id:r.ultima.guardada.tarea_id,captura_id:r.ultima.guardada.captura_id,familia_id:familiaId,titulo:r.ultima.entrada.texto,revision:0});await comprender(r.ultima.guardada.captura_id,r.ultima.entrada.origen,eleccionesEnVuelo.current.get(r.ultima.entrada.id));eleccionesEnVuelo.current.delete(r.ultima.entrada.id);}
+          if(r.ultima){ponerEntendidas(null);ponerResultado({id:r.ultima.guardada.tarea_id,captura_id:r.ultima.guardada.captura_id,familia_id:familiaId,titulo:r.ultima.entrada.texto,revision:0});}
+          let ultimaAplicada:{fichas:FichaEntendida[];origen:"texto"|"voz"}|null=null;
+          for(const {entrada,guardada} of r.guardadas){
+            const fichas=await comprender(guardada.captura_id,entrada.origen,eleccionesEnVuelo.current.get(entrada.id),false);
+            eleccionesEnVuelo.current.delete(entrada.id);
+            if(fichas)ultimaAplicada={fichas,origen:entrada.origen};
+          }
+          if(ultimaAplicada)mostrarComprension(ultimaAplicada.fichas,ultimaAplicada.origen);
           router.refresh();
+          if(r.pendientes&&r.enviadas===5)void sincronizador.current?.();
         }
       }else ponerPendientes((await colaCapturasWeb.listar(cuentaId,familiaId)).length);
     }catch{/* La cola persistente se conserva; no se confirma un envío fallido. */}
-  });return()=>{sincronizador.current=null;};},[cuentaId,familiaId,guardar,router,comprender]);
+  });return()=>{sincronizador.current=null;};},[cuentaId,familiaId,guardar,router,comprender,mostrarComprension]);
   const sincronizar=useCallback(()=>sincronizador.current?.()??Promise.resolve(),[]);
   useEffect(()=>{
     const iniciar=()=>void sincronizar();

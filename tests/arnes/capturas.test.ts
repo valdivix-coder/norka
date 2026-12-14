@@ -5,6 +5,32 @@ import {crearAlmacenCaptura} from "../../src/data/capturas-supabase";
 const id="00000000-0000-4000-8000-000000000001";
 const p:CapturaPendiente={id,texto:"  Comprar pan  ",origen:"texto",cuentaId:"a",familiaId:"f"};
 describe("Captura 2.2/2.3",()=>{
+  it("V8-7 devuelve cada guardada en orden, mantiene los recibos y se detiene ante un fallo",async()=>{
+    const entradas=[p,{...p,id:"00000000-0000-4000-8000-000000000002",texto:"Comprar leche",origen:"voz" as const},{...p,id:"00000000-0000-4000-8000-000000000003",texto:"Comprar arroz"}];
+    let filas=[{...p,cuentaId:"otra"},...entradas,{...p,familiaId:"otra"}];
+    const llamadas:string[]=[];
+    const cola={guardar:async()=>{},listar:async()=>filas,quitar:async(d:CapturaPendiente)=>{filas=filas.filter(x=>x!==d);}};
+    const r=await sincronizarCapturas(cola,"a","f",{guardar:async(d)=>{
+      llamadas.push(d.id);if(d.id===entradas[2].id)throw Error("red");
+      return {captura_id:d.id,tarea_id:d.id};
+    }});
+    expect(llamadas).toEqual(entradas.map(e=>e.id));
+    expect(r.guardadas).toEqual(entradas.slice(0,2).map(({id,texto,origen})=>({entrada:{id,texto,origen},guardada:{captura_id:id,tarea_id:id}})));
+    expect(r.enviadas).toBe(2);expect(r.ultima).toEqual(r.guardadas[1]);expect(r.pendientes).toBe(3);
+    expect(filas).toContain(entradas[2]);expect(filas.filter(e=>e.cuentaId!=="a"||e.familiaId!=="f")).toHaveLength(2);
+  });
+  it("V8-7 limita cada vuelta a cinco y recupera el resto sin duplicar",async()=>{
+    let filas=Array.from({length:7},(_,n)=>({...p,id:`00000000-0000-4000-8000-${String(n+1).padStart(12,"0")}`}));
+    const ids=filas.map(e=>e.id),enviadas:string[]=[];
+    const cola={guardar:async()=>{},listar:async()=>filas,quitar:async(d:CapturaPendiente)=>{filas=filas.filter(x=>x!==d);}};
+    const almacen={guardar:async(d:typeof p)=>{enviadas.push(d.id);return {captura_id:d.id,tarea_id:d.id};}};
+    const primera=await sincronizarCapturas(cola,"a","f",almacen,5);
+    expect(primera.enviadas).toBe(5);expect(primera.guardadas.map(e=>e.entrada.id)).toEqual(ids.slice(0,5));expect(primera.pendientes).toBe(2);
+    const segunda=await sincronizarCapturas(cola,"a","f",almacen,5);
+    expect(segunda.enviadas).toBe(2);expect(segunda.guardadas.map(e=>e.entrada.id)).toEqual(ids.slice(5));expect(segunda.pendientes).toBe(0);
+    const vacia=await sincronizarCapturas(cola,"a","f",almacen,5);
+    expect(vacia).toEqual({enviadas:0,ultima:null,pendientes:0,guardadas:[]});expect(enviadas).toEqual(ids);
+  });
   it("conserva texto original y no admite texto vacío",async()=>{
     const guardar=async(d:typeof p)=>({captura_id:d.id,tarea_id:d.texto});
     const a={guardar:guardar as Parameters<typeof guardarCaptura>[1]["guardar"]};

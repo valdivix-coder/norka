@@ -678,6 +678,9 @@ class REST(BaseHTTPRequestHandler):
         if u.path == "/qa/ultimo-ajuste":
             with lock:self.responder_json(200,ultimo_ajuste_entendi)
             return
+        if u.path == "/qa/estado-capturas":
+            with lock:self.responder_json(200,[{"id":c["id"],"estado":c["estado"]} for c in tablas["capturas"] if c["familia_id"]==FAMILIA_ENTENDI])
+            return
         if u.path == "/qa/semana":
             with lock:self.responder_json(200,semana_qa.estado(tablas))
             return
