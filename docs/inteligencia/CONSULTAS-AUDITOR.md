@@ -1,5 +1,20 @@
 # Consultas al auditor
 
+## 14-dic-2026 · S-5 · V8-5, hallazgo de refresco no reproducido en base vigente
+
+```text
+CONSULTA AL AUDITOR · 2026-12-14 · señal S-5 · V8-5 / A4.9
+Rama: ejecutor/v8-5-vista-previa desde fase-4/main @79eaddbe14a38f890750f3a06236db904020afbf.
+Contexto: V8-4 cerrada por prueba física aprobada en claro/oscuro, A4 integrada y publicada. V8-5 autorizada. El primer punto obligatorio es corregir el refresco de Hoy con prueba que falle sin el arreglo; A4.9 ordena S-5 si no se encuentra la causa.
+Ejecución real: npm run build de la base vigente, exit 0. Se añaden comprobaciones a entendi.py, sin retirar aserciones previas: capturar «Dentista de la Sofi hoy a las 4», esperar Avance por persona a cargo sin recargar y deshacer; en el paso 8 esperar la captura original en Por revisar ANTES de la recarga que ya existía. REST local sintético, reloj de QA y Chromium instalado. Resultado exit 0, cuatro combinaciones 390/360 × oscuro/claro, axe 0, errores_js=[]; ENTENDI_APROBADO. Evidencia versionada en docs/inteligencia/evidencia-v8-5/diagnostico-refresco.json. No demuestra ausencia de toda carrera posible.
+Error del diagnóstico inicial, corregido: se comprobó el avance tras el caso anterior «mañana» cuando Santiago estaba en domingo 13-dic. Mañana quedaba fuera de esa semana y el anillo vacío era correcto. Esa falla no es evidencia del defecto. El nuevo caso usa hoy y conserva el caso anterior intacto. La primera ejecución con una compilación local antigua tampoco acredita la base actual; solo vale la repetición tras build.
+Hallazgo: las dos manifestaciones de refresco descritas en A4.9 no se reproducen con estas sondas sobre 79eaddb. Se ven nuevas lecturas REST tras comprender, con cache no-store en los adaptadores. Causa histórica NO VERIFICADA. No se atribuye el resultado a un arreglo previo concreto sin contraprueba.
+Qué propongo: admitir estas guardas como comprobación del comportamiento actual y autorizar continuar el resto de V8-5 sin un cambio especulativo de refresco. Añadir en la entrega el recorrido Por revisar de un toque para verificar además su desaparición al resolver y cubrir cualquier carrera encontrada allí.
+Alternativa: indicar una secuencia sintética o condición de demora que reproduzca el fallo histórico y el alcance permitido para investigarla, conservando las pruebas y contratos congelados.
+Qué NO hice: no cambié src, motor, contratos, prompts, corpus, solicitudes ni SQL; sin proveedores, migraciones, datos reales, integración, publicación ni implementación posterior de V8-5. No se exige nueva prueba física ni nueva autorización a la propietaria. Avance 43 % (11/30), 5/12 V8 sin acreditar V8-5.
+Pregunta concreta: ¿das por satisfecha la comprobación inicial con estas guardas y autorizas continuar V8-5 sin modificar el refresco actual, o qué reproducción concreta debe verificarse primero? El SHA y la CI del paquete están en el historial de esta rama y el informe de entrega.
+```
+
 ## 13-dic-2026 · S-5 · tiempo agotado en fronteras al conservar A4 sobre fase-4 publicada (respondida)
 
 ### Dictamen del auditor (13-dic-2026) · S-5 resuelta sin cambios de código ni de pruebas

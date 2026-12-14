@@ -1,5 +1,15 @@
 # Fase 4 · Reparto
 
+## 14-dic-2026 · V8-5 iniciada · diagnóstico del refresco, consulta S-5
+
+Autorización de la propietaria recibida para V8-5 y sus recomendaciones, tras el cierre físico V8-4 y la integración A4 @79eaddb. Rama ejecutor/v8-5-vista-previa desde esa base. 43 % (11/30 hitos), 5/12 V8. V8-5 no cerrada.
+
+Primer punto de A4.9 investigado antes de implementar la vista previa. Build de la base vigente aprobado. Dos guardas aditivas en entendi.py comprueban sin recargar el avance de una captura fechada hoy y la captura original en Por revisar del paso 8. Recorrido local sintético completo de Entendí aprobado en 390/360 × oscuro/claro, axe 0, errores JS 0. JSON en docs/inteligencia/evidencia-v8-5/diagnostico-refresco.json. Conservadas todas las aserciones anteriores, incluida la persistencia tras recargar.
+
+Se corrigió una falsa señal del diagnóstico: «mañana» en domingo queda fuera del avance semanal. Se usó hoy en el nuevo caso. La comprobación definitiva se ejecutó tras recompilar 79eaddb, sin usar como prueba una compilación anterior. El problema histórico de refresco no se reprodujo con estas dos sondas. Causa histórica NO VERIFICADA, sin atribuirla a un arreglo concreto ni declarar ausencia de carreras. A4.9 exige consultar S-5 si no se encuentra la causa: propuesta de continuar con guardas y sin corrección especulativa, registrada en CONSULTAS-AUDITOR.md. Esperar dictamen antes de avanzar al siguiente punto.
+
+Arnés local aprobado: 1001/1001, 91 archivos, TypeScript y linter verdes. La CI del paquete se informa con su resultado real en la entrega, sin presuponerlo. No se modificó código de la aplicación ni se inició implementación de vista previa/ajustes/cola. Sin migraciones, Gemini, corpus, secretos ni datos reales. Fase-4 y main se conservan en 79eaddb. Vuelta atrás: descartar esta rama de diagnóstico o revertir su commit mediante uno nuevo, sin datos ni variables que deshacer. No hace falta trabajo físico de la propietaria para resolver esta consulta técnica.
+
 ## 13-dic-2026 · V8-4 cerrada por validación física · integración A4 autorizada
 
 Mensaje de la propietaria al ejecutor, 13-dic-2026, transcripción literal:

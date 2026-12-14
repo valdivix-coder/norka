@@ -1,0 +1,29 @@
+{
+  "casos": [
+    {
+      "ancho": 390,
+      "tema": "oscuro",
+      "pasos": "1-8 y 6a-6d",
+      "axe": 0
+    },
+    {
+      "ancho": 360,
+      "tema": "oscuro",
+      "pasos": "1-8 y 6a-6d",
+      "axe": 0
+    },
+    {
+      "ancho": 390,
+      "tema": "claro",
+      "pasos": "1-8 y 6a-6d",
+      "axe": 0
+    },
+    {
+      "ancho": 360,
+      "tema": "claro",
+      "pasos": "1-8 y 6a-6d",
+      "axe": 0
+    }
+  ],
+  "errores_js": []
+}

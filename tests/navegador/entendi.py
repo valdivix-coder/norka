@@ -59,6 +59,11 @@ async def main(red):
                     assert (BORDE_CONTROL_CLARO in o["sombra"])==(claro and not o["elegida"]),ctx_m
                 for c in m["pastillas"]:
                     assert (c["color"]==TINTA_CLARO)==claro,ctx_m
+            # V8-5: hoy permanece dentro de la semana incluso un domingo.
+            await capturar("Dentista de la Sofi hoy a las 4")
+            await expect(page.get_by_role("region",name="Avance por persona a cargo",exact=True)).to_be_visible()
+            await region.get_by_role("button",name="Deshacer",exact=True).click()
+            await expect(region).to_have_count(0)
             await capturar("Dentista de la Sofi mañana a las 4")
             await expect(region.get_by_role("article",name="Dentista de la Sofi",exact=True)).to_be_visible()
             datos=region.get_by_role("group",name="Datos de la tarea")
@@ -141,7 +146,9 @@ async def main(red):
             await expect(page.get_by_role("region",name="Resultado de captura",exact=True).get_by_text(pregunta,exact=True)).to_be_visible()
             assert await region.count()==0
             await auditar_sin_tarjeta("8-pregunta")
-            # Persistencia: tras recargar, la captura original sigue en «Por revisar» (la lista no se refresca sola en este recorrido; ver adenda A4.9).
+            # V8-5: Hoy debe actualizarse tras la captura sin recargar el documento.
+            await expect(page.get_by_role("region",name="Por revisar",exact=True).get_by_text(pregunta,exact=True)).to_be_visible()
+            # Se conserva además la comprobación previa de persistencia tras recargar (A4.9).
             await page.reload()
             await expect(page.get_by_role("region",name="Por revisar",exact=True).get_by_text(pregunta,exact=True)).to_be_visible()
             await auditar_sin_tarjeta("8-pregunta-recarga")
