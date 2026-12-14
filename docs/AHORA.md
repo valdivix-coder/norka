@@ -1,5 +1,32 @@
 # Ahora
 
+## 14-dic-2026 · V8-6 concluida e integrada · V8-5 cerrada por la propietaria
+
+V8-5 cerrada con la confirmación literal de la propietaria en claro y oscuro (transcripción preservada en la entrada del 14-dic). V8-6 concluida conforme a sus siete puntos, sin agregar una puerta física que ese encargo no exige. **43 % ponderado (11/30 hitos), 7/12 entregas V8 completadas**. Es un recuento de tareas, sin acreditar los hitos a los que estas apoyan. La fase 4 general sigue abierta.
+
+Código de aplicación **b5719402478f2c3eabc46a42b42e8803a4d716f8**; entrega **ea3707ea9a2c223a51e367aa3e89c7c7067099d4** con ajuste del runner integrada por avance rápido en fase-4 y luego main, tras comprobaciones verdes en la rama y el commit integrado. Este registro posterior cambia únicamente documentos.
+
+| Evidencia | Resultado |
+|---|---|
+| Arnés local | 1028/1028, 93 archivos, TypeScript y linter verdes |
+| Build local | aprobado |
+| Arnés rama [49292126242](https://github.com/valdivix-coder/norka/actions/runs/49292126242) | success, intento 1 |
+| Navegador rama [49292126440](https://github.com/valdivix-coder/norka/actions/runs/49292126440) | success, intento 1, suite completa con 21 guiones |
+| Arnés fase-4 [49294511700](https://github.com/valdivix-coder/norka/actions/runs/49294511700) | success, intento 1 |
+| Navegador fase-4 [49294511884](https://github.com/valdivix-coder/norka/actions/runs/49294511884) | success, intento 1; ENTENDI_APROBADO en 390/360 × oscuro/claro, axe 0, errores_js=[]; «Arnés completo aprobado.» |
+| Vercel producción ea3707e | dpl_EV2x4efw8GYPyF2d6h5AD7QQCdUE, READY, target production, alias norka-kappa.vercel.app, región gru1 |
+| /version comprobada en la dirección habitual | compilacion ea3707ea9a2c223a51e367aa3e89c7c7067099d4, región gru1 |
+| Alcance técnico | 13 archivos, 213 líneas añadidas/eliminadas, dentro de S-14; sin dependencias nuevas |
+| SQL | no aplica, sin migraciones ni modificaciones de supabase/** |
+
+Incidencia de infraestructura resuelta: el run anterior 49289566372 fue cancelado por «The job has exceeded the maximum execution time of 10m0s», sin una aserción fallida. Se cambió únicamente el límite global de navegador-fase-1.yml a 15 minutos. Se conservaron todas las pruebas, los 5000 ms de fronteras, Vitest, ESLint y ejecutar.mjs. Repo público y runner estándar ubuntu-24.04, gratuito según https://docs.github.com/en/billing/concepts/product-billing/github-actions. Sin servicio ni coste adicional. La rama y el commit integrado de ea3707e completaron la suite con ese margen.
+
+Casos verificados: lista completa Sofi/Sofita, rechazo sin red de seis apodos, trim/vacíos, destinos exclusivos, sesión y errores cerrados; error parcial después de guardar persona y reintento con su revisión actualizada; sugerencia Benja aceptada y reconocida después; edición de mis apodos persistente tras recargar; olvido que borra pistas y conserva apodos. Ocho PNG y JSON en docs/inteligencia/evidencia-v8-6/. Se preservan las aserciones de V8-5 y A4. El código anterior de entender-acciones.ts se conserva byte a byte y se agrega únicamente guardarApodosAccion al final. Motor, comprension.ts, barrera, reconciliador, corpus, prompts, solicitudes, validadores y migraciones congelados intactos.
+
+NO VERIFICADO: iPhone físico de V8-6; la propietaria realiza las pruebas en paralelo. No se utiliza su aprobación de V8-5 como si fuera una prueba de apodos. Las listas se reemplazan completas según el contrato, no se introduce actualización parcial ni control de revisión nuevo sobre apodos. Si el contexto no se puede leer, se oculta el campo opcional y la pantalla continúa disponible. «Olvidar» está disponible con sesión y conserva los apodos, que se editan en cada persona. Sin Gemini, proveedores nuevos, datos reales del ejecutor ni cambios de credenciales/protecciones.
+
+Vuelta atrás del código: git revert de b571940 en rama nueva con CI y publicación según DECISION-PUBLICACION, o Vercel Instant Rollback al despliegue anterior dpl_3gSxVkBQLEeuBRs5uNW1ghrpogvn. Los apodos guardados permanecen, sin DDL ni borrados de datos. Los SHA y las comprobaciones del registro documental se consignan en el informe de entrega. Siguiente tarea V8-7, comprensión de todas las capturas sincronizadas sin conexión, manteniendo barrera y D3. No se inicia V8-7 en esta respuesta.
+
 ## 14-dic-2026 · V8-6, límite global del runner ajustado a 15 minutos
 
 La rama b571940 pasó arnés 49287660145 y navegador completo 49287660057, ambos success, intento 1. Tras integrar el mismo SHA en fase-4, arnés 49289566416 success y navegador 49289566372 cancelled. Anotación literal de GitHub del check-run 151653138503: «The job has exceeded the maximum execution time of 10m0s». El registro contiene 1028/1028 y ENTENDI_APROBADO en las cuatro combinaciones antes de ser cancelado, sin una aserción fallida que explique la cancelación. No se publica ese estado en main.
