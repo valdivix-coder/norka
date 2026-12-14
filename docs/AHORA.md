@@ -1,5 +1,24 @@
 # Ahora
 
+## 14-dic-2026 · V8-8 preparada · espera las 50 frases humanas
+
+Pedido de la propietaria: «Revisa el estado de avance de la tarea v8.8 que códex estaba trabajando y termínala.» Revisión: en el repositorio no había rama `ejecutor/v8-8-corpus` ni ningún archivo de V8-8; lo último subido es V8-7 (e964537). Si hubo avance local de Codex, no se subió y no se pudo revisar (NO VERIFICADO).
+
+V8-8 exige frases y etiquetas **escritas por personas**, sin ninguna IA. Por eso se hace todo lo demás y la entrega queda detenida en el punto que depende de la propietaria:
+
+| Paso del encargo | Estado |
+|---|---|
+| 1 · Instrucciones y planilla | **Hecho**: `docs/inteligencia/v8/CORPUS-V8-INSTRUCCIONES.md` (familia ficticia, 20/15/15, intención de A4.8, 3 ejemplos que no entran) y `planilla-corpus-v8.csv` (50 filas con su grupo) |
+| 2 · Transcribir a `evals/corpus-v8-humano.json` | **Preparado**: `evals/planilla-corpus-v8.mjs` transcribe y valida sin completar nada (50 frases, 20/15/15, valores de la familia ficticia, sin ejemplos ni repetidas). Espera la planilla |
+| 3 · Sellado y blob en HISTORIAL-VERSIONES | Pendiente del corpus |
+| 4 · Prueba anticopia `tests/arnes/corpus-v8.test.ts` | Pendiente del corpus (necesita el blob sellado) |
+| 5 · Medición local sin Gemini | **Preparada**: `evals/medir-local-v8.eval.ts` (copia de `entender-cl-corpus.test.ts` con los tres cambios del encargo, más ruta de import y un import sin uso quitado por estar en otra carpeta) y `evals/vitest.local-v8.mts`. Sin corpus falla con ENOENT, como corresponde |
+
+Comprobaciones: arnés local **1035/1035, 94 archivos**, TypeScript y linter aprobados; 5 pruebas nuevas del conversor (`tests/arnes/planilla-corpus-v8.test.ts`). Tubería completa comprobada con una planilla de relleno temporal (50 → corpus → medición), borrada después y nunca guardada; ese resultado no es una medición. Sin cambios en la aplicación, motor, contratos, corpus existentes, solicitudes, migraciones ni Gemini. Avance sin cambios: 43 % (11/30), 8/12 V8. Vuelta atrás: borrar la rama o `git revert`; no hay datos ni DDL.
+
+Siguiente paso: la propietaria y una segunda persona llenan la planilla y la entregan en CSV; entonces se completan los pasos 2 a 5 en una sola entrega.
+
+
 ## 14-dic-2026 · V8-7 concluida, integrada y publicada
 
 V8-7 cerrada técnicamente según ENCARGO-IA-V8, con A4.8 y D3 intactas. **43 % ponderado (11/30 hitos), 8/12 entregas V8 completadas**; no se acredita un hito nuevo ni se cierra la fase 4 general. Autorización de continuar registrada textualmente en la entrada previa. Código **a00e0215fd410018769959099ef680c231662da0**, rama ejecutor/v8-7-sincronizar; avance rápido de fase-4 y luego main tras las comprobaciones verdes. Este registro posterior agrega únicamente documentos y evidencia sintética.
