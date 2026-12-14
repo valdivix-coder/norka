@@ -2,7 +2,7 @@
 import asyncio,json,os,ssl,urllib.request
 from pathlib import Path
 from playwright.async_api import async_playwright,expect
-from servidor_qa import FAMILIA_ENTENDI,TOKEN_ENTENDI,ANA_ENTENDI,PABLO_ENTENDI
+from servidor_qa import FAMILIA_ENTENDI,TOKEN_ENTENDI,ANA_ENTENDI,PABLO_ENTENDI,FAMILIAS_DOS,TOKEN_DOS
 from red_qa import RedQA
 OUT=Path(os.environ["NORKA_QA_OUT"])
 REST="https://127.0.0.1:3193"
@@ -25,9 +25,14 @@ async def main(red):
                 v=await page.evaluate("async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,nodos:v.nodes.map(n=>n.target)}))")
                 assert not v,{"ancho":ancho,"tema":tema,"paso":paso,"violaciones":v}
                 assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth"),{"paso":paso,"error":"desbordamiento horizontal"}
-            # Perfil lleva al examen.
+            # Perfil: acceso destacado, primero, con el avance de la familia.
             await page.goto(f"{red.url}/familia/{FAMILIA_ENTENDI}/perfil")
-            await page.get_by_role("link",name="Examen de comprensión",exact=True).click()
+            acceso=page.get_by_role("link",name="Examen de comprensión, 0 de 50 frases",exact=True)
+            await expect(acceso).to_be_visible()
+            await expect(acceso).to_contain_text("0 de 50 frases")
+            await auditar("perfil")
+            await page.screenshot(path=OUT/f"examen-{ancho}-{tema}-perfil.png")
+            await acceso.click()
             await expect(page).to_have_url(f"{red.url}/familia/{FAMILIA_ENTENDI}/examen")
             # Tres hojas antes de la primera frase.
             hojas=page.get_by_role("region",name="Ver instrucciones")
@@ -112,7 +117,29 @@ async def main(red):
             await page.reload()
             await expect(page.get_by_text("Van 1 de 50",exact=True)).to_be_visible()
             await expect(page.get_by_role("region",name="La frase")).to_be_visible()
+            # Perfil muestra el avance real; «/examen» lleva directo a la única familia.
+            await page.goto(f"{red.url}/familia/{FAMILIA_ENTENDI}/perfil")
+            await expect(page.get_by_role("link",name="Examen de comprensión, 1 de 50 frases",exact=True)).to_be_visible()
+            await page.goto(f"{red.url}/examen")
+            await expect(page).to_have_url(f"{red.url}/familia/{FAMILIA_ENTENDI}/examen")
+            await expect(page.get_by_text("Van 1 de 50",exact=True)).to_be_visible()
             resultado["casos"].append({"ancho":ancho,"tema":tema,"axe":0})
+            await ctx.close()
+        # Con varias familias y ninguna con frases, «/examen» pide elegir; cada opción lleva a su examen.
+        for tema in ["oscuro","claro"]:
+            ctx=await browser.new_context(viewport={"width":360,"height":850},is_mobile=True,has_touch=True)
+            await ctx.add_cookies([{"name":"norka_sesion","value":TOKEN_DOS,"url":red.url,"httpOnly":True}])
+            page=await ctx.new_page();page.on("pageerror",lambda e:resultado["errores_js"].append(str(e)))
+            await page.goto(f"{red.url}/examen")
+            await expect(page.get_by_role("heading",name="¿En qué familia harás el examen?")).to_be_visible()
+            await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+            await page.add_script_tag(path=os.environ["NORKA_AXE"])
+            v=await page.evaluate("async()=> (await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id)")
+            assert not v,{"elegir":tema,"violaciones":v}
+            assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+            await page.screenshot(path=OUT/f"examen-elegir-{tema}.png")
+            for familia,nombre in FAMILIAS_DOS:
+                assert await page.locator(f'a[href="/familia/{familia}/examen"]').count()==1,nombre
             await ctx.close()
         await browser.close()
     assert not resultado["errores_js"],resultado["errores_js"]

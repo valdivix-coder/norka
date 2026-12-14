@@ -1,5 +1,22 @@
 # Estado de la implementación
 
+## 14-dic-2026 · V8-8 · acceso directo al examen
+
+Pedido de la propietaria: un acceso directo desde Perfil y una guía para la otra persona adulta.
+
+- **Perfil.** El examen ahora es una tarjeta destacada, la primera de la pantalla. Tiene borde de 1,5 px en marca, título, «N de 50 frases» y una barra fina. Si la lectura falla, la tarjeta se muestra sin avance.
+- **Dirección `/examen`.**
+  - Sin sesión, lleva a Entrar.
+  - Con una sola familia, abre su examen directamente.
+  - Con varias, va a la única que ya tiene frases. Si no hay una así, pide elegir la familia que comparten.
+- **Sin cambios en protecciones.** No se cambia el retorno tras ingresar, porque esa lista también decide quién puede crear cuenta.
+- **Laboratorio.** Sigue apagado en producción: usa Gemini y su acceso es una protección. Por eso el examen no vive ahí.
+
+**Evidencia.** Arnés 1135/1135. `examen.py` amplía la prueba a la tarjeta con su avance, el salto directo de `/examen` y la elección entre dos familias (axe 0 en claro y oscuro).
+
+Vuelta atrás: `git revert` del commit, sin datos involucrados.
+
+
 ## 14-dic-2026 · V8-8 · modo examen dentro de remo (0024)
 
 Decisión de la propietaria: «Sí, construí el modo examen y avancemos con eso de la mejor forma posible. Me interesa que podamos cerrar la fase 4 lo antes posible […] Pon las mejores instrucciones posibles, quizá un breve tutorial con un par de hojitas».

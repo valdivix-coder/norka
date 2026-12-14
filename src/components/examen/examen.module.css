@@ -15,3 +15,18 @@
 .lista li { display: grid; gap: var(--e-1); padding: var(--e-3) var(--e-4); border: var(--borde-fino) solid var(--borde); border-radius: var(--radio-tarjeta); background: var(--superficie); }
 .lista li > button { justify-self: start; }
 .textoFrase { overflow-wrap: anywhere; }
+
+/* Acceso destacado al examen en Perfil y elección de familia (guía 4.0: borde de 1,5 px en marca para lo destacado). */
+.acceso {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--e-2) var(--e-3);
+  padding: var(--e-4); text-align: start; text-decoration: none; color: var(--tinta); background: var(--superficie);
+  border: calc(var(--borde-fino) * 1.5) solid var(--marca); border-radius: var(--radio-tarjeta);
+  transition: transform var(--mov-micro) var(--curva-salida);
+}
+.acceso:active { transform: scale(var(--presionado-escala)); }
+.acceso:focus-visible { outline: var(--borde-foco) solid var(--foco); outline-offset: var(--borde-foco); }
+.accesoTitulo { margin: 0; font: var(--peso-titulo) var(--t-20) / 1.15 var(--fuente-titulos); }
+.accesoTexto { margin: 0; color: var(--tinta-suave); font-size: var(--t-14); }
+.accesoFlecha { grid-row: 1 / span 2; grid-column: 2; color: var(--marca-clara); font-size: var(--t-24); }
+.acceso .barra { grid-column: 1 / -1; }
+.familias { display: grid; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }

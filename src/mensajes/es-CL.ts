@@ -636,6 +636,10 @@ export const examen = {
   titulo: "Examen de comprensión",
   entrada: "Examen de comprensión",
   entradaBajada: (n:number) => n>=50 ? "Completo: 50 de 50 frases" : n+" de 50 frases",
+  entradaAyuda: "Las 50 frases para medir cuánto entiende remo.",
+  entradaEtiqueta: (n:number) => "Examen de comprensión, "+(n>=50 ? "completo" : n+" de 50 frases"),
+  elegirFamilia: "¿En qué familia harás el examen?",
+  elegirAyuda: "Elige la que comparten las dos personas adultas. Usen siempre la misma.",
   progreso: (n:number) => "Van "+n+" de 50",
   verHojas: "Ver instrucciones",
   hojas: [

@@ -5,7 +5,10 @@ import {VersionApp} from "@/components/familia/VersionApp";
 import {ContactoIntegrante} from "@/components/familia/ContactoFamilia";
 import { ControlMedicionCaptura } from "@/lib/medicion-captura-web";
 import { accesoLaboratorio } from "@/lib/familia/laboratorio";
-import { examen, laboratorio } from "@/mensajes/es-CL";
+import { laboratorio } from "@/mensajes/es-CL";
+import { AccesoExamen } from "@/components/examen/AccesoExamen";
+import { totalExamen } from "@/core/usecases/examen";
+import { leerExamen } from "@/data/examen-supabase";
 import Link from "@/components/interfaz/Enlace";
 import { AjustesRecorrido, EncabezadoReal } from "@/components/familia/PantallaReal";
 import { notFound, redirect } from "next/navigation";
@@ -44,7 +47,12 @@ export default async function Perfil({
     throw e;
   }
   let apodos:string[]|null=null;
-  try{const ctx=await leerContextoComprension({...configuracion(),familiaId,cuentaId:cuenta});apodos=ctx.integrantes.find(i=>i.id===yo.id)?.apodos??[];}catch{/* El perfil sigue disponible. */}
+  let avanceExamen:number|null=null;
+  const c={...configuracion(),familiaId,cuentaId:cuenta};
+  await Promise.all([
+    leerContextoComprension(c).then(ctx=>{apodos=ctx.integrantes.find(i=>i.id===yo.id)?.apodos??[];}).catch(()=>{/* El perfil sigue disponible. */}),
+    leerExamen(c).then(e=>{avanceExamen=totalExamen(e.conteo);}).catch(()=>{/* El acceso se muestra sin avance. */}),
+  ]);
   const mensajeError =
     error === "conflicto"
       ? m.perfil.conflicto
@@ -56,9 +64,9 @@ export default async function Perfil({
   return (
     <section className={s.pila}>
       <EncabezadoReal pantalla="perfil" titulo={m.perfil.titulo} contexto={yo.nombre}/>
+      {/* V8-8: acceso destacado al examen de comprensión (sin IA y sin crear tareas), con el avance de la familia. */}
+      <AccesoExamen href={`/familia/${familiaId}/examen`} total={avanceExamen}/>
       {laboratorioDisponible && <Link className={s.boton} href="/laboratorio" prefetch={false}>{laboratorio.titulo}</Link>}
-      {/* V8-8: el examen de comprensión se llena aquí, sin IA y sin crear tareas. */}
-      <Link className={s.boton} href={`/familia/${familiaId}/examen`} prefetch={false}>{examen.entrada}</Link>
       {apodos!==null&&<ApodosIntegrante familiaId={familiaId} cuentaId={cuenta} integranteId={yo.id} iniciales={apodos}/>}
       <ContactoIntegrante id={yo.id}/>
       <ControlMedicionCaptura />

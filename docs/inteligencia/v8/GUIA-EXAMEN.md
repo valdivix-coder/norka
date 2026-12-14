@@ -10,7 +10,7 @@ Tres hojas. La aplicación muestra un resumen de esto mismo la primera vez que e
 
 **Por qué ustedes y no la inteligencia artificial.** En el examen nadie les propone nada: ustedes eligen desde cero. Si remo sugiriera y ustedes solo corrigieran, el examen quedaría inclinado a favor de lo que remo ya dice. Aquí tampoco se crea ninguna tarea: lo que escriban no aparece en Hoy ni le llega a nadie.
 
-**Dónde está.** En remo: **Perfil → Examen de comprensión**.
+**Dónde está.** El acceso directo es **norka-kappa.vercel.app/examen**: lleva al examen de su familia con un toque (si tienen varias familias, pregunta en cuál). También está como tarjeta destacada, la primera de **Familia → Tu perfil**, con el avance «N de 50 frases».
 
 - Entren las dos personas **en la misma familia**: la que tiene a ambas como integrantes. Si tienen dos familias en remo, elijan siempre la misma.
 - Arriba verán el avance: «Van N de 50» y cuánto lleva cada grupo. El contador suma las frases de las dos.
