@@ -1,0 +1,82 @@
+{
+  "base": "9e47feacf1aebb17afa8d9b6bda1b67989ae6b35",
+  "codigo": "a00e0215fd410018769959099ef680c231662da0",
+  "arnes_local": {
+    "pruebas": 1030,
+    "archivos": 93,
+    "resultado": "aprobado"
+  },
+  "build_local": "aprobado",
+  "arnes_rama": 49310284290,
+  "navegador_rama": 49310284224,
+  "arnes_fase4": 49312754294,
+  "navegador_fase4": {
+    "run": 49312754282,
+    "resultado": "success"
+  },
+  "sql": "no aplica; sin cambios",
+  "archivos_protegidos_identicos_sha256": {
+    "src/core/usecases/entender-cl.ts": "b1daa59d17e7702835b297c80afbb5b396eef8adb14fffd63c5e0859a91961c3",
+    "src/core/usecases/comprension.ts": "ac3fab78f36e1245a96c23d552480c9e3d893cdc40e7e610559d335e83e325b5",
+    "src/core/usecases/barrera-captura.ts": "e3826e48797cf056ec0326435bd69e02e75a20cd5a8efe562523dc3f42dca8f2",
+    "src/core/usecases/reconciliar-ajustes.ts": "329fad39963acc74524fd58104c73998169c43bf5d0fc8d7dbd2d7a445735454",
+    "src/app/familia/entender-acciones.ts": "49018bb33a642f6b7cea64b1963ce024e3258c63456fd6ae78ba30d29a76d18b"
+  },
+  "navegador": {
+    "casos": [
+      {
+        "ancho": 390,
+        "tema": "oscuro",
+        "pasos": "1-8 y 6a-6d",
+        "axe": 0,
+        "v87_interpretadas": 2,
+        "v87_ajustes_persistidos": 0
+      },
+      {
+        "ancho": 360,
+        "tema": "oscuro",
+        "pasos": "1-8 y 6a-6d",
+        "axe": 0,
+        "v87_interpretadas": 2,
+        "v87_ajustes_persistidos": 0
+      },
+      {
+        "ancho": 390,
+        "tema": "claro",
+        "pasos": "1-8 y 6a-6d",
+        "axe": 0,
+        "v87_interpretadas": 2,
+        "v87_ajustes_persistidos": 0
+      },
+      {
+        "ancho": 360,
+        "tema": "claro",
+        "pasos": "1-8 y 6a-6d",
+        "axe": 0,
+        "v87_interpretadas": 2,
+        "v87_ajustes_persistidos": 0
+      }
+    ],
+    "errores_js": []
+  },
+  "limites": [
+    "Sin prueba física de V8-7",
+    "Orden existente de cola por clave local; no se incorpora orden cronológico",
+    "Ajustes previos sin conexión descartados según D3"
+  ],
+  "rama_resultados": {
+    "arnes": "success",
+    "navegador": "success"
+  },
+  "fase4_resultados": {
+    "arnes": "success",
+    "navegador": "success"
+  },
+  "produccion": {
+    "despliegue": "dpl_Aynm1ziKM1t92EyFaZEqvDL1fwy9",
+    "estado": "READY",
+    "alias": "norka-kappa.vercel.app",
+    "compilacion": "a00e0215fd410018769959099ef680c231662da0",
+    "region": "gru1"
+  }
+}

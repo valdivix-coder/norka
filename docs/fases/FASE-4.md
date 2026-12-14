@@ -1,5 +1,29 @@
 # Fase 4 · Reparto
 
+## 14-dic-2026 · V8-7 concluida, integrada y publicada
+
+V8-7 cerrada técnicamente según ENCARGO-IA-V8, con A4.8 y D3 intactas. **43 % ponderado (11/30 hitos), 8/12 entregas V8 completadas**; no se acredita un hito nuevo ni se cierra la fase 4 general. Autorización de continuar registrada textualmente en la entrada previa. Código **a00e0215fd410018769959099ef680c231662da0**, rama ejecutor/v8-7-sincronizar; avance rápido de fase-4 y luego main tras las comprobaciones verdes. Este registro posterior agrega únicamente documentos y evidencia sintética.
+
+| Comprobación | Resultado |
+|---|---|
+| Arnés local | 1030/1030, 93 archivos; TypeScript y linter aprobados |
+| Build local | aprobado |
+| Arnés de rama [49310284290](https://github.com/valdivix-coder/norka/actions/runs/49310284290) | success, intento 1 |
+| Navegador de rama [49310284224](https://github.com/valdivix-coder/norka/actions/runs/49310284224) | success, intento 1; 21 guiones completos |
+| Arnés de fase-4 [49312754294](https://github.com/valdivix-coder/norka/actions/runs/49312754294) | success, intento 1 |
+| Navegador de fase-4 [49312754282](https://github.com/valdivix-coder/norka/actions/runs/49312754282) | success, intento 1; Arnés completo aprobado |
+| Navegador V8-7 | 390/360 × oscuro/claro; 2 capturas interpretadas; 0 ajustes persistidos; axe 0; errores_js=[] |
+| Vercel producción | dpl_Aynm1ziKM1t92EyFaZEqvDL1fwy9, READY, norka-kappa.vercel.app, gru1 |
+| /version | a00e0215fd410018769959099ef680c231662da0, región gru1 |
+| SQL | no aplica, sin migraciones ni cambios en supabase/** |
+| Alcance | 5 archivos técnicos / 108 líneas añadidas y eliminadas; sin dependencias nuevas |
+
+El resultado aditivo guardadas preserva el orden efectivo de envío y los campos anteriores. MarcoReal guarda como máximo cinco por vuelta y comprende todas, una por una, con la acción y barrera existentes. El coordinador continúa la cola sin envíos simultáneos. Solo se muestra la última interpretación aplicada de la tanda; las demás dudas permanecen en Por revisar. Pruebas de fallo parcial, cuenta/familia ajena, tandas 5+2, reejecución vacía y recibos conservados aprobadas. Las pruebas anteriores se mantienen. Prueba real de navegador: red cortada con proxy y context.set_offline(True), dos capturas locales, reconexión, tarjeta de la segunda enviada, ambas interpretadas según /qa/estado-capturas, dudas visibles sin recarga completa, elección previa descartada y ausencia de ajustes/vistos/contexto en IndexedDB. El endpoint existe solo en REST sintético y devuelve id/estado de la familia ficticia. Evidencia: docs/inteligencia/evidencia-v8-7/interfaz-v8-7.json y cuatro PNG. Guía 4.0 §7.33 y estados sin conexión: componentes, textos, estilo y movimientos existentes.
+
+Límites: la cola conserva su orden previo por clave local, no garantiza cronología de captura; el escenario fija UUID sintéticos crecientes para reproducir el orden de envío. Una comprensión fallida conserva la captura original para revisión manual, sin reintento oculto ni otro id. D3 impide persistir las elecciones previas. NO VERIFICADO: iPhone físico de V8-7; puede contrastarse desde el ícono en una familia de prueba con dos capturas escritas en modo avión, Wi-Fi apagado y reconexión. No se agrega una puerta de aprobación física que el encargo V8-7 no exige. Primer arnés restringido: spawnSync EPERM, resuelto al ejecutar con permisos locales de subproceso; pruebas y límites intactos.
+
+Sin Gemini, proveedores adicionales, secretos, datos familiares reales, migraciones ni cambios de motor, contratos, barrera, reconciliador, prompts, corpus, solicitudes o validadores. Vuelta atrás: revert de a00e021 en rama nueva, CI e integración/publicación según DECISION-PUBLICACION; las capturas y los resultados guardados permanecen. Instant Rollback al anterior dpl_oJXDejsx7M611cGLAcRAS43vfE5g solo conforme al procedimiento S-9. El SHA y las comprobaciones del registro documental se consignan en el informe de entrega. Próxima tarea: V8-8, planilla de 50 frases humanas y sellado posterior; no se inicia en esta respuesta.
+
 ## 14-dic-2026 · V8-7 implementada · validación completa en curso
 
 Autorización de la propietaria al ejecutor, 14-dic-2026: «Continúa con la v8.7 y no te detengas hasta que la completes, a no ser que debas hacerme alguna consulta muy importante o vayas a consultarle algo al auditor. Yo acepto las recomendaciones del modelo basadas en el plan maestro, basadas en la guía gráfica y autorizo también aplicar migraciones y todo.» Se ejecuta únicamente V8-7; no requiere ni aplica migraciones. Rama ejecutor/v8-7-sincronizar desde fase-4/main @9e47feacf1aebb17afa8d9b6bda1b67989ae6b35.
