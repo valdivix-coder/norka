@@ -1,5 +1,13 @@
 # Estado de la implementación
 
+## 14-dic-2026 · V8-6, límite global del runner ajustado a 15 minutos
+
+La rama b571940 pasó arnés 49287660145 y navegador completo 49287660057, ambos success, intento 1. Tras integrar el mismo SHA en fase-4, arnés 49289566416 success y navegador 49289566372 cancelled. Anotación literal de GitHub del check-run 151653138503: «The job has exceeded the maximum execution time of 10m0s». El registro contiene 1028/1028 y ENTENDI_APROBADO en las cuatro combinaciones antes de ser cancelado, sin una aserción fallida que explique la cancelación. No se publica ese estado en main.
+
+Decisión de infraestructura bajo la autorización vigente de continuar y aceptar recomendaciones: cambiar únicamente timeout-minutes de 10 a 15 en navegador-fase-1.yml para que termine la suite creciente, sin relanzar a ciegas, omitir guiones, cambiar aserciones ni modificar los 5000 ms de fronteras, Vitest, ESLint o ejecutar.mjs. Se mantienen 21 guiones, los mismos umbrales y las mismas máquinas ubuntu-24.04. Alcance técnico total: 13 archivos, dentro de S-14 (14/1100).
+
+Coste verificado antes del cambio: API GitHub devuelve private=false, visibility=public; documentación oficial https://docs.github.com/en/billing/concepts/product-billing/github-actions indica «Standard GitHub-hosted runners in public repositories» como uso gratuito que no reduce el cómputo incluido. No se contrata un runner grande ni servicio nuevo. La modificación no cambia los límites de aceptación del producto. Se verificará de nuevo la CI del commit y de su integración antes de main. Vuelta atrás del ajuste: restituir el valor 10 en un commit nuevo, manteniendo intactas todas las pruebas.
+
 ## 14-dic-2026 · V8-6 implementada · CI e integración pendientes
 
 La propietaria autorizó avanzar mientras probaba V8-5 y después confirmó su cierre físico (transcripción literal en la entrada siguiente). Rama ejecutor/v8-6-apodos desde fase-4/main @5f41564. La regla 3.15 del encargo permite avanzar tareas desbloqueadas durante esa espera. No se dedujo ninguna aprobación física: V8-5 se cerró únicamente con su mensaje del 14-dic. **43 % ponderado (11/30), 6/12 entregas V8 cerradas** antes de la aceptación técnica de V8-6. La fase 4 general continúa abierta.
