@@ -1,0 +1,998 @@
+{
+ "fecha": "2027-03-15T09:00:00-03:00",
+ "zona_horaria": "America/Santiago",
+ "personas_a_cargo": [
+  "Martina",
+  "Lucas",
+  "Canela",
+  "El hogar"
+ ],
+ "integrantes": [
+  "Carla",
+  "Andrés"
+ ],
+ "autor": "Carla",
+ "ambitos": [
+  "Salud",
+  "Colegio",
+  "Pagos y finanzas",
+  "Crianza diaria",
+  "Hogar",
+  "Mascotas",
+  "Trámites",
+  "Compras"
+ ],
+ "casos": [
+  {
+   "id": 1,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Pedir hora al dentista para Lucas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Mañana a las 8 llevar a Martina al control del pediatra",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Salud",
+      "plazo_fecha": "2027-03-16",
+      "plazo_hora": "08:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Comprar el libro de lenguaje de Lucas antes del jueves",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Colegio",
+      "plazo_fecha": "2027-03-18",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Pagar la cuota del furgón escolar de Martina el 5 de abril",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": "2027-04-05",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Se acabó el detergente, comprar para la casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Vacunar a la Canela este sábado en la mañana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Canela",
+      "ambito": "Mascotas",
+      "plazo_fecha": "2027-03-20",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 7,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Renovar el carnet de identidad de Lucas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Trámites",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Todos los domingos regar las plantas del patio de la casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "responsabilidad",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Firmar hoy la libreta de comunicaciones de Martina",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Colegio",
+      "plazo_fecha": "2027-03-15",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "El miércoles a las 15:30 reunión de apoderados del curso de Lucas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Colegio",
+      "plazo_fecha": "2027-03-17",
+      "plazo_hora": "15:30"
+     }
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Pagar la cuenta del agua de la casa antes del 25",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": "2027-03-25",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Comprar pipeta antipulgas para la Canela y bolsas de basura para la casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Canela",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     },
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 13,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Cada lunes sacar la basura reciclable de la casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "responsabilidad",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Darle el jarabe a Martina cada 8 horas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "responsabilidad",
+      "persona_a_cargo": "Martina",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Llamar al gásfiter por la llave del baño y pedir hora con la oftalmóloga para Martina",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     },
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "El viernes a las 6 de la tarde llevar a Lucas al fútbol",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": "2027-03-19",
+      "plazo_hora": "18:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Pagar el dividendo de la casa y la mensualidad del colegio de Martina el 10",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": "2027-04-10",
+      "plazo_hora": null
+     },
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": "2027-04-10",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Sacar el certificado de nacimiento de Lucas para la matrícula",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Trámites",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Hoy en la tarde bañar a la Canela",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Canela",
+      "ambito": "Mascotas",
+      "plazo_fecha": "2027-03-15",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "grupos": [
+    "diaria"
+   ],
+   "intencion": "crear",
+   "texto": "Comprar zapatillas para Martina que ya le quedan chicas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 21,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "ehh mañana llevar a la martina al dentista a las cuatro y media",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Salud",
+      "plazo_fecha": "2027-03-16",
+      "plazo_hora": "16:30"
+     }
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "recordar que el jueves hay que pagar el gas de la casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": "2027-03-18",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "comprar leche pan y huevos",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": null,
+      "ambito": "Compras",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "la canela tiene control en el veterinario el sábado a las once",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Canela",
+      "ambito": "Mascotas",
+      "plazo_fecha": "2027-03-20",
+      "plazo_hora": "11:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": 25,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "lucas necesita un disfraz para el acto del colegio del viernes",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Colegio",
+      "plazo_fecha": "2027-03-19",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "pagar la luz de la casa antes del veinte",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": "2027-03-20",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "proponer",
+   "texto": "andres puedes ir a buscar a lucas al colegio hoy",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "propuesta",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Colegio",
+      "plazo_fecha": "2027-03-15",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 28,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "todos los martes y jueves martina tiene natación a las cinco",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "responsabilidad",
+      "persona_a_cargo": "Martina",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": "17:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "hecho",
+   "texto": "ya pagué la matrícula de lucas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "cambiar",
+   "texto": "cambiar la hora del dentista de martina para el viernes",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Salud",
+      "plazo_fecha": "2027-03-19",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "consultar",
+   "texto": "a qué hora era la reunión del colegio",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "comprar remedio para la tos de lucas en la farmacia",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "hay que sacar a pasear a la canela todas las tardes",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "responsabilidad",
+      "persona_a_cargo": "Canela",
+      "ambito": "Mascotas",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "llamar a la compañía porque no funciona el internet de la casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "El hogar",
+      "ambito": "Hogar",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 35,
+   "grupos": [
+    "voz"
+   ],
+   "intencion": "crear",
+   "texto": "el lunes 22 a las nueve examen de sangre de martina en ayunas",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Salud",
+      "plazo_fecha": "2027-03-22",
+      "plazo_hora": "09:00"
+     }
+    ]
+   }
+  },
+  {
+   "id": 36,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "crear",
+   "texto": "El viernes dejar listo el bolso de Martina para la otra casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": "2027-03-19",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 37,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "proponer",
+   "texto": "Andrés, ¿le puedes pasar el inhalador de Lucas cuando lo lleves a la otra casa?",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "propuesta",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 38,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "crear",
+   "texto": "Avisar al colegio que el miércoles retira a Martina quien la tenga esa semana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Colegio",
+      "plazo_fecha": "2027-03-17",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 39,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "crear",
+   "texto": "Mandar la tarea de matemáticas de Lucas en la mochila para la otra casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 40,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "crear",
+   "texto": "Coordinar con Andrés quién lleva a Martina al cumpleaños del sábado",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": "2027-03-20",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 41,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "crear",
+   "texto": "Los fines de semana que Lucas está aquí, darle el antialérgico en la noche",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "responsabilidad",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 42,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "crear",
+   "texto": "Pasar la ropa del colegio de Martina a la otra casa el domingo",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": "2027-03-21",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 43,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "proponer",
+   "texto": "Andrés, ¿puedes pagar tú este mes la cuota del taller de Lucas?",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "propuesta",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Pagos y finanzas",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 44,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "hecho",
+   "texto": "Anotar que Martina ya tomó el antibiótico de la mañana",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 45,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "nota",
+   "texto": "La Canela se queda en la otra casa hasta el martes",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 46,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "crear",
+   "texto": "Mandarle a Andrés una foto de la libreta de Lucas para que la firme",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Colegio",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 47,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "consultar",
+   "texto": "¿El pasaporte de Martina está en esta casa o en la otra?",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "nota",
+      "persona_a_cargo": null,
+      "ambito": null,
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 48,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "crear",
+   "texto": "Los martes dejar listo el pijama de Lucas para la otra casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "responsabilidad",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Crianza diaria",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 49,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "cambiar",
+   "texto": "Cambiar el control del dentista de Lucas al jueves 25 porque esa semana está en la otra casa",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Lucas",
+      "ambito": "Salud",
+      "plazo_fecha": "2027-03-25",
+      "plazo_hora": null
+     }
+    ]
+   }
+  },
+  {
+   "id": 50,
+   "grupos": [
+    "dos casas"
+   ],
+   "intencion": "crear",
+   "texto": "Compartir con Andrés el horario nuevo de las terapias de Martina",
+   "esperado": {
+    "elementos": [
+     {
+      "tipo": "tarea",
+      "persona_a_cargo": "Martina",
+      "ambito": "Salud",
+      "plazo_fecha": null,
+      "plazo_hora": null
+     }
+    ]
+   }
+  }
+ ]
+}

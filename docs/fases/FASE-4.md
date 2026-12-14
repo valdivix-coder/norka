@@ -489,3 +489,12 @@ Comprobaciones: arnés local **1035/1035, 94 archivos**, TypeScript y linter apr
 
 Siguiente paso: la propietaria y una segunda persona llenan la planilla y la entregan en CSV; entonces se completan los pasos 2 a 5 en una sola entrega.
 
+
+## Registro · 14-dic-2026 · V8-8 · corpus sintético de desarrollo y diagnóstico del motor local
+
+Pedido de la propietaria: «Genera los ejemplos por tu parte de la mejor forma posible y completa las pruebas hasta terminar. Utiliza ejemplos humanos que permitan optimizar la IA comprensiva al máximo.» Se crea `evals/sintetico-v8-8.json` (50 frases escritas por el auditor, 20/15/15, transcritas con el conversor validador) como **corpus de desarrollo para optimizar**, no como examen: el corpus humano sellado del hito 1.4 sigue pendiente y es el único número de aceptación (regla absoluta 6). Ninguna frase repite otro corpus ni las pruebas del motor.
+
+Medición local sin Gemini (`evals/vitest.sintetico-v8.mts`): conteo 48/50, ámbito 33/49, persona 44/49, fecha 45/49, hora 46/49, 0 horas inventadas. Causas aisladas: una muletilla inicial («ehh») anula toda la frase; «lunes 22» / «jueves 25» ignora el número (y «jueves 25» da el 18); se pierde la hora en responsabilidades; vacíos de vocabulario de ámbitos; dos acciones con fecha compartida no se separan; consultas y hechos pasan a tareas (la barrera A4 los deja «Por revisar»). Detalle en [DIAGNOSTICO-SINTETICO-V8-8](../inteligencia/DIAGNOSTICO-SINTETICO-V8-8.md).
+
+Arnés local 1035/1035, 94 archivos. Sin cambios en la aplicación ni en el motor (congelado: corregir las fallas 1 a 3 requiere autorización expresa y una adenda con pruebas propias). Avance sin cambios: 43 % (11/30), 8/12 V8; V8-8 no cerrada. Vuelta atrás: `git revert` del commit; no hay datos ni DDL.
+
