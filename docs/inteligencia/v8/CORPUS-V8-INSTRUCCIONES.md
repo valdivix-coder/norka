@@ -1,78 +1,80 @@
-# Corpus V8 humano · instrucciones para escribir las 50 frases
+# Corpus V8 humano · cómo escribir las 50 frases (versión 2, con su familia real)
 
-Este es el examen con el que se mide, de forma honesta, cuánto entiende remo. Por eso las frases y sus respuestas **las escriben personas**: usted y una segunda persona que usted elija. Ninguna inteligencia artificial puede escribir ni completar frases ni respuestas. No se registra el nombre de la segunda persona ni quién escribió cada frase.
+Este es el examen con el que se mide, de forma honesta, cuánto entiende remo. Por eso las frases y sus respuestas **las escriben personas**: usted y la otra persona adulta de la familia. Ninguna inteligencia artificial puede escribir ni completar frases ni respuestas.
 
 Una vez entregado y sellado, el examen **no se cambia nunca** y no se usa para ajustar remo. Solo se usa para medir.
 
-## La familia ficticia (úsela siempre)
+> **Cambio del 14-dic-2026, por decisión de la propietaria:** se escribe con **su familia real** y con **la fecha real** del día en que se escribe cada frase. Ya no hay familia inventada ni que imaginar otra fecha.
+>
+> **Privacidad:** el repositorio de remo es público. Por eso las planillas que ustedes llenen **nunca se suben**. Al convertirlas, cada nombre y apodo real se cambia por uno inventado y fijo, tanto en las frases como en las respuestas. Lo que queda guardado no tiene sus nombres. Ustedes escriben con naturalidad; el cambio lo hace el conversor.
 
-No use nombres reales de su familia. Todas las frases usan esta familia inventada:
+## Son dos planillas
 
-| Quién | Qué es |
-|---|---|
-| Martina | hija o hijo a cargo |
-| Lucas | hija o hijo a cargo |
-| Canela | perra |
-| El hogar | la casa |
-| Carla | integrante; es quien escribe las frases |
-| Andrés | el otro integrante |
+### 1 · Planilla de familia (`familia-corpus-v8.csv`)
 
-**Imagine que hoy es lunes 15 de marzo de 2027, a las 09:00, en Chile.** «Mañana» es el martes 16, «el jueves» es el 18, «el 20» es el sábado 20 de marzo.
+Una fila por persona, con tres columnas:
 
-Ámbitos posibles: Salud, Colegio, Pagos y finanzas, Crianza diaria, Hogar, Mascotas, Trámites, Compras.
-
-## Qué escribir: 50 frases en tres grupos
-
-| Grupo | Cuántas | Cómo |
+| Nombre | Apodos | Tipo |
 |---|---|---|
-| **diaria** | 20 | Cosas de todos los días de una familia: salud, colegio, pagos, compras, hogar, mascotas y trámites. Cada frase con **una o dos** cosas por hacer. |
-| **voz** | 15 | Dígalas en voz alta al dictado del teléfono y **copie exactamente lo que escribió el teléfono**, con sus errores. No las corrija. |
-| **dos casas** | 15 | Crianza entre dos casas, con **lenguaje neutro**: sin suponer pareja, padre, madre ni culpas. Por ejemplo, «la otra casa», «quien lo recoja». |
+| el nombre como aparece en remo | hasta 3, separados por comas, como los dicen en casa | `integrante`, `hija`, `hijo`, `mascota`, `adulto dependiente` o `casa` |
 
-Escriba como hablaría de verdad: frases cortas, largas, con apuros, con abreviaturas. Lo importante es que sean naturales.
+Incluyan a ustedes dos como `integrante`, a cada hija, hijo o mascota, y la casa si la usan («El hogar», «Casa»). Por ejemplo, una fila podría ser `Carla;Carli;integrante`.
 
-## Cómo llenar la planilla
+### 2 · Planilla de frases (`planilla-corpus-v8.csv`)
 
-La planilla es [`planilla-corpus-v8.csv`](planilla-corpus-v8.csv). Se abre en Excel, Numbers o Google Sheets. Ya trae las filas 1 a 50 con su grupo. Por cada frase:
+Ya trae las filas 1 a 50 con su grupo. Por cada frase:
 
-1. **Frase:** lo que diría o dictaría Carla.
-2. **Intención:** qué quiere Carla con esa frase. Una de estas palabras:
+1. **Escrita el:** la fecha del día en que la escriben, como `14-12-2026`. Si escriben varias el mismo día, basta con ponerla en la primera de ese día: una casilla vacía significa «el mismo día que la fila anterior».
+2. **Escribe:** quién de ustedes la escribió (su nombre).
+3. **Frase:** tal como la diría o dictaría esa persona, con nombres y apodos reales.
+4. **Intención:** qué quiere quien escribe:
 
    | Palabra | Significa |
    |---|---|
    | crear | quiere que quede algo por hacer |
-   | proponer | le pide algo a Andrés |
+   | proponer | le pide algo a la otra persona adulta |
    | consultar | pregunta algo, no pide hacer nada |
    | hecho | cuenta algo que ya hizo |
    | cambiar | quiere cambiar algo que ya existía |
-   | nota | solo deja un recordatorio o dato, sin tarea |
-   | indeterminada | ni ella misma lo sabría decir |
+   | nota | solo deja un dato, sin tarea |
+   | indeterminada | ni ustedes sabrían decirlo |
 
-3. **Por cada cosa por hacer** (Acción 1, y Acción 2 o 3 si la frase pide más):
-   - **tipo:** `tarea` (una vez), `responsabilidad` (se repite: «todos los lunes»), `propuesta` (se le pide a Andrés) o `nota`;
-   - **persona a cargo:** Martina, Lucas, Canela o El hogar. Vacío si no se sabe o si es nota;
-   - **ámbito:** uno de los ocho de arriba. Vacío si no se sabe o si es nota;
-   - **fecha:** como `2027-03-18`. Vacía si la frase no la dice;
+5. **Por cada cosa por hacer** (Acción 1, y Acción 2 o 3 si la frase pide más):
+   - **tipo:** `tarea` (una vez), `responsabilidad` (se repite: «todos los lunes»), `propuesta` (se le pide al otro adulto) o `nota`;
+   - **a quién beneficia:** la hija, hijo, mascota o casa para quien es. Vacío si la frase no lo dice;
+   - **quién lo hace:** quién de ustedes la hace. Si dice «tengo que…», «yo llevo…», es quien escribe. Si se le pide al otro, es el otro. Vacío si la frase no lo dice («hay que…»);
+   - **ámbito:** Salud, Colegio, Pagos y finanzas, Crianza diaria, Hogar, Mascotas, Trámites o Compras. Vacío si no se sabe;
+   - **fecha:** como `18-12-2026`, contando desde el día en que se escribió. Vacía si la frase no la dice;
    - **hora:** como `16:00`. Vacía si la frase no la dice.
 
-   **Si la frase no lo dice, deje la casilla vacía.** No adivine: el examen premia no inventar.
+   **Si la frase no lo dice, dejen la casilla vacía. No adivinen:** el examen premia no inventar.
 
-Deje vacías las columnas de las acciones que no use.
+## Los tres grupos
 
-## Tres ejemplos ya llenos (no cuentan para el examen)
+| Grupo | Cuántas | Cómo |
+|---|---|---|
+| **diaria** | 20 | Cosas de todos los días: salud, colegio, pagos, compras, casa, mascotas, trámites. Una o dos cosas por frase |
+| **voz** | 15 | Díganlas en voz alta al dictado del teléfono y **copien exactamente lo que escribió el teléfono**, con sus errores. No las corrijan |
+| **coordinación** | 15 | Lo que se dicen entre ustedes: pedirle algo al otro («¿puedes…?»), repartirse («yo llevo a…, tú lo buscas»), «me toca», «te toca», avisos, y cosas con abuelos u otras casas si les pasa |
 
-| N.º | Grupo | Frase | Intención | Acción 1 | Acción 2 |
-|---|---|---|---|---|---|
-| ej. 1 | diaria | Pedir hora al pediatra para Martina el jueves a las 10 | crear | tarea · Martina · Salud · 2027-03-18 · 10:00 | — |
-| ej. 2 | diaria | Comprar alimento para la Canela y pagar la cuota del colegio de Lucas el 20 | crear | tarea · Canela · Mascotas · vacía · vacía | tarea · Lucas · Pagos y finanzas · 2027-03-20 · vacía |
-| ej. 3 | dos casas | Andrés, ¿puedes llevar a Martina a la otra casa el viernes a las 6 de la tarde? | proponer | propuesta · Martina · Crianza diaria · 2027-03-19 · 18:00 | — |
+Escriban como hablan de verdad: frases cortas y largas, con apuros, muletillas, abreviaturas y apodos.
 
-Estas tres frases no se pueden usar en el examen; si aparecen, el conversor las rechaza.
+**Para no exponer datos de más:** no escriban direcciones, RUT, teléfonos ni apellidos. A otras personas, como la profesora o el doctor, nómbrenlas por su rol («la profe», «el pediatra») o solo por su nombre.
 
-## Cómo entregarla
+## Dos ejemplos ya llenos (no cuentan para el examen)
 
-Guarde la planilla como CSV y envíela al ejecutor. El ejecutor **no cambia ni completa nada**:
+Con una familia de ejemplo: Carla escribe, Andrés es el otro adulto, Martina («Marti») es hija y Canela es la perra. Se escribieron el 14-12-2026.
 
-1. la convierte con `node evals/planilla-corpus-v8.mjs planilla.csv evals/corpus-v8-humano.json`, que revisa que haya 50 frases (20/15/15), que los valores sean válidos y que no estén los ejemplos. Si encuentra un error, le devuelve el mensaje para que usted lo corrija;
-2. sella el examen en un commit propio («corpus V8 humano sellado») y anota su huella en `docs/inteligencia/HISTORIAL-VERSIONES.md`;
-3. agrega la prueba anticopia (`tests/arnes/corpus-v8.test.ts`) y corre una vez la medición local, sin Gemini: `npx vitest run --config evals/vitest.local-v8.mts --silent=false`. Ese resultado es el número honesto del motor local.
+| Escribe | Frase | Intención | Acción 1 |
+|---|---|---|---|
+| Carla | Tengo que pedir hora al pediatra para la Marti el jueves a las 10 | crear | tarea · beneficia a Martina · la hace Carla · Salud · 17-12-2026 · 10:00 |
+| Carla | Andrés, ¿puedes comprar el alimento de la Canela mañana? | proponer | propuesta · beneficia a Canela · la hace Andrés · Mascotas · 15-12-2026 · vacía |
+
+## Cómo entregarlas
+
+Abran las dos planillas en Excel, Numbers o Google Sheets, guárdenlas como CSV y adjúntenlas en el chat. El ejecutor **no cambia ni completa nada**:
+
+1. las guarda fuera del repositorio (`evals/privado/`, que git ignora) y las convierte con `node evals/planilla-corpus-v8.mjs familia.csv planilla.csv evals/corpus-v8-humano.json`. El conversor revisa que haya 50 frases (20/15/15), que los valores sean válidos y que no estén los ejemplos, y cambia los nombres reales por inventados. Si encuentra un error, les devuelve el mensaje para que ustedes lo corrijan;
+2. revisa a mano que no quede ningún nombre real; el conversor avisa las palabras parecidas a un nombre, como las mal dictadas;
+3. sella el examen en un commit propio («corpus V8 humano sellado») y anota su huella en `docs/inteligencia/HISTORIAL-VERSIONES.md`;
+4. agrega la prueba anticopia (`tests/arnes/corpus-v8.test.ts`) y corre una vez la medición local, sin Gemini: `npx vitest run --config evals/vitest.local-v8.mts --silent=false`. Ese resultado es el número honesto del motor local, e incluye «quién lo hace».

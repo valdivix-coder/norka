@@ -574,3 +574,35 @@ Arnés local: 1097/1097 en 96 archivos, con TypeScript y linter aprobados. Sin m
 Vuelta atrás: `git revert` del commit. No hay datos ni DDL.
 
 Siguiente: cuando llegue la planilla de 50 frases, sellar V8-8 y abrir V8-9. Mientras tanto, por el encargo (regla 15), lo que sigue es la fase 4 general: **4.1**, inventario de propuestas y avisos.
+
+
+## Registro · 14-dic-2026 · V8-8 reorganizada · familia real, fecha real y «quién lo hace»
+
+Decisión de la propietaria: «está muy complicado eso de imaginar que es otra fecha, inventar nombres de familia […] déjame que con la Belén inventemos en función de nuestra familia […] no nos complica el tema de la privacidad. Reorganízalo y hagámoslo con la fecha actual y con la familia que tenemos».
+
+**Qué cambia.** Las 50 frases se escriben con la familia real y la fecha real del día en que se escribe cada una. Las escriben siempre personas, sin IA.
+
+- La planilla nueva agrega «Escrita el», «Escribe» y, por acción, «a quién beneficia» y «quién lo hace». Así el examen mide también lo que mejoró el motor 8.1.
+- Hay una segunda planilla con la familia: nombre, apodos y tipo.
+- El grupo «dos casas» pasa a «coordinación»: lo que dos adultos se piden y se reparten. Se mantiene 20/15/15.
+
+**Privacidad.** El repositorio es **público**. Aunque a la propietaria no le preocupa, los nombres reales de menores junto a datos de salud no deben quedar publicados. Por eso:
+
+- el conversor cambia cada nombre y apodo real por uno inventado y fijo, en el texto y en las respuestas. La casa se conserva, porque «casa» es una palabra común y no es un dato privado;
+- las planillas originales quedan en `evals/privado/`, ignorada por git, y nunca se suben;
+- el conversor avisa las palabras parecidas a un nombre real (dictado con errores) y el ejecutor revisa a mano antes de sellar;
+- el instructivo pide no escribir direcciones, RUT, teléfonos ni apellidos.
+
+**Cambios técnicos**
+
+- `evals/planilla-corpus-v8.mjs`: formato 2, con dos planillas, fechas y horas escritas como en Chile y seudonimización.
+- `evals/medir-local-v8.eval.ts`: cada frase usa su propio «hoy» y su autor, y se mide «quién lo hace».
+- Instructivo `docs/inteligencia/v8/CORPUS-V8-INSTRUCCIONES.md` y planillas en blanco nuevas.
+- Pruebas: 10 del conversor.
+- La tubería completa se comprobó con una planilla de relleno temporal, borrada y nunca guardada. Ese resultado no es una medición.
+
+Arnés local en verde. Sin Gemini, sin datos reales, sin migraciones y sin cambios en la aplicación. Avance sin cambios: 43 % (11/30).
+
+Vuelta atrás: `git revert` del commit.
+
+Siguiente: la propietaria y la otra persona adulta llenan las dos planillas y las adjuntan; se convierten, revisan, sellan y miden.

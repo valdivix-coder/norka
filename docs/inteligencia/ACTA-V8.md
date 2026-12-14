@@ -11,7 +11,7 @@ Autorización para avanzar con V8-8 pendiente (propietaria, 14-dic-2026): «Pode
 | V8-0 a V8-7 | Cerradas e integradas; detalle y evidencia en `docs/AHORA.md` |
 | V8-4.1 (adenda A4) | Barrera de efectos y ajustes fieles, integrada |
 | Motor local 8.1 (14-dic) | Primera persona → quien escribe lo hace (0023 lo restringe al autor); «a quién beneficia» separado de «quién lo hace»; hora en lo que se repite; muletillas, «jueves 25», dos acciones con «y», vocabulario de ámbitos |
-| V8-8 | **Parcial.** Instrucciones, planilla, conversor y medición listos; corpus sintético de desarrollo (no es examen). **Falta la planilla humana** |
+| V8-8 | **Parcial.** Reorganizada el 14-dic: se escribe con la familia real (seudonimizada al convertir) y la fecha real, y mide también «quién lo hace». Instrucciones, planilla, conversor y medición listos; corpus sintético de desarrollo (no es examen). **Falta la planilla humana** |
 | V8-9 | **Bloqueada** por V8-8 |
 | V8-10 | **Bloqueada** por V8-9 |
 | V8-11 | Métricas implementadas (sección 4); esta acta, parcial |

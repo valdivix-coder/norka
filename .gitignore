@@ -16,3 +16,6 @@ test-results/
 /evals/salida-eval.json
 
 __pycache__/
+
+# V8-8: planillas originales con la familia real; nunca se suben (repositorio público).
+/evals/privado/
