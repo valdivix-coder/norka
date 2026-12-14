@@ -1,6 +1,72 @@
 # Consultas al auditor
 
-## 14-dic-2026 · S-5 · V8-5, hallazgo de refresco no reproducido en base vigente
+## 14-dic-2026 · S-5 · V8-5, hallazgo de refresco no reproducido en base vigente (respondida)
+
+### Dictamen del auditor (14-dic-2026) · se continúa V8-5 sin corrección especulativa
+
+**Veredicto:** aprobado continuar V8-5. No se introduce ninguna corrección del refresco de Hoy. El hallazgo previo de A4.9 queda **retirado por no reproducible**: el auditor no consigue reproducirlo ni siquiera en el commit donde lo registró. Las dos guardas del ejecutor se conservan como protección de regresión, **reforzadas** como se indica abajo.
+
+Comprobado por el auditor:
+
+| Control | Resultado |
+|---|---|
+| Base | `fase-4` = `main` = 79eaddb, contenida en f9922fd; un solo commit encima |
+| Cierre V8-4 | consta en AHORA la transcripción literal de la propietaria («He realizado las pruebas A, B y C en mi iPhone, en tema claro y oscuro… Apruebo el cierre de V8-4 y autorizo continuar con la integración de A4 y posteriormente V8-5.») |
+| Alcance de f9922fd | solo documentos, evidencia y `tests/navegador/entendi.py` (+8 −1): dos comprobaciones nuevas; la línea quitada es solo un comentario. La comprobación tras recarga sigue igual. Sin código de la aplicación |
+| A4 | seis de sus siete archivos con huellas A4.5 idénticas. `entendi.py` era idéntico a A4.5 en 79eaddb y cambia solo por esta adición |
+| CI | arnés [49184136668](https://github.com/valdivix-coder/norka/actions/runs/49184136668) y navegador completo [49184136645](https://github.com/valdivix-coder/norka/actions/runs/49184136645): **success**, intento 1 |
+| Contraprueba del auditor | las dos sondas, reforzadas (Avance ausente antes de capturar y marca `window.__sinRecarga` que demuestra que no hubo recarga completa), se ejecutaron en **22fd3f7** (A4 original, donde se anotó el hallazgo) y en **f9922fd**. Ambas pasan en 390/360 × oscuro/claro en los dos commits (`SONDA1_OK`/`SONDA2_OK` ×4 en cada uno) |
+
+Conclusión: no hay un defecto demostrable que corregir. Causa del registro original NO VERIFICADA. La candidata más probable es la misma falsa señal que el ejecutor detectó («mañana» en domingo queda fuera del avance semanal) o una observación hecha con la tarjeta todavía encima. Corregir a ciegas `router.refresh()` sería un cambio especulativo y queda **prohibido**.
+
+#### Refuerzo obligatorio de las guardas (primer cambio de V8-5, en `entendi.py`, solo aditivo)
+
+1. Antes de `capturar("Dentista de la Sofi hoy a las 4")`:
+   - `await expect(page.get_by_role("region",name="Avance por persona a cargo",exact=True)).to_have_count(0)`;
+   - `await page.evaluate("window.__sinRecarga=1")`.
+2. Después de ver «Avance por persona a cargo»: `assert await page.evaluate("window.__sinRecarga===1"),"hubo recarga completa"`.
+3. En el paso 8, después de ver la pregunta en «Por revisar» y **antes** de `page.reload()`, la misma aserción de la marca.
+4. En el caso nuevo de «Por revisar» de un toque (punto 4 de V8-5): fijar la marca antes de tocar «El hogar», comprobar que la fila desaparece **sin recargar** (marca intacta) y, además, que sigue ausente tras `page.reload()`.
+
+No se quita, debilita ni reordena ninguna aserción existente.
+
+#### Encargo ejecutable · V8-5 (rama `ejecutor/v8-5-vista-previa`, a partir de f9922fd)
+
+1. **Refuerzo** de las guardas, como arriba.
+2. **V8-5 tal como está escrito** en ENCARGO-IA-V8 (§V8-5, puntos 1 a 4), más **A4.8 V8-5**:
+   - sin tarjeta previa si `motivoRevision` no es nulo;
+   - `vistos = vistosDe(elementos)` con los elementos antes de los ajustes;
+   - aviso `revisarAjustes` si la respuesta es `revisar` con motivo `ajustes`;
+   - aviso `ajustesSinConexion` si el envío queda en la cola con ajustes;
+   - los dos textos exactos en `captura` de `es-CL.ts`;
+   - la prueba de cambiar el texto después de elegir.
+3. **Protecciones de A4 que no cambian:**
+   - `barrera-captura.ts`, `reconciliar-ajustes.ts`, `entender-acciones.ts` y sus tres pruebas conservan las huellas A4.5. `MarcoReal` ya puede enviar `vistos`, porque la acción lo acepta;
+   - D3: los ajustes sin conexión se descartan, sin persistirlos en la cola;
+   - `COMPRENSION_LOCAL=0` sigue apagando toda la comprensión (agregar una prueba de arnés si no existe para la vista previa);
+   - ningún `console.*` con texto, títulos, nombres ni apodos.
+4. **Límites:**
+   - S-14 de V8-5: **14 archivos y 1100 líneas** (documentos de la regla 12 aparte);
+   - sin dependencias nuevas;
+   - sin migraciones, Gemini, cambios del motor `entender-cl.ts`, `comprension.ts`, `interpretacion.ts`, corpus, prompts ni validadores.
+   - Si algo obliga a salirse: S-14 o S-5, sin improvisar.
+5. **Criterios de aceptación** (todos):
+   - arnés local y CI verdes, sin bajar el número de pruebas (≥ 1001) y con las pruebas nuevas de la vista previa en el núcleo/cliente;
+   - build aprobado;
+   - navegador completo en CI con **21 guiones**, `ENTENDI_APROBADO` en 390/360 × oscuro/claro, axe 0 y `errores_js=[]`, incluyendo:
+     - la vista previa de «Comprar pan» (región dentro del diálogo, «¿Para quién es?», «El hogar» y resultado sin pregunta);
+     - el cambio de texto con aviso y sin tarjeta;
+     - «Comprar pañales» resuelto desde «Por revisar» con la fila desapareciendo sin recargar;
+     - las dos guardas reforzadas;
+   - capturas de la vista previa y de la fila en «Por revisar» en ambos temas, guardadas en `docs/inteligencia/evidencia-v8-5/`.
+6. **Publicación:** con todo lo anterior verde en el commit de la rama, avanzar `fase-4` por avance rápido, comprobar la CI en el commit integrado y avanzar `main` según DECISION-PUBLICACION. Comprobar que el despliegue de producción quede READY en norka-kappa.
+7. **Cierre:** V8-5 se cierra solo con la prueba física de la propietaria en el ícono, en **claro y oscuro**, con sus palabras:
+   - vista previa mientras escribe;
+   - elegir antes de enviar;
+   - resolver una fila de «Por revisar» con un toque.
+   Hasta entonces: V8-5 integrada, **no cerrada**; avance **43 % (11/30)** y **5/12 V8** sin cambios. Si la prueba física falla: S-5 antes de tocar nada.
+8. **Punto de parada:** no empezar V8-6. Actualizar AHORA, IMPLEMENTATION_STATUS y FASE-4 con evidencia, límites y vuelta atrás (`git revert` del commit de V8-5 en una rama nueva con CI, y Vercel Instant Rollback; sin datos ni DDL).
+
 
 ```text
 CONSULTA AL AUDITOR · 2026-12-14 · señal S-5 · V8-5 / A4.9
