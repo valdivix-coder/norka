@@ -9,6 +9,7 @@ import {motivoRevision,planSeguro,type MotivoRevision} from "../../core/usecases
 import {CAMPOS_VISTOS,reconciliarAjustes,type ElementoVisto} from "../../core/usecases/reconciliar-ajustes";
 import {ErrorComprension,leerContextoComprension,leerCapturaComprension,aplicarComprensionLocal,ajustarResultado,olvidarPistas} from "../../data/comprension-supabase";
 import {cuentaActual} from "../../lib/familia/cuenta";
+import {metricaComprension,metricasAjuste,metricaRevisar,registrar} from "../../core/usecases/metricas-comprension";
 import {configuracion} from "../../lib/entrada/servidor";
 
 const objeto=(v:unknown):v is Record<string,unknown>=>v!==null&&typeof v==="object"&&!Array.isArray(v);
@@ -27,6 +28,7 @@ function entradaEntender(d:unknown):d is EntradaEntender{
     (a.valor===null||typeof a.valor==="string"&&a.valor.length<=40));
 }
 export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:string,dato:EntradaEntender):Promise<{ok:true;estado:"aplicada";fichas:FichaEntendida[]}|{ok:true;estado:"sin_cambios"}|{ok:true;estado:"revisar";motivo:MotivoRevision|"ajustes"}|{ok:false;motivo:"sesion"|"no_disponible"|"conexion"}>{
+  const inicio=performance.now();
   try{
     if(!esUuid(familiaId)||!entradaEntender(dato))return {ok:false,motivo:"no_disponible"};
     const cuentaId=await cuentaActual();if(!esUuid(cuentaId)||cuentaId!==cuentaEsperada)return {ok:false,motivo:"sesion"};
@@ -38,13 +40,16 @@ export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:stri
     // Adenda A4: sin efectos interpretados ante una intención no creadora o un riesgo; la captura sigue «Por revisar».
     const local=entenderLocal(contextoLocal(ctx,captura.texto_original)).elementos;
     const motivo=motivoRevision(captura.texto_original,local,ctx);
-    if(motivo)return {ok:true,estado:"revisar",motivo};
+    if(motivo){registrar("comprension_revisar",metricaRevisar(motivo));return {ok:true,estado:"revisar",motivo};}
     const conciliado=reconciliarAjustes(local,dato.ajustes,ctx,dato.vistos??[]);
-    if(!conciliado.ok)return {ok:true,estado:"revisar",motivo:"ajustes"};
+    if(!conciliado.ok){registrar("comprension_revisar",metricaRevisar("ajustes"));return {ok:true,estado:"revisar",motivo:"ajustes"};}
     const plan=planSeguro(captura.texto_original,conciliado.plan);
     try{
       const r=await aplicarComprensionLocal(c,dato.capturaId,plan);
-      return r.estado==="ya_aplicada"?{ok:true,estado:"sin_cambios"}:{ok:true,estado:"aplicada",fichas:fichasDesdeObjetos(dato.capturaId,plan,r.objetos)};
+      if(r.estado==="ya_aplicada")return {ok:true,estado:"sin_cambios"};
+      // V8-11: una línea por captura entendida, solo con conteos y milisegundos.
+      registrar("comprension",metricaComprension("local",plan,performance.now()-inicio));
+      return {ok:true,estado:"aplicada",fichas:fichasDesdeObjetos(dato.capturaId,plan,r.objetos)};
     }catch(e){if(e instanceof ErrorComprension&&e.motivo==="no_disponible")return {ok:true,estado:"sin_cambios"};throw e;}
   }catch(e){
     const motivo=e instanceof ErrorComprension&&e.motivo==="no_disponible"?"no_disponible":"conexion";
@@ -61,7 +66,9 @@ export async function ajustarResultadoAccion(familiaId:string,cuentaEsperada:str
     if(!esUuid(familiaId)||!entradaAjuste(dato))return {ok:false,motivo:"datos"};
     const cuentaId=await cuentaActual();if(!esUuid(cuentaId)||cuentaId!==cuentaEsperada)return {ok:false,motivo:"sesion"};
     const resultado=await ajustarResultado({...configuracion(),familiaId,cuentaId},dato);
-    return {ok:true,resultado,aprendido:Object.hasOwn(dato.datos,"ambito_id")&&dato.palabras.length>0};
+    const aprendido=Object.hasOwn(dato.datos,"ambito_id")&&dato.palabras.length>0;
+    for(const m of metricasAjuste(Object.keys(dato.datos),aprendido))registrar("comprension_ajuste",m);
+    return {ok:true,resultado,aprendido};
   }catch(e){
     const m=e instanceof ErrorComprension?e.motivo:"conexion";
     const motivo=m.startsWith("apodo_")?"datos":m as "conflicto"|"no_disponible"|"datos"|"conexion";

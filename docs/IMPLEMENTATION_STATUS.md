@@ -1,5 +1,26 @@
 # Estado de la implementación
 
+## 14-dic-2026 · V8-11 · métricas no sensibles y acta V8 parcial
+
+Pedido de la propietaria: «Podemos avanzar dejando pendiente esto? No podemos hacerlo en este momento». V8-8 queda pendiente de la planilla humana. V8-9 no puede empezar sin el corpus sellado y V8-10 depende de V8-9, así que, por la regla 15 del encargo, se avanza la única tarea desbloqueada: **V8-11**.
+
+**Métricas.** Son registros del servidor que solo llevan conteos, categorías y milisegundos:
+
+- `comprension`: una línea por captura entendida, con la forma exacta del encargo;
+- `comprension_ajuste`: una línea por campo ajustado;
+- `comprension_revisar`: solo la categoría del motivo, como permite A4.8.
+
+Nunca registran ids, textos, nombres, apodos, fechas ni familia. Se ven en los registros de ejecución de Vercel. Código en `src/core/usecases/metricas-comprension.ts`. La prueba nueva `tests/arnes/metricas-comprension.test.ts` (9 casos) comprueba la forma y que no se filtre ningún dato personal.
+
+**Acta.** [ACTA-V8](inteligencia/ACTA-V8.md), marcada **parcial**: V8-8, V8-9 y V8-10 siguen pendientes, el examen no corrió y no hay piloto. No propone ni acredita hitos.
+
+Arnés local: 1097/1097 en 96 archivos, con TypeScript y linter aprobados. Sin migraciones, sin Gemini, sin datos reales ni cambios de interfaz. Avance sin cambios: 43 % (11/30). V8-11 tiene el código terminado, pero el acta no puede cerrarse hasta V8-8 a V8-10.
+
+Vuelta atrás: `git revert` del commit. No hay datos ni DDL.
+
+Siguiente: cuando llegue la planilla de 50 frases, sellar V8-8 y abrir V8-9. Mientras tanto, por el encargo (regla 15), lo que sigue es la fase 4 general: **4.1**, inventario de propuestas y avisos.
+
+
 ## 14-dic-2026 · Motor local 8.1 · quién lo hace, a quién beneficia y hora de lo que se repite
 
 Pedido de la propietaria (cita parcial): «Sí, apruebo las modificaciones que consideres pertinentes. […] si quien da el texto […] dice yo tengo o yo debo o yo debería y habla en primera persona, la tarea se le debería asignar a la persona que habla. […] También considerar el tema de los apodos […]. Es bien importante reforzar como quién es beneficiario y quién es responsable […]. Así que realiza los cambios que te parezcan pertinentes para optimizar esto y completa la tarea como corresponda.» Esta frase autoriza tocar el motor congelado y aplicar la migración 0023.

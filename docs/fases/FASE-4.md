@@ -553,3 +553,24 @@ Vuelta atrás:
 
 - Código: `git revert` del commit en una rama nueva y publicar según DECISION-PUBLICACION. El motor 8.0 vuelve a mandar `ejecutor_id` nulo, que la 0023 sigue aceptando.
 - Base de datos: la columna `hora` y las funciones nuevas son compatibles con el código anterior. Para volver atrás del todo, se recrean las cuatro funciones en su versión anterior (0021 para aplicar y ajustar, 0017 para generar, 0008 para gestionar) y se ejecuta `alter table responsabilidades drop column hora` (pierde las horas guardadas).
+
+
+## Registro · 14-dic-2026 · V8-11 · métricas no sensibles y acta V8 parcial
+
+Pedido de la propietaria: «Podemos avanzar dejando pendiente esto? No podemos hacerlo en este momento». V8-8 queda pendiente de la planilla humana. V8-9 no puede empezar sin el corpus sellado y V8-10 depende de V8-9, así que, por la regla 15 del encargo, se avanza la única tarea desbloqueada: **V8-11**.
+
+**Métricas.** Son registros del servidor que solo llevan conteos, categorías y milisegundos:
+
+- `comprension`: una línea por captura entendida, con la forma exacta del encargo;
+- `comprension_ajuste`: una línea por campo ajustado;
+- `comprension_revisar`: solo la categoría del motivo, como permite A4.8.
+
+Nunca registran ids, textos, nombres, apodos, fechas ni familia. Se ven en los registros de ejecución de Vercel. Código en `src/core/usecases/metricas-comprension.ts`. La prueba nueva `tests/arnes/metricas-comprension.test.ts` (9 casos) comprueba la forma y que no se filtre ningún dato personal.
+
+**Acta.** [ACTA-V8](../inteligencia/ACTA-V8.md), marcada **parcial**: V8-8, V8-9 y V8-10 siguen pendientes, el examen no corrió y no hay piloto. No propone ni acredita hitos.
+
+Arnés local: 1097/1097 en 96 archivos, con TypeScript y linter aprobados. Sin migraciones, sin Gemini, sin datos reales ni cambios de interfaz. Avance sin cambios: 43 % (11/30). V8-11 tiene el código terminado, pero el acta no puede cerrarse hasta V8-8 a V8-10.
+
+Vuelta atrás: `git revert` del commit. No hay datos ni DDL.
+
+Siguiente: cuando llegue la planilla de 50 frases, sellar V8-8 y abrir V8-9. Mientras tanto, por el encargo (regla 15), lo que sigue es la fase 4 general: **4.1**, inventario de propuestas y avisos.
