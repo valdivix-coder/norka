@@ -1,4 +1,5 @@
 "use client";
+import {prepararVistaPrevia,fichasDeVista,elegirEnVista,ESPERA_VISTA_PREVIA_MS,type VistaPrevia,type EleccionPrevia} from "@/core/usecases/vista-previa";
 import {flushSync} from "react-dom";
 import {recordarFamiliaAccion} from "@/app/familia/ultima-acciones";
 import {MedicionRecibo,tocarCapturaMedida,teclaCapturaMedida,guardarCapturaMedida} from "@/lib/medicion-captura-web";
@@ -44,6 +45,12 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   const [abierta,abrir]=useState(false);
   const origen=useRef<"texto"|"voz">("texto");
   const [texto,escribir]=useState("");
+  const [previa,ponerPrevia]=useState<{texto:string;plan:VistaPrevia}|null>(null);
+  const [textoCalculado,ponerTextoCalculado]=useState("");
+  const [eleccion,ponerEleccion]=useState<EleccionPrevia|null>(null);
+  // Solo memoria de esta visita. Los ajustes nunca se escriben en IndexedDB.
+  const eleccionesEnVuelo=useRef(new Map<string,EleccionPrevia>());
+
   const [ocupada,ocupar]=useState(false);
   const [reciboMedido,ponerReciboMedido]=useState<{numero:number;origen:"texto"|"voz"}|null>(null);
   const [aviso,avisar]=useState("");
@@ -81,11 +88,12 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     if(!r.ok) throw new Error("CAPTURA_NO_GUARDADA");
     return r.guardada;
   },[familiaId,cuentaId]);
-  const comprender=useCallback(async(capturaId:string,fuente:"texto"|"voz")=>{
+  const comprender=useCallback(async(capturaId:string,fuente:"texto"|"voz",e?:EleccionPrevia)=>{
     if(!contextoActual.current)return;
     const intento=++ultimaComprension.current;
-    try{const r=await entenderCapturaAccion(familiaId,cuentaId,{capturaId,titulosVistos:[],ajustes:[]});
+    try{const r=await entenderCapturaAccion(familiaId,cuentaId,{capturaId,titulosVistos:e?.titulosVistos??[],vistos:e?.vistos??[],ajustes:e?.ajustes??[]});
       if(intento!==ultimaComprension.current)return;
+      if(r.ok&&r.estado==="revisar"&&r.motivo==="ajustes"&&e?.ajustes.length){ponerEntendidas(null);avisar(textos.revisarAjustes);}
       if(r.ok&&r.estado==="aplicada"){tocadaEntendida.current=false;ponerErrorEntendi("");ponerOrigenEntendida(fuente);ponerEntendidas(r.fichas);ponerResultado(null);router.refresh();}
     }catch{/* El recibo guardado y el resultado anterior permanecen disponibles. */}
   },[familiaId,cuentaId,router]);
@@ -97,8 +105,9 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
         const r=await sincronizarCapturas(colaCapturasWeb,cuentaId,familiaId,{guardar});
         ponerPendientes(r.pendientes);
         if(r.enviadas){
-          if(r.ultima){ponerEntendidas(null);ponerResultado({id:r.ultima.guardada.tarea_id,captura_id:r.ultima.guardada.captura_id,familia_id:familiaId,titulo:r.ultima.entrada.texto,revision:0});await comprender(r.ultima.guardada.captura_id,r.ultima.entrada.origen);}
-          avisar(textos.guardada);router.refresh();
+          avisar(textos.guardada);
+          if(r.ultima){ponerEntendidas(null);ponerResultado({id:r.ultima.guardada.tarea_id,captura_id:r.ultima.guardada.captura_id,familia_id:familiaId,titulo:r.ultima.entrada.texto,revision:0});await comprender(r.ultima.guardada.captura_id,r.ultima.entrada.origen,eleccionesEnVuelo.current.get(r.ultima.entrada.id));eleccionesEnVuelo.current.delete(r.ultima.entrada.id);}
+          router.refresh();
         }
       }else ponerPendientes((await colaCapturasWeb.listar(cuentaId,familiaId)).length);
     }catch{/* La cola persistente se conserva; no se confirma un envío fallido. */}
@@ -119,17 +128,24 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     enviando.current=true;ocupar(true);avisar("");
     const entrada:CapturaPendiente={id:id.current??crypto.randomUUID(),texto:valor,origen:fuente,familiaId,cuentaId};
     id.current=entrada.id;
+    const elegida=eleccion??(previa?{titulosVistos:previa.plan.titulosVistos,vistos:previa.plan.vistos,ajustes:[]}:undefined);
+    if(elegida)eleccionesEnVuelo.current.set(entrada.id,elegida);
+
     try{
       // Guardar en el teléfono antes de la red. Si no hay almacenamiento, solo
       // confirmar tras respuesta del servidor; si falla, conservar el texto.
       let local=false;
       try{await colaCapturasWeb.guardar(entrada);local=true;}catch{/* alternativa en línea */}
-      if(!local){const r=await guardar(entrada);ponerEntendidas(null);ponerResultado({id:r.tarea_id,captura_id:r.captura_id,familia_id:familiaId,titulo:entrada.texto,revision:0});avisar(textos.guardada);router.refresh();await comprender(r.captura_id,fuente);}
+      if(!local){const r=await guardar(entrada);ponerEntendidas(null);ponerResultado({id:r.tarea_id,captura_id:r.captura_id,familia_id:familiaId,titulo:entrada.texto,revision:0});avisar(textos.guardada);router.refresh();await comprender(r.captura_id,fuente,elegida);eleccionesEnVuelo.current.delete(entrada.id);}
       else {ponerPendientes((await colaCapturasWeb.listar(cuentaId,familiaId)).length);avisar(textos.enCola);}
       ponerReciboMedido(r=>({numero:(r?.numero??0)+1,origen:fuente}));
-      escribir("");id.current=null;origen.current="texto";abrir(false);
-      if(local) void sincronizar();
-    }catch{escribir(valor);origen.current=fuente;abrir(true);avisar(m.errorGuardar);}
+      escribir("");ponerPrevia(null);ponerEleccion(null);id.current=null;origen.current="texto";abrir(false);
+      if(local){
+        if(navigator.onLine)await sincronizar();
+        if(eleccionesEnVuelo.current.has(entrada.id)&&elegida?.ajustes.length)avisar(textos.ajustesSinConexion);
+      }
+      eleccionesEnVuelo.current.delete(entrada.id);
+    }catch{eleccionesEnVuelo.current.delete(entrada.id);escribir(valor);origen.current=fuente;abrir(true);avisar(m.errorGuardar);}
     finally{enviando.current=false;ocupar(false);}
   }
   async function adoptarBorrador(b:CapturaPendiente){
@@ -150,6 +166,21 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     if(frase.trim()){escribir(unido);origen.current="voz";}
   }});
   const grabando=voz.dictando;
+  const contextoPrevia=contextoComprension?{...contextoComprension,hoy:new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())}:null;
+  useEffect(()=>{
+    if(!abierta||grabando||!texto.trim()||!contextoComprension)return;
+    const reloj=setTimeout(()=>{
+      const ctx={...contextoComprension,hoy:new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())};
+      ponerTextoCalculado(texto);const plan=prepararVistaPrevia(texto,ctx,true);ponerPrevia(plan?{texto,plan}:null);
+    },ESPERA_VISTA_PREVIA_MS);
+    return()=>clearTimeout(reloj);
+  },[texto,grabando,abierta,contextoComprension]);
+  const vistaLista=!!previa&&previa.texto===texto;
+  function elegirPrevia(indice:number,campo:AjustePrevio["campo"],valor:string|null){
+    if(!previa||!vistaLista)return;
+    ponerEleccion(actual=>elegirEnVista(previa.plan,actual,{indice,campo,valor}));
+  }
+
   function abrirGestion(tarea:TareaCapturada,descartar=false){
     if(ocupada||!enLinea||abierta||grabando||cambiando.current)return;
     ponerBorrador(tarea.titulo);ponerErrorEdicion("");avisar("");ponerObjetivo({tarea,descartar});
@@ -236,14 +267,15 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
           {errorEdicion&&<p role="alert">{errorEdicion}</p>}
           <Boton principal type="submit" disabled={ocupada||!borrador.trim()}>{m.guardar}</Boton>
         </form>}
-      </HojaInferior>:abierta&&<HojaInferior titulo={m.capturar} cerrar={()=>{voz.controles.cancelar();abrir(false);}}>
+      </HojaInferior>:abierta&&<HojaInferior titulo={m.capturar} cerrar={()=>{voz.controles.cancelar();ponerEleccion(null);ponerPrevia(null);abrir(false);}}>
         <form className={s.pila} onSubmit={e=>{e.preventDefault();void enviar();}}>
           <label className={s.campo}><span>{m.capturaAyuda}</span>
             <textarea ref={campoCaptura} className={s.entradaCampo} data-enfoque-inicial="" rows={4} value={grabando?[texto.trimEnd(),voz.parcial].filter(Boolean).join(" "):texto} disabled={ocupada||grabando}
-              onChange={e=>{teclaCapturaMedida();escribir(e.target.value);id.current=null;}} placeholder={m.capturaCampo}/>
+              onChange={e=>{teclaCapturaMedida();ponerTextoCalculado("");escribir(e.target.value);id.current=null;}} placeholder={m.capturaCampo}/>
           </label>
           <GrabadoraVoz voz={voz.controles} grabando={voz.escuchando} preparando={voz.preparando} niveles={voz.niveles} segundos={voz.segundos} bloqueada={ocupada}
             abrir={()=>{campoCaptura.current?.focus();if(!voz.controles.disponible())voz.setEstadoVoz(textos.vozError);}}/>
+          {!grabando&&contextoPrevia&&texto.trim()&&(textoCalculado!==texto?<div className={s.siluetaEntendi} aria-hidden="true"/>:previa&&<TarjetaEntendi modo="previa" contexto={contextoPrevia} fichas={fichasDeVista(texto,previa.plan,contextoPrevia,eleccion)} ocupada={ocupada} elegir={elegirPrevia}/>)}
           <span role="status" className={voz.estadoPasajero?s.soloLector:undefined}>{voz.estadoVoz}</span>
           {aviso&&<p role="status">{aviso}</p>}
           <Boton principal type="submit" disabled={ocupada||grabando||!texto.trim()}>{ocupada?m.guardando:m.enviara}</Boton>

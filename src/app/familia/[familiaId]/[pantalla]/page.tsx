@@ -1,3 +1,7 @@
+import {cuentaActual} from "@/lib/familia/cuenta";
+import {contextoComprensionHabilitado} from "@/lib/familia/contexto-comprension";
+import type {ContextoComprension} from "@/core/usecases/comprension";
+import {configuracion} from "@/lib/entrada/servidor";
 import {PeticionesTelefono} from "@/components/familia/PeticionesTelefono";
 import {gestionDeFamilia,type GestionEnPantalla} from "@/lib/familia/gestion";
 import {FichaPersonaFamilia} from "@/components/familia/GestionFamilia";
@@ -33,6 +37,7 @@ export default async function Page({params,searchParams}: {
   let ficha: PersonaACargo | null = null;
   let gestion:GestionEnPantalla|undefined;
   let capturas:TareaCapturadaVisible[]=[];
+  let contexto:ContextoComprension|null=null;
   let recordatorios:RecordatorioEnPantalla[]=[];
   // undefined = no se pudieron leer las tareas; Hoy lo dice en vez de mostrar «Sin plazos».
   let hoy:HoyEnPantalla|undefined;
@@ -51,6 +56,7 @@ export default async function Page({params,searchParams}: {
         hoyDeFamilia(familiaId,activas,almacen.listar("ambitos")).catch(e=>tolerar(e,undefined)),
         pagosDeFamilia(familiaId).catch(e=>tolerar(e,undefined))]);
       if(hoy&&pagos)hoy={...hoy,pagos};
+      if(process.env.COMPRENSION_LOCAL!=="0")try{contexto=await contextoComprensionHabilitado({...configuracion(),familiaId,cuentaId:(await cuentaActual())!});}catch{/* Capturas disponibles sin comprensión. */}
     }
     if(pantalla==="buscar") {
       // 3.9: el índice se arma en el servidor solo con la familia de la sesión (cerrojo de ámbito).
@@ -69,6 +75,6 @@ export default async function Page({params,searchParams}: {
     if(!ficha || ficha.archivada_en||!gestion) notFound();
     return <FichaPersonaFamilia familiaId={familiaId} personaId={ficha.id} datos={gestion}/>;
   }
-  return <>{pantalla==="avisos"&&<PeticionesTelefono familiaId={familiaId}/>}<PantallaRealVacia pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} busqueda={busqueda}
+  return <>{pantalla==="avisos"&&<PeticionesTelefono familiaId={familiaId}/>}<PantallaRealVacia contexto={contexto} pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} busqueda={busqueda}
     calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/></>;
 }

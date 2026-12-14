@@ -631,6 +631,8 @@ export const laboratorio = {
 } as const;
 
 export const captura = {
+  revisarAjustes:"Algo cambió antes de guardar. Revisa la captura en Por revisar.",
+  ajustesSinConexion:"Sin conexión: guardé la captura, pero no lo que elegiste. Revísala al reconectar.",
 entendi:{
   region:"Lo que entendí", etiqueta:"ENTENDÍ", fichas:"Datos de la tarea", volver:"Volver", otra:"Otra…",
   sinPlazo:"Sin plazo", sinAmbito:"Sin ámbito", sinPersona:"¿Para quién?", sinTitular:"Sin titular",

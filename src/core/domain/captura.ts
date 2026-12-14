@@ -13,4 +13,4 @@ export function validarCaptura(dato:unknown): EntradaCaptura {
 
 export type TareaCapturada={id:string;familia_id:string;titulo:string;revision:number;captura_id:string};
 
-export type TareaCapturadaVisible=TareaCapturada & {editable:boolean};
+export type TareaCapturadaVisible=TareaCapturada & {editable:boolean;persona_a_cargo_id?:string|null;ambito_id?:string|null;plazo_fecha?:string|null;plazo_hora?:string|null;propia?:boolean};

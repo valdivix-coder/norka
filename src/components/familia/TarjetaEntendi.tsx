@@ -8,7 +8,7 @@ import {sumarDiasCivil} from "@/core/usecases/calendario-captura";
 import {fechaCorta,repeticionTexto} from "@/lib/familia/formato-entendi";
 import s from "@/components/interfaz/interfaz.module.css";
 type Campo=AjustePrevio["campo"]|"titular";
-type Props={fichas:readonly FichaEntendida[];contexto:ContextoComprension;ocupada:boolean;modo:"previa"|"resultado";
+type Props={fichas:readonly FichaEntendida[];contexto:ContextoComprension;ocupada:boolean;modo:"previa"|"resultado"|"lista";
  elegir:(indice:number,campo:AjustePrevio["campo"],valor:string|null)=>void;pedirA?:(indice:number,integranteId:string)=>void;
  guardarApodo?:(indice:number,personaId:string,apodo:string)=>void;editar?:(indice:number)=>void;deshacer?:()=>void;cerrar?:()=>void;error?:ReactNode};
 export function TarjetaEntendi({fichas,contexto,ocupada,modo,elegir,pedirA,guardarApodo,editar,deshacer,cerrar,error}:Props){
@@ -43,17 +43,17 @@ export function TarjetaEntendi({fichas,contexto,ocupada,modo,elegir,pedirA,guard
   return <div className={s.pila}><p className={s.preguntaEntendi}>{pregunta}</p><div ref={manual?opcionesRef:undefined} className={s.opcionesEntendi} role="group" aria-label={pregunta}>{contenido}{manual&&<button type="button" aria-pressed={false} onClick={volver}>{textos.entendi.volver}</button>}</div></div>;
  }
  if(!fichas.length)return null;
- return <section aria-label={textos.entendi.region} className={`${s.tarjeta} ${s.pila} ${s.resultadoCaptura}`}>
-  <p className={s.etiquetaEntendi}>{textos.entendi.etiqueta}</p>
+ return <section aria-label={modo==="lista"?undefined:textos.entendi.region} className={modo==="lista"?s.pila:`${s.tarjeta} ${s.pila} ${s.resultadoCaptura}`}>
+  {modo!=="lista"&&<p className={s.etiquetaEntendi}>{textos.entendi.etiqueta}</p>}
   {modo==="resultado"&&<div className={s.repartida}><Boton disabled={ocupada} onClick={deshacer}>{m.deshacer}</Boton><Boton texto onClick={cerrar}>{m.cerrar}</Boton></div>}
   {fichas.map(f=>{
    const ambito=contexto.ambitos.find(a=>a.id===f.ambito_id),persona=contexto.personas.find(p=>p.id===f.persona_a_cargo_id),integrante=contexto.integrantes.find(i=>i.id===f.dirigida_a_id);
    const frecuencia=frecuenciaDeFicha(f),plazo=frecuencia?repeticionTexto(frecuencia):f.plazo_fecha?fechaCorta(f.plazo_fecha)+(f.plazo_hora?" · "+f.plazo_hora:""):textos.entendi.sinPlazo;
-   const duda=preguntaDe(f),estaAbierta=abierta?.indice===f.indice,titularBloqueado=modo==="previa"||f.dudas.length>0;
-   const chip=(campo:Campo,contenido:ReactNode,vacia=false,bloqueada=false)=><button type="button" key={campo} ref={b=>{if(b)botones.current.set(f.indice+":"+campo,b);else botones.current.delete(f.indice+":"+campo);}} className={`${s.fichaEntendi} ${vacia?s.fichaVacia:""}`} disabled={ocupada} aria-disabled={bloqueada||undefined} aria-expanded={estaAbierta&&abierta.campo===campo} onClick={()=>{if(!bloqueada){abrir({indice:f.indice,campo});verTodas(false);verFecha(false);}}}>{contenido}</button>;
+   const duda=preguntaDe(f),estaAbierta=abierta?.indice===f.indice,titularBloqueado=modo!=="resultado"||f.dudas.length>0;
+   const chip=(campo:Campo,contenido:ReactNode,vacia=false,bloqueada=false)=><button type="button" key={campo} ref={b=>{if(b)botones.current.set(f.indice+":"+campo,b);else botones.current.delete(f.indice+":"+campo);}} className={`${s.fichaEntendi} ${vacia?s.fichaVacia:""}`} disabled={ocupada||(modo==="previa"&&campo==="titular")} aria-disabled={bloqueada||undefined} aria-expanded={estaAbierta&&abierta.campo===campo} onClick={()=>{if(!bloqueada){abrir({indice:f.indice,campo});verTodas(false);verFecha(false);}}}>{contenido}</button>;
    const elegida=contexto.personas.find(p=>p.id===personaElegida[f.indice]);
    return <article key={f.indice} className={s.tarjetaEntendi} aria-label={f.titulo}>
-    <span className={s.pastillaEntendi} style={{"--color-ambito":ambito?.color??"var(--tinta-suave)"} as CSSProperties}>{ambito?.nombre??textos.entendi.sinAmbito}</span><p>{f.titulo}</p>
+    {modo!=="lista"&&<><span className={s.pastillaEntendi} style={{"--color-ambito":ambito?.color??"var(--tinta-suave)"} as CSSProperties}>{ambito?.nombre??textos.entendi.sinAmbito}</span><p>{f.titulo}</p></>}
     {estaAbierta?opciones(f,abierta.campo,true):<div className={s.fichasEntendi} role="group" aria-label={textos.entendi.fichas}>
      {frecuencia||f.tipoObjeto==="responsabilidad"?<span className={s.fichaEntendi}><Icono tipo="reloj"/>{plazo}</span>:chip("plazo_fecha",<><Icono tipo="reloj"/>{plazo}</>,!f.plazo_fecha)}
      {chip("ambito_id",<>{ambito?.icono&&<Icono tipo={ambito.icono}/>}<span>{ambito?.nombre??textos.entendi.sinAmbito}</span></>,!ambito)}

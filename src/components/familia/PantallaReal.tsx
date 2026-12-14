@@ -1,6 +1,10 @@
 "use client";
-import { useLayoutEffect, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import {TarjetaEntendi} from "./TarjetaEntendi";
+import {ajustarResultadoAccion} from "@/app/familia/entender-acciones";
+import {fichasDesdeObjetos,datosAjuste,contextoLocal,type ContextoComprension,type AjustePrevio} from "@/core/usecases/comprension";
+import {completarDudas,palabrasPista} from "@/core/usecases/entender-cl";
+import { useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useRouter, usePathname } from "next/navigation";
 import Link from "@/components/interfaz/Enlace";
 import { AvatarPersona, Boton, Vacio } from "@/components/interfaz/Elementos";
 import { ConsentimientoCaptura } from "./ConsentimientoCaptura";
@@ -58,10 +62,22 @@ export function EncabezadoReal({ pantalla, titulo, contexto, persona }: {
     </div>
   </>;
 }
-export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], hoy, busqueda, calma }: {
+function fichaPendiente(t:TareaCapturadaVisible,contexto:ContextoComprension){return {
+          ...fichasDesdeObjetos(t.captura_id,[completarDudas({tipo:"tarea",titulo:t.titulo,persona_a_cargo_id:t.persona_a_cargo_id??null,ambito_id:t.ambito_id??null,plazo_fecha:t.plazo_fecha??null,plazo_hora:t.plazo_hora??null,recurrencia:null,dirigida_a_id:null,ejecutor_id:null,por_revisar:true},contexto.ambitos)],[{tarea_id:t.id,responsabilidad_id:null,propuesta_id:null}])[0],revision:t.revision
+        };}
+export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], hoy, busqueda, calma, contexto=null }: {
   pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[]; recordatorios?:RecordatorioEnPantalla[];
-  hoy?:HoyEnPantalla; busqueda?:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}; calma?:ReactNode;
+  contexto?:ContextoComprension|null; hoy?:HoyEnPantalla; busqueda?:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}; calma?:ReactNode;
 }) {
+  const router=useRouter();
+  const filaResuelta=useRef<string|null>(null);
+  useLayoutEffect(()=>{
+    if(filaResuelta.current&&!capturas.some(t=>t.id===filaResuelta.current)){
+      filaResuelta.current=null;
+      if(document.activeElement===document.body)document.querySelector<HTMLElement>("main h1")?.focus({preventScroll:true});
+    }
+  },[capturas]);
+  const [ajustando,ponerAjustando]=useState(false),[errorAjuste,ponerErrorAjuste]=useState<{id:string;texto:string}|null>(null);
   const base="/familia/"+familiaId;
   const capturar=useCapturaReal();
   const gestion=useGestionCaptura();
@@ -81,6 +97,13 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], 
       <h2 className={s.seccionTitulo}>{textos.porRevisar}</h2>
       <div className={s.lista}>{capturas.map(t=><div key={t.id} className={s.capturaGuardada}>
         <p className={s.capturaTitulo}>{t.titulo}</p>
+        {contexto&&t.propia===true&&<TarjetaEntendi modo="lista" contexto={contexto} fichas={[fichaPendiente(t,contexto)]} ocupada={ajustando||!!gestion?.bloqueada} elegir={async(_i,campo:AjustePrevio["campo"],valor)=>{
+          if(ajustando||!navigator.onLine)return;ponerAjustando(true);ponerErrorAjuste(null);
+          try{const f=fichaPendiente(t,contexto);
+            const r=await ajustarResultadoAccion(familiaId,contexto.cuentaId,{tipo:"tarea",id:t.id,revision:t.revision,datos:datosAjuste(f,campo,valor),palabras:campo==="ambito_id"?palabrasPista(t.titulo,contextoLocal(contexto,t.titulo)):[]});
+            if(!r.ok)ponerErrorAjuste({id:t.id,texto:r.motivo==="conflicto"?textos.entendi.errorConflicto:textos.entendi.errorGuardar});else {filaResuelta.current=t.id;router.refresh();}
+          }catch{ponerErrorAjuste({id:t.id,texto:textos.entendi.errorGuardar});}finally{ponerAjustando(false);}
+        }} error={errorAjuste?.id===t.id&&<p role="alert">{errorAjuste.texto}</p>}/>}
         {t.editable&&gestion&&<div className={s.opciones}>
           <Boton texto disabled={gestion.bloqueada} aria-label={textos.editarResultado(t.titulo)} onClick={()=>gestion.abrir(t,false)}>{textos.editar}</Boton>
           {t.id===ultimaPropia&&<Boton disabled={gestion.bloqueada} aria-label={textos.deshacerResultado(t.titulo)} onClick={()=>gestion.abrir(t,true)}>{m.deshacer}</Boton>}

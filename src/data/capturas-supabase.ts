@@ -34,12 +34,12 @@ export async function listarCapturasPendientes({url,claveServicio,familiaId,inte
   if(typeof window!=="undefined"||new URL(url).protocol!=="https:"||!claveServicio) throw new Error("CONFIGURACION_INVALIDA");
   const destino=new URL("/rest/v1/tareas",url);
   destino.search=new URLSearchParams({familia_id:"eq."+familiaId,estado:"eq.pendiente",por_revisar:"eq.true",
-    captura_id:"not.is.null",select:"id,familia_id,titulo,revision,captura_id,capturas(autor_id,estado)",order:"creado_en.desc,id.desc",limit:"100"}).toString();
+    captura_id:"not.is.null",select:"id,familia_id,titulo,revision,captura_id,persona_a_cargo_id,ambito_id,plazo_fecha,plazo_hora,capturas(autor_id,estado)",order:"creado_en.desc,id.desc",limit:"100"}).toString();
   const r=await solicitar(destino,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(10000),headers:{apikey:claveServicio}});
   if(!r.ok)throw new Error("CAPTURAS_NO_DISPONIBLES");
-  const filas=await r.json() as (TareaCapturada & {capturas?:{autor_id:string;estado:string}|null})[];
+  const filas=await r.json() as (TareaCapturadaVisible & {capturas?:{autor_id:string;estado:string}|null})[];
   if(!Array.isArray(filas)||filas.some(f=>f.familia_id!==familiaId))throw new Error("RESPUESTA_INVALIDA");
-  return filas.map(({id,familia_id,titulo,revision,captura_id,capturas})=>({id,familia_id,titulo,revision:revisionCaptura(revision),captura_id,editable:capturas?.autor_id===integranteId&&capturas?.estado==="pendiente"}));
+  return filas.map(({id,familia_id,titulo,revision,captura_id,persona_a_cargo_id,ambito_id,plazo_fecha,plazo_hora,capturas})=>({id,familia_id,titulo,revision:revisionCaptura(revision),captura_id,persona_a_cargo_id,ambito_id,plazo_fecha,plazo_hora,propia:capturas?.autor_id===integranteId,editable:capturas?.autor_id===integranteId&&capturas?.estado==="pendiente"}));
 }
 
 export async function editarResultadoCaptura({url,claveServicio,familiaId,cuentaId,solicitar=fetch}:{

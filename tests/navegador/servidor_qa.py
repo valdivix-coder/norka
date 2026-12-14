@@ -712,6 +712,9 @@ class REST(BaseHTTPRequestHandler):
                 filas = [f for f in filas if f.get(campo) is not None and str(f[campo]) < valor[3:]]
         if tabla=="tareas" and parse_qs(u.query).get("order")==["creado_en.desc,id.desc"]:
             filas=sorted(filas,key=lambda f:(f["creado_en"],f["id"]),reverse=True)
+        # V8-5: emular la relación que PostgREST devuelve en la lectura autorizada.
+        if tabla=="tareas" and "capturas(" in parse_qs(u.query).get("select",[""])[0]:
+            filas=[dict(f,capturas=next(({"autor_id":c["autor_id"],"estado":c["estado"]} for c in tablas["capturas"] if c["id"]==f.get("captura_id") and c["familia_id"]==f["familia_id"]),None)) if f.get("familia_id")==FAMILIA_ENTENDI else f for f in filas]
         cuerpo = json.dumps(filas, ensure_ascii=False).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")

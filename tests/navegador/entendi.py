@@ -60,8 +60,11 @@ async def main(red):
                 for c in m["pastillas"]:
                     assert (c["color"]==TINTA_CLARO)==claro,ctx_m
             # V8-5: hoy permanece dentro de la semana incluso un domingo.
+            await expect(page.get_by_role("region",name="Avance por persona a cargo",exact=True)).to_have_count(0)
+            await page.evaluate("window.__sinRecarga=1")
             await capturar("Dentista de la Sofi hoy a las 4")
             await expect(page.get_by_role("region",name="Avance por persona a cargo",exact=True)).to_be_visible()
+            assert await page.evaluate("window.__sinRecarga===1"),"hubo recarga completa"
             await region.get_by_role("button",name="Deshacer",exact=True).click()
             await expect(region).to_have_count(0)
             await capturar("Dentista de la Sofi mañana a las 4")
@@ -148,10 +151,64 @@ async def main(red):
             await auditar_sin_tarjeta("8-pregunta")
             # V8-5: Hoy debe actualizarse tras la captura sin recargar el documento.
             await expect(page.get_by_role("region",name="Por revisar",exact=True).get_by_text(pregunta,exact=True)).to_be_visible()
+            assert await page.evaluate("window.__sinRecarga===1"),"hubo recarga completa"
             # Se conserva además la comprobación previa de persistencia tras recargar (A4.9).
             await page.reload()
             await expect(page.get_by_role("region",name="Por revisar",exact=True).get_by_text(pregunta,exact=True)).to_be_visible()
             await auditar_sin_tarjeta("8-pregunta-recarga")
+            # La recarga anterior reinicia el tema de esta emulación; fijarlo para los casos nuevos.
+            await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+            # V8-5: elección local, antes de enviar, sin RPC de ajuste.
+            await page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True).click()
+            dialogo=page.get_by_role("dialog")
+            campo=dialogo.get_by_role("textbox",name="Escribe lo que quieres recordar.")
+            await campo.fill("Comprar pan")
+            await page.wait_for_timeout(600)
+            previa=dialogo.get_by_role("region",name="Lo que entendí",exact=True)
+            await expect(previa).to_be_visible()
+            await expect(previa.get_by_role("group",name="¿Para quién es?",exact=True)).to_be_visible()
+            await previa.get_by_role("group",name="¿Para quién es?",exact=True).get_by_role("button",name="El hogar",exact=True).click()
+            await auditar("v85-previa")
+            await page.screenshot(path=str(OUT/f"v85-previa-{ancho}-{tema}.png"),full_page=True)
+            await dialogo.get_by_role("button",name="Enviar",exact=True).click()
+            await expect(dialogo).to_have_count(0)
+            await expect(region).to_be_visible()
+            await expect(region.get_by_role("group",name="¿Para quién es?",exact=True)).to_have_count(0)
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="El hogar",exact=True)).to_be_visible()
+            await auditar("v85-resultado-ajustado")
+            await region.get_by_role("button",name="Cerrar",exact=True).click()
+            # Si el texto cambia después de elegir, el servidor conserva la captura para revisar.
+            await page.get_by_role("navigation",name="Navegación principal").get_by_role("button",name="Capturar",exact=True).click()
+            dialogo=page.get_by_role("dialog")
+            campo=dialogo.get_by_role("textbox",name="Escribe lo que quieres recordar.")
+            await campo.fill("Comprar pan")
+            await page.wait_for_timeout(600)
+            previa=dialogo.get_by_role("region",name="Lo que entendí",exact=True)
+            await expect(previa).to_be_visible()
+            await previa.get_by_role("group",name="¿Para quién es?",exact=True).get_by_role("button",name="El hogar",exact=True).click()
+            await campo.fill("Comprar pan hoy")
+            await expect(previa).to_be_visible()
+            await dialogo.get_by_role("button",name="Enviar",exact=True).click()
+            await expect(dialogo).to_have_count(0)
+            await expect(page.get_by_role("status").filter(has_text="Algo cambió antes de guardar. Revisa la captura en Por revisar.")).to_be_visible()
+            await expect(region).to_have_count(0)
+            # Resolver desde la lista, conservando el documento y comprobando persistencia.
+            await capturar("Comprar pañales")
+            await region.get_by_role("button",name="Cerrar",exact=True).click()
+            revision=page.get_by_role("region",name="Por revisar",exact=True)
+            fila=revision.get_by_text("Comprar pañales",exact=True).locator("..")
+            await expect(fila.get_by_role("group",name="¿Para quién es?",exact=True)).to_be_visible()
+            await page.screenshot(path=str(OUT/f"v85-fila-{ancho}-{tema}.png"),full_page=True)
+            await auditar_sin_tarjeta("v85-fila")
+            await page.evaluate("window.__sinRecarga=1")
+            await fila.get_by_role("group",name="¿Para quién es?",exact=True).get_by_role("button",name="El hogar",exact=True).click()
+            await expect(fila).to_have_count(0)
+            await expect(page.get_by_role("heading",name="Hoy",exact=True)).to_be_focused()
+            assert await page.evaluate("window.__sinRecarga===1"),"hubo recarga completa"
+            await page.reload()
+            await expect(page.get_by_role("region",name="Por revisar",exact=True).get_by_text("Comprar pañales",exact=True)).to_have_count(0)
+            await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+            await auditar_sin_tarjeta("v85-fila-resuelta")
             resultado["casos"].append({"ancho":ancho,"tema":tema,"pasos":"1-8 y 6a-6d","axe":0})
             await ctx.close()
         assert not resultado["errores_js"],resultado["errores_js"]

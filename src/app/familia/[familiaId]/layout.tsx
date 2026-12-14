@@ -1,4 +1,4 @@
-import {leerContextoComprension} from "@/data/comprension-supabase";
+import {contextoComprensionHabilitado} from "@/lib/familia/contexto-comprension";
 import type {ContextoComprension} from "@/core/usecases/comprension";
 import {configuracion} from "@/lib/entrada/servidor";
 import {ContactosFamilia} from "@/components/familia/ContactoFamilia";
@@ -21,7 +21,7 @@ export default async function Layout({ children, params }: {children: ReactNode;
   try { ({yo,integrantes} = await verFamilia(cuenta, familiaId, almacenFamilias())); }
   catch (e) { if(e instanceof NoEsIntegrante) notFound(); throw e; }
   let contextoComprension:ContextoComprension|null=null;
-  try{const {url,claveServicio}=configuracion();contextoComprension=await leerContextoComprension({url,claveServicio,familiaId,cuentaId:cuenta});}catch{/* La captura de siempre sigue disponible. */}
+  try{if(process.env.COMPRENSION_LOCAL!=="0"){const {url,claveServicio}=configuracion();contextoComprension=await contextoComprensionHabilitado({url,claveServicio,familiaId,cuentaId:cuenta});}}catch{/* La captura de siempre sigue disponible. */}
   return <ContactosFamilia familiaId={familiaId} cuentaId={cuenta} yoId={yo.id} personas={integrantes.map(i=>({id:i.id,nombre:i.nombre,telefono:i.telefono,color:i.color,rol:i.rol_etiqueta??i.rol_familiar}))}><MarcoReal key={familiaId} contextoComprension={contextoComprension} familiaId={familiaId} cuentaId={cuenta} nombre={yo.nombre}
     color={/^persona-[1-8]$/.test(yo.color) ? `var(--${yo.color})` : "var(--persona-1)"}
     logotipo={<MarcaDelTema pieza="logotipo"/>} isotipo={<MarcaDelTema pieza="isotipo"/>}>
