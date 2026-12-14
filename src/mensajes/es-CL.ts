@@ -657,7 +657,7 @@ apodos:{
 aprendido:{
   titulo:"Lo que remo aprendió",
   texto:"remo aprende de tus correcciones solo dentro de esta familia. Nada sale de remo.",
-  olvidar:"Olvidar lo aprendido", confirmar:"¿Olvidar lo aprendido? remo vuelve a ordenar como al principio.",
+  olvidar:"Olvidar lo aprendido", confirmar:"¿Olvidar lo aprendido? remo deja de usar lo que aprendió de tus correcciones. Los apodos se quedan; los cambias en cada persona.",
   olvidarSi:"Olvidar", cancelar:"Cancelar", listo:"Listo, lo olvidé.",
 },
 

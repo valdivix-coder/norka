@@ -1,5 +1,33 @@
 # Fase 4 · Reparto
 
+## 14-dic-2026 · V8-6 implementada · CI e integración pendientes
+
+La propietaria autorizó avanzar mientras probaba V8-5 y después confirmó su cierre físico (transcripción literal en la entrada siguiente). Rama ejecutor/v8-6-apodos desde fase-4/main @5f41564. La regla 3.15 del encargo permite avanzar tareas desbloqueadas durante esa espera. No se dedujo ninguna aprobación física: V8-5 se cerró únicamente con su mensaje del 14-dic. **43 % ponderado (11/30), 6/12 entregas V8 cerradas** antes de la aceptación técnica de V8-6. La fase 4 general continúa abierta.
+
+Implementado según V8-6 y D7: guardarApodosAccion valida destino exclusivo, normaliza la lista completa, rechaza más de cinco sin red y usa cuenta de sesión, adaptador y RPC existentes. Campos opcionales en edición de persona y Perfil; ocultos si falla la lectura, excluidos de crear persona y El hogar. Primero guarda la persona y solo escribe apodos si cambió el texto. Si los apodos fallan, conserva la hoja abierta y la revisión actualizada para reintentar. La copia local temporal deja de usarse al recibir contexto nuevo del servidor. Guardar apodos de Perfil tiene botón propio, estado ocupado y error local. Ningún texto sensible se registra.
+
+La tarjeta ofrece guardar el apodo tras una elección explícita, envía la lista completa y suprime la sugerencia con cinco apodos. El olvido está siempre disponible con sesión, sin depender de Gemini ni del consentimiento, con confirmación D7 literal: borra solo pistas, conserva apodos. No se modifican motor, comprension.ts, barrera ni reconciliador A4. entender-acciones.ts recibe únicamente una función nueva al final, conservando el código anterior byte a byte.
+
+Comprobaciones locales: arnés **1028/1028 en 93 archivos**, TypeScript y linter aprobados; build aprobado. Recorrido Entendí con todas las aserciones anteriores y V8-6 aprobado en 390/360 × oscuro/claro, axe 0 y errores_js=[]. Casos nuevos: Sofi → Sofi/Sofita y reapertura, fallo de lista de seis con hoja abierta y reintento sin conflicto de revisión, Benja propuesto/aceptado/reconocido en captura posterior, olvido que elimina pistas y conserva las tres filas de apodos, Mis apodos guardados y persistentes tras recargar. El selector nuevo de Guardar se limita al formulario de Mis apodos y espera la confirmación antes de recargar. Evidencia real: docs/inteligencia/evidencia-v8-6/ (ocho PNG y JSON).
+
+Fuente visual: guía Remo 4.0, campos y HojaInferior existentes; sin CSS, iconos ni dependencias nuevos. Almacenamiento y RPC de 0022 existentes; sin migraciones ni cambios en permisos. CI completa de 21 guiones y publicación se verificarán antes de integrar; sus SHA, runs y despliegue final constarán en la entrega y registro posterior. NO VERIFICADO: iPhone físico de V8-6; la propietaria realizará pruebas en paralelo. No se introduce un requisito de aprobación física adicional que el encargo no establece para V8-6.
+
+Sin Gemini, proveedores adicionales, corpus, solicitudes, prompts, validadores ni datos familiares reales. No se inicia V8-7 en esta entrega. Vuelta atrás: revertir el commit de V8-6 en rama nueva con CI o Vercel Instant Rollback al despliegue anterior, conforme a DECISION-PUBLICACION; los apodos ya guardados permanecen y los datos no se revierten mediante DDL. V8-5 sigue preservada y cerrada.
+
+## 14-dic-2026 · V8-5 cerrada por validación física · V8-6 en desarrollo autorizado
+
+Mensaje de la propietaria al ejecutor, 14-dic-2026, transcripción literal:
+
+> Probé V8-5 en claro y oscuro.
+> La vista previa, la elección antes de enviar y la resolución
+> de Por revisar funcionan correctamente.
+>
+> Apruebo el cierre de V8-5.
+
+V8-5 cerrada sobre la entrega publicada @5f41564 (código @ffb705e). Se conserva la evidencia de CI, publicación y las pruebas anteriores. **43 % ponderado (11/30 hitos), 6/12 entregas V8 cerradas**. La fase 4 general sigue abierta. La propietaria ya autorizó avanzar con V8-6 mientras probaba V8-5; no se vuelve a pedir esa autorización. Rama ejecutor/v8-6-apodos desde fase-4 @5f41564.
+
+V8-6 implementada en desarrollo: apodos explícitos de persona e integrante, sugerencia consentida y olvido solo de pistas. Arnés local 1028/1028 en 93 archivos y build aprobados. Recorrido local Entendí con V8-6, V8-5 y las guardas anteriores aprobado en 390/360 × oscuro/claro, axe 0 y errores_js=[]. Falta la CI completa y la integración/publicación, que se registrarán con su evidencia real al finalizar. Se mantienen 6/12 hasta concluir esa entrega. Sin migraciones, proveedores externos ni datos familiares reales. Vuelta atrás de esta etapa: conservar fase-4/main publicados y descartar/revertir en la rama ejecutora mediante commit nuevo, sin datos ni DDL que deshacer.
+
 ## 14-dic-2026 · V8-5 integrada y publicada · pendiente exclusivamente de prueba física
 
 Código **ffb705ea611ada991c04abead082da86e06ca9ef** integrado por avance rápido en fase-4 y luego main desde 79eaddb, tras las comprobaciones verdes. Este registro posterior modifica únicamente AHORA, IMPLEMENTATION_STATUS y FASE-4. No cambia el código probado. S-5 de inicio resuelta por dictamen @0c311a8, sin arreglo especulativo del refresco.

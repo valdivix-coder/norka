@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import type { PersonaACargo } from "@/core/domain/familia";
 import { familiaMuestraId } from "@/data/familia-muestra";
 import { interfaz as m } from "@/mensajes/es-CL";
@@ -10,9 +10,9 @@ import { HojaInferior } from "@/components/interfaz/HojaInferior";
 import { useRecorrido } from "./ContextoRecorrido";
 import s from "@/components/interfaz/interfaz.module.css";
 
-export function FormularioPersona({ persona, guardar, personas, familiaId = familiaMuestraId }: {
+export function FormularioPersona({ persona, guardar, personas, familiaId = familiaMuestraId, extra }: {
   persona?: PersonaACargo; guardar: (persona: PersonaACargo, nueva: boolean) => Promise<void>;
-  personas: PersonaACargo[]; familiaId?: string;
+  personas: PersonaACargo[]; familiaId?: string; extra?:ReactNode;
 }) {
   const [tipo, elegirTipo] = useState<PersonaACargo["tipo"]>(
     persona?.tipo ?? "hija_hijo",
@@ -197,6 +197,7 @@ export function FormularioPersona({ persona, guardar, personas, familiaId = fami
           {error}
         </p>
       )}
+      {extra}
       <Boton type="submit" principal disabled={ocupado} className={s.ancho}>
         {ocupado ? m.guardando : m.guardar}
       </Boton>

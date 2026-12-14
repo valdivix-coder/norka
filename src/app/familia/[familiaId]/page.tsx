@@ -1,3 +1,5 @@
+import {leerContextoComprension} from "@/data/comprension-supabase";
+import {configuracion} from "@/lib/entrada/servidor";
 import {AvatarContacto} from "@/components/familia/ContactoFamilia";
 import {calcularAvance,periodoSemana} from "@/core/usecases/avance";
 import {gestionDeFamilia} from "@/lib/familia/gestion";
@@ -37,11 +39,13 @@ export default async function Familia({
   const personas=[...gestion.personas,...gestion.personasArchivadas],ambitos=gestion.ambitos;
   const avance=calcularAvance(gestion.tareas,periodoSemana(gestion.hoy),gestion.hoy);
   const avances=Object.fromEntries(personas.map(p=>[p.id,avance.porPersona.get(p.id)??{alDia:0,proximas:0,vencidas:0}]));
+  let apodos:Record<string,string[]>|undefined;
+  try{const ctx=await leerContextoComprension({...configuracion(),familiaId,cuentaId:cuenta});apodos=Object.fromEntries([...ctx.personas,...ctx.integrantes].map(p=>[p.id,p.apodos]));}catch{/* La familia funciona sin el campo opcional. */}
   const rol = (r: string) => mi.roles[roles.indexOf(r as (typeof roles)[number])] ?? r;
   return (
     <section className={s.pila}>
       <EncabezadoReal pantalla="familia" contexto={familia.nombre}/>
-      <PersonasReales key={familiaId} familiaId={familiaId} iniciales={personas} ambitosIniciales={ambitos} avances={avances} />
+      <PersonasReales apodos={apodos} cuentaId={cuenta} key={familiaId} familiaId={familiaId} iniciales={personas} ambitosIniciales={ambitos} avances={avances} />
       <Link className={s.boton} href={`/familia/${familiaId}/plantillas`}>{mp.agregar}</Link>
 
       <h2 className={s.seccionTitulo}>{m.ver.integrantes}</h2>

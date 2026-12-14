@@ -91,3 +91,19 @@ export async function deshacerEntendidasAccion(familiaId:string,cuentaEsperada:s
 export async function editarEntendidaAccion(familiaId:string,cuentaEsperada:string,dato:{capturaId:string;cambio:CambiosResultados["cambios"][number]}){
   return gestionarEntendidas(familiaId,cuentaEsperada,{capturaId:dato?.capturaId,deshacer:false,cambios:[dato?.cambio]});
 }
+
+// V8-6: escritura explícita de la lista completa, nunca inferida por la IA.
+export async function guardarApodosAccion(familiaId:string,cuentaEsperada:string,dato:{personaId:string|null;integranteId:string|null;apodos:string[]}):Promise<{ok:true;apodos:string[]}|{ok:false;motivo:"sesion"|"datos"|"apodo_es_nombre"|"apodo_en_uso"|"apodo_invalido"|"apodo_repetido"|"conexion"}>{
+ try{
+  if(!esUuid(familiaId)||!dato||!((esUuid(dato.personaId)&&dato.integranteId===null)||(esUuid(dato.integranteId)&&dato.personaId===null))||!Array.isArray(dato.apodos)||dato.apodos.some(a=>typeof a!=="string"))return {ok:false,motivo:"datos"};
+  const apodos=dato.apodos.map(a=>a.trim()).filter(Boolean);
+  if(apodos.length>5)return {ok:false,motivo:"apodo_invalido"};
+  const cuentaId=await cuentaActual();if(!esUuid(cuentaId)||cuentaId!==cuentaEsperada)return {ok:false,motivo:"sesion"};
+  const {guardarApodos}=await import("../../data/comprension-supabase");
+  return {ok:true,apodos:await guardarApodos({...configuracion(),familiaId,cuentaId},{...dato,apodos})};
+ }catch(e){
+  const m=e instanceof ErrorComprension?e.motivo:"conexion";
+  const motivo=m==="no_disponible"?"datos":m==="datos"||m==="apodo_es_nombre"||m==="apodo_en_uso"||m==="apodo_invalido"||m==="apodo_repetido"?m:"conexion";
+  return {ok:false,motivo};
+ }
+}

@@ -62,7 +62,7 @@ export function TarjetaEntendi({fichas,contexto,ocupada,modo,elegir,pedirA,guard
      {ambito?.nombre_base==="Pagos y finanzas"&&f.monto!==null&&<span className={s.fichaEntendi}>{textos.entendi.monto(f.monto)}</span>}
     </div>}
     {!abierta&&duda&&opciones(f,duda==="persona"?"persona_a_cargo_id":duda==="ambito"?"ambito_id":duda==="hora"?"plazo_hora":"plazo_fecha",false)}
-    {modo==="resultado"&&guardarApodo&&f.apodo_candidato&&elegida&&!apodosOcultos[f.indice]&&<div className={s.pila}><p>{textos.entendi.apodoPregunta(f.apodo_candidato,elegida.nombre)}</p><div className={s.opcionesEntendi}><button type="button" disabled={ocupada} onClick={()=>{guardarApodo(f.indice,elegida.id,f.apodo_candidato!);ocultarApodo(p=>({...p,[f.indice]:true}));}}>{textos.entendi.apodoSi}</button><button type="button" onClick={()=>ocultarApodo(p=>({...p,[f.indice]:true}))}>{textos.entendi.apodoNo}</button></div></div>}
+    {modo==="resultado"&&guardarApodo&&f.apodo_candidato&&elegida&&elegida.apodos.length<5&&!apodosOcultos[f.indice]&&<div className={s.pila}><p>{textos.entendi.apodoPregunta(f.apodo_candidato,elegida.nombre)}</p><div className={s.opcionesEntendi}><button type="button" disabled={ocupada} onClick={()=>{guardarApodo(f.indice,elegida.id,f.apodo_candidato!);ocultarApodo(p=>({...p,[f.indice]:true}));}}>{textos.entendi.apodoSi}</button><button type="button" onClick={()=>ocultarApodo(p=>({...p,[f.indice]:true}))}>{textos.entendi.apodoNo}</button></div></div>}
     {modo==="resultado"&&<Boton disabled={ocupada} onClick={()=>editar?.(f.indice)}>{textos.editar}</Boton>}
    </article>;
   })}

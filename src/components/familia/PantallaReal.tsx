@@ -1,12 +1,13 @@
 "use client";
 import {TarjetaEntendi} from "./TarjetaEntendi";
-import {ajustarResultadoAccion} from "@/app/familia/entender-acciones";
+import {ajustarResultadoAccion,olvidarPistasAccion} from "@/app/familia/entender-acciones";
 import {fichasDesdeObjetos,datosAjuste,contextoLocal,type ContextoComprension,type AjustePrevio} from "@/core/usecases/comprension";
 import {completarDudas,palabrasPista} from "@/core/usecases/entender-cl";
 import { useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import Link from "@/components/interfaz/Enlace";
 import { AvatarPersona, Boton, Vacio } from "@/components/interfaz/Elementos";
+import {HojaInferior} from "@/components/interfaz/HojaInferior";
 import { ConsentimientoCaptura } from "./ConsentimientoCaptura";
 import { Icono } from "@/components/Icono";
 import { useCapturaReal, useGestionCaptura } from "./MarcoReal";
@@ -152,7 +153,9 @@ function escucharTema(cambio: () => void) {
 }
 const temaActual = () => document.documentElement.dataset.tema === "claro" ? "claro" : "oscuro";
 const temaServidor = () => "oscuro";
-export function AjustesRecorrido() {
+export function AjustesRecorrido({familiaId,cuentaId}:{familiaId?:string;cuentaId?:string}={}) {
+  const [olvidando,ponerOlvidando]=useState(false),[confirmando,ponerConfirmando]=useState(false),[errorOlvido,ponerErrorOlvido]=useState(""),[avisoOlvido,avisarOlvido]=useState("");
+  const router=useRouter();
   const tema=useSyncExternalStore(escucharTema,temaActual,temaServidor);
   const [privacidad,abrirPrivacidad]=useState(false);
   return <section className={`${s.tarjeta} ${s.pila}`}>
@@ -160,6 +163,13 @@ export function AjustesRecorrido() {
     <div className={s.opciones}>{(["oscuro","claro"] as const).map(valor=><Boton key={valor} className={s.opcion}
       aria-pressed={tema===valor} onClick={()=>{document.documentElement.dataset.tema=valor;window.dispatchEvent(new Event("norka-tema"));}}>{m[valor]}</Boton>)}</div>
     <Boton onClick={()=>abrirPrivacidad(true)}>{textos.iaTitulo}</Boton>
+    {familiaId&&cuentaId&&<div className={s.pila}><h2 className={s.seccionTitulo}>{textos.aprendido.titulo}</h2><p>{textos.aprendido.texto}</p><Boton onClick={()=>{ponerErrorOlvido("");ponerConfirmando(true);}}>{textos.aprendido.olvidar}</Boton>
+      {avisoOlvido&&<p role="status">{avisoOlvido}</p>}
+      {confirmando&&<HojaInferior titulo={textos.aprendido.titulo} cerrar={()=>{if(!olvidando)ponerConfirmando(false);}}><div className={s.pila}><p>{textos.aprendido.confirmar}</p>{errorOlvido&&<p role="alert">{errorOlvido}</p>}
+        <Boton principal disabled={olvidando} onClick={async()=>{if(olvidando)return;ponerOlvidando(true);ponerErrorOlvido("");try{const r=await olvidarPistasAccion(familiaId,cuentaId);if(!r.ok)ponerErrorOlvido(textos.entendi.errorGuardar);else{ponerConfirmando(false);avisarOlvido(textos.aprendido.listo);router.refresh();}}catch{ponerErrorOlvido(textos.entendi.errorGuardar);}finally{ponerOlvidando(false);}}}>{textos.aprendido.olvidarSi}</Boton>
+        <Boton disabled={olvidando} onClick={()=>ponerConfirmando(false)}>{textos.aprendido.cancelar}</Boton>
+      </div></HojaInferior>}
+    </div>}
     {privacidad&&<ConsentimientoCaptura disponible={false} cerrar={()=>abrirPrivacidad(false)}/>}
     <Link className={s.boton} href="/cuenta">{entrada.cuenta.titulo}</Link>
     <form action="/api/salir" method="post"><Boton type="submit" className={s.ancho}>{entrada.cuenta.salir}</Boton></form>

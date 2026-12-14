@@ -650,6 +650,17 @@ class REST(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(cuerpo)
 
+    def do_PATCH(self):
+        u=urlparse(self.path);q=parse_qs(u.query)
+        # Escritura sintética del formulario existente, aislada a esta familia QA.
+        if u.path!="/rest/v1/personas_a_cargo" or q.get("familia_id")!=["eq."+FAMILIA_ENTENDI]:self.send_error(404);return
+        d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        with lock:
+            p=next((p for p in tablas["personas_a_cargo"] if p["familia_id"]==FAMILIA_ENTENDI and q.get("id")==["eq."+p["id"]] and q.get("revision")==["eq."+str(p["revision"])]),None)
+            if p is None:self.responder_json(200,[]);return
+            if d.get("familia_id")!=FAMILIA_ENTENDI or d.get("id")!=p["id"] or d.get("revision")!=p["revision"]+1:self.send_error(400);return
+            p.update(d);self.responder_json(200,[p])
+
     def do_GET(self):
         u = urlparse(self.path)
         if u.path == "/auth/v1/authorize":

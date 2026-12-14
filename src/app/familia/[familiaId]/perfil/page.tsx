@@ -1,3 +1,6 @@
+import {leerContextoComprension} from "@/data/comprension-supabase";
+import {configuracion} from "@/lib/entrada/servidor";
+import {ApodosIntegrante} from "@/components/familia/PersonasReales";
 import {VersionApp} from "@/components/familia/VersionApp";
 import {ContactoIntegrante} from "@/components/familia/ContactoFamilia";
 import { ControlMedicionCaptura } from "@/lib/medicion-captura-web";
@@ -40,6 +43,8 @@ export default async function Perfil({
     if (e instanceof NoEsIntegrante) notFound();
     throw e;
   }
+  let apodos:string[]|null=null;
+  try{const ctx=await leerContextoComprension({...configuracion(),familiaId,cuentaId:cuenta});apodos=ctx.integrantes.find(i=>i.id===yo.id)?.apodos??[];}catch{/* El perfil sigue disponible. */}
   const mensajeError =
     error === "conflicto"
       ? m.perfil.conflicto
@@ -52,6 +57,7 @@ export default async function Perfil({
     <section className={s.pila}>
       <EncabezadoReal pantalla="perfil" titulo={m.perfil.titulo} contexto={yo.nombre}/>
       {laboratorioDisponible && <Link className={s.boton} href="/laboratorio" prefetch={false}>{laboratorio.titulo}</Link>}
+      {apodos!==null&&<ApodosIntegrante familiaId={familiaId} cuentaId={cuenta} integranteId={yo.id} iniciales={apodos}/>}
       <ContactoIntegrante id={yo.id}/>
       <ControlMedicionCaptura />
       <form action={guardarPerfilAccion} className={s.formulario}>
@@ -101,7 +107,7 @@ export default async function Perfil({
         </Link>
       )}
       <VersionApp/>
-      <AjustesRecorrido/>
+      <AjustesRecorrido familiaId={familiaId} cuentaId={cuenta}/>
       <Link className={`${s.boton} ${s.texto}`} href={`/familia/${familiaId}`}>
         {m.perfil.volver}
       </Link>

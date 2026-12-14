@@ -10,7 +10,8 @@ import { HojaInferior } from "@/components/interfaz/HojaInferior";
 import { Archivo, FormularioPersona } from "@/components/recorrido/HojasRecorrido";
 import { Icono } from "@/components/Icono";
 import Link from "@/components/interfaz/Enlace";
-import { interfaz as m } from "@/mensajes/es-CL";
+import {guardarApodosAccion} from "@/app/familia/entender-acciones";
+import {captura as textos, interfaz as m } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 
 const iconos = { cruz: "salud", birrete: "colegio", tarjeta: "pagos", corazon: "crianza",
@@ -18,11 +19,20 @@ const iconos = { cruz: "salud", birrete: "colegio", tarjeta: "pagos", corazon: "
 const colores = /^(ambito-(salud|colegio|pagos|crianza|hogar|mascotas|tramites|compras)|persona-[1-8])$/;
 type Hoja = { tipo: "editar" | "archivar"; persona: PersonaACargo } | { tipo: "crear" };
 
-export function PersonasReales({ familiaId, iniciales, ambitosIniciales,mostrarAmbitos=true,avances }: {
+export function PersonasReales({ familiaId, iniciales, ambitosIniciales,mostrarAmbitos=true,avances,apodos,cuentaId }: {
   mostrarAmbitos?:boolean;avances?:Record<string,{alDia:number;proximas:number;vencidas:number}>;
+  apodos?:Record<string,string[]>;cuentaId?:string;
   familiaId: string; iniciales: PersonaACargo[]; ambitosIniciales: Ambito[];
 }) {
   const router=useRouter();
+  const [apodosTexto,ponerApodosTexto]=useState(""),[apodosError,ponerApodosError]=useState("");
+  const [apodosEditados,ponerApodosEditados]=useState<{base:Record<string,string[]>|undefined;valores:Record<string,string[]>}>({base:apodos,valores:{}});
+  const apodosIniciales=useRef("");
+  function editarPersona(p:PersonaACargo){
+    const valor=((apodosEditados.base===apodos?apodosEditados.valores[p.id]:undefined)??apodos?.[p.id]??[]).join(", ");
+    apodosIniciales.current=valor;ponerApodosTexto(valor);ponerApodosError("");abrir({tipo:"editar",persona:visual(p)});
+  }
+
   const [personas, ponerPersonas] = useState(iniciales);
   const [ambitos, ponerAmbitos] = useState(ambitosIniciales);
   const [hoja, abrir] = useState<Hoja | null>(null);
@@ -49,7 +59,7 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales,mostrarA
     } catch { anunciar(m.errorCargar); }
     finally { operando.current = false; ocupar(false); }
   }
-  async function aplicar(cambio: CambioPersona, esDeshacer = false) {
+  async function aplicar(cambio: CambioPersona, esDeshacer = false,despues?:(p:PersonaACargo)=>Promise<boolean>) {
     if (operando.current) throw new Error("OCUPADO");
     operando.current = true;
     ocupar(true);
@@ -58,6 +68,10 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales,mostrarA
       if (!r.ok) throw new Error(r.error === "conflicto" ? "CONFLICTO_REVISION" : r.error === "cumple" ? "CUMPLEANOS_INVALIDO" : "FALLO");
       const { actual, anterior } = r;
       ponerPersonas(prev => [...prev.filter(p => p.id !== actual.id), actual]);
+      if(despues){
+        abrir(h=>h?.tipo==="editar"?{tipo:"editar",persona:{...h.persona,revision:actual.revision}}:h);
+        if(!await despues(actual)){router.refresh();return;}
+      }
       abrir(null);router.refresh();
       const reverso: CambioPersona = cambio.tipo === "crear"
         ? { tipo: "archivar", id: actual.id, revision: actual.revision }
@@ -88,7 +102,7 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales,mostrarA
             </div>
             {p.tipo === "hogar" ? <span className={s.suave}>{m.hogarAyuda}</span> : <>
               <span className={s.suave}>{m.tipos[p.tipo]}</span>
-              <div className={s.personaAcciones}><Boton disabled={ocupado} onClick={() => abrir({tipo:"editar",persona:visual(p)})}>{m.editarPersona}</Boton>
+              <div className={s.personaAcciones}><Boton disabled={ocupado} onClick={() => editarPersona(p)}>{m.editarPersona}</Boton>
               <Boton texto disabled={ocupado} onClick={() => abrir({tipo:"archivar",persona:p})}>{m.archivar}</Boton></div>
             </>}
           </div>
@@ -111,7 +125,17 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales,mostrarA
           ? <Archivo persona={hoja.persona} cancelar={() => abrir(null)} archivar={p => aplicar({tipo:"archivar",id:p.id,revision:p.revision})}/>
           : <FormularioPersona familiaId={familiaId} personas={personas.map(visual)}
               persona={hoja.tipo === "editar" ? hoja.persona : undefined}
-              guardar={(persona,nueva) => aplicar({tipo:nueva ? "crear" : "editar",persona})}/>}
+              extra={hoja.tipo==="editar"&&hoja.persona.tipo!=="hogar"&&apodos!==undefined&&cuentaId&&<>
+                <CampoApodos valor={apodosTexto} cambiar={ponerApodosTexto} bloqueado={ocupado}/>
+                {apodosError&&<p role="alert">{apodosError}</p>}
+              </>}
+              guardar={(persona,nueva) => aplicar({tipo:nueva ? "crear" : "editar",persona},false,!nueva&&apodos!==undefined&&cuentaId?async actual=>{
+                if(apodosTexto===apodosIniciales.current)return true;
+                try{const r=await guardarApodosAccion(familiaId,cuentaId,{personaId:actual.id,integranteId:null,apodos:apodosTexto.split(",")});
+                  if(!r.ok){ponerApodosError(errorDeApodos(r.motivo));return false;}
+                  ponerApodosEditados(a=>({base:apodos,valores:{...(a.base===apodos?a.valores:{}),[actual.id]:r.apodos}}));apodosIniciales.current=r.apodos.join(", ");return true;
+                }catch{ponerApodosError(textos.entendi.errorGuardar);return false;}
+              }:undefined)}/>}
       </HojaInferior>}
       {aviso && <div role="status" className={s.aviso}>
         <span>{aviso}</span>
@@ -121,4 +145,19 @@ export function PersonasReales({ familiaId, iniciales, ambitosIniciales,mostrarA
       </div>}
     </section>
   );
+}
+
+function errorDeApodos(motivo:string){
+ return motivo==="apodo_es_nombre"||motivo==="apodo_en_uso"||motivo==="apodo_invalido"||motivo==="apodo_repetido"?textos.apodos[motivo]:textos.entendi.errorGuardar;
+}
+function CampoApodos({valor,cambiar,bloqueado=false}:{valor:string;cambiar:(v:string)=>void;bloqueado?:boolean}){
+ return <div className={s.pila}><label className={s.campo}><span>{textos.apodos.etiqueta}</span><input type="text" disabled={bloqueado} className={s.entradaCampo} value={valor} onChange={e=>cambiar(e.target.value)}/></label><p className={s.suave}>{textos.apodos.ayuda}</p></div>;
+}
+export function ApodosIntegrante({familiaId,cuentaId,integranteId,iniciales}:{familiaId:string;cuentaId:string;integranteId:string;iniciales:string[]}){
+ const router=useRouter();const [valor,cambiar]=useState(iniciales.join(", ")),[ocupado,ocupar]=useState(false),[error,ponerError]=useState(""),[aviso,avisar]=useState("");
+ return <form className={s.pila} onSubmit={async e=>{e.preventDefault();if(ocupado)return;ocupar(true);ponerError("");avisar("");
+   try{const r=await guardarApodosAccion(familiaId,cuentaId,{personaId:null,integranteId,apodos:valor.split(",")});
+    if(!r.ok)ponerError(errorDeApodos(r.motivo));else{cambiar(r.apodos.join(", "));avisar(m.guardadaReal);router.refresh();}
+   }catch{ponerError(textos.entendi.errorGuardar);}finally{ocupar(false);}
+  }}><CampoApodos valor={valor} cambiar={cambiar} bloqueado={ocupado}/>{error&&<p role="alert">{error}</p>}{aviso&&<p role="status">{aviso}</p>}<Boton type="submit" disabled={ocupado}>{m.guardar}</Boton></form>;
 }

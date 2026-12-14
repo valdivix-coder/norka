@@ -10,7 +10,7 @@ import { GrabadoraVoz } from "@/components/laboratorio/GrabadoraVoz";
 import { Marco } from "@/components/recorrido/MarcoRecorrido";
 import {TarjetaEntendi} from "./TarjetaEntendi";
 import {cierraSola,ESPERA_CIERRE_VOZ_MS} from "@/core/usecases/cierre-entendi";
-import {entenderCapturaAccion,ajustarResultadoAccion,deshacerEntendidasAccion,editarEntendidaAccion} from "@/app/familia/entender-acciones";
+import {entenderCapturaAccion,ajustarResultadoAccion,deshacerEntendidasAccion,editarEntendidaAccion,guardarApodosAccion} from "@/app/familia/entender-acciones";
 import {proponerObjetoAccion} from "@/app/familia/propuestas-acciones";
 import {datosAjuste,fichaTrasAjuste,cambiosDeshacer,contextoLocal,type ContextoComprension,type FichaEntendida,type AjustePrevio} from "@/core/usecases/comprension";
 import {palabrasPista} from "@/core/usecases/entender-cl";
@@ -208,6 +208,14 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
       if(r.aprendido)avisar(textos.entendi.aprendido);router.refresh();
     }catch{ponerErrorEntendi(textos.entendi.errorGuardar);}finally{cambiando.current=false;ocupar(false);}
   }
+  async function guardarApodoEntendida(_indice:number,personaId:string,apodo:string){
+    const ctx=contextoActual.current,p=ctx?.personas.find(p=>p.id===personaId);if(!p||p.apodos.length>=5||cambiando.current||!enLinea)return;
+    tocadaEntendida.current=true;cambiando.current=true;ocupar(true);ponerErrorEntendi("");
+    try{const r=await guardarApodosAccion(familiaId,cuentaId,{personaId,integranteId:null,apodos:[...p.apodos,apodo]});
+      if(r.ok){avisar(textos.apodos.guardado(apodo));router.refresh();}
+      else ponerErrorEntendi(r.motivo==="apodo_es_nombre"||r.motivo==="apodo_en_uso"||r.motivo==="apodo_invalido"||r.motivo==="apodo_repetido"?textos.apodos[r.motivo]:textos.entendi.errorGuardar);
+    }catch{ponerErrorEntendi(textos.entendi.errorGuardar);}finally{cambiando.current=false;ocupar(false);}
+  }
   async function pedirEntendida(indice:number,integranteId:string){
     const f=entendidas?.find(f=>f.indice===indice);if(!f||f.dudas.length||cambiando.current||!enLinea)return;
     tocadaEntendida.current=true;cambiando.current=true;ocupar(true);ponerErrorEntendi("");
@@ -295,7 +303,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
       {!abierta&&!editando&&aviso&&<p role="status" className={`${s.aviso} ${s.avisoCaptura}`}>{aviso}</p>}
       {!abierta&&!editando&&(aviso===textos.guardada||aviso===textos.enCola)&&reciboMedido&&<MedicionRecibo key={reciboMedido.numero} origen={reciboMedido.origen}/>}
       {entendidas&&contextoComprension&&<div onClickCapture={()=>{tocadaEntendida.current=true;}}><TarjetaEntendi key={entendidas[0]?.captura_id} fichas={entendidas} contexto={contextoComprension} modo="resultado" ocupada={ocupada||!enLinea}
-        elegir={(i,c,v)=>void elegirEntendida(i,c,v)} pedirA={(i,id)=>void pedirEntendida(i,id)} deshacer={()=>void deshacerEntendidas()}
+        guardarApodo={(i,id,a)=>void guardarApodoEntendida(i,id,a)} elegir={(i,c,v)=>void elegirEntendida(i,c,v)} pedirA={(i,id)=>void pedirEntendida(i,id)} deshacer={()=>void deshacerEntendidas()}
         cerrar={()=>{ponerEntendidas(null);ponerErrorEntendi("");}} editar={indice=>{const f=entendidas.find(f=>f.indice===indice);if(f){ponerBorrador(f.titulo);ponerErrorEdicion("");ponerEditandoEntendida(indice);}}}
         error={errorEntendi&&<p role="alert">{errorEntendi}</p>}/></div>}
       {!entendidas&&resultado&&<ResultadoCaptura filas={[{id:resultado.id,titulo:resultado.titulo,tipo:"tarea",porRevisar:true}]}
