@@ -1,5 +1,27 @@
 # Fase 4 · Reparto
 
+## 14-dic-2026 · V8-5 integrada y publicada · pendiente exclusivamente de prueba física
+
+Código **ffb705ea611ada991c04abead082da86e06ca9ef** integrado por avance rápido en fase-4 y luego main desde 79eaddb, tras las comprobaciones verdes. Este registro posterior modifica únicamente AHORA, IMPLEMENTATION_STATUS y FASE-4. No cambia el código probado. S-5 de inicio resuelta por dictamen @0c311a8, sin arreglo especulativo del refresco.
+
+| Evidencia | Resultado |
+|---|---|
+| Arnés local final | 1012/1012, 92 archivos, TypeScript y linter aprobados |
+| Arnés de la rama [49188698580](https://github.com/valdivix-coder/norka/actions/runs/49188698580) | success, intento 1 |
+| Navegador de la rama [49188698571](https://github.com/valdivix-coder/norka/actions/runs/49188698571) | success, intento 1, suite completa de 21 guiones |
+| Arnés integrado en fase-4 [49189839973](https://github.com/valdivix-coder/norka/actions/runs/49189839973) | success, intento 1 |
+| Navegador integrado [49189839995](https://github.com/valdivix-coder/norka/actions/runs/49189839995) | success, intento 1; 1012 pruebas, ENTENDI_APROBADO en 390/360 × oscuro/claro, axe 0, errores_js=[]; «Arnés completo aprobado.» |
+| Vercel producción de ffb705e | dpl_2QYeBktKr1ahmUZDvyRKTSdGCCYs, READY, target production, alias norka-kappa.vercel.app, región gru1 |
+| GET https://norka-kappa.vercel.app/version | {"compilacion":"ffb705ea611ada991c04abead082da86e06ca9ef","region":"gru1"} |
+| Alcance técnico de implementación | 13 archivos, 254 líneas añadidas/eliminadas, dentro de S-14; sin dependencias nuevas |
+| SQL | no aplica, sin supabase/** ni migraciones |
+
+Las seis huellas protegidas de A4.5 (barrera, reconciliador, acción y tres pruebas) siguen idénticas. El guion Entendí conserva sus aserciones y añade las guardas y escenarios exigidos. Evidencia local versionada en docs/inteligencia/evidencia-v8-5/: ocho PNG de previa/fila y JSON. La suite completa de CI verifica también las nuevas aserciones de foco tras resolver. Código y fuentes congeladas, solicitudes y corpus permanecen intactos.
+
+**V8-5 NO cerrada** hasta recibir la prueba física de la propietaria en el ícono, en claro y oscuro, con sus palabras. Protocolo mínimo: (1) escribir «Comprar pan», ver la previa, elegir «El hogar» antes de enviar y comprobar el resultado sin esa pregunta; (2) enviar «Comprar pañales» sin elegir persona, cerrar el resultado y resolver su fila en Por revisar con «El hogar», comprobando que desaparece. No se repiten navegación, voz ni frecuencias ya aprobadas en V8-4. Comprobar antes «Estás al día» en Perfil. Si falla la prueba física, S-5 antes de tocar código.
+
+**43 % ponderado (11/30), 5/12 entregas V8** sin nueva acreditación. Fase 4 general abierta. No se empieza V8-6. NO VERIFICADO: prueba física de V8-5, comportamiento físico con conectividad intermitente y capacidades de entregas futuras. D3 se mantiene: los ajustes previos no se persisten sin conexión y la captura queda para revisar con aviso. Sin Gemini, proveedores adicionales ni acceso del ejecutor a datos reales. Vuelta atrás del código: git revert de ffb705e en una rama nueva con CI y publicación conforme a DECISION-PUBLICACION, o Vercel Instant Rollback al despliegue anterior de A4 dpl_7jLDxPvd3SsK3nicVmMDLJmmF3kK, siguiendo la señal aplicable. Sin datos, DDL ni variables que deshacer. Los SHA y las comprobaciones del commit documental se consignan en el informe de entrega.
+
 ## 14-dic-2026 · V8-5 implementada · comprobaciones e integración en curso, cierre físico pendiente
 
 Autorización vigente de la propietaria: «Comienza avanzando por la prueba 8.5» y «Te doy mi autorización para implementar migraciones y si hay alguna duda en torno a decisiones, yo acepto las sugerencias». No se necesita ni se aplica una migración en esta entrega. Dictamen S-5 incorporado por avance rápido desde claude/dictamen-s5-v8-5 @0c311a8. Se retira el hallazgo histórico de A4.9 por no reproducible, sin modificar router.refresh() a ciegas. Guardas reforzadas con avance ausente inicialmente y window.__sinRecarga, conservando las aserciones previas.
