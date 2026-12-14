@@ -36,3 +36,9 @@ Medición: `npx vitest run --config evals/vitest.sintetico-v8.mts --silent=false
 ## Recomendación
 
 Las fallas 1 a 3 son errores generales del motor, no ajustes a estas frases: corregirlas mejora cualquier dictado. Requieren tocar `src/core/usecases/entender-cl.ts`, que está congelado, así que necesitan autorización expresa de la propietaria y una adenda con pruebas propias (frases nuevas, distintas de este corpus, para no sobreajustar). Después se vuelve a medir con este corpus y, cuando exista, con el humano sellado.
+
+## Seguimiento · motor 8.1 (14-dic-2026)
+
+Con la autorización de la propietaria («apruebo las modificaciones que consideres pertinentes»), el motor pasa a `8.1-local` y corrige las seis fallas de arriba, además de asignar a quien habla en primera persona y separar «a quién beneficia» de «quién lo hace». Nueva medición con este corpus: **50/50 en conteo, ámbito, persona, fecha y hora (53 acciones), 0 inventadas**. Ese número está inflado porque el ajuste se hizo mirando estas frases; la evidencia independiente son las 49 pruebas de `tests/arnes/entender-cl-8-1.test.ts` (otra familia ficticia, otra fecha, frases escritas después y no usadas para ajustar): 49/49. El corpus de desarrollo de 189 frases sube en ámbito (212→213) y hora (219→230) sin bajar en nada.
+
+Corrección de etiqueta, caso 27: «llevar la mochila del Pedro al colegio» pasa de Colegio a **Crianza diaria**, porque el prompt maestro §3 clasifica los traslados al colegio como Crianza diaria. Es una corrección del corpus, no del motor. Detalle completo en AHORA.md, entrada «Motor local 8.1».

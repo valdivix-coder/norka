@@ -48,7 +48,7 @@ export function TarjetaEntendi({fichas,contexto,ocupada,modo,elegir,pedirA,guard
   {modo==="resultado"&&<div className={s.repartida}><Boton disabled={ocupada} onClick={deshacer}>{m.deshacer}</Boton><Boton texto onClick={cerrar}>{m.cerrar}</Boton></div>}
   {fichas.map(f=>{
    const ambito=contexto.ambitos.find(a=>a.id===f.ambito_id),persona=contexto.personas.find(p=>p.id===f.persona_a_cargo_id),integrante=contexto.integrantes.find(i=>i.id===f.dirigida_a_id);
-   const frecuencia=frecuenciaDeFicha(f),plazo=frecuencia?repeticionTexto(frecuencia):f.plazo_fecha?fechaCorta(f.plazo_fecha)+(f.plazo_hora?" · "+f.plazo_hora:""):textos.entendi.sinPlazo;
+   const frecuencia=frecuenciaDeFicha(f),plazo=frecuencia?repeticionTexto(frecuencia)+(f.plazo_hora?" · "+f.plazo_hora:""):f.plazo_fecha?fechaCorta(f.plazo_fecha)+(f.plazo_hora?" · "+f.plazo_hora:""):textos.entendi.sinPlazo;
    const duda=preguntaDe(f),estaAbierta=abierta?.indice===f.indice,titularBloqueado=modo!=="resultado"||f.dudas.length>0;
    const chip=(campo:Campo,contenido:ReactNode,vacia=false,bloqueada=false)=><button type="button" key={campo} ref={b=>{if(b)botones.current.set(f.indice+":"+campo,b);else botones.current.delete(f.indice+":"+campo);}} className={`${s.fichaEntendi} ${vacia?s.fichaVacia:""}`} disabled={ocupada||(modo==="previa"&&campo==="titular")} aria-disabled={bloqueada||undefined} aria-expanded={estaAbierta&&abierta.campo===campo} onClick={()=>{if(!bloqueada){abrir({indice:f.indice,campo});verTodas(false);verFecha(false);}}}>{contenido}</button>;
    const elegida=contexto.personas.find(p=>p.id===personaElegida[f.indice]);
@@ -57,8 +57,8 @@ export function TarjetaEntendi({fichas,contexto,ocupada,modo,elegir,pedirA,guard
     {estaAbierta?opciones(f,abierta.campo,true):<div className={s.fichasEntendi} role="group" aria-label={textos.entendi.fichas}>
      {frecuencia||f.tipoObjeto==="responsabilidad"?<span className={s.fichaEntendi}><Icono tipo="reloj"/>{plazo}</span>:chip("plazo_fecha",<><Icono tipo="reloj"/>{plazo}</>,!f.plazo_fecha)}
      {chip("ambito_id",<>{ambito?.icono&&<Icono tipo={ambito.icono}/>}<span>{ambito?.nombre??textos.entendi.sinAmbito}</span></>,!ambito)}
-     {chip("persona_a_cargo_id",<>{persona&&<AvatarPersona nombre={persona.nombre} color={persona.color} tipo={persona.tipo}/>}<span>{persona?.nombre??textos.entendi.sinPersona}</span></>,!persona)}
-     {chip("titular",<><Icono tipo="persona"/><span>{integrante?textos.entendi.propuestaPara(integrante.nombre):textos.entendi.sinTitular}</span>{titularBloqueado&&<span className={s.soloLector}>{textos.entendi.antesCompleta}</span>}</>,!integrante,titularBloqueado)}
+     {chip("persona_a_cargo_id",<>{persona&&<AvatarPersona nombre={persona.nombre} color={persona.color} tipo={persona.tipo}/>}<span>{persona?textos.entendi.beneficia(persona.nombre,persona.tipo==="hogar"):textos.entendi.sinPersona}</span></>,!persona)}
+     {chip("titular",<><Icono tipo="persona"/><span>{integrante?textos.entendi.propuestaPara(integrante.nombre):f.ejecutor_id&&f.ejecutor_id===contexto.autorId?textos.entendi.loHacesTu:textos.entendi.sinTitular}</span>{titularBloqueado&&<span className={s.soloLector}>{textos.entendi.antesCompleta}</span>}</>,!integrante&&f.ejecutor_id!==contexto.autorId,titularBloqueado)}
      {ambito?.nombre_base==="Pagos y finanzas"&&f.monto!==null&&<span className={s.fichaEntendi}>{textos.entendi.monto(f.monto)}</span>}
     </div>}
     {!abierta&&duda&&opciones(f,duda==="persona"?"persona_a_cargo_id":duda==="ambito"?"ambito_id":duda==="hora"?"plazo_hora":"plazo_fecha",false)}

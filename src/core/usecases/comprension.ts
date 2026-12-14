@@ -8,6 +8,8 @@ export type ContextoComprension = {cuentaId:string;autorId:string;hoy:string;per
 export type ResultadoAjuste = {id:string;tipo:"tarea"|"responsabilidad";revision:number;persona_a_cargo_id:string|null;ambito_id:string|null;plazo_fecha?:string|null;plazo_hora?:string|null;por_revisar:boolean;faltan:("persona"|"ambito"|"fecha")[];reemplaza?:string};
 export type FichaEntendida = {indice:number;captura_id:string;tipo:ElementoAplicable["tipo"];id:string;tipoObjeto:"tarea"|"responsabilidad";revision:number;
   titulo:string;persona_a_cargo_id:string|null;ambito_id:string|null;plazo_fecha:string|null;plazo_hora:string|null;dirigida_a_id:string|null;propuesta_id:string|null;
+  /** 8.1: quién lo hace (solo quien capturó, si habló en primera persona). persona_a_cargo_id es a quién beneficia. */
+  ejecutor_id?:string|null;
   dudas:Duda[];alternativas_fecha:string[];alternativas_hora:string[];recurrencia:Recurrencia|null;repeticion:Recurrencia|null;apodo_candidato:string|null;monto:number|null};
 export type AjustePrevio = {indice:number;campo:"persona_a_cargo_id"|"ambito_id"|"plazo_fecha"|"plazo_hora";valor:string|null};
 
@@ -69,7 +71,7 @@ export function fichaTrasAjuste(f:FichaEntendida,datos:Readonly<Record<string,un
 type Objetos = {tarea_id:string|null;responsabilidad_id:string|null;propuesta_id:string|null};
 function ficha(indice:number,captura_id:string,e:ElementoLocal,id:string,tipoObjeto:"tarea"|"responsabilidad",propuesta_id:string|null):FichaEntendida {
   return {indice,captura_id,id,tipoObjeto,revision:0,propuesta_id,tipo:e.tipo,titulo:e.titulo,persona_a_cargo_id:e.persona_a_cargo_id,ambito_id:e.ambito_id,
-    plazo_fecha:e.plazo_fecha,plazo_hora:e.plazo_hora,dirigida_a_id:e.dirigida_a_id,dudas:[...e.dudas],alternativas_fecha:[...e.alternativas_fecha],
+    plazo_fecha:e.plazo_fecha,plazo_hora:e.plazo_hora,dirigida_a_id:e.dirigida_a_id,ejecutor_id:e.ejecutor_id,dudas:[...e.dudas],alternativas_fecha:[...e.alternativas_fecha],
     alternativas_hora:[...e.alternativas_hora],recurrencia:copiaRecurrencia(e.recurrencia),repeticion:copiaRecurrencia(e.repeticion),apodo_candidato:e.apodo_candidato,monto:e.monto};
 }
 export function fichasDesdeObjetos(capturaId:string,plan:readonly ElementoLocal[],objetos:readonly Objetos[]):FichaEntendida[] {

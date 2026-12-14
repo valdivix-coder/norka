@@ -46,8 +46,8 @@ it("motor local: sin inventar personas, fechas ni horas, y sin bajar de la líne
   expect(t.casos).toBe(189);
   expect(t.conteo).toBe(189);
   expect([t.personaInventada, t.fechaInventada, t.horaInventada]).toEqual([0, 0, 0]);
-  expect(t.ambito).toBeGreaterThanOrEqual(212);
+  expect(t.ambito).toBeGreaterThanOrEqual(213);
   expect(t.persona).toBeGreaterThanOrEqual(223);
   expect(t.fecha).toBeGreaterThanOrEqual(224);
-  expect(t.hora).toBeGreaterThanOrEqual(219);
+  expect(t.hora).toBeGreaterThanOrEqual(230);
 });

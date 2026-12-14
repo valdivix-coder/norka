@@ -393,10 +393,12 @@ def rpc_entendi(nombre,d):
         original=next((t for t in tablas["tareas"] if t.get("captura_id")==cap["id"] and t["revision"]==0 and t["estado"]=="pendiente"),None)
         if not original:return 400,{"message":"CAPTURA_MODIFICADA"}
         objetos=[]
+        # 0023: solo quien capturó puede quedar como quien lo hace; nunca en una propuesta.
+        if any(e.get("ejecutor_id") and (e["ejecutor_id"]!=autor["id"] or e["tipo"]=="propuesta") for e in d["p_plan"]):return 400,{"message":"PLAN_INVALIDO"}
         for e in d["p_plan"]:
             responsabilidad=e["tipo"]=="responsabilidad" or(e["tipo"]=="propuesta" and e["recurrencia"] and e["persona_a_cargo_id"] and e["ambito_id"])
             tabla="responsabilidades" if responsabilidad else "tareas"
-            obj=objeto_entendi(titulo=e["titulo"],captura_id=cap["id"],persona_a_cargo_id=e["persona_a_cargo_id"],ambito_id=e["ambito_id"],plazo_fecha=e["plazo_fecha"],plazo_hora=e["plazo_hora"],recurrencia=e["recurrencia"],por_revisar=e["por_revisar"],estado=("pausada" if e["tipo"]=="propuesta" else "activa") if responsabilidad else "pendiente")
+            obj=objeto_entendi(titulo=e["titulo"],captura_id=cap["id"],persona_a_cargo_id=e["persona_a_cargo_id"],ambito_id=e["ambito_id"],plazo_fecha=e["plazo_fecha"],plazo_hora=e["plazo_hora"],recurrencia=e["recurrencia"],por_revisar=e["por_revisar"],**({"titular_id":e.get("ejecutor_id")} if responsabilidad else {"ejecutor_id":e.get("ejecutor_id")}),estado=("pausada" if e["tipo"]=="propuesta" else "activa") if responsabilidad else "pendiente")
             tablas[tabla].append(obj);propuesta=None
             if e["tipo"]=="propuesta":
                 propuesta=str(uuid.uuid4());tablas["propuestas"].append(dict(id=propuesta,familia_id=FAMILIA_ENTENDI,de_id=autor["id"],para_id=e["dirigida_a_id"],tipo="nueva_responsabilidad" if responsabilidad else "tarea",responsabilidad_id=obj["id"] if responsabilidad else None,tarea_id=None if responsabilidad else obj["id"],estado="enviada",revision=0))

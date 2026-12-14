@@ -66,7 +66,8 @@ export async function leerCapturaComprension(c:ConfigComprension,capturaId:strin
 }
 const uuidNulo=(v:unknown)=>v===null||esUuid(v);
 type Objeto={tarea_id:string|null;responsabilidad_id:string|null;propuesta_id:string|null};
-export async function aplicarComprensionLocal(c:ConfigComprension,capturaId:string,plan:readonly ElementoAplicable[]):Promise<{estado:"aplicada";objetos:Objeto[]}|{estado:"ya_aplicada"}>{
+// ejecutor_id solo puede ser quien capturó (0023 lo comprueba de nuevo en la base).
+export async function aplicarComprensionLocal(c:ConfigComprension,capturaId:string,plan:readonly (Omit<ElementoAplicable,"ejecutor_id">&{ejecutor_id:string|null})[]):Promise<{estado:"aplicada";objetos:Objeto[]}|{estado:"ya_aplicada"}>{
   if(!esUuid(capturaId))throw new ErrorComprension("datos");
   const p_plan=plan.map(({tipo,titulo,persona_a_cargo_id,ambito_id,plazo_fecha,plazo_hora,recurrencia,dirigida_a_id,ejecutor_id,por_revisar})=>
     ({tipo,titulo,persona_a_cargo_id,ambito_id,plazo_fecha,plazo_hora,recurrencia,dirigida_a_id,ejecutor_id,por_revisar}));

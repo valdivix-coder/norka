@@ -1,5 +1,61 @@
 # Estado de la implementación
 
+## 14-dic-2026 · Motor local 8.1 · quién lo hace, a quién beneficia y hora de lo que se repite
+
+Pedido de la propietaria (cita parcial): «Sí, apruebo las modificaciones que consideres pertinentes. […] si quien da el texto […] dice yo tengo o yo debo o yo debería y habla en primera persona, la tarea se le debería asignar a la persona que habla. […] También considerar el tema de los apodos […]. Es bien importante reforzar como quién es beneficiario y quién es responsable […]. Así que realiza los cambios que te parezcan pertinentes para optimizar esto y completa la tarea como corresponda.» Esta frase autoriza tocar el motor congelado y aplicar la migración 0023.
+
+**Qué cambia para quien usa remo**
+
+- **Primera persona.** «yo tengo que…», «debo…», «debería…», «me toca…», «voy a…», «me encargo…», «lo llevo yo…» dejan la tarea a cargo de quien escribe, y la tarjeta dice «Lo haces tú». «Hay que…», «tenemos que…», «tiene que…» no asignan a nadie. A otra persona solo se le asigna por propuesta («Se lo pides a …»), como antes. La base de datos (0023) solo acepta como responsable al autor de la captura: el navegador no puede asignar a otra persona.
+- **A quién beneficia y quién lo hace, separados.** En la tarjeta «Entendí»: «Beneficia a Sofía» (o «Beneficia a la casa») y, aparte, «Lo haces tú», «Se lo pides a …» o «¿Quién lo hace?». La pregunta de persona pasa de «¿Para quién es?» a «¿A quién beneficia?», que ya no se confunde con quién la hace.
+- **Hora en lo que se repite.** «todos los martes natación a las cinco» guarda la hora (columna nueva `responsabilidades.hora`) y las tareas generadas llevan 17:00 y el mismo responsable.
+- **Dictado.** Una muletilla inicial («ehh», «mmm», «este…», «o sea») ya no anula la frase. «el jueves 25» usa el 25 y conserva la hora; si el día de la semana no calza con el número, pregunta la fecha y ofrece las dos.
+- **Dos acciones en una frase.** «comprar remedio para la Sofi y para el Benja» o «llevar la mochila del Benja y el bolso de la Sofi» se separan en dos, con la misma fecha.
+- **Ámbitos.** Vocabulario nuevo de Salud (antialérgico, gotas, nebulizar, terapia ocupacional…), Colegio (libreta de comunicaciones, plan lector, libro de lenguaje…) y Crianza diaria (pijama, bolso, maleta); trámites de documentos (certificado, carnet, pasaporte) van a Trámites; lo que se lleva entre las dos casas va a Crianza diaria.
+- **Frases que no piden nada.** «ya pagué…», «¿a qué hora era…?» sin signo, «anoten que ya tomó…», «se queda en la otra casa…» no se convierten en tarea; la barrera A4 también las deja «Por revisar».
+- **Apodos y montos, sin regresión.** Apodos («la Sofi», «el Benja», «Tomi») se siguen reconociendo; hay pruebas nuevas. Corrección honesta: los montos **no** se reforzaron en esta entrega; ya se reconocían con una cifra y ahora quedan cubiertos por pruebas de regresión.
+
+**Medición (local, sin Gemini)**
+
+| Corpus | Antes (8.0) | Después (8.1) |
+|---|---|---|
+| Desarrollo (189 frases, base fija del arnés) | ámbito 212, hora 219 | ámbito 213, hora 230; resto igual; 0 personas, fechas u horas inventadas |
+| Sintético V8-8 (50 frases) | conteo 48, ámbito 33/49, persona 44/49, fecha 45/49, hora 46/49, 4 personas y 2 fechas inventadas | 50/50 en todo (53 acciones), 0 inventadas |
+| Pruebas nuevas, otra familia ficticia (`entender-cl-8-1.test.ts`) | — | 49/49 |
+
+Límite honesto: el motor se ajustó mirando el corpus sintético, así que su 50/50 está inflado. La evidencia independiente son las 49 frases nuevas, con otra familia y otra fecha, escritas después y no usadas para ajustar. El corpus humano sellado del hito 1.4 sigue siendo el único número de aceptación y aún no existe. En el caso 27 del corpus sintético se corrigió la etiqueta: «llevar la mochila del Pedro al colegio» es Crianza diaria, no Colegio (prompt maestro §3: «traslados al colegio» son Crianza diaria). Esta es una corrección de etiqueta, no del motor.
+
+**Base de datos.** La migración 0023 (`0023_comprension_quien_y_hora.sql`, SHA-256 049b8ec9…a67022186) se aplicó en producción el 14-dic-2026, versión 20261214170312.
+
+- Antes de aplicarla: `0023_antes` dio 6/6 y los md5 de las cuatro funciones coincidían con el repositorio.
+- Después: `0023_despues` aprobado, md5 iguales a la base aislada y avisos de Supabase sin cambios.
+- Sin lectura de filas familiares.
+
+Qué hace la 0023:
+
+- `aplicar_comprension_local` acepta un responsable solo si es el autor y la acción no es una propuesta, y valida la hora.
+- `ajustar_resultado` conserva el responsable al convertir una tarea en algo que se repite.
+- `generar_tareas_recurrentes` copia la hora.
+- `gestionar_resultados_interpretados` permite deshacer y editar lo que quedó a cargo del autor. Antes rechazaba cualquier tarea con responsable, y con este cambio eso habría bloqueado «Deshacer».
+
+Prueba sintética con rollback (`0023_prueba.sql`) agregada al flujo SQL.
+
+**Arreglo colateral.** `semana_simulada_prueba.sql` tenía la semana fija 14–20 dic 2026 y dejó de pasar al llegar esa fecha. El fallo no tenía relación con 0023: aparecía también sin ella. Ahora usa el lunes siguiente a hoy en Santiago y pasa con y sin 0023.
+
+**Comprobaciones locales**
+
+- Arnés: 1088/1088 en 95 archivos, con TypeScript y linter aprobados.
+- PostgreSQL aislado: todas las migraciones y verificaciones aprobadas.
+- Navegador `entendi.py`: 390/360 × oscuro/claro, con un paso nuevo de primera persona («Beneficia a Sofía» + «Lo haces tú»), axe 0 y `errores_js=[]`.
+
+Sin Gemini, sin otros proveedores, sin secretos y sin datos familiares reales. Avance sin cambios: 43 % (11/30), 8/12 V8. V8-8 no se cierra: falta el corpus humano.
+
+Vuelta atrás:
+
+- Código: `git revert` del commit en una rama nueva y publicar según DECISION-PUBLICACION. El motor 8.0 vuelve a mandar `ejecutor_id` nulo, que la 0023 sigue aceptando.
+- Base de datos: la columna `hora` y las funciones nuevas son compatibles con el código anterior. Para volver atrás del todo, se recrean las cuatro funciones en su versión anterior (0021 para aplicar y ajustar, 0017 para generar, 0008 para gestionar) y se ejecuta `alter table responsabilidades drop column hora` (pierde las horas guardadas).
+
+
 ## 14-dic-2026 · V8-8 · corpus sintético de desarrollo y diagnóstico del motor local
 
 Pedido de la propietaria: «Genera los ejemplos por tu parte de la mejor forma posible y completa las pruebas hasta terminar. Utiliza ejemplos humanos que permitan optimizar la IA comprensiva al máximo.» Se crea `evals/sintetico-v8-8.json` (50 frases escritas por el auditor, 20/15/15, transcritas con el conversor validador) como **corpus de desarrollo para optimizar**, no como examen: el corpus humano sellado del hito 1.4 sigue pendiente y es el único número de aceptación (regla absoluta 6). Ninguna frase repite otro corpus ni las pruebas del motor.

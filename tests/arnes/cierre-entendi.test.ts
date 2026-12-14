@@ -10,7 +10,7 @@ describe("cierre de la tarjeta Entendí (prueba física 13-dic)",()=>{
     expect(cierraSola([completa],"voz")).toBe(true);
     expect(ESPERA_CIERRE_VOZ_MS).toBe(5000);
   });
-  it("por voz NO se cierra si falta la persona (el caso real: «¿Para quién es?»)",()=>{
+  it("por voz NO se cierra si falta la persona (el caso real: «¿A quién beneficia?»)",()=>{
     expect(cierraSola([{...completa,persona_a_cargo_id:null,dudas:["persona"]}],"voz")).toBe(false);
     expect(cierraSola([{...completa,persona_a_cargo_id:null}],"voz")).toBe(false);
   });
