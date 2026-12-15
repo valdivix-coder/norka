@@ -663,6 +663,18 @@ export const examen = {
   frase: "La frase",
   fraseAyuda: "Escríbela o díctala como la dirías.",
   placeholder: "Por ejemplo: tengo que pagar el furgón el viernes",
+  // El ejemplo del cuadro cambia con el grupo: guía para un corpus variado. Sin nombres propios.
+  placeholders: {
+    diaria: "Por ejemplo: el jueves a las 5 hay control con el pediatra",
+    voz: "Por ejemplo: oye mañana tengo que comprar pañales y pasar a la farmacia",
+    coordinacion: "Por ejemplo: ¿puedes ir tú a la reunión de apoderados el martes? yo pago la cuota",
+  },
+  reglaOro: {
+    titulo: "Regla de oro",
+    diaria: "Marca solo lo que la frase dice. Si no dice quién lo hace, a quién beneficia o cuándo, toca «No lo dice».",
+    voz: "No corrijas lo que escribió el teléfono. Y marca solo lo que se dijo: lo que falta es «No lo dice».",
+    coordinacion: "Lo que pides lo hace la otra persona. Si la frase no dice cuándo ni para quién, toca «No lo dice».",
+  },
   intencion: "¿Qué quieres con esta frase?",
   intenciones: { crear: "Que quede algo por hacer", proponer: "Pedirle algo a la otra persona", consultar: "Preguntar algo", hecho: "Contar algo ya hecho", cambiar: "Cambiar algo que ya estaba", nota: "Dejar solo un dato", indeterminada: "No sé" },
   accion: (n:number) => "Cosa por hacer "+n,

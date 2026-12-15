@@ -52,6 +52,20 @@ async def main(red):
             await expect(grupo.get_by_role("button",name="Día a día")).to_have_attribute("aria-pressed","true")
             marcados=await form.locator('button[aria-pressed="true"]').all_inner_texts()
             assert marcados==["Día a día","No lo dice","No lo dice","No lo dice"],marcados
+            # El ejemplo del cuadro y la regla de oro (recuadro lima) cambian con el grupo.
+            caja=form.get_by_role("textbox",name="La frase");regla=form.get_by_role("complementary",name="Regla de oro")
+            await expect(caja).to_have_attribute("placeholder","Por ejemplo: el jueves a las 5 hay control con el pediatra")
+            await expect(regla).to_contain_text("Si no dice quién lo hace")
+            assert await regla.evaluate("e=>getComputedStyle(e).backgroundColor")=="rgb(200, 241, 53)"
+            await grupo.get_by_role("button",name="Por voz").click()
+            await expect(caja).to_have_attribute("placeholder","Por ejemplo: oye mañana tengo que comprar pañales y pasar a la farmacia")
+            await expect(regla).to_contain_text("No corrijas lo que escribió el teléfono")
+            await grupo.get_by_role("button",name="Coordinación").click()
+            await expect(caja).to_have_attribute("placeholder","Por ejemplo: ¿puedes ir tú a la reunión de apoderados el martes? yo pago la cuota")
+            await expect(regla).to_contain_text("Lo que pides lo hace la otra persona")
+            await auditar("regla de oro")
+            await page.screenshot(path=OUT/f"examen-{ancho}-{tema}-regla.png",full_page=True)
+            await grupo.get_by_role("button",name="Día a día").click()
             # Guardar con datos faltantes avisa y no envía (aria-disabled: el toque llega y explica qué falta).
             await expect(form.get_by_role("button",name="Guardar frase")).to_have_attribute("aria-disabled","true")
             await form.get_by_role("button",name="Guardar frase").click(force=True)

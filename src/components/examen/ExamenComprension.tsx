@@ -116,13 +116,18 @@ export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integran
         <span className={e.etiqueta}>{t.frase}</span>
         <span className={l.nota}>{t.fraseAyuda}</span>
         <textarea ref={campo} className={l.campoTexto} value={voz.dictando ? [texto.trimEnd(), voz.parcial].filter(Boolean).join(" ") : texto} maxLength={LARGO_MAXIMO_EXAMEN}
-          placeholder={t.placeholder} onChange={ev => setTexto(ev.target.value)} disabled={ocupada || voz.dictando} />
+          placeholder={grupo ? t.placeholders[grupo] : t.placeholder} onChange={ev => setTexto(ev.target.value)} disabled={ocupada || voz.dictando} />
       </label>
       <GrabadoraVoz voz={voz.controles} grabando={voz.escuchando} preparando={voz.preparando} niveles={voz.niveles} segundos={voz.segundos}
         abrir={() => campo.current?.focus()} bloqueada={ocupada} />
       <span role="status" className={voz.estadoPasajero ? s.soloLector : undefined}>{voz.estadoVoz}</span>
       <Elegir leyenda={t.intencion} noLoDice={false} valor={intencion} cambiar={setIntencion}
         opciones={INTENCIONES_EXAMEN.map(v => ({ valor: v, texto: t.intenciones[v] }))} />
+      {/* La regla de oro, en lima, justo antes de marcar los datos (pedido de la propietaria). */}
+      <aside className={e.reglaOro} aria-label={t.reglaOro.titulo}>
+        <p className={e.reglaOroTitulo}>{t.reglaOro.titulo}</p>
+        <p>{t.reglaOro[grupo ?? "diaria"]}</p>
+      </aside>
       <p className={l.nota}>{t.hoy(hoy)}</p>
       {acciones.map((a, i) => <fieldset key={i} className={`${s.grupo} ${e.accion}`}>
         <legend className={e.etiqueta}>{t.accion(i + 1)}</legend>

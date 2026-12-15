@@ -30,3 +30,8 @@
 .accesoFlecha { grid-row: 1 / span 2; grid-column: 2; color: var(--marca-clara); font-size: var(--t-24); }
 .acceso .barra { grid-column: 1 / -1; }
 .familias { display: grid; gap: var(--e-3); margin: 0; padding: 0; list-style: none; }
+
+/* Regla de oro: recuadro lima con texto noche (pedido de la propietaria; no es un control). */
+.reglaOro { display: grid; gap: var(--e-1); padding: var(--e-3) var(--e-4); border-radius: var(--radio-tarjeta); background: var(--acento); color: var(--sobre-acento); }
+.reglaOro p { margin: 0; }
+.reglaOroTitulo { font: var(--peso-titulo) var(--t-16) / 1.2 var(--fuente-titulos); }

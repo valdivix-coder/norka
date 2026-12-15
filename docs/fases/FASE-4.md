@@ -655,3 +655,17 @@ Pedido de la propietaria: un acceso directo desde Perfil y una guía para la otr
 
 Vuelta atrás: `git revert` del commit, sin datos involucrados.
 
+## Registro · 15-dic-2026 · V8-8 · ejemplos por grupo y regla de oro en lima
+
+Pedido de la propietaria: que el ejemplo del cuadro de la frase cambie con el grupo elegido, y que la regla de oro se vea en un recuadro lima.
+
+- **Ejemplo por grupo.** Los ejemplos no llevan nombres propios.
+  - Día a día: un control médico con día y hora.
+  - Por voz: un dictado sin puntuación.
+  - Coordinación: una petición a la otra persona.
+- **Regla de oro.** Recuadro lima con texto noche, justo antes de marcar los datos. El recordatorio cambia con el grupo. Es un aviso, no un control: excepción de color pedida por la propietaria.
+
+**Evidencia.** Arnés 1135/1135. `examen.py` comprueba el ejemplo y el recordatorio de cada grupo, y el fondo lima, en 390/360 × oscuro/claro, con axe en 0.
+
+Vuelta atrás: `git revert`.
+
