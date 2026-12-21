@@ -3,7 +3,7 @@
 
 ## 21-dic-2026 · A5-2 · copia de 0025, aplicación pendiente
 
-Cuatro archivos copiados byte a byte, huellas A5.9 idénticas. CI sql-fase-2 incorpora 0025_despues y 0025_prueba antes de semana_simulada. Sin código consumidor. No se aplicó la migración por faltar AUT-1. No se consultaron ni contaron tablas del examen. HISTORIAL no registra aplicación inexistente. Integrar únicamente con arnés y SQL verdes. Sin cambios visuales de aplicación, Gemini ni datos reales. Avance intacto 43 %, 11/30 y 8/12.
+Cuatro archivos copiados byte a byte, huellas A5.9 idénticas. CI sql-fase-2 incorpora 0025_despues y 0025_prueba antes de semana_simulada. Código de preparación a59eba6. [SQL 50906794250](https://github.com/valdivix-coder/norka/actions/runs/50906794250) success en PostgreSQL 17, con las tres líneas QA 0025 exigidas. Arnés local 1136/1136. Sin código consumidor. No se aplicó la migración por faltar AUT-1. No se consultaron ni contaron tablas del examen. HISTORIAL no registra aplicación inexistente. Integrar únicamente con arnés y SQL verdes. Sin cambios visuales de aplicación, Gemini ni datos reales. Avance intacto 43 %, 11/30 y 8/12.
 
 Siguiente A5-3 si AUT-1 tarda. A5-4 requiere 0025 aplicada y medición integrada. Reversión del paquete por commit inverso en rama con CI; una migración aplicada no se revierte sin el auditor.
 
