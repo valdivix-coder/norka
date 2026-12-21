@@ -1,5 +1,28 @@
 # Estado de la implementación
 
+## 21-dic-2026 UTC · Dictamen del auditor · S-16 y S-10 resueltas, Adenda A5
+
+[Dictamen integral](auditoria/2026-12-21/DICTAMEN.md) · [Adenda A5 del encargo V8](inteligencia/ENCARGO-IA-V8.md#adenda-a5--custodia-sello-y-medición-del-examen-humano-y-continuidad-de-v8-respuesta-a-s-16-y-s-10-del-21-dic-2026) · [Encargo para el ejecutor](auditoria/2026-12-21/ENCARGO-EJECUTOR-A5.md).
+
+**Siguiente tarea del ejecutor: A5-0**, que integra este dictamen (solo documentos) en `fase-4` y `main`. Después sigue A5-1 … A5-10 en el orden de A5.3, una por respuesta. **Donde PLAN-MEJORA-INTEGRAL difiera, manda A5.**
+
+**Decisión central.** El examen se sella y se mide **en la base**, y nadie lo exporta:
+- migración 0025, escrita y probada por el auditor, que se aplica con AUT-1 «Autorizo aplicar la migración 0025»;
+- en Git solo entran la huella y números.
+
+**Antes del sello, obligatorio:** A5-0 a A5-4. **Después:** motor 8.2 (A5-9) y voz (A5-10). Mientras se espera a la familia, fase 4 desde 4.1.
+
+**Sin cambios:** 43 % ponderado, 11/30, 8/12 V8, umbrales y guía 4.0. Ningún hito acreditado.
+
+**Evidencia del auditor:**
+- sondas reproducidas 5/5, idénticas;
+- arnés 1135/1135;
+- 0025 probada en PostgreSQL 16 con seis contrapruebas;
+- medición 13/13 y equivalente a la serie histórica;
+- sin datos reales, Gemini, producción ni migraciones aplicadas.
+
+Vuelta atrás: `git revert` del commit documental.
+
 ## 21-dic-2026 UTC · Estado del código publicado · auditoría integral
 
 [Plan y reglas de decisión](PLAN-MEJORA-INTEGRAL.md) · [Auditoría reproducible](auditoria/2026-12-21/AUDITORIA.md) · [Informe gráfico y narrado](auditoria/2026-12-21/INFORME.pdf) · [Consultas pendientes](inteligencia/CONSULTAS-AUDITOR.md).

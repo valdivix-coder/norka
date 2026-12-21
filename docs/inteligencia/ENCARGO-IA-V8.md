@@ -7,6 +7,8 @@
 
 Este encargo **manda en todo lo que toca la inteligencia V8**. Para todo lo demás sigue rigiendo `docs/ENCARGO-EJECUTOR.md`, y sus reglas absolutas (sección 2) se aplican **siempre**, también aquí. Si encuentras un choque entre los dos documentos, aplica la señal S-10 y no decidas.
 
+**Adenda A5 (21-dic-2026), al final de este archivo:** custodia, sello y medición del examen humano y continuidad. Manda sobre V8-8, V8-9 y V8-10 donde difiera.
+
 **Cómo leer este encargo:** completo, una vez, antes de la primera tarea. Después, en cada respuesta, relee solo la sección de la tarea en curso y las secciones 3, 4 y 12.
 
 ---
@@ -1102,6 +1104,9 @@ El auditor ya corrió los criterios 2 a 8 sobre esta misma diferencia: arnés 98
 
 ### V8-8 · Corpus humano nuevo y sellado (hito 1.4)
 
+> **Adenda A5 (21-dic-2026):** los puntos 1 a 5 quedan reemplazados por el examen en la app (0024), el sello 0025 y la medición en custodia (A5-1 a A5-4 y A5-8). El corpus humano no entra a Git; solo su huella.
+
+
 > **Adenda A4 (V8-4.1):** agrega el campo informativo `intencion` de A4.8 antes de sellar; los 50 casos y los umbrales no cambian (D6).
 
 **Rama:** `ejecutor/v8-8-corpus`. **No uses ninguna IA para escribir ni completar frases.**
@@ -1134,6 +1139,9 @@ El auditor ya corrió los criterios 2 a 8 sobre esta misma diferencia: arnés 98
    - Si los inventados no son 0: S-2.
 
 ### V8-9 · Candidata V8 con IA y medición (requiere G-1 y G-2)
+
+> **Adenda A5 (21-dic-2026):** el examen oficial corre en custodia en el servidor y devuelve solo conteos; G-2 se reemplaza por la frase ampliada de A5.8; proyección común V6/V8 en A5.2-6.
+
 
 > **Adenda A4 (V8-4.1):** con ajustes humanos no se consulta la IA; la barrera y `planSeguro` rigen también aquí (A4.8, D2).
 
@@ -1194,6 +1202,9 @@ El auditor ya corrió los criterios 2 a 8 sobre esta misma diferencia: arnés 98
 - mediana ≤ V6 × 1,3.
 
 ### V8-10 · Piloto privado (requiere G-3 y la credencial)
+
+> **Adenda A5 (21-dic-2026):** rige DECISION-PUBLICACION: el piloto corre en la aplicación publicada solo con los interruptores y la familia de la lista, con la frase P-1 y los requisitos de A5.2-10. Las variables van en Production, no en Preview.
+
 
 **Rama:** `ejecutor/v8-10-piloto`. **Antes de escribir código: S-4** (cambia qué datos salen de remo). En el paquete para el auditor incluye tu diseño de cómo obtienes las fichas desde el resultado de `procesarCaptura` (punto 2). El auditor responde con el detalle que falte; no lo decidas tú.
 
@@ -1438,3 +1449,493 @@ La propietaria aprobó la sugerencia de IA universal familiar, aceptó todas las
 Sin Gemini, sin costo, sin datos familiares, sin tocar `main`, producción ni `evals/solicitud*.json`. Dictamen S-5 de la tarea 4.0: opción A aprobada (encargo V8, tarea V8-0). La tabla de apodos de 0022 reemplaza la columna de arreglo que proponía `RUTA-IA-UNIVERSAL-V8.md` (rama `claude/plan-ia-universal`). Se mantiene **43 % (11/30)**; ningún hito cambia.
 
 NO VERIFICADO: comportamiento en Supabase real de 0021 y 0022 (se verifica en V8-1 con `_antes` y `_despues`); interfaz «Entendí» (aún no existe; V8-4). Vuelta atrás: revertir el commit del encargo; no cambia código ejecutable.
+
+---
+
+## Adenda A5 · Custodia, sello y medición del examen humano, y continuidad de V8 (respuesta a S-16 y S-10 del 21-dic-2026)
+
+**Fecha:** 21-dic-2026. **Autor:** modelo auditor. **Para:** modelo ejecutor.
+**Base:** `fase-4` = `main` = `c47efa0`. Auditoría reproducida: `docs/auditoria/2026-12-21/` (commit `d47505a`).
+**Dictamen con fundamentos:** [`docs/auditoria/2026-12-21/DICTAMEN.md`](../auditoria/2026-12-21/DICTAMEN.md).
+**Material probado para copiar byte a byte:** `docs/inteligencia/v8/sql/0025_*.sql` y `docs/inteligencia/v8/codigo/medicion-examen*.ts.txt`. Las huellas están en A5.9.
+
+Esta adenda **manda sobre V8-8, V8-9 y V8-10 donde difiera** y sobre `docs/PLAN-MEJORA-INTEGRAL.md` en todo. Lo demás del encargo sigue vigente, en particular las reglas de la sección 3 y las señales.
+
+### A5.1 · Qué cambia y qué no
+
+**No cambia:**
+- el avance: 43 % ponderado (11/30, 36,7 % simple) y 8/12 entregas V8;
+- la puerta de V8: 50/50 válidas, principal ≥ 90 %, 0 inventados confirmados, ningún caso peor que V6, entrada ≤ 1,15 × V6 y mediana ≤ 1,3 × V6;
+- las frases G-1 y G-3, la guía gráfica 4.0, D1–D8 de A4 (salvo lo que precisa A5.2), presupuesto $0, el motor `8.1-local` hasta A5-9;
+- las 0001–0024: no se editan.
+
+**Cambia (reemplaza):**
+1. **V8-8, puntos 1 a 5:** la familia ficticia, la planilla y el commit del corpus quedan reemplazados. Rige el examen dentro de remo (0024, decisión de la propietaria del 14-dic). Se suman el sello 0025 y la medición en custodia de A5-3 y A5-4. **El corpus humano no entra nunca a Git**, ni seudonimizado. En el repositorio se anota solo su huella SHA-256.
+2. **V8-9, examen oficial (G-2):** se corre en custodia, en el servidor de remo, y devuelve solo conteos. El flujo de GitHub Actions con `evals/solicitud-v8.json` queda solo para las 30 frases de desarrollo (G-1). La frase G-2 se amplía (A5.8).
+3. **V8-10, entorno:** rige `DECISION-PUBLICACION.md`, que prevalece desde el 12-dic. El piloto corre en la aplicación publicada, encendido solo con los tres interruptores y solo para la familia de la lista. La frase P-1 está en A5.8. Las vistas previas no se usan.
+4. **PLAN-MEJORA-INTEGRAL M1–M6:** se reemplazan por las tareas A5-1 a A5-10.
+
+### A5.2 · Decisiones (resuelven los diez puntos del encargo al auditor)
+
+| # | Tema | Regla que rige desde hoy |
+|---|---|---|
+| 1 | **Custodia del examen** | Las frases no salen de Supabase para sellarse ni para medirse. Una persona adulta activa de la familia sella en la app (0025). El sello guarda una instantánea mínima (frases y catálogo) y su huella, y desde ese momento la base impide agregar, cambiar o borrar frases. La medición corre en el servidor sobre la instantánea y devuelve **solo números**. **Nadie consulta `examen_frases` ni `examen_sellos` con SQL, MCP, panel o registros.** Tampoco se cuenta. El avance lo ve la familia en su pantalla. Retirada del consentimiento: «Retirar el examen» borra frases y sello. En Git queda la huella, que no contiene datos. |
+| 2 | **Seudonimización** | V8-8 no la necesita, porque no se exporta nada. `evals/examen-a-corpus.mjs` queda **deshabilitado** como programa (A5-1). Solo si la propietaria da la frase G-2 ampliada, antes de cualquier salida (tarea A5-10a), se exige: casas con nombre propio → «Casa Alerce», «Casa Boldo», «Casa Coigüe», en orden de id (la casa llamada «El hogar», «Hogar» o «Casa» se conserva); hasta 5 apodos por persona; seudónimos asignados por orden de id, nunca por orden de llegada; un token con mayúscula inicial fuera de una lista cerrada (días, meses, ámbitos, seudónimos) bloquea la salida con un **código**, sin el texto; errores y avisos sin nombres ni fragmentos; ninguna tabla de equivalencias; salida solo a un destino privado y fuera del repositorio; revisión de la propietaria antes de enviar. |
+| 3 | **Dos personas** | La 0025 exige 50 frases (20/15/15), **dos autores distintos y al menos 10 frases cada uno**. Si falta algo, no sella. La autoría sale de la sesión, no de un campo editable. La persona que sella marca tres confirmaciones (A5.5), y la base solo acepta las tres en verdadero y las guarda con el sello: sin IA, dictado sin corregir en «Por voz» y acuerdo de ambas. No se piden nombres ni se registra quién es la segunda persona. |
+| 4 | **Intención y tipo** | La intención se mide en el informe A5 y no corrige etiquetas. Creadoras: `crear` y `proponer`. No creadoras: `consultar`, `hecho`, `cambiar` y `nota`. `indeterminada` se cuenta aparte. Para una frase no creadora, la convención es una acción «Solo un dato» (`nota`), que equivale a **cero efectos esperados**. No se cambia la 0024 ni el formulario para admitir cero acciones (evita S-4 y no altera un examen en curso). Si una frase no creadora trae una acción que no es nota, o una creadora trae solo notas, se cuenta como `etiquetaIncoherente`: se informa y no se corrige. Tipo de acción: se compara en el informe A5. La serie histórica no lo mira y no se toca. |
+| 5 | **Omitidas y adicionales** | Denominador íntegro: 50 capturas y todas las acciones etiquetadas. Se publican por separado `faltantes`, `adicionales` y `noComparables` (acciones de capturas con distinta cantidad). Por campo: coinciden, esperado con valor, acierto con valor, omitido y sin respaldo. Ninguna ausencia cuenta como acierto. «0 inventados» solo se afirma sobre lo comparado, y se dice junto a `noComparables`. |
+| 6 | **Formato 2, V6 y V8** | El artefacto sellado es la instantánea 0025 (`formato:1`). El formato 2 (`version:2`) pasa a ser una **proyección derivada**, que solo se genera para V8-9 con G-2. La comparación V6 contra V8 usa la misma proyección para las dos: tipo, a quién beneficia, quién lo hace o a quién se pide (`dirigida_a`), ámbito, fecha y hora. La recurrencia queda fuera porque no se etiquetó. Cada caso lleva su propia fecha de referencia (`escrita_el`) y su autor. Es una desviación del protocolo V6 (fecha fija), declarada, y se aplica igual a ambos candidatos. «Principal» = la misma definición del examen oficial V6, sobre esos campos. La intención y quién lo hace se informan sin umbral. |
+| 7 | **Orden y fechas al sincronizar** | **Orden:** secuencia local persistida en la misma transacción de IndexedDB, por cuenta y familia, sin cambiar la versión de la base. El UUID se mantiene para la idempotencia. Las entradas antiguas sin secuencia van primero y, entre ellas, por clave. No se exige revisión extra: la barrera ya retiene «cambiar» y «rectificación». **Fecha:** cada captura guarda su día civil de Santiago al enviarse (`capturadaEl`), y la comprensión usa ese día como «hoy» si es de los últimos 7 días. Sin fecha (captura antigua en cola), con fecha futura o con fecha de más de 7 días: no se interpreta (`sin_cambios`) y queda en «Por revisar». Sin SQL. D3 se mantiene: los ajustes sin conexión se descartan con su aviso. |
+| 8 | **Preguntas, negaciones, rectificaciones y múltiples instrucciones** | Reglas fijadas hoy, antes de conocer cualquier resultado. Se implementan **después del sello** como motor `8.2-local` (A5-9). **Q1:** una frase que empieza con palabra interrogativa (qué, quién, quiénes, cuándo, dónde, cómo, cuánto/a/os/as, cuál/es, a qué hora, para cuándo, por qué), con o sin «¿», o que termina en «?» sin cumplir Q2 → `consulta`, retenida. **Q2:** petición cortés en segunda persona («puedes», «podrías», «me ayudas a», «alcanzas a», «te encargas de»), con o sin signos y con vocativo opcional, con exactamente una persona adulta destinataria posible (la nombrada, o la única otra adulta activa) → **propuesta** a esa persona, nunca asignación. Con cero o más de una posible y sin vocativo → `destinatario`, retenida. **N:** un segmento negado se descarta, y su fecha, hora o monto **no pasa** a otro segmento. **R:** dos valores del mismo campo unidos por «no», «mejor», «perdón» o «digo» sin resolución explícita dejan el campo vacío, con su duda y `por_revisar=true`. Nunca se elige uno. **M:** cada segmento tiene su propia fecha, hora y monto, y nada se copia entre segmentos. Más de diez instrucciones → `limite`. D5 sigue: el monto es solo informativo. |
+| 9 | **Accesibilidad por voz** | Después del sello (A5-10). Un solo anuncio del resultado en una región `aria-live="polite"`, con el texto de A5.5. No se mueve el foco. Hay botón equivalente a cada gesto. Recorrido completo con teclado y lector: hablar, detener, escuchar el recuento, resolver una duda, interrumpir, volver y deshacer. Matriz 360 y 390, claro y oscuro, movimiento reducido y texto al 200 %. Al final, una sesión física de VoiceOver de la propietaria. No se afirma dónde se reconoce el audio (D7). |
+| 10 | **Piloto privado** | Requisitos, todos juntos: V8-9 aprobada con G-2 ampliada; informe C9 revisado; G-3 y P-1; S-4 aprobado del camino de IA; credencial agregada por la propietaria solo en **Production**; `IA_FAMILIA_ACTIVA=1` e `IA_FAMILIAS_PILOTO` con un solo id; consentimiento individual de cada adulto (0007); pruebas con proveedor falso (sin consentimiento, denegado, revocado durante el envío, familia ajena, tiempo agotado, respuesta inválida) con cero salidas indebidas; apagado probado (borrar `IA_FAMILIA_ACTIVA` y volver a publicar); costo $0 comprobado en el plan de Google AI Studio. Si falta uno, el piloto no empieza. |
+
+### A5.3 · Orden definitivo
+
+Una tarea por respuesta. Ninguna empieza sin la anterior integrada, salvo que se indique otra cosa.
+
+| Tarea | Qué | Depende de | ¿Bloquea el sello? |
+|---|---|---|---|
+| A5-0 | Integrar este dictamen (solo documentos) en `fase-4` y `main` | — | Sí |
+| A5-1 | Cerrar la salida del examen: programa deshabilitado y textos de privacidad veraces | A5-0 | Sí |
+| A5-2 | Migración 0025: copia, CI SQL, frase AUT-1, aplicación e historial | A5-1 (la copia); AUT-1 (la aplicación) | Sí |
+| A5-3 | Medición pura: copia exacta de `medicion-examen` y su prueba | A5-0 (puede ir antes que A5-2 si AUT-1 tarda) | Sí |
+| A5-4 | Sellar, medir y retirar en la app | A5-2 aplicada y A5-3 | Sí |
+| A5-5 | Cola sin conexión en orden de envío (R5) | A5-4, o A5-3 si AUT-1 tarda | No |
+| A5-6 | Día de captura y prueba de reanudación (R6) | A5-5 | No |
+| A5-7 | Contacto desde una tarea, B5 del dictamen S-8 (R10) | A5-6 | No |
+| A5-8 | Registrar el sello y la medición, y pedir S-6 del hito 1.4 | La propietaria entrega el código del sello | — |
+| A5-9 | Motor `8.2-local` con las reglas Q1, Q2, N, R y M (R7 y R8) | A5-8 | — |
+| A5-10 | Accesibilidad por voz (R9). Si hay G-2 ampliada, después A5-10a (conversión privada), V8-9, V8-10 y el cierre de V8-11 | A5-9 | — |
+
+- **Mientras se espera a las personas** (sello, frases): regla 15. Si no queda ninguna tarea A5 desbloqueada, se sigue con **4.1** de la fase 4, en orden, y se vuelve a A5 en cuanto llegue lo esperado.
+- **Antes del sello son obligatorias** A5-0 a A5-4.
+- **A5-5 a A5-7** mejoran el uso diario y pueden ir antes o después del sello. No tocan el examen.
+- **A5-9 y A5-10 van después del sello**, para medir la versión 8.1 sin tocarla. Si el sello no llega, no se adelantan: se pasa a la fase 4.
+
+### A5.4 · Tareas en detalle
+
+Reglas comunes a todas las tareas:
+- rama `ejecutor/a5-<n>-<tema>`, creada desde el `fase-4` más reciente;
+- `npm run arnes` siempre;
+- si hay interfaz: `npm run build` y el navegador completo (`bash tests/navegador/ejecutar.sh`);
+- si toca `supabase/**`: la CI `sql-fase-2`;
+- CI verde en el mismo SHA, después avance rápido de `fase-4` y `main` (A-6 y DECISION-PUBLICACION), y Vercel READY con el alias comprobado;
+- documentación según la regla 12;
+- vuelta atrás: `git revert` en una rama nueva, con CI, y avance rápido.
+
+Para cada tarea van, en orden, los archivos autorizados (ningún otro), los pasos, la aceptación y lo propio de la vuelta atrás.
+
+#### A5-0 · Integrar el dictamen
+
+- **Qué hace:** `git fetch origin claude/dictamen-integral-20261221`. Comprueba que `origin/fase-4` es ancestro de esa rama y que `git diff --stat origin/fase-4` solo muestra `docs/**`. Si algo no se cumple: S-10.
+- **Comprobaciones:** `sha256sum` de A5.9. Arnés verde (sin cambios de código). Después avanza `fase-4` y `main` a ese commit.
+- **Aceptación:**
+  - las huellas coinciden;
+  - CI `arnes` en `success` en el SHA;
+  - Vercel READY con el mismo SHA.
+- **Vuelta atrás:** revertir los documentos.
+
+#### A5-1 · Cerrar la salida del examen
+
+- **Archivos autorizados:**
+  - `evals/examen-a-corpus.mjs`: solo el bloque de la línea de órdenes, que pasa a imprimir `EXPORTACION_DESHABILITADA (ENCARGO-IA-V8, adenda A5)`, termina con código 3 y no lee ni escribe archivos. Las funciones exportadas no cambian;
+  - `docs/inteligencia/v8/exportar-examen.sql`: primera línea nueva `-- NO USAR: deshabilitado por la adenda A5 (21-dic-2026). El examen se sella y se mide en custodia.`;
+  - `src/mensajes/es-CL.ts`: textos de A5.5-a;
+  - `docs/inteligencia/v8/GUIA-EXAMEN.md`: los mismos cambios en sus frases equivalentes;
+  - `tests/arnes/examen-a-corpus.test.ts`: solo se **agrega** una prueba;
+  - `tests/navegador/examen.py`: solo si afirma un texto que cambió, y solo para el texto nuevo.
+- **Prueba nueva:** ejecuta el programa con `node` y argumentos de entrada y salida en una carpeta temporal. Debe terminar con 3 y no crear el archivo de salida.
+- **Aceptación:**
+  - arnés verde, con 1 prueba más que la base;
+  - prueba de palabras prohibidas en verde;
+  - navegador completo y `EXAMEN_APROBADO` en las 4 combinaciones.
+- **Vuelta atrás:** revert. Ningún dato.
+
+#### A5-2 · Migración 0025, sello del examen (S-4 resuelta por el auditor)
+
+- **Archivos autorizados (copias exactas):** de `docs/inteligencia/v8/sql/` a `supabase/migrations/0025_examen_sello.sql` y `supabase/verificaciones/0025_{antes,despues,prueba}.sql`. Además:
+  - `.github/workflows/sql-fase-2.yml`: agrega `supabase/verificaciones/0025_despues.sql supabase/verificaciones/0025_prueba.sql` justo antes de `semana_simulada_prueba.sql`;
+  - `supabase/migrations/HISTORIAL.md`.
+- **Paso 1.** Comprueba que el último archivo es `0024_*` y que no existe `0025_*`. Si no: S-10.
+- **Paso 2.** Copia y pega `sha256sum`. Debe coincidir con A5.9; si no: V-1.
+- **Paso 3.** Haz push y espera `sql-fase-2` en verde (PostgreSQL 17). Pega estas líneas del registro:
+  - `QA 0025: RLS cerrada, invoker, search_path vacío, privilegios mínimos aprobados`
+  - `QA 0025: completitud, dos personas, mínimo, confirmaciones, huella, congelado, aislamiento, retiro y retirada aprobados`
+  - `QA 0025: huella determinista e instantánea alterada detectada`
+- **Paso 4.** Solo con la frase **AUT-1**: `execute_sql` de `0025_antes.sql` (5 columnas `true`; si no: V-2), luego `apply_migration` con nombre `0025_examen_sello` y el contenido exacto, luego `0025_despues.sql` (sin error) y luego `get_advisors` (security). Lo esperado es solo el aviso INFO de RLS sin políticas de `examen_sellos`. **Nunca** `_prueba.sql` en Supabase.
+- **Prohibido:** ninguna consulta a `examen_frases` ni a `examen_sellos`, ni siquiera `count(*)`.
+- **Paso 5.** Agrega una fila a HISTORIAL con versión, fecha, frase, SHA-256, antes, después, md5 de los cuerpos de las 5 funciones y advisors.
+- **Integración:** **la rama de A5-2 trae solo la migración, sin código que la use.** Se integra en cuanto la CI esté verde, aunque AUT-1 no haya llegado. Sin aplicar, la base no cambia y la app no la llama. Si AUT-1 llega después, los pasos 4 y 5 se hacen al recibirla, como primer paso de la respuesta en curso, en un commit propio de documentación.
+- **Aceptación:**
+  - CI SQL verde con las tres líneas;
+  - huellas iguales;
+  - antes 5/5 `true` y después sin error;
+  - advisors sin hallazgos nuevos de nivel WARN o ERROR.
+- **Vuelta atrás:** la 0025 no se revierte en producción sin el auditor. El código deja de usarla con un revert. Las filas de examen nunca se borran a mano.
+
+#### A5-3 · Medición pura
+
+- **Archivos autorizados:** `cp docs/inteligencia/v8/codigo/medicion-examen.ts.txt src/core/usecases/medicion-examen.ts` y `cp docs/inteligencia/v8/codigo/medicion-examen.test.ts.txt tests/arnes/medicion-examen.test.ts`. Ningún otro archivo.
+- **Aceptación:**
+  - huellas de A5.9;
+  - `npx vitest run tests/arnes/medicion-examen.test.ts`: 13/13;
+  - `npm run arnes`: base + 13 pruebas y + 1 archivo (el auditor obtuvo 1148/1148 en 99 archivos sobre `c47efa0`), con `tsc` y ESLint limpios.
+- Si algo falla: V-1. No lo arregles.
+- **Qué mide:**
+  - `historico` repite la serie de `evals/medir-local-v8.eval.ts`, que queda congelado;
+  - `a5` es el segundo informe de A5.2-4/5.
+  - La prueba demuestra que repite las cifras ya auditadas: 213/223/224/230, cuatro campos 152, tipo 213, 6 retenidas.
+- **Vuelta atrás:** revert. Nadie la llama todavía.
+
+#### A5-4 · Sellar, medir y retirar en la app
+
+- **Requisitos:** 0025 aplicada (A5-2 con AUT-1) y A5-3 integrada.
+- **Límite S-14 propio:** 12 archivos y 900 líneas, sin contar las pruebas de navegador.
+- **Archivos autorizados:**
+  - `src/data/examen-supabase.ts`;
+  - `src/app/familia/examen-acciones.ts`;
+  - `src/app/familia/[familiaId]/examen/page.tsx`;
+  - `src/components/examen/ExamenComprension.tsx`;
+  - `src/components/examen/SelloExamen.tsx` (nuevo);
+  - `src/components/examen/examen.module.css`;
+  - `src/mensajes/es-CL.ts`;
+  - `src/lib/examen/anticopia.ts` (nuevo);
+  - `src/lib/examen/huellas-desarrollo.json` (nuevo);
+  - `tests/arnes/examen-sello.test.ts` (nuevo);
+  - `tests/navegador/servidor_qa.py`;
+  - `tests/navegador/examen.py`.
+
+1. **Datos** (`examen-supabase.ts`):
+   - funciones nuevas:
+     - `sellarExamen(c, version, confirmaciones)`, que llama a `sellar_examen` con `p_version` y `p_confirmaciones`;
+     - `estadoSelloExamen(c)`, que devuelve `{huella, sellado_en, version_motor}` o `null`;
+     - `leerSelloExamen(c)`, que devuelve `{huella, version_motor, instantanea}` y lanza `conexion` si `instantanea.formato!==1` o si falta un arreglo;
+     - `retirarExamen(c)`, que devuelve `{frases, sellos}`;
+   - `MotivoExamen` suma `"sellado"|"incompleto"|"un_autor"|"participacion"|"confirmar"|"alterado"`;
+   - traducción de errores:
+
+     | Mensaje del RPC | Motivo |
+     |---|---|
+     | `EXAMEN_SELLADO`, `YA_SELLADO` | `sellado` |
+     | `EXAMEN_INCOMPLETO` | `incompleto` |
+     | `UN_SOLO_AUTOR` | `un_autor` |
+     | `PARTICIPACION_INSUFICIENTE` | `participacion` |
+     | `SIN_CONFIRMAR` | `confirmar` |
+     | `SELLO_ALTERADO` | `alterado` |
+     | `SIN_SELLO` | `no_disponible` |
+2. **Anticopia** (`src/lib/examen/anticopia.ts`, solo servidor):
+   - normaliza con `t.normalize("NFC").toLowerCase().replace(/\s+/g," ").trim()`;
+   - aplica SHA-256 con `node:crypto`;
+   - cuenta cuántas frases coinciden con `huellas-desarrollo.json`, un arreglo ordenado de huellas de: todos los `texto` de `evals/desarrollo-*.json`, `evals/sintetico-v8-8.json` y `evals/captura-cl.json`, más `examen.placeholder`, los tres `examen.placeholders` y las frases de ejemplo entre «» de `examen.hojas`;
+   - `examen-sello.test.ts` recalcula ese JSON y exige que sea idéntico.
+3. **Acciones** (`examen-acciones.ts`):
+   - `sellarExamenAccion(familiaId, cuentaEsperada, confirmaciones:unknown)`:
+     - si `confirmaciones` no es exactamente `{acuerdo:true,sin_ia:true,voz_sin_corregir:true}`, devuelve `confirmar` sin llamar a la base;
+     - si no, sella con `VERSION_COMPRENSION_LOCAL`, lee el sello, `medirExamen`, `copiasDesarrollo`;
+     - escribe `console.info("examen_sello",JSON.stringify({huella,version_motor,frases,autores,copiasDesarrollo}))`;
+     - devuelve `{ok:true,sello:{huella,version_sello,version_motor,medicion,copiasDesarrollo}}`;
+   - `retirarExamenAccion(familiaId, cuentaEsperada)`:
+     - escribe `console.info("examen_retirado",JSON.stringify({frases,sellos}))`;
+     - devuelve `{ok:true,estado:await leerExamen(c)}`;
+   - las dos con `preparar` y con motivos de lista cerrada;
+   - **ningún texto, nombre, id ni familia en registros o errores.**
+4. **Página:**
+   - lee `estadoSelloExamen` junto a lo actual;
+   - si hay sello, lee la instantánea, mide y pasa a `ExamenComprension` el prop `sello` (`SelloVisible|null`), que lleva solo números, la huella y las versiones.
+5. **Interfaz** (`SelloExamen.tsx`, componentes de la guía 4.0 que ya existen: `tarjeta`, `Boton`, `HojaInferior`, casillas con `label`):
+   - con 50 frases y sin sello:
+     - título, texto y las tres casillas;
+     - botón principal «Sellar el examen»;
+     - los errores, con su texto, en `role="alert"`;
+   - con sello:
+     - «Examen sellado»;
+     - `codigo(huella)` con la huella completa en `<code>`;
+     - `resultado(medicion.a5.exactas)`;
+     - el texto de ayuda;
+     - «Copiar código y resultado», que copia exactamente `JSON.stringify({remo_examen:1,huella,version_sello,version_motor,medicion,copiasDesarrollo})` y avisa `copiado` en `role="status"`. Si falla, muestra el error `copiar`;
+     - botón de texto «Retirar el examen», que abre una `HojaInferior` con `retirarTexto`, `retirarSi` (principal) y `cancelar`;
+   - **con sello, «Mis frases» se muestra sin botones Borrar;**
+   - estilos solo con tokens. La única frase lima permitida en la pantalla es la regla de oro, que ya existe: **nada de lima** en el sello.
+6. **QA** (`servidor_qa.py`, solo en memoria):
+   - simula `sellar_examen`, `estado_sello_examen`, `leer_sello_examen` y `retirar_examen` con las mismas reglas y códigos de la 0025. La huella es SHA-256 del JSON con claves ordenadas, y la instantánea se arma con la familia sintética;
+   - ruta `POST /qa/examen-relleno`: deja 39 frases ficticias de la otra persona adulta sintética y 10 de la persona del recorrido (49 en total, 20/15/14).
+7. **`examen.py`**, en las 4 combinaciones:
+   1. relleno;
+   2. escribir la frase 50 en Coordinación;
+   3. ver el sello;
+   4. tocar Sellar sin casillas: aparece el error `confirmar`;
+   5. marcar las tres y sellar: «Examen sellado», `<code>` de 64 hexadecimales y el resultado;
+   6. copiar con permiso de portapapeles: el JSON tiene `remo_examen:1` y ningún texto de frase;
+   7. comprobar que no hay ningún «Borrar»;
+   8. recargar: sigue sellado;
+   9. retirar, confirmar: aviso `retirado` y avance «Van 0 de 50»;
+   10. axe 0 y 0 errores JS.
+8. **`examen-sello.test.ts`:**
+   - cuerpos exactos de cada RPC y traducción de cada mensaje;
+   - confirmaciones incompletas → 0 llamadas;
+   - las líneas `examen_sello` y `examen_retirado` solo tienen las claves indicadas y valores numéricos o hexadecimales;
+   - `copiasDesarrollo` da 1 con un placeholder y 0 con una frase nueva;
+   - el JSON de huellas está al día.
+- **Aceptación:**
+  - arnés verde;
+  - build;
+  - navegador completo con `EXAMEN_APROBADO` y el sello en las 4 combinaciones;
+  - CI verde;
+  - capturas de 360 oscuro y 390 claro del sello;
+  - **cero consultas a datos reales.**
+- **Vuelta atrás:**
+  - revert del código: el examen sigue guardado y, si ya hubo sello, sigue congelado en la base;
+  - un sello real no se borra salvo con «Retirar el examen», hecho por la familia.
+
+#### A5-5 · Cola en orden de envío (R5)
+
+- **Archivos autorizados:**
+  - `src/data/cola-capturas-web.ts`;
+  - `tests/navegador/cola-orden.py` (nuevo);
+  - `tests/navegador/ejecutar.sh`, una línea antes de `entendi.py`;
+  - `tests/arnes/capturas.test.ts`, solo agregar.
+- **Cómo queda la cola:**
+  - en `guardar`, dentro de **una** transacción `readwrite`, se recorre el almacén, se obtiene la `secuencia` máxima y se guarda `{...p, llave, secuencia:max+1}`;
+  - si la llave ya existe, se conserva su secuencia;
+  - `asignarBorradorLocal` asigna `max+1` en su misma transacción;
+  - `listar` ordena por secuencia, con las entradas sin secuencia primero y, entre iguales, por llave. Devuelve la misma forma de antes, sin `secuencia`;
+  - no cambia la versión de IndexedDB.
+- **`cola-orden.py`** (Chromium, red interceptada, sin servidor):
+  - UUID 9 y luego 2 → orden `[9,2]`;
+  - dos pestañas que escriben alternadas → orden de escritura;
+  - otra familia y otra cuenta, aisladas;
+  - una recarga conserva el orden;
+  - una entrada antigua sin secuencia, escrita con IndexedDB crudo, va primera;
+  - guardar dos veces el mismo id deja una entrada con la misma secuencia;
+  - imprime `COLA_ORDEN_APROBADA`.
+- **En el arnés:** `sincronizarCapturas` con 7 entradas y `maximo=5`, y después las 2 restantes, en orden, sin pérdida ni duplicado.
+- **Aceptación:**
+  - las comprobaciones anteriores;
+  - `captura.py` y `entendi.py` (el orden 9/2 existente) en verde;
+  - CI.
+- **Vuelta atrás:** revert. Las entradas con `secuencia` siguen siendo legibles por el código anterior, que ignora el campo.
+
+#### A5-6 · Día de captura y reanudación (R6)
+
+- **Archivos autorizados:**
+  - `src/core/domain/captura.ts`: `CapturaPendiente` y `EntradaCaptura` suman `capturadaEl?: string`, opcional y aditivo;
+  - `src/core/usecases/capturas.ts`: `sincronizarCapturas` copia `capturadaEl` a `entrada`;
+  - `src/components/familia/MarcoReal.tsx`: al enviar o encolar, `capturadaEl` = la línea de la regla 10, calculada en el cliente en ese instante, que se pasa a `entenderCapturaAccion`. En la sincronización se pasa `entrada.capturadaEl ?? null`;
+  - `src/app/familia/entender-acciones.ts`;
+  - `tests/arnes/entender-barrera.test.ts` y `tests/arnes/capturas.test.ts`, solo agregar.
+- **Regla en la acción** (antes de `entenderLocal`), con `hoy` del servidor según la regla 10:
+
+  | `capturadaEl` | Qué hace |
+  |---|---|
+  | `undefined` | `hoy` del servidor (compatible con lo de hoy) |
+  | `null` | `sin_cambios`, 0 llamadas |
+  | fecha ISO válida igual a `hoy` | `hoy` del servidor |
+  | fecha de `hoy−7` a `hoy−1` | `hoy` = esa fecha, solo para el motor |
+  | futura, de más de 7 días o mal formada | `sin_cambios`, 0 llamadas |
+
+  La barrera, la reconciliación y `planSeguro` no cambian.
+- **Pruebas (reloj fijo con `vi.setSystemTime`):**
+  - «Comprar fruta mañana» capturada ayer → fecha de hoy;
+  - `null`, futura y 8 días → 0 RPC;
+  - un minuto antes y un minuto después de la medianoche de Santiago, en horario de verano (enero) y de invierno (julio);
+  - el día del cambio de hora de abril y el de septiembre;
+  - **reanudación:** dos llamadas con el mismo `capturaId` → un efecto. La segunda vuelve `sin_cambios` (`ya_aplicada`);
+  - un error de conexión después de guardar deja la captura en «Por revisar», sin efecto doble al reintentar.
+- **Aceptación:**
+  - pruebas existentes sin cambios y en verde;
+  - navegador completo (`captura.py` y `entendi.py`, incluido el sin conexión de V8-7);
+  - CI.
+- **Vuelta atrás:** revert. Las entradas con `capturadaEl` las ignora el código anterior.
+
+#### A5-7 · Contacto desde una tarea (R10)
+
+- **Qué:** aplica la B5-1 de `docs/fases/DICTAMEN-S8-PUERTA-FASE-3.md` tal como está escrita.
+  - **Archivos autorizados:**
+    - `src/components/familia/ResolverFamilia.tsx` (línea 216) y `ContactoFamilia.tsx` (`ContactoDeTarea`): el plazo pasa por el formateador de fechas que ya existe;
+    - `src/core/usecases/contacto.ts`: con un teléfono de la propia tarea se saluda «Hola, te escribo por “[título]” ([plazo]).», sin usar el título como nombre;
+    - la prueba unitaria de contacto, solo agregar;
+    - una prueba de navegador del enlace `wa.me` en contexto «tarea», que **no se abre**: se lee su `href`.
+  - Si hace falta un texto que no está en B5: V-4.
+- **B5-2:** agrega en `DECISION-3-10-CONTACTO.md` que el límite de 1 pedido por semana se cuenta por destinatario.
+- **Aceptación:**
+  - href con la fecha formateada y sin el título como nombre;
+  - navegador completo;
+  - CI.
+
+#### A5-8 · Registrar el sello y la medición
+
+Empieza cuando la propietaria pega el JSON copiado.
+
+- **Comprobaciones previas:**
+  - `remo_examen:1`;
+  - huella de 64 hexadecimales;
+  - `version_sello` igual a `version_motor`;
+  - `copiasDesarrollo`.
+- **Si además tienes la vía de registros de Vercel:** comprueba que una línea `examen_sello` tenga la misma huella. Sin esa vía: NO VERIFICADO.
+- **Documentos:**
+  - fila en `HISTORIAL-VERSIONES.md` con fecha, huella, versión, 50 frases, autores y `copiasDesarrollo`;
+  - el JSON completo de la medición en `ACTA-V8.md` §2, como **medición local oficial de 8.1 sobre el examen sellado**;
+  - `MATRIZ` sin cambios.
+- **Si un indicador sale mal, la señal correspondiente:**
+
+  | Situación | Señal |
+  |---|---|
+  | Hay inventados (`historico.personaInventada`, `fechaInventada` u `horaInventada` > 0) | S-2. Se investiga **solo con agregados**, sin abrir casos |
+  | `copiasDesarrollo > 0` | S-6 con ese dato |
+  | `etiquetaIncoherente > 5` | Se informa |
+
+- **Después:** pide S-6 para 1.4 con los criterios de A5.6, sin acreditar.
+- **Vuelta atrás:** documental.
+
+#### A5-9 · Motor 8.2-local (R7 y R8)
+
+- **Qué:** las reglas Q1, Q2, N, R y M de A5.2-8.
+- **Límite S-14 propio:** 8 archivos y 1100 líneas; la batería JSON cuenta.
+- **Archivos autorizados:**
+  - `src/core/usecases/entender-cl.ts` (`VERSION_COMPRENSION_LOCAL="8.2-local"`);
+  - `src/core/usecases/barrera-captura.ts`;
+  - `tests/arnes/barrera-captura.test.ts` y `tests/arnes/entender-cl.test.ts`, solo agregar casos;
+  - `evals/bateria-a5.json` (nuevo; **no** `desarrollo-*`);
+  - `evals/medir-bateria-a5.eval.ts` y `evals/vitest.bateria-a5.mts` (nuevos).
+- **Batería:** al menos 60 frases ficticias nuevas, escritas por ti sin mirar el examen: 15 preguntas (con y sin signos), 10 peticiones corteses, 10 con negación interior, 10 rectificaciones, 15 múltiples (con plazos y montos por segmento). Lleva intención y efectos esperados.
+- **Aceptación:**
+  - en la guarda de 189, ningún campo baja (si baja: V-3);
+  - batería: 0 efectos en frases no creadoras, 0 asignaciones a otra persona adulta, 0 fechas, horas o montos copiados entre segmentos, y cada regla con su caso;
+  - `entendi.py` en verde.
+- **Integración:** solo después de A5-8.
+- **Medición:** la nueva versión se mide **una vez** sobre el examen sellado, con la pantalla del sello (el JSON trae `version_motor:"8.2-local"`). Va a ACTA-V8 como segunda medición, sin umbral y sin ajustar nada a partir de ella.
+- **Vuelta atrás:** revert. Vuelve 8.1.
+
+#### A5-10 · Accesibilidad por voz (R9) y lo que sigue
+
+1. **Accesibilidad:**
+   - el anuncio de A5.5-c en `MarcoReal` o `TarjetaEntendi`;
+   - prueba de navegador con teclado y lectura (`aria-live` con un solo anuncio);
+   - botones equivalentes a los gestos;
+   - la matriz de A5.2-9;
+   - el examen al 200 % y solo con teclado;
+   - archivos: los dos componentes, `es-CL.ts` y las pruebas de navegador `entendi.py` y `examen.py` (solo agregar);
+   - al final se pide a la propietaria la sesión de VoiceOver.
+2. **A5-10a, solo con G-2 ampliada:**
+   - conversión privada con las reglas de A5.2-2;
+   - S-4 del camino en custodia que llama a Gemini desde el servidor con la instantánea;
+   - después, V8-9 y V8-10 según A5.2-10;
+   - y V8-11 completa el acta.
+
+### A5.5 · Textos exactos (`src/mensajes/es-CL.ts`, objeto `examen`)
+
+**a) A5-1, reemplazos:**
+- `hojas[0].puntos[1]` → `"Usen nombres y apodos reales, como hablan en casa. Cada apodo que usen, anótenlo en la ficha de esa persona en Familia: así remo lo reconoce."`
+- `hojas[0].puntos[2]` → `"Las frases quedan solo en remo. Al sellar, nadie más las lee: del examen sale solo el resultado en números. No escriban direcciones, RUT, teléfonos ni apellidos."`
+- `hojas[2].puntos`: agrega al final `"Si la frase solo pregunta, cuenta algo hecho o deja un dato, elige el tipo «Solo un dato»."`
+- `completo` → `"¡Listo! Las 50 frases están guardadas. Ahora pueden sellar el examen aquí abajo."`
+
+**b) A5-4, nuevos:**
+
+```ts
+sello:{
+  titulo:"Sellar el examen",
+  texto:"Al sellar, las 50 frases quedan guardadas solo en remo, ya no se pueden cambiar ni borrar y nadie más las lee. Del examen sale solo el resultado en números.",
+  confirmaciones:{sin_ia:"Escribimos las frases y sus respuestas sin ayuda de remo ni de ninguna IA.",voz_sin_corregir:"Las frases de «Por voz» se dictaron y no se corrigieron.",acuerdo:"Las dos personas estamos de acuerdo en usarlas solo para medir a remo."},
+  sellar:"Sellar el examen", sellando:"Sellando…", sellado:"Examen sellado",
+  codigo:(c:string)=>"Código del sello: "+c,
+  resultado:(n:number)=>"remo entendió completas "+n+" de 50 frases.",
+  ayuda:"Envía el código y el resultado a quien administra remo. No llevan frases ni nombres.",
+  copiar:"Copiar código y resultado", copiado:"Copiado.",
+  retirar:"Retirar el examen", retirarTexto:"Se borran las 50 frases y el sello de esta familia. No se puede deshacer.",
+  retirarSi:"Borrar el examen", cancelar:"Cancelar", retirado:"Examen retirado. Se borraron las frases.",
+},
+```
+
+Dentro de `examen.errores`, agrega:
+
+```ts
+sellado:"Este examen ya está sellado.",
+incompleto:"Faltan frases: el examen necesita 20, 15 y 15.",
+un_autor:"Faltan frases de la otra persona: el examen es de las dos.",
+participacion:"Cada persona debe escribir al menos 10 frases. Quien tenga más puede borrar algunas de las suyas para dejar espacio.",
+confirmar:"Marca las tres confirmaciones.",
+alterado:"El sello no coincide. Avísale a quien administra remo.",
+copiar:"No se pudo copiar. Mantén presionado el código para copiarlo.",
+```
+
+**c) A5-10, anuncio** (dentro de `captura.entendi`):
+
+```ts
+anuncio:(n:number,pregunta:string|null)=>(n===1?"Entendí una acción.":"Entendí "+n+" acciones.")+(pregunta?" "+pregunta:"")
+```
+
+`pregunta` es `entendi.pregunta[d]` de la primera duda pendiente.
+
+Después de agregar textos, la prueba de palabras prohibidas debe seguir verde. Si falta un texto: V-4.
+
+### A5.6 · Criterios del hito 1.4 (los evalúa el auditor con S-6; el ejecutor no acredita)
+
+1. Sello presente: la huella está en HISTORIAL-VERSIONES, junto con el JSON entregado por la propietaria.
+2. 50 frases (20/15/15), dos autores con al menos 10 cada uno y tres confirmaciones. Lo garantiza la 0025, y se prueba con su CI y su aplicación.
+3. `copiasDesarrollo` = 0, o explicación aceptada por el auditor.
+4. Medición de 8.1 registrada una vez, con `version_sello` igual a `version_motor`.
+5. Ninguna frase, nombre ni id real en Git, registros ni artefactos. Se demuestra con las pruebas de registros de A5-4 y con un `git grep` de la huella completa, que solo debe aparecer en HISTORIAL-VERSIONES y en ACTA-V8.
+6. Ninguna consulta directa a las tablas del examen, declarada en cada entrega desde A5-2.
+
+Si se cumplen y el auditor lo dictamina, 1.4 suma 3 puntos: 46 %. La puerta de V8 (1.3, 1.5) sigue en V8-9.
+
+### A5.7 · Escenarios alternativos
+
+| Situación | Qué se hace |
+|---|---|
+| Hay menos de 50 frases | Siguen escribiendo. El ejecutor avanza A5-0 a A5-7 y, si se queda sin tareas, 4.1. No se presiona a la familia |
+| Hay 50 antes de que A5-4 esté publicada | Se espera. Nadie exporta ni consulta |
+| Una persona tiene menos de 10 | Quien tiene más borra algunas propias y la otra escribe, con el texto `participacion`. Nadie más interviene |
+| Solo hay una persona adulta disponible | No se sella. 1.4 sigue pendiente. La propietaria puede invitar a otra persona adulta de confianza como integrante; no se registra su nombre en documentos |
+| Las frases «Por voz» no se dictaron de verdad | No se marca la confirmación. Sus autores las borran y las dictan de nuevo antes de sellar |
+| Alguien retira el consentimiento antes del sello | Cada persona borra lo suyo, o se espera al sello y se usa «Retirar el examen» |
+| Alguien lo retira después del sello | «Retirar el examen». Lo ya registrado (huella y números) queda en la historia con la nota «examen retirado el …», sin reescribir commits. 1.4, si ya se acreditó, se conserva con esa nota. Ya no es posible V8-9 oficial sobre este examen |
+| Aparece `SELLO_ALTERADO` | S-16. No se borra nada. El auditor decide |
+| La 0025 falla en CI o en `_antes` | V-2 o V-1. No se aplica |
+| La propietaria no da AUT-1 | Sin sello. El examen queda en custodia, intacto. Se avanza A5-3, A5-5, A5-6, A5-7 y luego la fase 4. V8-8 queda bloqueada |
+| La propietaria no da G-2 ampliada | V8-9 se limita a G-1 (desarrollo). 1.3 y 1.5 siguen pendientes. Para un examen oficial con Gemini haría falta un examen nuevo con una familia ficticia (el diseño original de V8-8), con su propia adenda |
+| No hay acceso a los registros de Vercel | Basta el JSON copiado por la propietaria. NO VERIFICADO el registro |
+| Hay inventados o una bajada en A5-9 | S-2 o V-3. Se revierte la regla, no la prueba |
+| Hace falta ver una frase para depurar | Prohibido. S-16 |
+| La base de `fase-4` se movió o hay conflicto | S-10. No se fuerza |
+
+### A5.8 · Frases de la propietaria
+
+| ID | Frase exacta | Cuándo |
+|---|---|---|
+| AUT-1 | «Autorizo aplicar la migración 0025» | Para A5-2, paso 4. **Es la única indispensable ahora** |
+| G-1 | Sin cambios | V8-9, desarrollo |
+| G-2 ampliada | «Autorizo el examen oficial V8 con la puerta del protocolo, enviando a Gemini las 50 frases del examen con los nombres cambiados; la otra persona adulta está de acuerdo» | Reemplaza a G-2. Solo después de A5-10a |
+| G-3 | Sin cambios | Después del informe C9 |
+| P-1 | «Autorizo el piloto de IA solo para mi familia en la aplicación publicada» | Junto con G-3, antes de V8-10 |
+
+Además, **acciones** de la propietaria (no son frases):
+- sellar en la app, cuando las 50 estén;
+- pegar el JSON copiado;
+- la sesión física de VoiceOver (A5-10);
+- en V8-10, agregar la credencial y las variables.
+
+### A5.9 · Huellas SHA-256 (comprobadas por el auditor el 21-dic-2026)
+
+| Archivo en `docs/inteligencia/v8/` | SHA-256 |
+|---|---|
+| `sql/0025_examen_sello.sql` | `cd7d7b69c4b066b38cd51e450677c298b977704f421541ea428c8a887b43cf58` |
+| `sql/0025_antes.sql` | `e954db9c70ebf6641cea8eaa2a71a967c0e886aa2008fe08c761d7f80464143d` |
+| `sql/0025_despues.sql` | `1178f1d7e302a87bebf642c576685aad619adcaca876615f1640bba755c73ba4` |
+| `sql/0025_prueba.sql` | `5983ec8b8f1072925b207b2b9b99171d59133ed74b53de7e077247a7f0b66389` |
+| `codigo/medicion-examen.ts.txt` | `428a8fbfb0cc0fdc5f67d20f8f732efe4f95e8bba5da3045658575035efda6c5` |
+| `codigo/medicion-examen.test.ts.txt` | `0a1f6be147abbc6eb4f0fc0e56dfaf1e3aff92901127afbe91f58e66b6209367` |
+
+**Cómo los probó el auditor:**
+- **SQL:** PostgreSQL 16 aislado, con los roles y privilegios por omisión de Supabase simulados como la CI. Aplicadas 0001–0024 (sin 0012/0014) y 0025. Todas las verificaciones de la lista de la CI, más `0025_despues` y `0025_prueba`: sin error. `0010_atomicidad`: control negativo correcto.
+- **Seis contrapruebas** hacen fallar `0025_prueba` como corresponde:
+  - sin disparador;
+  - mínimo 9;
+  - sin limpiar la variable de retirada;
+  - sin control de autor único;
+  - sin control de huella;
+  - fecha sin normalizar a UTC.
+- **Código:** con los dos archivos dentro de `src/` y `tests/`, `npm run arnes` dio 1148/1148 en 99 archivos, con `tsc` y ESLint limpios. Tres mutaciones del medidor hacen fallar sus pruebas.
+- **NO VERIFICADO:** PostgreSQL 17 (lo verifica la CI en A5-2) y Supabase real (lo verifican `_antes`, `_despues` y advisors con AUT-1).

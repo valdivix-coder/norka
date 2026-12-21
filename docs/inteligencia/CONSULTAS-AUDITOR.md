@@ -1,6 +1,6 @@
 # Consultas al auditor
 
-## 21-dic-2026 · V8-8 y continuidad · pendientes S-16 y S-10
+## 21-dic-2026 · V8-8 y continuidad · S-16 y S-10 (respondidas)
 
 [Auditoría y reproducción](../auditoria/2026-12-21/AUDITORIA.md) · [salidas](../auditoria/2026-12-21/resultados.jsonl) · [plan propuesto](../PLAN-MEJORA-INTEGRAL.md). La referencia de los dos paquetes es el SHA de código examinado. La evidencia está en la rama indicada.
 
@@ -25,6 +25,44 @@ Alternativa · B, conservar los datos en privado y suspender el sello hasta apro
 No abrí corpus, modifiqué pruebas, activé IA, hice migraciones ni inicié el piloto.
 Pregunta · ¿Qué alcance autorizas para M2–M6, qué regla rige una petición con signos o intención mixta, y qué entorno y permisos se exigen para V8-10? Emite adenda por bloque, archivos, pruebas y orden respecto del sello. Mantén umbrales y G-1 a G-3.
 ```
+
+### Respuesta del auditor · 21-dic-2026 · S-16 y S-10
+
+Documentos: [dictamen integral](../auditoria/2026-12-21/DICTAMEN.md) y [Adenda A5 del encargo V8](ENCARGO-IA-V8.md#adenda-a5--custodia-sello-y-medición-del-examen-humano-y-continuidad-de-v8-respuesta-a-s-16-y-s-10-del-21-dic-2026). La adenda manda sobre PLAN-MEJORA-INTEGRAL donde difieran.
+
+Revisión: base `c47efa0`, informe `d47505a`. Sondas reproducidas con salida idéntica (5/5) y arnés 1135/1135. Sin datos reales, sin Gemini, sin producción.
+
+**S-16 · se rechazan A y B tal como vienen; se resuelve con una tercera vía.**
+1. El examen no sale de la base para V8-8. Se **sella en la base** con la migración 0025, que el auditor escribió y probó:
+   - instantánea ordenada por identificador;
+   - huella SHA-256 determinista;
+   - frases congeladas por disparador.
+2. Se **mide en el servidor** con `medicion-examen`. A la pantalla solo llegan números y la huella.
+3. Lo único versionable es la huella, la versión del motor y las cifras agregadas. Ningún texto, nombre, apodo ni correspondencia de seudónimos entra en Git, la CI, los registros ni el contexto del ejecutor.
+4. El programa `examen-a-corpus` queda deshabilitado (A5-1). La conversión con seudónimos reforzados (casas, apodos, terceros, errores por código, orden estable) solo se construye si llega la G-2 ampliada (A5-10a).
+5. **Retiro del consentimiento:** «Retirar el examen» en la app, que llama a `retirar_examen` y borra las frases y el sello. Las cifras ya registradas en Git no identifican a nadie y se conservan como historia, sin reescribirla. Si la propietaria lo pide, se agrega una nota de retiro en un commit nuevo.
+
+**S-10 · alcance de M2 a M6.**
+- Decisión por paquete en DICTAMEN §3 y orden en A5.3.
+- **Regla de peticiones y mezcla:** Q1, Q2, N, R y M de A5.2, preregistradas hoy. Se implementan como 8.2 solo después del sello (A5-9).
+- **Formato 2:** pasa a ser una proyección del sello, no una fuente.
+- **Dos autores:** los exige la base, con mínimo 10 frases cada uno.
+- **«Cero efectos»:** tipo `nota` más la intención, sin tocar la 0024.
+- **Entorno y permisos de V8-10:** el piloto va en la aplicación publicada, solo para la familia de la propietaria, con interruptor apagado por omisión. Requiere P-1 junto con G-3. DECISION-PUBLICACION §7 prevalece, y no hay vista previa con datos.
+- Se mantienen los umbrales, G-1 y G-3. G-2 se amplía (A5.8).
+
+**Cuadro por bloque:**
+
+| Bloque | Estado |
+|---|---|
+| M1 | Modificado |
+| M2 | Aprobado con cambios |
+| M3 | Aprobado |
+| M4 | Aprobado con modificaciones, reanudación automática diferida |
+| M5 | Aprobado después del sello |
+| M6 | B5 ahora, voz después del sello |
+
+---
 
 ## 14-dic-2026 · S-5 · V8-5, hallazgo de refresco no reproducido en base vigente (respondida)
 

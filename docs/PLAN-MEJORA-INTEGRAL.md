@@ -1,5 +1,7 @@
 # Plan de mejora de remo · entrega al ejecutor
 
+> **Resuelto por el auditor el 21-dic-2026.** Ver el [dictamen integral](auditoria/2026-12-21/DICTAMEN.md) y la [Adenda A5](inteligencia/ENCARGO-IA-V8.md#adenda-a5--custodia-sello-y-medición-del-examen-humano-y-continuidad-de-v8-respuesta-a-s-16-y-s-10-del-21-dic-2026). **Donde este plan difiera, manda A5.** Este documento se conserva como propuesta y antecedente.
+
 **Revisión del 21 de diciembre de 2026 UTC, base `c47efa0`.** La auditoría está ejecutada. Esta es una propuesta de secuencia para revisión, sin autorización nueva de código, datos ni publicación. [Diagnóstico R1–R11](auditoria/2026-12-21/AUDITORIA.md) · [control de decisiones](inteligencia/CONSULTAS-AUDITOR.md) · [matriz oficial](inteligencia/MATRIZ-30-HITOS.md).
 
 ## 1. Punto de entrada obligatorio
