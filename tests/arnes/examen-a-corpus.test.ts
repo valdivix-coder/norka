@@ -61,3 +61,19 @@ describe("exportación del examen → corpus V8", () => {
     expect(() => examenAPlanillas({ familia: [] })).toThrow("La exportación no tiene familia, ámbitos y frases.");
   });
 });
+
+it("A5-1 deshabilita el programa sin leer entradas ni crear salidas", async () => {
+  const {mkdtempSync,existsSync,rmSync} = await import("node:fs");
+  const {tmpdir} = await import("node:os");
+  const {join,resolve} = await import("node:path");
+  const {spawnSync} = await import("node:child_process");
+  const carpeta=mkdtempSync(join(tmpdir(),"remo-custodia-"));
+  try {
+    const salida=join(carpeta,"salida.json");
+    const r=spawnSync(process.execPath,[resolve("evals/examen-a-corpus.mjs"),join(carpeta,"no-existe.json"),salida],{encoding:"utf8"});
+    expect(r.status).toBe(3);
+    expect(r.stderr.trim()).toBe("EXPORTACION_DESHABILITADA (ENCARGO-IA-V8, adenda A5)");
+    expect(r.stdout).toBe("");
+    expect(existsSync(salida)).toBe(false);
+  } finally {rmSync(carpeta,{recursive:true,force:true});}
+});

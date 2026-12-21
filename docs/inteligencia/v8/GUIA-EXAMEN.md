@@ -27,10 +27,8 @@ Lo ideal es que cada persona haga más o menos la mitad de cada grupo. Pueden ha
 
 **Nombres y privacidad**
 
-- Usen los nombres y apodos que usan en casa.
-- Cada apodo que usen, anótenlo en la ficha de esa persona (**Familia → la persona → Apodos**). Así remo lo reconoce y, al sellar el examen, también se cambia por uno inventado.
-- No escriban direcciones, RUT, teléfonos ni apellidos.
-- Las frases quedan guardadas solo en la base de datos de remo. Al sellar el examen, todos los nombres se cambian por nombres inventados antes de guardarlo como evidencia.
+- Usen nombres y apodos reales, como hablan en casa. Cada apodo que usen, anótenlo en la ficha de esa persona en Familia: así remo lo reconoce.
+- Las frases quedan solo en remo. Al sellar, nadie más las lee: del examen sale solo el resultado en números. No escriban direcciones, RUT, teléfonos ni apellidos.
 
 ---
 
@@ -79,10 +77,8 @@ Lo ideal es que cada persona haga más o menos la mitad de cada grupo. Pueden ha
 
 **Fechas:** «mañana» es el día siguiente al día en que escriben la frase. remo muestra «Hoy es…» encima de las cosas por hacer para que cuenten desde ahí. «El viernes» es el próximo viernes.
 
-**Cuando terminen.** Al llegar a 50, remo muestra «¡Listo! Las 50 frases están guardadas». Avísenle a quien administra remo. Entonces:
+Si la frase solo pregunta, cuenta algo hecho o deja un dato, elige el tipo «Solo un dato».
 
-1. se exportan las frases y se cambian los nombres por nombres inventados;
-2. se revisa a mano que no quede ningún nombre real;
-3. el examen se sella (ya no se puede cambiar) y se mide cuánto entiende remo.
+**Cuando terminen.** «¡Listo! Las 50 frases están guardadas. Ahora pueden sellar el examen aquí abajo.»
 
-Esa medición es la evidencia que falta para cerrar la parte de comprensión de la fase 4 (V8-8 a V8-10).
+La pantalla para sellar corresponde a A5-4 y todavía no está disponible en A5-1. Conserven las frases en remo hasta que se publique. El examen se sellará y medirá en custodia. Solo se compartirá la huella y el resultado en números.

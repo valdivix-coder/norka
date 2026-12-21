@@ -1,3 +1,4 @@
+-- NO USAR: deshabilitado por la adenda A5 (21-dic-2026). El examen se sella y se mide en custodia.
 -- V8-8 · Exportar el examen de comprensión (solo lectura). Se corre UNA vez, al sellar, con autorización de la propietaria.
 -- Reemplaza :familia por el id de la familia del examen. El resultado (un JSON) se guarda en evals/privado/,
 -- que no entra al repositorio, y se convierte con: node evals/examen-a-corpus.mjs evals/privado/examen.json evals/corpus-v8-humano.json

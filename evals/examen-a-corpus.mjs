@@ -37,13 +37,9 @@ export function examenACorpus(examen, opciones) {
 }
 
 if (process.argv[1] && import.meta.url === new URL("file://" + process.argv[1]).href) {
-  const [entrada, salida] = process.argv.slice(2);
-  if (!entrada || !salida) { console.error("Uso: node evals/examen-a-corpus.mjs evals/privado/examen.json evals/corpus-v8-humano.json"); process.exit(2); }
-  try {
-    const crudo = JSON.parse(readFileSync(entrada, "utf8"));
-    const { corpus, avisos } = examenACorpus(crudo.examen ?? crudo);
-    writeFileSync(salida, JSON.stringify(corpus, null, 1) + "\n");
-    console.log(`Corpus escrito: ${corpus.casos.length} frases, seudonimizado. Revísalo a mano antes de publicarlo.`);
-    for (const a of avisos) console.log("AVISO " + a);
-  } catch (e) { console.error(e.message); process.exit(1); }
+  // Conserva las importaciones compartidas sin ejecutar ninguna operación de archivos.
+  void readFileSync;
+  void writeFileSync;
+  console.error("EXPORTACION_DESHABILITADA (ENCARGO-IA-V8, adenda A5)");
+  process.exit(3);
 }

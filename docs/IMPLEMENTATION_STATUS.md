@@ -1,5 +1,12 @@
 # Estado de la implementación
 
+
+## 21-dic-2026 · A5-1 · salida del examen cerrada
+
+Programa de exportación deshabilitado con mensaje exacto de A5 y código 3, sin lectura ni escritura. Funciones exportadas intactas. Aviso en el SQL de exportación y textos exactos de privacidad en pantalla y guía. Se añadió una prueba, sin alterar las existentes. Arnés local 1136/1136 en 98 archivos, TypeScript y linter aprobados. Build local aprobado. Recorrido completo local y CI exigidos antes de integrar, con evidencia final en la respuesta de esta entrega. Informe PDF en docs/informes/AVANCE-A5-1-2026-12-21.pdf, guía 4.0, fuentes oficiales y paletas de tokens, tres páginas etiquetadas y ocho combinaciones del HTML sin infracciones axe ni desbordamiento.
+
+Siguiente A5-2, copia y CI de 0025. Su aplicación requiere AUT-1. El sello todavía no está disponible, corresponde a A5-4. Sin lectura ni conteo de tablas del examen, Gemini, migraciones o cambios del motor. Avance 43 % ponderado, 11/30 y 8/12 V8. Reversión mediante git revert en rama nueva con CI y avance rápido.
+
 ## 21-dic-2026 · A5-0 integrada · dictamen publicado
 
 Dictamen del auditor `9c590ef898a0235d446cb1f76a319b3a86bf9b11` incorporado por avance rápido desde `c47efa0` en fase-4 y main. Diferencia de 22 archivos, todos en docs/. Las seis huellas A5.9 coinciden. Arnés local 1135/1135 en 98 archivos, tipos y linter aprobados. [CI del dictamen](https://github.com/valdivix-coder/norka/actions/runs/50811828511) y [CI de fase-4](https://github.com/valdivix-coder/norka/actions/runs/50816122945) en success. Vercel producción `dpl_HethwRTGfMp4vh3rTYpZmbEyzuRf` READY, mismo SHA, región gru1 y alias norka-kappa.vercel.app comprobados.
