@@ -37,7 +37,11 @@ NORKA_URL=http://localhost:3191 "$PYTHON" tests/navegador/marca-remo.py
 "$PYTHON" tests/navegador/movimiento.py
 "$PYTHON" tests/navegador/hidratacion.py
 "$PYTHON" tests/navegador/plantillas.py
+# Los avisos ficticios de recordatorios.py son del 17 y el 18-dic-2026 y Hoy no muestra avisos pasados:
+# solo durante ese recorrido, el servidor de QA usa un día anterior a ambos.
+printf '%s' 2026-12-15T12:00:00Z > "$NORKA_QA_RELOJ"
 "$PYTHON" tests/navegador/recordatorios.py
+rm -f "$NORKA_QA_RELOJ"
 "$PYTHON" tests/navegador/avance.py
 "$PYTHON" tests/navegador/buscar.py
 "$PYTHON" tests/navegador/hoy-gestos.py
