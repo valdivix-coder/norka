@@ -1,5 +1,11 @@
 # Ahora
 
+## 21-dic-2026 · A5-0 integrada · dictamen publicado
+
+Dictamen del auditor `9c590ef898a0235d446cb1f76a319b3a86bf9b11` incorporado por avance rápido desde `c47efa0` en fase-4 y main. Diferencia de 22 archivos, todos en docs/. Las seis huellas A5.9 coinciden. Arnés local 1135/1135 en 98 archivos, tipos y linter aprobados. [CI del dictamen](https://github.com/valdivix-coder/norka/actions/runs/50811828511) y [CI de fase-4](https://github.com/valdivix-coder/norka/actions/runs/50816122945) en success. Vercel producción `dpl_HethwRTGfMp4vh3rTYpZmbEyzuRf` READY, mismo SHA, región gru1 y alias norka-kappa.vercel.app comprobados.
+
+Siguiente tarea A5-1, cerrar el programa de exportación y actualizar los textos exactos. No se implementó en A5-0. Sin consultas a tablas del examen, sin migraciones, Gemini ni cambios funcionales. El material SQL y de medición sigue solo en docs/, para copiar en sus tareas. Avance 43 % ponderado, 11/30 y 8/12 V8. Reversión documental mediante git revert en rama nueva con CI y avance rápido, según DECISION-PUBLICACION. Este registro acompaña el cierre de A5-0.
+
 ## 21-dic-2026 UTC · Dictamen del auditor · S-16 y S-10 resueltas, Adenda A5
 
 [Dictamen integral](auditoria/2026-12-21/DICTAMEN.md) · [Adenda A5 del encargo V8](inteligencia/ENCARGO-IA-V8.md#adenda-a5--custodia-sello-y-medición-del-examen-humano-y-continuidad-de-v8-respuesta-a-s-16-y-s-10-del-21-dic-2026) · [Encargo para el ejecutor](auditoria/2026-12-21/ENCARGO-EJECUTOR-A5.md).
