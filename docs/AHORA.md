@@ -1,6 +1,17 @@
 # Ahora
 
 
+## 21-dic-2026 · A5-1 · S-5 resuelta y cierre técnico comprobado
+
+Causa confirmada por el auditor: avisos ficticios vencidos. La base 0d2561f reproduce el fallo sin A5-1. Corrección 5704118 limitada a fijar el reloj QA para recordatorios.py en ejecutar.sh y retirarlo al terminar. Prueba, datos y aplicación intactos. Dictamen incorporado por avance rápido hasta 30fea5b.
+
+[Navegador completo 50896407312](https://github.com/valdivix-coder/norka/actions/runs/50896407312) success, intento 1, EXAMEN_APROBADO en 390/360 y oscuro/claro, axe 0 y errores_js vacíos, final Arnés completo aprobado. [Arnés 50896407052](https://github.com/valdivix-coder/norka/actions/runs/50896407052) success. Desde 5704118 esta entrega solo modifica docs/. El registro final se integra únicamente tras arnés verde en su SHA y se comprueba Vercel READY, SHA y alias en el informe de cierre.
+
+Informe actualizado en docs/informes/AVANCE-A5-1-2026-12-21.pdf. Avance 43 %, 11/30, 8/12. Sin consultas a las tablas del examen, Gemini, migraciones ni datos familiares. Siguiente A5-2, copia exacta y CI de 0025, aplicación solo con AUT-1. El texto de las 50 frases conserva la copia autorizada, pero el botón de sello llega en A5-4. Si la familia llega antes, debe esperar.
+
+Vuelta atrás: git revert 5704118 en rama nueva con CI, sin datos. Para retirar la entrega completa, revertir sus cambios en rama y publicar solo con comprobaciones verdes y el procedimiento vigente.
+
+
 ## 21-dic-2026 · S-5 de A5-1 resuelta por el auditor · falta integrar
 
 Causa: los avisos ficticios de `recordatorios.py` eran del 17 y el 18-dic y ya pasaron. La base `0d2561f` falla igual sin A5-1. Corrección en `5704118`, solo `tests/navegador/ejecutar.sh`. [Evidencia y alcance autorizado](inteligencia/CONSULTAS-AUDITOR.md). **Siguiente paso del ejecutor:** avance rápido de su rama hasta `claude/a5-1-s5-recordatorios` e integrar A5-1. Avance oficial intacto. Vuelta atrás: `git revert 5704118`.
