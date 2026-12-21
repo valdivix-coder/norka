@@ -1,5 +1,31 @@
 # Consultas al auditor
 
+
+## 21-dic-2026 · S-5 · A5-1 · navegador detenido en Recordatorios
+
+CONSULTA AL AUDITOR · señal S-5
+
+Rama ejecutor/a5-1-custodia, código edbff9da262db56a8db127ada737e8e0dfc96430, base 0d2561f.
+
+A5-1 implementada exclusivamente en las rutas autorizadas, con informe PDF solicitado por la propietaria. Arnés local 1136/1136 y CI [50880561836](https://github.com/valdivix-coder/norka/actions/runs/50880561836) en verde. Build local aprobado.
+
+[Navegador completo 50880561851](https://github.com/valdivix-coder/norka/actions/runs/50880561851), intento 1, falla a las 19:30:14 UTC en tests/navegador/recordatorios.py:29. Registro literal del fallo sintético:
+
+    await expect(seccion).to_be_visible()
+    AssertionError: Locator expected to be visible
+    Actual value: <element(s) not found>
+    waiting for get_by_role("region", name="Tus recordatorios", exact=True)
+    LocatorAssertions.to_be_visible with timeout 5000ms
+
+No se alcanzó examen.py. Sin cambios en recordatorios.py ni en su funcionalidad. Causa NO VERIFICADA, no se afirma que sea anterior al cambio. El recorrido local usa Chromium instalado y se detiene antes en instalación, por in-incognito, por lo que no sustituye a la CI fijada.
+
+Propuesta A, investigar el fallo con artefactos sintéticos y contraprueba de base, sin modificar pruebas ni límites. Autorizar las rutas concretas si la causa exige cambios fuera de A5-1. Alternativa B, corrección acotada suministrada por el auditor.
+
+No integré fase-4 ni main, no relancé la CI, no toqué recordatorios, no consulté datos del examen ni ejecuté migraciones o Gemini.
+
+Pregunta concreta. ¿Qué causa y alcance de corrección apruebas para resolver S-5 y completar A5-1? Mantén el PDF y el código de exportación en la rama hasta tener el recorrido completo verde.
+
+
 ## 21-dic-2026 · V8-8 y continuidad · S-16 y S-10 (respondidas)
 
 [Auditoría y reproducción](../auditoria/2026-12-21/AUDITORIA.md) · [salidas](../auditoria/2026-12-21/resultados.jsonl) · [plan propuesto](../PLAN-MEJORA-INTEGRAL.md). La referencia de los dos paquetes es el SHA de código examinado. La evidencia está en la rama indicada.

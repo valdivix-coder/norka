@@ -1,6 +1,11 @@
 # Ahora
 
 
+## 21-dic-2026 · A5-1 pendiente de S-5 · no integrada
+
+Código edbff9d en ejecutor/a5-1-custodia. Arnés local y CI 50880561836 aprobados, 1136/1136. Build aprobado. CI navegador 50880561851 falla en tests/navegador/recordatorios.py:29, región Tus recordatorios ausente, antes de alcanzar examen.py. No se modificó esa prueba ni la funcionalidad de recordatorios. Causa NO VERIFICADA. Consulta S-5 en CONSULTAS-AUDITOR.md. Sin relanzadas. fase-4 y main conservan 0d2561f. El PDF refleja este bloqueo. Recorrido local limitado por instalación en incógnito en Chromium del entorno. Sin datos familiares ni consultas al examen. Esperar dictamen para continuar la integración. Avance oficial intacto.
+
+
 ## 21-dic-2026 · A5-1 · salida del examen cerrada
 
 Programa de exportación deshabilitado con mensaje exacto de A5 y código 3, sin lectura ni escritura. Funciones exportadas intactas. Aviso en el SQL de exportación y textos exactos de privacidad en pantalla y guía. Se añadió una prueba, sin alterar las existentes. Arnés local 1136/1136 en 98 archivos, TypeScript y linter aprobados. Build local aprobado. Recorrido completo local y CI exigidos antes de integrar, con evidencia final en la respuesta de esta entrega. Informe PDF en docs/informes/AVANCE-A5-1-2026-12-21.pdf, guía 4.0, fuentes oficiales y paletas de tokens, tres páginas etiquetadas y ocho combinaciones del HTML sin infracciones axe ni desbordamiento.
