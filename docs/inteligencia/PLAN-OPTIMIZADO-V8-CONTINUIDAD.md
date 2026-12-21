@@ -1,5 +1,13 @@
 # Continuidad V8 · propuesta ejecutable tras dictamen
 
+## Actualización del 21-dic-2026 · empezar aquí
+
+La secuencia de diciembre quedó superada por A4 y los cierres físicos de V8-4 y V8-5. No repetir V8-0 a V8-7. Vigentes [encargo y adendas](ENCARGO-IA-V8.md), [acta parcial](ACTA-V8.md) y la decisión de examen del 14-dic. Base publicada `c47efa0`. 43 % ponderado, 11/30 hitos y 8/12 entregas V8.
+
+**Siguiente operación** — [dictamen de custodia y medición S-16 y S-10](CONSULTAS-AUDITOR.md). Conservar respuestas sin exportar. Tras el dictamen aplicar [plan de mejora, apartados 1–4](../PLAN-MEJORA-INTEGRAL.md) solo en el alcance aprobado. Orden propuesto — conversión privada, protocolo independiente, evaluación de intención y efecto, sincronización, precisión y accesibilidad, sello, comparación y piloto bajo sus autorizaciones. Si falta decisión, no abrir el conjunto humano. Las tareas posteriores conservan su numeración y sus umbrales.
+
+## Registro histórico del 12-dic-2026
+
 12-dic-2026 · **PENDIENTE S-10 D1–D8; no modifica ENCARGO-IA-V8 ni acredita hitos.** Base verificada fase-4 @33606f1. La fuente oficial continúa siendo ENCARGO-IA-V8 con A1/A2/A3. Un modelo futuro debe leer AGENTS/AHORA/maestro y el dictamen escrito antes de ejecutar este plan. Si el dictamen rechaza una propuesta, conservar la alternativa vigente explícitamente; no escogerla por intuición.
 
 ## Ruta y puertas

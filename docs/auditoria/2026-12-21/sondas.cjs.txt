@@ -1,0 +1,87 @@
+// Auditoría local de desarrollo. Desde la raíz, pasar este archivo por la entrada estándar de node.
+// No abre el examen humano, no abre el laboratorio y no imprime frases.
+const fs = require('node:fs'), ts = require('typescript'), assert = require('node:assert/strict');
+require.extensions['.ts'] = (m, file) => {
+  let code = fs.readFileSync(file, 'utf8');
+  if (file.endsWith('/evals/medir-local-v8.eval.ts')) {
+    const i = code.indexOf('\nit("motor local con el corpus humano sellado"');
+    assert(i > 0);
+    code = code.slice(0, i);
+    assert(!code.includes('readFileSync('));
+  }
+  m._compile(ts.transpileModule(code, {compilerOptions:{target:ts.ScriptTarget.ES2022,
+    module:ts.ModuleKind.CommonJS, esModuleInterop:true}}).outputText, file);
+};
+const {entenderLocal} = require('./src/core/usecases/entender-cl.ts');
+const {motivoRevision,planSeguro} = require('./src/core/usecases/barrera-captura.ts');
+const {medir} = require('./evals/medir-local-v8.eval.ts');
+const bases = ['Salud','Colegio','Pagos y finanzas','Crianza diaria','Hogar','Mascotas','Trámites','Compras'];
+const mascotas = 'Pipa Rayo Canelo Nube Bruma Nimbo Bruno Rita Toby'.split(' ');
+const persona = nombre => ({nombre,apodos:[],id:nombre,tipo:nombre==='El hogar'?'hogar':mascotas.includes(nombre)?'mascota':'hija_hijo'});
+const adulto = nombre => ({nombre,apodos:[],id:'i-'+nombre});
+const ambito = nombre => ({id:nombre,nombre,nombre_base:bases.includes(nombre)?nombre:null,exige_plazo:[0,1,2,6].includes(bases.indexOf(nombre))});
+const campos = ['ambito','persona_a_cargo','plazo_fecha','plazo_hora','tipo'];
+const stats = campos.map(()=>({todas:0,conDato:0,aciertosConDato:0}));
+const cambios={}, detalle={};
+const t = {frases:0,acciones:0,conteo:0,cuatro:0,conTipo:0,retenidas:0,multiples:0,multiplesConTipo:0};
+for(const file of fs.readdirSync('evals').filter(x=>/^desarrollo-.*\.json$/.test(x)).sort()){
+  const d = JSON.parse(fs.readFileSync('evals/'+file,'utf8'));
+  const ctx = {personas:d.personas_a_cargo.map(persona),integrantes:d.integrantes.map(adulto),ambitos:d.ambitos.map(ambito),
+    autorId:'i-'+d.autor,hoy:d.fecha.slice(0,10),pistas:[]};
+  for(const c of d.casos){
+    const r=entenderLocal({...ctx,texto:c.texto}).elementos, e=c.esperado.elementos;
+    t.frases++; t.acciones+=e.length;
+    if(motivoRevision(c.texto,r,ctx)) t.retenidas++;
+    if(e.length>1) t.multiples++;
+    if(r.length!==e.length) continue;
+    t.conteo++;
+    const aciertos=campos.map(()=>0);
+    e.forEach((a,i)=>{
+      if(a.tipo!==r[i].tipo){const k=a.tipo+"→"+r[i].tipo;cambios[k]=(cambios[k]||0)+1;
+        const razon=motivoRevision(c.texto,r,ctx)??(r[i].repeticion?'repetición pendiente':r[i].por_revisar?'por revisar':'pasa');
+        const key=k+' / '+razon;detalle[key]=(detalle[key]||0)+1;}
+      const o=r[i], salida=[o.ambito_id,o.persona_a_cargo_id,o.plazo_fecha,o.plazo_hora,o.tipo];
+      campos.forEach((k,j)=>{
+        assert(Object.hasOwn(a,k));
+        const v=j<2 && a.tipo==='nota'?null:a[k], m=stats[j], ok=v===salida[j];
+        if(ok){aciertos[j]++;m.todas++;}
+        if(v!==null){m.conDato++;if(ok)m.aciertosConDato++;}
+      });
+    });
+    if(aciertos.slice(0,4).every(x=>x===e.length)) t.cuatro++;
+    if(aciertos.every(x=>x===e.length)){t.conTipo++;if(e.length>1)t.multiplesConTipo++;}
+  }
+}
+console.log(JSON.stringify({desarrollo:t,cambios,detalle,campos:Object.fromEntries(campos.map((k,i)=>[k,stats[i]]))}));
+const ctx={personas:['El hogar','Alba'].map(persona),integrantes:['Elisa','Bruno'].map(adulto),
+  autorId:'i-Elisa',hoy:'2027-03-15',ambitos:bases.map(ambito),pistas:[]};
+function observar(texto,hoy=ctx.hoy){
+  const r=entenderLocal({...ctx,texto,hoy}).elementos;
+  return {motivo:motivoRevision(texto,r,ctx),plan:planSeguro(texto,r).map(e=>[e.tipo,e.plazo_fecha,e.monto,e.por_revisar])};
+}
+const frases=['¿Quién lleva a Alba al control mañana?','quién lleva a Alba al control mañana',
+  '¿Puedes comprar la colación de Alba?','Comprar fruta y no pagar la cuota mañana',
+  'Pagar 12 lucas del taller y comprar témpera','Pagar 12 lucas y media del taller',
+  'Llevar a Alba al control a las cuatro no a las cinco','Comprar fruta mañana'];
+console.log(JSON.stringify({sondas:frases.map(x=>observar(x)),diaSiguiente:observar(frases.at(-1),'2027-03-16')}));
+const esperado={tipo:'tarea',ambito:'Compras',persona_a_cargo:null,ejecutor:null,plazo_fecha:'2027-03-16',plazo_hora:null};
+const prueba=(elementos,intencion='crear')=>medir({version:2,integrantes:ctx.integrantes,personas:ctx.personas,ambitos:bases,
+  casos:[{id:1,fecha:ctx.hoy,texto:frases.at(-1),autor:'Elisa',intencion,esperado:{elementos}}]});
+const a=prueba([esperado]);
+console.log(JSON.stringify({control:a,igualAlVariarTipo:JSON.stringify(a)===JSON.stringify(prueba([{...esperado,tipo:'responsabilidad'}])),
+  igualAlVariarIntencion:JSON.stringify(a)===JSON.stringify(prueba([esperado],'consultar')),siFaltaraUna:prueba([esperado,esperado])}));
+(async()=>{
+  const {examenACorpus}=await import('./evals/examen-a-corpus.mjs');
+  const familia=[{id:1,nombre:'Elisa',tipo:'integrante'},{id:2,nombre:'Bruno',tipo:'integrante'},
+    {id:3,nombre:'Casa Astral',apodos:['Órbita'],tipo:'hogar'}];
+  const f={grupo:'diaria',escrita_el:ctx.hoy,integrante_id:1,texto:'Limpiar Casa Astral',intencion:'crear',
+    elementos:[{tipo:'tarea',persona_a_cargo_id:3}]};
+  const convertir=(familia,frases)=>examenACorpus({familia,ambitos:[],frases},{completo:false});
+  const x=convertir(familia,[f]),y=convertir([...familia].reverse(),[f]);
+  // Solo contadores ficticios, en memoria. Estos valores de prueba no son frases del examen.
+  const z=examenACorpus({familia,ambitos:[],frases:Array.from({length:50},(_,i)=>({...f,
+    texto:'Control ficticio '+i,grupo:i<20?'diaria':i<35?'voz':'coordinacion'}))});
+  console.log(JSON.stringify({casaConservada:x.corpus.casos[0].texto.includes(familia[2].nombre),
+    aliasConservado:x.corpus.personas[0].apodos.includes('Órbita'),avisos:x.avisos.length,
+    cambiaAutorAlPermutar:x.corpus.casos[0].autor!==y.corpus.casos[0].autor,cuotaAceptada:z.corpus.casos.length,autoresDistintos:new Set(z.corpus.casos.map(c=>c.autor)).size}));
+})().catch(()=>{console.error('Falló el control sintético del conversor');process.exitCode=1});

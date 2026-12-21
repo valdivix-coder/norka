@@ -1,4 +1,10 @@
 # Hoja de ruta · norka, interfaz universal por voz
+
+## Corte operativo del 21-dic-2026
+
+[Plan de ejecución y excepciones](../PLAN-MEJORA-INTEGRAL.md) · [Auditoría](../auditoria/2026-12-21/AUDITORIA.md) · [Gráficos](../auditoria/2026-12-21/INFORME.pdf). La [matriz](MATRIZ-30-HITOS.md) conserva 43/100 y 11/30. El centro de control está aprobado. Reparto está abierto. V8-8 y V8-11 están parciales. Antes del sello, resolver R1–R4 con el auditor. El laboratorio sigue reservado a desarrollo. Mantener interpretación local y no ampliar efectos ni acceso a datos. La [fuente V8](ENCARGO-IA-V8.md) y los dictámenes prevalecen sobre esta propuesta.
+
+## Antecedentes de la hoja de ruta
 27-nov-2026 · rama fase-2 · base 3d40eaa. Encargo del propietario: planificar e iniciar la consolidación; NO autoriza salto de fase, cambios de contrato, migraciones, IA de datos reales ni main. Este plan propone arquitectura futura y criterios adicionales; PROMPT-MAESTRO.md sigue siendo fuente de verdad. Las metas no son resultados medidos ni garantías de calendario.
 
 ## 1. Norte de producto

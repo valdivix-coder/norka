@@ -1,5 +1,13 @@
 # Estado de la implementación
 
+## 21-dic-2026 UTC · Estado del código publicado · auditoría integral
+
+[Plan y reglas de decisión](PLAN-MEJORA-INTEGRAL.md) · [Auditoría reproducible](auditoria/2026-12-21/AUDITORIA.md) · [Informe gráfico y narrado](auditoria/2026-12-21/INFORME.pdf) · [Consultas pendientes](inteligencia/CONSULTAS-AUDITOR.md).
+
+`fase-4` y `main` en `c47efa0` al corte. 43 % ponderado, 11/30 hitos y 8/12 entregas V8. Fase 4 abierta, 4.0 cerrada, 4.1–4.7 pendientes. V8-8 tiene examen en la aplicación y formato 2, sin cierre humano acreditado. V8-11 parcial. V8-9 y piloto bloqueados. Conservar lo escrito. Resolver primero S-16 preventiva y S-10 sobre custodia, puntuación y alcance. No exportar ni sellar mientras estén pendientes.
+
+Evidencia sobre la base — arnés local 1.135/1.135, [CI de fase](https://github.com/valdivix-coder/norka/actions/runs/49548539756), [navegador](https://github.com/valdivix-coder/norka/actions/runs/49548539944) y [SQL de 0024](https://github.com/valdivix-coder/norka/actions/runs/49387678066) en verde. Diagnóstico adicional de desarrollo 142/189 frases con cinco campos coincidentes. Sin nota humana V8. Sin datos reales, Gemini, migraciones ni cambios de aplicación. Reversión por commit inverso documental en rama, sin tocar registros ni evidencia anterior.
+
 ## 15-dic-2026 · V8-8 · ejemplos por grupo y regla de oro en lima
 
 Pedido de la propietaria: que el ejemplo del cuadro de la frase cambie con el grupo elegido, y que la regla de oro se vea en un recuadro lima.

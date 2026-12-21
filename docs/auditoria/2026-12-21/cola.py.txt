@@ -1,0 +1,24 @@
+# Ejecutar desde la raíz con Python, Playwright y Chromium ya disponibles. Sin tráfico de red.
+from playwright.sync_api import sync_playwright
+import json, subprocess, shutil
+ts = """const fs=require('node:fs'),ts=require('typescript');
+const s=fs.readFileSync('src/data/cola-capturas-web.ts','utf8');
+process.stdout.write(ts.transpileModule(s,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.CommonJS}}).outputText);"""
+js = subprocess.check_output(["node", "-e", ts], text=True)
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=shutil.which("chromium"))
+    page = b.new_page(service_workers="block")
+    page.route("**/*",lambda r:r.fulfill(status=200,content_type="text/html",body="<title>QA</title>"))
+    page.goto("https://qa.invalid/")
+    script = """async () => {
+        const exports={};
+        """ + js + """
+        const cola=exports.colaCapturasWeb;
+        for (const [n,f] of [[9,'uno'],[2,'uno'],[4,'dos']]){
+          await cola.guardar({id:'00000000-0000-4000-8000-00000000000'+n,cuentaId:'qa',familiaId:f,origen:'texto',texto:'qa'});
+        }
+        const ids=async f=>(await cola.listar('qa',f)).map(x=>Number(x.id.slice(-1)));
+        return {escritos:[9,2],leidos:await ids('uno'),otra:await ids('dos')};
+    }"""
+    print(json.dumps(page.evaluate(script)))
+    b.close()

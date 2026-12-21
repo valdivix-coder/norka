@@ -1,5 +1,31 @@
 # Consultas al auditor
 
+## 21-dic-2026 · V8-8 y continuidad · pendientes S-16 y S-10
+
+[Auditoría y reproducción](../auditoria/2026-12-21/AUDITORIA.md) · [salidas](../auditoria/2026-12-21/resultados.jsonl) · [plan propuesto](../PLAN-MEJORA-INTEGRAL.md). La referencia de los dos paquetes es el SHA de código examinado. La evidencia está en la rama indicada.
+
+```text
+CONSULTA AL AUDITOR · 21-dic-2026 · señal S-16 preventiva
+Rama y commit revisado · auditoria/remo-integral-20261221 sobre c47efa0
+Contexto · V8-8 abierta. Solo pruebas ficticias. Ninguna exposición real observada.
+Hallazgo · evals/planilla-corpus-v8.mjs líneas 100 y 185–206, y examen-a-corpus.mjs. La casa y el apodo se conservan con 0 avisos. El CLI escribe antes de revisar y admite términos en la salida. Al permutar el catálogo cambió el seudónimo del autor.
+Propuesta M1 · salida solo privada y estable, sustitución de casas y alias, revisión humana antes del sello, errores por código, acceso mínimo, retirada y retención definidos.
+Alternativas · A, aprobar M1 y conservar fuera de Git todo lo identificable. B, mantener el material en custodia sin exportar y aprobar una nueva recogida ficticia solo si la actual no es utilizable.
+No accedí a filas reales, ni exporté, sellé o cambié código.
+Pregunta · ¿Apruebas A, el perímetro de M1 y sus pruebas? Define el artefacto que se puede versionar y cómo se retira el consentimiento sin reescribir historia.
+```
+
+```text
+CONSULTA AL AUDITOR · 21-dic-2026 · señal S-10
+Rama y commit revisado · auditoria/remo-integral-20261221 sobre c47efa0
+Contexto · A4.8 y V8-8 deben conciliarse con el formato 2 del 14-dic. El piloto exige vista previa y DECISION-PUBLICACION §7 excluye probar allí.
+Hallazgo · el conversor acepta 50 marcadores de un solo autor. En medir-local-v8.eval.ts, cambiar tipo o intención no mueve la medición. Si difiere la cantidad, se comparan 0 acciones. Falta el par de cifras de A4.8. En cola se escribió 9,2 y se leyó 2,9. Cambiar el día movió el plazo de mañana.
+Propuesta · A, formalizar formato 2, dos autores, dictado y dos casas documentados, cero efectos para no creadoras, mantener serie anterior y añadir M2–M3 antes del sello. Resolver M4–M6 en desarrollo aislado antes de congelar o diferirlos por escrito. Piloto apagado hasta resolver entorno.
+Alternativa · B, conservar los datos en privado y suspender el sello hasta aprobar otro formato comparable. No reutilizar respuestas para ajustar el motor.
+No abrí corpus, modifiqué pruebas, activé IA, hice migraciones ni inicié el piloto.
+Pregunta · ¿Qué alcance autorizas para M2–M6, qué regla rige una petición con signos o intención mixta, y qué entorno y permisos se exigen para V8-10? Emite adenda por bloque, archivos, pruebas y orden respecto del sello. Mantén umbrales y G-1 a G-3.
+```
+
 ## 14-dic-2026 · S-5 · V8-5, hallazgo de refresco no reproducido en base vigente (respondida)
 
 ### Dictamen del auditor (14-dic-2026) · se continúa V8-5 sin corrección especulativa
