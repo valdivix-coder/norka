@@ -1,6 +1,11 @@
 # Estado de la implementación
 
 
+## 21-dic-2026 · S-5 de A5-1 resuelta por el auditor · falta integrar
+
+Causa: los avisos ficticios de `recordatorios.py` eran del 17 y el 18-dic y ya pasaron. La base `0d2561f` falla igual sin A5-1. Corrección en `5704118`, solo `tests/navegador/ejecutar.sh`. [Evidencia y alcance autorizado](inteligencia/CONSULTAS-AUDITOR.md). **Siguiente paso del ejecutor:** avance rápido de su rama hasta `claude/a5-1-s5-recordatorios` e integrar A5-1. Avance oficial intacto. Vuelta atrás: `git revert 5704118`.
+
+
 ## 21-dic-2026 · A5-1 pendiente de S-5 · no integrada
 
 Código edbff9d en ejecutor/a5-1-custodia. Arnés local y CI 50880561836 aprobados, 1136/1136. Build aprobado. CI navegador 50880561851 falla en tests/navegador/recordatorios.py:29, región Tus recordatorios ausente, antes de alcanzar examen.py. No se modificó esa prueba ni la funcionalidad de recordatorios. Causa NO VERIFICADA. Consulta S-5 en CONSULTAS-AUDITOR.md. Sin relanzadas. fase-4 y main conservan 0d2561f. El PDF refleja este bloqueo. Recorrido local limitado por instalación en incógnito en Chromium del entorno. Sin datos familiares ni consultas al examen. Esperar dictamen para continuar la integración. Avance oficial intacto.

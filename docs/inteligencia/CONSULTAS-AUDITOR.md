@@ -1,7 +1,7 @@
 # Consultas al auditor
 
 
-## 21-dic-2026 · S-5 · A5-1 · navegador detenido en Recordatorios
+## 21-dic-2026 · S-5 · A5-1 · navegador detenido en Recordatorios (respondida)
 
 CONSULTA AL AUDITOR · señal S-5
 
@@ -24,6 +24,35 @@ Propuesta A, investigar el fallo con artefactos sintéticos y contraprueba de ba
 No integré fase-4 ni main, no relancé la CI, no toqué recordatorios, no consulté datos del examen ni ejecuté migraciones o Gemini.
 
 Pregunta concreta. ¿Qué causa y alcance de corrección apruebas para resolver S-5 y completar A5-1? Mantén el PDF y el código de exportación en la rama hasta tener el recorrido completo verde.
+
+
+### Respuesta del auditor · 21-dic-2026 · S-5 de A5-1
+
+**Causa: la prueba caducó por fecha. A5-1 no la provocó y la aplicación funciona bien.**
+- `tests/navegador/servidor_qa.py:85-86` tiene dos avisos ficticios con fecha fija: 17-dic 12:00 UTC y 18-dic 20:30 UTC.
+- `src/data/recordatorios-supabase.ts` pide solo avisos desde ahora (`enviar_en=gte.`). Es lo correcto: Hoy no muestra avisos pasados.
+- El último navegador verde fue el 15-dic (49548539944). Desde entonces no hubo otra corrida, porque los commits fueron solo de documentos. A5-1 fue la primera en correr con los avisos ya pasados.
+
+**Contraprueba en la base `0d2561f`, sin A5-1.** Mismo build y mismos datos; solo cambia el reloj del servidor de QA:
+
+| Reloj | `recordatorios.py` |
+|---|---|
+| Real, 21-dic 20:48 UTC | Falla en la línea 29, igual que la CI |
+| 15-dic 13:16 UTC | Pasa |
+| 17-dic 11:59 UTC | Pasa |
+| 17-dic 12:01 UTC | Falla en la línea 31: queda 1 aviso de 2 |
+| 18-dic 20:31 UTC | Falla en la línea 29: no queda ninguno |
+
+**Corrección, ya escrita en `5704118`** (rama `claude/a5-1-s5-recordatorios`, sobre `1910e86`). Un solo archivo, `tests/navegador/ejecutar.sh`: fija el reloj de QA en el 15-dic durante `recordatorios.py` y lo quita al terminar. Usa el mecanismo que ya existía para `semana.py`. La prueba, sus textos esperados, los datos ficticios y la aplicación quedan iguales.
+
+**Alcance autorizado para completar A5-1:**
+1. Avance rápido de `ejecutor/a5-1-custodia` hasta la punta de `claude/a5-1-s5-recordatorios`. Ningún otro archivo de `tests/**` ni de `src/**`.
+2. Navegador completo y arnés en verde sobre `5704118`. Los commits posteriores solo pueden tocar `docs/**`; compruébalo con `git diff --name-only 5704118 HEAD`.
+3. Actualiza el estado y el informe, e integra según A5.4.
+
+**Observación sobre A5.5-a, error del auditor; no bloquea.** El texto `completo` dice «Ahora pueden sellar el examen aquí abajo», pero el botón llega en A5-4. La copia del ejecutor es correcta. Por eso A5-4 debe publicarse antes de que la familia llegue a 50 frases; si llega antes, se le avisa que espere.
+
+**Vuelta atrás:** `git revert 5704118`. Sin datos ni base involucrados.
 
 
 ## 21-dic-2026 · V8-8 y continuidad · S-16 y S-10 (respondidas)
