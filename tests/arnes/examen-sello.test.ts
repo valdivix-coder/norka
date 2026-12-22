@@ -54,7 +54,7 @@ it("registros de sello y retirada contienen solo las claves autorizadas",async()
  const r=await sellarExamenAccion(c.familiaId,c.cuentaId,conf);
  expect(r).toMatchObject({ok:true,sello:{huella:h,version_sello:version,version_motor:version,copiasDesarrollo:0}});
  expect(log).toHaveBeenNthCalledWith(1,"examen_sello",JSON.stringify({huella:h,version_motor:version,frases:0,autores:0,copiasDesarrollo:0}));
- m.fetch.mockResolvedValueOnce(ok({frases:50,sellos:1})).mockResolvedValueOnce(ok({conteo:{diaria:0,voz:0,coordinacion:0},propias:[]}));
+ m.fetch.mockResolvedValueOnce(ok({frases:50,sellos:1,extra:"CENTINELA_NO_REGISTRAR"})).mockResolvedValueOnce(ok({conteo:{diaria:0,voz:0,coordinacion:0},propias:[]}));
  expect(await retirarExamenAccion(c.familiaId,c.cuentaId)).toMatchObject({ok:true,estado:{propias:[]}});
  expect(log).toHaveBeenNthCalledWith(2,"examen_retirado",JSON.stringify({frases:50,sellos:1}));
  for(const call of log.mock.calls){const data=JSON.parse(call[1] as string);expect(Object.keys(data)).not.toContain("instantanea");expect(JSON.stringify(data)).not.toContain(c.familiaId);}

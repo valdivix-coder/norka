@@ -60,5 +60,5 @@ export async function leerSelloExamen(c:Config):Promise<LecturaSello>{
 export async function retirarExamen(c:Config):Promise<{frases:number;sellos:number}>{
  const v=await rpc(c,"retirar_examen",{});
  if(!objeto(v)||numero(v.frases)===null||numero(v.sellos)===null)throw new ErrorExamen("conexion");
- return v as {frases:number;sellos:number};
+ return {frases:v.frases as number,sellos:v.sellos as number};
 }
