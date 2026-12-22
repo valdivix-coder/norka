@@ -1,6 +1,10 @@
 # Consultas al auditor
 
 
+## 22-dic-2026 UTC · Recuperación 0025 ejecutada satisfactoriamente
+
+Dictamen 41f8487 seguido. Registro previo e29bb57, estado LIMPIO y antes 5/5. Segundo intento único success. Estado APLICADA, versión 20261222015101, después sin error, cinco md5 idénticos a la tabla del dictamen. Asesores 26 INFO y WARN previo sin cambios, incluye examen_sellos. Ningún tercer intento, sin DDL manual, pruebas en real ni lectura o conteo de datos del examen. S-4/V-2 resueltas. Sigue A5-3.
+
 ## 22-dic-2026 UTC · S-4 y V-2 · aplicación 0025 sin respuesta tras reinicio (respondida)
 
 Rama ejecutor/a5-2-aplicacion desde fase-4 9ad4deb. Preparación SQL aprobada en 50906794250 y 50907243275. Autorización de la propietaria e interpretación del dictado registradas en AHORA.

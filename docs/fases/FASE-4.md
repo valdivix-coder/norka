@@ -1,6 +1,15 @@
 # Fase 4 · Reparto
 
 
+## 22-dic-2026 UTC · A5-2 cerrada · 0025 aplicada y verificada
+
+Recuperación aprobada en 41f8487. Segundo intento por iniciar registrado y publicado en e29bb57. Previo LIMPIO (sin sesiones ni bloqueos) y 0025_antes 5/5 true. Una sola nueva llamada apply_migration con los bytes aprobados, respuesta success. Estado posterior APLICADA: 1 tabla, 5 funciones, 1 disparador y 1 entrada de historial, sin actividad en curso. Versión real 20261222015101. 0025_despues sin error. Cinco md5 idénticos al dictamen. Asesores 25→26 INFO por examen_sellos sin políticas y el mismo WARN previo de protección de contraseñas filtradas. Ninguna consulta de filas o conteos del examen, ninguna ejecución de 0025_prueba en proyecto real.
+
+SHA-256 cd7d7b69c4b066b38cd51e450677c298b977704f421541ea428c8a887b43cf58. HISTORIAL incluye autorización, los dos intentos y los cinco cuerpos. La autorización de la propietaria ya registrada cubre esta aplicación; migraciones futuras conservan revisión individual del auditor.
+
+Siguiente tarea A5-3, medición pura, en otra respuesta. Después A5-4, pantalla de sellar, medir y retirar. Si la familia llega a 50 antes, debe esperar esa pantalla. Avance sin acreditaciones nuevas: 43 %, 11/30 y 8/12 V8. Informe de una página actualizado. Reversión documental por commit nuevo con CI. La 0025 aplicada no se revierte sin el auditor.
+
+
 ## 22-dic-2026 UTC · A5-2 · recuperación de 0025 aprobada · falta aplicar
 
 El auditor comprobó en Supabase, solo con metadatos, que no quedó nada aplicado ni en curso (`LIMPIO`). [Procedimiento y evidencia](../inteligencia/CONSULTAS-AUDITOR.md). **Siguiente paso del ejecutor:** `0025_estado.sql`, una sola llamada nueva con los mismos bytes y `0025_estado.sql` otra vez. Sin tercer intento. 0025 sigue sin aplicar y el avance oficial no cambia.
