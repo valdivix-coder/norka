@@ -35,3 +35,12 @@
 .reglaOro { display: grid; gap: var(--e-1); padding: var(--e-3) var(--e-4); border-radius: var(--radio-tarjeta); background: var(--acento); color: var(--sobre-acento); }
 .reglaOro p { margin: 0; }
 .reglaOroTitulo { font: var(--peso-titulo) var(--t-16) / 1.2 var(--fuente-titulos); }
+
+.sello { display:grid; gap:var(--e-3); padding:var(--e-4); border:var(--borde-fino) solid var(--borde); border-radius:var(--radio-tarjeta); background:var(--superficie); min-width:0; }
+.sello h2 { margin:0; font:var(--peso-titulo) var(--t-24) / var(--interlinea-hoja) var(--fuente-titulos); }
+.sello p { margin:0; }
+.codigo { overflow-wrap:anywhere; }
+.codigo code { display:block; font-size:var(--t-14); }
+.confirmacion { display:flex; align-items:center; gap:var(--e-3); min-height:var(--toque-minimo); }
+.confirmacion input { flex-shrink:0; accent-color:var(--marca); width:var(--e-5); height:var(--e-5); }
+.sello .selloPrincipal { background:var(--marca); color:var(--sobre-marca); border-color:var(--marca); }

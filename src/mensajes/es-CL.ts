@@ -633,6 +633,19 @@ export const laboratorio = {
 // V8-8 · Modo examen de comprensión (decisión de la propietaria, 14-dic-2026). Las respuestas las eligen
 // personas desde cero: remo no propone nada y no se crea ninguna tarea.
 export const examen = {
+sello:{
+  titulo:"Sellar el examen",
+  texto:"Al sellar, las 50 frases quedan guardadas solo en remo, ya no se pueden cambiar ni borrar y nadie más las lee. Del examen sale solo el resultado en números.",
+  confirmaciones:{sin_ia:"Escribimos las frases y sus respuestas sin ayuda de remo ni de ninguna IA.",voz_sin_corregir:"Las frases de «Por voz» se dictaron y no se corrigieron.",acuerdo:"Las dos personas estamos de acuerdo en usarlas solo para medir a remo."},
+  sellar:"Sellar el examen", sellando:"Sellando…", sellado:"Examen sellado",
+  codigo:(c:string)=>"Código del sello: "+c,
+  resultado:(n:number)=>"remo entendió completas "+n+" de 50 frases.",
+  ayuda:"Envía el código y el resultado a quien administra remo. No llevan frases ni nombres.",
+  copiar:"Copiar código y resultado", copiado:"Copiado.",
+  retirar:"Retirar el examen", retirarTexto:"Se borran las 50 frases y el sello de esta familia. No se puede deshacer.",
+  retirarSi:"Borrar el examen", cancelar:"Cancelar", retirado:"Examen retirado. Se borraron las frases.",
+},
+
   titulo: "Examen de comprensión",
   entrada: "Examen de comprensión",
   entradaBajada: (n:number) => n>=50 ? "Completo: 50 de 50 frases" : n+" de 50 frases",
@@ -704,6 +717,14 @@ export const examen = {
   borrada: "Frase borrada.",
   faltan: "Falta elegir el grupo, escribir la frase, marcar qué quieres y el tipo de cada cosa por hacer.",
   errores: {
+sellado:"Este examen ya está sellado.",
+incompleto:"Faltan frases: el examen necesita 20, 15 y 15.",
+un_autor:"Faltan frases de la otra persona: el examen es de las dos.",
+participacion:"Cada persona debe escribir al menos 10 frases. Quien tenga más puede borrar algunas de las suyas para dejar espacio.",
+confirmar:"Marca las tres confirmaciones.",
+alterado:"El sello no coincide. Avísale a quien administra remo.",
+copiar:"No se pudo copiar. Mantén presionado el código para copiarlo.",
+
     sesion: "Tu sesión cambió. Vuelve a entrar.",
     texto: "Escribe una frase de hasta 600 caracteres.",
     grupo: "Elige el grupo.",

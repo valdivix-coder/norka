@@ -445,13 +445,41 @@ def rpc_entendi(nombre,d):
 
 # V8-8 · Modo examen (0024): frases en memoria, solo de la familia sintética de «Entendí».
 examen_frases=[]
+examen_sello=None
 CUPOS_EXAMEN={"diaria":20,"voz":15,"coordinacion":15}
 def rpc_examen(nombre,d):
+    global examen_sello
     autor=next((i for i in tablas["integrantes"] if i["familia_id"]==d.get("p_familia") and i["cuenta_id"]==d.get("p_cuenta") and i["estado"]=="activo"),None)
     if not autor or d["p_familia"]!=FAMILIA_ENTENDI:return 400,{"message":"NO_ES_INTEGRANTE"}
     propias=lambda:[dict(id=f["id"],grupo=f["grupo"],texto=f["texto"],escrita_el=f["escrita_el"]) for f in examen_frases if f["integrante_id"]==autor["id"]]
     if nombre=="leer_examen":
         return 200,dict(conteo={g:sum(1 for f in examen_frases if f["grupo"]==g) for g in CUPOS_EXAMEN},propias=propias())
+    if nombre=="estado_sello_examen":
+        return 200,None if examen_sello is None else {k:examen_sello[k] for k in ("huella","sellado_en","version_motor")}
+    if nombre=="leer_sello_examen":
+        if examen_sello is None:return 400,{"message":"SIN_SELLO"}
+        if hashlib.sha256(json.dumps(examen_sello["instantanea"],sort_keys=True).encode()).hexdigest()!=examen_sello["huella"]:return 400,{"message":"SELLO_ALTERADO"}
+        return 200,{k:examen_sello[k] for k in ("huella","version_motor","instantanea")}
+    if nombre=="retirar_examen":
+        n=len(examen_frases);sellos=int(examen_sello is not None)
+        examen_frases.clear();examen_sello=None
+        return 200,dict(frases=n,sellos=sellos)
+    if nombre=="sellar_examen":
+        if examen_sello is not None:return 400,{"message":"YA_SELLADO"}
+        if d.get("p_confirmaciones")!={"acuerdo":True,"sin_ia":True,"voz_sin_corregir":True}:return 400,{"message":"SIN_CONFIRMAR"}
+        if len(examen_frases)!=50 or any(sum(f["grupo"]==g for f in examen_frases)!=n for g,n in CUPOS_EXAMEN.items()):return 400,{"message":"EXAMEN_INCOMPLETO"}
+        autores={f["integrante_id"] for f in examen_frases}
+        if len(autores)<2:return 400,{"message":"UN_SOLO_AUTOR"}
+        if any(sum(f["integrante_id"]==a for f in examen_frases)<10 for a in autores):return 400,{"message":"PARTICIPACION_INSUFICIENTE"}
+        if not isinstance(d.get("p_version"),str) or not d["p_version"] or len(d["p_version"])>40:return 400,{"message":"DATOS"}
+        personas=[dict(id=p["id"],nombre=p["nombre"],tipo=p["tipo"],archivada=bool(p.get("archivada_en")),apodos=[]) for p in tablas["personas_a_cargo"] if p["familia_id"]==FAMILIA_ENTENDI]
+        integrantes=[dict(id=i["id"],nombre=i["cuentas"]["nombre"],activo=i["estado"]=="activo",apodos=[]) for i in tablas["integrantes"] if i["familia_id"]==FAMILIA_ENTENDI]
+        ambitos=[{k:a[k] for k in ("id","nombre","nombre_base","exige_plazo","archivada")} for a in tablas["ambitos"] if a["familia_id"]==FAMILIA_ENTENDI]
+        inst=dict(formato=1,zona="America/Santiago",personas=sorted(personas,key=lambda x:x["id"]),integrantes=sorted(integrantes,key=lambda x:x["id"]),ambitos=sorted(ambitos,key=lambda x:x["id"]),frases=[dict(f,creada_en=f.get("creada_en",f["escrita_el"]+"T12:00:00Z")) for f in examen_frases])
+        h=hashlib.sha256(json.dumps(inst,sort_keys=True).encode()).hexdigest()
+        examen_sello=dict(huella=h,version_motor=d["p_version"],instantanea=inst,sellado_en=datetime.now(timezone.utc).isoformat())
+        return 200,dict(huella=h,version_motor=d["p_version"],frases=50,autores=len(autores))
+    if examen_sello is not None:return 400,{"message":"EXAMEN_SELLADO"}
     if nombre=="borrar_frase_examen":
         antes=len(examen_frases);examen_frases[:]=[f for f in examen_frases if not(f["id"]==d["p_id"] and f["integrante_id"]==autor["id"])];return 200,len(examen_frases)<antes
     if d["p_grupo"] not in CUPOS_EXAMEN:return 400,{"message":"DATOS"}
@@ -475,16 +503,22 @@ class REST(BaseHTTPRequestHandler):
     def do_POST(self):
         ruta = urlparse(self.path)
         if ruta.path == "/qa/entendi-reset":
-            with lock:reiniciar_entendi();examen_frases.clear()
+            with lock:reiniciar_entendi();examen_frases.clear();globals()["examen_sello"]=None
             self.responder_json(200,{});return
         if ruta.path.removeprefix("/rest/v1/rpc/") in ("aplicar_comprension_local","ajustar_resultado","olvidar_pistas","guardar_apodos","gestionar_resultados_interpretados"):
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:estado,datos=rpc_entendi(ruta.path.rsplit("/",1)[1],d)
             self.responder_json(estado,datos);return
-        if ruta.path.removeprefix("/rest/v1/rpc/") in ("leer_examen","guardar_frase_examen","borrar_frase_examen"):
+        if ruta.path.removeprefix("/rest/v1/rpc/") in ("leer_examen","guardar_frase_examen","borrar_frase_examen","sellar_examen","estado_sello_examen","leer_sello_examen","retirar_examen"):
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:estado,datos=rpc_examen(ruta.path.rsplit("/",1)[1],d)
             self.responder_json(estado,datos);return
+        if ruta.path == "/qa/examen-relleno":
+            with lock:
+                examen_frases.clear();globals()["examen_sello"]=None
+                for n in range(49):
+                    examen_frases.append(dict(id=str(uuid.uuid4()),integrante_id=ANA_ENTENDI if n<10 else PABLO_ENTENDI,grupo="diaria" if n<20 else "voz" if n<35 else "coordinacion",texto="Dato ficticio de prueba "+str(n),intencion="nota",elementos=[dict(tipo="nota",persona_a_cargo_id=None,ejecutor_id=None,ambito_id=None,plazo_fecha=None,plazo_hora=None)],escrita_el="2026-12-15"))
+            self.responder_json(200,{});return
         if ruta.path == "/qa/examen":
             with lock:datos=list(examen_frases)
             self.responder_json(200,datos);return

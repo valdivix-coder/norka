@@ -14,6 +14,9 @@ import s from "@/components/interfaz/interfaz.module.css";
 import l from "@/components/laboratorio/laboratorio.module.css";
 import e from "./examen.module.css";
 
+import {SelloExamen} from "./SelloExamen";
+import type {SelloVisible} from "@/app/familia/examen-acciones";
+
 type Opcion = { id: string; nombre: string };
 type Accion = { tipo: TipoExamen | null; persona_a_cargo_id: string | null; ejecutor_id: string | null; ambito_id: string | null; plazo_fecha: string; plazo_hora: string };
 const accionVacia = (): Accion => ({ tipo: null, persona_a_cargo_id: null, ejecutor_id: null, ambito_id: null, plazo_fecha: "", plazo_hora: "" });
@@ -50,10 +53,11 @@ function Hojas({ cerrar }: { cerrar: () => void }) {
   </section>;
 }
 
-export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integrantes, yoId, ambitos, inicial }: {
-  familiaId: string; cuentaId: string; hoy: string; personas: readonly Opcion[]; integrantes: readonly Opcion[]; yoId: string; ambitos: readonly Opcion[]; inicial: EstadoExamen;
+export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integrantes, yoId, ambitos, inicial, sello:inicialSello }: {
+  familiaId: string; cuentaId: string; hoy: string; personas: readonly Opcion[]; integrantes: readonly Opcion[]; yoId: string; ambitos: readonly Opcion[]; inicial: EstadoExamen;sello:SelloVisible|null;
 }) {
   const [estado, setEstado] = useState(inicial);
+  const [sello,setSello]=useState(inicialSello);
   const [hojas, setHojas] = useState(inicial.propias.length === 0);
   const [grupo, setGrupo] = useState<GrupoExamen | null>(grupoSugerido(inicial.conteo));
   const [texto, setTexto] = useState("");
@@ -108,7 +112,8 @@ export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integran
     {progreso}
     <Boton texto onClick={() => setHojas(true)}>{t.verHojas}</Boton>
     {aviso && <p className={`${l.estado} ${aviso.tipo === "error" ? l.error : ""}`} role={aviso.tipo === "error" ? "alert" : "status"}>{aviso.texto}</p>}
-    {!completo && <section className={l.tarjeta} aria-label={t.frase}>
+    {(completo||sello)&&<SelloExamen familiaId={familiaId} cuentaId={cuentaId} sello={sello} cambiar={setSello} retirado={r=>{setSello(null);setEstado(r);setGrupo(grupoSugerido(r.conteo));setAviso({tipo:"ok",texto:t.sello.retirado});}}/>}
+    {!completo && !sello && <section className={l.tarjeta} aria-label={t.frase}>
       <Elegir leyenda={t.grupo} noLoDice={false} valor={grupo} cambiar={setGrupo}
         opciones={GRUPOS_EXAMEN.filter(g => !grupoCompleto(estado.conteo, g)).map(g => ({ valor: g, texto: t.grupos[g].nombre }))} />
       {grupo && <p className={l.nota}>{t.grupos[grupo].ayuda}</p>}
@@ -160,7 +165,7 @@ export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integran
         <ol className={e.lista}>{estado.propias.map(p => <li key={p.id}>
           <span className={e.textoFrase}>{p.texto}</span>
           <span className={l.nota}>{t.grupos[p.grupo].nombre}</span>
-          <Boton texto onClick={() => borrar(p.id)} disabled={ocupada} aria-label={t.borrarEtiqueta(p.texto)}>{t.borrar}</Boton>
+          {!sello&&<Boton texto onClick={() => borrar(p.id)} disabled={ocupada} aria-label={t.borrarEtiqueta(p.texto)}>{t.borrar}</Boton>}
         </li>)}</ol>}
     </section>
   </div>;

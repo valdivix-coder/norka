@@ -1,6 +1,15 @@
 # Estado de la implementación
 
 
+## 22-dic-2026 UTC · A5-4 · sello, medición y retirada en la app
+
+Implementados adaptador, acciones autenticadas, estado de sello y pantalla con casillas, copia de huella/versiones/conteos y confirmación de retirada. No se muestran Borrar en las frases selladas. Solo texto exacto A5.5 y tokens, sin lima en sello. Anticopia por huellas derivadas y comprobación de actualización. Sin modificar motor, contratos, datos de origen ni 0025.
+
+Prueba nueva 25/25. Arnés local 1174/1174 en 100 archivos, TypeScript y linter limpios. Build aprobado. Examen local 390/360 × oscuro/claro aprobado, axe 0 y errores_js vacíos, incluido guardar la frase 50, confirmaciones, sellar, copiar, recargar y retirar. Capturas sintéticas en docs/inteligencia/evidencia-a5-4/. La suite completa local se detiene antes en instalación por in-incognito del Chromium instalado; no se modifica esa prueba. El navegador completo de CI, su arnés y el despliegue se verifican antes de integrar y se citan en el informe final.
+
+Ninguna consulta real a tablas del examen, ningún Gemini ni migración. Las pruebas no indican el resultado del examen humano. Avance intacto 43 %, 11/30 y 8/12. Siguiente entrega A5-5, cola por orden. Cuando la familia selle y entregue el JSON, A5-8 según su dependencia. Reversión por commit nuevo con CI; 0025 y cualquier sello real permanecen congelados. Solo la familia retira su examen desde la app.
+
+
 ## 22-dic-2026 UTC · A5-3 · medición pura
 
 Copias exactas de medicion-examen.ts y su prueba, con las huellas de A5.9. La función devuelve conteos, conserva la serie histórica y agrega tipo, intención, omisiones, adicionales y las cifras de la barrera. No se modifica motor, contratos ni evaluación histórica. Prueba dirigida 13/13 y arnés local 1149/1149 en 99 archivos, TypeScript y ESLint limpios. Solo datos ficticios y de desarrollo. El arnés, CI e integración se registran con enlaces en el informe de cierre. No hay código que llame a la medición desde la app todavía.
