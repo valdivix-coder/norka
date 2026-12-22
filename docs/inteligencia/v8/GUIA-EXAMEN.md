@@ -13,7 +13,8 @@ Tres hojas. La aplicación muestra un resumen de esto mismo la primera vez que e
 **Dónde está.** El acceso directo es **norka-kappa.vercel.app/examen**: lleva al examen de su familia con un toque (si tienen varias familias, pregunta en cuál). También está como tarjeta destacada, la primera de **Familia → Tu perfil**, con el avance «N de 50 frases».
 
 - Entren las dos personas **en la misma familia**: la que tiene a ambas como integrantes. Si tienen dos familias en remo, elijan siempre la misma.
-- Arriba verán el avance: «Van N de 50» y cuánto lleva cada grupo. El contador suma las frases de las dos.
+- Arriba cada persona ve lo suyo: «Llevas N de 25», lo que lleva la otra persona y la suma de las dos, «Van N de 50». Al llegar a 25, remo avisa que su parte está lista.
+- Si una persona escribe más de 25, a la otra le quedan menos. Para sellar, cada una necesita al menos 10.
 
 **Cuántas y de qué tipo**
 
@@ -23,7 +24,7 @@ Tres hojas. La aplicación muestra un resumen de esto mismo la primera vez que e
 | Por voz | 15 | Se dictan con el micrófono. **No corrijan** lo que escribió el teléfono: los errores de dictado son parte de la prueba. |
 | Coordinación | 15 | Lo que se dicen entre ustedes: pedir, repartirse, «me toca», «te toca». |
 
-Lo ideal es que cada persona haga más o menos la mitad de cada grupo. Pueden hacerlas en varios días: cada frase toma alrededor de un minuto.
+**Son 25 frases por persona:** 10 de Día a día, y entre Por voz y Coordinación, 8 de uno y 7 del otro. Pueden hacerlas en varios días: cada frase toma alrededor de un minuto.
 
 **Nombres y privacidad**
 
@@ -50,7 +51,7 @@ Lo ideal es que cada persona haga más o menos la mitad de cada grupo. Pueden ha
    - **Quién lo hace.** «Yo» o la otra persona adulta.
    - **Ámbito.** Salud, Colegio, Pagos y finanzas, etc.
    - **Fecha y hora**, solo si la frase las dice.
-5. Toquen **Guardar frase**. Verán «Frase guardada. Van N de 50».
+5. Toquen **Guardar frase**. Verán «Frase guardada. Van N de 50. Tú llevas N de 25».
 
 **Si se equivocan:** en «Mis frases», abajo, pueden **Borrar** una frase propia y escribirla de nuevo. Cada persona ve solo las suyas.
 

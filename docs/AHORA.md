@@ -1,6 +1,19 @@
 # Ahora
 
 
+## 22-dic-2026 UTC · Examen V8-8 · reparto 25 y 25 visible
+
+Pedido de la propietaria: revisar cuántas frases escribe cada persona, porque la pantalla solo contaba hasta 50, y ajustarlo.
+
+- **Regla.** 50 frases entre las dos personas, 25 cada una: 10 de Día a día y, entre Por voz y Coordinación, 8 de uno y 7 del otro.
+- **Pantalla.** «Llevas N de 25», lo de la otra persona, la suma «Van N de 50» y, por grupo, lo propio y el total. Al llegar a la parte propia, el formulario se guarda y avisa cuántas faltan; se puede seguir si se pide.
+- **Si alguien ya pasó de 25**, la parte de la otra persona baja para que siempre sumen 50. Con más de 40 se avisa que la otra persona no alcanzaría las 10 mínimas y no se ofrece escribir más.
+- **Sin cambios en la base.** 0024 y 0025 intactas: el sello sigue exigiendo 20/15/15, dos personas y 10 como mínimo cada una. Ninguna frase guardada cambia ni se borra. No se consultó el examen real.
+
+**Evidencia.** Pruebas nuevas del reparto en `tests/arnes/examen.test.ts`, incluida la comprobación de que las dos partes suman 50 en todos los casos. `examen.py` amplía 25/12, 5/30 y 41/0 en 390/360 × oscuro/claro, axe 0. Ninguna comprobación anterior cambió.
+
+Avance oficial sin cambios. Siguiente: corregir la instrucción de A5-6 (la cola descarta `capturadaEl`) y A5-5. Vuelta atrás: `git revert`, sin datos.
+
 ## 22-dic-2026 UTC · A5-4 · sello, medición y retirada en la app
 
 Implementados adaptador, acciones autenticadas, estado de sello y pantalla con casillas, copia de huella/versiones/conteos y confirmación de retirada. No se muestran Borrar en las frases selladas. Solo texto exacto A5.5 y tokens, sin lima en sello. Anticopia por huellas derivadas y comprobación de actualización. Sin modificar motor, contratos, datos de origen ni 0025.

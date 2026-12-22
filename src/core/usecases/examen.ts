@@ -6,6 +6,8 @@ export const CUPOS_EXAMEN = {diaria:20,voz:15,coordinacion:15} as const;
 export type GrupoExamen = keyof typeof CUPOS_EXAMEN;
 export const GRUPOS_EXAMEN = Object.keys(CUPOS_EXAMEN) as GrupoExamen[];
 export const TOTAL_EXAMEN = 50;
+/** Más de 40 propias dejarían a la otra persona con menos de 10, el mínimo que la 0025 exige para sellar. */
+export const TOPE_PROPIO_EXAMEN = 40;
 export const INTENCIONES_EXAMEN = ["crear","proponer","consultar","hecho","cambiar","nota","indeterminada"] as const;
 export type IntencionExamen = typeof INTENCIONES_EXAMEN[number];
 export const TIPOS_EXAMEN = ["tarea","responsabilidad","propuesta","nota"] as const;
@@ -60,3 +62,28 @@ export const totalExamen=(c:ConteoExamen)=>GRUPOS_EXAMEN.reduce((n,g)=>n+Math.mi
 export const grupoCompleto=(c:ConteoExamen,g:GrupoExamen)=>c[g]>=CUPOS_EXAMEN[g];
 /** El primer grupo que todavía tiene espacio, para dejarlo elegido; null si el examen está completo. */
 export const grupoSugerido=(c:ConteoExamen):GrupoExamen|null=>GRUPOS_EXAMEN.find(g=>!grupoCompleto(c,g))??null;
+
+// Reparto entre las dos personas adultas: 25 y 25. Es una guía de la pantalla; la base solo exige 10 por persona al sellar.
+export const conteoPropio=(propias:readonly {grupo:GrupoExamen}[]):ConteoExamen=>
+  propias.reduce<ConteoExamen>((c,p)=>({...c,[p.grupo]:c[p.grupo]+1}),{diaria:0,voz:0,coordinacion:0});
+/**
+ * Cuánto le toca a quien mira, de un cupo de los dos: la mitad. Si la otra persona ya escribió más que su mitad, lo que queda;
+ * si quien mira ya escribió más, lo que lleva. Con cupo impar y todo abierto puede ser una u otra mitad: [7,8].
+ */
+export function parteExamen(mias:number,otras:number,cupo:number):readonly [number,number]{
+  const mayor=Math.ceil(cupo/2),menor=Math.floor(cupo/2);
+  if(otras>=mayor)return [cupo-otras,cupo-otras];
+  if(mias>=mayor)return [mias,mias];
+  return [menor,mayor];
+}
+export type RepartoExamen={mias:number;otras:number;miParte:number;suParte:number;listo:boolean};
+export function repartoExamen(c:ConteoExamen,propio:ConteoExamen):RepartoExamen{
+  const mias=totalExamen(propio),otras=Math.max(0,totalExamen(c)-mias);
+  const miParte=parteExamen(mias,otras,TOTAL_EXAMEN)[1];
+  return {mias,otras,miParte,suParte:TOTAL_EXAMEN-miParte,listo:mias>=miParte};
+}
+/** Ya escribió su parte de ese grupo: conviene pasar a otro y dejar el espacio. */
+export const miGrupoListo=(c:ConteoExamen,propio:ConteoExamen,g:GrupoExamen)=>propio[g]>=parteExamen(propio[g],c[g]-propio[g],CUPOS_EXAMEN[g])[1];
+/** Primero un grupo donde falta su parte; si no hay, cualquiera con espacio. */
+export const miGrupoSugerido=(c:ConteoExamen,propio:ConteoExamen):GrupoExamen|null=>
+  GRUPOS_EXAMEN.find(g=>!grupoCompleto(c,g)&&!miGrupoListo(c,propio,g))??grupoSugerido(c);

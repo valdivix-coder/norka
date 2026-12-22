@@ -1,6 +1,6 @@
 // V8-8 · Modo examen: validación pura y acciones del servidor. Familia ficticia; sin IA.
 import { beforeEach, expect, it, vi } from "vitest";
-import { CUPOS_EXAMEN, grupoSugerido, totalExamen, validarFraseExamen } from "../../src/core/usecases/examen";
+import { CUPOS_EXAMEN, conteoPropio, grupoSugerido, miGrupoListo, miGrupoSugerido, parteExamen, repartoExamen, totalExamen, validarFraseExamen } from "../../src/core/usecases/examen";
 import { examen as t } from "../../src/mensajes/es-CL";
 const mocks = vi.hoisted(() => ({ cuenta: vi.fn(), contexto: vi.fn(), solicitar: vi.fn<typeof fetch>() }));
 vi.mock("../../src/lib/familia/cuenta", () => ({ cuentaActual: mocks.cuenta }));
@@ -84,4 +84,29 @@ it("borrar envía solo el id y devuelve el estado", async () => {
 it("una respuesta de lectura deforme no se acepta", async () => {
   mocks.solicitar.mockImplementation(async (u) => String(u).endsWith("/guardar_frase_examen") ? Response.json(id(40)) : Response.json({ conteo: { diaria: "1" }, propias: [] }));
   expect(await guardarFraseExamenAccion(familia, cuenta, frase())).toEqual({ ok: false, motivo: "conexion" });
+});
+
+it.each([
+  // [mías, otras, cupo] → [menor, mayor]
+  [0, 0, 50, 25, 25], [24, 25, 50, 25, 25], [30, 5, 50, 30, 30], [5, 30, 50, 20, 20], [25, 25, 50, 25, 25],
+  [0, 0, 20, 10, 10], [0, 0, 15, 7, 8], [7, 7, 15, 7, 8], [8, 3, 15, 8, 8], [3, 8, 15, 7, 7], [0, 15, 15, 0, 0],
+])("reparto: %i propias y %i de la otra persona de un cupo de %i", (mias, otras, cupo, menor, mayor) => {
+  expect(parteExamen(mias, otras, cupo)).toEqual([menor, mayor]);
+});
+it("las dos partes siempre suman 50, se mire desde quien se mire", () => {
+  for (let a = 0; a <= 50; a++) for (let b = 0; a + b <= 50; b++) {
+    const mia = parteExamen(a, b, 50)[1], suya = parteExamen(b, a, 50)[1];
+    expect(mia + suya).toBe(50); expect(mia).toBeGreaterThanOrEqual(a);
+  }
+});
+it("separa lo propio y propone primero los grupos donde falta la parte propia", () => {
+  const suyo = conteoPropio([...Array(10).fill({ grupo: "diaria" as const }), { grupo: "voz" as const }]);
+  expect(suyo).toEqual({ diaria: 10, voz: 1, coordinacion: 0 });
+  const c = { diaria: 12, voz: 4, coordinacion: 0 };
+  expect(repartoExamen(c, suyo)).toEqual({ mias: 11, otras: 5, miParte: 25, suParte: 25, listo: false });
+  expect(miGrupoListo(c, suyo, "diaria")).toBe(true);
+  expect(miGrupoSugerido(c, suyo)).toBe("voz");
+  // Con 25 propias termina su parte, aunque el examen siga abierto.
+  expect(repartoExamen({ diaria: 10, voz: 8, coordinacion: 7 }, { diaria: 10, voz: 8, coordinacion: 7 })).toMatchObject({ mias: 25, otras: 0, listo: true });
+  expect(miGrupoSugerido({ diaria: 20, voz: 15, coordinacion: 15 }, suyo)).toBeNull();
 });

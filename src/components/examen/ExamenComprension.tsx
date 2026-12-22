@@ -6,7 +6,8 @@ import { Boton } from "@/components/interfaz/Elementos";
 import { GrabadoraVoz } from "@/components/laboratorio/GrabadoraVoz";
 import { useDictado } from "@/components/voz/useDictado";
 import { borrarFraseExamenAccion, guardarFraseExamenAccion } from "@/app/familia/examen-acciones";
-import { CUPOS_EXAMEN, GRUPOS_EXAMEN, INTENCIONES_EXAMEN, LARGO_MAXIMO_EXAMEN, MAX_ACCIONES_EXAMEN, TIPOS_EXAMEN, grupoCompleto, grupoSugerido, totalExamen,
+import { CUPOS_EXAMEN, GRUPOS_EXAMEN, INTENCIONES_EXAMEN, LARGO_MAXIMO_EXAMEN, MAX_ACCIONES_EXAMEN, TIPOS_EXAMEN, TOPE_PROPIO_EXAMEN, TOTAL_EXAMEN, conteoPropio, grupoCompleto,
+  grupoSugerido, miGrupoListo, miGrupoSugerido, parteExamen, repartoExamen, totalExamen,
   type GrupoExamen, type IntencionExamen, type TipoExamen } from "@/core/usecases/examen";
 import type { EstadoExamen } from "@/data/examen-supabase";
 import { examen as t } from "@/mensajes/es-CL";
@@ -59,7 +60,7 @@ export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integran
   const [estado, setEstado] = useState(inicial);
   const [sello,setSello]=useState(inicialSello);
   const [hojas, setHojas] = useState(inicial.propias.length === 0);
-  const [grupo, setGrupo] = useState<GrupoExamen | null>(grupoSugerido(inicial.conteo));
+  const [grupo, setGrupo] = useState<GrupoExamen | null>(miGrupoSugerido(inicial.conteo, conteoPropio(inicial.propias)));
   const [texto, setTexto] = useState("");
   const [intencion, setIntencion] = useState<IntencionExamen | null>(null);
   const [acciones, setAcciones] = useState<Accion[]>([accionVacia()]);
@@ -67,6 +68,8 @@ export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integran
   const [ocupada, iniciar] = useTransition();
   const campo = useRef<HTMLTextAreaElement>(null);
   const voz = useDictado({ bloqueado: ocupada, alFinal: (frase) => { if (frase) setTexto(previo => [previo.trimEnd(), frase].filter(Boolean).join(" ")); } });
+  const [seguir, setSeguir] = useState(false);
+  const propio = conteoPropio(estado.propias), reparto = repartoExamen(estado.conteo, propio);
   const total = totalExamen(estado.conteo), completo = grupoSugerido(estado.conteo) === null;
   const listo = !!grupo && !grupoCompleto(estado.conteo, grupo) && texto.trim().length > 0 && texto.length <= LARGO_MAXIMO_EXAMEN && !!intencion && acciones.every(a => a.tipo !== null);
 
@@ -85,9 +88,10 @@ export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integran
         if (!r.ok) { setAviso({ tipo: "error", texto: t.errores[r.motivo] }); return; }
         setEstado(r.estado);
         setTexto(""); setIntencion(null); setAcciones([accionVacia()]);
-        if (grupo && grupoCompleto(r.estado.conteo, grupo)) setGrupo(grupoSugerido(r.estado.conteo));
+        const suyas = conteoPropio(r.estado.propias), ahora = repartoExamen(r.estado.conteo, suyas);
+        if (grupo && (grupoCompleto(r.estado.conteo, grupo) || miGrupoListo(r.estado.conteo, suyas, grupo))) setGrupo(miGrupoSugerido(r.estado.conteo, suyas));
         const n = totalExamen(r.estado.conteo);
-        setAviso({ tipo: "ok", texto: n >= 50 ? t.completo : t.guardada(n) });
+        setAviso({ tipo: "ok", texto: n >= 50 ? t.completo : t.guardada(n, ahora.mias, ahora.miParte) });
         campo.current?.focus();
       } catch { setAviso({ tipo: "error", texto: t.errores.conexion }); }
     });
@@ -96,14 +100,19 @@ export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integran
     try {
       const r = await borrarFraseExamenAccion(familiaId, cuentaId, id);
       if (!r.ok) { setAviso({ tipo: "error", texto: t.errores[r.motivo] }); return; }
-      setEstado(r.estado); if (!grupo) setGrupo(grupoSugerido(r.estado.conteo)); setAviso({ tipo: "ok", texto: t.borrada });
+      setEstado(r.estado); if (!grupo || grupoCompleto(r.estado.conteo, grupo)) setGrupo(miGrupoSugerido(r.estado.conteo, conteoPropio(r.estado.propias))); setAviso({ tipo: "ok", texto: t.borrada });
     } catch { setAviso({ tipo: "error", texto: t.errores.conexion }); }
   });
 
   const progreso = <div className={e.progreso}>
-    <p className={e.cifra}>{t.progreso(total)}</p>
-    <div className={e.barra} role="progressbar" aria-label={t.progreso(total)} aria-valuemin={0} aria-valuemax={50} aria-valuenow={total}><span style={{ width: `${total * 2}%` }} /></div>
-    <ul className={e.cupos}>{GRUPOS_EXAMEN.map(g => <li key={g}><span>{t.grupos[g].nombre}</span><span>{t.cupo(estado.conteo[g], CUPOS_EXAMEN[g])}</span></li>)}</ul>
+    <p className={e.cifra}>{t.llevas(reparto.mias, reparto.miParte)}</p>
+    <div className={e.barra} role="progressbar" aria-label={t.llevas(reparto.mias, reparto.miParte)} aria-valuemin={0} aria-valuemax={reparto.miParte} aria-valuenow={reparto.mias}><span style={{ width: `${reparto.miParte ? Math.min(100, reparto.mias / reparto.miParte * 100) : 100}%` }} /></div>
+    <ul className={e.cupos}>
+      <li><span>{t.otraPersona}</span><span>{t.cupo(reparto.otras, reparto.suParte)}</span></li>
+      <li><span>{t.entreLasDos}</span><span>{t.progreso(total)}</span></li>
+    </ul>
+    {!sello && Math.max(reparto.mias, reparto.otras) > TOPE_PROPIO_EXAMEN && <p className={l.nota}>{t.errores.participacion}</p>}
+    <ul className={e.cupos}>{GRUPOS_EXAMEN.map(g => <li key={g}><span>{t.grupos[g].nombre}</span><span>{t.cupoPropio(propio[g], ...parteExamen(propio[g], estado.conteo[g] - propio[g], CUPOS_EXAMEN[g]))} · {t.cupoTotal(estado.conteo[g], CUPOS_EXAMEN[g])}</span></li>)}</ul>
   </div>;
 
   if (hojas) return <div className={s.pila}>{progreso}<Hojas cerrar={() => setHojas(false)} /></div>;
@@ -112,11 +121,17 @@ export function ExamenComprension({ familiaId, cuentaId, hoy, personas, integran
     {progreso}
     <Boton texto onClick={() => setHojas(true)}>{t.verHojas}</Boton>
     {aviso && <p className={`${l.estado} ${aviso.tipo === "error" ? l.error : ""}`} role={aviso.tipo === "error" ? "alert" : "status"}>{aviso.texto}</p>}
-    {(completo||sello)&&<SelloExamen familiaId={familiaId} cuentaId={cuentaId} sello={sello} cambiar={setSello} retirado={r=>{setSello(null);setEstado(r);setGrupo(grupoSugerido(r.conteo));setAviso({tipo:"ok",texto:t.sello.retirado});}}/>}
-    {!completo && !sello && <section className={l.tarjeta} aria-label={t.frase}>
+    {(completo||sello)&&<SelloExamen familiaId={familiaId} cuentaId={cuentaId} sello={sello} cambiar={setSello} retirado={r=>{setSello(null);setEstado(r);setSeguir(false);setGrupo(grupoSugerido(r.conteo));setAviso({tipo:"ok",texto:t.sello.retirado});}}/>}
+    {!completo && !sello && reparto.listo && (!seguir || reparto.mias >= TOPE_PROPIO_EXAMEN) && <section className={l.tarjeta} aria-label={t.parteLista}>
+      <h2 className={l.titulo}>{t.parteLista}</h2>
+      <p className={l.bajada}>{t.parteFaltan(TOTAL_EXAMEN - total)}</p>
+      {reparto.mias < TOPE_PROPIO_EXAMEN && <Boton texto onClick={() => setSeguir(true)}>{t.escribirMas}</Boton>}
+    </section>}
+    {!completo && !sello && (!reparto.listo || seguir && reparto.mias < TOPE_PROPIO_EXAMEN) && <section className={l.tarjeta} aria-label={t.frase}>
       <Elegir leyenda={t.grupo} noLoDice={false} valor={grupo} cambiar={setGrupo}
         opciones={GRUPOS_EXAMEN.filter(g => !grupoCompleto(estado.conteo, g)).map(g => ({ valor: g, texto: t.grupos[g].nombre }))} />
       {grupo && <p className={l.nota}>{t.grupos[grupo].ayuda}</p>}
+      {grupo && !reparto.listo && miGrupoListo(estado.conteo, propio, grupo) && <p className={l.nota}>{t.grupoTuyoListo}</p>}
       <label className={e.campo}>
         <span className={e.etiqueta}>{t.frase}</span>
         <span className={l.nota}>{t.fraseAyuda}</span>

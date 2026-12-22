@@ -514,9 +514,14 @@ class REST(BaseHTTPRequestHandler):
             with lock:estado,datos=rpc_examen(ruta.path.rsplit("/",1)[1],d)
             self.responder_json(estado,datos);return
         if ruta.path == "/qa/examen-relleno":
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])) or b"{}")
             with lock:
                 examen_frases.clear();globals()["examen_sello"]=None
-                for n in range(49):
+                # Con «propias» y «otras» reparte los grupos en 20/15/15 por turno; sin ellas, el relleno de 49 de siempre.
+                grupos=[g for g,c in CUPOS_EXAMEN.items() for _ in range(c)] if "propias" in d else []
+                for n in range(d.get("propias",0)+d.get("otras",0)):
+                    examen_frases.append(dict(id=str(uuid.uuid4()),integrante_id=ANA_ENTENDI if n<d["propias"] else PABLO_ENTENDI,grupo=grupos[(n*7)%50],texto="Dato ficticio de reparto "+str(n),intencion="nota",elementos=[dict(tipo="nota",persona_a_cargo_id=None,ejecutor_id=None,ambito_id=None,plazo_fecha=None,plazo_hora=None)],escrita_el="2026-12-15"))
+                for n in range(0 if grupos else 49):
                     examen_frases.append(dict(id=str(uuid.uuid4()),integrante_id=ANA_ENTENDI if n<10 else PABLO_ENTENDI,grupo="diaria" if n<20 else "voz" if n<35 else "coordinacion",texto="Dato ficticio de prueba "+str(n),intencion="nota",elementos=[dict(tipo="nota",persona_a_cargo_id=None,ejecutor_id=None,ambito_id=None,plazo_fecha=None,plazo_hora=None)],escrita_el="2026-12-15"))
             self.responder_json(200,{});return
         if ruta.path == "/qa/examen":
