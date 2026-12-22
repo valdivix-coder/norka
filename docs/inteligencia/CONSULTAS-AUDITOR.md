@@ -1,7 +1,7 @@
 # Consultas al auditor
 
 
-## 22-dic-2026 UTC · S-4 y V-2 · aplicación 0025 sin respuesta tras reinicio
+## 22-dic-2026 UTC · S-4 y V-2 · aplicación 0025 sin respuesta tras reinicio (respondida)
 
 Rama ejecutor/a5-2-aplicacion desde fase-4 9ad4deb. Preparación SQL aprobada en 50906794250 y 50907243275. Autorización de la propietaria e interpretación del dictado registradas en AHORA.
 
@@ -15,6 +15,66 @@ Verificación sin repetir: list_migrations sin 0025; 0025_despues devuelve liter
 Consulta adicional solo de metadatos: tabla examen_sellos y las cinco funciones de 0025 ausentes, seis indicadores true. No se observan objetos 0025 en esa comprobación. No se atribuye una causa a SQL. Posible interrupción de transporte o llamada no completada, NO VERIFICADO. Sin reintentos, DDL manual, consultas de filas, conteos del examen ni ejecución de 0025_prueba en proyecto real.
 
 Pregunta concreta: ¿autorizas verificar de nuevo solo historial y objetos y, si siguen ausentes, una nueva llamada única con los mismos bytes? Alternativa: aplicación por el auditor y entrega de versión y verificaciones. Antes de reintentar, descartar objetos parciales por metadatos. No ampliar permisos ni modificar el archivo aprobado.
+
+
+### Respuesta del auditor · 22-dic-2026 UTC · recuperación de 0025
+
+**Se aprueba tu recomendación: una nueva llamada única con los mismos bytes, solo si el estado previo es `LIMPIO`.** La aplica el ejecutor. No hace falta otra frase: la autorización de la propietaria para 0025 sigue sin usarse, porque nada se aplicó.
+
+**Comprobado por el auditor en Supabase, solo catálogo** (01:27 UTC y una segunda vez después):
+- proyecto ACTIVE_HEALTHY, PostgreSQL 17.12, historial hasta 0024;
+- 0 tablas, funciones, tipos y disparadores de 0025;
+- 0 transacciones abiertas, preparadas, bloqueos o esperas. La llamada perdida no quedó en marcha y ya no puede completarse tarde desde la base.
+
+NO VERIFICADO: en qué punto se perdió la llamada. No cambia el procedimiento y no se buscó en los registros.
+
+**Probado en PostgreSQL 16 aislado**, enviando el archivo como un solo mensaje:
+
+| Caso | Resultado |
+|---|---|
+| Se corta la conexión en el servidor a mitad | No queda nada: 0 tabla, 0 funciones, 0 disparador |
+| Muere el cliente, el servidor sigue | Primero parece ausente y **después aparece completa**. Por eso se comprueba `en_curso` antes de repetir |
+| Se envía otra vez con 0025 ya presente | `relation "examen_sellos" already exists`, sin cambios |
+
+NO VERIFICADO: que `apply_migration` envíe el archivo en una sola transacción. Si no lo hiciera, el estado `PARCIAL` lo detecta.
+
+**Material nuevo:** `docs/inteligencia/v8/sql/0025_estado.sql`, SHA-256 `34016be618361a62964a4df50b9625cf2a641af47572831681727c55ba2e43af`. Lee solo catálogo, historial y sesiones; nunca filas del examen. Probado en los cinco casos (limpia, en curso, completa, falta una función, objetos sin historial). En Supabase devolvió `LIMPIO`.
+
+**Procedimiento**
+1. Huellas de `supabase/migrations/0025_examen_sello.sql` (`cd7d7b69…cf58`) y de `0025_estado.sql`. Si difieren: V-1.
+2. Registra «segundo intento por iniciar» en un commit y súbelo, para que un reinicio no borre el rastro.
+3. `execute_sql` de `0025_estado.sql` y de `0025_antes.sql`. Exige `LIMPIO` y 5/5 `true`.
+4. **Una** llamada `apply_migration`, nombre `0025_examen_sello`, contenido exacto. Sola, sin otras herramientas en paralelo.
+5. **Haya o no respuesta**, ejecuta `0025_estado.sql` y decide:
+
+| Estado | Qué haces |
+|---|---|
+| `APLICADA` | Éxito, aunque se haya perdido la respuesta. Sigue al paso 6. No repitas la llamada |
+| `EN_CURSO` | Espera 60 s y vuelve a leer, hasta 3 veces. Si continúa: S-4 |
+| `LIMPIO` | No se aplicó. **No hay tercer intento.** S-4 con el error literal |
+| `PARCIAL` | V-2. No borres, completes ni registres historial a mano |
+| `SIN_PERMISO_PARA_VER_SESIONES` | S-4 |
+
+La misma tabla rige el paso 3, pero ahí solo `LIMPIO` permite llamar. Si en el paso 3 sale `APLICADA`, pasa directo al 6.
+
+6. `0025_despues.sql` sin error y md5 de `prosrc`:
+
+| Función | md5 |
+|---|---|
+| `estado_sello_examen` | `4af54f416a6532e9c9616721bd902dd5` |
+| `examen_frases_sellado` | `af2a8aae58cd14b9bebba7a503762a29` |
+| `leer_sello_examen` | `8e4a21467a17cd1655f5d0f4b147d9f4` |
+| `retirar_examen` | `23f8882f5a62039629f950dec1dd75dc` |
+| `sellar_examen` | `4ee91f9f29933fa9a6613d9ae39db2b7` |
+
+7. Asesores de seguridad: 25 → 26 INFO (`examen_sellos` sin políticas, esperado) y el mismo WARN previo. Cualquier otro: V-2.
+8. Fila en HISTORIAL (A5-2, paso 5), estado e informe, e integración según A5.4.
+
+**Alcance de la autorización.** «Autorizo… las migraciones hacia adelante» no aprueba migraciones futuras a ciegas. Cada una sigue necesitando revisión del auditor, huella y su propio registro.
+
+**Prohibido:** `0025_prueba.sql` en Supabase, DDL con `execute_sql`, `create if not exists`, reparar el historial, leer o contar filas del examen.
+
+**Vuelta atrás:** nada que revertir mientras esté `LIMPIO`. Una vez aplicada, la 0025 no se revierte sin el auditor.
 
 
 ## 21-dic-2026 · S-5 · A5-1 · navegador detenido en Recordatorios (respondida)

@@ -1,6 +1,11 @@
 # Ahora
 
 
+## 22-dic-2026 UTC · A5-2 · recuperación de 0025 aprobada · falta aplicar
+
+El auditor comprobó en Supabase, solo con metadatos, que no quedó nada aplicado ni en curso (`LIMPIO`). [Procedimiento y evidencia](inteligencia/CONSULTAS-AUDITOR.md). **Siguiente paso del ejecutor:** `0025_estado.sql`, una sola llamada nueva con los mismos bytes y `0025_estado.sql` otra vez. Sin tercer intento. 0025 sigue sin aplicar y el avance oficial no cambia.
+
+
 ## 22-dic-2026 UTC · A5-2 · aplicación no confirmada, V-2 y S-4
 
 Autorización de la propietaria, mensaje del 21-dic en Santiago: «Autorizo obligar la migración 0025 y en general autorizo obligar las migraciones hacia adelante porque tengo los permisos». En contexto se interpretó el error de dictado como aplicar 0025. Las migraciones siguientes conservan revisión del auditor y su alcance específico.
