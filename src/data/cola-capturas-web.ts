@@ -1,29 +1,54 @@
 import type { CapturaPendiente } from "../core/domain/captura";
 import type { ColaCapturas } from "../core/ports/captura";
 const llave=(p:CapturaPendiente)=>[p.cuentaId,p.familiaId,p.id].join(":");
-async function abrir():Promise<IDBDatabase> {
+const CAPTURAS={base:"norka-capturas",almacen:"pendientes"};
+// El turno de cada captura vive aparte ({llave, secuencia}, sin texto): la captura guardada conserva su forma
+// y una versión anterior de la app puede leer y vaciar la cola. public/sin-conexion.js usa las mismas dos bases.
+const ORDEN={base:"norka-capturas-orden",almacen:"orden"};
+type Turno={llave:string;secuencia:number};
+async function abrir({base,almacen}=CAPTURAS):Promise<IDBDatabase> {
   return new Promise((resolve,reject)=>{
-    const r=indexedDB.open("norka-capturas",1);
-    r.onupgradeneeded=()=>r.result.createObjectStore("pendientes",{keyPath:"llave"});
+    const r=indexedDB.open(base,1);
+    r.onupgradeneeded=()=>r.result.createObjectStore(almacen,{keyPath:"llave"});
     r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);
     r.onblocked=()=>reject(new Error("ALMACEN_BLOQUEADO"));
   });
 }
-async function operacion<T>(modo:IDBTransactionMode, hacer:(s:IDBObjectStore)=>IDBRequest<T>):Promise<T>{
-  const db=await abrir();
+async function operacion<T>(modo:IDBTransactionMode, hacer:(s:IDBObjectStore)=>IDBRequest<T>,donde=CAPTURAS):Promise<T>{
+  const db=await abrir(donde);
   try{return await new Promise<T>((resolve,reject)=>{
-    const tx=db.transaction("pendientes",modo);const r=hacer(tx.objectStore("pendientes"));
+    const tx=db.transaction(donde.almacen,modo);const r=hacer(tx.objectStore(donde.almacen));
     tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
   });}finally{db.close();}
 }
+/** Da el turno siguiente, o conserva el que ya tenía. Leer y escribir en una transacción evita turnos repetidos entre pestañas. */
+async function darTurno(clave:string){
+  try{await operacion("readwrite",s=>{
+    const r=s.getAll() as IDBRequest<Turno[]>;
+    r.onsuccess=()=>{
+      if(r.result.some(t=>t.llave===clave))return;
+      s.put({llave:clave,secuencia:r.result.reduce((n,t)=>Math.max(n,t.secuencia),0)+1});
+    };
+    return r;
+  },ORDEN);}catch{/* Guardar la captura importa más que su turno: sin él, va primero. */}
+}
+async function soltarTurno(clave:string){
+  try{await operacion("readwrite",s=>s.delete(clave),ORDEN);}catch{/* Un turno suelto no afecta a la cola. */}
+}
+async function turnos():Promise<Map<string,number>>{
+  try{return new Map((await operacion("readonly",s=>s.getAll() as IDBRequest<Turno[]>,ORDEN)).map(t=>[t.llave,t.secuencia]));}
+  catch{return new Map();}
+}
 export const colaCapturasWeb:ColaCapturas={
-  async guardar(p){await operacion("readwrite",s=>s.put({...p,llave:llave(p)}));},
+  async guardar(p){await darTurno(llave(p));await operacion("readwrite",s=>s.put({...p,llave:llave(p)}));},
   async listar(cuentaId,familiaId){
     const prefijo=cuentaId+":"+familiaId+":";
     const r=await operacion("readonly",s=>s.getAll(IDBKeyRange.bound(prefijo,prefijo+"\uffff"))) as (CapturaPendiente & {llave:string})[];
-    return r.filter(p=>p.cuentaId===cuentaId&&p.familiaId===familiaId).map(({id,texto,origen,cuentaId,familiaId})=>({id,texto,origen,cuentaId,familiaId}));
+    const turno=await turnos(),de=(p:{llave:string})=>turno.get(p.llave)??0;
+    // Orden de escritura. Las entradas sin turno (anteriores a este cambio) van primero y, entre ellas, por llave.
+    return r.filter(p=>p.cuentaId===cuentaId&&p.familiaId===familiaId).sort((a,b)=>de(a)-de(b)).map(({id,texto,origen,cuentaId,familiaId})=>({id,texto,origen,cuentaId,familiaId}));
   },
-  async quitar(p){await operacion("readwrite",s=>s.delete(llave(p)));},
+  async quitar(p){await operacion("readwrite",s=>s.delete(llave(p)));await soltarTurno(llave(p));},
 };
 
 // Borradores sin destino: nunca se sincronizan automáticamente.
@@ -33,10 +58,13 @@ export async function listarBorradoresLocales(){
   return colaCapturasWeb.listar(destinoBorradorLocal,destinoBorradorLocal);
 }
 export async function asignarBorradorLocal(id:string,cuentaId:string,familiaId:string):Promise<boolean>{
+  const original=llave({cuentaId:destinoBorradorLocal,familiaId:destinoBorradorLocal,id,texto:"",origen:"texto"});
+  const nueva=llave({cuentaId,familiaId,id,texto:"",origen:"texto"});
+  await darTurno(nueva);
   const db=await abrir();
-  try{return await new Promise<boolean>((resolve,reject)=>{
+  let hecho=false;
+  try{return hecho=await new Promise<boolean>((resolve,reject)=>{
     const tx=db.transaction("pendientes","readwrite"),s=tx.objectStore("pendientes");
-    const original=llave({cuentaId:destinoBorradorLocal,familiaId:destinoBorradorLocal,id,texto:"",origen:"texto"});
     let movido=false;
     const r=s.get(original);
     r.onsuccess=()=>{
@@ -46,5 +74,5 @@ export async function asignarBorradorLocal(id:string,cuentaId:string,familiaId:s
       s.put({...nuevo,llave:llave(nuevo)});s.delete(original);movido=true;
     };
     tx.oncomplete=()=>resolve(movido);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
-  });}finally{db.close();}
+  });}finally{db.close();if(hecho)await soltarTurno(original);}
 }

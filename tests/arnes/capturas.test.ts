@@ -52,4 +52,14 @@ describe("Captura 2.2/2.3",()=>{
     }) as typeof fetch});
     expect((await guardarCaptura(p,a)).captura_id).toBe(id);
   });
+  it("A5-5 envía en el orden de la cola, en tandas de cinco y dos, sin perder ni repetir",async()=>{
+    // Identificadores decrecientes: el orden lo pone la cola, no el identificador.
+    let filas=Array.from({length:7},(_,n)=>({...p,id:`00000000-0000-4000-8000-${String(9-n).padStart(12,"0")}`}));
+    const escritas=filas.map(e=>e.id),recibidas:string[]=[];
+    const cola={guardar:async()=>{},listar:async()=>filas,quitar:async(d:CapturaPendiente)=>{filas=filas.filter(x=>x!==d);}};
+    const almacen={guardar:async(d:typeof p)=>{recibidas.push(d.id);return {captura_id:d.id,tarea_id:d.id};}};
+    expect(await sincronizarCapturas(cola,"a","f",almacen,5)).toMatchObject({enviadas:5,pendientes:2});
+    expect(await sincronizarCapturas(cola,"a","f",almacen,5)).toMatchObject({enviadas:2,pendientes:0});
+    expect(recibidas).toEqual(escritas);
+  });
 });

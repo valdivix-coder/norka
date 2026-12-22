@@ -1716,7 +1716,18 @@ Para cada tarea van, en orden, los archivos autorizados (ningún otro), los paso
   - CI.
 - **Vuelta atrás:** revert. Las entradas con `secuencia` siguen siendo legibles por el código anterior, que ignora el campo.
 
+> **Como quedó (22-dic-2026, auditor).** Dos cambios respecto de lo escrito arriba:
+> 1. El turno no va dentro de la captura. `entendi.py` exige la forma exacta de lo guardado, y las pruebas no se cambian. Va en una base local aparte, `norka-capturas-orden` (`{llave, secuencia}`), y se asigna en una sola transacción de esa base. Una versión anterior de la app puede leer y vaciar la cola.
+> 2. `public/sin-conexion.js` también escribe en la cola y no estaba en la lista. Da el mismo turno, y `norka-sw.js` sube la versión de su caché.
+
 #### A5-6 · Día de captura y reanudación (R6)
+
+> **Corrección (22-dic-2026, auditor). Prevalece sobre lo que sigue.** `listar` y `asignarBorradorLocal` devuelven solo cinco campos: `capturadaEl` se perdería, y como toda captura pasa por la cola, todas quedarían en «Por revisar». Por eso:
+> - se autorizan además `src/data/cola-capturas-web.ts`, `public/sin-conexion.js`, `public/norka-sw.js` y `tests/navegador/cola-orden.py` (solo agregar);
+> - `capturadaEl` se guarda en el registro del turno (`{llave, secuencia, capturadaEl}`), no en la captura, y `listar` lo devuelve;
+> - al adoptar un borrador se conserva el día en que se escribió, no el de la adopción;
+> - la pantalla sin conexión calcula el mismo día de Santiago;
+> - prueba nueva: `capturadaEl` sobrevive a guardar, recargar, adoptar y sincronizar, y una captura en línea del mismo día se interpreta como hoy.
 
 - **Archivos autorizados:**
   - `src/core/domain/captura.ts`: `CapturaPendiente` y `EntradaCaptura` suman `capturadaEl?: string`, opcional y aditivo;

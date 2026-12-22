@@ -25,19 +25,31 @@
     $("ayuda").textContent=destino?ayudaConDestino:ayudaSinDestino;
     return destino;
   }
-  function abrir(){
+  const capturas={base:"norka-capturas",almacen:"pendientes"},orden={base:"norka-capturas-orden",almacen:"orden"};
+  function abrir({base,almacen}){
     return new Promise((resolve,reject)=>{
-      const r=indexedDB.open("norka-capturas",1);
-      r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains("pendientes"))r.result.createObjectStore("pendientes",{keyPath:"llave"});};
+      const r=indexedDB.open(base,1);
+      r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(almacen))r.result.createObjectStore(almacen,{keyPath:"llave"});};
       r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error("bloqueado"));
     });
   }
-  async function operar(modo,hacer){
-    const db=await abrir();
+  async function operar(modo,hacer,donde=capturas){
+    const db=await abrir(donde);
     try{return await new Promise((resolve,reject)=>{
-      const tx=db.transaction("pendientes",modo),r=hacer(tx.objectStore("pendientes"));
+      const tx=db.transaction(donde.almacen,modo),r=hacer(tx.objectStore(donde.almacen));
       tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
     });}finally{db.close();}
+  }
+  // Mismo turno que src/data/cola-capturas-web.ts: las capturas se envían en el orden en que se escribieron.
+  async function darTurno(llave){
+    try{await operar("readwrite",s=>{
+      const r=s.getAll();
+      r.onsuccess=()=>{
+        if(r.result.some(t=>t.llave===llave))return;
+        s.put({llave,secuencia:r.result.reduce((n,t)=>Math.max(n,t.secuencia),0)+1});
+      };
+      return r;
+    },orden);}catch{/* La captura se guarda igual. */}
   }
   const sinDestino={cuentaId:"sin-contexto",familiaId:"sin-contexto"};
   async function contar(){
@@ -79,7 +91,9 @@
     ocupada=true;$("guardar").disabled=true;
     try{
       const id=crypto.randomUUID(),p={id,texto,origen:"texto",cuentaId:destino.cuentaId,familiaId:destino.familiaId};
-      await operar("readwrite",s=>s.put({...p,llave:[p.cuentaId,p.familiaId,p.id].join(":")}));
+      const llave=[p.cuentaId,p.familiaId,p.id].join(":");
+      await darTurno(llave);
+      await operar("readwrite",s=>s.put({...p,llave}));
       $("texto").value="";$("estado").textContent=destino===sinDestino?"Borrador guardado en este teléfono. Confirma su destino al entrar.":"Guardada en este teléfono. Se enviará cuando sea posible.";
       await contar().catch(()=>{});
     }catch{$("estado").textContent="No se pudo guardar. Conservamos el texto: vuelve a intentarlo.";}

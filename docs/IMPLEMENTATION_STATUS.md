@@ -1,5 +1,21 @@
 # Estado de la implementación
 
+## 22-dic-2026 UTC · A5-5 · capturas sin conexión en orden
+
+Autorizada por la propietaria. Las capturas pendientes se envían en el orden en que se escribieron; antes dependía de un identificador al azar.
+
+- **App y pantalla «Sin conexión».** Las dos escriben en la misma cola y dan el turno del mismo modo. La segunda no figuraba en la instrucción.
+- **Dónde va el turno.** En una base local aparte (`norka-capturas-orden`), sin texto. La captura guardada conserva su forma y las pruebas existentes quedan intactas.
+- **Si el turno falla,** la captura se guarda igual. Las que ya estaban en espera van primero.
+- **Sin cambios** en la base de datos, el examen, la interpretación ni las pantallas.
+
+**Evidencia.** `tests/navegador/cola-orden.py` (nueva): orden inverso, dos pestañas, escrituras simultáneas, recarga, otra familia y otra cuenta, entrada antigua, pantalla sin conexión, borradores y falla del turno. Con el código anterior falla (`[2, 9]`); con el nuevo pasa. `tests/arnes/capturas.test.ts` suma la tanda 5+2.
+
+**Límite.** NO VERIFICADO en un iPhone físico: se comprueba escribiendo dos capturas en modo avión y reconectando.
+
+**Prueba inestable anterior.** En local, `captura.py` línea 61 falla a veces porque observa otra petición: 2 de 4 intentos con 805b561 y 3 de 4 con este cambio. No se modificó la prueba. La puerta es el CI.
+
+También se corrigió la instrucción de A5-6 en `docs/inteligencia/ENCARGO-IA-V8.md`. Avance oficial sin cambios. Siguiente: A5-6. Vuelta atrás: `git revert`; las capturas en espera siguen legibles.
 
 ## 22-dic-2026 UTC · Examen V8-8 · reparto 25 y 25 visible
 
