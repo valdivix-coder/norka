@@ -1,6 +1,15 @@
 # Estado de la implementación
 
 
+## 22-dic-2026 UTC · A5-2 · aplicación no confirmada, V-2 y S-4
+
+Autorización de la propietaria, mensaje del 21-dic en Santiago: «Autorizo obligar la migración 0025 y en general autorizo obligar las migraciones hacia adelante porque tengo los permisos». En contexto se interpretó el error de dictado como aplicar 0025. Las migraciones siguientes conservan revisión del auditor y su alcance específico.
+
+Antes de aplicar: historial hasta 0024 y 0025_antes con cinco true. Huella del texto enviado cd7d7b69c4b066b38cd51e450677c298b977704f421541ea428c8a887b43cf58, idéntica al archivo aprobado. Una sola llamada apply_migration, name 0025_examen_sello. El entorno de herramientas se reinició sin devolver su resultado. No se repitió la llamada.
+
+Después del reinicio: list_migrations no incluye 0025; 0025_despues falló con QA_0025_FUNCION public.sellar_examen(uuid,uuid,text,jsonb). No hay aplicación confirmada. Detención V-2 y consulta S-4, sin reparación SQL ni reversión. No se ejecutó 0025_prueba en Supabase. Ninguna lectura ni conteo de tablas del examen. Sin Gemini ni datos reales. Avance 43 %, 11/30, 8/12. No avanzar A5-4. Próximo: auditor decide la recuperación; A5-3 permanece independiente, para otra respuesta. Reversión del registro documental por commit nuevo; ninguna reversión de base sin auditor.
+
+
 ## 21-dic-2026 · A5-2 · copia de 0025, aplicación pendiente
 
 Cuatro archivos copiados byte a byte, huellas A5.9 idénticas. CI sql-fase-2 incorpora 0025_despues y 0025_prueba antes de semana_simulada. Código de preparación a59eba6. [SQL 50906794250](https://github.com/valdivix-coder/norka/actions/runs/50906794250) success en PostgreSQL 17, con las tres líneas QA 0025 exigidas. Arnés local 1136/1136. Sin código consumidor. No se aplicó la migración por faltar AUT-1. No se consultaron ni contaron tablas del examen. HISTORIAL no registra aplicación inexistente. Integrar únicamente con arnés y SQL verdes. Sin cambios visuales de aplicación, Gemini ni datos reales. Avance intacto 43 %, 11/30 y 8/12.

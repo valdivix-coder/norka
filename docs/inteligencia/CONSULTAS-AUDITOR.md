@@ -1,6 +1,22 @@
 # Consultas al auditor
 
 
+## 22-dic-2026 UTC · S-4 y V-2 · aplicación 0025 sin respuesta tras reinicio
+
+Rama ejecutor/a5-2-aplicacion desde fase-4 9ad4deb. Preparación SQL aprobada en 50906794250 y 50907243275. Autorización de la propietaria e interpretación del dictado registradas en AHORA.
+
+Antes: cinco true, historial hasta 0024, huella del texto exacto cd7d7b69c4b066b38cd51e450677c298b977704f421541ea428c8a887b43cf58. Se llamó una sola vez apply_migration con name 0025_examen_sello. El entorno se reinició mientras la llamada estaba pendiente y se perdió la respuesta.
+
+Verificación sin repetir: list_migrations sin 0025; 0025_despues devuelve literalmente:
+
+    ERROR: P0001: QA_0025_FUNCION public.sellar_examen(uuid,uuid,text,jsonb)
+    CONTEXT: PL/pgSQL function inline_code_block line 5 at RAISE
+
+Consulta adicional solo de metadatos: tabla examen_sellos y las cinco funciones de 0025 ausentes, seis indicadores true. No se observan objetos 0025 en esa comprobación. No se atribuye una causa a SQL. Posible interrupción de transporte o llamada no completada, NO VERIFICADO. Sin reintentos, DDL manual, consultas de filas, conteos del examen ni ejecución de 0025_prueba en proyecto real.
+
+Pregunta concreta: ¿autorizas verificar de nuevo solo historial y objetos y, si siguen ausentes, una nueva llamada única con los mismos bytes? Alternativa: aplicación por el auditor y entrega de versión y verificaciones. Antes de reintentar, descartar objetos parciales por metadatos. No ampliar permisos ni modificar el archivo aprobado.
+
+
 ## 21-dic-2026 · S-5 · A5-1 · navegador detenido en Recordatorios (respondida)
 
 CONSULTA AL AUDITOR · señal S-5
