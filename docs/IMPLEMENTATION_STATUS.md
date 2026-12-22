@@ -1,6 +1,13 @@
 # Estado de la implementación
 
 
+## 22-dic-2026 UTC · A5-3 · medición pura
+
+Copias exactas de medicion-examen.ts y su prueba, con las huellas de A5.9. La función devuelve conteos, conserva la serie histórica y agrega tipo, intención, omisiones, adicionales y las cifras de la barrera. No se modifica motor, contratos ni evaluación histórica. Prueba dirigida 13/13 y arnés local 1149/1149 en 99 archivos, TypeScript y ESLint limpios. Solo datos ficticios y de desarrollo. El arnés, CI e integración se registran con enlaces en el informe de cierre. No hay código que llame a la medición desde la app todavía.
+
+Sin migraciones, Gemini ni lectura o conteo de datos del examen. 0025 ya aplicada, versión 20261222015101. Avance 43 %, 11/30 y 8/12 V8 sin cambios. Siguiente A5-4, sellar, medir y retirar en la app; esperar esa pantalla aunque se completen las 50 frases. Ruta PDF de una página actualizada. Reversión de esta entrega mediante git revert en rama con CI, sin revertir 0025 ni borrar respuestas.
+
+
 ## 22-dic-2026 UTC · A5-2 cerrada · 0025 aplicada y verificada
 
 Recuperación aprobada en 41f8487. Segundo intento por iniciar registrado y publicado en e29bb57. Previo LIMPIO (sin sesiones ni bloqueos) y 0025_antes 5/5 true. Una sola nueva llamada apply_migration con los bytes aprobados, respuesta success. Estado posterior APLICADA: 1 tabla, 5 funciones, 1 disparador y 1 entrada de historial, sin actividad en curso. Versión real 20261222015101. 0025_despues sin error. Cinco md5 idénticos al dictamen. Asesores 25→26 INFO por examen_sellos sin políticas y el mismo WARN previo de protección de contraseñas filtradas. Ninguna consulta de filas o conteos del examen, ninguna ejecución de 0025_prueba en proyecto real.
