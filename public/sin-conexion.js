@@ -40,13 +40,15 @@
       tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
     });}finally{db.close();}
   }
-  // Mismo turno que src/data/cola-capturas-web.ts: las capturas se envían en el orden en que se escribieron.
+  // Mismo turno y mismo día de Santiago que src/data/cola-capturas-web.ts: se envían en el orden en que se
+  // escribieron y «mañana» se cuenta desde el día en que se escribió.
+  const diaCaptura=()=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
   async function darTurno(llave){
     try{await operar("readwrite",s=>{
       const r=s.getAll();
       r.onsuccess=()=>{
         if(r.result.some(t=>t.llave===llave))return;
-        s.put({llave,secuencia:r.result.reduce((n,t)=>Math.max(n,t.secuencia),0)+1});
+        s.put({llave,secuencia:r.result.reduce((n,t)=>Math.max(n,t.secuencia),0)+1,capturadaEl:diaCaptura()});
       };
       return r;
     },orden);}catch{/* La captura se guarda igual. */}

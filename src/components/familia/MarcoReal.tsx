@@ -22,7 +22,7 @@ import { guardarCapturaAccion, editarCapturaAccion } from "@/app/familia/captura
 import { prepararCapturaSinConexion, type EstadoCapturaOffline } from "@/data/captura-offline-web";
 import { colaCapturasWeb, listarBorradoresLocales, asignarBorradorLocal } from "@/data/cola-capturas-web";
 import { coordinarSincronizacionCaptura } from "@/lib/familia/coordinar-sincronizacion-captura";
-import { sincronizarCapturas } from "@/core/usecases/capturas";
+import { diaCaptura, sincronizarCapturas } from "@/core/usecases/capturas";
 import type { CapturaPendiente, TareaCapturada } from "@/core/domain/captura";
 import s from "@/components/interfaz/interfaz.module.css";
 
@@ -91,10 +91,10 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   const mostrarComprension=useCallback((fichas:FichaEntendida[],fuente:"texto"|"voz")=>{
     tocadaEntendida.current=false;ponerErrorEntendi("");ponerOrigenEntendida(fuente);ponerEntendidas(fichas);ponerResultado(null);
   },[]);
-  const comprender=useCallback(async(capturaId:string,fuente:"texto"|"voz",e?:EleccionPrevia,mostrar=true)=>{
+  const comprender=useCallback(async(capturaId:string,fuente:"texto"|"voz",capturadaEl:string|null,e?:EleccionPrevia,mostrar=true)=>{
     if(!contextoActual.current)return;
     const intento=++ultimaComprension.current;
-    try{const r=await entenderCapturaAccion(familiaId,cuentaId,{capturaId,titulosVistos:e?.titulosVistos??[],vistos:e?.vistos??[],ajustes:e?.ajustes??[]});
+    try{const r=await entenderCapturaAccion(familiaId,cuentaId,{capturaId,capturadaEl,titulosVistos:e?.titulosVistos??[],vistos:e?.vistos??[],ajustes:e?.ajustes??[]});
       if(intento!==ultimaComprension.current)return;
       if(r.ok&&r.estado==="revisar"&&r.motivo==="ajustes"&&e?.ajustes.length){ponerEntendidas(null);avisar(textos.revisarAjustes);}
       if(r.ok&&r.estado==="aplicada"){if(mostrar){mostrarComprension(r.fichas,fuente);router.refresh();}return r.fichas;}
@@ -112,7 +112,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
           if(r.ultima){ponerEntendidas(null);ponerResultado({id:r.ultima.guardada.tarea_id,captura_id:r.ultima.guardada.captura_id,familia_id:familiaId,titulo:r.ultima.entrada.texto,revision:0});}
           let ultimaAplicada:{fichas:FichaEntendida[];origen:"texto"|"voz"}|null=null;
           for(const {entrada,guardada} of r.guardadas){
-            const fichas=await comprender(guardada.captura_id,entrada.origen,eleccionesEnVuelo.current.get(entrada.id),false);
+            const fichas=await comprender(guardada.captura_id,entrada.origen,entrada.capturadaEl??null,eleccionesEnVuelo.current.get(entrada.id),false);
             eleccionesEnVuelo.current.delete(entrada.id);
             if(fichas)ultimaAplicada={fichas,origen:entrada.origen};
           }
@@ -137,7 +137,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
     if(enviando.current||!valor.trim()) return;
     guardarCapturaMedida();
     enviando.current=true;ocupar(true);avisar("");
-    const entrada:CapturaPendiente={id:id.current??crypto.randomUUID(),texto:valor,origen:fuente,familiaId,cuentaId};
+    const entrada:CapturaPendiente={id:id.current??crypto.randomUUID(),texto:valor,origen:fuente,familiaId,cuentaId,capturadaEl:diaCaptura()};
     id.current=entrada.id;
     const elegida=eleccion??(previa?{titulosVistos:previa.plan.titulosVistos,vistos:previa.plan.vistos,ajustes:[]}:undefined);
     if(elegida)eleccionesEnVuelo.current.set(entrada.id,elegida);
@@ -147,7 +147,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
       // confirmar tras respuesta del servidor; si falla, conservar el texto.
       let local=false;
       try{await colaCapturasWeb.guardar(entrada);local=true;}catch{/* alternativa en línea */}
-      if(!local){const r=await guardar(entrada);ponerEntendidas(null);ponerResultado({id:r.tarea_id,captura_id:r.captura_id,familia_id:familiaId,titulo:entrada.texto,revision:0});avisar(textos.guardada);router.refresh();await comprender(r.captura_id,fuente,elegida);eleccionesEnVuelo.current.delete(entrada.id);}
+      if(!local){const r=await guardar(entrada);ponerEntendidas(null);ponerResultado({id:r.tarea_id,captura_id:r.captura_id,familia_id:familiaId,titulo:entrada.texto,revision:0});avisar(textos.guardada);router.refresh();await comprender(r.captura_id,fuente,entrada.capturadaEl??null,elegida);eleccionesEnVuelo.current.delete(entrada.id);}
       else {ponerPendientes((await colaCapturasWeb.listar(cuentaId,familiaId)).length);avisar(textos.enCola);}
       ponerReciboMedido(r=>({numero:(r?.numero??0)+1,origen:fuente}));
       escribir("");ponerPrevia(null);ponerEleccion(null);id.current=null;origen.current="texto";abrir(false);

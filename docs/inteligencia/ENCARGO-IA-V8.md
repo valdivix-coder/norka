@@ -1728,6 +1728,8 @@ Para cada tarea van, en orden, los archivos autorizados (ningún otro), los paso
 > - al adoptar un borrador se conserva el día en que se escribió, no el de la adopción;
 > - la pantalla sin conexión calcula el mismo día de Santiago;
 > - prueba nueva: `capturadaEl` sobrevive a guardar, recargar, adoptar y sincronizar, y una captura en línea del mismo día se interpreta como hoy.
+>
+> **Como quedó (22-dic-2026, auditor).** Según esta corrección. Se agregó `tests/navegador/dia-captura.py`, que recorre el caso completo. Si se vuelve a enviar la misma captura tras un error, vale el día del último envío.
 
 - **Archivos autorizados:**
   - `src/core/domain/captura.ts`: `CapturaPendiente` y `EntradaCaptura` suman `capturadaEl?: string`, opcional y aditivo;

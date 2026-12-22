@@ -1,5 +1,7 @@
 """A5-5: la cola conserva el orden de escritura, en la app y en la pantalla sin conexión. Sin servidor ni red."""
 import asyncio, os, subprocess
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from playwright.async_api import async_playwright, expect
 RAIZ=Path(__file__).resolve().parents[2]
@@ -83,6 +85,19 @@ async def main():
         assert borradores==[19,12],borradores
         for n in (19,12):assert await a.evaluate("([n,c,f])=>cola.asignarBorradorLocal(uid(n),c,f)",[n,*args])
         assert await leer(a)==[50,40,30,35,19,12],await leer(a)
+        # A5-6: el día sobrevive a guardar, recargar y adoptar; volver a enviar usa el día del último envío.
+        dias=lambda:a.evaluate("async([c,f])=>Object.fromEntries((await cola.colaCapturasWeb.listar(c,f)).map(x=>[Number(x.id.slice(-12)),x.capturadaEl??null]))",args)
+        con_dia=lambda n,d:a.evaluate("([n,d,cuentaId,familiaId])=>cola.colaCapturasWeb.guardar({id:uid(n),texto:'qa',origen:'texto',cuentaId,familiaId,capturadaEl:d})",[n,d,*args])
+        hoy=datetime.now(ZoneInfo("America/Santiago")).date().isoformat()
+        await con_dia(70,"2026-01-02");await con_dia(71,"2026-01-02");await con_dia(71,"2026-01-03")
+        await a.reload();await a.evaluate(MODULO+AYUDAS)
+        d=await dias()
+        assert d["70"]=="2026-01-02" and d["71"]=="2026-01-03" and d["50"] is None,d
+        assert d["40"]==d["19"]==hoy,(d,hoy)
+        await a.evaluate("([c,f])=>cola.colaCapturasWeb.guardar({id:uid(80),texto:'qa',origen:'texto',cuentaId:'sin-contexto',familiaId:'sin-contexto',capturadaEl:'2026-01-04'}).then(()=>cola.asignarBorradorLocal(uid(80),c,f))",args)
+        assert (await dias())["80"]=="2026-01-04"
+        formas=await a.evaluate("async()=>(await crudo('norka-capturas','pendientes',s=>s.getAll())).map(x=>Object.keys(x).sort().join())")
+        assert set(formas)=={"cuentaId,familiaId,id,llave,origen,texto"},formas
         # Si el turno no se puede guardar, la captura se guarda igual.
         await a.evaluate("()=>{const abrir=indexedDB.open.bind(indexedDB);indexedDB.open=(n,v)=>{if(n==='norka-capturas-orden')throw Error('qa');return abrir(n,v);};}")
         await escribir(a,60);assert 60 in await leer(a)

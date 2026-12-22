@@ -2,10 +2,10 @@ import type { CapturaPendiente } from "../core/domain/captura";
 import type { ColaCapturas } from "../core/ports/captura";
 const llave=(p:CapturaPendiente)=>[p.cuentaId,p.familiaId,p.id].join(":");
 const CAPTURAS={base:"norka-capturas",almacen:"pendientes"};
-// El turno de cada captura vive aparte ({llave, secuencia}, sin texto): la captura guardada conserva su forma
+// El turno y el día de cada captura viven aparte ({llave, secuencia, capturadaEl}, sin texto): la captura guardada conserva su forma
 // y una versión anterior de la app puede leer y vaciar la cola. public/sin-conexion.js usa las mismas dos bases.
 const ORDEN={base:"norka-capturas-orden",almacen:"orden"};
-type Turno={llave:string;secuencia:number};
+type Turno={llave:string;secuencia:number;capturadaEl?:string};
 async function abrir({base,almacen}=CAPTURAS):Promise<IDBDatabase> {
   return new Promise((resolve,reject)=>{
     const r=indexedDB.open(base,1);
@@ -21,13 +21,13 @@ async function operacion<T>(modo:IDBTransactionMode, hacer:(s:IDBObjectStore)=>I
     tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
   });}finally{db.close();}
 }
-/** Da el turno siguiente, o conserva el que ya tenía. Leer y escribir en una transacción evita turnos repetidos entre pestañas. */
-async function darTurno(clave:string){
+/** Da el turno siguiente, o conserva el que ya tenía, con el día del último envío. Una transacción evita turnos repetidos entre pestañas. */
+async function darTurno(clave:string,capturadaEl?:string){
   try{await operacion("readwrite",s=>{
     const r=s.getAll() as IDBRequest<Turno[]>;
     r.onsuccess=()=>{
-      if(r.result.some(t=>t.llave===clave))return;
-      s.put({llave:clave,secuencia:r.result.reduce((n,t)=>Math.max(n,t.secuencia),0)+1});
+      const previo=r.result.find(t=>t.llave===clave),dia=capturadaEl??previo?.capturadaEl;
+      s.put({llave:clave,secuencia:previo?.secuencia??r.result.reduce((n,t)=>Math.max(n,t.secuencia),0)+1,...(dia?{capturadaEl:dia}:{})});
     };
     return r;
   },ORDEN);}catch{/* Guardar la captura importa más que su turno: sin él, va primero. */}
@@ -35,18 +35,21 @@ async function darTurno(clave:string){
 async function soltarTurno(clave:string){
   try{await operacion("readwrite",s=>s.delete(clave),ORDEN);}catch{/* Un turno suelto no afecta a la cola. */}
 }
-async function turnos():Promise<Map<string,number>>{
-  try{return new Map((await operacion("readonly",s=>s.getAll() as IDBRequest<Turno[]>,ORDEN)).map(t=>[t.llave,t.secuencia]));}
+async function turnos():Promise<Map<string,Turno>>{
+  try{return new Map((await operacion("readonly",s=>s.getAll() as IDBRequest<Turno[]>,ORDEN)).map(t=>[t.llave,t]));}
   catch{return new Map();}
 }
 export const colaCapturasWeb:ColaCapturas={
-  async guardar(p){await darTurno(llave(p));await operacion("readwrite",s=>s.put({...p,llave:llave(p)}));},
+  async guardar({capturadaEl,...p}){await darTurno(llave(p),capturadaEl);await operacion("readwrite",s=>s.put({...p,llave:llave(p)}));},
   async listar(cuentaId,familiaId){
     const prefijo=cuentaId+":"+familiaId+":";
     const r=await operacion("readonly",s=>s.getAll(IDBKeyRange.bound(prefijo,prefijo+"\uffff"))) as (CapturaPendiente & {llave:string})[];
-    const turno=await turnos(),de=(p:{llave:string})=>turno.get(p.llave)??0;
+    const turno=await turnos(),de=(p:{llave:string})=>turno.get(p.llave)?.secuencia??0;
     // Orden de escritura. Las entradas sin turno (anteriores a este cambio) van primero y, entre ellas, por llave.
-    return r.filter(p=>p.cuentaId===cuentaId&&p.familiaId===familiaId).sort((a,b)=>de(a)-de(b)).map(({id,texto,origen,cuentaId,familiaId})=>({id,texto,origen,cuentaId,familiaId}));
+    return r.filter(p=>p.cuentaId===cuentaId&&p.familiaId===familiaId).sort((a,b)=>de(a)-de(b)).map(({id,texto,origen,cuentaId,familiaId,llave})=>{
+      const capturadaEl=turno.get(llave)?.capturadaEl;
+      return {id,texto,origen,cuentaId,familiaId,...(capturadaEl?{capturadaEl}:{})};
+    });
   },
   async quitar(p){await operacion("readwrite",s=>s.delete(llave(p)));await soltarTurno(llave(p));},
 };
@@ -60,7 +63,8 @@ export async function listarBorradoresLocales(){
 export async function asignarBorradorLocal(id:string,cuentaId:string,familiaId:string):Promise<boolean>{
   const original=llave({cuentaId:destinoBorradorLocal,familiaId:destinoBorradorLocal,id,texto:"",origen:"texto"});
   const nueva=llave({cuentaId,familiaId,id,texto:"",origen:"texto"});
-  await darTurno(nueva);
+  // Un borrador adoptado cuenta desde el día en que se escribió, no desde el de la adopción.
+  await darTurno(nueva,(await turnos()).get(original)?.capturadaEl);
   const db=await abrir();
   let hecho=false;
   try{return hecho=await new Promise<boolean>((resolve,reject)=>{

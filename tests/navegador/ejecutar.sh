@@ -50,6 +50,7 @@ rm -f "$NORKA_QA_RELOJ"
 "$PYTHON" tests/navegador/pagos.py
 "$PYTHON" tests/navegador/captura.py
 "$PYTHON" tests/navegador/cola-orden.py
+"$PYTHON" tests/navegador/dia-captura.py
 "$PYTHON" tests/navegador/entendi.py
 "$PYTHON" tests/navegador/examen.py
 "$PYTHON" tests/navegador/version.py

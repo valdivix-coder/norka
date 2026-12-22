@@ -1,5 +1,21 @@
 # Fase 4 · Reparto
 
+## 22-dic-2026 UTC · A5-6 · «mañana» según el día en que se escribió
+
+Autorizada por la propietaria. Una captura sin conexión que llegaba otro día contaba «hoy» y «mañana» desde el día de llegada. Ahora cuenta desde el día en que se escribió, en hora de Santiago.
+
+- **Hasta 7 días:** se interpreta con el día en que se escribió.
+- **Más de 7 días, día futuro o sin día guardado:** no se adivina. La captura se guarda y queda en «Por revisar».
+- **Pantalla «Sin conexión» y borradores:** guardan el mismo día. Al adoptar un borrador se conserva el día en que se escribió.
+- **Dónde va el día.** En el registro local del turno, sin texto. No se envía al guardar ni se agrega a la base de datos.
+- **Sin cambios** en el motor, la barrera, la reconciliación, el examen ni las migraciones.
+
+**Evidencia.** `dia-captura.py` (nueva): capturas de 0, 1, 7 y 8 días, de la cola a la tarjeta. `cola-orden.py` suma guardar, recargar, reenviar y adoptar. Arnés: medianoche en verano e invierno, cambios de hora de abril y septiembre, límites de la ventana, ajustes de la vista previa y reanudación sin efecto doble.
+
+**Límites.** Las capturas que ya estaban en espera sin día quedan en «Por revisar». Si el teléfono tiene la fecha adelantada, sus capturas también. NO VERIFICADO en un iPhone físico: se comprueba escribiendo «comprar fruta mañana» en modo avión y reconectando al día siguiente.
+
+Avance oficial sin cambios. Siguiente: A5-7. Vuelta atrás: `git revert`; el código anterior ignora el día guardado.
+
 ## 22-dic-2026 UTC · A5-5 · capturas sin conexión en orden
 
 Autorizada por la propietaria. Las capturas pendientes se envían en el orden en que se escribieron; antes dependía de un identificador al azar.

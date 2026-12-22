@@ -1,5 +1,5 @@
 import {describe,it,expect} from "vitest";
-import {guardarCaptura,sincronizarCapturas} from "../../src/core/usecases/capturas";
+import {diaCaptura,diaConfiable,guardarCaptura,sincronizarCapturas} from "../../src/core/usecases/capturas";
 import type {CapturaPendiente} from "../../src/core/domain/captura";
 import {crearAlmacenCaptura} from "../../src/data/capturas-supabase";
 const id="00000000-0000-4000-8000-000000000001";
@@ -61,5 +61,31 @@ describe("Captura 2.2/2.3",()=>{
     expect(await sincronizarCapturas(cola,"a","f",almacen,5)).toMatchObject({enviadas:5,pendientes:2});
     expect(await sincronizarCapturas(cola,"a","f",almacen,5)).toMatchObject({enviadas:2,pendientes:0});
     expect(recibidas).toEqual(escritas);
+  });
+  it("A5-6 devuelve el día de la captura al sincronizar y no lo manda a guardar",async()=>{
+    const sinDia:CapturaPendiente={...p,id:"00000000-0000-4000-8000-000000000002"};
+    let filas:CapturaPendiente[]=[{...p,capturadaEl:"2026-12-21"},sinDia];
+    const recibidas:unknown[]=[];
+    const cola={guardar:async()=>{},listar:async()=>filas,quitar:async(d:CapturaPendiente)=>{filas=filas.filter(x=>x!==d);}};
+    const r=await sincronizarCapturas(cola,"a","f",{guardar:async d=>{recibidas.push(d);return {captura_id:d.id,tarea_id:d.id};}});
+    expect(r.guardadas.map(g=>g.entrada.capturadaEl)).toEqual(["2026-12-21",undefined]);
+    expect(recibidas).toStrictEqual([p,sinDia].map(({id,texto,origen})=>({id,texto,origen})));
+  });
+  it.each([
+    // Verano (UTC-3) e invierno (UTC-4): un minuto antes y uno después de la medianoche de Santiago.
+    ["2027-01-15T02:59:00Z","2027-01-14"],["2027-01-15T03:01:00Z","2027-01-15"],
+    ["2027-07-15T03:59:00Z","2027-07-14"],["2027-07-15T04:01:00Z","2027-07-15"],
+    // Cambio de hora: el 4-abr-2026 a las 24:00 el reloj vuelve a las 23:00; el 5-sep-2026 a las 24:00 salta a la 1:00.
+    ["2026-04-05T02:59:00Z","2026-04-04"],["2026-04-05T03:30:00Z","2026-04-04"],["2026-04-05T04:01:00Z","2026-04-05"],
+    ["2026-09-06T03:59:00Z","2026-09-05"],["2026-09-06T04:01:00Z","2026-09-06"],
+  ])("A5-6 a las %s el día de Santiago es %s",(instante,dia)=>{expect(diaCaptura(new Date(instante))).toBe(dia);});
+  it.each([
+    [undefined,true],["2026-12-22",true],["2026-12-21",true],["2026-12-15",true],
+    ["2026-12-14",false],["2026-12-23",false],[null,false],["",false],["2026-02-30",false],["22-12-2026",false],[20261222,false],
+  ])("A5-6 con hoy 22-dic, una captura del %s se interpreta: %s",(dia,si)=>{expect(diaConfiable(dia,"2026-12-22")).toBe(si);});
+  it("A5-6 la ventana de 7 días cuenta días civiles también en los cambios de hora",()=>{
+    for(const [hoy,limite,fuera] of [["2026-04-08","2026-04-01","2026-03-31"],["2026-09-09","2026-09-02","2026-09-01"]]){
+      expect(diaConfiable(limite,hoy)).toBe(true);expect(diaConfiable(fuera,hoy)).toBe(false);
+    }
   });
 });

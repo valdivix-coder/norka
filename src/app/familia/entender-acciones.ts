@@ -8,6 +8,7 @@ import {contextoLocal,fichasDesdeObjetos,type AjustePrevio,type FichaEntendida,t
 import {motivoRevision,planSeguro,type MotivoRevision} from "../../core/usecases/barrera-captura";
 import {CAMPOS_VISTOS,reconciliarAjustes,type ElementoVisto} from "../../core/usecases/reconciliar-ajustes";
 import {ErrorComprension,leerContextoComprension,leerCapturaComprension,aplicarComprensionLocal,ajustarResultado,olvidarPistas} from "../../data/comprension-supabase";
+import {diaCaptura,diaConfiable} from "../../core/usecases/capturas";
 import {cuentaActual} from "../../lib/familia/cuenta";
 import {metricaComprension,metricasAjuste,metricaRevisar,registrar} from "../../core/usecases/metricas-comprension";
 import {configuracion} from "../../lib/entrada/servidor";
@@ -18,7 +19,7 @@ const textoONulo=(v:unknown,max:number)=>v===null||typeof v==="string"&&v.length
 const visto=(v:unknown):v is ElementoVisto=>objeto(v)&&Object.keys(v).length===CAMPOS_VISTOS.length&&CAMPOS_VISTOS.every(k=>Object.hasOwn(v,k))&&
   (v.tipo==="tarea"||v.tipo==="responsabilidad"||v.tipo==="propuesta")&&typeof v.titulo==="string"&&v.titulo.length<=200&&
   ["persona_a_cargo_id","ambito_id","plazo_fecha","plazo_hora","dirigida_a_id"].every(k=>textoONulo(v[k],40));
-type EntradaEntender={capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[];vistos?:ElementoVisto[]};
+type EntradaEntender={capturaId:string;titulosVistos:string[];ajustes:AjustePrevio[];vistos?:ElementoVisto[];capturadaEl?:string|null};
 function entradaEntender(d:unknown):d is EntradaEntender{
   if(!objeto(d)||!esUuid(d.capturaId)||!Array.isArray(d.titulosVistos)||d.titulosVistos.length>10||d.titulosVistos.some(t=>typeof t!=="string"||t.length>200)||!Array.isArray(d.ajustes)||d.ajustes.length>20)return false;
   const titulos=d.titulosVistos as string[];
@@ -33,7 +34,10 @@ export async function entenderCapturaAccion(familiaId:string,cuentaEsperada:stri
     if(!esUuid(familiaId)||!entradaEntender(dato))return {ok:false,motivo:"no_disponible"};
     const cuentaId=await cuentaActual();if(!esUuid(cuentaId)||cuentaId!==cuentaEsperada)return {ok:false,motivo:"sesion"};
     if(process.env.COMPRENSION_LOCAL==="0")return {ok:true,estado:"sin_cambios"};
-    const c={...configuracion(),familiaId,cuentaId},ctx=await leerContextoComprension(c);
+    // A5-6: «mañana» se cuenta desde el día en que se escribió. Sin un día confiable no se interpreta: queda «Por revisar».
+    if(!diaConfiable(dato.capturadaEl,diaCaptura()))return {ok:true,estado:"sin_cambios"};
+    const c={...configuracion(),familiaId,cuentaId},contexto=await leerContextoComprension(c);
+    const ctx={...contexto,hoy:dato.capturadaEl??contexto.hoy};
     const captura=await leerCapturaComprension(c,dato.capturaId,ctx.autorId);
     if(!captura)return {ok:false,motivo:"no_disponible"};
     if(captura.estado==="interpretada")return {ok:true,estado:"sin_cambios"};
