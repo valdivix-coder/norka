@@ -1060,3 +1060,23 @@ export const avisosTelefono={
  ayudaSilencio:"Lo que llegue en ese horario, o pase del máximo, te espera en un solo aviso a la mañana siguiente.",
  noSePudo:"No se pudo guardar. Reintenta.",noActivo:"No se pudo activar. Reintenta.",
 };
+
+// 4.5 · Equilibrio (§7.2; guía 10.3 y 11.2). Describe el reparto sin juzgar ni comparar a las personas.
+export const equilibrio={
+ contexto:"Últimas 4 semanas",porcentaje:(n:number)=>`${n} %`,
+ duracion:(minutos:number)=>{const t=Math.round(minutos),h=Math.floor(t/60),m=t%60;return h===0?`${m} min`:m===0?`${h} h`:`${h} h ${m} min`;},
+ acordado:(partes:readonly number[],margen:number)=>`Acordado: ${partes.join(" / ")} · margen de ${margen} %`,
+ dentro:"El reparto está dentro de lo que acordaron.",fuera:"Este mes, el reparto se alejó de lo acordado.",
+ medicion:"Suma el tiempo de hacer las tareas y el de sostener las responsabilidades.",
+ sinEstimar:(n:number)=>n===1?"1 tarea hecha no tiene tiempo estimado. Puedes agregarlo en la ficha de cada persona a cargo."
+  :`${n} tareas hechas no tienen tiempo estimado. Puedes agregarlo en la ficha de cada persona a cargo.`,
+ apoyos:"Aporte de apoyos",porAmbito:"Por ámbito",porPersona:"Por persona a cargo",sinAmbito:"Sin ámbito",sinPersona:"Sin persona a cargo",
+ parte:(nombre:string,n:number)=>`${nombre} ${n} %`,
+ sinTitular:"Responsabilidades sin titular",ayudaSinTitular:"El titular es quien se preocupa de que se haga.",
+ elegir:"Elegir titular",elegirDe:(titulo:string)=>`Elegir titular: ${titulo}`,quien:"¿Quién se hace cargo?",yo:(nombre:string)=>`${nombre} (tú)`,
+ quedar:"Quedar como titular",proponerA:(nombre:string)=>`Proponer a ${nombre}`,ayudaProponer:"Será titular cuando acepte.",
+ quedaste:(titulo:string)=>`Quedaste como titular de ${titulo}`,propusiste:(titulo:string,nombre:string)=>`Propusiste ${titulo} a ${nombre}`,
+ enviada:(nombre:string)=>`Propuesta enviada a ${nombre}.`,enviadaSinNombre:"Propuesta enviada.",teLaPropusieron:"Te la propusieron.",responder:"Responder en Avisos",
+ cambio:"Esto cambió mientras tanto. Mira cómo quedó.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. No se guardó.",reintentar:"Reintentar",
+ noSePudo:"No se pudo cargar el reparto.",
+};

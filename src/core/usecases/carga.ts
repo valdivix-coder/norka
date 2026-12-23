@@ -52,10 +52,10 @@ export function calcularCarga(integrantes:readonly IntegranteCarga[],tareas:read
   apoyos:apo.map(i=>persona(i.id)),aporteApoyos:apo.reduce((a,i)=>a+decimas(i.id),0)/10};
 }
 
-/** Titular que la app deja marcado: quien está más por debajo de su objetivo. Sin datos no hay sugerencia. */
-export function titularSugerido(c:Pick<CargaFamilia,"corresponsables">):string|null{
+/** Titular que la app deja marcado: quien está más por debajo de su objetivo. En empate, `yo`. Sin datos no hay sugerencia. */
+export function titularSugerido(c:Pick<CargaFamilia,"corresponsables">,yo?:string):string|null{
  if(c.corresponsables.length===1)return c.corresponsables[0].id;
  let mejor:CargaCorresponsable|null=null;
- for(const p of c.corresponsables)if(p.diferencia!==null&&(mejor===null||p.diferencia<mejor.diferencia!))mejor=p;
+ for(const p of c.corresponsables)if(p.diferencia!==null&&(mejor===null||p.diferencia<mejor.diferencia!||(p.diferencia===mejor.diferencia&&p.id===yo)))mejor=p;
  return mejor?.id??null;
 }

@@ -17,6 +17,9 @@ import { capturasDeFamilia } from "@/lib/familia/capturas";
 import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
 import { hoyDeFamilia, type HoyEnPantalla } from "@/lib/familia/hoy";
 import { pagosDeFamilia, type PagosDeFamilia } from "@/lib/familia/pagos";
+import { equilibrioDeFamilia } from "@/lib/familia/equilibrio";
+import type { EquilibrioEnPantalla } from "@/lib/familia/equilibrio-presentacion";
+import { PantallaEquilibrio } from "@/components/familia/PantallaEquilibrio";
 import { indiceDeFamilia, type EntradaBuscar } from "@/lib/familia/buscar";
 import { NoEsIntegrante } from "@/core/domain/integrante";
 import type { TareaCapturadaVisible } from "@/core/domain/captura";
@@ -43,8 +46,14 @@ export default async function Page({params,searchParams}: {
   // undefined = no se pudieron leer las tareas; Hoy lo dice en vez de mostrar «Sin plazos».
   let hoy:HoyEnPantalla|undefined;
   let busqueda:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}|undefined;
+  // 4.5: undefined = no se pudo leer; Equilibrio lo dice en vez de mostrar un reparto incompleto.
+  let equilibrio:EquilibrioEnPantalla|undefined;
   try {
     const almacen=await almacenFamiliaActual(familiaId);
+    if(pantalla==="equilibrio")equilibrio=await equilibrioDeFamilia(familiaId,almacen.listar("personas_a_cargo"),almacen.listar("ambitos")).catch(e=>{
+      if(e instanceof SesionInvalida||e instanceof NoEsIntegrante)throw e;
+      return undefined;
+    });
     if(pantalla==="hoy") {
       // En paralelo, para no alargar la carga de Hoy. 3.3: si la lista de recordatorios falla, Hoy sigue sin ella.
       // 3.4/3.5: el avance y las listas usan las personas a cargo activas y los ámbitos, también en paralelo.
@@ -79,6 +88,7 @@ export default async function Page({params,searchParams}: {
     if(!ficha || ficha.archivada_en||!gestion) notFound();
     return <FichaPersonaFamilia familiaId={familiaId} personaId={ficha.id} datos={gestion}/>;
   }
+  if(pantalla==="equilibrio")return <PantallaEquilibrio familiaId={familiaId} datos={equilibrio}/>;
   if(pantalla==="avisos")return <PantallaAvisos/>;
   return <PantallaRealVacia contexto={contexto} pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} busqueda={busqueda}
     calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;

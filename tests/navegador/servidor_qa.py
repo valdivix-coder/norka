@@ -209,6 +209,36 @@ tablas["personas_a_cargo"].append(dict(base,id=PERSONA_GESTION_NINA,familia_id=F
 tablas["ambitos"].append(dict(id=SALUD_GESTION,familia_id=FAMILIA_GESTION,nombre="Salud",nombre_base="Salud",color="ambito-salud",icono="cruz",orden=2,exige_plazo=True,revision=0,archivada=False))
 
 
+# 4.5: Equilibrio con 1, 2, 3 y 6 integrantes. Cada caso es una familia propia; no toca las demás.
+FAMILIAS_EQUILIBRIO={}
+def equilibrio_qa(caso,corresponsables,apoyos,minutos,sin_titular=True):
+    ident=lambda n:f"00000000-0000-4000-8000-0000000b{caso:x}{n:03d}"
+    fam,token=ident(1),"QWXY"[caso]*43
+    FAMILIAS_EQUILIBRIO[corresponsables+apoyos]=(fam,token)
+    tablas["sesiones"].append(dict(tablas["sesiones"][0],cuenta_id=ident(10),hash_token=hashlib.sha256(token.encode()).hexdigest()))
+    tablas["familias"].append(dict(id=fam,nombre="Familia QA equilibrio"))
+    objetivos={1:[100],2:[50,50],3:[34,33,33],4:[25,25,25,25]}[corresponsables]
+    nombres=["QA Mar","QA Luz","QA Sol","QA Maximiliano","QA Eva","QA Gil"]
+    for n in range(corresponsables+apoyos):
+        cor=n<corresponsables;nombre=nombres[n if cor else 4+n-corresponsables]
+        tablas["cuentas"].append(dict(id=ident(10+n),nombre=nombre,correo=f"equilibrio-{caso}-{n}@example.invalid"))
+        tablas["integrantes"].append(dict(tablas["integrantes"][0],id=ident(30+n),cuenta_id=ident(10+n),familia_id=fam,nombre=nombre,cuentas={"nombre":nombre},familias={"nombre":"Familia QA equilibrio"},
+            participacion="corresponsable" if cor else "apoyo",cuota_objetivo=objetivos[n] if cor else None,color=f"persona-{n+1}"))
+    tablas["personas_a_cargo"].append(dict(base,id=ident(50),familia_id=fam,tipo="hogar",nombre="El hogar",color="ambito-hogar",icono="puerta"))
+    tablas["personas_a_cargo"].append(dict(base,id=ident(51),familia_id=fam,tipo="hija_hijo",nombre="QA Emilia",color="persona-7",icono="persona"))
+    for n,(nombre,color,icono) in enumerate([("Hogar","ambito-hogar","puerta"),("Salud","ambito-salud","cruz")]):
+        tablas["ambitos"].append(dict(id=ident(60+n),familia_id=fam,nombre=nombre,nombre_base=nombre,color=color,icono=icono,orden=n+1,exige_plazo=False,revision=0,archivada=False))
+    for n,(titulo,titular) in enumerate([("QA colaciones",ident(30)),("QA controles médicos",None),("QA basura y reciclaje",None)][:3 if sin_titular else 1]):
+        tablas["responsabilidades"].append(dict(id=ident(70+n),familia_id=fam,titulo=titulo,persona_a_cargo_id=ident(51 if n<2 else 50),ambito_id=ident(61 if n<2 else 60),titular_id=titular,estado="activa",revision=0,recurrencia=None,minutos_estimados=15,seguimiento_meses=None,telefono="+56911111111",enlace=None,plantilla=None))
+    for n,(quien,m,con_titular) in enumerate(minutos):
+        tablas["tareas"].append(dict(id=ident(100+n),familia_id=fam,titulo=f"QA hecha {n}",persona_a_cargo_id=ident(51 if con_titular else 50),ambito_id=ident(61 if con_titular else 60),ejecutor_id=ident(30+quien),plazo_fecha=HOY_CHILE.isoformat(),plazo_hora=None,estado="hecha",
+            por_revisar=False,revision=1,responsabilidad_id=ident(70) if con_titular else None,minutos_estimados=m,cerrada_por=ident(30+quien),cerrada_en=ahora.isoformat(),captura_id=None,creado_en=ahora.isoformat(),ocurrencia=None))
+# 2: el ejemplo de §7.1 (70 % y 30 %). 3 y 6 quedan dentro del margen. Una tarea no tiene tiempo estimado.
+equilibrio_qa(0,1,0,[(0,60,True),(0,45,False)])
+equilibrio_qa(1,2,0,[(0,15,True)]*3+[(1,15,True)]*2+[(1,None,False)])
+equilibrio_qa(2,3,0,[(0,60,True),(1,75,False),(2,80,False)],sin_titular=False)
+equilibrio_qa(3,4,2,[(0,60,True),(1,75,False),(2,70,False),(3,80,False),(4,90,False),(5,20,False)])
+
 # Elegir familia: una cuenta en dos familias independientes (no toca las demás).
 CUENTA_DOS="00000000-0000-4000-8000-000000000a02"
 FAMILIAS_DOS=[("00000000-0000-4000-8000-000000000a11","Familia QA Ríos"),("00000000-0000-4000-8000-000000000a21","Familia QA Valle")]
@@ -696,7 +726,7 @@ class REST(BaseHTTPRequestHandler):
                 anterior=next((p for p in tablas["propuestas"] if p["id"]==d["p_propuesta"]),None)
                 if not anterior:
                     if objeto["revision"]!=d["p_revision"]:self.responder_json(400,{"message":"CONFLICTO_REVISION"});return
-                    tablas["propuestas"].append(dict(id=d["p_propuesta"],familia_id=d["p_familia"],de_id=autor["id"],para_id=d["p_para"],tipo="tarea" if tabla=="tareas" else "cambio_titular",objeto_id=d["p_objeto_id"],estado="enviada"))
+                    tablas["propuestas"].append(dict(id=d["p_propuesta"],familia_id=d["p_familia"],de_id=autor["id"],para_id=d["p_para"],tipo="tarea" if tabla=="tareas" else "cambio_titular",objeto_id=d["p_objeto_id"],responsabilidad_id=None if tabla=="tareas" else d["p_objeto_id"],creado_en=datetime.now(timezone.utc).isoformat(),estado="enviada"))
                 self.responder_json(200,dict(estado="enviada",propuesta_id=d["p_propuesta"]));return
         if self.path == "/rest/v1/rpc/editar_familia":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
@@ -833,6 +863,10 @@ class REST(BaseHTTPRequestHandler):
             return
         if u.path == "/qa/avisos-telefono":
             with lock:self.responder_json(200,dict(ajustes=ajustes_telefono,telefonos=telefonos_qa));return
+        if u.path == "/qa/equilibrio":
+            fam=parse_qs(u.query)["familia"][0]
+            with lock: self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==fam] for t in ("responsabilidades","propuestas")})
+            return
         if u.path == "/qa/resolver":
             with lock: self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==FAMILIA_RESOLVER] for t in ("tareas","responsabilidades","propuestas")})
             return

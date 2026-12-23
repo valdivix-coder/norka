@@ -1,0 +1,97 @@
+"""4.5: Equilibrio con 1, 2, 3 y 6 integrantes, REST sintético. El cálculo se acredita en tests/arnes/equilibrio.test.ts."""
+import asyncio,json,os,ssl,urllib.request
+from pathlib import Path
+from playwright.async_api import async_playwright,expect
+from servidor_qa import FAMILIAS_EQUILIBRIO,FAMILIA,TOKEN
+OUT=Path(os.environ["NORKA_QA_OUT"]);URL=os.environ.get("NORKA_URL","http://127.0.0.1:3191")
+assert URL.startswith(("http://127.0.0.1:","http://localhost:")),"Solo QA local"
+c=ssl.create_default_context();c.check_hostname=False;c.verify_mode=ssl.CERT_NONE
+def base_qa(fam):
+    with urllib.request.urlopen("https://127.0.0.1:3193/qa/equilibrio?familia="+fam,context=c) as r:return json.loads(r.read())
+async def hasta(condicion):
+    for _ in range(80):
+        if condicion():return
+        await asyncio.sleep(.1)
+    raise AssertionError("No llegó al servidor")
+CIFRAS={1:["2 h 3 min"],2:["70 %","30 %"],3:["34 %","32 %","34 %"],6:None}
+async def main():
+    OUT.mkdir(parents=True,exist_ok=True);r={"controles":[],"axe":[],"capturas":[],"errores_js":[]}
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path=os.environ.get("REMO_QA_CHROMIUM"))
+        async def abrir(fam,token):
+            ctx=await b.new_context(viewport={"width":360,"height":800},is_mobile=True,has_touch=True,ignore_https_errors=True)
+            await ctx.add_cookies([{"name":"norka_sesion","value":token,"url":URL,"httpOnly":True}])
+            page=await ctx.new_page();page.on("pageerror",lambda e:r["errores_js"].append(str(e)))
+            await page.goto(f"{URL}/familia/{fam}/equilibrio");await expect(page.get_by_role("heading",name="Equilibrio",exact=True)).to_be_visible()
+            return ctx,page
+        async def revisar(page,nombre):
+            for tema in ["oscuro","claro"]:
+                await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+                archivo=f"equilibrio-{nombre}-360-{tema}.png";await page.screenshot(path=str(OUT/archivo),full_page=True);r["capturas"].append(archivo)
+                await page.add_script_tag(path=os.environ["NORKA_AXE"])
+                axe=await page.evaluate("async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>({id:v.id,nodos:v.nodes.map(n=>n.target)}))")
+                r["axe"].append({"caso":nombre,"tema":tema,"violaciones":axe});assert not axe,axe
+                assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth"),"Desbordamiento horizontal "+nombre
+            await page.evaluate("document.documentElement.dataset.tema='oscuro'")
+        for n,(fam,token) in sorted(FAMILIAS_EQUILIBRIO.items()):
+            ctx,page=await abrir(fam,token)
+            cifras=page.locator("[data-reparto] strong");corresponsables=4 if n==6 else n
+            await expect(cifras).to_have_count(corresponsables)
+            if CIFRAS[n]:await expect(cifras).to_have_text(CIFRAS[n])
+            else:assert sum(int(t.split()[0]) for t in await cifras.all_text_contents())==100
+            await expect(page.locator("[data-acordado]")).to_have_count(corresponsables-1)
+            await expect(page.get_by_text("Acordado:")).to_have_count(0 if n==1 else 1)
+            await expect(page.get_by_role("heading",name="Aporte de apoyos")).to_have_count(1 if n==6 else 0)
+            texto=(await page.locator("main").inner_text()).lower()
+            for mala in ["debe ","le falta","menos que","más que","presupuesto","$"]:assert mala not in texto,mala
+            await revisar(page,f"{n}-integrantes");r["controles"].append(f"{n} integrantes: cifras, marcas, axe 0 y sin desbordamiento")
+            if n==2:
+                await expect(page.get_by_text("Acordado: 50 / 50 · margen de 10 %",exact=True)).to_be_visible()
+                await expect(page.get_by_text("Este mes, el reparto se alejó de lo acordado.",exact=True)).to_be_visible()
+                await expect(page.get_by_text("1 tarea hecha no tiene tiempo estimado.")).to_be_visible()
+                # La marca queda en la mitad de la barra y mide 3 × 28 px.
+                m=await page.locator("[data-acordado]").evaluate("n=>{const a=n.getBoundingClientRect(),b=n.parentElement.getBoundingClientRect();return [a.width,a.height,(a.left+a.width/2-b.left)/b.width]}")
+                assert m[:2]==[3,28] and abs(m[2]-.5)<.01,m
+            if n==3:await expect(page.get_by_text("El reparto está dentro de lo que acordaron.",exact=True)).to_be_visible()
+            await ctx.close()
+        # Elegir titular: la sugerencia es solo la opción marcada; para otra persona es una propuesta.
+        fam,token=FAMILIAS_EQUILIBRIO[2];ctx,page=await abrir(fam,token)
+        medicos=page.get_by_role("button",name="Elegir titular: QA controles médicos",exact=True);basura=page.get_by_role("button",name="Elegir titular: QA basura y reciclaje",exact=True)
+        aviso=page.locator("[data-aviso-equilibrio]");hoja=page.get_by_role("dialog")
+        await medicos.click()
+        await expect(hoja.get_by_role("button",name="QA Luz",exact=True)).to_have_attribute("aria-pressed","true")
+        await expect(hoja.get_by_text("Será titular cuando acepte.")).to_be_visible()
+        await page.wait_for_timeout(400);await revisar(page,"elegir")
+        await hoja.get_by_role("button",name="Proponer a QA Luz",exact=True).click()
+        await expect(aviso).to_contain_text("Propusiste QA controles médicos a QA Luz")
+        await expect(page.get_by_text("Propuesta enviada a QA Luz.")).to_be_visible()
+        await aviso.get_by_role("button",name="Deshacer").click()
+        await expect(medicos).to_be_visible();await page.wait_for_timeout(5500)
+        assert not base_qa(fam)["propuestas"],"Deshacer no evitó el envío"
+        r["controles"].append("Deshacer: no se envía ninguna propuesta")
+        await medicos.click();await hoja.get_by_role("button",name="Proponer a QA Luz",exact=True).click()
+        await hasta(lambda:len(base_qa(fam)["propuestas"])==1)
+        titular=lambda t:next(x["titular_id"] for x in base_qa(fam)["responsabilidades"] if x["titulo"]==t)
+        assert titular("QA controles médicos") is None,"Proponer cambió el titular"
+        await page.reload();await expect(page.get_by_text("Propuesta enviada a QA Luz.")).to_be_visible();await expect(medicos).to_have_count(0)
+        r["controles"].append("Proponer: una propuesta, el titular no cambia y no se vuelve a ofrecer")
+        # Conmigo: rige enseguida. Sin conexión se dice y se puede reintentar.
+        await basura.click();await hoja.get_by_role("button",name="QA Mar (tú)",exact=True).click()
+        await hoja.get_by_role("button",name="Quedar como titular",exact=True).click()
+        await expect(aviso).to_contain_text("Quedaste como titular de QA basura y reciclaje")
+        foco=await page.evaluate("document.activeElement.id");assert foco.startswith("sin-titular-"),foco
+        await ctx.set_offline(True)
+        await expect(aviso).to_contain_text("Sin conexión. No se guardó.",timeout=8000);await expect(basura).to_be_visible()
+        await ctx.set_offline(False);await aviso.get_by_role("button",name="Reintentar").click()
+        # Salir de la pantalla envía lo pendiente de inmediato.
+        await page.get_by_role("navigation",name="Navegación principal").get_by_role("link",name="Familia",exact=True).click()
+        await hasta(lambda:titular("QA basura y reciclaje") is not None)
+        await page.goto(f"{URL}/familia/{fam}/equilibrio");await expect(page.get_by_text("QA basura y reciclaje")).to_have_count(0)
+        r["controles"].append("Quedar como titular: foco, sin conexión, reintento y envío al salir")
+        await ctx.close()
+        # Sin tareas hechas: estado vacío.
+        ctx,page=await abrir(FAMILIA,TOKEN);await expect(page.get_by_text("Cada familia acuerda su reparto.")).to_be_visible();await expect(page.locator("[data-reparto]")).to_have_count(0)
+        r["controles"].append("Sin tareas hechas: estado vacío");await ctx.close();await b.close()
+    assert not r["errores_js"],r["errores_js"]
+    (OUT/"equilibrio.json").write_text(json.dumps(r,ensure_ascii=False,indent=1));print(json.dumps(r["controles"],ensure_ascii=False,indent=1))
+asyncio.run(main())
