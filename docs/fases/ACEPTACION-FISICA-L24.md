@@ -8,7 +8,7 @@
 | F1 | Abrir captura escrita en familia de prueba; guardar texto ficticio | Aparece recibo y una sola fila; conservar original |
 | F2 | Presionar micrófono, dictar frase ficticia de 5 s, soltar | Transcripción visible, editable; distinguir estado del reconocimiento. No almacenar audio adicional |
 | F3 | Presionar y deslizar para cancelar | No se añade texto ni se crea una fila |
-| F4 | Esperar «Captura sin conexión preparada», activar modo avión y apagar Wi-Fi; guardar texto | Recibo local explícito y una captura pendiente |
+| F4 | Esperar unos 15 segundos en Hoy, sin aviso de que la captura sin conexión no se pudo preparar, activar modo avión y apagar Wi-Fi; guardar texto | Recibo local explícito y una captura pendiente |
 | F5 | Recargar dos veces sin red | Pantalla pública de emergencia, conserva captura guardada; no afirmar conservación de texto no guardado |
 | F6 | Volver a conectar y regresar a familia; recargar | Exactamente una fila por captura, no duplicados. Si falta destino, adopción explícita antes de enviar |
 | F7 | Activar VoiceOver: recorrer encabezados, campo, botones de captura, estado y confirmación; usar doble toque o teclado alternativo | Nombres comprensibles, orden lógico, foco visible/estado anunciado, salida utilizable sin gesto de arrastre obligatorio |

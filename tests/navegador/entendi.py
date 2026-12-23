@@ -2,6 +2,7 @@
 import asyncio,json,os,ssl,urllib.parse,urllib.request
 from pathlib import Path
 from playwright.async_api import async_playwright,expect
+from sin_conexion import esperar_captura_lista
 from servidor_qa import FAMILIA_ENTENDI,TOKEN_ENTENDI
 from red_qa import RedQA
 OUT=Path(os.environ["NORKA_QA_OUT"])
@@ -279,7 +280,7 @@ async def main(red):
             # V8-7: UUID de prueba crecientes para fijar el orden de envío de la cola.
             await page.goto(base+"/hoy")
             await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
-            await expect(page.get_by_text("Captura sin conexión preparada.",exact=True)).to_be_visible(timeout=20000)
+            await esperar_captura_lista(page)
             anteriores={c["id"] for c in qa("/qa/estado-capturas")}
             await page.evaluate("""()=>{window.__uuidOriginal=crypto.randomUUID.bind(crypto);let n=0;
                 crypto.randomUUID=()=>`00000000-0000-4000-8000-${String(8900+(++n)).padStart(12,'0')}`;

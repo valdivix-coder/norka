@@ -3,6 +3,7 @@ import asyncio, json, os, ssl, urllib.request
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from playwright.async_api import async_playwright, expect
+from sin_conexion import esperar_captura_lista
 from red_qa import RedQA
 from servidor_qa import FAMILIA_ENTENDI, TOKEN_ENTENDI
 # Lee el día que guardó la app y lo retrocede: así queda una captura escrita hace varios días.
@@ -23,7 +24,7 @@ async def main(red):
             await ctx.add_cookies([{"name":"norka_sesion","value":TOKEN_ENTENDI,"url":red.url,"httpOnly":True}])
             page=await ctx.new_page();errores=[];page.on("pageerror",lambda e:errores.append(str(e)))
             await page.goto(f"{red.url}/familia/{FAMILIA_ENTENDI}/hoy")
-            await expect(page.get_by_text("Captura sin conexión preparada.",exact=True)).to_be_visible(timeout=20000)
+            await esperar_captura_lista(page)
             antes={c["id"] for c in qa("/qa/estado-capturas")}
             red.cortada.set();await ctx.set_offline(True)
             hoy=datetime.now(ZoneInfo("America/Santiago")).date()

@@ -2,6 +2,7 @@
 import asyncio, json, os
 from pathlib import Path
 from playwright.async_api import async_playwright, expect
+from sin_conexion import esperar_captura_lista
 from servidor_qa import FAMILIA,TOKEN
 from red_qa import RedQA
 OUT=Path(os.environ["NORKA_QA_OUT"])
@@ -151,7 +152,7 @@ async def main(red):
         await page.get_by_role("dialog").get_by_role("button",name="Eliminar",exact=True).click()
         await expect(lista.get_by_text("QA deshacer visible",exact=True)).to_have_count(0)
         # La cola anterior ya funcionaba con la página abierta; ahora comprobar recarga real sin red.
-        await expect(page.get_by_text("Captura sin conexión preparada.",exact=True)).to_be_visible(timeout=20000)
+        await esperar_captura_lista(page)
         await page.wait_for_function("!!navigator.serviceWorker.controller")
         # Reproducir la pérdida de sessionStorage observada en el navegador iOS.
         await page.evaluate("sessionStorage.clear()")

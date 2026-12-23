@@ -137,6 +137,11 @@ async def main():
         await hoja.get_by_label("QA Luz",exact=True).fill("27");await expect(hoja.get_by_role("button",name="Proponer este acuerdo")).to_be_enabled()
         r["controles"].append("Con tres personas: la suma debe ser 100");await ctx.close()
         ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[1]);await expect(page.locator("#acuerdo")).to_have_count(0);await ctx.close()
+        # La captura sin conexión no se anuncia cuando está lista; si no se pudo preparar, sí se avisa.
+        ctx=await b.new_context(viewport={"width":360,"height":800},ignore_https_errors=True,service_workers="block")
+        await ctx.add_cookies([{"name":"norka_sesion","value":FAMILIAS_EQUILIBRIO[2][1],"url":URL,"httpOnly":True}]);page=await ctx.new_page()
+        await page.goto(f"{URL}/familia/{FAMILIAS_EQUILIBRIO[2][0]}/equilibrio");await expect(page.get_by_text("No se pudo preparar la captura sin conexión.")).to_be_visible(timeout=20000)
+        r["controles"].append("Captura sin conexión: solo se avisa si no se pudo preparar");await ctx.close()
         # Sin tareas hechas: estado vacío.
         ctx,page=await abrir(FAMILIA,TOKEN);await expect(page.get_by_text("Cada familia acuerda su reparto.")).to_be_visible();await expect(page.locator("[data-reparto]")).to_have_count(0)
         r["controles"].append("Sin tareas hechas: estado vacío");await ctx.close();await b.close()

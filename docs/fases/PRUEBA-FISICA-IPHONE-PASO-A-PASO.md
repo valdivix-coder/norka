@@ -61,7 +61,7 @@ Antes: en Ajustes › Safari › Micrófono elige «Permitir», y en Ajustes ›
 Toca el micrófono, habla algo y toca el **basurero** que aparece a la izquierda de la onda. No debe agregarse texto y el botón vuelve al micrófono.
 
 **F4 · Guardar sin conexión.**
-**En la familia de prueba (no en el laboratorio)**, espera el aviso «Captura sin conexión preparada». Activa **modo avión** y apaga el Wi-Fi. Captura «Revisar la bicicleta inventada» y guarda. Debe aparecer un recibo local y una captura pendiente. Extra (v1.3): abre el laboratorio aún en modo avión, dicta o escribe y toca «Interpretar»: debe aparecer el mensaje «Sin conexión. Tu orden quedó escrita aquí…» y **no** la pantalla en inglés.
+**En la familia de prueba (no en el laboratorio)**, espera unos 15 segundos en Hoy, sin aviso de que la captura sin conexión no se pudo preparar. Activa **modo avión** y apaga el Wi-Fi. Captura «Revisar la bicicleta inventada» y guarda. Debe aparecer un recibo local y una captura pendiente. Extra (v1.3): abre el laboratorio aún en modo avión, dicta o escribe y toca «Interpretar»: debe aparecer el mensaje «Sin conexión. Tu orden quedó escrita aquí…» y **no** la pantalla en inglés.
 
 **F5 · Recargar sin red.**
 Sin red, cierra y vuelve a abrir la app (o recarga) **dos veces**. Debe verse la pantalla de emergencia de remo y la captura guardada debe seguir.

@@ -302,8 +302,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
           <Boton principal type="submit" disabled={ocupada||grabando||!texto.trim()}>{ocupada?m.guardando:m.enviara}</Boton>
         </form>
       </HojaInferior>}>
-      {enLinea&&estadoOffline!=="lista"&&<p className={s.suave} role="status">{estadoOffline==="preparando"?textos.offlinePreparando:textos.offlineNoDisponible}</p>}
-      {enLinea&&estadoOffline==="lista"&&<p className={s.suave} role="status">{textos.offlineLista}</p>}
+      {enLinea&&estadoOffline==="no_disponible"&&<p className={s.suave} role="status">{textos.offlineNoDisponible}</p>}
       {!enLinea&&<section className={s.tarjeta} role="status"><p>{m.sinConexion}</p><p className={s.suave}>{textos.ayudaSinConexion}</p></section>}
       {enLinea&&borradores.length>0&&<section className={s.tarjeta} aria-label={textos.borradoresTitulo}>
         <p>{textos.borradoresAviso(borradores.length)}</p>

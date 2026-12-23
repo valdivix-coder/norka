@@ -829,8 +829,6 @@ aprendido:{
   borradoresAviso: (n:number) => n===1?"Hay un borrador sin familia asignada.":"Hay "+n+" borradores sin familia asignada.",
   borradoresRevisar: "Revisar borradores",
   borradoresAsignar: "Guardar en esta familia",
-  offlinePreparando: "Preparando la captura sin conexión…",
-  offlineLista: "Captura sin conexión preparada.",
   offlineNoDisponible: "No se pudo preparar la captura sin conexión. Abre remo directamente en Safari y vuelve a cargar.",
   ayudaSinConexion: "Puedes capturar ahora. Se enviará cuando vuelva la conexión.",
   pendientes: (n:number) => n === 1 ? "1 captura por enviar" : n+" capturas por enviar",
