@@ -1072,6 +1072,9 @@ export const equilibrio={
   :`${n} tareas hechas no tienen tiempo estimado. Puedes agregarlo en la ficha de cada persona a cargo.`,
  apoyos:"Aporte de apoyos",porAmbito:"Por ámbito",porPersona:"Por persona a cargo",sinAmbito:"Sin ámbito",sinPersona:"Sin persona a cargo",
  parte:(nombre:string,n:number)=>`${nombre} ${n} %`,
+ // 4.6 · Sugerencia única (guía 11.2).
+ sugerencia:"Una idea",traspasar:(titulo:string,nombre:string)=>`Traspasar ${titulo} a ${nombre} acercaría el reparto a lo acordado.`,
+ proponer:"Proponer",ahoraNo:"Ahora no",guardada:"No la verás esta semana",ver:"Ver en su ficha",
  sinTitular:"Responsabilidades sin titular",ayudaSinTitular:"El titular es quien se preocupa de que se haga.",
  elegir:"Elegir titular",elegirDe:(titulo:string)=>`Elegir titular: ${titulo}`,quien:"¿Quién se hace cargo?",yo:(nombre:string)=>`${nombre} (tú)`,
  quedar:"Quedar como titular",proponerA:(nombre:string)=>`Proponer a ${nombre}`,ayudaProponer:"Será titular cuando acepte.",

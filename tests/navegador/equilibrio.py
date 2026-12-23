@@ -52,8 +52,28 @@ async def main():
                 # La marca queda en la mitad de la barra y mide 3 × 28 px.
                 m=await page.locator("[data-acordado]").evaluate("n=>{const a=n.getBoundingClientRect(),b=n.parentElement.getBoundingClientRect();return [a.width,a.height,(a.left+a.width/2-b.left)/b.width]}")
                 assert m[:2]==[3,28] and abs(m[2]-.5)<.01,m
+            await expect(page.locator("[data-sugerencia]")).to_have_count(1 if n==2 else 0)
             if n==3:await expect(page.get_by_text("El reparto está dentro de lo que acordaron.",exact=True)).to_be_visible()
             await ctx.close()
+        # 4.6: una sola sugerencia, con «Ahora no» (botón y gesto), «Deshacer» y «Proponer», que nunca cambia el titular.
+        fam,token=FAMILIAS_EQUILIBRIO[2];ctx,page=await abrir(fam,token)
+        idea=page.locator("[data-sugerencia]");aviso=page.locator("[data-aviso-equilibrio]")
+        frase=idea.get_by_text("Traspasar QA colaciones a QA Luz acercaría el reparto a lo acordado.",exact=True);await expect(frase).to_be_visible()
+        boton=await idea.get_by_role("button",name="Proponer",exact=True).evaluate("n=>[getComputedStyle(n).backgroundColor,getComputedStyle(n).color]")
+        assert boton==["rgb(11, 10, 26)","rgb(244, 242, 255)"],boton
+        await idea.get_by_role("button",name="Ahora no",exact=True).click();await expect(idea).to_have_count(0)
+        await aviso.get_by_role("button",name="Deshacer").click();await expect(frase).to_be_visible()
+        caja=await frase.bounding_box();y=caja["y"]+caja["height"]/2;x=caja["x"]+caja["width"]-10
+        await page.mouse.move(x,y);await page.mouse.down();await page.mouse.move(x-120,y,steps=6);await page.mouse.move(x-230,y,steps=6);await page.mouse.up()
+        await expect(idea).to_have_count(0);await page.reload();await expect(page.locator("[data-reparto]")).to_be_visible();await expect(idea).to_have_count(0)
+        await page.evaluate("localStorage.clear()");await page.reload()
+        await idea.get_by_role("button",name="Proponer",exact=True).click()
+        await expect(aviso).to_contain_text("Propusiste QA colaciones a QA Luz");await aviso.get_by_role("button",name="Deshacer").click()
+        await idea.get_by_role("button",name="Proponer",exact=True).click();await expect(idea.get_by_text("Propuesta enviada a QA Luz.")).to_be_visible()
+        await hasta(lambda:len(base_qa(fam)["propuestas"])==1);d=base_qa(fam)
+        assert d["propuestas"][0]["tipo"]=="cambio_titular" and next(x for x in d["responsabilidades"] if x["titulo"]=="QA colaciones")["titular_id"]==d["propuestas"][0]["de_id"]
+        await page.reload();await expect(idea).to_have_attribute("data-sugerencia","espera");await expect(idea.get_by_role("button")).to_have_count(0)
+        r["controles"].append("Sugerencia: Ahora no con botón y gesto, Deshacer, y Proponer sin cambiar el titular");await ctx.close()
         # Elegir titular: la sugerencia es solo la opción marcada; para otra persona es una propuesta.
         fam,token=FAMILIAS_EQUILIBRIO[2];ctx,page=await abrir(fam,token)
         medicos=page.get_by_role("button",name="Elegir titular: QA controles médicos",exact=True);basura=page.get_by_role("button",name="Elegir titular: QA basura y reciclaje",exact=True)
@@ -64,22 +84,22 @@ async def main():
         await page.wait_for_timeout(400);await revisar(page,"elegir")
         await hoja.get_by_role("button",name="Proponer a QA Luz",exact=True).click()
         await expect(aviso).to_contain_text("Propusiste QA controles médicos a QA Luz")
-        await expect(page.get_by_text("Propuesta enviada a QA Luz.")).to_be_visible()
+        await expect(page.get_by_text("Propuesta enviada a QA Luz.")).to_have_count(2)
         await aviso.get_by_role("button",name="Deshacer").click()
         await expect(medicos).to_be_visible();await page.wait_for_timeout(5500)
-        assert not base_qa(fam)["propuestas"],"Deshacer no evitó el envío"
+        assert len(base_qa(fam)["propuestas"])==1,"Deshacer no evitó el envío"
         r["controles"].append("Deshacer: no se envía ninguna propuesta")
         await medicos.click();await hoja.get_by_role("button",name="Proponer a QA Luz",exact=True).click()
-        await hasta(lambda:len(base_qa(fam)["propuestas"])==1)
+        await hasta(lambda:len(base_qa(fam)["propuestas"])==2)
         titular=lambda t:next(x["titular_id"] for x in base_qa(fam)["responsabilidades"] if x["titulo"]==t)
         assert titular("QA controles médicos") is None,"Proponer cambió el titular"
-        await page.reload();await expect(page.get_by_text("Propuesta enviada a QA Luz.")).to_be_visible();await expect(medicos).to_have_count(0)
+        await page.reload();await expect(page.get_by_text("Propuesta enviada a QA Luz.")).to_have_count(2);await expect(medicos).to_have_count(0)
         r["controles"].append("Proponer: una propuesta, el titular no cambia y no se vuelve a ofrecer")
         # Conmigo: rige enseguida. Sin conexión se dice y se puede reintentar.
         await basura.click();await hoja.get_by_role("button",name="QA Mar (tú)",exact=True).click()
         await hoja.get_by_role("button",name="Quedar como titular",exact=True).click()
         await expect(aviso).to_contain_text("Quedaste como titular de QA basura y reciclaje")
-        foco=await page.evaluate("document.activeElement.id");assert foco.startswith("sin-titular-"),foco
+        foco=await page.evaluate("document.activeElement.id");assert foco.startswith("fila-"),foco
         await ctx.set_offline(True)
         await expect(aviso).to_contain_text("Sin conexión. No se guardó.",timeout=8000);await expect(basura).to_be_visible()
         await ctx.set_offline(False);await aviso.get_by_role("button",name="Reintentar").click()

@@ -1,5 +1,5 @@
 import {describe,expect,it,vi} from "vitest";
-import {calcularEquilibrio,type TareaEquilibrio} from "../../src/core/usecases/equilibrio";
+import {calcularEquilibrio,sugerirTraspaso,type TareaEquilibrio} from "../../src/core/usecases/equilibrio";
 import {titularSugerido,type IntegranteCarga} from "../../src/core/usecases/carga";
 import {LIMITE_EQUILIBRIO,leerPropuestasDeTitular,leerResponsabilidadesEquilibrio,leerTareasCerradas} from "../../src/data/equilibrio-supabase";
 import {armarEquilibrio,trazoPersona} from "../../src/lib/familia/equilibrio-presentacion";
@@ -49,6 +49,42 @@ describe("4.5 · Equilibrio",()=>{
   expect(calcular(dos,[hecha("ana",10),hecha("pablo",10)],"pablo").sugerido).toBe("pablo");
   expect(calcular(dos,[hecha("ana",30),hecha("pablo",10)],"ana").sugerido).toBe("pablo");
   expect(calcular(dos,[]).sugerido).toBeNull();expect(titularSugerido({corresponsables:[]},"ana")).toBeNull();
+ });
+});
+
+describe("4.6 · sugerencia única de traspaso",()=>{
+ const dos=[cor("ana",50),cor("pablo",50)],de=(quien:string,min:number,r:string,titularId:string|null)=>hecha(quien,min,{responsabilidadId:r,titularId});
+ const colaciones=[...Array(3).fill(de("ana",15,"col","ana")),...Array(2).fill(de("pablo",15,"col","ana"))] as TareaEquilibrio[];
+ const sugerir=(integrantes:IntegranteCarga[],tareas:TareaEquilibrio[],responsabilidades:{id:string;titularId:string|null}[],excluidos:{responsabilidadId:string;paraId:string}[]=[])=>
+  sugerirTraspaso({integrantes,tareas,responsabilidades,hoy:HOY,excluidos});
+ it("en el ejemplo del prompt maestro propone traspasar Colaciones a Pablo",()=>{
+  expect(sugerir(dos,colaciones,[{id:"col",titularId:"ana"}])).toEqual({responsabilidadId:"col",paraId:"pablo"});
+ });
+ it("dentro del margen, sin acuerdo o con una sola persona no sugiere nada",()=>{
+  const r=[{id:"col",titularId:"ana"}];
+  expect(sugerir(dos,[de("ana",60,"col","ana"),hecha("pablo",70)],r)).toBeNull();
+  expect(sugerir([cor("ana",50),cor("pablo",null)],colaciones,r)).toBeNull();expect(sugerir([cor("ana",100)],colaciones,r)).toBeNull();expect(sugerir(dos,[],r)).toBeNull();
+ });
+ it("elige la que más acerca, no la más grande si se pasa",()=>{
+  const tareas=[...Array(4).fill(de("ana",15,"col","ana")),...Array(20).fill(de("pablo",5,"bus","ana")),hecha("ana",30)] as TareaEquilibrio[];
+  // Ana 90 + 20 + 100 = 210 y Pablo 100. Con «bus», Pablo quedaría en 200 de 310; con «col», en 120.
+  expect(sugerir(dos,tareas,[{id:"bus",titularId:"ana"},{id:"col",titularId:"ana"}])).toEqual({responsabilidadId:"col",paraId:"pablo"});
+ });
+ it("nunca sugiere algo que no acerca, sin tareas, de un apoyo o ya declinado",()=>{
+  expect(sugerir(dos,[...colaciones,hecha("pablo",900)],[{id:"col",titularId:"ana"}])).toBeNull();
+  expect(sugerir(dos,colaciones,[{id:"otra",titularId:"ana"}])).toBeNull();
+  expect(sugerir([...dos,apoyo("eva")],[...colaciones,de("eva",60,"x","eva")],[{id:"x",titularId:"eva"},{id:"col",titularId:null}])).toBeNull();
+  expect(sugerir(dos,colaciones,[{id:"col",titularId:"ana"}],[{responsabilidadId:"col",paraId:"pablo"}])).toBeNull();
+ });
+ it("con tres corresponsables el destino es quien más lo acerca, nunca un apoyo",()=>{
+  const tres=[cor("a",34),cor("b",33),cor("c",33),apoyo("eva")];
+  expect(sugerir(tres,[...Array(6).fill(de("a",10,"r","a")),hecha("b",50),hecha("c",10)] as TareaEquilibrio[],[{id:"r",titularId:"a"}])).toEqual({responsabilidadId:"r",paraId:"c"});
+ });
+ it("solo la persona titular puede proponer; quien ya propuso o recibió la propuesta ve su estado",()=>{
+  const modo=(yo:number,p:[number,number]|null)=>armarEquilibrio({cuentaId:id(90),yo:id(yo),reparto:calcular([],[]),integrantes:[],personas:[],ambitos:[],desde:"2026-11-23",
+   traspaso:{responsabilidadId:id(10),paraId:id(2)},responsabilidades:[{id:id(10),familia_id:f,titulo:"R",estado:"activa",titular_id:id(1),persona_a_cargo_id:id(50),ambito_id:id(60),revision:3}],
+   propuestas:p?[{id:id(20),familia_id:f,de_id:id(p[0]),para_id:id(p[1]),responsabilidad_id:id(10),estado:"enviada",creado_en:"2026-12-20T00:00:00Z"}]:[]}).sugerencia?.modo;
+  expect([modo(1,null),modo(2,null),modo(3,null),modo(1,[1,2]),modo(2,[1,2]),modo(3,[1,2])]).toEqual(["proponer","ver","ver","espera","mia","ver"]);
  });
 });
 

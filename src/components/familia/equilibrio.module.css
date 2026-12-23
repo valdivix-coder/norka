@@ -19,3 +19,9 @@
 .apoyos li, .filaDesglose { display: flex; justify-content: space-between; align-items: center; gap: var(--e-3); }
 .desglose li { display: grid; gap: var(--e-2); }
 .sinTitular li { display: grid; gap: var(--e-2); justify-items: start; }
+/* 4.6 · Sugerencia sobre lima: valores fijos, igual en ambos modos (guía 7.5). */
+.sugerencia { border-radius: var(--radio-tarjeta); }
+.sugerencia > div > div:last-child { display: grid; gap: var(--e-3); padding: 14px var(--e-4); border-radius: var(--radio-tarjeta); background: #C8F135; color: #0B0A1A; border: 0; }
+.sugerencia p { font-weight: var(--peso-texto); line-height: 1.35; }
+.sugerencia button, .sugerencia a { border-color: transparent; background: #0B0A1A; color: #F4F2FF; }
+.sugerencia button + button, .sugerencia a + button { background: transparent; color: #0B0A1A; }

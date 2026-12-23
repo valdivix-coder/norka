@@ -3,7 +3,7 @@ import {esUuid} from "../core/usecases/personas-reales";
 
 // 4.5 · Solo servidor. Lee lo mínimo para calcular el reparto: sin teléfonos, enlaces, fichas de pago ni montos.
 type Lectura={url:string;claveServicio:string;familiaId:string;solicitar?:typeof fetch};
-const uuid=z.uuid(),revision=z.union([z.number().int().nonnegative().safe(),z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().nonnegative().safe())]);
+const uuid=z.guid(),revision=z.union([z.number().int().nonnegative().safe(),z.string().regex(/^\d+$/).transform(Number).pipe(z.number().int().nonnegative().safe())]);
 const minutos=z.number().int().nonnegative().nullable(),momento=z.string().refine(v=>!Number.isNaN(Date.parse(v)));
 const tareaCerrada=z.object({id:uuid,familia_id:uuid,estado:z.literal("hecha"),minutos_estimados:minutos,cerrada_por:uuid.nullable(),cerrada_en:momento,
  responsabilidad_id:uuid.nullable(),ambito_id:uuid.nullable(),persona_a_cargo_id:uuid.nullable()});

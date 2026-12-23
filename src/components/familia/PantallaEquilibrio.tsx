@@ -1,5 +1,5 @@
 "use client";
-import {useLayoutEffect,useRef,useState,type CSSProperties,type ReactNode} from "react";
+import {useCallback,useLayoutEffect,useRef,useState,useSyncExternalStore,type CSSProperties,type ReactNode} from "react";
 import {useRouter} from "next/navigation";
 import {editarFamiliaAccion} from "@/app/familia/gestion-acciones";
 import {proponerObjetoAccion} from "@/app/familia/propuestas-acciones";
@@ -12,17 +12,27 @@ import {TOLERANCIA_PUNTOS} from "@/core/usecases/carga";
 import type {Desglose} from "@/core/usecases/equilibrio";
 import {vibrar,vibrarDeshacer} from "@/data/haptica";
 import {sonar} from "@/data/sonidos";
-import type {EquilibrioEnPantalla,IntegranteEnEquilibrio,SinTitular} from "@/lib/familia/equilibrio-presentacion";
+import type {EquilibrioEnPantalla,IntegranteEnEquilibrio,SinTitular,Sugerencia} from "@/lib/familia/equilibrio-presentacion";
 import {equilibrio as m,interfaz as mi} from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import e from "./equilibrio.module.css";
 import {EncabezadoReal} from "./PantallaReal";
+import {TarjetaDeslizable} from "./TarjetaDeslizable";
 import {useEnvioDiferido} from "./useEnvioDiferido";
 
 // 4.5 · Equilibrio (prompt maestro §7.2; guía 4.0 §7.8 y §10.3). Orden fijo de la familia, nunca por porcentaje.
-type Envio={objeto:SinTitular;para:string;propuestaId:string};
+type Envio={objeto:Pick<SinTitular,"id"|"titulo"|"revision">;para:string;propuestaId:string};
 type Mensaje={texto:string;deshacer?:()=>void;reintentar?:Envio};
 const colorDe=(color:string)=>({"--tramo":color}) as CSSProperties;
+
+/** «Ahora no» se recuerda en este teléfono hasta que cambie la semana o la sugerencia. */
+function useAhoraNo(familiaId:string,sugerencia:Sugerencia|null){
+ const clave="remo-sugerencia-"+familiaId,valor=sugerencia?[sugerencia.desde,sugerencia.id,sugerencia.paraId].join("|"):"";
+ const escuchar=useCallback((f:()=>void)=>{window.addEventListener(clave,f);return()=>window.removeEventListener(clave,f);},[clave]);
+ const guardado=useSyncExternalStore(escuchar,()=>{try{return localStorage.getItem(clave);}catch{return null;}},()=>null);
+ const guardar=(v:string|null)=>{try{if(v===null)localStorage.removeItem(clave);else localStorage.setItem(clave,v);}catch{/* sin almacenamiento, vuelve a verse */}window.dispatchEvent(new Event(clave));};
+ return {oculta:!!valor&&guardado===valor,ocultar:()=>guardar(valor),mostrarla:()=>guardar(null)};
+}
 
 function Barra({partes,integrantes,acordado,alta=false}:{partes:readonly {id:string;proporcion:number}[];
  integrantes:ReadonlyMap<string,IntegranteEnEquilibrio>;acordado?:readonly number[]|null;alta?:boolean}){
@@ -65,7 +75,7 @@ function Reparto({familiaId,datos}:{familiaId:string;datos:EquilibrioEnPantalla}
  const filaElegida=useRef<string|null>(null);
  useLayoutEffect(()=>{
   if(eligiendo||!filaElegida.current)return;
-  document.getElementById("sin-titular-"+filaElegida.current)?.focus({preventScroll:true});filaElegida.current=null;
+  document.getElementById("fila-"+filaElegida.current)?.focus({preventScroll:true});filaElegida.current=null;
  });
 
  function mostrar(a:Mensaje|null){
@@ -79,7 +89,7 @@ function Reparto({familiaId,datos}:{familiaId:string;datos:EquilibrioEnPantalla}
    const r=v.para===yo?await editarFamiliaAccion(familiaId,datos.cuentaId,{tipo:"responsabilidad",id,revision,datos:{titular_id:yo}})
     :await proponerObjetoAccion(familiaId,datos.cuentaId,{objeto:"responsabilidad",objetoId:id,revision,paraId:v.para,propuestaId:v.propuestaId});
    if(r.ok){
-    conFoco.current=document.activeElement?.id==="sin-titular-"+id;
+    conFoco.current=document.activeElement?.id==="fila-"+id;
     ponerElegidos(l=>l.map(x=>x.id===id?{...x,enviado:true}:x));router.refresh();return;
    }
    motivo=r.motivo;
@@ -90,6 +100,7 @@ function Reparto({familiaId,datos}:{familiaId:string;datos:EquilibrioEnPantalla}
   if(motivo!=="SESION_INVALIDA")mostrar({texto:m.cambio});
   router.refresh();
  }
+ const ahoraNo=useAhoraNo(familiaId,datos.sugerencia);
  const {preparar,cancelar}=useEnvioDiferido(enviar);
  function confirmar(v:Envio){
   const {id,titulo}=v.objeto;
@@ -102,6 +113,12 @@ function Reparto({familiaId,datos}:{familiaId:string;datos:EquilibrioEnPantalla}
   }});
   filaElegida.current=id;
  }
+
+ function dejarSugerencia(){
+  ahoraNo.ocultar();document.querySelector<HTMLElement>("main h1")?.focus({preventScroll:true});
+  mostrar({texto:m.guardada,deshacer:()=>{ahoraNo.mostrarla();vibrarDeshacer();sonar("deshacer");mostrar(null);}});
+ }
+ const g=ahoraNo.oculta?null:datos.sugerencia,modo=g&&(elegidos.some(x=>x.id===g.id)?"espera":g.modo);
 
  const cor=reparto.corresponsables,solo=cor.length===1,conProporcion=cor.length>1&&cor.every(c=>c.proporcion!==null);
  const conDatos=conProporcion||(solo&&cor[0].minutos>0);
@@ -127,6 +144,16 @@ function Reparto({familiaId,datos}:{familiaId:string;datos:EquilibrioEnPantalla}
    :<Vacio tipo="equilibrio" titulo={mi.sinEquilibrio} ayuda={mi.ayudaEquilibrio}>
      <Link className={`${s.boton} ${s.principal}`} href={`/familia/${familiaId}`}>{mi.verFamilia}</Link>
     </Vacio>}
+  {g&&<section id={"fila-"+g.id} tabIndex={-1} aria-label={m.sugerencia} data-sugerencia={modo} className={e.sugerencia}>
+   <TarjetaDeslizable izquierda={modo==="espera"?undefined:{texto:m.ahoraNo,hacer:dejarSugerencia}}>
+    <p>{m.traspasar(g.titulo,nombre(g.paraId))}</p>
+    {modo==="espera"?<p>{m.enviada(nombre(g.paraId))}</p>:<div className={s.opciones}>
+     {modo==="proponer"?<Boton onClick={()=>confirmar({objeto:g,para:g.paraId,propuestaId:crypto.randomUUID()})}>{m.proponer}</Boton>
+      :<Link className={s.boton} href={`/familia/${familiaId}/`+(modo==="mia"?"avisos":"persona?id="+g.personaId)}>{modo==="mia"?m.responder:m.ver}</Link>}
+     <Boton texto onClick={dejarSugerencia}>{m.ahoraNo}</Boton>
+    </div>}
+   </TarjetaDeslizable>
+  </section>}
   {reparto.sinEstimar>0&&<p className={s.suave}>{m.sinEstimar(reparto.sinEstimar)}</p>}
   {reparto.apoyos.length>0&&<section className={s.pila}>
    <h2 className={s.seccionTitulo}>{m.apoyos}</h2>
@@ -140,7 +167,7 @@ function Reparto({familiaId,datos}:{familiaId:string;datos:EquilibrioEnPantalla}
    <p className={s.suave}>{m.ayudaSinTitular}</p>
    <ul className={e.sinTitular}>{datos.sinTitular.map(r=>{
     const local=elegidos.find(x=>x.id===r.id),espera=local&&local.para!==yo?{para:local.para}:r.espera;
-    return <li key={r.id} id={"sin-titular-"+r.id} tabIndex={-1} className={s.tarjeta}>
+    return <li key={r.id} id={"fila-"+r.id} tabIndex={-1} className={s.tarjeta}>
      <p><strong>{r.titulo}</strong></p><p className={s.suave}>{r.persona}</p>
      {local?.para===yo?<p>{nombre(yo)}</p>
       :espera==="mia"?<><p>{m.teLaPropusieron}</p><Link className={s.boton} href={`/familia/${familiaId}/avisos`}>{m.responder}</Link></>

@@ -1,5 +1,19 @@
 # Estado de la implementación
 
+## 23-dic-2026 UTC · 4.5 y 4.6 · Equilibrio y sugerencia de traspaso
+
+4.4 quedó publicada en `d63f536` (`fase-4` y `main`, Vercel `dpl_QyHwjtywi683XkQVs4pWo3M5RKHZ`). La propietaria autorizó 4.5 y seguir con la siguiente: «Si, avanza y haz el mejor trabajo posible. Cuando termines, y si lo consideras pertinente, puedes seguir avanzando con la siguiente tarea contemplada en la planificación estratégica».
+
+- **4.5.** Equilibrio muestra el reparto, lo acordado, el aporte de apoyos, el desglose por ámbito y por persona a cargo y las responsabilidades sin titular, con «Elegir titular».
+- **4.6.** Fuera del margen, una sola sugerencia de traspaso con «Proponer» y «Ahora no». Nunca cambia el titular.
+- **Reglas y decisiones:** [DECISION-4-5-4-6-EQUILIBRIO](fases/DECISION-4-5-4-6-EQUILIBRIO.md). Sin migraciones ni cambios en la base real.
+
+**Evidencia.** `equilibrio.test.ts`, 21 pruebas; arnés local 1330/1330. `equilibrio.py`: familias de 1, 2, 3 y 6 integrantes con capturas, axe 0 en claro y oscuro a 360 px, proponer, deshacer, sin conexión, reintento y salida de la pantalla.
+
+**Pendiente de 4.5:** «Cambiar lo acordado» necesita una migración y autorización.
+
+**Sigue:** «Cambiar lo acordado» y 4.7, guion y planilla para cinco personas. Vuelta atrás: `git revert`, sin datos.
+
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga
 
 Autorizada por la propietaria: «Al terminar esta acción, autorizo la siguiente si lo consideras pertinente». Solo núcleo (`src/core/usecases/carga.ts`): no cambia pantallas ni datos.

@@ -2,7 +2,7 @@ import {calcularCarga,titularSugerido,ventanaCarga,type CargaFamilia,type Integr
 import {fechaFamilia} from "./recurrencia";
 
 // 4.5 · Lo que muestra Equilibrio (§7.2). Describe el reparto: no ordena a las personas ni las compara.
-export type TareaEquilibrio=TareaCarga&{ambitoId:string|null;personaId:string|null};
+export type TareaEquilibrio=TareaCarga&{ambitoId:string|null;personaId:string|null;responsabilidadId?:string|null};
 export type Parte={id:string;proporcion:number};
 /** Un ámbito o una persona a cargo. `partes` es nulo con un solo corresponsable. `id` nulo: sin ámbito o sin persona. */
 export type Desglose={id:string|null;minutos:number;partes:Parte[]|null};
@@ -53,4 +53,32 @@ export function calcularEquilibrio({integrantes,tareas,ambitos,personas,hoy,yo}:
   }).length,
   sugerido:titularSugerido(c,yo),
  };
+}
+
+export type Traspaso={responsabilidadId:string;paraId:string};
+/** Lo que debe acercarse, sumando a todas las personas, para que valga la pena decirlo. */
+const MEJORA_MINIMA=2;
+/**
+ * 4.6 · UNA sola sugerencia (§7.2): el traspaso de titular que más acerca el reparto a lo acordado, y solo fuera del margen.
+ * Se vuelve a calcular la misma fórmula con otro titular; lo que cada persona hizo no cambia.
+ */
+export function sugerirTraspaso({integrantes,tareas,responsabilidades,hoy,excluidos=[]}:{
+ integrantes:readonly IntegranteCarga[];tareas:readonly TareaEquilibrio[];responsabilidades:readonly {id:string;titularId:string|null}[];hoy:string;
+ /** Traspasos que ya se declinaron en la ventana: no se insiste. */
+ excluidos?:readonly Traspaso[];
+}):Traspaso|null{
+ const actual=calcularCarga(integrantes,tareas,hoy),cor=actual.corresponsables;
+ if(cor.length<2||cor.reduce((a,c)=>a+(c.objetivo??NaN),0)!==100||cor.every(c=>c.enTolerancia!==false))return null;
+ const distancia=(c:CargaFamilia)=>{const total=minutosDe(c);return total<=0?Infinity:c.corresponsables.reduce((a,p)=>a+Math.abs(p.total*100/total-p.objetivo!),0);};
+ const ids=new Set(cor.map(c=>c.id));
+ let mejor:Traspaso|null=null,menor=distancia(actual)-MEJORA_MINIMA;
+ for(const r of responsabilidades){
+  if(!r.titularId||!ids.has(r.titularId)||!tareas.some(t=>t.responsabilidadId===r.id))continue;
+  for(const {id} of cor){
+   if(id===r.titularId||excluidos.some(x=>x.responsabilidadId===r.id&&x.paraId===id))continue;
+   const d=distancia(calcularCarga(integrantes,tareas.map(t=>t.responsabilidadId===r.id?{...t,titularId:id}:t),hoy));
+   if(d<menor-1e-9||(!mejor&&d<=menor)){menor=d;mejor={responsabilidadId:r.id,paraId:id};}
+  }
+ }
+ return mejor;
 }
