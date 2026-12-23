@@ -181,7 +181,8 @@
   position: absolute;
   inset-inline: 0;
   top: var(--e-3);
-  opacity: calc(1 - var(--recogida, 0));
+  /* Primero sale el logotipo y después entra el título: nunca se superponen. */
+  opacity: calc(1 - var(--recogida, 0) * 2);
   transform: translateY(calc(var(--recogida, 0) * -1 * var(--e-1)));
 }
 .horizonteCabecera {
@@ -206,7 +207,7 @@
   align-items: center;
   position: absolute;
   inset: 0;
-  opacity: var(--recogida, 0);
+  opacity: calc(var(--recogida, 0) * 2 - 1);
   font: var(--peso-boton) var(--t-16) / 1 var(--fuente-texto);
 }
 .isotipo {

@@ -1,5 +1,5 @@
 import {describe,expect,it,vi} from "vitest";
-import {cambiarParte,mismoAcuerdo,partesValidas} from "../../src/core/usecases/acuerdo";
+import {cambiarParte,divisionCercana,mismoAcuerdo,moverDivision,partesValidas} from "../../src/core/usecases/acuerdo";
 import {esquemaProponerAcuerdo,esquemaResponderAcuerdo} from "../../src/core/contracts/acuerdo";
 import {ErrorAcuerdo,leerAcuerdo,proponerAcuerdo,responderAcuerdo} from "../../src/data/acuerdo-supabase";
 import {avisosFamilia} from "../../src/mensajes/es-CL";
@@ -37,4 +37,16 @@ describe("4.5 · cambiar lo acordado",()=>{
   await expect(responderAcuerdo({...conexion,solicitar:con({id:id(8),estado:"vigente"})},{id:id(9),respuesta:"aceptar"})).rejects.toThrow("ACUERDO_conexion");
  });
  it("el aviso de un cambio declinado no dice quién lo declinó",()=>{expect(avisosFamilia.acuerdo.acuerdo_declinado("Pablo")).not.toContain("Pablo");});
+});
+describe("Barra de «Cambiar lo acordado»",()=>{
+ const uno=(...n:number[])=>n.map((x,i)=>({id:String(i),proporcion:x})),n=(l:{proporcion:number}[])=>l.map(x=>x.proporcion);
+ it("mover una división solo cambia a las dos personas vecinas y conserva la suma",()=>{
+  expect(n(moverDivision(uno(50,50),0,65))).toEqual([65,35]);expect(n(moverDivision(uno(50,50),0,140))).toEqual([100,0]);
+  expect(n(moverDivision(uno(34,33,33),1,80))).toEqual([34,46,20]);expect(n(moverDivision(uno(34,33,33),1,10))).toEqual([34,0,66]);
+ });
+ it("un toque elige la división más cercana que tenga algo que repartir",()=>{
+  expect(divisionCercana(uno(34,33,33),20)).toBe(0);expect(divisionCercana(uno(34,33,33),60)).toBe(1);
+  expect(divisionCercana(uno(0,0,100),0)).toBe(1);expect(divisionCercana(uno(50,0,50),40)).toBe(0);expect(divisionCercana(uno(50,0,50),60)).toBe(1);
+  expect(divisionCercana(uno(0,0),10)).toBeNull();
+ });
 });

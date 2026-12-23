@@ -1086,7 +1086,7 @@ export const equilibrio={
  noSePudo:"No se pudo cargar el reparto.",
  // «Cambiar lo acordado».
  loAcordado:"Lo acordado",cambiarAcordado:"Cambiar lo acordado",proponerAcuerdo:"Proponer este acuerdo",cuandoAcepten:"Rige cuando todos acepten.",
- mas:(nombre:string)=>`Subir 5 puntos a ${nombre}`,menos:(nombre:string)=>`Bajar 5 puntos a ${nombre}`,sumaCien:"Suma 100 %.",sumaOtra:(n:number)=>`Suma ${n} %. Tiene que sumar 100 %.`,
+ mover:"Mueve la barra para repartir.",entre:(a:string,b:string)=>`Reparto entre ${a} y ${b}`,ahora:(partes:readonly number[])=>`Hoy: ${partes.join(" / ")}`,sumaOtra:(n:number)=>`Suma ${n} %. Tiene que sumar 100 %.`,
  propusisteAcuerdo:"Propusiste un cambio.",proponeAcuerdo:(nombre:string)=>`${nombre} propone un cambio.`,aceptasteAcuerdo:"Aceptaste.",
  aceptarAcuerdo:"Aceptar el cambio",declinarAcuerdo:"Declinar",retirar:"Retirar propuesta",
  respondiste:{aceptar:"Aceptaste el cambio",declinar:"Declinaste el cambio",retirar:"Retiraste la propuesta"},

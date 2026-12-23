@@ -55,6 +55,13 @@ async def main():
             await expect(page.locator("[data-sugerencia]")).to_have_count(1 if n==2 else 0)
             if n==3:await expect(page.get_by_text("El reparto está dentro de lo que acordaron.",exact=True)).to_be_visible()
             await ctx.close()
+        # Cabecera: mientras se recoge, el logotipo y el título nunca se ven a la vez.
+        ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[2]);vistos=set()
+        for y in range(0,61,4):
+            await page.evaluate("y=>scrollTo({top:y,behavior:'instant'})",y);await page.wait_for_timeout(40)
+            logo,titulo=await page.evaluate("()=>['[class*=logoCabecera]','[class*=marcaRecogida]'].map(q=>Number(getComputedStyle(document.querySelector(q)).opacity))")
+            assert min(logo,titulo)==0,(y,logo,titulo);vistos|={"logo"}if logo==1 else {"titulo"}if titulo==1 else set()
+        assert vistos=={"logo","titulo"},vistos;await ctx.close()
         # 4.6: una sola sugerencia, con «Ahora no» (botón y gesto), «Deshacer» y «Proponer», que nunca cambia el titular.
         fam,token=FAMILIAS_EQUILIBRIO[2];ctx,page=await abrir(fam,token)
         idea=page.locator("[data-sugerencia]");aviso=page.locator("[data-aviso-equilibrio]")
@@ -113,7 +120,20 @@ async def main():
         ctx,page=await abrir(fam,token);zona=page.locator("#acuerdo");hoja=page.get_by_role("dialog")
         cambiar=zona.get_by_role("button",name="Cambiar lo acordado",exact=True);await cambiar.click()
         enviar=hoja.get_by_role("button",name="Proponer este acuerdo",exact=True);await expect(enviar).to_be_disabled()
-        await hoja.get_by_role("button",name="Subir 5 puntos a QA Mar",exact=True).click()
+        # La división se arrastra con el dedo de 5 en 5, también con las flechas o escribiendo; la suma siempre es 100.
+        pista=hoja.locator("[data-pista]");mar=hoja.get_by_label("QA Mar",exact=True);luz=hoja.get_by_label("QA Luz",exact=True)
+        division=hoja.get_by_role("slider",name="Reparto entre QA Mar y QA Luz",exact=True);await expect(division).to_have_value("50")
+        await page.wait_for_timeout(400);k=await pista.bounding_box();assert k["height"]>=44,k
+        x=lambda n:k["x"]+k["width"]*n/100
+        y=k["y"]+k["height"]/2;await page.mouse.move(x(50),y);await page.mouse.down()
+        for n in (54,61,69,71):await page.mouse.move(x(n),y)
+        await expect(mar).to_have_value("70");await expect(luz).to_have_value("30");await page.mouse.up()
+        await page.mouse.move(x(20),y);await expect(mar).to_have_value("70")
+        await page.touchscreen.tap(x(41),y);await expect(mar).to_have_value("40");await expect(luz).to_have_value("60")
+        await division.press("ArrowRight");await expect(mar).to_have_value("41");await expect(luz).to_have_value("59")
+        await expect(division).to_have_attribute("aria-valuetext","QA Mar 41 %, QA Luz 59 %")
+        await mar.fill("50");await expect(luz).to_have_value("50");await expect(enviar).to_be_disabled()
+        await page.touchscreen.tap(x(55),y)
         await expect(hoja.get_by_label("QA Mar",exact=True)).to_have_value("55");await expect(hoja.get_by_label("QA Luz",exact=True)).to_have_value("45")
         await page.wait_for_timeout(400);await revisar(page,"acuerdo");await enviar.click()
         await expect(zona.get_by_text("Propusiste un cambio.")).to_be_visible();await expect(zona.get_by_text("QA Mar 55 % · QA Luz 45 %")).to_be_visible()
@@ -135,6 +155,11 @@ async def main():
         ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[3]);await page.get_by_role("button",name="Cambiar lo acordado",exact=True).click();hoja=page.get_by_role("dialog")
         await hoja.get_by_label("QA Mar",exact=True).fill("40");await expect(hoja.get_by_text("Suma 106 %. Tiene que sumar 100 %.")).to_be_visible();await expect(hoja.get_by_role("button",name="Proponer este acuerdo")).to_be_disabled()
         await hoja.get_by_label("QA Luz",exact=True).fill("27");await expect(hoja.get_by_role("button",name="Proponer este acuerdo")).to_be_enabled()
+        # Arrastrar solo mueve lo de las dos personas vecinas: la tercera no cambia y la suma sigue en 100.
+        await page.wait_for_timeout(400);k=await hoja.locator("[data-pista]").bounding_box();await page.touchscreen.tap(k["x"]+k["width"]*.5,k["y"]+20)
+        await expect(hoja.get_by_label("QA Mar",exact=True)).to_have_value("50");await expect(hoja.get_by_label("QA Luz",exact=True)).to_have_value("17")
+        assert await hoja.get_by_role("slider").count()==2;await expect(hoja.get_by_role("button",name="Proponer este acuerdo")).to_be_enabled()
+        await page.wait_for_timeout(300);await revisar(page,"acuerdo-tres")
         r["controles"].append("Con tres personas: la suma debe ser 100");await ctx.close()
         ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[1]);await expect(page.locator("#acuerdo")).to_have_count(0);await ctx.close()
         # §7.1: al activar una plantilla, la persona que acercaría el reparto aparece ya marcada; nada se activa sin tocar.

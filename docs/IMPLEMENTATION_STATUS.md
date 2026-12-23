@@ -20,6 +20,8 @@ La prueba pasa a formato autoaplicable: PDF por WhatsApp y respuesta en audio.
 
 **Titular sugerido en plantillas (§7.1).** Publicado en `a9dfa52` (`fase-4` y `main`), Vercel `dpl_5BwftV53EbExxuGn1qhmVavEwton`. Las demoras del recorrido venían del servidor de pruebas; ver `docs/fases/DECISION-4-7-B-TITULAR-SUGERIDO.md`.
 
+**«Cambiar lo acordado», nuevo diseño.** En `claude/acuerdo-visual`, sin publicar. La propietaria lo vio antiguo en su teléfono. Ahora es una sola barra con el color de cada persona: se arrastra de 5 en 5, se usan las flechas o se escribe el número. Se retiran los botones − y +. En la cabecera, el logotipo y el título ya no se superponen al bajar. Pruebas: `acuerdo.test.ts` y `equilibrio.py`. Sin cambios en la base. Vuelta atrás: `git revert`.
+
 **Sigue:** la propietaria hace la prueba 4.7 y decide si aprueba la fase 4. Vuelta atrás: `git revert`, sin datos.
 
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga

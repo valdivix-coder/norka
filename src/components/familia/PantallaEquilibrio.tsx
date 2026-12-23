@@ -1,5 +1,5 @@
 "use client";
-import {useCallback,useLayoutEffect,useRef,useState,useSyncExternalStore,type CSSProperties,type ReactNode} from "react";
+import {useCallback,useLayoutEffect,useRef,useState,useSyncExternalStore,type ReactNode} from "react";
 import {useRouter} from "next/navigation";
 import {editarFamiliaAccion} from "@/app/familia/gestion-acciones";
 import {proponerObjetoAccion} from "@/app/familia/propuestas-acciones";
@@ -17,6 +17,7 @@ import {equilibrio as m,interfaz as mi} from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import e from "./equilibrio.module.css";
 import {EncabezadoReal} from "./PantallaReal";
+import {Barra,colorDe} from "./BarraReparto";
 import {LoAcordado} from "./LoAcordado";
 import {TarjetaDeslizable} from "./TarjetaDeslizable";
 import {useEnvioDiferido} from "./useEnvioDiferido";
@@ -24,7 +25,6 @@ import {useEnvioDiferido} from "./useEnvioDiferido";
 // 4.5 · Equilibrio (prompt maestro §7.2; guía 4.0 §7.8 y §10.3). Orden fijo de la familia, nunca por porcentaje.
 type Envio={objeto:Pick<SinTitular,"id"|"titulo"|"revision">;para:string;propuestaId:string};
 type Mensaje={texto:string;deshacer?:()=>void;reintentar?:Envio};
-const colorDe=(color:string)=>({"--tramo":color}) as CSSProperties;
 
 /** «Ahora no» se recuerda en este teléfono hasta que cambie la semana o la sugerencia. */
 function useAhoraNo(familiaId:string,sugerencia:Sugerencia|null){
@@ -33,16 +33,6 @@ function useAhoraNo(familiaId:string,sugerencia:Sugerencia|null){
  const guardado=useSyncExternalStore(escuchar,()=>{try{return localStorage.getItem(clave);}catch{return null;}},()=>null);
  const guardar=(v:string|null)=>{try{if(v===null)localStorage.removeItem(clave);else localStorage.setItem(clave,v);}catch{/* sin almacenamiento, vuelve a verse */}window.dispatchEvent(new Event(clave));};
  return {oculta:!!valor&&guardado===valor,ocultar:()=>guardar(valor),mostrarla:()=>guardar(null)};
-}
-
-function Barra({partes,integrantes,acordado,alta=false}:{partes:readonly {id:string;proporcion:number}[];
- integrantes:ReadonlyMap<string,IntegranteEnEquilibrio>;acordado?:readonly number[]|null;alta?:boolean}){
- // La marca separa lo acordado: con dos personas hay una; con tres, dos.
- const marcas=acordado?.slice(0,-1).map((_,i)=>acordado.slice(0,i+1).reduce((a,b)=>a+b,0))??[];
- return <div className={e.barra} data-alta={alta||undefined} aria-hidden="true">
-  <div className={e.tramos}>{partes.filter(p=>p.proporcion>0).map(p=><span key={p.id} style={{...colorDe(integrantes.get(p.id)!.color),flexGrow:p.proporcion}}/>)}</div>
-  {marcas.map((n,i)=><i key={i} data-acordado={n} style={{left:`${n}%`}}/>)}
- </div>;
 }
 
 export function PantallaEquilibrio({familiaId,datos}:{familiaId:string;datos?:EquilibrioEnPantalla}){
