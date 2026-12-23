@@ -14,7 +14,9 @@
 
 **«Cambiar lo acordado».** Construida en `claude/4-5-acuerdo`: `acuerdo.test.ts`, 6 pruebas; `0029_prueba.sql` y las 42 verificaciones SQL en PostgreSQL local; recorrido en `equilibrio.py`. El recorrido completo superó los 15 minutos y se cortó en el último guion, sin fallas; el límite sube a 25 y no se quita ninguna prueba. 0029 aplicada en la base real con autorización escrita (`20261223160159`) y publicada en `89ad1ed` (`fase-4` y `main`), con arnés, recorrido y SQL en verde sobre esa versión. NO VERIFICADO: el uso entre dos teléfonos reales; se comprueba proponiendo un cambio y respondiéndolo desde el otro.
 
-**Sigue:** 4.7, guion y planilla para cinco personas. Vuelta atrás: `git revert`, sin datos.
+**4.7:** guion, planilla e imagen entregados (`docs/fases/DECISION-4-7-PRUEBA-EQUILIBRIO.md`). La prueba con cinco personas NO está hecha.
+
+**Sigue:** la propietaria hace la prueba 4.7 y decide si aprueba la fase 4. Vuelta atrás: `git revert`, sin datos.
 
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga
 
