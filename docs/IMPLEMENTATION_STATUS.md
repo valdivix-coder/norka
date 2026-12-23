@@ -24,6 +24,8 @@ La prueba pasa a formato autoaplicable: PDF por WhatsApp y respuesta en audio.
 
 **Color de cada persona y barra de «Cambiar lo acordado».** En `claude/color-propio`, sin publicar. Pedido de la propietaria: «los colores que deben haber para cada persona son los colores que cada persona eligió», más una rosa cromática y una barra «más moderna» que avance de 5 % con señal háptica. Tu perfil deja elegir color: ocho sugeridos y un círculo «+» con rueda, brillo y código de 000000 a FFFFFF; también al editar una persona a cargo. El texto y el trazo se ajustan solos para que se lean. **Excepción a la guía 4.4 y 9.5, decidida por la propietaria:** colores libres para personas (no para ámbitos) y un pulso de 10 ms por escalón, máximo cada 60 ms. NO VERIFICADO: la vibración al arrastrar en iPhone; se comprueba en el teléfono. Pruebas: `color-persona.test.ts`, `familias.test.ts` y `equilibrio.py`. Sin cambios en la base. Vuelta atrás: `git revert`; un color libre ya guardado se vería rosa hasta elegir otro.
 
+**Colores iniciales sin rosa y celeste (`0030`).** En `claude/orden-colores`, NO aplicada: espera autorización para la base real. Las personas nuevas parten en turquesa, naranja, lila, amarillo, azul, verde, celeste y rosa, en ese orden. No cambia a quienes ya tienen color. Prueba: `0030_prueba.sql` y todas las verificaciones SQL en PostgreSQL local. Vuelta atrás: volver a crear `color_integrante` con el cuerpo de `0004`.
+
 **Sigue:** la propietaria hace la prueba 4.7 y decide si aprueba la fase 4. Vuelta atrás: `git revert`, sin datos.
 
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga
