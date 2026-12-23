@@ -638,7 +638,7 @@ class REST(BaseHTTPRequestHandler):
                 self.responder_json(200,resultado);return
         if self.path in ("/rest/v1/rpc/leer_avisos","/rest/v1/rpc/marcar_avisos","/rest/v1/rpc/responder_propuesta"):
             # Mismas reglas que la 0026, que se prueba aparte en PostgreSQL.
-            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));ahora=datetime.now(timezone.utc).isoformat()
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));momento=datetime.now(timezone.utc).isoformat()
             with lock:
                 yo=next((i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["cuenta_id"]==d["p_cuenta"] and i["estado"]=="activo"),None)
                 if not yo:self.responder_json(400,{"message":"FUERA_DE_FAMILIA"});return
@@ -646,20 +646,20 @@ class REST(BaseHTTPRequestHandler):
                 prop=lambda a:next((p for p in tablas["propuestas"] if p["id"]==a["objeto_id"]),None)
                 if self.path.endswith("leer_avisos"):
                     filas=[]
-                    for a in sorted(mios,key=lambda a:a.get("creado_en") or ahora,reverse=True):
+                    for a in sorted(mios,key=lambda a:a.get("creado_en") or momento,reverse=True):
                         if a.get("archivado_en"):continue
                         p=prop(a) if a["objeto_tipo"]=="propuesta" else None
                         if a["objeto_tipo"]=="propuesta" and not p:continue
                         t=p and next(x for x in tablas["tareas"] if x["id"]==p["tarea_id"])
-                        filas.append(dict(id=a["id"],tipo=a["tipo"],de_id=a["de_id"],leido_en=a.get("leido_en"),creado_en=a.get("creado_en") or ahora,propuesta=p and dict(id=p["id"],tipo=p["tipo"],estado=p["estado"],revision=p["revision"],titulo=t["titulo"],plazo_fecha=t["plazo_fecha"],respuesta_fecha=p.get("respuesta_fecha"),respuesta_nota=p.get("respuesta_nota"),tarea_id=t["id"],responsabilidad_id=None)))
+                        filas.append(dict(id=a["id"],tipo=a["tipo"],de_id=a["de_id"],leido_en=a.get("leido_en"),creado_en=a.get("creado_en") or momento,propuesta=p and dict(id=p["id"],tipo=p["tipo"],estado=p["estado"],revision=p["revision"],titulo=t["titulo"],plazo_fecha=t["plazo_fecha"],respuesta_fecha=p.get("respuesta_fecha"),respuesta_nota=p.get("respuesta_nota"),tarea_id=t["id"],responsabilidad_id=None)))
                     self.responder_json(200,dict(sin_leer=sum(not f["leido_en"] for f in filas),avisos=filas[:100]));return
                 if self.path.endswith("marcar_avisos"):
                     n=0
                     for a in mios:
                         if d["p_ids"] is not None and a["id"] not in d["p_ids"]:continue
                         n+=1
-                        if d["p_accion"]=="leer":a["leido_en"]=a.get("leido_en") or ahora
-                        else:a["archivado_en"]=ahora if d["p_accion"]=="archivar" else None
+                        if d["p_accion"]=="leer":a["leido_en"]=a.get("leido_en") or momento
+                        else:a["archivado_en"]=momento if d["p_accion"]=="archivar" else None
                     self.responder_json(200,n);return
                 p=next((p for p in tablas["propuestas"] if p["id"]==d["p_propuesta"] and p["para_id"]==yo["id"]),None)
                 if not p:self.responder_json(400,{"message":"PROPUESTA_NO_ENCONTRADA"});return
