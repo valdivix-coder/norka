@@ -1,7 +1,7 @@
 # Decisión 4.3 · Avisos al teléfono
 
 23-dic-2026 UTC. Fuentes: prompt maestro §6.15, §9.2.8, §9.2.16 y §13.4; guía 4.0 §7.12, §9.6 y §10. Base `aa8eee2`.
-**Estado:** construida y probada en la rama `claude/4-3-avisos-telefono`. **Sin publicar.** Las migraciones 0027 y 0028 no están aplicadas.
+**Estado:** autorizada por la propietaria el 23-dic-2026, con la condición de que el proceso no consuma Gemini ni GitHub Actions; comprobado. El registro de aplicación está en HISTORIAL.
 
 ## Reglas
 
@@ -30,7 +30,8 @@
 
 - El contenido viaja cifrado hasta el teléfono por el servicio del navegador (Apple, Google, Mozilla o Microsoft). El registro guarda qué objeto se avisó, no el texto.
 - El servidor solo llama a esos cuatro servicios.
-- Proceso cada minuto con pg_cron y pg_net, incluidos en Supabase; sin teléfonos activos no llama. Como máximo son unas 44.600 llamadas al mes a Vercel. NO VERIFICADO contra el consumo real de los planes gratuitos: se mide en las primeras 24 horas y se detiene si se acerca a un límite.
+- La revisión de cada minuto ocurre dentro de Supabase (`hay_envios_telefono`). Solo se llama a Vercel si en ese momento hay algo que enviar; sin uso, no hay llamadas. No interviene Gemini ni GitHub Actions.
+- Supabase Free: 5 GB de salida y 500 MB de base, sin cobro por excedente (documentación oficial, 23-dic-2026). Vercel Hobby: 1 millón de llamadas y 4 horas de CPU activa al mes; al excederse pausa, no cobra (resumen de búsqueda de su documentación). El consumo real se mide después de encender.
 
 ## Para publicar, con autorización
 

@@ -1,8 +1,8 @@
 # Estado de la implementación
 
-## 23-dic-2026 UTC · 4.3 · avisos al teléfono · construida, sin publicar
+## 23-dic-2026 UTC · 4.3 · avisos al teléfono · autorizada
 
-4.2 quedó publicada en `aa8eee2` (`fase-4` y `main`, Vercel `dpl_GLK8tPWRcFCNA9KvcTCXB2YbaqHN`). La propietaria autorizó construir y probar 4.3 sin publicarla.
+4.2 quedó publicada en `aa8eee2` (`fase-4` y `main`, Vercel `dpl_GLK8tPWRcFCNA9KvcTCXB2YbaqHN`). La propietaria autorizó construir 4.3 y después activarla.
 
 - **Qué hace.** Avisa propuestas, respuestas, pedidos de número, recordatorios, «Tu día» y «Tu semana», con silencio, máximo diario y agrupación. Al tocar el aviso se abre su objeto.
 - **Dónde.** Pantalla previa una sola vez y ajustes en Perfil. Reglas y decisiones: [DECISION-4-3-AVISOS-TELEFONO](fases/DECISION-4-3-AVISOS-TELEFONO.md).
@@ -12,7 +12,9 @@
 
 **Límites.** NO VERIFICADO: entrega real en iPhone o Android, con la pantalla bloqueada; se comprueba al publicar. 0028 usa pg_cron, pg_net y Vault y no se puede probar en la base aislada.
 
-**Sigue:** autorización para publicar 4.3. Avance oficial sin cambios. Vuelta atrás: detener el proceso y `git revert`.
+**Consumo.** La base revisa cada minuto y solo llama a la app si hay algo que enviar. Sin Gemini ni GitHub Actions.
+
+**Sigue:** aplicar 0027, claves, publicar, encender 0028 y probar en un teléfono; después, 4.4. Avance oficial sin cambios. Vuelta atrás: detener el proceso y `git revert`.
 
 ## 23-dic-2026 UTC · 4.2 · pantalla Avisos
 

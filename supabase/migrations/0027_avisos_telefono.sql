@@ -163,10 +163,23 @@ begin
  delete from public.suscripciones_push where integrante_id=p_para and id=any(coalesce(p_caducadas,'{}'::uuid[]));
 end $$;
 
-revoke all on function public.guardar_suscripcion(uuid,uuid,text,text,text,text),public.quitar_suscripcion(uuid,text),public.leer_ajustes_avisos(uuid,uuid),
+-- Filtro barato para el proceso de cada minuto: solo se llama al servidor si ahora hay algo que enviar.
+-- Puede decir que sí de más, nunca de menos: la decisión final es de planificarEnvios.
+create function public.hay_envios_telefono(p_ahora timestamptz) returns boolean language sql stable security invoker set search_path='' as $$
+ with l as (select p_ahora at time zone 'America/Santiago' t),
+ e as (select x,l.t::time h,l.t::date hoy,(x->>'silencio_desde')::time a,(x->>'silencio_hasta')::time b,(x->>'hora_tu_dia')::time hd,(x->>'hora_tu_semana')::time hs
+  from l cross join jsonb_array_elements(public.leer_pendientes_telefono(p_ahora)) x)
+ select exists(select 1 from e where
+  (x->>'tu_dia'='telefono' and (x->'dia'->>'total')::int>0 and h>=hd and h-hd<interval '120 minutes' and not x->'programados_hechos' ? ('dia:'||hoy))
+  or (x->>'tu_semana'='telefono' and extract(dow from hoy)=0 and (x->'semana'->>'familia')::int>0 and h>=hs and h-hs<interval '120 minutes' and not x->'programados_hechos' ? ('semana:'||hoy))
+  or (not case when a=b then false when a<b then h>=a and h<b else h>=a or h<b end and (x->>'enviados_hoy')::int<(x->>'maximo')::int
+   and exists(select 1 from jsonb_array_elements(x->'pendientes') p where x->>(case when p->>'tipo'='recordatorio' then 'recordatorios' else 'propuestas' end)='telefono')))
+$$;
+
+revoke all on function public.hay_envios_telefono(timestamptz),public.guardar_suscripcion(uuid,uuid,text,text,text,text),public.quitar_suscripcion(uuid,text),public.leer_ajustes_avisos(uuid,uuid),
  public.guardar_ajustes_avisos(uuid,uuid,jsonb),public.leer_pendientes_telefono(timestamptz),public.reservar_envio(uuid,uuid,uuid,text[],boolean),
  public.cerrar_envio(uuid,uuid,boolean,uuid[]) from public,anon,authenticated,service_role;
-grant execute on function public.guardar_suscripcion(uuid,uuid,text,text,text,text),public.quitar_suscripcion(uuid,text),public.leer_ajustes_avisos(uuid,uuid),
+grant execute on function public.hay_envios_telefono(timestamptz),public.guardar_suscripcion(uuid,uuid,text,text,text,text),public.quitar_suscripcion(uuid,text),public.leer_ajustes_avisos(uuid,uuid),
  public.guardar_ajustes_avisos(uuid,uuid,jsonb),public.leer_pendientes_telefono(timestamptz),public.reservar_envio(uuid,uuid,uuid,text[],boolean),
  public.cerrar_envio(uuid,uuid,boolean,uuid[]) to service_role;
 -- Vuelta atrás: detener el proceso de 0028 y quitar las claves del servidor; las tablas quedan sin uso.

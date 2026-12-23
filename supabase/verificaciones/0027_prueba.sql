@@ -2,11 +2,11 @@
 begin;set local role service_role;
 do $$declare ca uuid;cb uuid;cx uuid;f uuid;ia uuid;ib uuid;sa uuid;hogar uuid;amb uuid;t uuid;q uuid;r uuid;g uuid;b jsonb;v jsonb;c text;
  k text:=repeat('A',87);u text:=repeat('B',22);ep text:='https://web.push.apple.com/QA';ha text:=repeat('a',64);hb text:=repeat('b',64);
- hoy date:=(now() at time zone 'America/Santiago')::date;malo jsonb;begin
+ hoy date:=(now() at time zone 'America/Santiago')::date;malo jsonb;mediodia timestamptz;noche timestamptz;begin
  insert into public.cuentas(correo,nombre) values(gen_random_uuid()||'@example.invalid','QA A') returning id into ca;
  insert into public.cuentas(correo,nombre) values(gen_random_uuid()||'@example.invalid','QA B') returning id into cb;
  insert into public.cuentas(correo,nombre) values(gen_random_uuid()||'@example.invalid','QA ajena') returning id into cx;
- insert into public.sesiones(cuenta_id,hash_token,caduca_en) values(ca,ha,now()+interval '1 day') returning id into sa;
+ insert into public.sesiones(cuenta_id,hash_token,caduca_en) values(ca,ha,now()+interval '5 days') returning id into sa;
  insert into public.sesiones(cuenta_id,hash_token,caduca_en) values(cb,hb,now()+interval '1 day');
  f:=(public.crear_familia(ca,'QA 0027','otro','QA','corresponsable',null,null,null)->>'familia_id')::uuid;
  select id into ia from public.integrantes where familia_id=f;
@@ -39,6 +39,14 @@ do $$declare ca uuid;cb uuid;cx uuid;f uuid;ia uuid;ib uuid;sa uuid;hogar uuid;a
  select e into b from jsonb_array_elements(public.leer_pendientes_telefono(now())) e where e->>'integrante_id'=ia::text;
  if jsonb_array_length(b->'pendientes')<>1 or b->'pendientes'->0->>'titulo'<>'QA uno' or b->'pendientes'->0->>'nombre'<>'QA B' or (b->>'maximo')::int<>3 then raise exception 'QA_0027_PENDIENTE %',b;end if;
  c:=b->'pendientes'->0->>'clave';
+ -- El filtro: con algo pendiente avisa de día, calla en silencio, con el canal en «solo en la app» y con el máximo cumplido.
+ mediodia:=(hoy+1+time '12:00') at time zone 'America/Santiago';noche:=(hoy+1+time '23:00') at time zone 'America/Santiago';
+ if not public.hay_envios_telefono(mediodia) or public.hay_envios_telefono(noche) then raise exception 'QA_0027_FILTRO';end if;
+ perform public.guardar_ajustes_avisos(f,ca,'{"silencio_desde":"10:00","silencio_hasta":"13:00"}');
+ if public.hay_envios_telefono(mediodia) or not public.hay_envios_telefono(noche) then raise exception 'QA_0027_FILTRO_SILENCIO';end if;
+ perform public.guardar_ajustes_avisos(f,ca,'{"silencio_desde":"21:00","silencio_hasta":"07:30","propuestas":"solo_app"}');
+ if public.hay_envios_telefono(mediodia) then raise exception 'QA_0027_FILTRO_CANAL';end if;
+ perform public.guardar_ajustes_avisos(f,ca,'{"propuestas":"telefono"}');
  for i in 1..3 loop
   g:=gen_random_uuid();if not public.reservar_envio(f,ia,g,array[c],true) then raise exception 'QA_0027_RESERVA %',i;end if;
   if public.reservar_envio(f,ia,gen_random_uuid(),array[c],true) then raise exception 'QA_0027_DOBLE';end if;
@@ -47,6 +55,7 @@ do $$declare ca uuid;cb uuid;cx uuid;f uuid;ia uuid;ib uuid;sa uuid;hogar uuid;a
  if public.reservar_envio(f,ia,gen_random_uuid(),array[c],true) then raise exception 'QA_0027_CUARTO';end if;
  select e into b from jsonb_array_elements(public.leer_pendientes_telefono(now())) e where e->>'integrante_id'=ia::text;
  if jsonb_array_length(b->'pendientes')<>0 or (b->>'enviados_hoy')::int<>0 then raise exception 'QA_0027_AGOTADO %',b;end if;
+ if public.hay_envios_telefono(mediodia) then raise exception 'QA_0027_FILTRO_VACIO';end if;
 
  -- 4. Recordatorio: vencido el instante aparece; enviado queda marcado y cuenta uno; si la tarea cambia, no se envía.
  update public.suscripciones_push set creado_en=now()-interval '3 days' where integrante_id=ia;
@@ -54,6 +63,11 @@ do $$declare ca uuid;cb uuid;cx uuid;f uuid;ia uuid;ib uuid;sa uuid;hogar uuid;a
  insert into public.recordatorios(familia_id,tarea_id,destinatario_id,regla,enviar_en) values(f,t,ia,'dia_plazo',(hoy+time '08:00') at time zone 'America/Santiago') returning id into r;
  select e into b from jsonb_array_elements(public.leer_pendientes_telefono((hoy+time '08:00') at time zone 'America/Santiago')) e where e->>'integrante_id'=ia::text;
  if not exists(select 1 from jsonb_array_elements(b->'pendientes') x where x->>'clave'='recordatorio:'||r and x->>'tarea_id'=t::text) or (b->'dia'->>'total')::int<>1 or b->'dia'->>'primera'<>'QA dos' then raise exception 'QA_0027_RECORDATORIO %',b;end if;
+ -- «Tu día»: desde su hora y por dos horas, solo si hay tareas.
+ perform public.guardar_ajustes_avisos(f,ca,'{"recordatorios":"solo_app","hora_tu_dia":"15:00"}');
+ if public.hay_envios_telefono((hoy+time '14:59') at time zone 'America/Santiago') or not public.hay_envios_telefono((hoy+time '15:00') at time zone 'America/Santiago')
+  or public.hay_envios_telefono((hoy+time '17:00') at time zone 'America/Santiago') then raise exception 'QA_0027_FILTRO_DIA';end if;
+ perform public.guardar_ajustes_avisos(f,ca,'{"recordatorios":"telefono","hora_tu_dia":"07:45"}');
  update public.tareas set plazo_fecha=hoy+1 where id=t;
  select e into b from jsonb_array_elements(public.leer_pendientes_telefono((hoy+time '08:00') at time zone 'America/Santiago')) e where e->>'integrante_id'=ia::text;
  if exists(select 1 from jsonb_array_elements(b->'pendientes') x where x->>'clave'='recordatorio:'||r) then raise exception 'QA_0027_CAMBIADA';end if;
