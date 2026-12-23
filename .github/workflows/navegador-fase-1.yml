@@ -14,7 +14,7 @@ permissions:
 jobs:
   recorrido:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     env:
       SUPABASE_URL: https://127.0.0.1:3193
       SUPABASE_PUBLISHABLE_KEY: qa-local

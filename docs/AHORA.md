@@ -10,7 +10,9 @@
 
 **Evidencia.** `equilibrio.test.ts`, 21 pruebas; arnés local 1330/1330. `equilibrio.py`: familias de 1, 2, 3 y 6 integrantes con capturas, axe 0 en claro y oscuro a 360 px, proponer, deshacer, sin conexión, reintento y salida de la pantalla.
 
-**«Cambiar lo acordado».** Construida en `claude/4-5-acuerdo`: `acuerdo.test.ts`, 6 pruebas; `0029_prueba.sql` y las 42 verificaciones SQL en PostgreSQL local; recorrido en `equilibrio.py`. Falta autorización para aplicar 0029 en la base real y publicarla.
+**Publicada** en `f2bb153` (`fase-4` y `main`, Vercel `dpl_cYMhFvuAhvNTHQhgC53RJf8TFA3d`); arnés y recorrido en verde.
+
+**«Cambiar lo acordado».** Construida en `claude/4-5-acuerdo`: `acuerdo.test.ts`, 6 pruebas; `0029_prueba.sql` y las 42 verificaciones SQL en PostgreSQL local; recorrido en `equilibrio.py`. El recorrido completo superó los 15 minutos y se cortó en el último guion, sin fallas; el límite sube a 25 y no se quita ninguna prueba. Falta autorización para aplicar 0029 en la base real y publicarla.
 
 **Sigue:** aplicar 0029 con autorización y 4.7, guion y planilla para cinco personas. Vuelta atrás: `git revert`, sin datos.
 
