@@ -36,7 +36,7 @@ Lee solo identificadores, minutos y fechas de cierre, y el título de las respon
 
 ## «Cambiar lo acordado»
 
-**Estado:** construida y probada en una base aislada. La migración 0029 NO está aplicada en la base real: espera autorización escrita. Sin ella, la pantalla no muestra esta sección.
+**Estado:** 0029 aplicada en la base real el 23-dic-2026 (`20261223160159`) con autorización escrita, y publicada en `89ad1ed`. Si la lectura falla, la pantalla no muestra esta sección.
 
 | Tema | Regla |
 |---|---|
@@ -49,4 +49,4 @@ Lee solo identificadores, minutos y fechas de cierre, y el título de las respon
 
 **Límite.** No llega como aviso al teléfono: eso exige reemplazar la función de 0027 que ya está en uso.
 
-**Para activarla:** 0029_antes, aplicar 0029, 0029_despues y huellas; después publicar esta rama. Vuelta atrás: publicar la versión anterior; lo acordado queda como esté.
+**Vuelta atrás:** publicar la versión anterior; lo acordado queda como esté.

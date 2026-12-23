@@ -12,9 +12,9 @@
 
 **Publicada** en `f2bb153` (`fase-4` y `main`, Vercel `dpl_cYMhFvuAhvNTHQhgC53RJf8TFA3d`); arnés y recorrido en verde.
 
-**«Cambiar lo acordado».** Construida en `claude/4-5-acuerdo`: `acuerdo.test.ts`, 6 pruebas; `0029_prueba.sql` y las 42 verificaciones SQL en PostgreSQL local; recorrido en `equilibrio.py`. El recorrido completo superó los 15 minutos y se cortó en el último guion, sin fallas; el límite sube a 25 y no se quita ninguna prueba. Falta autorización para aplicar 0029 en la base real y publicarla.
+**«Cambiar lo acordado».** Construida en `claude/4-5-acuerdo`: `acuerdo.test.ts`, 6 pruebas; `0029_prueba.sql` y las 42 verificaciones SQL en PostgreSQL local; recorrido en `equilibrio.py`. El recorrido completo superó los 15 minutos y se cortó en el último guion, sin fallas; el límite sube a 25 y no se quita ninguna prueba. 0029 aplicada en la base real con autorización escrita (`20261223160159`) y publicada en `89ad1ed` (`fase-4` y `main`), con arnés, recorrido y SQL en verde sobre esa versión. NO VERIFICADO: el uso entre dos teléfonos reales; se comprueba proponiendo un cambio y respondiéndolo desde el otro.
 
-**Sigue:** aplicar 0029 con autorización y 4.7, guion y planilla para cinco personas. Vuelta atrás: `git revert`, sin datos.
+**Sigue:** 4.7, guion y planilla para cinco personas. Vuelta atrás: `git revert`, sin datos.
 
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga
 
