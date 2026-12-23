@@ -1,0 +1,32 @@
+// 4.1 · Responder propuestas y avisos (prompt maestro §6.6 y §6.14). Núcleo puro, sin red ni reloj.
+// La base (0026) aplica las mismas reglas de forma atómica: aquí sirven para no pedir algo que se va a rechazar.
+import {fechaValida} from "./cambiar-tarea";
+
+export type TipoPropuesta="nueva_responsabilidad"|"cambio_titular"|"tarea";
+export type EstadoPropuesta="enviada"|"aceptada"|"ajustada"|"declinada";
+/** «Ajustar» es tomarlo con otra fecha o con una nota. Declinar no lleva motivo (§6.14). */
+export type RespuestaPropuesta=
+ |{respuesta:"aceptada"}
+ |{respuesta:"ajustada";fecha:string|null;nota:string|null}
+ |{respuesta:"declinada"};
+export type PropuestaEnAviso={id:string;tipo:TipoPropuesta;estado:EstadoPropuesta;revision:number;titulo:string;
+ plazoFecha:string|null;respuestaFecha:string|null;respuestaNota:string|null;tareaId:string|null;responsabilidadId:string|null};
+export type Aviso={id:string;tipo:string;deId:string|null;leido:boolean;creadoEn:string;propuesta:PropuestaEnAviso|null};
+export type Bandeja={sinLeer:number;avisos:Aviso[]};
+export type AccionAvisos={accion:"leer";ids:string[]|null}|{accion:"archivar"|"recuperar";ids:string[]};
+export const LARGO_NOTA=500;
+export const MAXIMO_AVISOS=100;
+
+export const notaLimpia=(n:string|null):string|null=>n?.trim()||null;
+
+/** Solo quien recibió una propuesta todavía sin responder ve «Aceptar», «Ajustar» y «Declinar». */
+export const puedeResponder=(a:Pick<Aviso,"tipo"|"propuesta">):boolean=>a.tipo==="propuesta"&&a.propuesta?.estado==="enviada";
+
+/** Mismo criterio que la base de datos; null si la respuesta es válida. Solo una tarea puede cambiar de fecha. */
+export function respuestaInvalida(tipo:TipoPropuesta,r:RespuestaPropuesta):string|null{
+ if(r.respuesta!=="ajustada")return null;
+ const nota=notaLimpia(r.nota);
+ if(r.fecha===null&&nota===null)return "DATOS_INVALIDOS";
+ if(r.fecha!==null&&(tipo!=="tarea"||!fechaValida(r.fecha)))return "DATOS_INVALIDOS";
+ return nota!==null&&[...nota].length>LARGO_NOTA?"DATOS_INVALIDOS":null;
+}
