@@ -1,5 +1,5 @@
 """4.5: Equilibrio con 1, 2, 3 y 6 integrantes, REST sintético. El cálculo se acredita en tests/arnes/equilibrio.test.ts."""
-import asyncio,json,os,ssl,urllib.request
+import asyncio,json,os,re,ssl,urllib.request
 from pathlib import Path
 from playwright.async_api import async_playwright,expect
 from servidor_qa import FAMILIAS_EQUILIBRIO,FAMILIA,TOKEN
@@ -120,18 +120,22 @@ async def main():
         ctx,page=await abrir(fam,token);zona=page.locator("#acuerdo");hoja=page.get_by_role("dialog")
         cambiar=zona.get_by_role("button",name="Cambiar lo acordado",exact=True);await cambiar.click()
         enviar=hoja.get_by_role("button",name="Proponer este acuerdo",exact=True);await expect(enviar).to_be_disabled()
-        # La división se arrastra con el dedo de 5 en 5, también con las flechas o escribiendo; la suma siempre es 100.
+        # La división se arrastra con el dedo de 5 en 5, también con las flechas; escribiendo se elige cualquier número; la suma siempre es 100.
         pista=hoja.locator("[data-pista]");mar=hoja.get_by_label("QA Mar",exact=True);luz=hoja.get_by_label("QA Luz",exact=True)
         division=hoja.get_by_role("slider",name="Reparto entre QA Mar y QA Luz",exact=True);await expect(division).to_have_value("50")
         await page.wait_for_timeout(400);k=await pista.bounding_box();assert k["height"]>=44,k
         x=lambda n:k["x"]+k["width"]*n/100
         y=k["y"]+k["height"]/2;await page.mouse.move(x(50),y);await page.mouse.down()
-        for n in (54,61,69,71):await page.mouse.move(x(n),y)
+        await page.evaluate("()=>{window.pulsos=[];Object.defineProperty(navigator,'vibrate',{configurable:true,value:n=>{window.pulsos.push(n);return true}})}")
+        for n in (54,61,69,71):await page.mouse.move(x(n),y);await page.wait_for_timeout(80)
         await expect(mar).to_have_value("70");await expect(luz).to_have_value("30");await page.mouse.up()
+        # Un pulso de 10 ms por escalón: 55, 60 y 70. Dentro del mismo escalón no se repite.
+        assert await page.evaluate("window.pulsos")==[10,10,10],await page.evaluate("window.pulsos")
         await page.mouse.move(x(20),y);await expect(mar).to_have_value("70")
         await page.touchscreen.tap(x(41),y);await expect(mar).to_have_value("40");await expect(luz).to_have_value("60")
-        await division.press("ArrowRight");await expect(mar).to_have_value("41");await expect(luz).to_have_value("59")
-        await expect(division).to_have_attribute("aria-valuetext","QA Mar 41 %, QA Luz 59 %")
+        await division.press("ArrowRight");await expect(mar).to_have_value("45");await expect(luz).to_have_value("55")
+        await expect(division).to_have_attribute("aria-valuetext","QA Mar 45 %, QA Luz 55 %")
+        await mar.fill("41");await expect(luz).to_have_value("59");await division.press("ArrowLeft");await expect(mar).to_have_value("40")
         await mar.fill("50");await expect(luz).to_have_value("50");await expect(enviar).to_be_disabled()
         await page.touchscreen.tap(x(55),y)
         await expect(hoja.get_by_label("QA Mar",exact=True)).to_have_value("55");await expect(hoja.get_by_label("QA Luz",exact=True)).to_have_value("45")
@@ -162,6 +166,22 @@ async def main():
         await page.wait_for_timeout(300);await revisar(page,"acuerdo-tres")
         r["controles"].append("Con tres personas: la suma debe ser 100");await ctx.close()
         ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[1]);await expect(page.locator("#acuerdo")).to_have_count(0);await ctx.close()
+        # El color de cada persona sale de su perfil: uno sugerido o uno libre, en la rueda o con su código.
+        fam,token=FAMILIAS_EQUILIBRIO[2];ctx,page=await abrir(fam,token);tramo=page.locator("#acuerdo [style*='--tramo']").first;antes=await tramo.evaluate("n=>getComputedStyle(n).backgroundColor")
+        await page.goto(f"{URL}/familia/{fam}/perfil");grupo=page.get_by_role("group",name="Color",exact=True);oculto=page.locator("input[name=color]")
+        await expect(grupo.get_by_role("button",pressed=True)).to_have_count(1)
+        await grupo.get_by_role("button",name="Turquesa",exact=True).click();await expect(oculto).to_have_value("persona-7")
+        await grupo.get_by_role("button",name="Otro color",exact=True).click();rosa=page.locator("[data-rosa]");await rosa.scroll_into_view_if_needed();await page.wait_for_timeout(300)
+        k=await rosa.bounding_box();await page.touchscreen.tap(k["x"]+k["width"]*.95,k["y"]+k["height"]/2)
+        await expect(oculto).to_have_value(re.compile("^#[0-9a-f]{6}$"))
+        codigo=page.get_by_label("Código",exact=True);await codigo.fill("12");await expect(page.get_by_text("Escribe 6 letras o números, por ejemplo 7BD88F.")).to_be_visible()
+        for c in ("000000","FFFFFF","1E90FF"):await codigo.fill(c);await expect(oculto).to_have_value("#"+c.lower())
+        await page.get_by_role("slider",name="Brillo",exact=True).press("ArrowLeft");assert await oculto.input_value()!="#1e90ff";await codigo.fill("1E90FF")
+        await revisar(page,"perfil-color")
+        await page.get_by_role("button",name="Guardar",exact=True).last.click();await page.wait_for_url("**guardado=1");await expect(oculto).to_have_value("#1e90ff")
+        await page.goto(f"{URL}/familia/{fam}/equilibrio");await page.wait_for_timeout(400);assert await tramo.evaluate("n=>getComputedStyle(n).backgroundColor")!=antes
+        await revisar(page,"color-libre")
+        r["controles"].append("Color propio: sugerido, rueda, brillo y código; se ve en Equilibrio");await ctx.close()
         # §7.1: al activar una plantilla, la persona que acercaría el reparto aparece ya marcada; nada se activa sin tocar.
         ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[3]);fam=FAMILIAS_EQUILIBRIO[3][0];antes=len(base_qa(fam)["responsabilidades"])
         await page.goto(f"{URL}/familia/{fam}/plantillas");fila=page.locator('[data-plantilla="hogar.aseo"]').first

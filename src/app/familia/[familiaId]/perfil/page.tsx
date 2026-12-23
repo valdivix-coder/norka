@@ -14,6 +14,7 @@ import { leerExamen } from "@/data/examen-supabase";
 import Link from "@/components/interfaz/Enlace";
 import { AjustesRecorrido, EncabezadoReal } from "@/components/familia/PantallaReal";
 import { notFound, redirect } from "next/navigation";
+import { CampoColor } from "@/components/interfaz/SelectorColor";
 import { CampoTelefono } from "@/components/familia/CampoTelefono";
 import s from "@/components/interfaz/interfaz.module.css";
 import { NoEsIntegrante } from "@/core/domain/integrante";
@@ -77,6 +78,7 @@ export default async function Perfil({
       <form action={guardarPerfilAccion} className={s.formulario}>
         <input type="hidden" name="familiaId" value={familiaId} />
         <input type="hidden" name="revision" value={yo.revision} />
+        <CampoColor inicial={yo.color} ayuda={mi.colorAyuda} />
         <label className={s.campo}>
           <span>{mi.rol}</span>
           <select className={s.entradaCampo} name="rol" defaultValue={yo.rol_familiar}>

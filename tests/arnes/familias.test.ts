@@ -168,6 +168,16 @@ describe("Perfil: teléfono, cumpleaños y conflictos", () => {
     expect(nuevo).toMatchObject({ rol_etiqueta: "Mamá", telefono: "+14155552671", revision: yo.revision + 1 });
     await expect(guardarMiPerfil("ana", familia_id, yo.revision, vacio, a)).rejects.toThrow("CONFLICTO_REVISION");
   });
+  it("cada persona elige su color: uno sugerido o uno libre; sin color se conserva y lo inválido se rechaza", async () => {
+    const { a, familia_id } = await familiaBase();
+    const { yo } = await verFamilia("ana", familia_id, a);
+    const libre = await guardarMiPerfil("ana", familia_id, yo.revision, { ...vacio, color: "#1E90FF" }, a);
+    expect(libre.color).toBe("#1e90ff");
+    const igual = await guardarMiPerfil("ana", familia_id, libre.revision, vacio, a);
+    expect(igual.color).toBe("#1e90ff");
+    expect((await guardarMiPerfil("ana", familia_id, igual.revision, { ...vacio, color: "persona-7" }, a)).color).toBe("persona-7");
+    await expect(guardarMiPerfil("ana", familia_id, igual.revision + 1, { ...vacio, color: "url(x)" }, a)).rejects.toThrow("DATO_INVALIDO_COLOR");
+  });
   it("valida el teléfono: 8 dígitos exactos en Chile y formato internacional en otro país", () => {
     expect(normalizarTelefono(null)).toBeNull();
     expect(normalizarTelefono(chile("  "))).toBeNull();

@@ -1,3 +1,4 @@
+import {rellenoPersona} from "@/core/usecases/color-persona";
 import {contextoComprensionHabilitado} from "@/lib/familia/contexto-comprension";
 import type {ContextoComprension} from "@/core/usecases/comprension";
 import {configuracion} from "@/lib/entrada/servidor";
@@ -32,7 +33,7 @@ export default async function Layout({ children, params }: {children: ReactNode;
   const telefono=await alTelefono;
   return <ContactosFamilia familiaId={familiaId} cuentaId={cuenta} yoId={yo.id} personas={integrantes.map(i=>({id:i.id,nombre:i.nombre,telefono:i.telefono,color:i.color,rol:i.rol_etiqueta??i.rol_familiar}))}><AvisosFamilia familiaId={familiaId} cuentaId={cuenta} conTelefono={yo.telefono!==null} inicial={await avisos}
     integrantes={integrantes.map(i=>({id:i.id,nombre:i.nombre}))}><MarcoReal key={familiaId} contextoComprension={contextoComprension} familiaId={familiaId} cuentaId={cuenta} nombre={yo.nombre}
-    color={/^persona-[1-8]$/.test(yo.color) ? `var(--${yo.color})` : "var(--persona-1)"}
+    color={rellenoPersona(yo.color)}
     logotipo={<MarcaDelTema pieza="logotipo"/>} isotipo={<MarcaDelTema pieza="isotipo"/>}>
     {children}
   </MarcoReal>{telefono&&<PermisoAvisos key={"permiso-"+familiaId} familiaId={familiaId} cuentaId={cuenta} publica={telefono.publica} ajustes={telefono.ajustes}/>}</AvisosFamilia></ContactosFamilia>;

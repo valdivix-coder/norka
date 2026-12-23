@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import type { PersonaACargo } from "@/core/domain/familia";
 import { familiaMuestraId } from "@/data/familia-muestra";
 import { interfaz as m } from "@/mensajes/es-CL";
-import { Icono } from "@/components/Icono";
+import { colorSugerido, rellenoPersona } from "@/core/usecases/color-persona";
+import { SelectorColor } from "@/components/interfaz/SelectorColor";
 import { Boton } from "@/components/interfaz/Elementos";
 import { HojaInferior } from "@/components/interfaz/HojaInferior";
 import { useRecorrido } from "./ContextoRecorrido";
@@ -18,7 +19,7 @@ export function FormularioPersona({ persona, guardar, personas, familiaId = fami
     persona?.tipo ?? "hija_hijo",
   );
   const [color, elegirColor] = useState(
-    persona?.color ?? `var(--persona-${((personas.length - 1) % 8) + 1})`,
+    persona?.color ?? rellenoPersona(colorSugerido(personas.map((p) => p.color))),
   );
   const [error, avisar] = useState("");
   const [ocupado, ocupar] = useState(false);
@@ -172,26 +173,7 @@ export function FormularioPersona({ persona, guardar, personas, familiaId = fami
           )}
         </>
       )}
-      <fieldset className={s.grupo}>
-        <legend className={s.leyendaCampo}>{m.color}</legend>
-        <div className={s.opciones}>
-          {m.colores.map((nombre, n) => {
-            const valor = `var(--persona-${n + 1})`;
-            return (
-              <Boton
-                key={nombre}
-                className={s.color}
-                aria-label={nombre}
-                aria-pressed={color === valor}
-                style={{ "--color-persona": valor } as CSSProperties}
-                onClick={() => elegirColor(valor)}
-              >
-                <span>{color === valor && <Icono tipo="hecho" />}</span>
-              </Boton>
-            );
-          })}
-        </div>
-      </fieldset>
+      <SelectorColor valor={color} cambiar={(c) => elegirColor(rellenoPersona(c))} />
       {error && (
         <p className={s.mensajeError} role="alert">
           {error}

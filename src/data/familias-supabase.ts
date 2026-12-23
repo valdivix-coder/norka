@@ -213,6 +213,7 @@ export function crearAlmacenFamiliasSupabase({
           cumple_dia: c.cumple.dia,
           cumple_mes: c.cumple.mes,
           telefono: c.telefono,
+          ...(c.color ? { color: c.color } : {}),
           revision: integrante.revision + 1,
         },
       )) as unknown[];

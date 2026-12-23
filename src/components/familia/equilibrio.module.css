@@ -37,19 +37,29 @@
 .acuerdo[data-par] { grid-template-columns: 1fr 1fr; }
 .acuerdo[data-par] li:last-child { justify-items: end; text-align: right; }
 .acuerdo[data-par] li:last-child input { text-align: right; }
-.pista { position: relative; height: 64px; touch-action: pan-y; cursor: ew-resize; user-select: none; -webkit-user-select: none; }
-.tramosPista { display: flex; height: 100%; gap: 3px; border-radius: var(--radio-tarjeta); overflow: hidden; background: var(--borde); }
-.tramosPista span { flex-basis: 0; min-width: 0; background: var(--tramo); }
-.asa { position: absolute; top: -6px; bottom: -6px; width: 14px; margin-left: -7px; border: 4px solid var(--superficie-alta); border-radius: var(--radio-completo); background: var(--tinta); pointer-events: none; }
+/* Los tramos dejan un hueco y la manija vive en él: se ve qué se mueve sin tapar el color de nadie. */
+.pista { --hueco: 18px; --libre: calc(100% - var(--hueco) * var(--huecos)); position: relative; height: 56px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.pista[data-tomada] { cursor: grabbing; }
+.tramosPista { display: flex; height: 100%; gap: var(--hueco); }
+.tramosPista span { flex-basis: 0; min-width: 0; border-radius: var(--e-2); background: var(--tramo); }
+.tramosPista span:first-child { border-start-start-radius: var(--radio-tarjeta); border-end-start-radius: var(--radio-tarjeta); }
+.tramosPista span:last-child { border-start-end-radius: var(--radio-tarjeta); border-end-end-radius: var(--radio-tarjeta); }
+.asa { position: absolute; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; left: calc(var(--libre) * var(--f) + var(--hueco) * (var(--i) + .5)); border-radius: var(--radio-completo); background: var(--tinta); pointer-events: none; }
+.asa[data-tomada] { background: var(--acento-texto); }
 .asa:has(:focus-visible) { outline: var(--borde-foco) solid var(--foco); outline-offset: var(--separacion-foco); }
 .asa input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
+/* Un punto por cada 5 %: el escalón que se siente también se ve. */
+.escala { display: flex; justify-content: space-between; align-items: center; height: var(--e-2); padding-inline: var(--e-2); }
+.escala i { width: 3px; height: 3px; border-radius: 50%; background: var(--borde-control); }
+.escala i[data-mayor] { width: 5px; height: 5px; }
+.escala i[data-aqui] { width: var(--e-2); height: var(--e-2); margin-inline: -1.5px; background: var(--acento-texto); }
 .piePista { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-1) var(--e-3); color: var(--tinta-suave); font-size: var(--t-13); font-variant-numeric: tabular-nums; }
 .piePista p { margin: 0; }
 .piePista [data-falta] { color: var(--tinta); font-weight: var(--peso-boton); }
 .centrado { text-align: center; }
 @media (prefers-reduced-motion: no-preference) {
   .tramosPista span { transition: flex-grow var(--mov-micro) var(--curva-salida); }
-  .asa { transition: left var(--mov-micro) var(--curva-salida), scale var(--mov-micro) var(--curva-salida); }
-  .asa[data-tomada] { scale: 1.12; }
+  .asa { transition: left var(--mov-micro) var(--curva-salida), scale var(--mov-micro) var(--curva-salida), background-color var(--mov-micro); }
+  .asa[data-tomada] { scale: 1 1.1; }
 }
 .avisoAcuerdo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); min-height: var(--toque-minimo); }

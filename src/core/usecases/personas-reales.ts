@@ -1,6 +1,7 @@
 import { ConflictoRevision, type PersonaACargo } from "../domain/familia";
 import type { AlmacenFamilia } from "../ports/almacen";
 import { guardarPersona } from "./personas-a-cargo";
+import { normalizarColor, rellenoPersona } from "./color-persona";
 
 export type CambioPersona =
   | { tipo: "crear" | "editar"; persona: PersonaACargo }
@@ -11,8 +12,7 @@ export const esUuid = (id: unknown): id is string =>
 
 export function colorPersona(color: string, tipo: PersonaACargo["tipo"]): string {
   if (tipo === "hogar") return "var(--persona-hogar)";
-  const token = /^var\(--(persona-[1-8])\)$/.exec(color)?.[1] ?? color;
-  return /^persona-[1-8]$/.test(token) ? `var(--${token})` : "var(--persona-1)";
+  return rellenoPersona(color);
 }
 
 export async function cambiarPersonaReal(
@@ -46,8 +46,8 @@ export async function cambiarPersonaReal(
        p.anio_nacimiento < 1 || p.anio_nacimiento > anioActual)) ||
       typeof p.color !== "string")
     throw new Error("DATOS_INVALIDOS");
-  const color = /^var\(--(persona-[1-8])\)$/.exec(p.color)?.[1] ?? p.color;
-  if (!/^persona-[1-8]$/.test(color)) throw new Error("DATOS_INVALIDOS");
+  const color = normalizarColor(p.color);
+  if (!color) throw new Error("DATOS_INVALIDOS");
   const nueva = cambio.tipo === "crear";
   if (!nueva && !esUuid(p.id)) throw new Error("DATOS_INVALIDOS");
   const anterior = nueva ? null : await almacen.obtener("personas_a_cargo", p.id);

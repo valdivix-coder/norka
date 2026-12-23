@@ -45,6 +45,8 @@ export type CambiosPerfil = {
   rol_etiqueta: string | null;
   cumple: Cumpleanos;
   telefono: string | null;
+  // Sin color, se conserva el actual.
+  color?: string;
 };
 
 // Acceso a familias, integrantes e invitaciones. Solo lo usa el servidor.

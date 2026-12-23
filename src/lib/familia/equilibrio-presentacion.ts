@@ -1,3 +1,5 @@
+import {trazoPersona} from "../../core/usecases/color-persona";
+export {trazoPersona};
 import type {Acuerdo} from "../../core/usecases/acuerdo";
 import type {Ambito,PersonaACargo} from "../../core/domain/familia";
 import type {Integrante} from "../../core/domain/integrante";
@@ -21,7 +23,6 @@ export type EquilibrioEnPantalla={
  personas:{id:string;nombre:string}[];ambitos:Pick<AmbitoEnHoy,"id"|"nombre"|"color"|"icono">[];sinTitular:SinTitular[]};
 
 /** En claro, barras y puntos usan la columna «Trazo en claro» de la guía 4.4. */
-export const trazoPersona=(color:string)=>`var(--${/^persona-[1-8]$/.test(color)?color:"persona-1"}-trazo)`;
 
 export function armarEquilibrio({cuentaId,yo,reparto,integrantes,personas,ambitos,responsabilidades,propuestas,traspaso=null,desde=""}:{
  traspaso?:Traspaso|null;desde?:string;

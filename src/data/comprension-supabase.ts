@@ -48,7 +48,7 @@ export async function leerContextoComprension(c:ConfigComprension):Promise<Conte
     filas<PistaLocal>(c,"pistas_ambito",{select:"familia_id,palabra,ambito_id,veces",order:"veces.desc",limit:"500"}),
     filas<Apodo>(c,"apodos",{select:"familia_id,persona_a_cargo_id,integrante_id,texto",limit:"200"})]);
   if(integrantes.some(i=>!esUuid(i.id)||typeof i.cuentas?.nombre!=="string")||personas.some(p=>!esUuid(p.id)||typeof p.nombre!=="string")||ambitos.some(a=>!esUuid(a.id)||typeof a.nombre!=="string"))throw new ErrorComprension("conexion");
-  const opcionesIntegrantes:OpcionIntegrante[]=integrantes.map(i=>({id:i.id,nombre:i.cuentas!.nombre,color:/^persona-[1-8]$/.test(i.color)?"var(--"+i.color+")":"var(--persona-1)",icono:i.icono,
+  const opcionesIntegrantes:OpcionIntegrante[]=integrantes.map(i=>({id:i.id,nombre:i.cuentas!.nombre,color:colorPersona(i.color,"adulto_dependiente"),icono:i.icono,
     apodos:apodos.filter(a=>a.integrante_id===i.id).map(a=>a.texto),yo:i.cuenta_id===c.cuentaId}));
   return {cuentaId:c.cuentaId,autorId:autor.id,
     hoy:new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date()),

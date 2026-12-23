@@ -142,6 +142,7 @@ export async function guardarPerfilAccion(formulario: FormData) {
         cumple_dia: numero(formulario, "cumple_dia"),
         cumple_mes: numero(formulario, "cumple_mes"),
         telefono: telefono(formulario),
+        color: texto(formulario, "color"),
       },
       almacenFamilias(),
     );

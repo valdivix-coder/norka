@@ -854,6 +854,14 @@ class REST(BaseHTTPRequestHandler):
     def do_PATCH(self):
         u=urlparse(self.path);q=parse_qs(u.query)
         # Escritura sintética del formulario existente, aislada a esta familia QA.
+        # Perfil propio (color): solo en la familia sintética de Equilibrio con dos integrantes.
+        if u.path=="/rest/v1/integrantes" and q.get("familia_id")==["eq."+FAMILIAS_EQUILIBRIO[2][0]]:
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:
+                i=next((i for i in tablas["integrantes"] if ["eq."+i["familia_id"]]==q["familia_id"] and q.get("id")==["eq."+i["id"]] and q.get("revision")==["eq."+str(i["revision"])]),None)
+                if i:i.update(d)
+                self.responder_json(200,[{"id":i["id"]}] if i else [])
+            return
         if u.path!="/rest/v1/personas_a_cargo" or q.get("familia_id")!=["eq."+FAMILIA_ENTENDI]:self.send_error(404);return
         d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         with lock:

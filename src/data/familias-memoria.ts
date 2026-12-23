@@ -151,6 +151,7 @@ export class FamiliasMemoria implements AlmacenFamilias {
     fila.cumple_dia = c.cumple.dia;
     fila.cumple_mes = c.cumple.mes;
     fila.telefono = c.telefono;
+    if (c.color) fila.color = c.color;
     fila.revision += 1;
     return structuredClone(fila);
   }

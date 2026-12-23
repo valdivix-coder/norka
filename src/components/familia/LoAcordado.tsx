@@ -1,11 +1,11 @@
 "use client";
-import {useRef,useState} from "react";
+import {useRef,useState,type CSSProperties} from "react";
 import {useRouter} from "next/navigation";
 import {proponerAcuerdoAccion,responderAcuerdoAccion} from "@/app/familia/acuerdo-acciones";
 import {Boton} from "@/components/interfaz/Elementos";
 import {HojaInferior} from "@/components/interfaz/HojaInferior";
 import {cambiarParte,divisionCercana,mismoAcuerdo,moverDivision,partesValidas,sumaPartes,type Acuerdo,type Parte,type RespuestaAcuerdo} from "@/core/usecases/acuerdo";
-import {vibrar,vibrarDeshacer} from "@/data/haptica";
+import {vibrar,vibrarDeshacer,vibrarPaso} from "@/data/haptica";
 import {sonar} from "@/data/sonidos";
 import type {IntegranteEnEquilibrio} from "@/lib/familia/equilibrio-presentacion";
 import {equilibrio as m,interfaz as mi} from "@/mensajes/es-CL";
@@ -78,23 +78,27 @@ function Cambiar({actuales,integrantes,enviar}:{actuales:readonly Parte[];integr
  const pista=useRef<HTMLDivElement>(null),[tomada,tomar]=useState<number|null>(null);
  const nombre=(id:string)=>integrantes.get(id)?.nombre??"",limite=(i:number)=>sumaPartes(partes.slice(0,i+1));
  const punto=(x:number)=>{const r=pista.current!.getBoundingClientRect();return Math.min(1,Math.max(0,(x-r.left)/r.width))*suma;};
- // Con el dedo avanza de 5 en 5; con el teclado o escribiendo, de 1 en 1.
- const arrastrar=(i:number,x:number)=>{const nuevas=moverDivision(partes,i,Math.round(punto(x)/PASO)*PASO);if(!mismoAcuerdo(nuevas,partes))poner(nuevas);};
+ // La barra avanza de 5 en 5, con el dedo o con las flechas, y cada escalón se siente. Escribiendo se elige cualquier número.
+ const llevar=(i:number,hasta:number)=>{const nuevas=moverDivision(partes,i,hasta);if(!mismoAcuerdo(nuevas,partes)){poner(nuevas);vibrarPaso();}};
+ const arrastrar=(i:number,x:number)=>llevar(i,Math.round(punto(x)/PASO)*PASO);
+ const flecha=(i:number,sube:boolean)=>llevar(i,sube?(Math.floor(limite(i)/PASO)+1)*PASO:(Math.ceil(limite(i)/PASO)-1)*PASO);
+ const huecos=partes.length-1,lugar=(f:number,i:number)=>({"--f":f,"--i":i}) as CSSProperties;
  const soltar=()=>tomar(null);
  return <form className={s.pila} onSubmit={async x=>{x.preventDefault();if(ocupado)return;ocupar(true);fallar(false);if(!await enviar(intento,partes)){ocupar(false);fallar(true);}}}>
   <ul className={e.acuerdo} data-par={partes.length===2||undefined}>{partes.map(p=><li key={p.id}>
    <label className={e.nombre} htmlFor={"parte-"+p.id}><span className={e.punto} style={colorDe(integrantes.get(p.id)!.color)} aria-hidden="true"/>{nombre(p.id)}</label>
    <span className={e.numero}><input id={"parte-"+p.id} type="number" inputMode="numeric" min={0} max={100} step={1} value={String(p.proporcion)} style={{width:`${String(p.proporcion).length}ch`}}
      onFocus={x=>x.target.select()} onChange={x=>poner(l=>cambiarParte(l,p.id,x.target.valueAsNumber))}/><span aria-hidden="true">%</span></span></li>)}</ul>
-  <div ref={pista} className={e.pista} data-pista="" data-tomada={tomada!==null||undefined}
+  <div ref={pista} className={e.pista} data-pista="" data-tomada={tomada!==null||undefined} style={{"--huecos":huecos} as CSSProperties}
    onPointerDown={x=>{if(x.button!==0||ocupado)return;const i=divisionCercana(partes,punto(x.clientX));if(i===null)return;x.currentTarget.setPointerCapture(x.pointerId);tomar(i);arrastrar(i,x.clientX);}}
    onPointerMove={x=>{if(tomada!==null)arrastrar(tomada,x.clientX);}} onPointerUp={soltar} onPointerCancel={soltar} onLostPointerCapture={soltar}>
    <div className={e.tramosPista} aria-hidden="true">{partes.map(p=><span key={p.id} style={{...colorDe(integrantes.get(p.id)!.color),flexGrow:p.proporcion}}/>)}</div>
-   {partes.slice(0,-1).map((p,i)=>{const otra=partes[i+1],par=p.proporcion+otra.proporcion;return <span key={p.id} className={e.asa} data-tomada={tomada===i||undefined} style={{left:`${suma?limite(i)/suma*100:50}%`}}>
+   {partes.slice(0,-1).map((p,i)=>{const otra=partes[i+1],par=p.proporcion+otra.proporcion;return <span key={p.id} className={e.asa} data-tomada={tomada===i||undefined} style={lugar(suma?limite(i)/suma:.5,i)}>
     <input type="range" min={0} max={par} step={1} value={p.proporcion} aria-label={m.entre(nombre(p.id),nombre(otra.id))}
      aria-valuetext={`${m.parte(nombre(p.id),p.proporcion)}, ${m.parte(nombre(otra.id),otra.proporcion)}`}
-     onChange={x=>poner(moverDivision(partes,i,limite(i)-p.proporcion+x.target.valueAsNumber))}/></span>;})}
+     onChange={x=>flecha(i,x.target.valueAsNumber>p.proporcion)}/></span>;})}
   </div>
+  <div className={e.escala} aria-hidden="true">{Array.from({length:21},(_,n)=><i key={n} data-mayor={n%5===0||undefined} data-aqui={suma===100&&partes.slice(0,-1).some((_,i)=>Math.round(limite(i)/PASO)===n)||undefined}/>)}</div>
   <div className={e.piePista}><p role="status" aria-live="polite" data-falta={suma!==100||undefined}>{suma===100?m.mover:m.sumaOtra(suma)}</p><p>{m.ahora(actuales.map(p=>p.proporcion))}</p></div>
   {error&&<p role="alert">{navigator.onLine?m.errorGuardar:m.sinConexion}</p>}
   <Boton principal type="submit" disabled={ocupado||!partesValidas(partes)||mismoAcuerdo(partes,actuales)}>{m.proponerAcuerdo}</Boton>

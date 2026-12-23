@@ -1,3 +1,4 @@
+import { esColorLibre, textoSobre } from "@/core/usecases/color-persona";
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
 import { Icono } from "@/components/Icono";
 import { interfaz as m } from "@/mensajes/es-CL";
@@ -152,7 +153,8 @@ export function AvatarPersona({
   return (
     <span
       className={s.avatar}
-      style={{ "--color-persona": color } as CSSProperties}
+      style={{ "--color-persona": color, color: textoSobre(color) } as CSSProperties}
+      data-libre={esColorLibre(color) || undefined}
       aria-hidden="true"
     >
       {tipo === "hogar" ? (

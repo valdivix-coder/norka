@@ -1,4 +1,5 @@
 "use client";
+import { esColorLibre, textoSobre } from "@/core/usecases/color-persona";
 import { useEffect, useRef, type ReactNode, type CSSProperties } from "react";
 import Link from "@/components/interfaz/Enlace";
 import { usePathname, useRouter } from "next/navigation";
@@ -187,7 +188,7 @@ export function Marco({
               className={`${s.boton} ${s.iconoBoton}`}
               aria-label={m.perfil}
             >
-              <span className={s.avatarMini} style={{ "--color-avatar-cabecera": colorPerfil } as CSSProperties}>{nombrePerfil.slice(0, 1).toLocaleUpperCase("es-CL")}</span>
+              <span className={s.avatarMini} data-libre={esColorLibre(colorPerfil ?? "") || undefined} style={{ "--color-avatar-cabecera": colorPerfil, color: textoSobre(colorPerfil ?? "") } as CSSProperties}>{nombrePerfil.slice(0, 1).toLocaleUpperCase("es-CL")}</span>
             </Link>
           </nav>
         </div>

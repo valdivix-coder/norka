@@ -19,6 +19,8 @@
     --persona-1-trazo: #FF6FA0; --persona-2-trazo: #4CC9F0; --persona-3-trazo: #7BD88F; --persona-4-trazo: #FF9F5A;
     --persona-5-trazo: #C4A7FF; --persona-6-trazo: #FFE066; --persona-7-trazo: #2DD4BF; --persona-8-trazo: #8FA6FF;
     --hogar-trazo: #A7A3C2;
+    /* color libre de persona: qué parte del trazo «claro» se usa */
+    --mezcla-claro: 0%;
     /* ---- casas (solo con 2 o más casas) ---- */
     --casa-1: #A594FF; --casa-2: #2DD4BF; --casa-3: #FFE066;      --casa-4: #FF9F5A;   --sobre-casa: #0B0A1A;
     /* ---- tipografía ---- */
@@ -59,7 +61,7 @@
     --ambito-hogar: #AD5A02; --ambito-mascotas: #BF04DB; --ambito-tramites: #5D718D; --ambito-compras: #8A6C06;
     --persona-1-trazo: #E95B8D; --persona-2-trazo: #069ABE; --persona-3-trazo: #419F5A; --persona-4-trazo: #D2762D;
     --persona-5-trazo: #9B7ED3; --persona-6-trazo: #A68B01; --persona-7-trazo: #059F8F; --persona-8-trazo: #5C7BE8;
-    --hogar-trazo: #5F5B78;
+    --hogar-trazo: #5F5B78; --mezcla-claro: 100%;
     --casa-1: #6651B5; --casa-2: #076D61; --casa-3: #725F02; --casa-4: #984C02; --sobre-casa: #FFFFFF;
     --mar-capa3: #E3DFF0; --mar-capa2: #FFFFFF; --mar-onda: #5B3DF5; --mar-cresta: #5B3DF5; --mar-estela: #627904;
 }

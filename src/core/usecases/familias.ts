@@ -1,4 +1,5 @@
 import {
+  DatoInvalido,
   NoEsIntegrante,
   SoloAdministrador,
   normalizarTelefono,
@@ -14,6 +15,7 @@ import type {
   AlmacenFamilias,
   VistaInvitacion,
 } from "../ports/familias";
+import { normalizarColor } from "./color-persona";
 import type { Reloj } from "../ports/reloj";
 
 export const DURACION_INVITACION_MS = 7 * 24 * 60 * 60 * 1000; // 7 días (glosario 5.1)
@@ -25,6 +27,7 @@ type DatosPerfil = {
   cumple_dia: number | null;
   cumple_mes: number | null;
   telefono: EntradaTelefono | null;
+  color?: string;
 };
 
 export async function crearFamiliaNueva(
@@ -109,7 +112,13 @@ export async function aceptarInvitacion(
   });
 }
 
-// Cada persona edita solo su propio perfil (teléfono, cumpleaños, rol). Cambiar la
+function validarColor(valor: string): string {
+  const color = normalizarColor(valor);
+  if (!color) throw new DatoInvalido("color");
+  return color;
+}
+
+// Cada persona edita solo su propio perfil (teléfono, cumpleaños, rol, color). Cambiar la
 // participación afecta el reparto de cuotas y se construye en la tarea 4.5.
 export async function guardarMiPerfil(
   cuentaId: string,
@@ -124,6 +133,7 @@ export async function guardarMiPerfil(
     rol_etiqueta: validarEtiqueta(datos.rol_etiqueta),
     cumple: validarCumpleanos({ dia: datos.cumple_dia, mes: datos.cumple_mes }),
     telefono: normalizarTelefono(datos.telefono),
+    ...(datos.color ? { color: validarColor(datos.color) } : {}),
   };
   // Si la pantalla estaba desactualizada, el almacén responde con el conflicto y lo vigente.
   return almacen.actualizarPerfil({ ...yo, revision: revisionVista }, cambios);

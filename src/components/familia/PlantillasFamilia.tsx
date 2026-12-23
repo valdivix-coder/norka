@@ -1,4 +1,5 @@
 "use client";
+import {rellenoPersona} from "@/core/usecases/color-persona";
 import {useRef,useState,useSyncExternalStore,useTransition} from "react";
 import {activarPlantillaAccion} from "@/app/familia/plantillas-acciones";
 import type {EntradaActivarPlantilla} from "@/core/contracts/plantilla";
@@ -63,7 +64,7 @@ export function PlantillasFamilia({familiaId,autorId,personas,integrantes,activa
   {personas.length===0?<Vacio tipo="familia" titulo={m.vacio}><Link className={`${s.boton} ${s.principal}`} href={`/familia/${familiaId}`}>{m.volver}</Link></Vacio>:
    personas.map(persona=><section className={s.pila} key={persona.id} aria-labelledby={`persona-${persona.id}`}>
     <div className={s.fila}>
-     <AvatarPersona nombre={persona.nombre} tipo={persona.tipo} color={persona.tipo==="hogar"?"var(--tinta-suave)":/^persona-[1-8]$/.test(persona.color)?`var(--${persona.color})`:"var(--persona-1)"}/>
+     <AvatarPersona nombre={persona.nombre} tipo={persona.tipo} color={persona.tipo==="hogar"?"var(--tinta-suave)":rellenoPersona(persona.color)}/>
      <div><h2 id={`persona-${persona.id}`} className={s.seccionTitulo}>{persona.nombre}</h2><span className={s.suave}>{mi.tipos[persona.tipo]}</span></div>
     </div>
     {persona.plantillas.length===0?<p className={s.suave}>{m.sinOferta}</p>:<div className={s.lista}>{persona.plantillas.map(p=>{

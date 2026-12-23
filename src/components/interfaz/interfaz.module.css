@@ -1299,3 +1299,6 @@
 
 /* 4.3 · Grupo de campos sin el marco del navegador. */
 fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+/* Un color libre puede ser casi igual al fondo: el borde mantiene visible el círculo. */
+.avatar[data-libre],.avatarMini[data-libre]{border:var(--borde-fino) solid var(--borde-control);}

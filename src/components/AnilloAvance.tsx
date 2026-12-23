@@ -1,3 +1,4 @@
+import { esColorLibre, trazoPersona } from "@/core/usecases/color-persona";
 import type { CSSProperties } from "react";
 import { avance } from "@/mensajes/es-CL";
 import estilos from "./anillo.module.css";
@@ -69,7 +70,7 @@ export function AnilloAvance({
                 r={radio}
                 stroke={
                   tamano !== "grande" && (color || persona)
-                    ? (color ?? `var(--persona-${persona})`)
+                    ? (color ? (esColorLibre(color) ? trazoPersona(color) : color) : `var(--persona-${persona})`)
                     : colores[indice]
                 }
                 strokeWidth={trazo}

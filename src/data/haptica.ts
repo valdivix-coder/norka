@@ -8,6 +8,10 @@ let ultimo = -Infinity;
 export function vibrar(ahora: number = typeof performance !== "undefined" ? performance.now() : Date.now()): boolean {
   if (ahora - ultimo < 250) return false;
   ultimo = ahora;
+  return pulso();
+}
+
+function pulso(): boolean {
   try {
     if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function" && navigator.vibrate(10)) return true;
     if (typeof document === "undefined" || !document.body) return false;
@@ -33,6 +37,15 @@ export function vibrar(ahora: number = typeof performance !== "undefined" ? perf
   }
 }
 
+let ultimoPaso = -Infinity;
+/** Un paso de una barra que se arrastra (decisión de la propietaria, 23-dic-2026): 10 ms por cada 5 %, con su propio
+ *  ritmo de 60 ms para que se sienta cada escalón. En iPhone el sistema puede callarlo durante el arrastre: NO VERIFICADO. */
+export function vibrarPaso(ahora: number = typeof performance !== "undefined" ? performance.now() : Date.now()): boolean {
+  if (ahora - ultimoPaso < 60) return false;
+  ultimoPaso = ahora;
+  return pulso();
+}
+
 /** «Deshacer» (§9.5): 10 · 60 · 10 ms donde existe la Vibration API; si no, la háptica simple. */
 export function vibrarDeshacer(ahora: number = typeof performance !== "undefined" ? performance.now() : Date.now()): boolean {
   if (ahora - ultimo < 250) return false;
@@ -46,4 +59,4 @@ export function vibrarDeshacer(ahora: number = typeof performance !== "undefined
 }
 
 // Solo para pruebas.
-export function reiniciarHaptica() { ultimo = -Infinity; }
+export function reiniciarHaptica() { ultimo = -Infinity; ultimoPaso = -Infinity; }
