@@ -1245,3 +1245,47 @@
 :global(:root[data-tema="claro"]) .pastillaEntendi{color:var(--tinta)}
 :global(:root[data-tema="claro"]) .fichaEntendi,:global(:root[data-tema="claro"]) .opcionesEntendi button{box-shadow:inset 0 0 0 var(--borde-fino) var(--borde-control)}
 :global(:root[data-tema="claro"]) .opcionesEntendi button[aria-pressed="true"]{box-shadow:none}
+
+/* 4.2 · Avisos. Contador: círculo lima de 16 px con número noche; no cambia el tamaño del botón. */
+.accionesCabecera a { position: relative; }
+.contadorAvisos {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 3px;
+  box-sizing: border-box;
+  border-radius: var(--radio-completo);
+  background: var(--acento);
+  color: var(--sobre-acento);
+  font: 600 var(--contador-e-inicial-dia) / 16px var(--fuente-texto);
+  text-align: center;
+}
+.listaAvisos { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-3); }
+.avisosLeerTodo { justify-self: end; }
+.avisoTarjeta { border-radius: var(--radio-tarjeta); }
+.avisoTarjeta p { margin: 0; overflow-wrap: anywhere; }
+.avisoTexto { font-weight: var(--peso-boton); }
+.avisoNuevo { display: inline-block; width: 8px; height: 8px; margin-right: var(--e-2); border-radius: 50%; background: var(--marca); vertical-align: middle; }
+.soloLector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.avisoEstado { color: var(--tinta-suave); }
+.avisoNota { white-space: pre-wrap; }
+.deslizable { position: relative; overflow: hidden; border-radius: var(--radio-tarjeta); }
+.deslizableFrente {
+  position: relative;
+  display: grid;
+  gap: var(--e-2);
+  padding: var(--e-4);
+  border: var(--borde-fino) solid var(--borde);
+  border-radius: var(--radio-tarjeta);
+  background: var(--superficie);
+  touch-action: pan-y;
+}
+.deslizableFondo { position: absolute; inset: 0; display: none; align-items: center; padding-inline: var(--e-4); font: var(--peso-boton) var(--t-16) / 1 var(--fuente-texto); }
+.deslizableFondo[data-lado="derecha"] { display: flex; background: var(--acento); color: var(--sobre-acento); }
+.deslizableFondo[data-lado="izquierda"] { display: flex; justify-content: flex-end; background: var(--superficie-alta); color: var(--tinta); }
+.deslizableFondo span { display: none; align-items: center; gap: 6px; transition: transform var(--mov-micro) var(--curva-salida); }
+.deslizableFondo[data-lado="derecha"] [data-de="derecha"], .deslizableFondo[data-lado="izquierda"] [data-de="izquierda"] { display: inline-flex; }
+.deslizableFondo[data-cruzado] span { transform: scale(1.2); }
+.deslizableFondo :global(.icono) { width: 18px; height: 18px; }

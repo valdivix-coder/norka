@@ -1,5 +1,24 @@
 # Estado de la implementación
 
+## 23-dic-2026 UTC · 4.2 · pantalla Avisos
+
+Autorizada por la propietaria al publicarse 4.1 (`8a939f8`, en `fase-4` y `main`).
+
+- **Campana.** Número de avisos sin leer, máximo «9+», sin número si es cero.
+- **Propuestas recibidas.** «Aceptar», «Ajustar» y «Declinar» en la tarjeta. Deslizar a la derecha acepta; a la izquierda abre «Ajustar» y «Declinar».
+- **Respuestas** a lo que propuse y pedidos de número, en la misma lista.
+- **Deshacer.** La respuesta se envía al cerrarse el aviso de 5 segundos, al cambiar de pantalla o al dejar la app en segundo plano.
+- **Leer y archivar.** Un aviso queda leído tras un segundo en pantalla. «Marcar todo como leído» y archivar, con «Deshacer».
+- **Actualización.** Al volver a la app, al tirar hacia abajo y cada 30 segundos con Avisos o Actividad abiertas.
+- **Sonido «acuerdo»** de la guía §9.6. `PeticionesTelefono.tsx` se retiró: su aviso vive ahora en la lista.
+- **Decisión.** El prompt maestro pide archivar al deslizar a la izquierda y la guía reserva ese gesto en propuestas para «Ajustar» y «Declinar». Una propuesta sin responder no se archiva; todo lo demás, sí.
+
+**Evidencia.** `avisos.py` (nueva): contador, lectura, deshacer, envío a los 5 segundos, cambio de pantalla, segundo plano, gestos, tercera persona, sin conexión, archivar; axe 0 en claro y oscuro. `propuestas.test.ts` suma seis casos.
+
+**Límites.** Si se cierra la app a la fuerza dentro de los 5 segundos, la respuesta puede no salir: la propuesta sigue abierta y se puede responder de nuevo. Las propuestas anteriores a la 0026 no aparecen, porque no tienen aviso; se consulta a la propietaria. NO VERIFICADO en un iPhone físico: se comprueba enviando una propuesta de prueba entre dos teléfonos.
+
+**Sigue:** 4.3, avisos al teléfono, con autorización. Avance oficial sin cambios. Vuelta atrás: `git revert`, sin datos ni migraciones.
+
 ## 23-dic-2026 UTC · 4.1 · responder propuestas y avisos (base y núcleo)
 
 Autorizada por la propietaria, incluida la migración 0026 en la base real. Empieza la etapa de Reparto.

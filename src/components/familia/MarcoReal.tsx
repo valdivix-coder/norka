@@ -5,6 +5,7 @@ import {recordarFamiliaAccion} from "@/app/familia/ultima-acciones";
 import {MedicionRecibo,tocarCapturaMedida,teclaCapturaMedida,guardarCapturaMedida} from "@/lib/medicion-captura-web";
 import { createContext,useContext,useState,useSyncExternalStore,useEffect,useLayoutEffect,useRef,useCallback,useMemo,type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import {useAvisos} from "./AvisosFamilia";
 import { useDictado } from "@/components/voz/useDictado";
 import { GrabadoraVoz } from "@/components/laboratorio/GrabadoraVoz";
 import { Marco } from "@/components/recorrido/MarcoRecorrido";
@@ -81,6 +82,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   useEffect(()=>{let activa=true;const preparar=()=>{void prepararCapturaSinConexion(cuentaId,familiaId).then(e=>{if(activa)ponerEstadoOffline(e);});};preparar();window.addEventListener("online",preparar);return()=>{activa=false;window.removeEventListener("online",preparar);};},[cuentaId,familiaId]);
   const enLinea=useSyncExternalStore(escucharConexion,conectado,conectadoServidor);
   const router=useRouter();
+  const sinLeer=useAvisos().bandeja?.sinLeer??0;
   const enviando=useRef(false);
   const id=useRef<string|null>(null);
   const guardar=useCallback(async (entrada:unknown)=>{
@@ -268,7 +270,7 @@ export function MarcoReal({ children, familiaId, cuentaId, nombre, color, logoti
   const valorGestion=useMemo(()=>({abrir:abrirGestionEstable,bloqueada}),[abrirGestionEstable,bloqueada]);
   return <captura.Provider value={abrirCapturaEstable}>
     <gestionCaptura.Provider value={valorGestion}>
-    <Marco baseRuta={`/familia/${familiaId}`} nombrePerfil={nombre} colorPerfil={color}
+    <Marco sinLeer={sinLeer} baseRuta={`/familia/${familiaId}`} nombrePerfil={nombre} colorPerfil={color}
       logotipo={logotipo} isotipo={isotipo} abrirCaptura={abrirCaptura}
       extra={editandoEntendida!==null?<HojaInferior titulo={textos.editar} cerrar={()=>{if(!cambiando.current){ponerEditandoEntendida(null);ponerErrorEdicion("");}}}>
         <form className={s.pila} onSubmit={e=>{e.preventDefault();void editarEntendida();}}>

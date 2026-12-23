@@ -30,3 +30,11 @@ export function respuestaInvalida(tipo:TipoPropuesta,r:RespuestaPropuesta):strin
  if(r.fecha!==null&&(tipo!=="tarea"||!fechaValida(r.fecha)))return "DATOS_INVALIDOS";
  return nota!==null&&[...nota].length>LARGO_NOTA?"DATOS_INVALIDOS":null;
 }
+
+/** Cambia avisos en pantalla y ajusta el contador, que también cuenta los que no caben en la lista. */
+export function cambiarAvisos(b:Bandeja,cambio:(a:Aviso)=>Aviso|null):Bandeja{
+ const avisos=b.avisos.map(cambio).filter((a):a is Aviso=>a!==null);
+ const nuevos=(l:readonly Aviso[])=>l.filter(a=>!a.leido).length;
+ return {avisos,sinLeer:Math.max(0,b.sinLeer-nuevos(b.avisos)+nuevos(avisos))};
+}
+export const textoContador=(n:number):string=>n>9?"9+":String(n);

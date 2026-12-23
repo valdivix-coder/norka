@@ -4,7 +4,8 @@ import Link from "@/components/interfaz/Enlace";
 import { usePathname, useRouter } from "next/navigation";
 import { BotonCaptura } from "./BotonCaptura";
 import { Icono } from "@/components/Icono";
-import { interfaz as m,gestionFamilia as mg } from "@/mensajes/es-CL";
+import { interfaz as m,gestionFamilia as mg , avisosFamilia as textosAvisos } from "@/mensajes/es-CL";
+import { textoContador } from "@/core/usecases/propuestas";
 import { movimientoReducido, valorToken, volverConResorte } from "@/lib/movimiento";
 import { Boton } from "@/components/interfaz/Elementos";
 import { ContextoRecorrido, useRecorrido } from "./ContextoRecorrido";
@@ -36,12 +37,12 @@ export function Marco({
   children,
   logotipo,
   isotipo,
-  baseRuta, nombrePerfil, colorPerfil, abrirCaptura, extra,
+  baseRuta, nombrePerfil, colorPerfil, abrirCaptura, extra, sinLeer = 0,
 }: {
   children: ReactNode;
   logotipo: ReactNode;
   isotipo: ReactNode;
-  baseRuta: string; nombrePerfil: string; colorPerfil?: string; abrirCaptura: () => void; extra?: ReactNode;
+  baseRuta: string; nombrePerfil: string; colorPerfil?: string; abrirCaptura: () => void; extra?: ReactNode; sinLeer?: number;
 }) {
   const ruta = usePathname();
   const router = useRouter();
@@ -176,9 +177,10 @@ export function Marco({
               href={destinoRecorrido(baseRuta, "avisos")}
               prefetch={baseRuta.startsWith("/familia/") ? true : undefined}
               className={`${s.boton} ${s.iconoBoton}`}
-              aria-label={m.avisos}
+              aria-label={sinLeer > 0 ? textosAvisos.contador(sinLeer) : m.avisos}
             >
               <Icono tipo="avisos" />
+              {sinLeer > 0 && <span className={s.contadorAvisos} aria-hidden="true">{textoContador(sinLeer)}</span>}
             </Link>
             <Link
               href={destinoRecorrido(baseRuta, "perfil")}

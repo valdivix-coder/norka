@@ -1,6 +1,7 @@
 import {describe,expect,it,vi} from "vitest";
 import {esquemaAccionAvisos,esquemaResponderPropuesta} from "../../src/core/contracts/propuestas";
-import {puedeResponder,respuestaInvalida,type RespuestaPropuesta} from "../../src/core/usecases/propuestas";
+import {cambiarAvisos,puedeResponder,respuestaInvalida,textoContador,type RespuestaPropuesta} from "../../src/core/usecases/propuestas";
+import {avisosFamilia} from "../../src/mensajes/es-CL";
 import {leerAvisos,marcarAvisos,responderPropuesta} from "../../src/data/propuestas-supabase";
 const u=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,"0")}`;
 const pedido=(respuesta:unknown,tipo="tarea")=>({propuestaId:u(1),tipo,revision:0,respuesta});
@@ -62,5 +63,19 @@ describe("4.1 · avisos",()=>{
   for(const d of [{accion:"archivar",ids:null},{accion:"archivar",ids:[]},{accion:"borrar",ids:[u(5)]}])expect(esquemaAccionAvisos.safeParse(d).success).toBe(false);
   const {c,solicitar}=con(1);await expect(marcarAvisos(c,{accion:"archivar",ids:[u(5)]})).resolves.toBe(1);
   expect(enviado(solicitar)).toMatchObject({p_cuenta:u(9),p_accion:"archivar",p_ids:[u(5)]});
+ });
+});
+
+describe("4.2 · pantalla Avisos",()=>{
+ const a=(n:number,leido:boolean)=>({id:u(n),tipo:"propuesta",deId:null,leido,creadoEn:"2026-12-23T10:00:00Z",propuesta:null});
+ it("el contador cuenta también lo que no cabe en la lista",()=>{
+  const b={sinLeer:12,avisos:[a(1,false),a(2,false),a(3,true)]};
+  expect(cambiarAvisos(b,x=>x.id===u(1)?{...x,leido:true}:x).sinLeer).toBe(11);
+  expect(cambiarAvisos(b,x=>x.id===u(2)?null:x)).toMatchObject({sinLeer:11,avisos:[{id:u(1)},{id:u(3)}]});
+  expect(cambiarAvisos(b,x=>x.id===u(3)?null:x).sinLeer).toBe(12);
+ });
+ it.each([[1,"1"],[9,"9"],[10,"9+"],[250,"9+"]])("muestra %i como %s",(n,t)=>expect(textoContador(n)).toBe(t));
+ it("declinar tiene siempre el mismo texto, sin nombrar la tarea",()=>{
+  expect(avisosFamilia.respuesta.declinada("Pablo","Veterinario")).toBe("Pablo no puede tomarlo. Sigue sin titular.");
  });
 });

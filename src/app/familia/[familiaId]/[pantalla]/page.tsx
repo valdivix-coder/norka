@@ -2,7 +2,7 @@ import {cuentaActual} from "@/lib/familia/cuenta";
 import {contextoComprensionHabilitado} from "@/lib/familia/contexto-comprension";
 import type {ContextoComprension} from "@/core/usecases/comprension";
 import {configuracion} from "@/lib/entrada/servidor";
-import {PeticionesTelefono} from "@/components/familia/PeticionesTelefono";
+import {PantallaAvisos} from "@/components/familia/PantallaAvisos";
 import {gestionDeFamilia,type GestionEnPantalla} from "@/lib/familia/gestion";
 import {FichaPersonaFamilia} from "@/components/familia/GestionFamilia";
 import { notFound, redirect } from "next/navigation";
@@ -75,6 +75,7 @@ export default async function Page({params,searchParams}: {
     if(!ficha || ficha.archivada_en||!gestion) notFound();
     return <FichaPersonaFamilia familiaId={familiaId} personaId={ficha.id} datos={gestion}/>;
   }
-  return <>{pantalla==="avisos"&&<PeticionesTelefono familiaId={familiaId}/>}<PantallaRealVacia contexto={contexto} pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} busqueda={busqueda}
-    calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/></>;
+  if(pantalla==="avisos")return <PantallaAvisos/>;
+  return <PantallaRealVacia contexto={contexto} pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} busqueda={busqueda}
+    calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;
 }

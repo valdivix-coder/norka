@@ -1010,3 +1010,28 @@ export const version = {
   actualizar: "Actualizar ahora",
   comprobar: "Volver a comprobar",
 };
+
+// 4.2 · Avisos. Declinar tiene siempre el mismo texto y nunca lleva motivo (§6.14).
+export const avisosFamilia={
+ contador:(n:number)=>n===1?"Avisos, 1 sin leer":`Avisos, ${n} sin leer`,
+ alguien:"Alguien de la familia",nuevo:"Nuevo. ",
+ propone:(nombre:string,titulo:string)=>`${nombre} te propone hacerte cargo de ${titulo}`,
+ respuesta:{
+  aceptada:(nombre:string,titulo:string)=>`${nombre} se hizo cargo de ${titulo}`,
+  ajustada:(nombre:string,titulo:string)=>`${nombre} se hizo cargo de ${titulo}, con un cambio`,
+  declinada:(nombre:string)=>`${nombre} no puede tomarlo. Sigue sin titular.`,
+ } as Record<"aceptada"|"ajustada"|"declinada",(nombre:string,titulo:string)=>string>,
+ miRespuesta:{aceptada:"Aceptaste",ajustada:"Aceptaste con un cambio",declinada:"Declinaste"},
+ hecho:{
+  aceptada:(titulo:string)=>`Aceptaste ${titulo}`,ajustada:(titulo:string)=>`Aceptaste ${titulo} con un cambio`,declinada:(titulo:string)=>`Declinaste ${titulo}`,
+ },
+ sobre:(titulo:string)=>`Sobre: ${titulo}`,plazo:(f:string)=>`Plazo: ${f}`,nuevaFecha:(f:string)=>`Nueva fecha: ${f}`,nota:(n:string)=>`“${n}”`,
+ pidioNumero:"Te pidieron tu número. Ya está en tu perfil.",
+ aceptar:"Aceptar",ajustar:"Ajustar",declinar:"Declinar",archivar:"Archivar",
+ aceptarDe:(t:string)=>`Aceptar: ${t}`,ajustarDe:(t:string)=>`Ajustar: ${t}`,declinarDe:(t:string)=>`Declinar: ${t}`,archivarDe:(t:string)=>`Archivar: ${t}`,
+ leerTodo:"Marcar todo como leído",archivado:"Aviso archivado",reintentar:"Reintentar",
+ ayudaAjustarTarea:"Te haces cargo con otra fecha, con una nota o con ambas.",ayudaAjustar:"Te haces cargo y dejas una nota para quien te lo propuso.",
+ otraFecha:"Otra fecha",manana:"Mañana",en3Dias:"En 3 días",enUnaSemana:"En una semana",escribirNota:"Escribir una nota",tomarAsi:"Aceptar con este cambio",
+ noSePudo:"No se pudieron cargar tus avisos.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. Tu respuesta no se envió.",
+ tomada:"Ya lo tiene otra persona.",noDisponible:"Ya no está disponible.",cambio:"Esto cambió mientras tanto. Mira cómo quedó.",
+};
