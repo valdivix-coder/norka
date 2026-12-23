@@ -1,6 +1,21 @@
 # Fase 4 · Reparto
 
-## 23-dic-2026 UTC · 4.3 · avisos al teléfono · autorizada
+## 23-dic-2026 UTC · 4.4 · fórmula de la carga
+
+Autorizada por la propietaria: «Al terminar esta acción, autorizo la siguiente si lo consideras pertinente». Solo núcleo (`src/core/usecases/carga.ts`): no cambia pantallas ni datos.
+
+- **Calcula** ejecución, titularidad, total, proporción en enteros que suman 100, distancia al objetivo, tolerancia de ±10 puntos y aporte de apoyos (§7.1).
+- **Ventana.** Cuatro semanas completas, de lunes a domingo, y la semana en curso, en hora de Chile.
+- **Titular sugerido.** Quien está más por debajo de su objetivo. Sin tareas hechas no sugiere a nadie.
+- **Interpretaciones.** El titular es el actual de la responsabilidad. Una tarea sin minutos cuenta 0 de ejecución y 5 de titularidad. Quien ya no está en la familia no suma. La tolerancia se mide sobre el porcentaje entero que se muestra.
+
+**Evidencia.** `carga.test.ts`, 11 pruebas: Ana 70 % y Pablo 30 %, casos con 1, 3 y 6 integrantes, apoyos, redondeo, bordes de tolerancia y de ventana.
+
+**Límites.** Aún no se usa en la app: la pantalla es 4.5 y la sugerencia, 4.6. El titular sugerido se conecta a las plantillas en esa etapa. Las tomas de tratamientos se suman en 6.5.
+
+**Sigue:** 4.5, pantalla Equilibrio y «Cambiar lo acordado». Vuelta atrás: `git revert`, sin datos.
+
+## 23-dic-2026 UTC · 4.3 · avisos al teléfono · publicada
 
 4.2 quedó publicada en `aa8eee2` (`fase-4` y `main`, Vercel `dpl_GLK8tPWRcFCNA9KvcTCXB2YbaqHN`). La propietaria autorizó construir 4.3 y después activarla.
 
@@ -14,7 +29,9 @@
 
 **Consumo.** La base revisa cada minuto y solo llama a la app si hay algo que enviar. Sin Gemini ni GitHub Actions.
 
-**Sigue:** aplicar 0027, claves, publicar, encender 0028 y probar en un teléfono; después, 4.4. Avance oficial sin cambios. Vuelta atrás: detener el proceso y `git revert`.
+**Publicada** en `9789ec8` (`fase-4` y `main`, Vercel `dpl_8CcQy8io7C12DyAnNzH3aXjKxq7t`), con `arnes`, `recorrido` y `sql` en verde. 0027 y 0028 aplicadas; el proceso corre cada minuto.
+
+**Sigue:** prueba en un teléfono de la familia y medir el consumo tras 24 horas. Avance oficial sin cambios. Vuelta atrás: detener el proceso y `git revert`.
 
 ## 23-dic-2026 UTC · 4.2 · pantalla Avisos
 
