@@ -18,7 +18,7 @@
 
 La prueba pasa a formato autoaplicable: PDF por WhatsApp y respuesta en audio.
 
-**Titular sugerido en plantillas (§7.1).** Construido en `claude/reparto-plantillas`, sin publicar. Ver `docs/fases/DECISION-4-7-B-TITULAR-SUGERIDO.md`.
+**Titular sugerido en plantillas (§7.1).** Publicado en `a9dfa52` (`fase-4` y `main`), Vercel `dpl_5BwftV53EbExxuGn1qhmVavEwton`. **Pendiente:** fallas intermitentes del recorrido sin causa demostrada; ver `docs/fases/DECISION-4-7-B-TITULAR-SUGERIDO.md`.
 
 **Sigue:** la propietaria hace la prueba 4.7 y decide si aprueba la fase 4. Vuelta atrás: `git revert`, sin datos.
 

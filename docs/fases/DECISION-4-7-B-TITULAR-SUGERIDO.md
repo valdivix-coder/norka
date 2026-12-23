@@ -1,6 +1,6 @@
 # §7.1 · Titular sugerido al activar una plantilla
 
-**Estado:** construido y probado en `claude/reparto-plantillas`. Sin publicar: espera autorización. Sin cambios en la base de datos.
+**Estado:** publicado en `a9dfa52` (`fase-4` y `main`) con autorización escrita: «Sí, autorizo publicarla si queda en verde». Sin cambios en la base de datos.
 
 Cierra lo que quedó anotado en 4.4: «El titular sugerido se conecta a las plantillas».
 
@@ -17,3 +17,21 @@ DECISION-3-1 prohíbe **asignar** un titular por defecto. Se mantiene: esto marc
 **Pruebas:** `titular-sugerido.test.ts` (5) y `equilibrio.py`, con axe en claro y oscuro.
 **Límite:** la activación por guiones y por la regla R7 llega en fases posteriores.
 **Vuelta atrás:** `git revert`, sin datos.
+
+## Pendiente: fallas intermitentes del recorrido
+
+Con `a9dfa52` el recorrido completo falló dos veces y pasó la tercera (corrida `51406123936`), sin cambiar código ni pruebas:
+
+1. `entendi.py:161`: la captura no apareció en «Por revisar» en 5 s.
+2. `movimiento.py:82`: la entrada a Perfil duró 693 ms; el máximo es 550 y lo habitual, unos 340.
+
+Repeticiones de diagnóstico en la misma clase de máquina:
+
+| Guion | `7912fbd` | `a9dfa52` |
+|---|---|---|
+| `entendi.py` | 11 de 11 | 10 de 11 (falló `v86-apodo-reconocido`; el detalle quedó cortado) |
+| `movimiento.py` | 12 de 12 | 12 de 12 |
+
+En local, unas 100 repeticiones del paso 1 pasaron. Las diferencias revisadas en los archivos que cargan Hoy y Perfil corresponden a la sugerencia (textos, estilo y pantalla de plantillas).
+
+**NO VERIFICADO:** la causa. Parecen demoras ocasionales, pero todas las fallas en GitHub fueron con `a9dfa52`. Para comprobarlo: si se repite, guardar el error completo y la traza del navegador antes de volver a correr. No relajar los límites.
