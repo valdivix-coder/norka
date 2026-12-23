@@ -19,7 +19,9 @@ async def axe(page):
 async def main():
     OUT.mkdir(parents=True,exist_ok=True);errores=[]
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path=os.environ.get("REMO_QA_CHROMIUM"))
+        # El Chromium reducido que Playwright abre por omisión niega siempre los avisos: aquí va el completo.
+        propio=os.environ.get("REMO_QA_CHROMIUM")
+        b=await p.chromium.launch(**({"executable_path":propio} if propio else {"channel":"chromium"}))
         async def contexto(guion=FALSO,**k):
             ctx=await b.new_context(viewport={"width":360,"height":800},ignore_https_errors=True,**k)
             await ctx.add_cookies([{"name":"norka_sesion","value":TOKEN_RESOLVER,"url":URL,"httpOnly":True}])
