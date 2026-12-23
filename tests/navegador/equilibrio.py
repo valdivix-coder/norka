@@ -178,7 +178,7 @@ async def main():
         for c in ("000000","FFFFFF","1E90FF"):await codigo.fill(c);await expect(oculto).to_have_value("#"+c.lower())
         await page.get_by_role("slider",name="Brillo",exact=True).press("ArrowLeft");assert await oculto.input_value()!="#1e90ff";await codigo.fill("1E90FF")
         await revisar(page,"perfil-color")
-        await page.get_by_role("button",name="Guardar",exact=True).last.click();await page.wait_for_url("**guardado=1");await expect(oculto).to_have_value("#1e90ff")
+        await page.get_by_role("button",name="Guardar",exact=True).last.click();await expect(page).to_have_url(re.compile("guardado=1$"));await expect(page.get_by_text("Guardado.",exact=True)).to_be_visible();await expect(oculto).to_have_value("#1e90ff")
         await page.goto(f"{URL}/familia/{fam}/equilibrio");await page.wait_for_timeout(400);assert await tramo.evaluate("n=>getComputedStyle(n).backgroundColor")!=antes
         await revisar(page,"color-libre")
         r["controles"].append("Color propio: sugerido, rueda, brillo y código; se ve en Equilibrio");await ctx.close()
