@@ -546,7 +546,8 @@ class REST(BaseHTTPRequestHandler):
                 resp=dict(next(r for r in tablas["responsabilidades"] if r["id"]==RESP_RESOLVER),id="00000000-0000-4000-8000-000000000790",titulo="QA control con el pediatra",titular_id=otra["id"],telefono="+56922222222",enlace=None)
                 fecha=(HOY_CHILE-timedelta(days=5)).isoformat()
                 tarea=dict(next(t for t in tablas["tareas"] if t["familia_id"]==FAMILIA_RESOLVER),id="00000000-0000-4000-8000-000000000791",titulo=resp["titulo"],ejecutor_id=INTEGRANTE_RESOLVER,plazo_fecha=fecha,plazo_hora=None,estado="pendiente",revision=0,responsabilidad_id=resp["id"],cerrada_por=None,cerrada_en=None)
-                tablas["responsabilidades"].append(resp);tablas["tareas"].append(tarea)
+                for tabla,fila in (("responsabilidades",resp),("tareas",tarea)):
+                    tablas[tabla][:]=[x for x in tablas[tabla] if x["id"]!=fila["id"]]+[fila]
             self.responder_json(200,dict(titulo=resp["titulo"],fecha=fecha,otra=otra["cuentas"]["nombre"]));return
         if ruta.path == "/qa/contacto":
             with lock:

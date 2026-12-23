@@ -26,7 +26,9 @@ async def main():
             assert leidos==esperados,leidos
         # Modo Resolver: la tarea atrasada va primero y su tarjeta muestra la misma fecha legible.
         await page.goto(base+"/resolver")
-        tarjeta=page.locator("[data-resolver] article")
+        # Por rol: mientras la página llega por partes, React conserva un instante otra copia oculta de la tarjeta.
+        tarjeta=page.locator("[data-resolver]").get_by_role("article")
+        await expect(tarjeta).to_have_count(1)
         await expect(tarjeta.get_by_role("heading",name=t["titulo"],exact=True)).to_be_visible()
         await expect(tarjeta).to_contain_text(plazo);assert t["fecha"] not in await tarjeta.inner_text()
         await comprobar(page)
