@@ -943,8 +943,13 @@ class REST(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(cuerpo)
 
+class ServidorQA(ThreadingHTTPServer):
+    # La cola de espera de Python es 5: con más conexiones juntas el sistema las descarta
+    # y se reintentan tras 1, 3 o 7 s. Esa demora no es de la app y hacía fallar el recorrido.
+    request_queue_size = 256
+
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1",3193),REST)
+    server = ServidorQA(("127.0.0.1",3193),REST)
     contexto = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
     contexto.load_cert_chain(sys.argv[1],sys.argv[2])
     server.socket = contexto.wrap_socket(server.socket,server_side=True)

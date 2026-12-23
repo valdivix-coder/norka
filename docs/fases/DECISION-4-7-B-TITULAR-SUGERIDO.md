@@ -34,4 +34,18 @@ Repeticiones de diagnóstico en la misma clase de máquina:
 
 En local, unas 100 repeticiones del paso 1 pasaron. Las diferencias revisadas en los archivos que cargan Hoy y Perfil corresponden a la sugerencia (textos, estilo y pantalla de plantillas).
 
-**NO VERIFICADO:** la causa. Parecen demoras ocasionales, pero todas las fallas en GitHub fueron con `a9dfa52`. Para comprobarlo: si se repite, guardar el error completo y la traza del navegador antes de volver a correr. No relajar los límites.
+### Causa encontrada: el servidor de pruebas, no la app
+
+`servidor_qa.py` y `red_qa.py` usaban la cola de espera por omisión de Python: 5 conexiones. Al actualizar una pantalla, la app pide varios datos a la vez; el sistema descartaba las conexiones sobrantes y las reintentaba tras 1, 3 o 7 s. Se corrige con `request_queue_size = 256`. No cambia ningún límite ni comprobación de las pruebas, ni código de la app.
+
+Medido con Chromium 134 y Playwright 1.51, los mismos de la revisión, durante 34 s y dos sesiones a la vez:
+
+| | Cola de 5 | Cola de 256 |
+|---|---|---|
+| Conexiones descartadas (`ListenOverflows`) | 667 | 0 |
+| De «Enviar» a verse en «Por revisar», mediana | 1,89 s | 0,39 s |
+| Peor caso | 3,90 s | 0,89 s |
+
+- **Falla 1 (`entendi.py:161`).** Reproducida sin interceptar nada: la captura llegaba tarde, no se perdía (a los 8 s ya se veía).
+- **NO VERIFICADO:** que la misma causa explique la animación de 693 ms y la falla de `v86-apodo-reconocido`; ninguna se pudo reproducir. Si vuelven, guardar el error completo.
+- La base real no usa este servidor, así que esta demora no existe para la familia.

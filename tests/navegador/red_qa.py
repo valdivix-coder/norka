@@ -5,6 +5,11 @@ from threading import Event, Thread
 from urllib.parse import urlsplit
 
 
+class ServidorProxy(ThreadingHTTPServer):
+    # Igual que en servidor_qa.py: con la cola de 5 se descartan conexiones simultáneas.
+    request_queue_size = 256
+
+
 class RedQA:
     def __init__(self, destino):
         origen = urlsplit(destino)
@@ -46,7 +51,7 @@ class RedQA:
 
             do_GET = do_POST = reenviar
 
-        self.servidor = ThreadingHTTPServer(("127.0.0.1", 0), Proxy)
+        self.servidor = ServidorProxy(("127.0.0.1", 0), Proxy)
         self.servidor.red = self
         self.hilo = Thread(target=self.servidor.serve_forever, daemon=True)
 
