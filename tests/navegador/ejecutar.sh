@@ -33,11 +33,9 @@ for i in $(seq 1 30); do if curl -fsS "$NORKA_URL/" >/dev/null 2>&1; then break;
 curl -fsS "$NORKA_URL/" >/dev/null
 # DIAGNÓSTICO, no se fusiona: repite dos recorridos y cuenta fallas.
 set +e
-for i in 1 2 3 4; do
- for t in movimiento movimiento movimiento entendi; do
-  "$PYTHON" tests/navegador/$t.py > "$tmp/d.log" 2>&1; c=$?
-  echo "DIAG $t $c $(grep -oE "AssertionError.{0,60}|'ms': [0-9]+|waiting for.{0,120}" "$tmp/d.log" | tail -3 | tr '\n' ' ')"
-  [ $t = movimiento ] && [ $c = 0 ] && grep -oE '"detalle": \{[^}]*' "$tmp/d.log" >/dev/null && echo "DIAG ms $(grep -oE '"ms": [0-9]+' "$tmp/d.log" | tr '\n' ' ')"
- done
+for i in 1 2 3 4 5 6 7; do
+  "$PYTHON" tests/navegador/entendi.py > "$tmp/d.log" 2>&1; c=$?
+  echo "DIAG entendi $c $(date +%T)"
+  [ $c = 0 ] || { grep -E "entendi.py\", line|AssertionError|Error:|waiting for|Actual" "$tmp/d.log" | cut -c1-1500 | sed 's/^/DIAGERR /'; }
 done
 exit 0
