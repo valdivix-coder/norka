@@ -2,6 +2,10 @@ import type {Recurrencia} from "../../core/usecases/comprension";
 export function fechaCorta(iso:string):string {
   return new Intl.DateTimeFormat("es-CL",{weekday:"short",day:"numeric",timeZone:"UTC"}).format(new Date(iso+"T12:00:00Z")).replace(/\.$/,"");
 }
+/** «2026-12-20» → «20 de diciembre». */
+export function diaYMes(iso:string):string {
+  return new Intl.DateTimeFormat("es-CL",{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(iso+"T12:00:00Z"));
+}
 export function repeticionTexto(r:Recurrencia):string {
   const dias=r.dias.map(d=>d==="sábado"?"sábados":d==="domingo"?"domingos":d);
   const lista=dias.length>1?dias.slice(0,-1).join(", ")+" y "+dias.at(-1):dias[0]??"";

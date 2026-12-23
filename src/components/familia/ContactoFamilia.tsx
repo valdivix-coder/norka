@@ -13,7 +13,7 @@ import e from './ContactoFamilia.module.css';
 type Persona={id:string;nombre:string;telefono:string|null;rol:string;color:string};
 const Contexto=createContext<{familiaId:string;cuentaId:string;yoId:string;personas:Persona[]}|null>(null);
 export function ContactosFamilia({familiaId,cuentaId,yoId,personas,children}:{familiaId:string;cuentaId:string;yoId:string;personas:Persona[];children:ReactNode}){return <Contexto.Provider value={{familiaId,cuentaId,yoId,personas}}>{children}</Contexto.Provider>;}
-export function ContactoTelefono({nombre,telefono,contexto}:{nombre:string;telefono:string|null;contexto:ContextoContacto}){
+export function ContactoTelefono({nombre,telefono,contexto}:{nombre:string|null;telefono:string|null;contexto:ContextoContacto}){
  const e=contactoContextual(nombre,telefono,contexto);if(!e)return null;
  return <div className={s.opciones} data-contacto><a className={`${s.boton} ${s.principal}`} href={e.tel}><Icono tipo="llamar"/>{m.llamar}</a><a className={s.boton} href={e.whatsapp} target="_blank" rel="noopener noreferrer"><Icono tipo="enviar"/>{m.whatsapp}</a></div>;
 }
@@ -27,5 +27,5 @@ export function AvatarContacto({id,children}:{id:string;children:ReactNode}){con
 export function ContactoDeTarea({tareaId,titulo,plazo}:{tareaId:string;titulo:string;plazo:string|null}){
  const c=useContext(Contexto);const [datos,poner]=useState<{ids:string[];telefono:string|null}|null>(null),[error,fallar]=useState(false);
  useEffect(()=>{let vigente=true;if(c)void referentesTareaAccion(c.familiaId,c.cuentaId,tareaId).then(r=>{if(vigente){if(r.ok)poner(r);else fallar(true);}},()=>{if(vigente)fallar(true);});return()=>{vigente=false;};},[c,tareaId]);
- if(error)return <p>{m.error}</p>;if(!datos)return null;return <>{datos.ids.map(id=><ContactoIntegrante key={id} id={id} contexto={{tipo:'tarea',titulo,plazo}}/>)}{datos.telefono&&<ContactoTelefono nombre={titulo} telefono={datos.telefono} contexto={{tipo:'tarea',titulo,plazo}}/>}</>;
+ if(error)return <p>{m.error}</p>;if(!datos)return null;return <>{datos.ids.map(id=><ContactoIntegrante key={id} id={id} contexto={{tipo:'tarea',titulo,plazo}}/>)}{datos.telefono&&<ContactoTelefono nombre={null} telefono={datos.telefono} contexto={{tipo:'tarea',titulo,plazo}}/>}</>;
 }

@@ -538,6 +538,16 @@ class REST(BaseHTTPRequestHandler):
                     temporal=archivo.with_suffix('.tmp');temporal.write_text(d["ahora"]);temporal.replace(archivo)
                 creadas=semana_qa.proceso(tablas,d["dia"]) if d.get("dia") else 0
                 self.responder_json(200,dict(semana_qa.estado(tablas),creadas=creadas));return
+        if ruta.path == "/qa/contacto-tarea":
+            # Una tarea atrasada con teléfono propio cuya titular es otra persona, también con teléfono.
+            with lock:
+                otra=next(i for i in tablas["integrantes"] if i["familia_id"]==FAMILIA_RESOLVER and i["id"]!=INTEGRANTE_RESOLVER)
+                otra["telefono"]="+56933333333"
+                resp=dict(next(r for r in tablas["responsabilidades"] if r["id"]==RESP_RESOLVER),id="00000000-0000-4000-8000-000000000790",titulo="QA control con el pediatra",titular_id=otra["id"],telefono="+56922222222",enlace=None)
+                fecha=(HOY_CHILE-timedelta(days=5)).isoformat()
+                tarea=dict(next(t for t in tablas["tareas"] if t["familia_id"]==FAMILIA_RESOLVER),id="00000000-0000-4000-8000-000000000791",titulo=resp["titulo"],ejecutor_id=INTEGRANTE_RESOLVER,plazo_fecha=fecha,plazo_hora=None,estado="pendiente",revision=0,responsabilidad_id=resp["id"],cerrada_por=None,cerrada_en=None)
+                tablas["responsabilidades"].append(resp);tablas["tareas"].append(tarea)
+            self.responder_json(200,dict(titulo=resp["titulo"],fecha=fecha,otra=otra["cuentas"]["nombre"]));return
         if ruta.path == "/qa/contacto":
             with lock:
                 next(i for i in tablas["integrantes"] if i["id"]==OTRO_PLANTILLAS)["telefono"]="+56912345678"

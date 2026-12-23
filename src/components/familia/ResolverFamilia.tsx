@@ -11,6 +11,7 @@ import { ordenarResolver, concluirGestoResolver, enlaceSeguro } from '@/core/use
 import { sumarDias } from '@/core/usecases/recurrencia';
 import type { CambioTarea, TareaHoy } from '@/core/usecases/cambiar-tarea';
 import type { DatosResolver } from '@/lib/familia/resolver';
+import { diaYMes } from '@/lib/familia/formato-entendi';
 import { movimientoReducido } from '@/lib/movimiento';
 import { sonar } from '@/data/sonidos';
 import { vibrar } from '@/data/haptica';
@@ -208,12 +209,12 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
    <div className={e.pila}>
     {cola.some(t => t.id !== actual.id && !resueltas.includes(t.id)) && <div className={e.siguiente} aria-hidden="true"/>}
     <article className={e.tarjeta} ref={tarjeta} onPointerDown={ev => inicio(ev)} onPointerMove={ev => mover(ev)} onPointerUp={ev => fin(ev)} onPointerCancel={() => limpiar()} style={{ '--color-gesto': 'var(--acento)','--ambito-resolver':ambito?.color??'var(--marca)' } as CSSProperties}>
-     <div className={e.contenido}><span className={e.ambito}>{ambito?.nombre}</span><div className={e.circulo}><Icono tipo={ambito?.icono??"hoy"}/></div><h2 ref={titulo} tabIndex={-1}>{actual.titulo}</h2><p>{[actual.plazo_fecha ?? m.sinPlazo, actual.plazo_hora?.slice(0, 5), datos.personas.find(p => p.id === actual.persona_a_cargo_id)?.nombre].filter(Boolean).join(' · ')}</p><span>{datos.integrantes.find(i => i.id === actual.ejecutor_id)?.nombre ?? m.sinTitular}</span></div>
+     <div className={e.contenido}><span className={e.ambito}>{ambito?.nombre}</span><div className={e.circulo}><Icono tipo={ambito?.icono??"hoy"}/></div><h2 ref={titulo} tabIndex={-1}>{actual.titulo}</h2><p>{[actual.plazo_fecha ? diaYMes(actual.plazo_fecha) : m.sinPlazo, actual.plazo_hora?.slice(0, 5), datos.personas.find(p => p.id === actual.persona_a_cargo_id)?.nombre].filter(Boolean).join(' · ')}</p><span>{datos.integrantes.find(i => i.id === actual.ejecutor_id)?.nombre ?? m.sinTitular}</span></div>
      <div className={e.overlay} aria-hidden="true"><span data-gesto="hecha"><Icono tipo={ficha ? 'pagos' : 'hecho'}/> {ficha ? mp.pagar : m.hecha}</span><span data-gesto="posponer"><Icono tipo="reloj"/> {m.posponer}</span><span data-gesto="proponer"><Icono tipo="enviar"/> {m.proponer}</span></div>
     </article>
    </div>
    {enlace && <a className={s.boton} href={enlace} target="_blank" rel="noopener noreferrer">{m.abrir}</a>}
-   {telefono&&<ContactoTelefono nombre={actual.titulo} telefono={telefono} contexto={{tipo:'tarea',titulo:actual.titulo,plazo:actual.plazo_fecha}}/>}
+   {telefono&&<ContactoTelefono nombre={null} telefono={telefono} contexto={{tipo:'tarea',titulo:actual.titulo,plazo:actual.plazo_fecha}}/>}
    {responsabilidad?.titular_id&&responsabilidad.titular_id!==datos.yo&&<ContactoIntegrante id={responsabilidad.titular_id} contexto={{tipo:'tarea',titulo:actual.titulo,plazo:actual.plazo_fecha}}/>}
    <Boton principal className={`${e.hecho} ${s.botonHecho}`} disabled={fallo || ocupada} onClick={() => mostrar('hecha')} data-pagar={ficha ? '' : undefined}>{ficha ? mp.pagar : m.hecha}</Boton>
    <div className={s.opciones}><Boton texto disabled={fallo || ocupada} onClick={() => mostrar('posponer')}>{m.posponer}</Boton><Boton texto disabled={fallo || ocupada || datos.integrantes.length < 2} onClick={() => mostrar('proponer')}>{m.proponer}</Boton></div>

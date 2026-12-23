@@ -1763,6 +1763,8 @@ Para cada tarea van, en orden, los archivos autorizados (ningún otro), los paso
 
 #### A5-7 · Contacto desde una tarea (R10)
 
+> **Como quedó (23-dic-2026, auditor).** La fecha se formatea en `src/lib/contacto.ts` y no en cada pantalla, porque `GestionFamilia.tsx` línea 168 tenía el mismo defecto y no estaba en la lista. La tarjeta de Resolver también mostraba la fecha en formato AAAA-MM-DD y usa ahora el mismo formateador.
+
 - **Qué:** aplica la B5-1 de `docs/fases/DICTAMEN-S8-PUERTA-FASE-3.md` tal como está escrita.
   - **Archivos autorizados:**
     - `src/components/familia/ResolverFamilia.tsx` (línea 216) y `ContactoFamilia.tsx` (`ContactoDeTarea`): el plazo pasa por el formateador de fechas que ya existe;

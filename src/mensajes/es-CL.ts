@@ -990,11 +990,12 @@ export const pagos={
  grupoBuscar:'Pagos',guardarFicha:'Guardar ficha',cancelar:'Cancelar',
 };
 
+const saludo=(nombre:string|null)=>nombre===null?'Hola':`Hola ${nombre}`;
 export const contactoFamilia={
  pedidoEnviado:'Se envió el pedido de número.',pedidoReciente:'Ya hay un pedido de número esta semana.',numeroDisponible:'El número ya está disponible. Actualiza la pantalla.',error:'No se pudo confirmar. Reintenta con el mismo pedido.',verPersona:(nombre:string)=>`Ver a ${nombre}`,preguntarle:(nombre:string)=>`Preguntarle a ${nombre}`,avisoTelefono:'Te pidieron tu número. Puedes agregarlo en tu perfil.',agregarTelefono:'Agregar mi número',llamar:'Llamar',whatsapp:'WhatsApp',pedir:'Pedir su número',sinPlazo:'Sin plazo',
- perfil:(nombre:string)=>`Hola ${nombre}`,
- tarea:(nombre:string,titulo:string,plazo:string|null)=>`Hola ${nombre}, te escribo por “${titulo}”${plazo?` (${plazo})`:''}.`,
- propuesta:(nombre:string,titulo:string)=>`Hola ${nombre}, te propuse “${titulo}” en remo.`,
+ perfil:(nombre:string|null)=>saludo(nombre),
+ tarea:(nombre:string|null,titulo:string,plazo:string|null)=>`${saludo(nombre)}, te escribo por “${titulo}”${plazo?` (${plazo})`:''}.`,
+ propuesta:(nombre:string|null,titulo:string)=>`${saludo(nombre)}, te propuse “${titulo}” en remo.`,
 };
 
 // Versión de la app en Perfil (12-dic-2026): saber si el teléfono tiene lo último publicado.

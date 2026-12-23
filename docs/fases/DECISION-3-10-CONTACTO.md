@@ -60,3 +60,9 @@ Avance rápido **5deb66f → 44314990bed5c750d27dc74c3c4004fc0f345b82**, sin fus
 Criterios: enlaces exactos en cada contexto con tildes/comillas y sin plazo; alternativa sin teléfono; pedido/aviso idempotentes y límite semanal en SQL; aislamiento y sesión; ambos botones con íconos existentes y sin marca ajena; recorrido 360 px claro/oscuro axe 0 JS 0; migración aplicada y verificada; suite completa e integración verdes. **3.10 cerrada; hito transversal 3.4 acreditado (+4): 39 %, 10/30 hitos (3 + 9×4), 10/11 tareas de fase 3**. No representa porcentaje total del producto. 3.11 no se inicia hasta la respuesta de la propietaria al informe.
 
 Registro final solo documental, historial y capturas; antes del commit se repitió npm run arnes: 76 archivos y 794 pruebas aprobadas, tipos y lint en verde. Sin modificaciones posteriores de código ni SQL aplicado.
+
+## Precisión del límite semanal y mensaje desde una tarea · 23-dic-2026 (B5 del dictamen S-8, A5-7)
+
+- **El límite de 1 pedido de número por semana se cuenta por destinatario** dentro de cada familia, sin importar quién lo pida. Así nadie recibe varios pedidos en la misma semana. Ya funcionaba así desde la 0020; aquí queda escrito.
+- **Plazo legible.** El mensaje dice «20 de diciembre», no «2026-12-20». Se resuelve en `src/lib/contacto.ts`, para todas las pantallas.
+- **Teléfono de la propia tarea** (pediatra, colegio): «Hola, te escribo por “[título]” ([plazo]).». El título ya no se usa como nombre.

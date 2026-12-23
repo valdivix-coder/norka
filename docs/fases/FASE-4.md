@@ -1,5 +1,20 @@
 # Fase 4 · Reparto
 
+## 23-dic-2026 UTC · A5-7 · mensaje de WhatsApp desde una tarea
+
+Pedido de la propietaria: avanzar con la próxima tarea que no dependa del examen.
+
+- **Fecha legible.** «20 de diciembre» en lugar de «2026-12-20», desde Hoy, Resolver y Familia. También en la tarjeta de Resolver.
+- **Teléfono de la propia tarea.** Saluda «Hola, te escribo por…», sin usar el título como nombre.
+- **Límite semanal de pedidos de número.** Queda escrito que se cuenta por destinatario (`DECISION-3-10-CONTACTO.md`). No cambia.
+- **Sin cambios** en la base de datos, el examen ni la comprensión. remo prepara el texto y no envía nada.
+
+**Evidencia.** `contacto-tarea.py` (nueva) lee los enlaces reales en Resolver y Hoy, sin abrirlos; axe 0 en claro y oscuro. `contacto.test.ts` suma cuatro casos. `resolver.py` y `contacto.py` pasan sin cambios.
+
+**Límite.** NO VERIFICADO que WhatsApp abra en un iPhone físico: se comprueba tocando el botón y revisando el texto, sin enviarlo.
+
+Con A5-7 se cierran las tareas A5 que no dependen del sello. Avance oficial sin cambios. Vuelta atrás: `git revert`, sin datos.
+
 ## 22-dic-2026 UTC · A5-6 · «mañana» según el día en que se escribió
 
 Autorizada por la propietaria. Una captura sin conexión que llegaba otro día contaba «hoy» y «mañana» desde el día de llegada. Ahora cuenta desde el día en que se escribió, en hora de Santiago.
