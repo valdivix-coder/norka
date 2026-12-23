@@ -151,7 +151,9 @@ export function PantallaAvisos(){
   const r=(respuesta:RespuestaPropuesta)=>p&&responder({avisoId:a.id,propuesta:p,respuesta});
   const fecha=local?.respuesta==="ajustada"?local.fecha:p?.respuestaFecha,nota=local?.respuesta==="ajustada"?local.nota:p?.respuestaNota;
   let texto:string;
-  if(!p)texto=conTelefono?m.pidioNumero:mc.avisoTelefono;
+  const acuerdo=Object.hasOwn(m.acuerdo,a.tipo)?m.acuerdo[a.tipo](nombre):null;
+  if(acuerdo)texto=acuerdo;
+  else if(!p)texto=conTelefono?m.pidioNumero:mc.avisoTelefono;
   else if(a.tipo==="respuesta")texto=p.estado==="enviada"?p.titulo:m.respuesta[p.estado](nombre,p.titulo);
   else texto=m.propone(nombre,p.titulo);
   return <li key={a.id} id={"aviso-"+a.id} data-aviso={a.id} data-nuevo={a.leido?undefined:""} tabIndex={-1} className={s.avisoTarjeta}>
@@ -169,7 +171,8 @@ export function PantallaAvisos(){
       <Boton aria-label={m.ajustarDe(p!.titulo)} onClick={()=>ponerHoja({aviso:a,propuesta:p!,vista:"ajustar"})}>{m.ajustar}</Boton>
       <Boton texto aria-label={m.declinarDe(p!.titulo)} onClick={()=>r({respuesta:"declinada"})}>{m.declinar}</Boton>
      </>:<>
-      {!p&&!conTelefono&&<Link className={s.boton} href={base+"/perfil"}>{mc.agregarTelefono}</Link>}
+      {acuerdo&&<Link className={s.boton} href={base+"/equilibrio#acuerdo"}>{m.verEquilibrio}</Link>}
+      {!acuerdo&&!p&&!conTelefono&&<Link className={s.boton} href={base+"/perfil"}>{mc.agregarTelefono}</Link>}
       {!local&&<Boton texto aria-label={m.archivarDe(texto)} onClick={()=>void archivar(a)}>{m.archivar}</Boton>}
      </>}
     </div>

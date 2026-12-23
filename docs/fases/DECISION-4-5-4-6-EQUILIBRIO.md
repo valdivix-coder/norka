@@ -36,4 +36,17 @@ Lee solo identificadores, minutos y fechas de cierre, y el título de las respon
 
 ## «Cambiar lo acordado»
 
-Es una propuesta a todos los corresponsables y la base de hoy solo admite propuestas sobre tareas o responsabilidades. Necesita una migración y autorización escrita. Mientras tanto la pantalla no muestra un botón que no funcione.
+**Estado:** construida y probada en una base aislada. La migración 0029 NO está aplicada en la base real: espera autorización escrita. Sin ella, la pantalla no muestra esta sección.
+
+| Tema | Regla |
+|---|---|
+| Quién | Solo corresponsables, con dos o más. Los apoyos no la ven. |
+| Cuándo rige | Cuando aceptan todos. Hasta entonces se mantiene el acuerdo anterior. |
+| Uno a la vez | Hay un solo cambio en espera por familia. Quien lo propuso puede retirarlo. |
+| Declinar | No pide motivo. El aviso del resultado no dice quién declinó. |
+| Cambia la familia | Si entra o sale un corresponsable, lo que estaba en espera vence y no se aplica. |
+| Avisos | Llega a la campana, con «Ver en Equilibrio». |
+
+**Límite.** No llega como aviso al teléfono: eso exige reemplazar la función de 0027 que ya está en uso.
+
+**Para activarla:** 0029_antes, aplicar 0029, 0029_despues y huellas; después publicar esta rama. Vuelta atrás: publicar la versión anterior; lo acordado queda como esté.

@@ -3,6 +3,7 @@ import type {Ambito,PersonaACargo} from "@/core/domain/familia";
 import {ventanaCarga} from "@/core/usecases/carga";
 import {calcularEquilibrio,sugerirTraspaso} from "@/core/usecases/equilibrio";
 import {fechaFamilia} from "@/core/usecases/recurrencia";
+import {leerAcuerdo} from "@/data/acuerdo-supabase";
 import {leerPropuestasDeTitular,leerResponsabilidadesEquilibrio,leerTareasCerradas} from "@/data/equilibrio-supabase";
 import {configuracion,reloj} from "@/lib/entrada/servidor";
 import {cuentaActual,familiaDeCuenta} from "./cuenta";
@@ -13,8 +14,10 @@ export async function equilibrioDeFamilia(familiaId:string,personas:Promise<read
  const cuenta=await cuentaActual();
  if(!cuenta)throw new SesionInvalida();
  const hoy=fechaFamilia(reloj.ahoraMs()),conexion={...configuracion(),familiaId};
- const [{yo,integrantes},cerradas,responsabilidades,propuestas,lista,amb]=await Promise.all([familiaDeCuenta(cuenta,familiaId),
-  leerTareasCerradas({...conexion,desde:ventanaCarga(hoy).desde}),leerResponsabilidadesEquilibrio(conexion),leerPropuestasDeTitular(conexion),personas,ambitos]);
+ const [{yo,integrantes},cerradas,responsabilidades,propuestas,lista,amb,acuerdo]=await Promise.all([familiaDeCuenta(cuenta,familiaId),
+  leerTareasCerradas({...conexion,desde:ventanaCarga(hoy).desde}),leerResponsabilidadesEquilibrio(conexion),leerPropuestasDeTitular(conexion),personas,ambitos,
+  // Sin esta lectura, el resto de la pantalla sigue igual.
+  leerAcuerdo({...conexion,cuentaId:cuenta}).catch(()=>undefined)]);
  const titular=new Map(responsabilidades.map(r=>[r.id,r.titular_id])),orden=[...amb].sort((a,b)=>a.orden-b.orden);
  const {desde}=ventanaCarga(hoy),vigentes=new Set(lista.filter(p=>!p.archivada_en).map(p=>p.id));
  const quienes=integrantes.map(i=>({id:i.id,participacion:i.participacion,objetivo:i.cuota_objetivo}));
@@ -25,5 +28,6 @@ export async function equilibrioDeFamilia(familiaId:string,personas:Promise<read
  const traspaso=yo.participacion!=="corresponsable"?null:sugerirTraspaso({integrantes:quienes,tareas,hoy,
   responsabilidades:responsabilidades.filter(r=>r.estado==="activa"&&vigentes.has(r.persona_a_cargo_id)).map(r=>({id:r.id,titularId:r.titular_id})),
   excluidos:propuestas.filter(p=>p.estado==="declinada"&&fechaFamilia(Date.parse(p.creado_en))>=desde).map(p=>({responsabilidadId:p.responsabilidad_id,paraId:p.para_id}))});
- return armarEquilibrio({cuentaId:cuenta,yo:yo.id,reparto,integrantes,personas:lista,ambitos:orden,responsabilidades,propuestas,traspaso,desde});
+ const participo=yo.participacion==="corresponsable"&&reparto.acordado!==null;
+ return {acuerdo:participo?acuerdo:undefined,...armarEquilibrio({cuentaId:cuenta,yo:yo.id,reparto,integrantes,personas:lista,ambitos:orden,responsabilidades,propuestas,traspaso,desde})};
 }

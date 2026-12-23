@@ -1027,6 +1027,8 @@ export const avisosFamilia={
  },
  sobre:(titulo:string)=>`Sobre: ${titulo}`,plazo:(f:string)=>`Plazo: ${f}`,nuevaFecha:(f:string)=>`Nueva fecha: ${f}`,nota:(n:string)=>`“${n}”`,
  pidioNumero:"Te pidieron tu número. Ya está en tu perfil.",
+ acuerdo:{acuerdo:(nombre:string)=>`${nombre} propone cambiar lo acordado`,acuerdo_vigente:()=>"El nuevo acuerdo del reparto ya rige",acuerdo_declinado:()=>"El reparto sigue como estaba acordado"} as Record<string,(nombre:string)=>string>,
+ verEquilibrio:"Ver en Equilibrio",
  aceptar:"Aceptar",ajustar:"Ajustar",declinar:"Declinar",archivar:"Archivar",
  aceptarDe:(t:string)=>`Aceptar: ${t}`,ajustarDe:(t:string)=>`Ajustar: ${t}`,declinarDe:(t:string)=>`Declinar: ${t}`,archivarDe:(t:string)=>`Archivar: ${t}`,
  leerTodo:"Marcar todo como leído",archivado:"Aviso archivado",reintentar:"Reintentar",
@@ -1082,4 +1084,11 @@ export const equilibrio={
  enviada:(nombre:string)=>`Propuesta enviada a ${nombre}.`,enviadaSinNombre:"Propuesta enviada.",teLaPropusieron:"Te la propusieron.",responder:"Responder en Avisos",
  cambio:"Esto cambió mientras tanto. Mira cómo quedó.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. No se guardó.",reintentar:"Reintentar",
  noSePudo:"No se pudo cargar el reparto.",
+ // «Cambiar lo acordado».
+ loAcordado:"Lo acordado",cambiarAcordado:"Cambiar lo acordado",proponerAcuerdo:"Proponer este acuerdo",cuandoAcepten:"Rige cuando todos acepten.",
+ mas:(nombre:string)=>`Subir 5 puntos a ${nombre}`,menos:(nombre:string)=>`Bajar 5 puntos a ${nombre}`,sumaCien:"Suma 100 %.",sumaOtra:(n:number)=>`Suma ${n} %. Tiene que sumar 100 %.`,
+ propusisteAcuerdo:"Propusiste un cambio.",proponeAcuerdo:(nombre:string)=>`${nombre} propone un cambio.`,aceptasteAcuerdo:"Aceptaste.",
+ aceptarAcuerdo:"Aceptar el cambio",declinarAcuerdo:"Declinar",retirar:"Retirar propuesta",
+ respondiste:{aceptar:"Aceptaste el cambio",declinar:"Declinaste el cambio",retirar:"Retiraste la propuesta"},
+ rige:"El nuevo acuerdo ya rige.",yaHayUno:"Ya hay un cambio en espera de respuesta.",
 };

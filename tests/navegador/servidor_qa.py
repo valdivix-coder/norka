@@ -348,6 +348,8 @@ def normalizar_gestion():
     for a in tablas["ambitos"]:
         a.setdefault("archivada",False);a.setdefault("archivada_en",None);a.setdefault("nombre_base",a["nombre"] if a["nombre"] in ["Hogar","Salud","Colegio","Pagos y finanzas","Crianza diaria","Mascotas","Trámites","Compras"] else None)
 
+# 4.5: un cambio de lo acordado en espera por familia.
+acuerdos_qa={}
 # Registro de llamadas a cambiar_tarea y falla programada: así la prueba comprueba cuándo se envía cada cambio.
 llamadas_cambio=[]
 fallas_cambio=[]
@@ -575,6 +577,13 @@ class REST(BaseHTTPRequestHandler):
             with lock:
                 ajustes_telefono.update(AJUSTES_TELEFONO,permiso_visto=False,con_tareas=True);telefonos_qa.clear()
             self.responder_json(200,{});return
+        if ruta.path == "/qa/acuerdo":
+            # La otra persona propone: así se prueba responder con una sola sesión.
+            with lock:
+                fam=parse_qs(ruta.query)["familia"][0];cor=[i["id"] for i in tablas["integrantes"] if i["familia_id"]==fam and i["participacion"]=="corresponsable"]
+                acuerdos_qa[fam]=dict(id=str(uuid.uuid4()),de_id=cor[1],partes={cor[0]:40,cor[1]:60},si={cor[1]})
+                tablas["avisos"].append(dict(id=str(uuid.uuid4()),familia_id=fam,para_id=cor[0],de_id=cor[1],tipo="acuerdo",objeto_tipo="acuerdo",objeto_id=acuerdos_qa[fam]["id"],leido_en=None,creado_en=datetime.now(timezone.utc).isoformat()))
+            self.responder_json(200,{});return
         if ruta.path == "/qa/avisos":
             # Cinco propuestas recibidas, tres respuestas a propuestas mías y diez avisos en total sin leer.
             with lock:
@@ -715,6 +724,24 @@ class REST(BaseHTTPRequestHandler):
                 if accion=="guardar_suscripcion":telefonos_qa[d["p_endpoint"]]=dict(familia=d["p_familia"],sesion=len(d["p_hash_token"]))
                 if accion=="quitar_suscripcion":telefonos_qa.pop(d["p_endpoint"],None)
                 self.responder_json(200,dict(ajustes_telefono) if "ajustes" in accion else None);return
+        if self.path in ("/rest/v1/rpc/leer_acuerdo","/rest/v1/rpc/proponer_acuerdo","/rest/v1/rpc/responder_acuerdo"):
+            # Mismas reglas que la 0029, que se prueba aparte en PostgreSQL.
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));accion=self.path.rsplit("/",1)[1]
+            with lock:
+                cor=[i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i.get("participacion")=="corresponsable"]
+                yo=next((i["id"] for i in cor if i["cuenta_id"]==d["p_cuenta"]),None);a=acuerdos_qa.get(d["p_familia"])
+                if accion=="leer_acuerdo":self.responder_json(200,a and yo and dict(id=a["id"],de_id=a["de_id"],partes=a["partes"],acepte=yo in a["si"]));return
+                if accion=="proponer_acuerdo":
+                    if a:self.responder_json(400,{"message":"YA_HAY_UNO"});return
+                    acuerdos_qa[d["p_familia"]]=dict(id=d["p_id"],de_id=yo,partes=d["p_partes"],si={yo});self.responder_json(200,dict(id=d["p_id"],estado="enviado"));return
+                if not a or a["id"]!=d["p_id"]:self.responder_json(400,{"message":"ACUERDO_NO_ENCONTRADO"});return
+                estado={"retirar":"retirado","declinar":"declinado"}.get(d["p_respuesta"])
+                if not estado:
+                    a["si"].add(yo);estado="vigente" if a["si"]==set(a["partes"]) else "enviado"
+                    if estado=="vigente":
+                        for i in cor:i["cuota_objetivo"]=a["partes"][i["id"]]
+                if estado!="enviado":acuerdos_qa.pop(d["p_familia"])
+                self.responder_json(200,dict(id=d["p_id"],estado=estado));return
         if self.path == "/rest/v1/rpc/proponer_objeto":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:

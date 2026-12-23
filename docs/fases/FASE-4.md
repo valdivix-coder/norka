@@ -10,9 +10,9 @@
 
 **Evidencia.** `equilibrio.test.ts`, 21 pruebas; arnés local 1330/1330. `equilibrio.py`: familias de 1, 2, 3 y 6 integrantes con capturas, axe 0 en claro y oscuro a 360 px, proponer, deshacer, sin conexión, reintento y salida de la pantalla.
 
-**Pendiente de 4.5:** «Cambiar lo acordado» necesita una migración y autorización.
+**«Cambiar lo acordado».** Construida en `claude/4-5-acuerdo`: `acuerdo.test.ts`, 6 pruebas; `0029_prueba.sql` y las 42 verificaciones SQL en PostgreSQL local; recorrido en `equilibrio.py`. Falta autorización para aplicar 0029 en la base real y publicarla.
 
-**Sigue:** «Cambiar lo acordado» y 4.7, guion y planilla para cinco personas. Vuelta atrás: `git revert`, sin datos.
+**Sigue:** aplicar 0029 con autorización y 4.7, guion y planilla para cinco personas. Vuelta atrás: `git revert`, sin datos.
 
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga
 

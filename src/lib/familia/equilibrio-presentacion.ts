@@ -1,3 +1,4 @@
+import type {Acuerdo} from "../../core/usecases/acuerdo";
 import type {Ambito,PersonaACargo} from "../../core/domain/familia";
 import type {Integrante} from "../../core/domain/integrante";
 import type {Equilibrio,Traspaso} from "../../core/usecases/equilibrio";
@@ -14,7 +15,9 @@ export type SinTitular={id:string;titulo:string;revision:number;persona:string;
  * Las demás ven la frase y un acceso a la ficha donde vive la responsabilidad.
  */
 export type Sugerencia={id:string;titulo:string;revision:number;paraId:string;personaId:string;desde:string;modo:"proponer"|"espera"|"mia"|"ver"};
-export type EquilibrioEnPantalla={sugerencia:Sugerencia|null;cuentaId:string;yo:string;reparto:Equilibrio;integrantes:IntegranteEnEquilibrio[];
+export type EquilibrioEnPantalla={
+ /** El cambio en espera. Ausente si no participo del acuerdo o si no se pudo leer: entonces no se ofrece cambiarlo. */
+ acuerdo?:Acuerdo|null;sugerencia:Sugerencia|null;cuentaId:string;yo:string;reparto:Equilibrio;integrantes:IntegranteEnEquilibrio[];
  personas:{id:string;nombre:string}[];ambitos:Pick<AmbitoEnHoy,"id"|"nombre"|"color"|"icono">[];sinTitular:SinTitular[]};
 
 /** En claro, barras y puntos usan la columna «Trazo en claro» de la guía 4.4. */

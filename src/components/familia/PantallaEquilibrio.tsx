@@ -17,6 +17,7 @@ import {equilibrio as m,interfaz as mi} from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import e from "./equilibrio.module.css";
 import {EncabezadoReal} from "./PantallaReal";
+import {LoAcordado} from "./LoAcordado";
 import {TarjetaDeslizable} from "./TarjetaDeslizable";
 import {useEnvioDiferido} from "./useEnvioDiferido";
 
@@ -175,6 +176,8 @@ function Reparto({familiaId,datos}:{familiaId:string;datos:EquilibrioEnPantalla}
       :<Boton aria-label={m.elegirDe(r.titulo)} onClick={()=>elegir(r)}>{m.elegir}</Boton>}
     </li>;})}</ul>
   </section>}
+  {datos.acuerdo!==undefined&&reparto.acordado&&<LoAcordado familiaId={familiaId} cuentaId={datos.cuentaId} yo={yo} integrantes={integrantes} acuerdo={datos.acuerdo}
+   partes={cor.map((c,i)=>({id:c.id,proporcion:reparto.acordado![i]}))}/>}
   {eligiendo&&<HojaInferior titulo={eligiendo.titulo} cerrar={()=>elegir(null)}>
    <ElegirTitular integrantes={datos.integrantes} yo={yo} sugerido={reparto.sugerido} elegir={para=>confirmar({objeto:eligiendo,para,propuestaId:crypto.randomUUID()})}/>
   </HojaInferior>}

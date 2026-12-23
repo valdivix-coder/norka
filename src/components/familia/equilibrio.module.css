@@ -25,3 +25,10 @@
 .sugerencia p { font-weight: var(--peso-texto); line-height: 1.35; }
 .sugerencia button, .sugerencia a { border-color: transparent; background: #0B0A1A; color: #F4F2FF; }
 .sugerencia button + button, .sugerencia a + button { background: transparent; color: #0B0A1A; }
+/* 4.5 · «Cambiar lo acordado». */
+.acuerdo { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--e-4); }
+.acuerdo li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-2) var(--e-3); }
+.acuerdo label { overflow-wrap: anywhere; }
+.pasos { display: flex; align-items: center; gap: var(--e-2); }
+.pasos input { width: 72px; text-align: center; font-variant-numeric: tabular-nums; }
+.avisoAcuerdo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); min-height: var(--toque-minimo); }
