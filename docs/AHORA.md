@@ -1,5 +1,20 @@
 # Ahora
 
+## 23-dic-2026 UTC · 4.1 · responder propuestas y avisos (base y núcleo)
+
+Autorizada por la propietaria, incluida la migración 0026 en la base real. Empieza la etapa de Reparto.
+
+- **Responder.** Solo quien recibe una propuesta puede aceptarla, ajustarla o declinarla.
+- **Avisos.** Cada propuesta y cada respuesta dejan un aviso a la persona que corresponde. Se pueden leer, archivar y recuperar.
+- **Decisiones** sobre «Ajustar», terceras personas y repeticiones: `docs/fases/DECISION-4-1-PROPUESTAS.md`.
+- **Sin cambios en pantalla.** La bandeja, el contador y los botones son de 4.2.
+
+**Evidencia.** `0026_prueba.sql` y las 37 comprobaciones SQL anteriores. Prueba local con conexiones simultáneas, 12 rondas: sin respuestas dobles ni tareas quitadas a una tercera persona. `propuestas.test.ts`: 20 casos. CI de `c9802ee` en verde (arnés, SQL y recorrido). Aplicación y huellas en `HISTORIAL.md`.
+
+**Límites.** Las propuestas enviadas antes de la 0026 no tienen aviso; se consulta con 4.2. No se probó responder con datos reales. La prueba de conexiones simultáneas no está en la CI.
+
+**Sigue:** 4.2, pantalla Avisos, con autorización. Avance oficial sin cambios. Vuelta atrás: publicar la versión anterior; la 0026 es aditiva y las filas se conservan.
+
 ## 23-dic-2026 UTC · A5-7 · mensaje de WhatsApp desde una tarea
 
 Pedido de la propietaria: avanzar con la próxima tarea que no dependa del examen.
