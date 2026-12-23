@@ -131,6 +131,17 @@ export function PantallaAvisos(){
   return()=>{ojo.disconnect();clearTimeout(reloj);document.removeEventListener("visibilitychange",mirar);};
  },[nuevos]);
 
+ // 4.3: al tocar un aviso del teléfono (#aviso-…) la lista baja hasta esa tarjeta y le da el foco.
+ useEffect(()=>{
+  const ir=()=>{
+   const id=/^#(aviso-[0-9a-f-]{36})$/.exec(window.location.hash)?.[1],n=id?document.getElementById(id):null;
+   if(n){n.scrollIntoView({block:"center"});n.focus({preventScroll:true});}
+  };
+  const reloj=setTimeout(ir,0);
+  window.addEventListener("hashchange",ir);
+  return()=>{clearTimeout(reloj);window.removeEventListener("hashchange",ir);};
+ },[]);
+
  const base=`/familia/${familiaId}`;
  function tarjeta(a:Aviso){
   const p=a.propuesta,nombre=(a.deId&&nombres.get(a.deId))||m.alguien;

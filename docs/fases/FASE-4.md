@@ -1,5 +1,19 @@
 # Fase 4 · Reparto
 
+## 23-dic-2026 UTC · 4.3 · avisos al teléfono · construida, sin publicar
+
+4.2 quedó publicada en `aa8eee2` (`fase-4` y `main`, Vercel `dpl_GLK8tPWRcFCNA9KvcTCXB2YbaqHN`). La propietaria autorizó construir y probar 4.3 sin publicarla.
+
+- **Qué hace.** Avisa propuestas, respuestas, pedidos de número, recordatorios, «Tu día» y «Tu semana», con silencio, máximo diario y agrupación. Al tocar el aviso se abre su objeto.
+- **Dónde.** Pantalla previa una sola vez y ajustes en Perfil. Reglas y decisiones: [DECISION-4-3-AVISOS-TELEFONO](DECISION-4-3-AVISOS-TELEFONO.md).
+- **Propuestas antiguas.** La propietaria autorizó crear sus avisos. En la base real había 0 propuestas, así que no se escribió nada.
+
+**Evidencia.** `avisos-telefono.test.ts`: silencio, máximo, agrupación, horas programadas y cambio de hora; un teléfono de prueba descifra el aviso sin la librería que lo cifró. `0027_prueba.sql` y las 40 verificaciones SQL en PostgreSQL local. `avisos-telefono.py`: permiso, ajustes, negar, iPhone sin instalar y envío al service worker real; axe 0 en claro y oscuro.
+
+**Límites.** NO VERIFICADO: entrega real en iPhone o Android, con la pantalla bloqueada; se comprueba al publicar. 0028 usa pg_cron, pg_net y Vault y no se puede probar en la base aislada.
+
+**Sigue:** autorización para publicar 4.3. Avance oficial sin cambios. Vuelta atrás: detener el proceso y `git revert`.
+
 ## 23-dic-2026 UTC · 4.2 · pantalla Avisos
 
 Autorizada por la propietaria al publicarse 4.1 (`8a939f8`, en `fase-4` y `main`).

@@ -1035,3 +1035,28 @@ export const avisosFamilia={
  noSePudo:"No se pudieron cargar tus avisos.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. Tu respuesta no se envió.",
  tomada:"Ya lo tiene otra persona.",noDisponible:"Ya no está disponible.",cambio:"Esto cambió mientras tanto. Mira cómo quedó.",
 };
+
+// 4.3 · Avisos al teléfono. Informan; nunca presionan, culpan ni comparan (§6.15 y §6.19).
+const cosas=(n:number)=>n===1?"1 cosa":`${n} cosas`;
+export const avisosTelefono={
+ titulo:"Avisos al teléfono",
+ hoy:"Para hoy",manana:"Para mañana",plazo:(iso:string)=>`Plazo: ${iso.slice(8)}/${iso.slice(5,7)}`,conHora:(cuando:string,hora:string)=>`${cuando} a las ${hora}`,
+ recordatorio:"Recordatorio",propuesta:"Te proponen algo",respuesta:"Respondieron tu propuesta",
+ pidioNumero:(nombre:string)=>`${nombre} te pide tu número`,abrirPerfil:"Puedes agregarlo en tu perfil.",
+ varios:(n:number)=>`Tienes ${n} avisos`,miraAvisos:"Míralos cuando puedas.",variosRecordatorios:(n:number)=>`${n} recordatorios`,
+ tuDia:"Tu día",textoTuDia:(n:number,primera:string)=>`Hoy: ${cosas(n)} ${n===1?"tuya":"tuyas"}. ${n===1?"Es":"La primera,"} ${primera}.`,
+ alguien:avisosFamilia.alguien,propone:avisosFamilia.propone,respondio:avisosFamilia.respuesta,
+ tuSemana:"Tu semana",textoTuSemana:(mias:number,familia:number)=>`${cosas(mias)} ${mias===1?"tuya":"tuyas"}, ${familia} de la familia.`,
+ previa:"Para avisarte cuando te toque algo y cuando alguien te necesite.",
+ previaDetalle:"De noche no suena y hay un máximo por día. Lo cambias cuando quieras en tu perfil.",
+ activar:"Activar avisos",ahoraNo:"Ahora no",desactivar:"Desactivar en este teléfono",
+ activos:"Este teléfono recibe avisos.",inactivos:"Este teléfono no recibe avisos.",
+ negado:"Los avisos están bloqueados para remo en este teléfono. Todo te sigue llegando dentro de la app. Para activarlos: Ajustes del teléfono, Notificaciones, remo.",
+ instalar:"En iPhone, primero agrega remo a la pantalla de inicio: toca Compartir, «Agregar a inicio» y abre remo desde ahí.",
+ noCompatible:"Este navegador no puede recibir avisos. Todo te sigue llegando dentro de la app.",
+ categorias:{propuestas:"Propuestas y respuestas",recordatorios:"Recordatorios de mis tareas",tu_dia:"Tu día",tu_semana:"Tu semana, los domingos"},
+ canales:{telefono:"Al teléfono",solo_app:"Solo en la app",apagado:"Apagado"},
+ horaDe:(c:string)=>`Hora de ${c}`,silencio:"Silencio",desde:"Desde",hasta:"Hasta",maximo:"Máximo de avisos al día",
+ ayudaSilencio:"Lo que llegue en ese horario, o pase del máximo, te espera en un solo aviso a la mañana siguiente.",
+ noSePudo:"No se pudo guardar. Reintenta.",noActivo:"No se pudo activar. Reintenta.",
+};

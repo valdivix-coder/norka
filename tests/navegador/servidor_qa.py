@@ -349,6 +349,9 @@ def cambiar_tarea(d):
 
 tablas["avisos"]=[]
 pedidos_contacto=[]
+AJUSTES_TELEFONO=dict(propuestas="telefono",recordatorios="telefono",tu_dia="telefono",tu_semana="telefono",hora_tu_dia="07:45",hora_tu_semana="19:00",silencio_desde="21:00",silencio_hasta="07:30",maximo=6,permiso_visto=True,con_tareas=True)
+ajustes_telefono=dict(AJUSTES_TELEFONO)
+telefonos_qa={}
 
 # V8-4: familia sintética aislada; nunca cambia las familias de recorridos anteriores.
 FAMILIA_ENTENDI="00000000-0000-4000-8000-000000008101"
@@ -538,6 +541,10 @@ class REST(BaseHTTPRequestHandler):
                     temporal=archivo.with_suffix('.tmp');temporal.write_text(d["ahora"]);temporal.replace(archivo)
                 creadas=semana_qa.proceso(tablas,d["dia"]) if d.get("dia") else 0
                 self.responder_json(200,dict(semana_qa.estado(tablas),creadas=creadas));return
+        if ruta.path == "/qa/avisos-telefono":
+            with lock:
+                ajustes_telefono.update(AJUSTES_TELEFONO,permiso_visto=False,con_tareas=True);telefonos_qa.clear()
+            self.responder_json(200,{});return
         if ruta.path == "/qa/avisos":
             # Cinco propuestas recibidas, tres respuestas a propuestas mías y diez avisos en total sin leer.
             with lock:
@@ -670,6 +677,14 @@ class REST(BaseHTTPRequestHandler):
                     t.update(ejecutor_id=yo["id"],revision=t["revision"]+1,plazo_fecha=d["p_fecha"] or t["plazo_fecha"])
                 p.update(estado=d["p_respuesta"],revision=p["revision"]+1,respuesta_fecha=d["p_fecha"],respuesta_nota=d["p_nota"])
                 self.responder_json(200,dict(id=p["id"],estado=p["estado"],revision=p["revision"]));return
+        if self.path in ("/rest/v1/rpc/leer_ajustes_avisos","/rest/v1/rpc/guardar_ajustes_avisos","/rest/v1/rpc/guardar_suscripcion","/rest/v1/rpc/quitar_suscripcion"):
+            # 4.3: la 0027 se prueba aparte en PostgreSQL. Aquí basta recordar lo guardado.
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));accion=self.path.rsplit("/",1)[1]
+            with lock:
+                if accion=="guardar_ajustes_avisos":ajustes_telefono.update(d["p_cambios"])
+                if accion=="guardar_suscripcion":telefonos_qa[d["p_endpoint"]]=dict(familia=d["p_familia"],sesion=len(d["p_hash_token"]))
+                if accion=="quitar_suscripcion":telefonos_qa.pop(d["p_endpoint"],None)
+                self.responder_json(200,dict(ajustes_telefono) if "ajustes" in accion else None);return
         if self.path == "/rest/v1/rpc/proponer_objeto":
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:
@@ -816,6 +831,8 @@ class REST(BaseHTTPRequestHandler):
         if u.path == "/qa/gestion":
             with lock:self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==FAMILIA_GESTION] for t in ("tareas","responsabilidades","propuestas","plantillas_familia","ambitos")})
             return
+        if u.path == "/qa/avisos-telefono":
+            with lock:self.responder_json(200,dict(ajustes=ajustes_telefono,telefonos=telefonos_qa));return
         if u.path == "/qa/resolver":
             with lock: self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==FAMILIA_RESOLVER] for t in ("tareas","responsabilidades","propuestas")})
             return

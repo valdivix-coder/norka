@@ -78,6 +78,20 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
     return l && (l.pendientes > 0 || t.revision < l.confirmada) ? l.tarea : t;
   }), [datos.tareas, locales]);
   const porId = useMemo(() => new Map(tareas.map(t => [t.id, t])), [tareas]);
+  // 4.3: al tocar un aviso del teléfono se abre su tarea (#tarea-…). La marca se retira para no abrirla otra vez.
+  const conocidas = useRef(porId);
+  useLayoutEffect(() => { conocidas.current = porId; });
+  useEffect(() => {
+    const abrir = () => {
+      const id = /^#tarea-([0-9a-f-]{36})$/.exec(window.location.hash)?.[1];
+      if (!id) return;
+      window.history.replaceState(window.history.state, "", window.location.pathname);
+      if (conocidas.current.has(id)) ponerHoja({ id, modo: "detalle", vista: "inicio" });
+    };
+    const reloj = setTimeout(abrir, 0);
+    window.addEventListener("hashchange", abrir);
+    return () => { clearTimeout(reloj); window.removeEventListener("hashchange", abrir); };
+  }, []);
   const servidorRef = useRef(servidor);
   useLayoutEffect(() => { servidorRef.current = servidor; });
   const revisionDe = (id: string) => Math.max(revisiones.current.get(id) ?? -1, servidorRef.current.get(id)?.revision ?? -1);

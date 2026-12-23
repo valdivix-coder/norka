@@ -1289,3 +1289,6 @@
 .deslizableFondo[data-lado="derecha"] [data-de="derecha"], .deslizableFondo[data-lado="izquierda"] [data-de="izquierda"] { display: inline-flex; }
 .deslizableFondo[data-cruzado] span { transform: scale(1.2); }
 .deslizableFondo :global(.icono) { width: 18px; height: 18px; }
+
+/* 4.3 · Grupo de campos sin el marco del navegador. */
+fieldset.campo { border: 0; margin: 0; padding: 0; min-width: 0; }

@@ -1,6 +1,8 @@
 import {leerContextoComprension} from "@/data/comprension-supabase";
 import {configuracion} from "@/lib/entrada/servidor";
 import {ApodosIntegrante} from "@/components/familia/PersonasReales";
+import {AjustesAvisosTelefono} from "@/components/familia/AvisosTelefono";
+import {ajustesAvisos} from "@/lib/familia/avisos-telefono";
 import {VersionApp} from "@/components/familia/VersionApp";
 import {ContactoIntegrante} from "@/components/familia/ContactoFamilia";
 import { ControlMedicionCaptura } from "@/lib/medicion-captura-web";
@@ -48,11 +50,13 @@ export default async function Perfil({
   }
   let apodos:string[]|null=null;
   let avanceExamen:number|null=null;
+  const alTelefono=ajustesAvisos(familiaId,cuenta);
   const c={...configuracion(),familiaId,cuentaId:cuenta};
   await Promise.all([
     leerContextoComprension(c).then(ctx=>{apodos=ctx.integrantes.find(i=>i.id===yo.id)?.apodos??[];}).catch(()=>{/* El perfil sigue disponible. */}),
     leerExamen(c).then(e=>{avanceExamen=totalExamen(e.conteo);}).catch(()=>{/* El acceso se muestra sin avance. */}),
   ]);
+  const telefono=await alTelefono;
   const mensajeError =
     error === "conflicto"
       ? m.perfil.conflicto
@@ -116,6 +120,7 @@ export default async function Perfil({
           {m.cuenta.cambiar}
         </Link>
       )}
+      {telefono&&<AjustesAvisosTelefono familiaId={familiaId} cuentaId={cuenta} publica={telefono.publica} inicial={telefono.ajustes}/>}
       <VersionApp/>
       <AjustesRecorrido familiaId={familiaId} cuentaId={cuenta}/>
       <Link className={`${s.boton} ${s.texto}`} href={`/familia/${familiaId}`}>

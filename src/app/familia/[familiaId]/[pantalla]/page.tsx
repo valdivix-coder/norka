@@ -2,6 +2,7 @@ import {cuentaActual} from "@/lib/familia/cuenta";
 import {contextoComprensionHabilitado} from "@/lib/familia/contexto-comprension";
 import type {ContextoComprension} from "@/core/usecases/comprension";
 import {configuracion} from "@/lib/entrada/servidor";
+import {ajustesAvisos} from "@/lib/familia/avisos-telefono";
 import {PantallaAvisos} from "@/components/familia/PantallaAvisos";
 import {gestionDeFamilia,type GestionEnPantalla} from "@/lib/familia/gestion";
 import {FichaPersonaFamilia} from "@/components/familia/GestionFamilia";
@@ -51,11 +52,14 @@ export default async function Page({params,searchParams}: {
       const tolerar=<T,>(e:unknown,valor:T):T=>{if(e instanceof SesionInvalida)throw e;return valor;};
       // 3.8: sin fichas de pago legibles, Hoy sigue igual y las tareas se marcan con «Hecho».
       let pagos:PagosDeFamilia|undefined;
+      // 4.3: con los recordatorios en «Apagado», tampoco se listan en Hoy.
+      const alTelefono=cuentaActual().then(c=>c?ajustesAvisos(familiaId,c):null);
       [capturas,recordatorios,hoy,pagos]=await Promise.all([capturasDeFamilia(familiaId),
         recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
         hoyDeFamilia(familiaId,activas,almacen.listar("ambitos")).catch(e=>tolerar(e,undefined)),
         pagosDeFamilia(familiaId).catch(e=>tolerar(e,undefined))]);
       if(hoy&&pagos)hoy={...hoy,pagos};
+      if((await alTelefono)?.ajustes.recordatorios==="apagado")recordatorios=[];
       if(process.env.COMPRENSION_LOCAL!=="0")try{contexto=await contextoComprensionHabilitado({...configuracion(),familiaId,cuentaId:(await cuentaActual())!});}catch{/* Capturas disponibles sin comprensión. */}
     }
     if(pantalla==="buscar") {

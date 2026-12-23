@@ -4,6 +4,9 @@ set -euo pipefail
 export SUPABASE_URL=https://127.0.0.1:3193 SUPABASE_PUBLISHABLE_KEY=qa-local SUPABASE_SECRET_KEY=qa-local
 export NORKA_URL=http://127.0.0.1:3191
 export ENTRADA_GOOGLE=activa LABORATORIO_INVITADOS=qa@example.invalid
+# 4.3: claves de avisos creadas para esta corrida; no se guardan ni llaman a ningún servicio real.
+eval "$(node --input-type=module -e 'import {generateVAPIDKeys as g} from "web-push";const k=g();console.log(`export AVISOS_VAPID_PUBLICA=${k.publicKey} AVISOS_VAPID_PRIVADA=${k.privateKey}`)')"
+export AVISOS_CONTACTO=https://qa.invalid AVISOS_SECRETO=qa-local-qa-local-qa-local-qa-local
 export NORKA_QA_OUT="${NORKA_QA_OUT:-/tmp/norka-evidencia}"
 : "${NORKA_AXE:?Configura NORKA_AXE con axe-core local}"
 test -f "$NORKA_AXE"
@@ -59,5 +62,6 @@ rm -f "$NORKA_QA_RELOJ"
 "$PYTHON" tests/navegador/contacto.py
 "$PYTHON" tests/navegador/contacto-tarea.py
 "$PYTHON" tests/navegador/avisos.py
+"$PYTHON" tests/navegador/avisos-telefono.py
 
 "$PYTHON" tests/navegador/semana.py
