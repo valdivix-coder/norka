@@ -31,38 +31,13 @@ node --import ./tests/navegador/reloj-semana.mjs node_modules/next/dist/bin/next
 app=$!
 for i in $(seq 1 30); do if curl -fsS "$NORKA_URL/" >/dev/null 2>&1; then break; fi; sleep 1; done
 curl -fsS "$NORKA_URL/" >/dev/null
-"$PYTHON" tests/navegador/recorrido-autenticado.py
-"$PYTHON" tests/navegador/catalogo.py
-NORKA_URL=http://localhost:3191 "$PYTHON" tests/navegador/marca-remo.py
-"$PYTHON" tests/navegador/instalacion-remo.py
-"$PYTHON" tests/navegador/invitacion-laboratorio.py
-
-"$PYTHON" tests/navegador/movimiento.py
-"$PYTHON" tests/navegador/hidratacion.py
-"$PYTHON" tests/navegador/plantillas.py
-# Los avisos ficticios de recordatorios.py son del 17 y el 18-dic-2026 y Hoy no muestra avisos pasados:
-# solo durante ese recorrido, el servidor de QA usa un día anterior a ambos.
-printf '%s' 2026-12-15T12:00:00Z > "$NORKA_QA_RELOJ"
-"$PYTHON" tests/navegador/recordatorios.py
-rm -f "$NORKA_QA_RELOJ"
-"$PYTHON" tests/navegador/avance.py
-"$PYTHON" tests/navegador/buscar.py
-"$PYTHON" tests/navegador/hoy-gestos.py
-"$PYTHON" tests/navegador/resolver.py
-"$PYTHON" tests/navegador/familia-gestion.py
-"$PYTHON" tests/navegador/pagos.py
-"$PYTHON" tests/navegador/captura.py
-"$PYTHON" tests/navegador/cola-orden.py
-"$PYTHON" tests/navegador/dia-captura.py
-"$PYTHON" tests/navegador/entendi.py
-"$PYTHON" tests/navegador/examen.py
-"$PYTHON" tests/navegador/version.py
-"$PYTHON" tests/navegador/elegir-familia.py
-
-"$PYTHON" tests/navegador/contacto.py
-"$PYTHON" tests/navegador/contacto-tarea.py
-"$PYTHON" tests/navegador/avisos.py
-"$PYTHON" tests/navegador/avisos-telefono.py
-"$PYTHON" tests/navegador/equilibrio.py
-
-"$PYTHON" tests/navegador/semana.py
+# DIAGNÓSTICO, no se fusiona: repite dos recorridos y cuenta fallas.
+set +e
+for i in 1 2 3 4; do
+ for t in movimiento movimiento movimiento entendi; do
+  "$PYTHON" tests/navegador/$t.py > "$tmp/d.log" 2>&1; c=$?
+  echo "DIAG $t $c $(grep -oE "AssertionError.{0,60}|'ms': [0-9]+|waiting for.{0,120}" "$tmp/d.log" | tail -3 | tr '\n' ' ')"
+  [ $t = movimiento ] && [ $c = 0 ] && grep -oE '"detalle": \{[^}]*' "$tmp/d.log" >/dev/null && echo "DIAG ms $(grep -oE '"ms": [0-9]+' "$tmp/d.log" | tr '\n' ' ')"
+ done
+done
+exit 0
