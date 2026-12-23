@@ -59,3 +59,10 @@ export function titularSugerido(c:Pick<CargaFamilia,"corresponsables">,yo?:strin
  for(const p of c.corresponsables)if(p.diferencia!==null&&(mejor===null||p.diferencia<mejor.diferencia!||(p.diferencia===mejor.diferencia&&p.id===yo)))mejor=p;
  return mejor?.id??null;
 }
+
+/** §7.1 · Al activar una plantilla: a quién marcar. Solo para corresponsables y solo si alguien está bajo su objetivo. */
+export function titularQueAcerca(c:Pick<CargaFamilia,"corresponsables">,yo:string):string|null{
+ if(c.corresponsables.length<2||!c.corresponsables.some(p=>p.id===yo))return null;
+ const id=titularSugerido(c,yo);
+ return c.corresponsables.some(p=>p.id===id&&p.diferencia!<0)?id:null;
+}

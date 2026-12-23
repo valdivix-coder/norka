@@ -635,6 +635,12 @@
   color: var(--sobre-marca);
   border-color: transparent;
 }
+/* Opción que la app sugiere: se ve ya marcada; tocar cualquiera la elige (guía 7.10). */
+.opcionSugerida.opcionSugerida {
+  background: var(--marca);
+  color: var(--sobre-marca);
+  border-color: transparent;
+}
 .grupo {
   margin: 0;
   padding: 0;

@@ -137,6 +137,29 @@ async def main():
         await hoja.get_by_label("QA Luz",exact=True).fill("27");await expect(hoja.get_by_role("button",name="Proponer este acuerdo")).to_be_enabled()
         r["controles"].append("Con tres personas: la suma debe ser 100");await ctx.close()
         ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[1]);await expect(page.locator("#acuerdo")).to_have_count(0);await ctx.close()
+        # §7.1: al activar una plantilla, la persona que acercaría el reparto aparece ya marcada; nada se activa sin tocar.
+        ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[3]);fam=FAMILIAS_EQUILIBRIO[3][0];antes=len(base_qa(fam)["responsabilidades"])
+        await page.goto(f"{URL}/familia/{fam}/plantillas");fila=page.locator('[data-plantilla="hogar.aseo"]').first
+        activar=fila.get_by_role("button",name="Activar Aseo para El hogar",exact=True);await activar.click()
+        ayuda="Si se hace cargo QA Luz, el reparto se acerca a lo acordado."
+        await expect(fila.get_by_text(ayuda,exact=True)).to_be_visible()
+        luz=fila.get_by_role("button",name="QA Luz",exact=True);await expect(luz).to_have_accessible_description(ayuda)
+        fondo=lambda b:b.evaluate("n=>getComputedStyle(n).backgroundColor")
+        assert await fondo(luz)!=await fondo(fila.get_by_role("button",name="Yo",exact=True))
+        assert len(base_qa(fam)["responsabilidades"])==antes
+        await page.wait_for_timeout(300);await revisar(page,"plantilla-sugerida")
+        await fila.get_by_role("button",name="Yo",exact=True).click();await expect(fila.get_by_role("status")).to_have_text("Titular: QA Mar")
+        # Lo mismo en las plantillas propias, desde la ficha.
+        await page.goto(f"{URL}/familia/{fam}");await page.get_by_role("link",name="QA Emilia",exact=True).click();await page.get_by_role("button",name="Salud",exact=True).first.click()
+        await page.get_by_role("button",name="Responsabilidad: QA colaciones",exact=True).click();hoja=page.get_by_role("dialog")
+        await hoja.get_by_role("button",name="Guardar como plantilla propia",exact=True).click();await expect(hoja.get_by_role("status")).to_contain_text("Cambio guardado")
+        await hoja.get_by_role("button",name="Cerrar",exact=True).click();await page.get_by_role("button",name="Usar plantilla: QA colaciones",exact=True).click()
+        await expect(page.get_by_text(ayuda,exact=True)).to_be_visible();luz=page.get_by_role("button",name="QA Luz",exact=True);await expect(luz).to_have_accessible_description(ayuda)
+        assert await fondo(luz)!=await fondo(page.get_by_role("button",name="Sin titular",exact=True))
+        await page.wait_for_timeout(300);await revisar(page,"plantilla-propia-sugerida")
+        r["controles"].append("Plantillas: titular sugerido marcado, con explicación y se cambia con un toque");await ctx.close()
+        ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[1]);await page.goto(f"{URL}/familia/{FAMILIAS_EQUILIBRIO[1][0]}/plantillas")
+        await expect(page.get_by_role("heading",name="Plantillas",exact=True)).to_be_visible();await expect(page.get_by_text("se acerca a lo acordado")).to_have_count(0);await ctx.close()
         # La captura sin conexión no se anuncia cuando está lista; si no se pudo preparar, sí se avisa.
         ctx=await b.new_context(viewport={"width":360,"height":800},ignore_https_errors=True,service_workers="block")
         await ctx.add_cookies([{"name":"norka_sesion","value":FAMILIAS_EQUILIBRIO[2][1],"url":URL,"httpOnly":True}]);page=await ctx.new_page()

@@ -20,7 +20,7 @@ import { diasSemana, type Recurrencia } from '@/core/contracts/recurrencia';
 import type { EdicionFamilia, PlantillaPropia } from '@/core/contracts/edicion-familia';
 import type { ResponsabilidadGestion, TareaGestion } from '@/core/contracts/gestion-familia';
 import type { GestionEnPantalla } from '@/lib/familia/gestion';
-import { gestionFamilia as m, interfaz as mi } from '@/mensajes/es-CL';
+import { gestionFamilia as m, interfaz as mi, plantillas } from '@/mensajes/es-CL';
 import s from '@/components/interfaz/interfaz.module.css';
 import e from './GestionFamilia.module.css';
 const minutos = [5, 15, 30, 60, 120];
@@ -220,6 +220,8 @@ export function FichaPersonaFamilia({ familiaId, personaId, datos }: {
     const intentos = useRef(new Map<string, string>());
     const enUso = useRef(new Set<string>());
     const [usando, ponerUsando] = useState<string | null>(null);
+    const sugerido = datos.integrantes.find(i => i.id === datos.sugerido);
+    const marca = (plantillaId: string, integranteId: string) => sugerido?.id === integranteId ? { className: s.opcionSugerida, 'aria-describedby': `sugerido-${plantillaId}` } : {};
     async function usar(p: PlantillaPropia, modo?: 'yo' | 'otro' | 'sin_titular', paraId?: string) { if (enUso.current.has(p.id))
         return; enUso.current.add(p.id); ponerUsando(p.id); avisar(m.guardando); const id = intentos.current.get(p.id) ?? crypto.randomUUID(); intentos.current.set(p.id, id); try {
         const r = await usarPlantillaPropiaAccion(datos.cuentaId,{ familiaId, plantillaId: p.id, personaId, responsabilidadId: id, modo, paraId });
@@ -250,7 +252,7 @@ export function FichaPersonaFamilia({ familiaId, personaId, datos }: {
  {datos.plantillas.filter(p => p.ambito_id === a.id&&!p.archivada).map(p => <div key={p.id}>{crear('plantilla', p)}{!p.archivada && <><Boton disabled={usando === p.id} onClick={() => { if (datos.integrantes.length === 1)
                     void usar(p);
                 else
-                    elegirPlantilla(plantillaElegida === p.id ? null : p.id); }}>{m.nombreAccion(m.usar, p.titulo)}</Boton>{plantillaElegida === p.id && <div className={s.opciones}><Boton onClick={() => void usar(p, 'yo')}>{m.yo}</Boton>{datos.integrantes.filter(i => i.id !== datos.yo).map(i => <Boton key={i.id} onClick={() => void usar(p, 'otro', i.id)}>{i.nombre}</Boton>)}<Boton onClick={() => void usar(p, 'sin_titular')}>{m.sinTitular}</Boton></div>}</>}</div>)}
+                    elegirPlantilla(plantillaElegida === p.id ? null : p.id); }}>{m.nombreAccion(m.usar, p.titulo)}</Boton>{plantillaElegida === p.id && <div className={s.opciones}>{sugerido && <p id={`sugerido-${p.id}`} className={`${s.suave} ${e.sugerido}`}>{plantillas.sugerido(sugerido.id === datos.yo ? null : sugerido.nombre)}</p>}<Boton {...marca(p.id, datos.yo)} onClick={() => void usar(p, 'yo')}>{m.yo}</Boton>{datos.integrantes.filter(i => i.id !== datos.yo).map(i => <Boton key={i.id} {...marca(p.id, i.id)} onClick={() => void usar(p, 'otro', i.id)}>{i.nombre}</Boton>)}<Boton onClick={() => void usar(p, 'sin_titular')}>{m.sinTitular}</Boton></div>}</>}</div>)}
  </div>}</div></section>;
         })}</div>
  <details className={e.ambito}><summary>{m.agregarEnAmbito}</summary><div className={s.opciones}>{datos.ambitos.filter(a=>!a.archivada).map(a=><Boton key={a.id} onClick={()=>abrir(a.id)}>{a.nombre}</Boton>)}</div></details>

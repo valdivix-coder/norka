@@ -15,3 +15,12 @@
 Con autorización escrita, la app ya no muestra «Preparando la captura sin conexión…» ni «Captura sin conexión preparada.» en ninguna pantalla. Se conserva el aviso cuando no se pudo preparar. La función no cambia.
 
 Tres recorridos (`captura.py`, `dia-captura.py`, `entendi.py`) esperaban esa frase. Ahora esperan la misma condición preguntándole al service worker (`sin_conexion.py`) y comprueban que la frase no aparece. `equilibrio.py` comprueba el aviso de falla.
+
+## Formato autoaplicable (reemplaza al guion presencial)
+
+A pedido de la propietaria, cada persona recibe un PDF por WhatsApp y responde en un solo audio. `prueba-4-7/tu-opinion-en-un-audio.pdf` (4 páginas para teléfono, con la pantalla incluida) y `prueba-4-7/remo-planilla-audios.pdf` (1 página, solo para quien revisa: trae las respuestas).
+
+- **Tres preguntas:** qué muestra; qué dicen el 70 % y el 30 %; qué pensaría siendo Pablo y siendo Ana. Se quitaron la marca blanca y «Proponer», que no decidían el resultado.
+- **El criterio no cambia:** 5 de 5 explican qué muestra; ninguna lo llama «nota» o «castigo».
+- **Límite:** sin observador no se puede repreguntar. Una respuesta incompleta se marca «No» o «Duda», no se interpreta a favor.
+- **Audios:** quedan en el teléfono de la propietaria. No se guardan en el repositorio ni en remo.

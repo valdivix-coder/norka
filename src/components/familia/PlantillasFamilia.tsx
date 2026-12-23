@@ -19,7 +19,7 @@ const ambitos={"Salud":["salud","salud"],"Colegio":["colegio","colegio"],"Pagos 
 function escuchar(cambio:()=>void){window.addEventListener("online",cambio);window.addEventListener("offline",cambio);return()=>{window.removeEventListener("online",cambio);window.removeEventListener("offline",cambio);};}
 const conectado=()=>navigator.onLine;
 const servidor=()=>true;
-export function PlantillasFamilia({familiaId,autorId,personas,integrantes,activas=[]}:{activas?:{personaId:string;plantillaId:string|null}[];familiaId:string;autorId:string;personas:Persona[];integrantes:Integrante[]}){
+export function PlantillasFamilia({familiaId,autorId,personas,integrantes,activas=[],sugerido=null}:{sugerido?:string|null;activas?:{personaId:string;plantillaId:string|null}[];familiaId:string;autorId:string;personas:Persona[];integrantes:Integrante[]}){
  const [abierta,abrir]=useState<string|null>(null);
  const [ocupadas,ocupar]=useState<Record<string,boolean>>({});
  const [recibos,recibir]=useState<Record<string,Recibo>>({});
@@ -54,6 +54,7 @@ export function PlantillasFamilia({familiaId,autorId,personas,integrantes,activa
   if(r.propuesta_id)return m.propuesta(nombrePropuesta);
   return r.titular_id?m.titular(integrantes.find(i=>i.id===r.titular_id)?.nombre??mi.integrantes):m.sinTitular;
  }
+ const marcado=integrantes.find(i=>i.id===sugerido),esMarcada=(op:{modo:string;paraId:string|null})=>!!marcado&&(op.modo==="yo"?marcado.id===autorId:op.paraId===marcado.id);
  return <section className={`${s.pila} ${e.pantalla}`}>
   <EncabezadoReal pantalla="familia" titulo={m.titulo} contexto={m.contexto}/>
   <div className={e.saltar}><Link href={`/familia/${familiaId}`} className={`${s.boton} ${s.texto}`}>{m.saltar}</Link></div>
@@ -85,10 +86,11 @@ export function PlantillasFamilia({familiaId,autorId,personas,integrantes,activa
       </p>
       {abierta===key&&<fieldset className={s.grupo} id={`titular-${persona.id}-${p.id}`}>
        <legend>{m.elegirPara(p.titulo,persona.nombre)}</legend>
+       {marcado&&<p id={`sugerido-${persona.id}-${p.id}`} className={s.suave}>{m.sugerido(marcado.id===autorId?null:marcado.nombre)}</p>}
        {/* 7.10 admite cinco opciones. Familias mayores usan la lista de 7.2, sin ocultar nombres ni añadir toques. */}
        <div className={integrantes.length+1<=5?s.opciones:`${s.lista} ${e.listaTitulares}`}>
         {[{modo:"yo" as const,paraId:null,texto:m.yo},...integrantes.filter(i=>i.id!==autorId).map(i=>({modo:"otro" as const,paraId:i.id,texto:i.nombre})),{modo:"sin_titular" as const,paraId:null,texto:m.sinTitular}].map(op=>
-         <Boton className={integrantes.length+1<=5?s.opcion:e.opcionLista} key={op.paraId??op.modo} onClick={()=>activar(persona,p,{modo:op.modo,paraId:op.paraId})}>{op.texto}</Boton>)}
+         <Boton className={`${integrantes.length+1<=5?s.opcion:e.opcionLista} ${esMarcada(op)?s.opcionSugerida:""}`} aria-describedby={esMarcada(op)?`sugerido-${persona.id}-${p.id}`:undefined} key={op.paraId??op.modo} onClick={()=>activar(persona,p,{modo:op.modo,paraId:op.paraId})}>{op.texto}</Boton>)}
        </div>
       </fieldset>}
      </div>;

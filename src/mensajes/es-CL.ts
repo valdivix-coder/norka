@@ -841,6 +841,8 @@ export const plantillas={
  propuesta:(nombre:string)=>`Sin titular. Se envió una propuesta a ${nombre}.`,titular:(nombre:string)=>`Titular: ${nombre}`,
  activarPara:(titulo:string,nombre:string)=>`Activar ${titulo} para ${nombre}`,
  elegirPara:(titulo:string,nombre:string)=>`Elegir titular de ${titulo} para ${nombre}`,
+ // §7.1: solo explica la opción marcada; se cambia con un toque.
+ sugerido:(nombre:string|null)=>nombre===null?"Si te haces cargo tú, el reparto se acerca a lo acordado.":`Si se hace cargo ${nombre}, el reparto se acerca a lo acordado.`,
  guardando:"Guardando la responsabilidad…",reintentar:"Reintentar",volver:"Volver a Familia",
  vacio:"Agrega una persona a cargo para elegir sus plantillas.",sinOferta:"No hay plantillas para esta persona a cargo.",
  sinConexion:"Sin conexión. Tu elección sigue aquí; podrás enviarla al volver.",

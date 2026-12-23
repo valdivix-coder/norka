@@ -3,3 +3,5 @@
 
 .ajustes{padding-bottom:calc(var(--e-6) + env(safe-area-inset-bottom))}
 
+/* §7.1: la explicación de la opción marcada va en su propia línea. */
+.sugerido{flex-basis:100%;margin:0}

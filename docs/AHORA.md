@@ -16,6 +16,10 @@
 
 **4.7:** guion, planilla e imagen entregados (`docs/fases/DECISION-4-7-PRUEBA-EQUILIBRIO.md`). La prueba con cinco personas NO está hecha. Se retira de todas las pantallas el mensaje «Captura sin conexión preparada.»; queda solo el aviso de falla.
 
+La prueba pasa a formato autoaplicable: PDF por WhatsApp y respuesta en audio.
+
+**Titular sugerido en plantillas (§7.1).** Construido en `claude/reparto-plantillas`, sin publicar. Ver `docs/fases/DECISION-4-7-B-TITULAR-SUGERIDO.md`.
+
 **Sigue:** la propietaria hace la prueba 4.7 y decide si aprueba la fase 4. Vuelta atrás: `git revert`, sin datos.
 
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga
