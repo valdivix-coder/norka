@@ -20,6 +20,6 @@ const cuenta=z.int().min(0),instante=z.string().refine(v=>!Number.isNaN(Date.par
 export const filaPersonaTelefono=z.object({familia_id:z.uuid(),integrante_id:z.uuid(),desde:instante,...base,enviados_hoy:cuenta,programados_hechos:z.array(z.string()),
  telefonos:z.array(z.object({id:z.uuid(),endpoint:z.string(),p256dh:z.string(),auth:z.string()})),
  dia:z.object({total:cuenta,primera:z.string().nullable()}),semana:z.object({mias:cuenta,familia:cuenta}),
- pendientes:z.array(z.object({clave:z.string(),tipo:z.enum(["propuesta","respuesta","pedir_telefono","recordatorio"]),desde:instante,nombre:z.string().nullable(),titulo:z.string().nullable(),
+ pendientes:z.array(z.object({clave:z.string(),tipo:z.enum(["propuesta","respuesta","pedir_telefono","recordatorio","acuerdo","acuerdo_vigente","acuerdo_declinado"]),desde:instante,nombre:z.string().nullable(),titulo:z.string().nullable(),
   estado:z.enum(["enviada","aceptada","ajustada","declinada"]).nullable(),plazo_fecha:z.string().nullable(),plazo_hora:z.string().nullable(),tarea_id:z.uuid().nullable()}))});
 export type FilaPersonaTelefono=z.infer<typeof filaPersonaTelefono>;

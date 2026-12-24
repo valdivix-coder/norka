@@ -4,7 +4,8 @@ import {sumarDias,ZONA_FAMILIA} from "./recurrencia";
 export type Canal="telefono"|"solo_app"|"apagado";
 export type AjustesAvisos={propuestas:Canal;recordatorios:Canal;tuDia:Canal;tuSemana:Canal;horaTuDia:string;horaTuSemana:string;
  silencioDesde:string;silencioHasta:string;maximo:number};
-export type PendienteTelefono={clave:string;tipo:"propuesta"|"respuesta"|"pedir_telefono"|"recordatorio";desde:string;nombre:string|null;titulo:string|null;
+type TipoAcuerdo="acuerdo"|"acuerdo_vigente"|"acuerdo_declinado";
+export type PendienteTelefono={clave:string;tipo:"propuesta"|"respuesta"|"pedir_telefono"|"recordatorio"|TipoAcuerdo;desde:string;nombre:string|null;titulo:string|null;
  estado:"enviada"|"aceptada"|"ajustada"|"declinada"|null;plazoFecha:string|null;plazoHora:string|null;tareaId:string|null};
 export type PersonaTelefono={familiaId:string;integranteId:string;desde:string;ajustes:AjustesAvisos;enviadosHoy:number;programadosHechos:readonly string[];
  dia:{total:number;primera:string|null};semana:{mias:number;familia:number};pendientes:readonly PendienteTelefono[]};
@@ -15,6 +16,7 @@ type Respondida="aceptada"|"ajustada"|"declinada";
 export type TextosAvisos={hoy:string;manana:string;plazo:(iso:string)=>string;conHora:(cuando:string,hora:string)=>string;recordatorio:string;propuesta:string;respuesta:string;
  pidioNumero:(nombre:string)=>string;abrirPerfil:string;varios:(n:number)=>string;miraAvisos:string;variosRecordatorios:(n:number)=>string;
  tuDia:string;textoTuDia:(n:number,primera:string)=>string;tuSemana:string;textoTuSemana:(mias:number,familia:number)=>string;
+ acuerdo:Record<TipoAcuerdo,(nombre:string)=>{titulo:string;cuerpo:string}>;
  alguien:string;propone:(nombre:string,titulo:string)=>string;respondio:Record<Respondida,(nombre:string,titulo:string)=>string>};
 
 /** Tolerancia de un programado si el proceso estuvo detenido. Pasado ese rato ya no sirve y no se envía. */
@@ -41,6 +43,7 @@ function uno(p:PendienteTelefono,hoy:string,base:string,m:TextosAvisos):{titulo:
  if(p.tipo==="recordatorio")return {titulo:p.titulo??m.recordatorio,cuerpo:textoPlazo(p,hoy,m),ruta:`${base}/hoy#tarea-${p.tareaId}`};
  const ruta=`${base}/avisos#${p.clave.replace(":","-")}`,nombre=p.nombre??m.alguien,titulo=p.titulo??"";
  if(p.tipo==="pedir_telefono")return {titulo:m.pidioNumero(nombre),cuerpo:m.abrirPerfil,ruta};
+ if(p.tipo==="acuerdo"||p.tipo==="acuerdo_vigente"||p.tipo==="acuerdo_declinado")return {...m.acuerdo[p.tipo](nombre),ruta};
  if(p.tipo==="propuesta")return {titulo:m.propuesta,cuerpo:m.propone(nombre,titulo),ruta};
  return {titulo:p.estado==="declinada"?titulo:m.respuesta,cuerpo:p.estado&&p.estado!=="enviada"?m.respondio[p.estado](nombre,titulo):titulo,ruta};
 }

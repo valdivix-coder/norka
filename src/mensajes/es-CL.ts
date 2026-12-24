@@ -1048,6 +1048,9 @@ export const avisosTelefono={
  hoy:"Para hoy",manana:"Para mañana",plazo:(iso:string)=>`Plazo: ${iso.slice(8)}/${iso.slice(5,7)}`,conHora:(cuando:string,hora:string)=>`${cuando} a las ${hora}`,
  recordatorio:"Recordatorio",propuesta:"Te proponen algo",respuesta:"Respondieron tu propuesta",
  pidioNumero:(nombre:string)=>`${nombre} te pide tu número`,abrirPerfil:"Puedes agregarlo en tu perfil.",
+ // 4.5: sin porcentajes en la pantalla bloqueada y sin decir quién declinó.
+ acuerdo:{acuerdo:(nombre:string)=>({titulo:"Te proponen un acuerdo",cuerpo:`${nombre} propone cambiar lo acordado. Rige cuando todos acepten.`}),
+  acuerdo_vigente:()=>({titulo:"Equilibrio",cuerpo:"El nuevo acuerdo del reparto ya rige."}),acuerdo_declinado:()=>({titulo:"Equilibrio",cuerpo:"El reparto sigue como estaba acordado."})},
  varios:(n:number)=>`Tienes ${n} avisos`,miraAvisos:"Míralos cuando puedas.",variosRecordatorios:(n:number)=>`${n} recordatorios`,
  tuDia:"Tu día",textoTuDia:(n:number,primera:string)=>`Hoy: ${cosas(n)} ${n===1?"tuya":"tuyas"}. ${n===1?"Es":"La primera,"} ${primera}.`,
  alguien:avisosFamilia.alguien,propone:avisosFamilia.propone,respondio:avisosFamilia.respuesta,
