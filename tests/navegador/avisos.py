@@ -84,6 +84,25 @@ async def main():
         await mensaje.get_by_role("button",name="Deshacer").click();await expect(uno).to_have_count(1)
         await deslizar("respuesta uno",-220);await expect(uno).to_have_count(0);await page.wait_for_timeout(500)
         await page.reload();await expect(tarjeta("respuesta dos")).to_be_visible();await expect(uno).to_have_count(0)
+        # 9. Recordatorios que ya llegaron: con contador, con «Vencida · Cambiar plazo», y se van al resolver la tarea.
+        qa="https://127.0.0.1:3193/qa/";await ctx.request.post(qa+"recordatorios-avisos",data={});await page.goto(BASE+"/avisos")
+        rec=lambda t:page.locator("[data-aviso]").filter(has=page.get_by_text(t,exact=True));vencido,dehoy=rec("QA recordatorio vencido"),rec("QA recordatorio de hoy")
+        await expect(vencido).to_contain_text("Vencida · ");await expect(dehoy).to_contain_text("Vence hoy");await expect(dehoy.get_by_text("Cambiar plazo")).to_have_count(0)
+        for tema in ["oscuro","claro"]:
+            await page.evaluate("t=>document.documentElement.dataset.tema=t",tema);await page.add_script_tag(path=os.environ["NORKA_AXE"]);v=await page.evaluate("async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id)");assert not v,v
+            await page.screenshot(path=str(OUT/f"avisos-recordatorios-{tema}-360.png"))
+        assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        await dehoy.get_by_role("link",name="Ver tarea: QA recordatorio de hoy",exact=True).click();hoja=page.get_by_role("dialog");await expect(hoja).to_contain_text("QA recordatorio de hoy");assert "#" not in page.url
+        await expect(hoja.get_by_role("button",name="Cambiar plazo",exact=True)).to_have_count(0);await page.keyboard.press("Escape");await expect(hoja).to_have_count(0)
+        # En Hoy, el detalle de una vencida también muestra «Cambiar plazo».
+        await page.get_by_role("button",name="Ver detalle: QA recordatorio vencido",exact=True).click();await hoja.get_by_role("button",name="Cambiar plazo",exact=True).click();await expect(hoja.get_by_role("button",name="En 3 días",exact=True)).to_be_visible();await page.keyboard.press("Escape")
+        # Desde Avisos llega directo a las opciones de plazo; al elegir, el recordatorio ya no está.
+        await page.goto(BASE+"/avisos");await vencido.get_by_role("link",name="Cambiar plazo: QA recordatorio vencido",exact=True).click();await hoja.get_by_role("button",name="En 3 días",exact=True).click();await expect(hoja).to_have_count(0);await page.wait_for_timeout(800)
+        await page.get_by_role("link",name="Avisos").first.click();await expect(dehoy).to_be_visible();await expect(vencido).to_have_count(0)
+        # Archivar y deshacer.
+        await dehoy.get_by_role("button",name="Archivar").click();await expect(dehoy).to_have_count(0);await mensaje.get_by_role("button",name="Deshacer").click();await expect(dehoy).to_have_count(1)
+        await dehoy.get_by_role("button",name="Archivar").click();await page.wait_for_timeout(600);await page.reload();await expect(tarjeta("respuesta dos")).to_be_visible();await expect(dehoy).to_have_count(0)
+        await ctx.request.post(qa+"fin-recordatorios-avisos",data={})
         assert not errores,errores
         await b.close();print("AVISOS_APROBADO")
 asyncio.run(main())

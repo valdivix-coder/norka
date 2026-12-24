@@ -1033,6 +1033,8 @@ export const avisosFamilia={
  pidioNumero:"Te pidieron tu número. Ya está en tu perfil.",
  acuerdo:{acuerdo:(nombre:string)=>`${nombre} propone cambiar lo acordado`,acuerdo_vigente:()=>"El nuevo acuerdo del reparto ya rige",acuerdo_declinado:()=>"El reparto sigue como estaba acordado"} as Record<string,(nombre:string)=>string>,
  verEquilibrio:"Ver en Equilibrio",
+ vence:(cuando:string,hora:string|null)=>hora?`${cuando} · ${hora}`:cuando,venceHoy:"Vence hoy",venceManana:"Vence mañana",venceEl:(f:string)=>`Vence el ${f}`,vencida:(f:string)=>`Vencida · ${f}`,
+ verTarea:"Ver tarea",verTareaDe:(t:string)=>`Ver tarea: ${t}`,cambiarPlazo:"Cambiar plazo",cambiarPlazoDe:(t:string)=>`Cambiar plazo: ${t}`,
  aceptar:"Aceptar",ajustar:"Ajustar",declinar:"Declinar",archivar:"Archivar",
  aceptarDe:(t:string)=>`Aceptar: ${t}`,ajustarDe:(t:string)=>`Ajustar: ${t}`,declinarDe:(t:string)=>`Declinar: ${t}`,archivarDe:(t:string)=>`Archivar: ${t}`,
  leerTodo:"Marcar todo como leído",archivado:"Aviso archivado",reintentar:"Reintentar",

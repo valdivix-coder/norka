@@ -101,6 +101,7 @@ EMILIA_AVANCE = "00000000-0000-4000-8000-000000000043"
 HOGAR_AVANCE = "00000000-0000-4000-8000-000000000044"
 TOKEN_AVANCE = "d" * 43
 HOY_CHILE = datetime.now(ZoneInfo("America/Santiago")).date()
+recordatorios_avisos={}
 LUNES = HOY_CHILE - timedelta(days=HOY_CHILE.weekday())
 DOMINGO = LUNES + timedelta(days=6)
 tablas["sesiones"].append(dict(tablas["sesiones"][0], cuenta_id=CUENTA_AVANCE, hash_token=hashlib.sha256(TOKEN_AVANCE.encode()).hexdigest()))
@@ -604,6 +605,19 @@ class REST(BaseHTTPRequestHandler):
                     tablas["avisos"].append(dict(id=ident(3),familia_id=FAMILIA_RESOLVER,para_id=INTEGRANTE_RESOLVER,de_id=otra,tipo="propuesta" if recibida else "respuesta",objeto_tipo="propuesta",objeto_id=ident(2),leido_en=None,creado_en=f"2026-12-22T{20-n:02d}:00:00+00:00"))
                 nombre=next(i["cuentas"]["nombre"] for i in tablas["integrantes"] if i["id"]==otra)
             self.responder_json(200,dict(otra=nombre));return
+        if ruta.path == "/qa/recordatorios-avisos":
+            # 0032: uno vencido y uno de hoy, ya llegados. Sus tareas son de esta persona.
+            with lock:
+                modelo=next(t for t in tablas["tareas"] if t["familia_id"]==FAMILIA_RESOLVER);recordatorios_avisos.clear()
+                for n,(titulo,dias) in enumerate([("QA recordatorio vencido",-1),("QA recordatorio de hoy",0)]):
+                    idt=f"00000000-0000-4000-8000-{8600+n:012d}";ida=f"00000000-0000-4000-8000-{8650+n:012d}";plazo=(HOY_CHILE+timedelta(days=dias)).isoformat()
+                    tablas["tareas"][:]=[x for x in tablas["tareas"] if x["id"]!=idt]+[dict(modelo,id=idt,titulo=titulo,ejecutor_id=INTEGRANTE_RESOLVER,plazo_fecha=plazo,plazo_hora=None,estado="pendiente",revision=0,responsabilidad_id=None,cerrada_por=None,cerrada_en=None)]
+                    recordatorios_avisos[ida]=dict(id=ida,tarea_id=idt,plazo=plazo,leido_en=None,archivado_en=None,creado_en=(datetime.now(timezone.utc)-timedelta(minutes=9-n)).isoformat())
+            self.responder_json(200,{});return
+        if ruta.path == "/qa/fin-recordatorios-avisos":
+            with lock:
+                ids={a["tarea_id"] for a in recordatorios_avisos.values()};tablas["tareas"][:]=[x for x in tablas["tareas"] if x["id"] not in ids];recordatorios_avisos.clear()
+            self.responder_json(200,{});return
         if ruta.path == "/qa/contacto-tarea":
             # Una tarea atrasada con teléfono propio cuya titular es otra persona, también con teléfono.
             with lock:
@@ -702,10 +716,15 @@ class REST(BaseHTTPRequestHandler):
                         if a["objeto_tipo"]=="propuesta" and not p:continue
                         t=p and next(x for x in tablas["tareas"] if x["id"]==p["tarea_id"])
                         filas.append(dict(id=a["id"],tipo=a["tipo"],de_id=a["de_id"],leido_en=a.get("leido_en"),creado_en=a.get("creado_en") or momento,propuesta=p and dict(id=p["id"],tipo=p["tipo"],estado=p["estado"],revision=p["revision"],titulo=t["titulo"],plazo_fecha=t["plazo_fecha"],respuesta_fecha=p.get("respuesta_fecha"),respuesta_nota=p.get("respuesta_nota"),tarea_id=t["id"],responsabilidad_id=None)))
+                    for a in recordatorios_avisos.values():
+                        t=next(x for x in tablas["tareas"] if x["id"]==a["tarea_id"])
+                        if yo["id"]==INTEGRANTE_RESOLVER and not a["archivado_en"] and t["ejecutor_id"]==yo["id"] and t["estado"] in ("pendiente","pospuesta") and t["plazo_fecha"]==a["plazo"]:
+                            filas.append(dict(id=a["id"],tipo="recordatorio",de_id=None,leido_en=a["leido_en"],creado_en=a["creado_en"],propuesta=None,tarea=dict(id=t["id"],titulo=t["titulo"],plazo_fecha=t["plazo_fecha"],plazo_hora=t["plazo_hora"])))
+                    filas.sort(key=lambda f:f["creado_en"],reverse=True)
                     self.responder_json(200,dict(sin_leer=sum(not f["leido_en"] for f in filas),avisos=filas[:100]));return
                 if self.path.endswith("marcar_avisos"):
                     n=0
-                    for a in mios:
+                    for a in mios+(list(recordatorios_avisos.values()) if yo["id"]==INTEGRANTE_RESOLVER else []):
                         if d["p_ids"] is not None and a["id"] not in d["p_ids"]:continue
                         n+=1
                         if d["p_accion"]=="leer":a["leido_en"]=a.get("leido_en") or momento

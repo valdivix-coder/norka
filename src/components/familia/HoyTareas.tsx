@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import {useAvisos} from "./AvisosFamilia";
 import {ContactoDeTarea} from "./ContactoFamilia";
 import Link from "@/components/interfaz/Enlace";
 import {resolver as mr} from "@/mensajes/es-CL";
@@ -47,6 +48,7 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
   datos: HoyEnPantalla; familiaId: string; intermedio?: ReactNode; vacio?: ReactNode;
 }) {
   const router = useRouter();
+  const { bandeja, recargar } = useAvisos();
   const { hoy, yo, cuentaId } = datos;
   const [locales, ponerLocales] = useState<ReadonlyMap<string, Local>>(new Map());
   const localesRef = useRef(locales);
@@ -87,15 +89,16 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
     ponerAviso(a);
     if (a && !a.reintentar) relojAviso.current = setTimeout(() => ponerAviso(actual => actual === a ? null : actual), DURACION_DESHACER_MS);
   }, []);
-  // 4.3: al tocar un aviso del teléfono se abre su tarea (#tarea-…). La marca se retira para no abrirla otra vez.
+  // 4.3: al tocar un aviso del teléfono se abre su tarea (#tarea-…); «Cambiar plazo» en Avisos abre esa opción (#plazo-…). La marca se retira para no abrirla otra vez.
   const conocidas = useRef(porId);
   useLayoutEffect(() => { conocidas.current = porId; });
   useEffect(() => {
     const abrir = () => {
-      const id = /^#tarea-([0-9a-f-]{36})$/.exec(window.location.hash)?.[1];
+      const [, destino, id] = /^#(tarea|plazo)-([0-9a-f-]{36})$/.exec(window.location.hash) ?? [];
       if (!id) return;
       window.history.replaceState(window.history.state, "", window.location.pathname);
-      if (conocidas.current.has(id)) ponerHoja({ id, modo: "detalle", vista: "inicio" });
+      const t = conocidas.current.get(id);
+      if (t) ponerHoja({ id, modo: "detalle", vista: destino === "plazo" && abierta(t) ? "plazo" : "inicio" });
       // Se cerró, se traspasó o cambió de fecha después del aviso: se dice, no queda un toque sin respuesta.
       else mostrar({ texto: m.avisoSinTarea });
     };
@@ -113,6 +116,8 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
       catch { r = { ok: false, motivo: "conexion" }; }
       if (r.ok) {
         revisiones.current.set(e.id, r.tarea.revision);
+        // Su recordatorio ya no corresponde: la campana se pone al día.
+        if (bandeja?.avisos.some(a => a.tarea?.id === e.id)) void recargar();
         actualizar(e.id, l => {
           const pendientes = Math.max(0, (l?.pendientes ?? 1) - 1);
           return { tarea: pendientes === 0 ? r.tarea : l!.tarea, pendientes, confirmada: r.tarea.revision };
@@ -421,6 +426,7 @@ function HojaTarea({ hoja, tarea, hoy, ambito, persona, quien, cuando, cambiarVi
         ? <div className={s.opciones}>
             <Boton className={s.botonHecho} onClick={hecho}><Icono tipo={pagar ? "pagos" : "hecho"} />{pagar ? mp.pagar : m.hecho}</Boton>
             <Boton onClick={posponer}>{m.posponer}</Boton>
+            {tarea.plazo_fecha !== null && tarea.plazo_fecha < hoy && <Boton onClick={() => cambiarVista("plazo")}>{m.cambiarPlazo}</Boton>}
             <Boton texto onClick={descartar}>{m.descartar}</Boton>
           </div>
         : <div className={s.menuTarea} role="group" aria-label={m.menu}>

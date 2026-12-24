@@ -25,6 +25,8 @@
 
 §6.6 y la guía 4.0 (inventario de pantallas) incluyen los recordatorios entre las tarjetas de Avisos. Hoy se ven solo en la pantalla Hoy. **Está pendiente de construir**, no es una decisión tomada antes. Recomendación: agregarlos antes de cerrar la fase; requiere autorización porque puede necesitar un cambio en la base.
 
+**Actualización, 24-dic-2026.** Construido en `claude/recordatorios-avisos` con la migración `0032`, sin publicar ni aplicar en la base real.
+
 ## Falta para la puerta
 
 - 4.7 con 5 personas.

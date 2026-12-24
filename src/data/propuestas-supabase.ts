@@ -39,7 +39,8 @@ export async function leerAvisos(c:ConexionPropuestas):Promise<Bandeja>{
  return {sinLeer:v.data.sin_leer,avisos:v.data.avisos.map(a=>({id:a.id,tipo:a.tipo,deId:a.de_id,leido:a.leido_en!==null,creadoEn:a.creado_en,
   propuesta:a.propuesta&&{id:a.propuesta.id,tipo:a.propuesta.tipo,estado:a.propuesta.estado,revision:a.propuesta.revision,titulo:a.propuesta.titulo,
    plazoFecha:a.propuesta.plazo_fecha,respuestaFecha:a.propuesta.respuesta_fecha,respuestaNota:a.propuesta.respuesta_nota,
-   tareaId:a.propuesta.tarea_id,responsabilidadId:a.propuesta.responsabilidad_id}}))};
+   tareaId:a.propuesta.tarea_id,responsabilidadId:a.propuesta.responsabilidad_id},
+  tarea:a.tarea?{id:a.tarea.id,titulo:a.tarea.titulo,plazoFecha:a.tarea.plazo_fecha,plazoHora:a.tarea.plazo_hora}:null}))};
 }
 
 /** Cuántos avisos cambiaron. */

@@ -29,5 +29,7 @@ export const filaBandeja=z.object({sin_leer:z.number().int().min(0),avisos:z.arr
   estado:z.enum(["enviada","aceptada","ajustada","declinada"]),revision:z.number().int().min(0),titulo:z.string().min(1),
   plazo_fecha:z.string().nullable(),respuesta_fecha:z.string().nullable(),respuesta_nota:z.string().nullable(),
   tarea_id:uuidONulo,responsabilidad_id:uuidONulo}).nullable(),
-})).max(MAXIMO_AVISOS)});
+ // Ausente hasta aplicar la 0032.
+ tarea:z.object({id:z.uuid(),titulo:z.string().min(1),plazo_fecha:z.string().refine(fechaValida),plazo_hora:z.string().regex(/^\d{2}:\d{2}$/).nullable()}).nullish(),
+}).refine(a=>(a.tipo==="recordatorio")===!!a.tarea)).max(MAXIMO_AVISOS)});
 export const filaRespuesta=z.object({id:z.uuid(),estado:z.enum(["aceptada","ajustada","declinada"]),revision:z.number().int().min(1)});

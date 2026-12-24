@@ -7,7 +7,7 @@ import {Boton,Vacio} from "@/components/interfaz/Elementos";
 import Link from "@/components/interfaz/Enlace";
 import {HojaInferior} from "@/components/interfaz/HojaInferior";
 import {DURACION_DESHACER_MS} from "@/core/usecases/cambiar-tarea";
-import {cambiarAvisos,LARGO_NOTA,notaLimpia,puedeResponder,respuestaInvalida,type Aviso,type PropuestaEnAviso,type RespuestaPropuesta} from "@/core/usecases/propuestas";
+import {cambiarAvisos,LARGO_NOTA,notaLimpia,puedeResponder,respuestaInvalida,type Aviso,type PropuestaEnAviso,type RespuestaPropuesta,type TareaEnAviso} from "@/core/usecases/propuestas";
 import {sumarDias} from "@/core/usecases/recurrencia";
 import {vibrar,vibrarDeshacer} from "@/data/haptica";
 import {sonar} from "@/data/sonidos";
@@ -28,6 +28,7 @@ const enSantiago=(d:Date)=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sa
 export function PantallaAvisos(){
  const {familiaId,cuentaId,nombres,conTelefono,bandeja,cambiar,recargar}=useAvisos();
  const router=useRouter();
+ const [hoy]=useState(()=>enSantiago(new Date()));
  const [mensaje,ponerMensaje]=useState<Mensaje|null>(null);
  const [hoja,ponerHoja]=useState<Hoja|null>(null);
  // Lo respondido se ve al instante, aunque todavía no se haya enviado.
@@ -143,7 +144,24 @@ export function PantallaAvisos(){
  },[]);
 
  const base=`/familia/${familiaId}`;
+ /** Un recordatorio que ya llegó: lleva a su tarea en Hoy, donde están «Hecho» y «Posponer». */
+ function recordatorio(a:Aviso,t:TareaEnAviso){
+  const vencida=t.plazoFecha<hoy;
+  const cuando=vencida?m.vencida(diaYMes(t.plazoFecha)):t.plazoFecha===hoy?m.venceHoy:t.plazoFecha===sumarDias(hoy,1)?m.venceManana:m.venceEl(diaYMes(t.plazoFecha));
+  return <li key={a.id} id={"aviso-"+a.id} data-aviso={a.id} data-nuevo={a.leido?undefined:""} tabIndex={-1} className={s.avisoTarjeta}>
+   <TarjetaDeslizable izquierda={{texto:m.archivar,hacer:()=>void archivar(a)}}>
+    <p className={s.avisoTexto}>{!a.leido&&<span className={s.avisoNuevo}><span className={s.soloLector}>{m.nuevo}</span></span>}{t.titulo}</p>
+    <p className={s.recordatorioDato}>{vencida&&<Icono tipo="reloj"/>}{m.vence(cuando,t.plazoHora)}</p>
+    <div className={s.opciones}>
+     {vencida&&<Link className={s.boton} aria-label={m.cambiarPlazoDe(t.titulo)} href={`${base}/hoy#plazo-${t.id}`}>{m.cambiarPlazo}</Link>}
+     <Link className={s.boton} aria-label={m.verTareaDe(t.titulo)} href={`${base}/hoy#tarea-${t.id}`}>{m.verTarea}</Link>
+     <Boton texto aria-label={m.archivarDe(t.titulo)} onClick={()=>void archivar(a)}>{m.archivar}</Boton>
+    </div>
+   </TarjetaDeslizable>
+  </li>;
+ }
  function tarjeta(a:Aviso){
+  if(a.tarea)return recordatorio(a,a.tarea);
   const p=a.propuesta,nombre=(a.deId&&nombres.get(a.deId))||m.alguien;
   const local=p?respondidas.get(p.id):undefined;
   const abierta=puedeResponder(a)&&!local;

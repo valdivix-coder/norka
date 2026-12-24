@@ -55,6 +55,12 @@ describe("4.1 · avisos",()=>{
   const b=await leerAvisos(con({sin_leer:1,avisos:[aviso,{...aviso,id:u(7),tipo:"pedir_telefono",leido_en:"2026-12-23T11:00:00+00:00",propuesta:null}]}).c);
   expect(b.sinLeer).toBe(1);expect(b.avisos.map(a=>a.leido)).toEqual([false,true]);expect(b.avisos[0].propuesta).toMatchObject({titulo:"QA",plazoFecha:"2026-12-30"});
  });
+ it("un recordatorio trae su tarea; sin la 0032 la bandeja sigue igual",async()=>{
+  const r={id:u(6),tipo:"recordatorio",de_id:null,leido_en:null,creado_en:"2026-12-23T11:00:00+00:00",propuesta:null,tarea:{id:u(2),titulo:"QA pago",plazo_fecha:"2026-12-23",plazo_hora:null}};
+  const b=await leerAvisos(con({sin_leer:2,avisos:[r,aviso]}).c);
+  expect(b.avisos.map(a=>a.tarea)).toEqual([{id:u(2),titulo:"QA pago",plazoFecha:"2026-12-23",plazoHora:null},null]);
+  for(const mal of [{...r,tarea:null},{...r,tipo:"propuesta"},{...r,tarea:{...r.tarea,plazo_fecha:"2026-02-30"}}])await expect(leerAvisos(con({sin_leer:1,avisos:[mal]}).c)).rejects.toMatchObject({motivo:"respuesta"});
+ });
  it("rechaza una bandeja mal formada",async()=>{
   for(const v of [null,{sin_leer:-1,avisos:[]},{sin_leer:0,avisos:[{...aviso,propuesta:{...propuesta,estado:"otro"}}]}])await expect(leerAvisos(con(v).c)).rejects.toMatchObject({motivo:"respuesta"});
  });
