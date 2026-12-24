@@ -23,7 +23,7 @@
 
 ## D-1 · Recordatorios dentro de Avisos
 
-§6.6 nombra «Vencimientos y recordatorios» entre las tarjetas de Avisos. Hoy los recordatorios y lo vencido se ven en la pantalla Hoy y no en Avisos. No bloquea el uso. Lo decide la propietaria; recomendación: dejarlos solo en Hoy para no repetir lo mismo en dos lugares.
+§6.6 y la guía 4.0 (inventario de pantallas) incluyen los recordatorios entre las tarjetas de Avisos. Hoy se ven solo en la pantalla Hoy. **Está pendiente de construir**, no es una decisión tomada antes. Recomendación: agregarlos antes de cerrar la fase; requiere autorización porque puede necesitar un cambio en la base.
 
 ## Falta para la puerta
 
