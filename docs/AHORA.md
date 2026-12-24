@@ -30,6 +30,8 @@ La prueba pasa a formato autoaplicable: PDF por WhatsApp y respuesta en audio.
 
 **Falla intermitente de contraste en el recorrido, resuelta.** Causa: las auditorías a veces medían durante el fundido de entrada de 220 ms. Reproducida congelando el fundido; con la pantalla quieta, 0 infracciones. Ocurrió en `51484828695` y también en `51461320556` (repetición sobre `fase-4` de `f1332ff`, que en su rama había salido en verde). `axe-quieto.js` espera el fin de las animaciones y audita lo mismo; un contraste malo puesto a propósito se sigue detectando.
 
+**Colores iniciales sin rosa y celeste (`0030`).** En `claude/orden-colores`, NO aplicada: espera autorización para la base real. Las personas nuevas parten en turquesa, naranja, lila, amarillo, azul, verde, celeste y rosa, en ese orden. No cambia a quienes ya tienen color. Prueba: `0030_prueba.sql` y todas las verificaciones SQL en PostgreSQL local. Vuelta atrás: volver a crear `color_integrante` con el cuerpo de `0004`.
+
 **Sigue:** la propietaria hace la prueba 4.7 y decide si aprueba la fase 4. Vuelta atrás: `git revert`, sin datos.
 
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga
