@@ -72,6 +72,7 @@ Cada fila remite al alcance íntegro del maestro. Ejecutar una tarea numerada po
 | 4.6 | Una sugerencia de traspaso. Aceptar genera propuesta y nunca reasigna antes de la respuesta. Rechazo y reintento sin presión ni duplicados. |
 | 4.7 | Guion neutral con cinco personas. Las cinco explican la carga y ninguna la entiende como nota o castigo. Si falla, registrar punto incomprendido y repetir tras corregir. Acta con evidencia, S-8 y aprobación de fase 4. |
 | 5 · Anticipación | §13.5, orden escrito 5.1–5.7, 5.9, 5.10 y 5.8. Reloj de 365 días, 29 de febrero, cambios de casa, cero duplicados, sin contar noches. Aceptación física de un plan. |
+| Propuesta · Cierre del mes | **Sin aprobar; no se construye.** [Plan](propuestas/CIERRE-DEL-MES.md), etapas C0 a C7. C0, sin código, puede ir junto con 4.7. C1 y C2, después de «apruebo la fase 4»; C3 en adelante, después de 5.7. Exige aprobar antes los cambios al maestro y a la guía de su §9. No suma ni resta al 43 %. |
 | 6 · Tratamientos | §13.6, 6.1–6.6. Consentimiento previo, mínimos campos y cero diagnósticos. Competencia de dos registros de una toma sin duplicar, relevo automático y dos teléfonos. |
 | 7 · Presupuesto | §13.7, 7.1–7.5. Cuadrar cifras, impedir acceso del rol apoyo también en servidor, preservar confirmación manual. Activación física. |
 | 8 · Vida familiar | §13.8, 8.1–8.12. Actividad, reacciones y celebración sin vigilancia. Ocho resguardos, palabras prohibidas, dos pruebas de cinco personas y representación de dos casas según §13.8. |

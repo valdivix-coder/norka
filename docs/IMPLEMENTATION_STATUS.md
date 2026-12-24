@@ -1,5 +1,15 @@
 # Estado de la implementación
 
+## 24-dic-2026 UTC · Propuesta «Cierre del mes» · sin aprobar
+
+Pedida por la propietaria: «Incorpórala como propuesta inicialmente […] no lo empieces a desarrollar todavía». Una vez al mes, cada corresponsable dice cómo vivió el reparto, lo contrasta con lo registrado («¿Se parece a lo que viviste?») y elige un cambio para probar. Evalúa el arreglo, no a las personas.
+
+- **Plan completo:** [CIERRE-DEL-MES](propuestas/CIERRE-DEL-MES.md), con maqueta, evidencia, simulación, resguardos, etapas C0 a C7 y lo que habría que aprobar. Versión breve: `propuestas/remo-propuesta-cierre-del-mes.pdf`.
+- **Revisión:** tres revisiones independientes del borrador; §10 del plan dice qué cambió.
+- **Límites:** solo documentos. Sin código, base, publicación ni cambios al prompt maestro, la guía o el 43 %. La simulación usa familias inventadas y hábitos supuestos.
+
+**Sigue:** la propietaria responde las cuatro decisiones de §9. Vuelta atrás: `git revert`, sin datos.
+
 ## 23-dic-2026 UTC · 4.5 y 4.6 · Equilibrio y sugerencia de traspaso
 
 4.4 quedó publicada en `d63f536` (`fase-4` y `main`, Vercel `dpl_QyHwjtywi683XkQVs4pWo3M5RKHZ`). La propietaria autorizó 4.5 y seguir con la siguiente: «Si, avanza y haz el mejor trabajo posible. Cuando termines, y si lo consideras pertinente, puedes seguir avanzando con la siguiente tarea contemplada en la planificación estratégica».
