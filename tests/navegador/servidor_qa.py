@@ -576,6 +576,10 @@ class REST(BaseHTTPRequestHandler):
         if ruta.path == "/qa/avisos-telefono":
             with lock:
                 ajustes_telefono.update(AJUSTES_TELEFONO,permiso_visto=False,con_tareas=True);telefonos_qa.clear()
+                # Un aviso que se adelanta a la semana siguiente: mueve el plazo de una tarea y alarga la sesión hasta ese día simulado.
+                for idt,fecha in parse_qs(ruta.query).items():
+                    next(t for t in tablas["tareas"] if t["id"]==idt and t["familia_id"]==FAMILIA_RESOLVER).update(plazo_fecha=fecha[0])
+                    next(x for x in tablas["sesiones"] if x["cuenta_id"]==CUENTA_RESOLVER).update(caduca_en=(ahora+timedelta(days=30)).isoformat())
             self.responder_json(200,{});return
         if ruta.path == "/qa/acuerdo":
             # La otra persona propone: así se prueba responder con una sola sesión.

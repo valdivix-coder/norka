@@ -47,6 +47,6 @@ Lee solo identificadores, minutos y fechas de cierre, y el título de las respon
 | Cambia la familia | Si entra o sale un corresponsable, lo que estaba en espera vence y no se aplica. |
 | Avisos | Llega a la campana, con «Ver en Equilibrio». |
 
-**Límite.** No llega como aviso al teléfono: eso exige reemplazar la función de 0027 que ya está en uso.
+**Al teléfono.** Desde el 24-dic-2026 también avisa al teléfono (`0031`).
 
 **Vuelta atrás:** publicar la versión anterior; lo acordado queda como esté.

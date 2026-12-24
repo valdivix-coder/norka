@@ -5,6 +5,8 @@ import {ZONA_FAMILIA,sumarDias} from "./recurrencia";
 // tests/arnes/casos-recordatorios.json obliga a que ambos den los mismos instantes.
 export const AMBITO_PAGOS="Pagos y finanzas";
 export const VENTANA_RECORDATORIOS_DIAS=14;
+/** El aviso que más se adelanta: un pago, 3 días antes. */
+export const DIAS_AVISO_PAGO=3;
 export type ReglaRecordatorio="pagos_3_dias"|"pagos_dia"|"dia_plazo"|"hora_antes";
 export type Recordatorio={regla:ReglaRecordatorio;enviar_en:string};
 
@@ -46,7 +48,7 @@ export function recordatoriosPorDefecto({ambito,plazo_fecha,plazo_hora}:{
 }):Recordatorio[]{
  if(!plazo_fecha)return [];
  if(ambito===AMBITO_PAGOS)return [
-  {regla:"pagos_3_dias",enviar_en:iso(instanteSantiago(sumarDias(plazo_fecha,-3),"09:00"))},
+  {regla:"pagos_3_dias",enviar_en:iso(instanteSantiago(sumarDias(plazo_fecha,-DIAS_AVISO_PAGO),"09:00"))},
   {regla:"pagos_dia",enviar_en:iso(instanteSantiago(plazo_fecha,"09:00"))},
  ];
  if(plazo_hora)return [{regla:"hora_antes",enviar_en:iso(instanteSantiago(plazo_fecha,plazo_hora)-HORA)}];

@@ -1,6 +1,8 @@
 """4.3: permiso, ajustes, y el aviso mostrado y tocado en el service worker real. Ningún aviso sale de este equipo."""
 import asyncio,json,os,ssl,urllib.request
+from datetime import datetime,timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from playwright.async_api import async_playwright,expect
 from servidor_qa import FAMILIA_RESOLVER,TOKEN_RESOLVER
 OUT=Path(os.environ["NORKA_QA_OUT"]);URL=os.environ.get("NORKA_URL","http://127.0.0.1:3191");BASE=f"{URL}/familia/{FAMILIA_RESOLVER}"
@@ -76,6 +78,16 @@ async def main():
         t=next(t for t in leer("resolver")["tareas"] if t["ejecutor_id"]=="%s"%__import__("servidor_qa").INTEGRANTE_RESOLVER and t["estado"]=="pendiente" and t["plazo_fecha"])
         await page.goto(f"{BASE}/hoy#tarea-{t['id']}");await expect(page.get_by_role("dialog")).to_contain_text(t["titulo"]);assert "#" not in page.url
         await page.goto(BASE+"/avisos#aviso-00000000-0000-4000-8000-000000008309");await expect(page.locator('[id="aviso-00000000-0000-4000-8000-000000008309"]')).to_be_in_viewport()
+        # 6b. Viernes: el aviso de un pago del lunes abre su tarea, sin listarla en esta semana. Si ya no está, se dice.
+        reloj=Path(os.environ["NORKA_QA_RELOJ"]);hoy=datetime.now(ZoneInfo("America/Santiago")).date();viernes=hoy+timedelta(days=(4-hoy.weekday())%7);lunes=viernes+timedelta(days=3)
+        await ctx.request.post(f"https://127.0.0.1:3193/qa/avisos-telefono?{t['id']}={lunes.isoformat()}",data={});reloj.write_text(viernes.isoformat()+"T15:00:00Z")
+        try:
+            await page.goto(BASE+"/perfil");await page.goto(f"{BASE}/hoy#tarea-{t['id']}");d=page.get_by_role("dialog");await expect(d).to_contain_text(t["titulo"]);await expect(d).to_contain_text(f"lunes {lunes.day}",ignore_case=True)
+            await page.reload();await expect(page.get_by_role("heading",name="Hoy",exact=True)).to_be_visible();await expect(page.get_by_text(t["titulo"],exact=True)).to_have_count(0)
+            reloj.write_text((viernes-timedelta(days=1)).isoformat()+"T15:00:00Z");await page.goto(BASE+"/perfil");await page.goto(f"{BASE}/hoy#tarea-{t['id']}")
+            await expect(page.get_by_text("Esa tarea ya cambió. Aquí está lo de esta semana.",exact=True)).to_be_visible();await expect(d).to_have_count(0);assert "#" not in page.url
+        finally:
+            reloj.unlink(missing_ok=True);await ctx.request.post(f"https://127.0.0.1:3193/qa/avisos-telefono?{t['id']}={t['plazo_fecha']}",data={})
         # 7. El proceso de cada minuto solo responde a quien trae el secreto.
         r=await ctx.request.post(URL+"/api/avisos/enviar",data={});assert r.status==401,r.status
         assert not errores,errores

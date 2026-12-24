@@ -934,6 +934,7 @@ export const hoyTareas={
  conflicto:"Esta tarea cambió en otro teléfono. Te muestro lo último.",
  plazoObligatorio:(a:string)=>`En ${a} la tarea necesita plazo.`,
  noDisponible:"Esta tarea ya no se puede cambiar. Te muestro lo último.",
+ avisoSinTarea:"Esa tarea ya cambió. Aquí está lo de esta semana.",
  vencidasIncompletas:"Se muestran tus 100 tareas vencidas más antiguas.",
  cuando:(dia:string,hora:string|null)=>hora?`${dia} · ${hora}`:dia,
 } as const;

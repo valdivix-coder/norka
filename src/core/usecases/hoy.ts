@@ -1,6 +1,7 @@
 // 3.5 · Listas de la pantalla Hoy (prompt maestro §6.3). Núcleo puro: sin red, sin reloj y sin alias.
 import {periodoSemana,type Periodo} from "./avance";
 import {abierta,type TareaHoy} from "./cambiar-tarea";
+import {DIAS_AVISO_PAGO} from "./recordatorios";
 import {sumarDias} from "./recurrencia";
 
 export type FiltroHoy={persona:string|null;ambito:string|null};
@@ -23,6 +24,15 @@ const porPlazo=(a:TareaHoy,b:TareaHoy)=>
  (a.plazo_fecha??"").localeCompare(b.plazo_fecha??"")
  ||(a.plazo_hora??"99").localeCompare(b.plazo_hora??"99")
  ||a.titulo.localeCompare(b.titulo,"es-CL")||a.id.localeCompare(b.id);
+
+/**
+ * Días de la semana siguiente que un aviso ya pudo anunciar (un pago del lunes avisa el viernes).
+ * Hoy los recibe solo para abrir la tarea al tocar el aviso: armarHoy no los lista ni los cuenta.
+ */
+export function periodoAvisado(hoy:string):Periodo|null{
+ const desde=sumarDias(periodoSemana(hoy).hasta,1),hasta=sumarDias(hoy,DIAS_AVISO_PAGO);
+ return hasta<desde?null:{desde,hasta};
+}
 
 /** Arma «Te toca hoy», «Esta semana» y lo que cuenta el anillo. `yo` es el integrante de la sesión. */
 export function armarHoy(tareas:readonly TareaHoy[],hoy:string,yo:string|null,filtro:FiltroHoy=SIN_FILTRO):ListasHoy{

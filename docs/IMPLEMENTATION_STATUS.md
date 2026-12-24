@@ -32,6 +32,8 @@ La prueba pasa a formato autoaplicable: PDF por WhatsApp y respuesta en audio.
 
 **Colores iniciales sin rosa y celeste (`0030`).** Autorizada por la propietaria y aplicada en la base real el 24-dic-2026, después de `0031`; la función coincide por huella con la probada y conserva permisos. El archivo está en `claude/activar-orden-colores` y entra a `main` con la próxima publicación. Las personas nuevas parten en turquesa, naranja, lila, amarillo, azul, verde, celeste y rosa, en ese orden. No cambia a quienes ya tienen color. Prueba: `0030_prueba.sql` y todas las verificaciones SQL en PostgreSQL local. Vuelta atrás: volver a crear `color_integrante` con el cuerpo de `0004`.
 
+**Revisión de cierre de la fase 4.** En `claude/activar-orden-colores`, sin publicar: [REVISION-CIERRE-FASE-4](fases/REVISION-CIERRE-FASE-4.md). Lo construido calza con lo pedido, salvo una falla ya corregida: el aviso de un pago de la semana siguiente no abría su tarea. Arnés local 1355/1355 y `avisos-telefono.py` con un viernes simulado. Queda una diferencia para decidir (recordatorios dentro de Avisos). No aprueba la fase ni acredita hitos. Vuelta atrás: `git revert`, sin datos.
+
 **Sigue:** la propietaria hace la prueba 4.7 y decide si aprueba la fase 4. Vuelta atrás: `git revert`, sin datos.
 
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga

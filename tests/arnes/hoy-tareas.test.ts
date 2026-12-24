@@ -1,7 +1,9 @@
 import {describe,expect,it,vi,afterEach} from "vitest";
 import {aplicarCambio,cambioInverso,motivoInvalido,posponerAManana,CON_DESHACER,type TareaHoy,type CambioTarea} from "../../src/core/usecases/cambiar-tarea";
-import {armarHoy,pasaFiltro} from "../../src/core/usecases/hoy";
-import {calcularAvance} from "../../src/core/usecases/avance";
+import {armarHoy,pasaFiltro,periodoAvisado} from "../../src/core/usecases/hoy";
+import {calcularAvance,periodoSemana} from "../../src/core/usecases/avance";
+import {recordatoriosPorDefecto} from "../../src/core/usecases/recordatorios";
+import {fechaFamilia,sumarDias} from "../../src/core/usecases/recurrencia";
 import {esquemaPedidoCambio} from "../../src/core/contracts/cambio-tarea";
 import {cambiarTarea,ErrorCambioTarea} from "../../src/data/tareas-supabase";
 import {listarTareasConRevision,listarTareasDelPeriodo,listarVencidasDe,LIMITE_VENCIDAS} from "../../src/data/avance-supabase";
@@ -228,6 +230,25 @@ describe("3.5 · lectura de Hoy con revisión y mis vencidas",()=>{
   const muchas=Array.from({length:LIMITE_VENCIDAS+1},(_,i)=>fila(100+i,{plazo_fecha:"2026-11-30"}));
   const r=await listarVencidasDe({...cfg,integranteId:YO,antesDe:"2026-12-07",solicitar:vi.fn<typeof fetch>().mockResolvedValueOnce(json(muchas))});
   expect([r.tareas.length,r.incompleto]).toEqual([LIMITE_VENCIDAS,true]);
+ });
+});
+
+describe("4.3 · la tarea de un aviso siempre se puede abrir desde Hoy",()=>{
+ const LUNES="2026-12-07",dias=Array.from({length:14},(_,i)=>sumarDias(LUNES,i));
+ it("todo recordatorio cae en la semana o en los días avisados, cualquier día y ámbito",()=>{
+  for(const plazo_fecha of dias)for(const [ambito,plazo_hora] of [["Pagos y finanzas",null],["Salud",null],["Salud","15:00"]] as const)
+   for(const r of recordatoriosPorDefecto({ambito,plazo_fecha,plazo_hora})){
+    const hoy=fechaFamilia(Date.parse(r.enviar_en)),semana=periodoSemana(hoy),extra=periodoAvisado(hoy);
+    const cabe=(p:{desde:string;hasta:string}|null)=>!!p&&plazo_fecha>=p.desde&&plazo_fecha<=p.hasta;
+    expect(cabe(semana)||cabe(extra),`${ambito} ${plazo_fecha} visto el ${hoy}`).toBe(true);
+   }
+ });
+ it("solo mira la semana siguiente de viernes a domingo",()=>{
+  expect(dias.slice(0,7).map(periodoAvisado)).toEqual([null,null,null,null,{desde:"2026-12-14",hasta:"2026-12-14"},{desde:"2026-12-14",hasta:"2026-12-15"},{desde:"2026-12-14",hasta:"2026-12-16"}]);
+ });
+ it("Hoy no la lista ni la cuenta",()=>{
+  const l=armarHoy([tarea(1,{plazo_fecha:"2026-12-14"})],"2026-12-11",YO);
+  expect([l.teToca,l.semana,l.delPeriodo]).toEqual([[],[],[]]);
  });
 });
 
