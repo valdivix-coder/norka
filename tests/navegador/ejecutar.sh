@@ -15,6 +15,9 @@ PYTHON="${NORKA_PYTHON:-python3}"
 mkdir -p "$NORKA_QA_OUT"
 tmp="$(mktemp -d)"
 export NORKA_QA_RELOJ="$tmp/reloj-semana.txt"
+# axe espera a que termine la entrada de la pantalla; audita lo mismo.
+{ cat "$NORKA_AXE"; printf '\n;'; cat tests/navegador/axe-quieto.js; } > "$tmp/axe.js"
+export NORKA_AXE="$tmp/axe.js"
 rest="" app=""
 cleanup() {
   if [ -n "$app" ]; then kill "$app" 2>/dev/null || true; fi

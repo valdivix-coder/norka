@@ -28,6 +28,8 @@ La prueba pasa a formato autoaplicable: PDF por WhatsApp y respuesta en audio.
 
 **«Cambiar lo acordado» avisa al teléfono.** En `claude/aviso-acuerdo`, sin publicar y con `0031` NO aplicada. Llega a los demás corresponsables cuando alguien propone, y a los demás participantes del acuerdo cuando empieza a regir o se declina, sin decir quién declinó ni mostrar porcentajes. Usa el canal «Propuestas y respuestas», el silencio y el máximo diario que ya existen; no se avisa lo de hace más de 48 horas. **Orden obligatorio:** primero publicar el código y después aplicar `0031`; al revés, el código anterior rechazaría todos los avisos. Pruebas: `avisos-telefono.test.ts` y `0031_prueba.sql`. NO VERIFICADO: la llegada en teléfonos reales. Vuelta atrás: migración con el cuerpo de `0027` y después `git revert`.
 
+**Falla intermitente de contraste en el recorrido, resuelta.** Causa: las auditorías a veces medían durante el fundido de entrada de 220 ms. Reproducida congelando el fundido; con la pantalla quieta, 0 infracciones. Ocurrió en `51484828695` y también en `51461320556` (repetición sobre `fase-4` de `f1332ff`, que en su rama había salido en verde). `axe-quieto.js` espera el fin de las animaciones y audita lo mismo; un contraste malo puesto a propósito se sigue detectando.
+
 **Sigue:** la propietaria hace la prueba 4.7 y decide si aprueba la fase 4. Vuelta atrás: `git revert`, sin datos.
 
 ## 23-dic-2026 UTC · 4.4 · fórmula de la carga
