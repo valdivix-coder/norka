@@ -166,22 +166,19 @@ async def main():
         await page.wait_for_timeout(300);await revisar(page,"acuerdo-tres")
         r["controles"].append("Con tres personas: la suma debe ser 100");await ctx.close()
         ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[1]);await expect(page.locator("#acuerdo")).to_have_count(0);await ctx.close()
-        # El color de cada persona sale de su perfil: uno sugerido o uno libre, en la rueda o con su código.
+        # El color de cada persona sale de su perfil: uno de los ocho de la guía. La inicial muestra cuál usa la otra persona.
         fam,token=FAMILIAS_EQUILIBRIO[2];ctx,page=await abrir(fam,token);tramo=page.locator("#acuerdo [style*='--tramo']").first;antes=await tramo.evaluate("n=>getComputedStyle(n).backgroundColor")
         await page.goto(f"{URL}/familia/{fam}/perfil");grupo=page.get_by_role("group",name="Color",exact=True);oculto=page.locator("input[name=color]")
-        await expect(grupo.get_by_role("button",pressed=True)).to_have_count(1)
+        await expect(grupo.get_by_role("button")).to_have_count(8);await expect(grupo.get_by_role("button",pressed=True)).to_have_count(1)
+        await expect(grupo.get_by_role("button",name="Celeste, lo usa QA Luz",exact=True)).to_be_visible()
+        for circulo in await grupo.get_by_role("button").all():
+            k=await circulo.bounding_box();assert k["width"]>=44 and k["height"]>=44,k
         await grupo.get_by_role("button",name="Turquesa",exact=True).click();await expect(oculto).to_have_value("persona-7")
-        await grupo.get_by_role("button",name="Otro color",exact=True).click();rosa=page.locator("[data-rosa]");await rosa.scroll_into_view_if_needed();await page.wait_for_timeout(300)
-        k=await rosa.bounding_box();await page.touchscreen.tap(k["x"]+k["width"]*.95,k["y"]+k["height"]/2)
-        await expect(oculto).to_have_value(re.compile("^#[0-9a-f]{6}$"))
-        codigo=page.get_by_label("Código",exact=True);await codigo.fill("12");await expect(page.get_by_text("Escribe 6 letras o números, por ejemplo 7BD88F.")).to_be_visible()
-        for c in ("000000","FFFFFF","1E90FF"):await codigo.fill(c);await expect(oculto).to_have_value("#"+c.lower())
-        await page.get_by_role("slider",name="Brillo",exact=True).press("ArrowLeft");assert await oculto.input_value()!="#1e90ff";await codigo.fill("1E90FF")
         await revisar(page,"perfil-color")
-        await page.get_by_role("button",name="Guardar",exact=True).last.click();await expect(page).to_have_url(re.compile("guardado=1$"));await expect(page.get_by_text("Guardado.",exact=True)).to_be_visible();await expect(oculto).to_have_value("#1e90ff")
+        await page.get_by_role("button",name="Guardar",exact=True).last.click();await expect(page).to_have_url(re.compile("guardado=1$"));await expect(page.get_by_text("Guardado.",exact=True)).to_be_visible();await expect(oculto).to_have_value("persona-7")
         await page.goto(f"{URL}/familia/{fam}/equilibrio");await page.wait_for_timeout(400);assert await tramo.evaluate("n=>getComputedStyle(n).backgroundColor")!=antes
-        await revisar(page,"color-libre")
-        r["controles"].append("Color propio: sugerido, rueda, brillo y código; se ve en Equilibrio");await ctx.close()
+        await revisar(page,"color-perfil")
+        r["controles"].append("Color de la guía elegido en el perfil; se ve en Equilibrio");await ctx.close()
         # §7.1: al activar una plantilla, la persona que acercaría el reparto aparece ya marcada; nada se activa sin tocar.
         ctx,page=await abrir(*FAMILIAS_EQUILIBRIO[3]);fam=FAMILIAS_EQUILIBRIO[3][0];antes=len(base_qa(fam)["responsabilidades"])
         await page.goto(f"{URL}/familia/{fam}/plantillas");fila=page.locator('[data-plantilla="hogar.aseo"]').first

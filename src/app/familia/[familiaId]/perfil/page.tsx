@@ -40,10 +40,10 @@ export default async function Perfil({
   const cuenta = await cuentaActual();
   if (!cuenta) redirect("/entrar");
   if (!uuid.test(familiaId)) notFound();
-  let yo;
+  let yo, integrantes;
   let variasFamilias = false;
   try {
-    ({ yo } = await verFamilia(cuenta, familiaId, almacenFamilias()));
+    ({ yo, integrantes } = await verFamilia(cuenta, familiaId, almacenFamilias()));
     variasFamilias = (await almacenFamilias().familiasDeCuenta(cuenta)).length > 1;
   } catch (e) {
     if (e instanceof NoEsIntegrante) notFound();
@@ -78,7 +78,7 @@ export default async function Perfil({
       <form action={guardarPerfilAccion} className={s.formulario}>
         <input type="hidden" name="familiaId" value={familiaId} />
         <input type="hidden" name="revision" value={yo.revision} />
-        <CampoColor inicial={yo.color} ayuda={mi.colorAyuda} />
+        <CampoColor inicial={yo.color} ayuda={mi.colorAyuda} usados={integrantes.filter((i) => i.id !== yo.id).map((i) => ({ color: i.color, nombre: i.nombre }))} />
         <label className={s.campo}>
           <span>{mi.rol}</span>
           <select className={s.entradaCampo} name="rol" defaultValue={yo.rol_familiar}>

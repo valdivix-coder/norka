@@ -1,5 +1,5 @@
 'use client';
-import {rellenoPersona,textoSobre} from "@/core/usecases/color-persona";
+import {rellenoPersona} from "@/core/usecases/color-persona";
 import Link from '@/components/interfaz/Enlace';
 import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
 import {Boton} from '@/components/interfaz/Elementos';
@@ -23,7 +23,7 @@ export function ContactoIntegrante({id,contexto={tipo:'perfil'}}:{id:string;cont
  const enlaces=contactoContextual(p.nombre,p.telefono,contexto);
  return <section data-contacto-integrante={id}>{contexto.tipo!=='perfil'&&<p>{m.preguntarle(p.nombre)}</p>}{!enlaces&&id===c.yoId?<Link className={s.boton} href={`/familia/${c.familiaId}/perfil`}>{m.agregarTelefono}</Link>:enlaces?<ContactoTelefono nombre={p.nombre} telefono={p.telefono} contexto={contexto}/>:<Boton disabled={ocupado} onClick={()=>{if(activo.current)return;activo.current=true;ocupar(true);intento.current??=crypto.randomUUID();void pedirTelefonoAccion(c.familiaId,c.cuentaId,{id:intento.current,paraId:id}).then(r=>avisar(r.ok?r.valor.estado==='enviado'?m.pedidoEnviado:r.valor.estado==='ya_pedido'?m.pedidoReciente:m.numeroDisponible:m.error),()=>avisar(m.error)).finally(()=>{activo.current=false;ocupar(false);});}}>{m.pedir}</Boton>}<p aria-live="polite">{aviso}</p></section>;
 }
-export function AvatarContacto({id,children}:{id:string;children:ReactNode}){const c=useContext(Contexto),[abierta,abrir]=useState(false);const p=c?.personas.find(x=>x.id===id);if(!p)return <>{children}</>;return <><Boton className={e.botonAvatar} aria-label={m.verPersona(p.nombre)} onClick={()=>abrir(true)}>{children}</Boton>{abierta&&<HojaInferior titulo={p.nombre} cerrar={()=>abrir(false)}><span className={e.avatar} style={{background:rellenoPersona(p.color),color:textoSobre(p.color)}} aria-hidden="true">{p.nombre.slice(0,1)}</span><p>{p.rol}</p><ContactoIntegrante id={id}/></HojaInferior>}</>;}
+export function AvatarContacto({id,children}:{id:string;children:ReactNode}){const c=useContext(Contexto),[abierta,abrir]=useState(false);const p=c?.personas.find(x=>x.id===id);if(!p)return <>{children}</>;return <><Boton className={e.botonAvatar} aria-label={m.verPersona(p.nombre)} onClick={()=>abrir(true)}>{children}</Boton>{abierta&&<HojaInferior titulo={p.nombre} cerrar={()=>abrir(false)}><span className={e.avatar} style={{background:rellenoPersona(p.color)}} aria-hidden="true">{p.nombre.slice(0,1)}</span><p>{p.rol}</p><ContactoIntegrante id={id}/></HojaInferior>}</>;}
 
 export function ContactoDeTarea({tareaId,titulo,plazo}:{tareaId:string;titulo:string;plazo:string|null}){
  const c=useContext(Contexto);const [datos,poner]=useState<{ids:string[];telefono:string|null}|null>(null),[error,fallar]=useState(false);

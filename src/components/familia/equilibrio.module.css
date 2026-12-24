@@ -30,36 +30,30 @@
 .acuerdo li { display: grid; align-content: space-between; gap: var(--e-1); min-width: 0; }
 .acuerdo label { font-size: var(--t-14); }
 .numero { display: inline-flex; align-items: baseline; gap: var(--e-1); font: var(--peso-titulo) var(--t-44) / 1 var(--fuente-titulos); letter-spacing: var(--espaciado-titulo); }
-.numero > span { font-size: var(--t-24); color: var(--tinta-suave); }
 .acuerdo .numero input { min-width: var(--toque-minimo); min-height: 52px; padding: 0; border: 0; border-radius: var(--radio-control); background: transparent; color: var(--tinta); font: inherit; letter-spacing: inherit; font-variant-numeric: tabular-nums; appearance: textfield; }
 .numero input::-webkit-inner-spin-button, .numero input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 /* Con dos personas, cada número queda sobre su lado de la barra. */
 .acuerdo[data-par] { grid-template-columns: 1fr 1fr; }
 .acuerdo[data-par] li:last-child { justify-items: end; text-align: right; }
 .acuerdo[data-par] li:last-child input { text-align: right; }
-/* Los tramos dejan un hueco y la manija vive en él: se ve qué se mueve sin tapar el color de nadie. */
-.pista { --hueco: 18px; --libre: calc(100% - var(--hueco) * var(--huecos)); position: relative; height: 56px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.acuerdo[data-par] li:last-child .numero { gap: var(--e-3); }
+/* La barra partida de la guía 7.8 (16 px, 3 px entre tramos, marca de 3 × 28 px sobre lo acordado) con el círculo del
+   interruptor (7.35) como manija. Sin lima: su lista en 4.2 es cerrada. La zona táctil es más alta que la barra. */
+.pista { position: relative; display: grid; align-items: center; height: 52px; margin-inline: 14px; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .pista[data-tomada] { cursor: grabbing; }
-.tramosPista { display: flex; height: 100%; gap: var(--hueco); }
-.tramosPista span { flex-basis: 0; min-width: 0; border-radius: var(--e-2); background: var(--tramo); }
-.tramosPista span:first-child { border-start-start-radius: var(--radio-tarjeta); border-end-start-radius: var(--radio-tarjeta); }
-.tramosPista span:last-child { border-start-end-radius: var(--radio-tarjeta); border-end-end-radius: var(--radio-tarjeta); }
-.asa { position: absolute; top: -4px; bottom: -4px; width: 6px; margin-left: -3px; left: calc(var(--libre) * var(--f) + var(--hueco) * (var(--i) + .5)); border-radius: var(--radio-completo); background: var(--tinta); pointer-events: none; }
-.asa[data-tomada] { background: var(--acento-texto); }
-.asa:has(:focus-visible) { outline: var(--borde-foco) solid var(--foco); outline-offset: var(--separacion-foco); }
+.tramosPista { display: flex; gap: 3px; height: 16px; margin-inline: -14px; padding-inline: 0; border-radius: var(--radio-completo); overflow: hidden; }
+.tramosPista span { flex-basis: 0; min-width: 0; background: var(--tramo); }
+.marcaHoy { position: absolute; top: 12px; width: 3px; height: 28px; margin-left: -1.5px; background: var(--tinta); }
+.asa { position: absolute; top: 12px; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%; background: var(--tinta); box-shadow: 0 0 0 3px var(--superficie-alta); pointer-events: none; }
+.asa:has(:focus-visible) { outline: var(--borde-foco) solid var(--foco); outline-offset: 5px; }
 .asa input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; }
-/* Un punto por cada 5 %: el escalón que se siente también se ve. */
-.escala { display: flex; justify-content: space-between; align-items: center; height: var(--e-2); padding-inline: var(--e-2); }
-.escala i { width: 3px; height: 3px; border-radius: 50%; background: var(--borde-control); }
-.escala i[data-mayor] { width: 5px; height: 5px; }
-.escala i[data-aqui] { width: var(--e-2); height: var(--e-2); margin-inline: -1.5px; background: var(--acento-texto); }
 .piePista { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--e-1) var(--e-3); color: var(--tinta-suave); font-size: var(--t-13); font-variant-numeric: tabular-nums; }
 .piePista p { margin: 0; }
 .piePista [data-falta] { color: var(--tinta); font-weight: var(--peso-boton); }
 .centrado { text-align: center; }
 @media (prefers-reduced-motion: no-preference) {
   .tramosPista span { transition: flex-grow var(--mov-micro) var(--curva-salida); }
-  .asa { transition: left var(--mov-micro) var(--curva-salida), scale var(--mov-micro) var(--curva-salida), background-color var(--mov-micro); }
-  .asa[data-tomada] { scale: 1 1.1; }
+  .asa { transition: left var(--mov-micro) var(--curva-salida), scale var(--mov-micro) var(--curva-salida); }
+  .asa[data-tomada] { scale: 1.12; }
 }
 .avisoAcuerdo { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); min-height: var(--toque-minimo); }

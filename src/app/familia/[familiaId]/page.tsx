@@ -1,4 +1,4 @@
-import {rellenoPersona,textoSobre} from "@/core/usecases/color-persona";
+import {rellenoPersona} from "@/core/usecases/color-persona";
 import {leerContextoComprension} from "@/data/comprension-supabase";
 import {configuracion} from "@/lib/entrada/servidor";
 import {AvatarContacto} from "@/components/familia/ContactoFamilia";
@@ -55,7 +55,7 @@ export default async function Familia({
           <li key={i.id} className={estilos.fila}>
             <AvatarContacto id={i.id}><span
               className={estilos.avatar}
-              style={{ background: rellenoPersona(i.color), color: textoSobre(i.color) }}
+              style={{ background: rellenoPersona(i.color) }}
               aria-hidden="true"
             >
               {i.nombre.charAt(0).toUpperCase()}
