@@ -353,7 +353,8 @@ PROHIBIDO prometer en la interfaz pagos automáticos, «un clic» o transferenci
 
 Lista de tarjetas, las más nuevas arriba. Tipos:
 
-- **Propuesta recibida:** «Pablo te propone hacerte cargo de Veterinario» con tres botones en la misma tarjeta: «Aceptar», «Ajustar» (cambiar fecha o escribir una nota) y «Declinar».
+- **Propuesta recibida:** «Pablo te propone hacerte cargo de Veterinario» con tres botones en la misma tarjeta: «Aceptar», «Ajustar» y «Declinar». «Ajustar» NO admite texto libre: una tarea se ajusta con otra fecha; una responsabilidad, con una de dos frases fijas: «Me sirve tener los datos» o «Me sirve ver cómo se hace».
+  - **No insistir.** Lo que una persona declinó no se le vuelve a proponer igual durante 30 días. Una tarea puede proponerse antes si cambió su fecha. Lo impide el servidor, y solo se le dice a quien ya recibió esa respuesta.
 - **Respuesta a mi propuesta:** aceptada, ajustada o declinada.
 - **Sugerencia de la app:** el mismo contenido y los mismos botones que en «Se viene» (sección 6.9).
 - **Reacción a algo mío:** «A Pablo y a Marta les gustó lo que hiciste: Mochilas.» Varias reacciones a la misma actividad se juntan en una sola tarjeta.
@@ -831,7 +832,7 @@ Quien recibe ve en Hoy, el día del cambio, una tarjeta: «Emilia llega hoy», c
 - Los textos hablan de tareas y de fechas, nunca de conductas de personas. Se escribe «Mochilas no tiene quién la lleve», NUNCA «Pablo no ha hecho Mochilas».
 - PROHIBIDAS en la interfaz, en los avisos y en las plantillas las palabras: «ex», «pareja», «esposa», «esposo», «marido», «señora», «custodia», «visitas», «régimen», «tuición», «pensión», «incumplió», «falló», «olvidó», «otra vez», «por fin», «como siempre», «te toca a ti» y «culpa». Viven en una lista en `src/mensajes/palabras-prohibidas.ts` y una prueba automática revisa el archivo de mensajes y las plantillas contra ella.
 - Para nombrar a otro adulto se usa su nombre. Para nombrar al grupo, «la familia» o «quienes cuidan a [nombre]». NUNCA «tu pareja», «el papá», «la mamá» ni «tu ex», salvo que sea la etiqueta que esa misma persona eligió para sí.
-- Al declinar una propuesta NO se pide motivo. El texto para quien la envió es siempre el mismo: «[Nombre] no puede tomarlo. Sigue sin titular.»
+- Al declinar una propuesta NO se pide motivo. El texto para quien la envió es siempre el mismo: «Por ahora, [título] sigue como estaba.» No nombra a quien declinó.
 
 **Comentarios.**
 
@@ -878,7 +879,7 @@ Muestra, en este orden:
 2. Una frase que describe, sin juzgar. Usa estas plantillas exactas:
    - dentro de la tolerancia: «El reparto está dentro de lo que acordaron.»
    - fuera de la tolerancia: «Este mes, [Nombre] ha llevado más de lo acordado.»
-3. Si está fuera de la tolerancia: UNA sola sugerencia concreta, la responsabilidad cuyo traspaso acerca más la proporción al objetivo: «Traspasar Colaciones a Pablo acercaría el reparto a lo acordado.» con el botón «Proponer». El botón crea una propuesta; NUNCA cambia el titular directo.
+3. Si está fuera de la tolerancia: UNA sola sugerencia concreta, la responsabilidad cuyo traspaso acerca más la proporción al objetivo: «Traspasar Colaciones a Pablo acercaría el reparto a lo acordado.» con el botón «Proponer». El botón crea una propuesta; NUNCA cambia el titular directo. No se sugiere un traspaso si, al hacerlo también la otra persona, quedaría más de 10 puntos sobre lo acordado; ni uno que ya se declinó hace menos de 60 días.
 4. Aporte de apoyos.
 5. Desglose por ámbito y por persona a cargo.
 6. Responsabilidades sin titular, con el botón «Elegir titular».
@@ -1292,6 +1293,7 @@ Si no tienes acceso a internet, lo dices en la primera línea y marcas NO VERIFI
 - **4.5** Pantalla Equilibrio y «Cambiar lo acordado».
 - **4.6** Sugerencia única de traspaso.
 - **4.7** Guion y planilla para la prueba de comprensión con 5 personas.
+- **4.8** Propuestas sin conflicto: sin texto libre al ajustar, lo declinado descansa, el «no» no nombra a nadie y la sugerencia no sobrecarga a la otra persona (secciones 6.6, 6.19 y 7.2). *Hecho cuando:* arnés, recorrido y SQL pasan en la misma versión.
 
 **Puerta:** el propietario hace la prueba 4.7 y escribe «apruebo la fase 4».
 

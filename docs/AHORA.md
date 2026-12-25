@@ -1,11 +1,22 @@
 # Ahora
 
+## 25-dic-2026 UTC · 4.8 · Propuestas sin conflicto · construida, sin publicar
+
+La propietaria pidió «continúa con las tareas que consideres más estratégicas», un mapa nuevo del trabajo y qué falta para cerrar la fase 4.
+
+- **4.8.** Al «Ajustar» ya no hay texto libre; lo declinado descansa 30 días; el «no» habla de la tarea y no de la persona; la sugerencia no propone lo que sobrecargaría a la otra persona. Reglas, pruebas adaptadas y evidencia: [DECISION-4-8](fases/DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
+- **Mapa.** Una sola lista de fases: 4.8 entra en la fase 4 y el cierre del mes en dos bloques, C0–C2 y C3–C6. Nada se renumera. 35 de 91 tareas. Ver [PLAN-ESTRATEGICO](PLAN-ESTRATEGICO.md) §3.
+- **Evidencia.** Arnés local 1367/1367; 50 verificaciones SQL en PostgreSQL local; `avisos.py`, `equilibrio.py`, `resolver.py` y `familia-gestion.py`.
+- **Límites.** Rama `claude/4-8-propuestas-sin-conflicto`. Sin publicar; `0033` NO está aplicada en la base real. El 43 % no cambia.
+
+**Falta para la fase 4:** publicar 4.8 y aplicar `0033`; prueba 4.7 con 5 personas; aviso de una respuesta entre dos teléfonos; «apruebo la fase 4». Vuelta atrás: `git revert`.
+
 ## 25-dic-2026 UTC · Plan estratégico y «Cierre del mes» versión 2 · propuesta
 
 La propietaria pidió «un plan estratégico actualizado». Decidió: **se elimina «Cuento»** («pueden escribir cualquier cosa y queremos evitar conflictos»), se mantiene «evaluar el arreglo y no a la persona», remo sugiere lo que considere más estratégico, con su propio plan de evaluación, y **aprobó** «el funcionamiento del mar y su animación del barco y tipo de interacción».
 
 - **Orden del trabajo:** [PLAN-ESTRATEGICO](PLAN-ESTRATEGICO.md). **Diseño:** [CIERRE-DEL-MES](propuestas/CIERRE-DEL-MES.md). **Sugerencias:** [EVALUACION-DE-SUGERENCIAS](propuestas/EVALUACION-DE-SUGERENCIAS.md), con escala propia en 0 de 100. PDF para la propietaria: `propuestas/remo-plan-estrategico.pdf`.
-- **Hallado en lo publicado, sin corregir:** nota libre de 500 letras al «Ajustar»; reenvío sin límite tras «Declinar»; «Sigue sin titular» aunque tenga titular; una sugerencia de traspaso puede sobrecargar a la otra persona (comprobado con el código: 65/35 pasa a 19/81 si además la hace). Es la tarea 1.1 propuesta.
+- **Hallado en lo publicado, sin corregir:** nota libre de 500 letras al «Ajustar»; reenvío sin límite tras «Declinar»; «Sigue sin titular» aunque tenga titular; una sugerencia de traspaso puede sobrecargar a la otra persona (comprobado con el código: 65/35 pasa a 19/81 si además la hace). Es la tarea 1.1 propuesta, hoy 4.8.
 - **Límites:** solo documentos. Sin código, base, publicación ni cambios al prompt maestro, la guía o el 43 %. Las cuatro miradas de especialistas fueron hechas por IA, no por profesionales. Simulaciones con familias inventadas.
 
 **Sigue:** autorización de la tarea 1.1. Vuelta atrás: `git revert`, sin datos.

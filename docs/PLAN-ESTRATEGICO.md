@@ -2,7 +2,7 @@
 
 **25-dic-2026 UTC.** Ordena el trabajo que viene. El detalle de cada tarea sigue en el [prompt maestro](PROMPT-MAESTRO.md) §13 y en la [Adenda A5](inteligencia/ENCARGO-IA-V8.md); si algo difiere, mandan ellos. El cierre del mes aún no está en el prompt maestro: agregarlo es una de las decisiones de §5. En lo visual manda la guía 4.0.
 
-**Lo marcado «propuesta» no está aprobado.** Cada tarea, publicación y cambio en la base pide su autorización. El orden anterior de [PLAN-MEJORA-INTEGRAL](PLAN-MEJORA-INTEGRAL.md) §5 se conserva como antecedente.
+**Lo marcado «propuesta» no está aprobado.** Cada tarea, publicación y cambio en la base pide su autorización. El orden anterior de [PLAN-MEJORA-INTEGRAL](PLAN-MEJORA-INTEGRAL.md) §5 se conserva como antecedente. El PDF `propuestas/remo-plan-estrategico.pdf` usa la numeración anterior por tramos; vale la de §3.
 
 ## 1. Hacia dónde va
 
@@ -16,76 +16,96 @@ remo ayuda a que una familia reparta mejor lo que hay que hacer, sin tomar parti
 
 | Frente | Estado |
 |---|---|
-| Producto | Fases 1 a 3 aprobadas. Fase 4 construida y publicada; falta la prueba con personas y su aprobación |
+| Producto | **35 de 91 tareas.** Fases 1 a 3 aprobadas. Fase 4: 6 de 8; faltan la prueba con personas (4.7) y publicar 4.8 |
 | Entender lo dictado | **43 %** oficial, 11 de 30 hitos. El examen espera 25 frases de cada adulto |
 | Sugerencias | **0 de 100** en su escala propia, aún sin aprobar. Existe una sola sugerencia, de traspaso |
 | Cierre del mes | Diseñado; el mar y el enfoque, aprobados. Sin construir |
 
 ## 3. El orden
 
-### Tramo 1 · Cerrar bien el reparto · ahora
+![Mapa de remo](propuestas/remo-mapa.png)
 
-| Paso | Qué | Quién |
+Una sola lista de fases, con los números de siempre. Lo nuevo entra como una tarea más de la fase 4 (4.8) y dos bloques con la letra C, para no renumerar nada.
+
+| | Bloque | Tareas | Estado |
+|---|---|---|---|
+| 1 | Base | 9 | Aprobada |
+| 2 | Captura | 9 | Aprobada |
+| 3 | Centro de control | 11 | Aprobada |
+| **4** | **Reparto** | **8** | **6 publicadas; faltan 4.7 y 4.8** |
+| C | Cierre del mes · parte privada (C0, C1, C2) | 3 | Propuesta |
+| 5 | Anticipación | 10 | Por hacer |
+| C | Cierre del mes · sugerencias (C3 a C6) | 4 | Propuesta |
+| 6 | Tratamientos | 6 | Por hacer |
+| 7 | Presupuesto conjunto | 5 | Por hacer |
+| 8 | Vida familiar | 12 | Por hacer |
+| 9 | Pulido | 9 | Por hacer |
+| 10 | Beta | 5 | Por hacer |
+
+Cada fase termina con una puerta: la propietaria escribe «apruebo la fase N». Contar tareas dice cuánto falta por hacer, no cuánto tiempo toma: no todas pesan lo mismo.
+
+### Fase 4 · Reparto · ahora
+
+| Tarea | Qué | Quién |
 |---|---|---|
-| **1.1 · Propuestas sin conflicto** (propuesta) | Ver §4 | Desarrollo |
-| **1.2 · Prueba con 5 personas** | Primero Equilibrio (4.7) y después, aparte, las preguntas del cierre (C0). En ese orden, para no influir en la primera | Propietaria; desarrollo prepara el material |
-| **1.3 · Prueba del aviso** | El teléfono recibe la respuesta a una propuesta | Propietaria |
+| **4.8 · Propuestas sin conflicto** | Ver §4. Construida | Falta autorización para publicarla |
+| **4.7 · Prueba con 5 personas** | Equilibrio se entiende sin explicación | Propietaria. El material está listo |
+| **Prueba entre dos teléfonos** | Llega el aviso de una respuesta | Propietaria |
 | **Puerta** | «apruebo la fase 4» | Propietaria |
 
-### Tramo 2 · El cierre privado · después de la fase 4
+### C · Cierre del mes, parte privada · después de la fase 4
 
-| Paso | Qué |
+| Tarea | Qué |
 |---|---|
-| **2.1 · C1** | Fijar los datos de cada mes. Va primero: lo que no se guarda no se recupera |
-| **2.2 · C2** | El mar vivo y las cuatro preguntas, todo privado. Usa los botones que ya existen |
+| **C0** | Las cuatro preguntas con las mismas 5 personas, después de 4.7 y aparte, para no influir en ella |
+| **C1** | Fijar los datos de cada mes. Va primero: lo que no se guarda no se recupera |
+| **C2** | El mar vivo y las cuatro preguntas, todo privado. Usa los botones que ya existen |
 
 Hito visible: el primer cierre de mes completo.
 
-### Tramo 3 · Anticiparse · fase 5
+### Fase 5 · Anticipación
 
-5.1 a 5.7, 5.9, 5.10 y 5.8, como están escritas: cumpleaños, fechas, período escolar, reglas y más de una casa. Aquí nace la estructura de sugerencias que reutiliza el tramo 4. **Puerta:** «apruebo la fase 5».
+5.1 a 5.7, 5.9, 5.10 y 5.8, como están escritas: cumpleaños, fechas, período escolar, reglas y más de una casa. Aquí nace la estructura de sugerencias que reutiliza el bloque siguiente.
 
-### Tramo 4 · Sugerencias estratégicas · después de la fase 5
+### C · Cierre del mes, sugerencias · después de la fase 5
 
-| Paso | Qué |
+| Tarea | Qué |
 |---|---|
-| **4.1 · C3** | Tres ideas, versión 1.0: frenos y regla simple |
-| **4.2 · C4** | La prueba de un mes, con regreso automático |
-| **4.3 · C5** | Mis meses: lo esperado y lo vivido |
-| **4.4** | Examen de sugerencias. Decide si la versión 2.0 reemplaza a la 1.0 |
-| **4.5 · C6** | Puerta con 5 personas y una especialista, antes de invitar a otras familias |
+| **C3** | Tres ideas, versión 1.0: frenos y regla simple |
+| **C4** | La prueba de un mes, con regreso automático |
+| **C5** | Mis meses: lo esperado y lo vivido |
+| **C6** | Puerta con 5 personas y una especialista, antes de invitar a otras familias |
 
-### Tramo 5 · Completar la vida familiar · fases 6, 7 y 8
+El examen de sugerencias va entre C5 y C6 y decide si la versión 2.0 reemplaza a la 1.0.
 
-Tratamientos, presupuesto y actividad, en ese orden. En la fase 8 hay una decisión pendiente sobre los comentarios (§5).
+### Fases 6 a 10
 
-### Tramo 6 · Pulir y abrir · fases 9 y 10
-
-Medir todos los indicadores, accesibilidad y rendimiento reales, privacidad y beta. Nada se publica en tiendas sin decisión final.
+Tratamientos, presupuesto y actividad completan la vida familiar, en ese orden. En la fase 8 hay una decisión pendiente sobre los comentarios (§5). Las fases 9 y 10 miden, pulen y abren. Nada se publica en tiendas sin decisión final.
 
 ### En paralelo, sin frenar lo demás
 
-- **Entender lo dictado.** Cuando estén las 50 frases y el sello: A5-8 (medir), A5-9 (mejorar) y A5-10 (voz accesible).
-- **Personas para el examen de sugerencias.** Los casos y el ensayo se preparan durante el tramo 3, para que la espera no detenga el 4.
+- **Entender lo dictado · 43 %.** Cuando estén las 50 frases y el sello: A5-8 (medir), A5-9 (mejorar) y A5-10 (voz accesible).
+- **Sugerencias · 0 de 100.** Los casos y el ensayo del examen se preparan durante la fase 5, para que la espera no detenga el bloque siguiente.
 
-## 4. Tarea 1.1 · Propuestas sin conflicto
+## 4. Tarea 4.8 · Propuestas sin conflicto
 
-La revisión encontró cuatro puntos en lo ya publicado. Se comprobaron en el código.
+La revisión encontró cuatro puntos en lo ya publicado. **Construida y probada; sin publicar.** Reglas y evidencia: [DECISION-4-8](fases/DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
 
-| Hoy | Cambio propuesto |
+| Hoy | Con 4.8 |
 |---|---|
 | Al «Ajustar» se puede escribir una nota libre de hasta 500 letras | Se quita. En una tarea queda «otra fecha»; en una responsabilidad, dos frases fijas: «Me sirve tener los datos» y «Me sirve ver cómo se hace» |
 | Tras «Declinar», la misma propuesta se puede reenviar de inmediato | Una responsabilidad no se vuelve a proponer a esa persona durante 30 días; una tarea, solo si cambia su fecha. Lo impide el servidor. remo tampoco la sugiere por su cuenta durante 60 días (hoy, 28) |
 | «Sigue sin titular» aparece aunque sí tenga titular | «Por ahora, [título] sigue como estaba.» Siempre es cierto y no nombra a nadie |
 | La sugerencia de traspaso puede invertir el desequilibrio | Freno: no sugerir lo que sobrecargue a la otra persona |
 
-**Requiere:** aprobar el cambio de textos y reglas en §6.6, §6.19 y §7.2 del prompt maestro y en la guía 11.3, y una migración con su propia autorización. Las notas ya escritas se conservan. **Hecho cuando:** arnés, navegador y SQL en verde en la misma versión.
+**Requiere:** autorización para publicarla y para aplicar la migración `0033`. Las notas ya escritas se conservan.
 
 ## 5. Decisiones de la propietaria
 
 | Decisión | Cuándo | Recomendación |
 |---|---|---|
-| Hacer la tarea 1.1 | Ahora | Sí. Es la misma razón por la que se quitó «Cuento» |
+| Publicar 4.8 y aplicar su cambio en la base | Ahora | Sí. Es la misma razón por la que se quitó «Cuento» |
+| Repetir el mismo cambio de «Cambiar lo acordado» justo después de un «no» | Cuando quiera; no frena la fase 4 | Que descanse solo el reparto idéntico. Proponer otros porcentajes es conversar |
 | Las cuatro preguntas del cierre | Antes de C0 | Sí; C0 dirá si se entienden |
 | Agregar el cierre (C1 a C6) al prompt maestro y a la guía | Antes de C1 | Sí, con los textos de §11 de su documento |
 | La escala y las puertas de sugerencias | Antes de C3 | Sí |

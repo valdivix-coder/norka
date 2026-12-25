@@ -22,3 +22,10 @@ Simón pidió avanzar con la implementación gráfica de las pantallas y delegó
 - La muestra identifica explícitamente los datos de ejemplo. Capturar y la invitación explican su disponibilidad; no muestran confirmaciones de guardado real ni generan invitaciones falsas.
 
 Pendiente antes de declarar fidelidad completa: revisión de valores sueltos del catálogo antiguo; gesto de volver desde el borde; transición compartida de tarjeta a detalle; medición de 60 fps en teléfono real. No se declara cerrada la revisión visual de toda la aplicación.
+
+## 25-dic-2026 · Textos de la guía 11.3 y componente 7.28 que cambian con 4.8
+
+El PDF no se edita; esta nota rige hasta la próxima versión de la guía.
+
+- Declinar una propuesta, a quien la envió: «Por ahora, [título] sigue como estaba.» Reemplaza «[Nombre] no puede tomarlo. Sigue sin titular.»
+- «Ajustar» no tiene campo de nota. Las dos frases fijas son botones de selección, con el mismo aspecto que las fechas rápidas.

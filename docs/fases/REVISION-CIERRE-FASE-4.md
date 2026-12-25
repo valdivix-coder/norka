@@ -29,6 +29,7 @@
 
 ## Falta para la puerta
 
+- 4.8, agregada el 25-dic-2026: construida; falta autorización para publicarla y aplicar `0033`.
 - 4.7 con 5 personas.
 - Aviso al teléfono recibido en un equipo real, y «Cambiar lo acordado» entre dos teléfonos.
 - «apruebo la fase 4», con las palabras de la propietaria.

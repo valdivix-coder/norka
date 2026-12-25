@@ -17,7 +17,7 @@
 | Envío | Al cerrarse «Deshacer», al salir de la pantalla o al ocultar la app. |
 | Propuestas ajenas | Una propuesta entre otras dos personas no se muestra. |
 | Sugerencia | Una sola, solo fuera del margen: el traspaso que más acerca, recalculando §7.1 con otro titular. Lo que cada persona hizo no cambia. |
-| No insistir | Lo declinado en las últimas 4 semanas no se repite. «Ahora no» la oculta en ese teléfono hasta la semana siguiente. |
+| No insistir | Lo declinado en las últimas 4 semanas no se repite (desde 4.8, 60 días). «Ahora no» la oculta en ese teléfono hasta la semana siguiente. |
 
 ## Decisiones donde el texto dejaba espacio
 
