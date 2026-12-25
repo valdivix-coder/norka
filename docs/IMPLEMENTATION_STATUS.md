@@ -1,10 +1,20 @@
 # Estado de la implementación
 
-## 24-dic-2026 UTC · Propuesta «Cierre del mes» · sin aprobar
+## 25-dic-2026 UTC · Plan estratégico y «Cierre del mes» versión 2 · propuesta
+
+La propietaria pidió «un plan estratégico actualizado». Decidió: **se elimina «Cuento»** («pueden escribir cualquier cosa y queremos evitar conflictos»), se mantiene «evaluar el arreglo y no a la persona», remo sugiere lo que considere más estratégico, con su propio plan de evaluación, y **aprobó** «el funcionamiento del mar y su animación del barco y tipo de interacción».
+
+- **Orden del trabajo:** [PLAN-ESTRATEGICO](PLAN-ESTRATEGICO.md). **Diseño:** [CIERRE-DEL-MES](propuestas/CIERRE-DEL-MES.md). **Sugerencias:** [EVALUACION-DE-SUGERENCIAS](propuestas/EVALUACION-DE-SUGERENCIAS.md), con escala propia en 0 de 100. PDF para la propietaria: `propuestas/remo-plan-estrategico.pdf`.
+- **Hallado en lo publicado, sin corregir:** nota libre de 500 letras al «Ajustar»; reenvío sin límite tras «Declinar»; «Sigue sin titular» aunque tenga titular; una sugerencia de traspaso puede sobrecargar a la otra persona (comprobado con el código: 65/35 pasa a 19/81 si además la hace). Es la tarea 1.1 propuesta.
+- **Límites:** solo documentos. Sin código, base, publicación ni cambios al prompt maestro, la guía o el 43 %. Las cuatro miradas de especialistas fueron hechas por IA, no por profesionales. Simulaciones con familias inventadas.
+
+**Sigue:** autorización de la tarea 1.1. Vuelta atrás: `git revert`, sin datos.
+
+## 24-dic-2026 UTC · Propuesta «Cierre del mes» · sin aprobar · reemplazada por la versión 2
 
 Pedida por la propietaria: «Incorpórala como propuesta inicialmente […] no lo empieces a desarrollar todavía». Una vez al mes, cada corresponsable dice cómo vivió el reparto, lo contrasta con lo registrado («¿Se parece a lo que viviste?») y elige un cambio para probar. Evalúa el arreglo, no a las personas.
 
-- **Plan completo:** [CIERRE-DEL-MES](propuestas/CIERRE-DEL-MES.md), con maqueta, evidencia, simulación, resguardos, etapas C0 a C7 y lo que habría que aprobar. Versión breve: `propuestas/remo-propuesta-cierre-del-mes.pdf`.
+- **Plan completo:** [CIERRE-DEL-MES](propuestas/CIERRE-DEL-MES.md), con maqueta, evidencia, simulación, resguardos, etapas C0 a C7 y lo que habría que aprobar.
 - **Revisión:** tres revisiones independientes del borrador; §10 del plan dice qué cambió.
 - **Límites:** solo documentos. Sin código, base, publicación ni cambios al prompt maestro, la guía o el 43 %. La simulación usa familias inventadas y hábitos supuestos.
 
