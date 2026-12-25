@@ -1,5 +1,15 @@
 # Estado de la implementación
 
+## 25-dic-2026 UTC · Cierre del mes · muestra para tocar
+
+La propietaria pidió preguntas claras, de un toque y con gestos, y autorizó «que prepares la muestra para tocar en el teléfono».
+
+- **Muestra.** Página privada aparte de remo, con las cuatro preguntas simplificadas y el mar de la guía 4.0. Datos inventados; no guarda ni envía nada. Copia: `docs/propuestas/cierre-del-mes-muestra.html`. Preguntas y reglas: [CIERRE-DEL-MES](propuestas/CIERRE-DEL-MES.md) §3.
+- **Evidencia.** Recorrido en 320, 360, 390 y 1200 px con toques, dedo, doble toque, gesto cancelado, volver, «Ahora no», teclado y movimiento reducido; axe 0.
+- **Límites.** Nada cambió en remo, la base ni el 43 %. NO VERIFICADO: vibración y sensación del gesto en un iPhone real. Deslizar sobre el mar necesita una excepción a la guía 9.2 antes de construirse.
+
+**Sigue:** la propietaria la prueba. Después de 4.7, la usan las mismas 5 personas (C0).
+
 ## 25-dic-2026 UTC · 4.8 · Propuestas sin conflicto · publicada
 
 La propietaria pidió «continúa con las tareas que consideres más estratégicas», un mapa nuevo del trabajo y qué falta para cerrar la fase 4.

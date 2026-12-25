@@ -22,44 +22,47 @@ Una vez al mes, cada corresponsable dice en privado cómo se le hizo el mes, lo 
 
 **Cuándo.** Vive en Equilibrio. Abre el día 1 y cierra el día 7, hora de Chile, con **un** aviso neutro: «El cierre de diciembre está disponible.» El día 8 se borran las respuestas, salvo el pronóstico y lo que la persona elija guardar.
 
-## 3. Las preguntas
+## 3. Las preguntas · versión 2.1, 25-dic-2026
 
-Cuatro preguntas, un toque cada una. Ninguna viene marcada, todas se pueden saltar y responder solo la primera ya sirve.
+La propietaria pidió que fueran «claras», con «la menor fricción posible», y que se resolvieran «en un toque y con gestos idealmente». Autorizó una muestra para tocar en el teléfono: [cierre-del-mes-muestra.html](cierre-del-mes-muestra.html), con datos inventados y sin guardar nada. **Si se entienden, está por verse en C0.**
 
-### Siempre
+![Las cuatro preguntas](cierre-4-preguntas.png)
 
-**1. Siento · «¿Cómo se te hizo diciembre?»** Responde el mar.
-Apoyo: «Piensa en todo el mes: hacer, organizar y estar disponible.»
-Liviano · Llevadero · Pesado · Muy pesado
+| | Pregunta | Opciones |
+|---|---|---|
+| 1 | ¿Cómo se te hizo diciembre? | Liviano · Llevadero · Pesado · Muy pesado |
+| 2 · si fue Pesado o Muy pesado | ¿Qué fue lo que más pesó? | Hacer las cosas · Estar pendiente de todo · Coordinar horarios · Los imprevistos |
+| 2 · si fue Liviano o Llevadero | ¿Qué fue lo que más ayudó? | Saber quién hace qué · Saber con tiempo · Recibir ayuda · Fue un mes tranquilo |
+| 3 | ¿Qué te gustaría para enero? | Llevar menos · Recibir ayuda · Seguir igual · Llevar algo más |
+| 4 | ¿Cómo crees que será enero? | Las mismas de la 1 |
 
-**2. Contrasto.** Arriba, lo que esperaba y lo que fue: «Esperabas: Llevadero. Se te hizo: Pesado.» El primer mes falta solo esa comparación, porque aún no hay pronóstico; la pregunta va igual. Pesado o Muy pesado usan la primera tabla; Liviano o Llevadero, la segunda.
+**Cómo se responden**
 
-| «¿Qué fue lo que más pesó?» | Qué ideas sube |
+- Un toque responde y avanza a los 600 ms. No hay «Siguiente». Mientras se ve la marca, se puede cambiar.
+- En la 1 y la 4 también se desliza el dedo sobre el mar: el nivel lo sigue y al soltar queda respondido. Es un control que se arrastra, como la barra de «Cambiar lo acordado». La guía 9.2 da un solo significado a cada dirección de gesto, así que **esta excepción necesita aprobación** antes de C2. Un toque simple sobre el mar no responde.
+- Siempre cuatro opciones, en el mismo lugar. Un doble toque no contesta la pregunta siguiente.
+- Ninguna viene marcada. «Ahora no» sale en cualquier momento y responder solo la primera ya sirve.
+- La 2 muestra en una línea «Esperabas Llevadero. Se te hizo Pesado.» El primer mes esa línea no aparece.
+- Los hechos del mes y las ideas pasan al final y son opcionales. Antes cortaban las preguntas.
+
+**Qué hace remo con cada respuesta**
+
+| Respuesta | Efecto |
 |---|---|
-| Hacer las cosas | Pedir una mano; traspasar |
-| Acordarme y organizar | Traspasar la responsabilidad completa, no una tarea suelta |
+| Hacer las cosas | Sube pedir ayuda y traspasar |
+| Estar pendiente de todo | Traspasar la responsabilidad completa, no una tarea suelta |
 | Coordinar horarios | Elegir titular donde falta, en Salud, Colegio o Trámites |
-| Estar disponible | Agregar esa espera como responsabilidad, para que cuente |
 | Los imprevistos | Agregar lo que se repite, para que remo lo recuerde |
-
-| «¿Qué fue lo que más ayudó?» | Qué protege |
-|---|---|
-| Quién lleva cada cosa | No se proponen traspasos |
+| Saber quién hace qué | No se proponen traspasos |
 | Saber con tiempo | Sube «agregar lo que se repite» |
-| Recibir una mano | Sube «pedir una mano» |
-| Los horarios | No se proponen cambios de día |
+| Recibir ayuda, en la 2 | Sube pedir ayuda |
 | Fue un mes tranquilo | «Dejar todo así» primero |
-
-**3. Miro y elijo un rumbo.** Primero los hechos: si el mes estuvo dentro o se alejó de lo acordado, y los ámbitos con «X de Y». Después: **«¿Qué te haría bien en enero?»**
-
-| Opción | Efecto |
-|---|---|
 | Llevar menos | Permite ideas de traspaso con un solo mes fuera de lo acordado |
-| Una mano puntual | Sube tareas con fecha que otra persona ya ha hecho |
-| Que siga igual | «Dejar todo así» primero; solo se ofrece lo que está sin titular |
+| Recibir ayuda, en la 3 | Sube tareas con fecha que otra persona ya ha hecho |
+| Seguir igual | «Dejar todo así» primero; solo se ofrece lo que está sin titular |
 | Llevar algo más | Ofrece algo sin titular. Nunca quitarle algo a otra persona |
 
-**4. Pronostico · «¿Cómo crees que se te hará enero?»** Las mismas cuatro opciones, y el mar vuelve a responder. Se guarda para el cierre siguiente. Termina con «Diciembre queda cerrado.»
+**Cambios respecto de la versión 2.** «Estar disponible» y «Acordarme y organizar» se unen en «Estar pendiente de todo». «Una mano puntual» pasa a «Recibir ayuda». Sale «Los horarios» de lo que ayudó. «¿Qué te haría bien?» pasa a «¿Qué te gustaría?».
 
 ### Solo cuando corresponde (una como máximo por mes)
 
@@ -132,7 +135,7 @@ La persona anticipa, vive, contrasta su propio juicio y ajusta. La pregunta de l
 
 | Etapa | Entrega | Hecho cuando |
 |---|---|---|
-| **C0** · Sin código | Maqueta y preguntas, en privado, a 5 personas; al menos 2 crían en casas distintas | Entienden cada pregunta; nadie habla de nota, castigo o vigilancia; se mide el tiempo |
+| **C0** · Sin código en remo | La muestra para tocar, en privado, a 5 personas y después de 4.7; al menos 2 crían en casas distintas | Entienden cada pregunta; nadie habla de nota, castigo o vigilancia; se mide el tiempo |
 | **C1** · Datos del mes | Fijar titular y minutos de cada tarea al cerrarla; cálculo del mes | Pruebas con 1, 2, 3 y 6 integrantes, traspaso a mitad de mes y cambio de año |
 | **C2** · Cierre privado | Mar vivo, preguntas 1 a 4 y los botones que ya existen | Un toque por pregunta; una cuenta ajena no obtiene nada; axe 0; movimiento reducido |
 | **C3** · Tres ideas | Motor de sugerencias, versión 1.0. Las propuestas usan el texto actual, sin plazo; «durante enero» llega con C4 | Capas 1 y 2 de su evaluación en verde |
