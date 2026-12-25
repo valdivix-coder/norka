@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es-CL" data-tema="oscuro"><head><meta charset="utf-8">
+<title>Pruebe remo</title>
+<meta name="claude:search" content="Prueba guiada de remo, una app para repartir las tareas de la casa. Se manejan dos teléfonos de una familia inventada, Ana y Pablo, con las pantallas reales: reparto, propuestas, avisos y recordatorios. Son ocho pruebas cortas y cada una se evalúa con un toque y un comentario. Fondo noche con violeta y lima.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fuentes.css"><link rel="stylesheet" href="guia.css"></head>
+<body data-vista="lista">
+<main id="lista">
+ <div class="tope"><span class="logo" role="img" aria-label="remo">LOGOTIPO</span><claude-comment></claude-comment><claude-share></claude-share></div>
+ <h1 id="titulo" tabindex="-1">Pruebe remo</h1>
+ <p class="intro">Son ocho pruebas cortas con <b>las pantallas reales de remo</b> y una familia inventada: Ana, Pablo y su hija Emilia. Usted maneja los dos teléfonos.</p>
+ <p class="intro">Nada de esto toca a su familia. Cada prueba se evalúa con un toque.</p>
+ <button class="boton" id="empezar" type="button">Empezar</button>
+ <p id="estado" role="status"></p>
+ <button class="texto" id="copiar" type="button" hidden>Copiar mis respuestas</button>
+ <ol id="pruebas"></ol>
+</main>
+<main id="prueba">
+ <div class="barra">
+  <button class="salir" id="salir" type="button" aria-label="Volver a la lista"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="VOLVER"/></svg></button>
+  <div class="quien" role="group" aria-label="De quién es el teléfono"><button type="button" id="ver-ana">Ana<i></i></button><button type="button" id="ver-pablo">Pablo<i></i></button></div>
+  <button id="evaluar" type="button">Evaluar</button>
+ </div>
+ <div id="paso"><h1 id="cual" tabindex="-1"></h1><p id="texto" role="status"></p></div>
+ <div class="telefonos">
+  <p id="cargando">Abriendo el teléfono…</p>
+  <iframe id="tel-ana" title="Teléfono de Ana" src="telefono.html"></iframe>
+  <iframe id="tel-pablo" title="Teléfono de Pablo" src="telefono.html"></iframe>
+  <button id="llego" type="button" hidden>ISOTIPO<span><small id="para"></small><strong id="titulo-aviso"></strong><b id="cuerpo-aviso"></b></span></button>
+ </div>
+</main>
+<dialog id="hoja" aria-labelledby="titulo-hoja">
+ <div class="cabeza"><small id="titulo-hoja"></small><button class="salir" id="cerrar-hoja" type="button" aria-label="Cerrar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <h2 id="pregunta"></h2>
+ <div id="opciones" role="group" aria-labelledby="pregunta"></div>
+ <label for="comentario">¿Qué cambiaría? <span>Opcional</span></label><textarea id="comentario" rows="3"></textarea>
+ <button class="boton" id="seguir" type="button">Siguiente prueba</button>
+ <button class="texto" id="repetir" type="button">Repetir esta prueba</button>
+</dialog>
+<script src="guia.js"></script>
+</body></html>

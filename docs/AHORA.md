@@ -1,5 +1,18 @@
 # Ahora
 
+## 25-dic-2026 UTC · Página para probar lo construido en la fase 4
+
+La propietaria pidió «un artefacto que me permita probar directamente las funciones que se construyeron para poder evaluar y responder».
+
+- **Página.** Privada y aparte de remo: ocho pruebas cortas con las pantallas reales de `src/` y una familia inventada (Ana, Pablo y Emilia). Se manejan los dos teléfonos; al recibir un aviso aparece el mismo texto que llega al teléfono real. Cada prueba tiene una pregunta de un toque y un comentario opcional.
+- **Cómo se arma.** `node herramientas/probar-remo/construir.mjs <carpeta>`. No modifica `src/`: reemplaza Next, las acciones de servidor y el disco, y repite en memoria las reglas de `0026`, `0029`, `0032` y `0033`. Sin red, sin Gemini y sin datos familiares.
+- **Evidencia.** Las ocho pruebas completas en 320, 360, 390 y 1280 px dentro de un marco restringido; «Deshacer», cambio de teléfono a medio envío y cambio de prueba a medio envío; respuestas guardadas y aviso si no se pueden guardar; axe 0 en 320, 390 y 1280 px; una mirada en el visor de claude.ai. Arnés, tipos y estilo en verde.
+- **Corregido al revisar.** Un comentario podía guardarse en la prueba siguiente; ya no.
+- **Límites.** No reemplaza la prueba 4.7 con 5 personas, el aviso real entre dos teléfonos ni «apruebo la fase 4». El 43 % no cambia. NO VERIFICADO en un iPhone real.
+- **Hallazgo menor en remo, sin corregir.** En Plantillas, la franja fija de «Saltar» deja un rectángulo oscuro sobre el resplandor del encabezado (`PlantillasFamilia.module.css`, `.saltar`).
+
+**Sigue:** la propietaria evalúa y escribe «ya evalué»; se leen sus respuestas y se proponen los ajustes. Vuelta atrás: borrar `herramientas/probar-remo`.
+
 ## 25-dic-2026 UTC · Cierre del mes · muestra para tocar
 
 La propietaria pidió preguntas claras, de un toque y con gestos, y autorizó «que prepares la muestra para tocar en el teléfono».
