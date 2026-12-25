@@ -1,15 +1,17 @@
 # Fase 4 · Reparto
 
-## 25-dic-2026 UTC · 4.8 · Propuestas sin conflicto · construida, sin publicar
+## 25-dic-2026 UTC · 4.8 · Propuestas sin conflicto · publicada
 
 La propietaria pidió «continúa con las tareas que consideres más estratégicas», un mapa nuevo del trabajo y qué falta para cerrar la fase 4.
 
 - **4.8.** Al «Ajustar» ya no hay texto libre; lo declinado descansa 30 días; el «no» habla de la tarea y no de la persona; la sugerencia no propone lo que sobrecargaría a la otra persona. Reglas, pruebas adaptadas y evidencia: [DECISION-4-8](DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
-- **Mapa.** Una sola lista de fases: 4.8 entra en la fase 4 y el cierre del mes en dos bloques, C0–C2 y C3–C6. Nada se renumera. 35 de 91 tareas. Ver [PLAN-ESTRATEGICO](../PLAN-ESTRATEGICO.md) §3.
+- **Mapa.** Una sola lista de fases: 4.8 entra en la fase 4 y el cierre del mes en dos bloques, C0–C2 y C3–C6. Nada se renumera. 36 de 91 tareas. Ver [PLAN-ESTRATEGICO](../PLAN-ESTRATEGICO.md) §3.
 - **Evidencia.** Arnés local 1367/1367; 50 verificaciones SQL en PostgreSQL local; `avisos.py`, `equilibrio.py`, `resolver.py` y `familia-gestion.py`.
-- **Límites.** Rama `claude/4-8-propuestas-sin-conflicto`. Sin publicar; `0033` NO está aplicada en la base real. El 43 % no cambia.
+- **Publicada** en `4238930` (`fase-4` y `main`, Vercel `dpl_3bYgiCGa6cEbb554Uv56MoC25eGj`), con arnés, recorrido y SQL en verde sobre esa versión. Después se aplicó `0033` en la base real; `0033_despues.sql` pasa y las dos funciones son idénticas a las del archivo. Autorización: «Sí, autorizo publicar la 4.8 y aplicar el cambio en la base».
+- **Límites.** El 43 % no cambia. NO VERIFICADO en dos teléfonos reales.
+- **De paso.** La limpieza diaria de avisos antiguos corrió bien el 25-dic a las 08:20 UTC.
 
-**Falta para la fase 4:** publicar 4.8 y aplicar `0033`; prueba 4.7 con 5 personas; aviso de una respuesta entre dos teléfonos; «apruebo la fase 4». Vuelta atrás: `git revert`.
+**Falta para la fase 4:** prueba 4.7 con 5 personas; aviso de una respuesta entre dos teléfonos; «apruebo la fase 4». Vuelta atrás: `git revert`.
 
 ## 23-dic-2026 UTC · 4.5 y 4.6 · Equilibrio y sugerencia de traspaso
 

@@ -16,7 +16,7 @@ remo ayuda a que una familia reparta mejor lo que hay que hacer, sin tomar parti
 
 | Frente | Estado |
 |---|---|
-| Producto | **35 de 91 tareas.** Fases 1 a 3 aprobadas. Fase 4: 6 de 8; faltan la prueba con personas (4.7) y publicar 4.8 |
+| Producto | **36 de 91 tareas.** Fases 1 a 3 aprobadas. Fase 4: 7 de 8; falta la prueba con personas (4.7) |
 | Entender lo dictado | **43 %** oficial, 11 de 30 hitos. El examen espera 25 frases de cada adulto |
 | Sugerencias | **0 de 100** en su escala propia, aún sin aprobar. Existe una sola sugerencia, de traspaso |
 | Cierre del mes | Diseñado; el mar y el enfoque, aprobados. Sin construir |
@@ -32,7 +32,7 @@ Una sola lista de fases, con los números de siempre. Lo nuevo entra como una ta
 | 1 | Base | 9 | Aprobada |
 | 2 | Captura | 9 | Aprobada |
 | 3 | Centro de control | 11 | Aprobada |
-| **4** | **Reparto** | **8** | **6 publicadas; faltan 4.7 y 4.8** |
+| **4** | **Reparto** | **8** | **7 publicadas; falta 4.7** |
 | C | Cierre del mes · parte privada (C0, C1, C2) | 3 | Propuesta |
 | 5 | Anticipación | 10 | Por hacer |
 | C | Cierre del mes · sugerencias (C3 a C6) | 4 | Propuesta |
@@ -48,7 +48,7 @@ Cada fase termina con una puerta: la propietaria escribe «apruebo la fase N». 
 
 | Tarea | Qué | Quién |
 |---|---|---|
-| **4.8 · Propuestas sin conflicto** | Ver §4. Construida | Falta autorización para publicarla |
+| **4.8 · Propuestas sin conflicto** | Ver §4 | Publicada |
 | **4.7 · Prueba con 5 personas** | Equilibrio se entiende sin explicación | Propietaria. El material está listo |
 | **Prueba entre dos teléfonos** | Llega el aviso de una respuesta | Propietaria |
 | **Puerta** | «apruebo la fase 4» | Propietaria |
@@ -89,22 +89,21 @@ Tratamientos, presupuesto y actividad completan la vida familiar, en ese orden. 
 
 ## 4. Tarea 4.8 · Propuestas sin conflicto
 
-La revisión encontró cuatro puntos en lo ya publicado. **Construida y probada; sin publicar.** Reglas y evidencia: [DECISION-4-8](fases/DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
+La revisión encontró cuatro puntos en lo ya publicado. **Publicada el 25-dic-2026.** Reglas y evidencia: [DECISION-4-8](fases/DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
 
-| Hoy | Con 4.8 |
+| Antes | Con 4.8 |
 |---|---|
 | Al «Ajustar» se puede escribir una nota libre de hasta 500 letras | Se quita. En una tarea queda «otra fecha»; en una responsabilidad, dos frases fijas: «Me sirve tener los datos» y «Me sirve ver cómo se hace» |
 | Tras «Declinar», la misma propuesta se puede reenviar de inmediato | Una responsabilidad no se vuelve a proponer a esa persona durante 30 días; una tarea, solo si cambia su fecha. Lo impide el servidor. remo tampoco la sugiere por su cuenta durante 60 días (hoy, 28) |
 | «Sigue sin titular» aparece aunque sí tenga titular | «Por ahora, [título] sigue como estaba.» Siempre es cierto y no nombra a nadie |
 | La sugerencia de traspaso puede invertir el desequilibrio | Freno: no sugerir lo que sobrecargue a la otra persona |
 
-**Requiere:** autorización para publicarla y para aplicar la migración `0033`. Las notas ya escritas se conservan.
+Las notas ya escritas se conservan.
 
 ## 5. Decisiones de la propietaria
 
 | Decisión | Cuándo | Recomendación |
 |---|---|---|
-| Publicar 4.8 y aplicar su cambio en la base | Ahora | Sí. Es la misma razón por la que se quitó «Cuento» |
 | Repetir el mismo cambio de «Cambiar lo acordado» justo después de un «no» | Cuando quiera; no frena la fase 4 | Que descanse solo el reparto idéntico. Proponer otros porcentajes es conversar |
 | Las cuatro preguntas del cierre | Antes de C0 | Sí; C0 dirá si se entienden |
 | Agregar el cierre (C1 a C6) al prompt maestro y a la guía | Antes de C1 | Sí, con los textos de §11 de su documento |

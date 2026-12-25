@@ -27,9 +27,10 @@
 
 **Actualización, 24-dic-2026.** Construido en `claude/recordatorios-avisos` y publicado en `cf411e0`; la migración `0032` está aplicada en la base real.
 
+4.8, agregada el 25-dic-2026, está publicada en `4238930` y `0033`, aplicada.
+
 ## Falta para la puerta
 
-- 4.8, agregada el 25-dic-2026: construida; falta autorización para publicarla y aplicar `0033`.
 - 4.7 con 5 personas.
 - Aviso al teléfono recibido en un equipo real, y «Cambiar lo acordado» entre dos teléfonos.
 - «apruebo la fase 4», con las palabras de la propietaria.

@@ -2,7 +2,7 @@
 
 25-dic-2026 UTC. Fuentes: prompt maestro §6.6, §6.14, §6.19 y §7.2; guía 4.0 §7.12 y §11.3; [PLAN-ESTRATEGICO](../PLAN-ESTRATEGICO.md) §4. Base `e4ca5bf`.
 
-**Estado: construida y probada en `claude/4-8-propuestas-sin-conflicto`. Sin publicar y sin aplicar `0033` en la base real.** La propietaria pidió «continúa con las tareas que consideres más estratégicas».
+**Estado: publicada** en `4238930` (`fase-4` y `main`, Vercel `dpl_3bYgiCGa6cEbb554Uv56MoC25eGj`), con arnés, recorrido y SQL en verde sobre esa versión. Después se aplicó `0033` en la base real; `0033_despues.sql` pasa y las dos funciones son idénticas a las del archivo. Autorización: «Sí, autorizo publicar la 4.8 y aplicar el cambio en la base». La propietaria pidió «continúa con las tareas que consideres más estratégicas».
 
 ## Reglas
 
@@ -41,10 +41,10 @@ El comportamiento cambió por encargo; ninguna prueba se quitó.
 - Navegador, 360 px: `avisos.py`, `equilibrio.py`, `resolver.py` y `familia-gestion.py`. axe 0 en la hoja «Ajustar», en claro y oscuro.
 - El cálculo de fechas reutiliza su formato: con 900 tareas, la sugerencia baja de 2,6 s a 0,07 s en esta máquina.
 
-## Orden para publicar
+## Orden seguido al publicar
 
-1. La app. Funciona con la base actual: si alguien insiste, aún se envía.
-2. `0033`, con su propia autorización. Correr `0033_antes.sql`, aplicarla y correr `0033_despues.sql`.
+1. La app. Funciona con la base actual: si alguien insistía, aún se enviaba.
+2. `0033`, con su propia autorización. Se corrió `0033_antes.sql`, se aplicó y se corrió `0033_despues.sql`.
 
 Con `0033` aplicada, un teléfono que conserve la versión anterior no podrá guardar una nota libre. Se resuelve al actualizar.
 
