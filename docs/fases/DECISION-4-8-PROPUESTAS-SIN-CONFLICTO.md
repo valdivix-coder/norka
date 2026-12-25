@@ -1,6 +1,6 @@
 # Decisión 4.8 · Propuestas sin conflicto
 
-25-dic-2026 UTC. Fuentes: prompt maestro §6.6, §6.14, §6.19 y §7.2; guía 4.0 §7.12, §7.28 y §11.3; [PLAN-ESTRATEGICO](../PLAN-ESTRATEGICO.md) §4. Base `e4ca5bf`.
+25-dic-2026 UTC. Fuentes: prompt maestro §6.6, §6.14, §6.19 y §7.2; guía 4.0 §7.12 y §11.3; [PLAN-ESTRATEGICO](../PLAN-ESTRATEGICO.md) §4. Base `e4ca5bf`.
 
 **Estado: construida y probada en `claude/4-8-propuestas-sin-conflicto`. Sin publicar y sin aplicar `0033` en la base real.** La propietaria pidió «continúa con las tareas que consideres más estratégicas».
 

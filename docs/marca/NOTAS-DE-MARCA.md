@@ -23,7 +23,7 @@ Simón pidió avanzar con la implementación gráfica de las pantallas y delegó
 
 Pendiente antes de declarar fidelidad completa: revisión de valores sueltos del catálogo antiguo; gesto de volver desde el borde; transición compartida de tarjeta a detalle; medición de 60 fps en teléfono real. No se declara cerrada la revisión visual de toda la aplicación.
 
-## 25-dic-2026 · Textos de la guía 11.3 y componente 7.28 que cambian con 4.8
+## 25-dic-2026 · Textos de la guía 11.3 que cambian con 4.8
 
 El PDF no se edita; esta nota rige hasta la próxima versión de la guía.
 
