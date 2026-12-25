@@ -13,6 +13,7 @@ import type {Desglose} from "@/core/usecases/equilibrio";
 import {vibrar,vibrarDeshacer} from "@/data/haptica";
 import {sonar} from "@/data/sonidos";
 import type {EquilibrioEnPantalla,IntegranteEnEquilibrio,SinTitular,Sugerencia} from "@/lib/familia/equilibrio-presentacion";
+import {diaYMes} from "@/lib/familia/formato-entendi";
 import {equilibrio as m,interfaz as mi} from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import e from "./equilibrio.module.css";
@@ -84,6 +85,7 @@ function Reparto({familiaId,datos}:{familiaId:string;datos:EquilibrioEnPantalla}
     ponerElegidos(l=>l.map(x=>x.id===id?{...x,enviado:true}:x));router.refresh();return;
    }
    motivo=r.motivo;
+   if("desde" in r&&r.desde){olvidar(id);mostrar({texto:m.enPausa(diaYMes(r.desde))});return;}
   }catch{/* sin red */}
   // No quedó guardado: la fila vuelve a mostrar su botón y se dice por qué.
   olvidar(id);

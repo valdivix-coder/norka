@@ -45,7 +45,7 @@ function uno(p:PendienteTelefono,hoy:string,base:string,m:TextosAvisos):{titulo:
  if(p.tipo==="pedir_telefono")return {titulo:m.pidioNumero(nombre),cuerpo:m.abrirPerfil,ruta};
  if(p.tipo==="acuerdo"||p.tipo==="acuerdo_vigente"||p.tipo==="acuerdo_declinado")return {...m.acuerdo[p.tipo](nombre),ruta};
  if(p.tipo==="propuesta")return {titulo:m.propuesta,cuerpo:m.propone(nombre,titulo),ruta};
- return {titulo:p.estado==="declinada"?titulo:m.respuesta,cuerpo:p.estado&&p.estado!=="enviada"?m.respondio[p.estado](nombre,titulo):titulo,ruta};
+ return {titulo:m.respuesta,cuerpo:p.estado&&p.estado!=="enviada"?m.respondio[p.estado](nombre,titulo):titulo,ruta};
 }
 function juntar(l:readonly PendienteTelefono[],hoy:string,base:string,m:TextosAvisos):EnvioTelefono{
  const claves=l.map(p=>p.clave),comun={claves,cuentaMaximo:true,duraSegundos:12*HORA_S};

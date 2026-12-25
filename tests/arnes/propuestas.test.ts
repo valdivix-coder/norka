@@ -1,7 +1,9 @@
 import {describe,expect,it,vi} from "vitest";
 import {esquemaAccionAvisos,esquemaResponderPropuesta} from "../../src/core/contracts/propuestas";
-import {cambiarAvisos,puedeResponder,respuestaInvalida,textoContador,type RespuestaPropuesta} from "../../src/core/usecases/propuestas";
-import {avisosFamilia} from "../../src/mensajes/es-CL";
+import {readFileSync} from "node:fs";
+import {FRASES_AJUSTE,cambiarAvisos,puedeResponder,respuestaInvalida,textoContador,type RespuestaPropuesta} from "../../src/core/usecases/propuestas";
+import {avisosFamilia,equilibrio,propuestaEnPausa} from "../../src/mensajes/es-CL";
+import {PropuestaEnPausa,proponerObjeto} from "../../src/data/propuestas-objetos-supabase";
 import {leerAvisos,marcarAvisos,responderPropuesta} from "../../src/data/propuestas-supabase";
 const u=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,"0")}`;
 const pedido=(respuesta:unknown,tipo="tarea")=>({propuestaId:u(1),tipo,revision:0,respuesta});
@@ -19,9 +21,11 @@ describe("4.1 · responder propuestas",()=>{
  });
  it.each<[string,RespuestaPropuesta,"tarea"|"cambio_titular",boolean]>([
   ["fecha",{respuesta:"ajustada",fecha:"2026-12-30",nota:null},"tarea",true],
-  ["nota",{respuesta:"ajustada",fecha:null,nota:"QA"},"cambio_titular",true],
+  ["frase fija",{respuesta:"ajustada",fecha:null,nota:FRASES_AJUSTE[0]},"cambio_titular",true],["la otra frase",{respuesta:"ajustada",fecha:null,nota:FRASES_AJUSTE[1]},"cambio_titular",true],
+  ["texto libre",{respuesta:"ajustada",fecha:null,nota:"QA"},"cambio_titular",false],["frase y algo más",{respuesta:"ajustada",fecha:null,nota:FRASES_AJUSTE[0]+" ya"},"cambio_titular",false],
+  ["texto libre en una tarea",{respuesta:"ajustada",fecha:"2026-12-30",nota:"QA"},"tarea",false],["frase sola en una tarea",{respuesta:"ajustada",fecha:null,nota:FRASES_AJUSTE[0]},"tarea",false],
   ["nada",{respuesta:"ajustada",fecha:null,nota:"  "},"tarea",false],
-  ["fecha en una responsabilidad",{respuesta:"ajustada",fecha:"2026-12-30",nota:"QA"},"cambio_titular",false],
+  ["fecha en una responsabilidad",{respuesta:"ajustada",fecha:"2026-12-30",nota:FRASES_AJUSTE[0]},"cambio_titular",false],
   ["fecha imposible",{respuesta:"ajustada",fecha:"2026-02-30",nota:null},"tarea",false],
   ["nota de 501",{respuesta:"ajustada",fecha:null,nota:"a".repeat(501)},"tarea",false],
   ["aceptar",{respuesta:"aceptada"},"tarea",true],["declinar",{respuesta:"declinada"},"tarea",true],
@@ -33,11 +37,11 @@ describe("4.1 · responder propuestas",()=>{
   expect(esquemaResponderPropuesta.safeParse(pedido({respuesta:"declinada",nota:"motivo"})).success).toBe(false);
   expect(esquemaResponderPropuesta.safeParse({...pedido({respuesta:"aceptada"}),cuentaId:u(3)}).success).toBe(false);
  });
- it("envía la cuenta de la sesión y la nota sin espacios sobrantes",async()=>{
+ it("envía la cuenta de la sesión y la frase sin espacios sobrantes",async()=>{
   const {c,solicitar}=con({id:u(1),estado:"ajustada",revision:1});
-  const d=esquemaResponderPropuesta.parse(pedido({respuesta:"ajustada",fecha:null,nota:" QA "}));
+  const d=esquemaResponderPropuesta.parse(pedido({respuesta:"ajustada",fecha:null,nota:` ${FRASES_AJUSTE[0]} `},"cambio_titular"));
   await expect(responderPropuesta(c,d)).resolves.toEqual({estado:"ajustada",revision:1});
-  expect(enviado(solicitar)).toEqual({p_familia:u(8),p_cuenta:u(9),p_propuesta:u(1),p_revision:0,p_respuesta:"ajustada",p_fecha:null,p_nota:"QA"});
+  expect(enviado(solicitar)).toEqual({p_familia:u(8),p_cuenta:u(9),p_propuesta:u(1),p_revision:0,p_respuesta:"ajustada",p_fecha:null,p_nota:"Me sirve tener los datos"});
  });
  it.each([["YA_RESPONDIDA","ya_respondida"],["OBJETO_TOMADO","tomada"],["OBJETO_NO_DISPONIBLE","no_disponible"],["FUERA_DE_FAMILIA","no_encontrada"],["detalle interno","conexion"]])("traduce %s",async(message,motivo)=>{
   await expect(responderPropuesta(con({message},400).c,esquemaResponderPropuesta.parse(pedido({respuesta:"aceptada"})))).rejects.toMatchObject({motivo});
@@ -81,7 +85,31 @@ describe("4.2 · pantalla Avisos",()=>{
   expect(cambiarAvisos(b,x=>x.id===u(3)?null:x).sinLeer).toBe(12);
  });
  it.each([[1,"1"],[9,"9"],[10,"9+"],[250,"9+"]])("muestra %i como %s",(n,t)=>expect(textoContador(n)).toBe(t));
- it("declinar tiene siempre el mismo texto, sin nombrar la tarea",()=>{
-  expect(avisosFamilia.respuesta.declinada("Pablo","Veterinario")).toBe("Pablo no puede tomarlo. Sigue sin titular.");
+ it("declinar tiene siempre el mismo texto, sin nombrar a quien declinó ni decir que quedó sin titular",()=>{
+  expect(avisosFamilia.respuesta.declinada("Pablo","Veterinario")).toBe("Por ahora, Veterinario sigue como estaba.");
+ });
+});
+
+describe("4.8 · propuestas sin conflicto",()=>{
+ const objeto={objeto:"tarea",objetoId:u(2),revision:0,paraId:u(3),propuestaId:u(1)} as const;
+ it("la base admite exactamente las mismas dos frases que la app",()=>{
+  const sql=readFileSync("supabase/migrations/0033_propuestas_sin_conflicto.sql","utf8"),lista=/nota not in \(([^)]*)\)/.exec(sql)![1];
+  expect(lista.split(",").map(x=>x.trim().slice(1,-1))).toEqual([...FRASES_AJUSTE]);
+ });
+ it("una nota escrita antes se sigue leyendo",async()=>{
+  const p={id:u(1),tipo:"cambio_titular",estado:"ajustada",revision:1,titulo:"QA",plazo_fecha:null,respuesta_fecha:null,respuesta_nota:"QA nota antigua",tarea_id:null,responsabilidad_id:u(2)};
+  const b=await leerAvisos(con({sin_leer:0,avisos:[{id:u(5),tipo:"respuesta",de_id:u(6),leido_en:null,creado_en:"2026-12-23T10:00:00+00:00",propuesta:p}]}).c);
+  expect(b.avisos[0].propuesta?.respuestaNota).toBe("QA nota antigua");
+ });
+ it("lo declinado hace poco vuelve con la fecha desde la que se puede proponer",async()=>{
+  const e=await proponerObjeto(con({message:"PROPUESTA_EN_PAUSA",details:"2027-01-24"},400).c,objeto).catch(x=>x);
+  expect(e).toBeInstanceOf(PropuestaEnPausa);expect(e.desde).toBe("2027-01-24");
+  // Sin una fecha válida no se inventa: queda como una falla común.
+  for(const details of [null,"","2027-02-30","detalle interno"])await expect(proponerObjeto(con({message:"PROPUESTA_EN_PAUSA",details},400).c,objeto)).rejects.toThrow("CONEXION");
+ });
+ it("el texto no nombra a nadie, no dice «declinó» y distingue tarea de responsabilidad",()=>{
+  expect(propuestaEnPausa("Dentista","24 de enero",true)).toBe("Por ahora, Dentista sigue como estaba. Puedes volver a proponerlo desde el 24 de enero o si cambia su fecha.");
+  expect(propuestaEnPausa("Colaciones","24 de enero",false)).toBe("Por ahora, Colaciones sigue como estaba. Puedes volver a proponerlo desde el 24 de enero.");
+  expect(equilibrio.enPausa("24 de enero")).toBe("Puedes volver a proponerlo desde el 24 de enero.");
  });
 });

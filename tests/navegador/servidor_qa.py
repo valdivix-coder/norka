@@ -234,9 +234,10 @@ def equilibrio_qa(caso,corresponsables,apoyos,minutos,sin_titular=True):
     for n,(quien,m,con_titular) in enumerate(minutos):
         tablas["tareas"].append(dict(id=ident(100+n),familia_id=fam,titulo=f"QA hecha {n}",persona_a_cargo_id=ident(51 if con_titular else 50),ambito_id=ident(61 if con_titular else 60),ejecutor_id=ident(30+quien),plazo_fecha=HOY_CHILE.isoformat(),plazo_hora=None,estado="hecha",
             por_revisar=False,revision=1,responsabilidad_id=ident(70) if con_titular else None,minutos_estimados=m,cerrada_por=ident(30+quien),cerrada_en=ahora.isoformat(),captura_id=None,creado_en=ahora.isoformat(),ocurrencia=None))
-# 2: el ejemplo de §7.1 (70 % y 30 %). 3 y 6 quedan dentro del margen. Una tarea no tiene tiempo estimado.
+# 2: el ejemplo de §7.1 (70 % y 30 %) más otras tareas en la misma proporción, para que traspasar Colaciones sí reparta (4.8).
+# 3 y 6 quedan dentro del margen. Una tarea no tiene tiempo estimado.
 equilibrio_qa(0,1,0,[(0,60,True),(0,45,False)])
-equilibrio_qa(1,2,0,[(0,15,True)]*3+[(1,15,True)]*2+[(1,None,False)])
+equilibrio_qa(1,2,0,[(0,15,True)]*3+[(1,15,True)]*2+[(1,None,False),(0,140,False),(1,60,False)])
 equilibrio_qa(2,3,0,[(0,60,True),(1,75,False),(2,80,False)],sin_titular=False)
 equilibrio_qa(3,4,2,[(0,60,True),(1,75,False),(2,70,False),(3,80,False),(4,90,False),(5,20,False)])
 
@@ -582,6 +583,12 @@ class REST(BaseHTTPRequestHandler):
                     next(t for t in tablas["tareas"] if t["id"]==idt and t["familia_id"]==FAMILIA_RESOLVER).update(plazo_fecha=fecha[0])
                     next(x for x in tablas["sesiones"] if x["cuenta_id"]==CUENTA_RESOLVER).update(caduca_en=(ahora+timedelta(days=30)).isoformat())
             self.responder_json(200,{});return
+        if ruta.path == "/qa/declinar":
+            # La otra persona declina todo lo que espera respuesta en esa familia.
+            with lock:
+                for p in tablas["propuestas"]:
+                    if p["familia_id"]==parse_qs(ruta.query)["familia"][0] and p["estado"]=="enviada":p["estado"]="declinada"
+            self.responder_json(200,{});return
         if ruta.path == "/qa/acuerdo":
             # La otra persona propone: así se prueba responder con una sola sesión.
             with lock:
@@ -590,18 +597,21 @@ class REST(BaseHTTPRequestHandler):
                 tablas["avisos"].append(dict(id=str(uuid.uuid4()),familia_id=fam,para_id=cor[0],de_id=cor[1],tipo="acuerdo",objeto_tipo="acuerdo",objeto_id=acuerdos_qa[fam]["id"],leido_en=None,creado_en=datetime.now(timezone.utc).isoformat()))
             self.responder_json(200,{});return
         if ruta.path == "/qa/avisos":
-            # Cinco propuestas recibidas, tres respuestas a propuestas mías y diez avisos en total sin leer.
+            # Seis propuestas recibidas (la última, de una responsabilidad), cinco respuestas a propuestas mías y once avisos en total sin leer.
             with lock:
                 otra=next(i["id"] for i in tablas["integrantes"] if i["familia_id"]==FAMILIA_RESOLVER and i["id"]!=INTEGRANTE_RESOLVER)
                 modelo=next(t for t in tablas["tareas"] if t["familia_id"]==FAMILIA_RESOLVER)
                 for t in ("avisos","propuestas"):tablas[t][:]=[x for x in tablas[t] if x["familia_id"]!=FAMILIA_RESOLVER]
                 tablas["tareas"][:]=[x for x in tablas["tareas"] if not x["titulo"].startswith("QA aviso")]
-                casos=[("aceptar","enviada"),("ajustar","enviada"),("declinar","enviada"),("deslizar","enviada"),("tomada","enviada"),("respuesta uno","aceptada"),("respuesta dos","ajustada"),("respuesta tres","declinada"),("respuesta cuatro","aceptada"),("respuesta cinco","aceptada")]
+                casos=[("aceptar","enviada"),("ajustar","enviada"),("declinar","enviada"),("deslizar","enviada"),("tomada","enviada"),("respuesta uno","aceptada"),("respuesta dos","ajustada"),("respuesta tres","declinada"),("respuesta cuatro","aceptada"),("respuesta cinco","aceptada"),("frase","enviada")]
                 for n,(titulo,estado) in enumerate(casos):
                     ident=lambda k:f"00000000-0000-4000-8000-{8000+k*100+n:012d}"
                     recibida=estado=="enviada";de,para=(otra,INTEGRANTE_RESOLVER) if recibida else (INTEGRANTE_RESOLVER,otra)
                     tablas["tareas"].append(dict(modelo,id=ident(1),titulo="QA aviso "+titulo,ejecutor_id=str(uuid.uuid4()) if titulo=="tomada" else otra,plazo_fecha="2026-12-30",plazo_hora=None,estado="pendiente",revision=0,responsabilidad_id=None,cerrada_por=None,cerrada_en=None))
                     tablas["propuestas"].append(dict(id=ident(2),familia_id=FAMILIA_RESOLVER,de_id=de,para_id=para,tipo="tarea",tarea_id=ident(1),objeto_id=ident(1),estado=estado,revision=0 if recibida else 1,respuesta_fecha="2027-01-02" if estado=="ajustada" else None,respuesta_nota="QA después de las seis" if estado=="ajustada" else None))
+                    if titulo=="frase":
+                        tablas["responsabilidades"][:]=[x for x in tablas["responsabilidades"] if x["id"]!=ident(1)]+[dict(id=ident(1),familia_id=FAMILIA_RESOLVER,persona_a_cargo_id=modelo["persona_a_cargo_id"],ambito_id=modelo["ambito_id"],titulo="QA aviso frase",titular_id=otra,minutos_estimados=15,recurrencia=None,hora=None,estado="activa",por_revisar=False,revision=0)]
+                        tablas["tareas"].pop();tablas["propuestas"][-1].update(tipo="cambio_titular",tarea_id=None,responsabilidad_id=ident(1))
                     tablas["avisos"].append(dict(id=ident(3),familia_id=FAMILIA_RESOLVER,para_id=INTEGRANTE_RESOLVER,de_id=otra,tipo="propuesta" if recibida else "respuesta",objeto_tipo="propuesta",objeto_id=ident(2),leido_en=None,creado_en=f"2026-12-22T{20-n:02d}:00:00+00:00"))
                 nombre=next(i["cuentas"]["nombre"] for i in tablas["integrantes"] if i["id"]==otra)
             self.responder_json(200,dict(otra=nombre));return
@@ -701,7 +711,7 @@ class REST(BaseHTTPRequestHandler):
                 tablas["actividad"].append(dict(familia_id=d["p_familia"],objeto_id=d["p_responsabilidad"],tipo="responsabilidad_agregada",en_actividad=True))
                 self.responder_json(200,resultado);return
         if self.path in ("/rest/v1/rpc/leer_avisos","/rest/v1/rpc/marcar_avisos","/rest/v1/rpc/responder_propuesta"):
-            # Mismas reglas que la 0026, que se prueba aparte en PostgreSQL.
+            # Mismas reglas que la 0026 y la 0033, que se prueban aparte en PostgreSQL.
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));momento=datetime.now(timezone.utc).isoformat()
             with lock:
                 yo=next((i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i["cuenta_id"]==d["p_cuenta"] and i["estado"]=="activo"),None)
@@ -714,8 +724,8 @@ class REST(BaseHTTPRequestHandler):
                         if a.get("archivado_en"):continue
                         p=prop(a) if a["objeto_tipo"]=="propuesta" else None
                         if a["objeto_tipo"]=="propuesta" and not p:continue
-                        t=p and next(x for x in tablas["tareas"] if x["id"]==p["tarea_id"])
-                        filas.append(dict(id=a["id"],tipo=a["tipo"],de_id=a["de_id"],leido_en=a.get("leido_en"),creado_en=a.get("creado_en") or momento,propuesta=p and dict(id=p["id"],tipo=p["tipo"],estado=p["estado"],revision=p["revision"],titulo=t["titulo"],plazo_fecha=t["plazo_fecha"],respuesta_fecha=p.get("respuesta_fecha"),respuesta_nota=p.get("respuesta_nota"),tarea_id=t["id"],responsabilidad_id=None)))
+                        t=p and next(x for x in tablas["tareas"]+tablas["responsabilidades"] if x["id"]==(p["tarea_id"] or p["responsabilidad_id"]))
+                        filas.append(dict(id=a["id"],tipo=a["tipo"],de_id=a["de_id"],leido_en=a.get("leido_en"),creado_en=a.get("creado_en") or momento,propuesta=p and dict(id=p["id"],tipo=p["tipo"],estado=p["estado"],revision=p["revision"],titulo=t["titulo"],plazo_fecha=t.get("plazo_fecha"),respuesta_fecha=p.get("respuesta_fecha"),respuesta_nota=p.get("respuesta_nota"),tarea_id=p["tarea_id"],responsabilidad_id=p.get("responsabilidad_id"))))
                     for a in recordatorios_avisos.values():
                         t=next(x for x in tablas["tareas"] if x["id"]==a["tarea_id"])
                         if yo["id"]==INTEGRANTE_RESOLVER and not a["archivado_en"] and t["ejecutor_id"]==yo["id"] and t["estado"] in ("pendiente","pospuesta") and t["plazo_fecha"]==a["plazo"]:
@@ -733,6 +743,11 @@ class REST(BaseHTTPRequestHandler):
                 p=next((p for p in tablas["propuestas"] if p["id"]==d["p_propuesta"] and p["para_id"]==yo["id"]),None)
                 if not p:self.responder_json(400,{"message":"PROPUESTA_NO_ENCONTRADA"});return
                 if p["estado"]!="enviada":self.responder_json(400,{"message":"YA_RESPONDIDA"});return
+                if d["p_respuesta"]=="ajustada" and not (d["p_fecha"] and d["p_nota"] is None if p["tarea_id"] else d["p_fecha"] is None and d["p_nota"] in ("Me sirve tener los datos","Me sirve ver cómo se hace")):self.responder_json(400,{"message":"DATOS_INVALIDOS"});return
+                if not p["tarea_id"]:
+                    if d["p_respuesta"]!="declinada":next(x for x in tablas["responsabilidades"] if x["id"]==p["responsabilidad_id"]).update(titular_id=yo["id"])
+                    p.update(estado=d["p_respuesta"],revision=p["revision"]+1,respuesta_fecha=None,respuesta_nota=d["p_nota"])
+                    self.responder_json(200,dict(id=p["id"],estado=p["estado"],revision=p["revision"]));return
                 t=next(x for x in tablas["tareas"] if x["id"]==p["tarea_id"])
                 if d["p_respuesta"]!="declinada":
                     if t["ejecutor_id"] not in (None,yo["id"],p["de_id"]):self.responder_json(400,{"message":"OBJETO_TOMADO"});return
@@ -776,6 +791,9 @@ class REST(BaseHTTPRequestHandler):
                 anterior=next((p for p in tablas["propuestas"] if p["id"]==d["p_propuesta"]),None)
                 if not anterior:
                     if objeto["revision"]!=d["p_revision"]:self.responder_json(400,{"message":"CONFLICTO_REVISION"});return
+                    # 0033: lo que esa persona declinó descansa 30 días.
+                    if any(p["estado"]=="declinada" and p["de_id"]==autor["id"] and p["para_id"]==d["p_para"] and p.get("objeto_id")==d["p_objeto_id"] for p in tablas["propuestas"]):
+                        self.responder_json(400,{"message":"PROPUESTA_EN_PAUSA","details":(HOY_CHILE+timedelta(days=30)).isoformat()});return
                     tablas["propuestas"].append(dict(id=d["p_propuesta"],familia_id=d["p_familia"],de_id=autor["id"],para_id=d["p_para"],tipo="tarea" if tabla=="tareas" else "cambio_titular",objeto_id=d["p_objeto_id"],responsabilidad_id=None if tabla=="tareas" else d["p_objeto_id"],creado_en=datetime.now(timezone.utc).isoformat(),estado="enviada"))
                 self.responder_json(200,dict(estado="enviada",propuesta_id=d["p_propuesta"]));return
         if self.path == "/rest/v1/rpc/editar_familia":

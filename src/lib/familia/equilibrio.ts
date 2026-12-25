@@ -1,8 +1,8 @@
 import {SesionInvalida} from "@/core/domain/cuenta";
 import type {Ambito,PersonaACargo} from "@/core/domain/familia";
 import {ventanaCarga} from "@/core/usecases/carga";
-import {calcularEquilibrio,sugerirTraspaso} from "@/core/usecases/equilibrio";
-import {fechaFamilia} from "@/core/usecases/recurrencia";
+import {DIAS_SIN_SUGERIR,calcularEquilibrio,sugerirTraspaso} from "@/core/usecases/equilibrio";
+import {fechaFamilia,sumarDias} from "@/core/usecases/recurrencia";
 import {leerAcuerdo} from "@/data/acuerdo-supabase";
 import {leerPropuestasDeTitular,leerResponsabilidadesEquilibrio,leerTareasCerradas} from "@/data/equilibrio-supabase";
 import {configuracion,reloj} from "@/lib/entrada/servidor";
@@ -27,7 +27,7 @@ export async function equilibrioDeFamilia(familiaId:string,personas:Promise<read
  // El reparto lo acuerdan los corresponsables: la sugerencia es solo para ellos.
  const traspaso=yo.participacion!=="corresponsable"?null:sugerirTraspaso({integrantes:quienes,tareas,hoy,
   responsabilidades:responsabilidades.filter(r=>r.estado==="activa"&&vigentes.has(r.persona_a_cargo_id)).map(r=>({id:r.id,titularId:r.titular_id})),
-  excluidos:propuestas.filter(p=>p.estado==="declinada"&&fechaFamilia(Date.parse(p.creado_en))>=desde).map(p=>({responsabilidadId:p.responsabilidad_id,paraId:p.para_id}))});
+  excluidos:propuestas.filter(p=>p.estado==="declinada"&&fechaFamilia(Date.parse(p.creado_en))>sumarDias(hoy,-DIAS_SIN_SUGERIR)).map(p=>({responsabilidadId:p.responsabilidad_id,paraId:p.para_id}))});
  const participo=yo.participacion==="corresponsable"&&reparto.acordado!==null;
  return {acuerdo:participo?acuerdo:undefined,...armarEquilibrio({cuentaId:cuenta,yo:yo.id,reparto,integrantes,personas:lista,ambitos:orden,responsabilidades,propuestas,traspaso,desde})};
 }

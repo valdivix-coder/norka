@@ -7,7 +7,7 @@ import {Boton,Vacio} from "@/components/interfaz/Elementos";
 import Link from "@/components/interfaz/Enlace";
 import {HojaInferior} from "@/components/interfaz/HojaInferior";
 import {DURACION_DESHACER_MS} from "@/core/usecases/cambiar-tarea";
-import {cambiarAvisos,LARGO_NOTA,notaLimpia,puedeResponder,respuestaInvalida,type Aviso,type PropuestaEnAviso,type RespuestaPropuesta,type TareaEnAviso} from "@/core/usecases/propuestas";
+import {cambiarAvisos,FRASES_AJUSTE,puedeResponder,respuestaInvalida,type Aviso,type PropuestaEnAviso,type RespuestaPropuesta,type TareaEnAviso} from "@/core/usecases/propuestas";
 import {sumarDias} from "@/core/usecases/recurrencia";
 import {vibrar,vibrarDeshacer} from "@/data/haptica";
 import {sonar} from "@/data/sonidos";
@@ -180,7 +180,6 @@ export function PantallaAvisos(){
     <p className={s.avisoTexto}>{!a.leido&&<span className={s.avisoNuevo}><span className={s.soloLector}>{m.nuevo}</span></span>}{texto}</p>
     <p className={s.suave}>{diaYMes(enSantiago(new Date(a.creadoEn)))}{a.tipo==="propuesta"&&p?.plazoFecha&&!fecha?" · "+m.plazo(diaYMes(p.plazoFecha)):""}</p>
     {a.tipo==="propuesta"&&estado&&estado!=="enviada"&&<p className={s.avisoEstado}>{m.miRespuesta[estado]}</p>}
-    {a.tipo==="respuesta"&&p?.estado==="declinada"&&<p className={s.suave}>{m.sobre(p.titulo)}</p>}
     {fecha&&<p>{m.nuevaFecha(diaYMes(fecha))}</p>}
     {nota&&<p className={s.avisoNota}>{m.nota(nota)}</p>}
     <div className={s.opciones}>
@@ -224,17 +223,19 @@ export function PantallaAvisos(){
 
 function Ajustar({propuesta,guardar}:{propuesta:PropuestaEnAviso;guardar:(r:RespuestaPropuesta)=>void}){
  const [hoy]=useState(()=>enSantiago(new Date()));
- const [fecha,ponerFecha]=useState<string|null>(null),[nota,ponerNota]=useState("");
- const respuesta:RespuestaPropuesta={respuesta:"ajustada",fecha,nota:notaLimpia(nota)};
+ const [fecha,ponerFecha]=useState<string|null>(null),[nota,ponerNota]=useState<string|null>(null);
+ const respuesta:RespuestaPropuesta={respuesta:"ajustada",fecha,nota};
  return <form className={s.pila} onSubmit={e=>{e.preventDefault();if(!respuestaInvalida(propuesta.tipo,respuesta))guardar(respuesta);}}>
   <p className={s.suave}>{propuesta.tipo==="tarea"?m.ayudaAjustarTarea:m.ayudaAjustar}</p>
-  {propuesta.tipo==="tarea"&&<>
+  {propuesta.tipo==="tarea"?<>
    <div className={s.opciones} role="group" aria-label={m.otraFecha}>{([[m.manana,1],[m.en3Dias,3],[m.enUnaSemana,7]] as const).map(([texto,dias])=>{
     const f=sumarDias(hoy,dias);
     return <Boton key={dias} type="button" className={s.opcion} aria-pressed={fecha===f} onClick={()=>ponerFecha(fecha===f?null:f)}>{texto}</Boton>;})}</div>
    <label className={s.campo}><span>{m.otraFecha}</span><input className={s.entradaCampo} type="date" min={hoy} value={fecha??""} onChange={e=>ponerFecha(e.target.value||null)}/></label>
-  </>}
-  <label className={s.campo}><span>{m.escribirNota}</span><textarea className={`${s.entradaCampo} ${s.textarea}`} rows={3} maxLength={LARGO_NOTA} value={nota} onChange={e=>ponerNota(e.target.value)}/></label>
+  </>
+  // 4.8: sin texto libre. Se elige una frase; volver a tocarla la quita.
+  :<div className={s.opciones} role="group" aria-label={m.frases}>{FRASES_AJUSTE.map(f=>
+    <Boton key={f} type="button" className={s.opcion} aria-pressed={nota===f} onClick={()=>ponerNota(nota===f?null:f)}>{f}</Boton>)}</div>}
   <Boton principal type="submit" disabled={respuestaInvalida(propuesta.tipo,respuesta)!==null}>{m.tomarAsi}</Boton>
  </form>;
 }

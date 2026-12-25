@@ -54,7 +54,7 @@ describe("4.3 · agrupación, canales y destino",()=>{
   expect(de({plazoHora:"10:00"})).toMatchObject({titulo:"Veterinario 1",cuerpo:"Para hoy a las 10:00",ruta:`/familia/${u(1)}/hoy#tarea-${u(1)}`});
   expect(de({plazoFecha:"2026-12-24"}).cuerpo).toBe("Para mañana");expect(de({plazoFecha:"2026-12-26"}).cuerpo).toBe("Plazo: 26/12");
  });
- it("declinar usa siempre el mismo texto",()=>expect(plan(persona({pendientes:[propuesta(1,H,"12:00",{tipo:"respuesta",estado:"declinada"})]}),H,"12:00")[0].cuerpo).toBe("QA Pablo no puede tomarlo. Sigue sin titular."));
+ it("declinar usa siempre el mismo texto",()=>expect(plan(persona({pendientes:[propuesta(1,H,"12:00",{tipo:"respuesta",estado:"declinada"})]}),H,"12:00")[0]).toMatchObject({titulo:"Respondieron tu propuesta",cuerpo:"Por ahora, Veterinario 1 sigue como estaba."}));
  it.each([["acuerdo","QA Pablo",{titulo:"Te proponen un acuerdo",cuerpo:"QA Pablo propone cambiar lo acordado. Rige cuando todos acepten."}],
   ["acuerdo_vigente",null,{titulo:"Equilibrio",cuerpo:"El nuevo acuerdo del reparto ya rige."}],["acuerdo_declinado",null,{titulo:"Equilibrio",cuerpo:"El reparto sigue como estaba acordado."}]] as const)(
   "«Cambiar lo acordado» (%s) abre su aviso y sigue el canal, el silencio y el máximo de las propuestas",(tipo,nombre,texto)=>{

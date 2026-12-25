@@ -68,6 +68,13 @@ async def main():
         await expect(page.locator('[data-resolver]').get_by_role('status')).to_contain_text('Propuesta enviada',timeout=12000)
         s=estado();assert s['tareas'][0]['estado']=='hecha' and s['tareas'][1]['estado']=='pospuesta'
         assert len(s['propuestas'])==1 and s['tareas'][2]['ejecutor_id']==INTEGRANTE_RESOLVER
+        # 4.8: si la declinan, proponer lo mismo no se envía; la tarea vuelve a la cola y se dice desde cuándo se puede.
+        await ctx.request.post(f'https://127.0.0.1:3193/qa/declinar?familia={FAMILIA_RESOLVER}',data={});await page.reload()
+        await expect(page.get_by_role('heading',name='QA preparar materiales')).to_be_visible()
+        await page.get_by_role('button',name='Proponer a…',exact=True).click();await page.get_by_role('button',name='QA Luz',exact=True).click()
+        await expect(page.locator('[data-resolver]').get_by_role('status')).to_contain_text('Por ahora, QA preparar materiales sigue como estaba.',timeout=12000)
+        await expect(page.get_by_role('heading',name='QA preparar materiales')).to_be_visible();assert len(estado()['propuestas'])==1
+        await page.screenshot(path=str(OUT/'resolver-48-pausa-360.png'),full_page=True)
         r['controles'].append('Acciones consecutivas sin espera forzada de 5 s; Posponer y Proponer guardados sin asignar a otra persona')
         assert not r['errores_js'],r['errores_js'];await browser.close()
     (OUT/'resolver.json').write_text(json.dumps(r,ensure_ascii=False,indent=2));print(json.dumps(r,ensure_ascii=False))

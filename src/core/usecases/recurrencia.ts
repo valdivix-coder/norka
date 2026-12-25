@@ -29,10 +29,10 @@ function ultimoDia(a:number,m:number){return new Date(Date.UTC(a,m,0)).getUTCDat
 function diaIso(fecha:string){const w=new Date(aDia(fecha)*MS_DIA).getUTCDay();return w===0?7:w;}
 const modulo=(n:number,k:number)=>((n%k)+k)%k;
 
+// Crear el formato cuesta mucho más que usarlo, y Equilibrio lo usa miles de veces.
+const formatoFamilia=new Intl.DateTimeFormat("en-CA",{timeZone:ZONA_FAMILIA,year:"numeric",month:"2-digit",day:"2-digit"});
 /** Fecha civil en America/Santiago para un instante dado por el puerto Reloj. */
-export function fechaFamilia(ms:number):string{
- return new Intl.DateTimeFormat("en-CA",{timeZone:ZONA_FAMILIA,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(ms));
-}
+export const fechaFamilia=(ms:number):string=>formatoFamilia.format(new Date(ms));
 
 /** Clasifica sin inventar: si falta el día, la recurrencia queda incompleta y no genera tareas. */
 export function clasificarRecurrencia(valor:unknown):EstadoRecurrencia{

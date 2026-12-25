@@ -53,9 +53,12 @@ do $$declare ca uuid;cb uuid;cc uuid;cx uuid;f uuid;g uuid;ia uuid;ib uuid;ic uu
  q:=gen_random_uuid();perform public.proponer_objeto(f,ca,'tarea',t,0,ib,q);perform public.responder_propuesta(f,cb,q,0,'declinada');
  if not exists(select 1 from public.tareas where id=t and ejecutor_id=ia and revision=0) or exists(select 1 from public.actividad where objeto_id=q and tipo<>'propuesta_enviada' and en_actividad) then raise exception 'QA_0026_DECLINAR';end if;
 
- -- 6. Ajustar con fecha y nota.
- q:=gen_random_uuid();perform public.proponer_objeto(f,ca,'tarea',t,0,ib,q);perform public.responder_propuesta(f,cb,q,0,'ajustada',hoy+5,' QA nota ');
- if not exists(select 1 from public.tareas where id=t and ejecutor_id=ib and plazo_fecha=hoy+5 and revision=1) or not exists(select 1 from public.propuestas where id=q and respuesta_fecha=hoy+5 and respuesta_nota='QA nota') then raise exception 'QA_0026_AJUSTAR';end if;
+ -- 6. Ajustar con otra fecha. Desde 0033 no se admite una nota, y lo declinado no se repite: se usa otra tarea.
+ insert into public.tareas(familia_id,persona_a_cargo_id,ambito_id,titulo,ejecutor_id,por_revisar) values(f,hogar,amb,'QA dos bis',ia,false) returning id into t;
+ q:=gen_random_uuid();perform public.proponer_objeto(f,ca,'tarea',t,0,ib,q);
+ begin perform public.responder_propuesta(f,cb,q,0,'ajustada',hoy+5,' QA nota ');raise exception 'QA_0026_NOTA';exception when raise_exception then if sqlerrm<>'DATOS_INVALIDOS' then raise;end if;end;
+ perform public.responder_propuesta(f,cb,q,0,'ajustada',hoy+5);
+ if not exists(select 1 from public.tareas where id=t and ejecutor_id=ib and plazo_fecha=hoy+5 and revision=1) or not exists(select 1 from public.propuestas where id=q and respuesta_fecha=hoy+5 and respuesta_nota is null) then raise exception 'QA_0026_AJUSTAR';end if;
 
  -- 7. Dos personas reciben lo mismo: la segunda no se lo quita a la primera, pero puede declinar.
  insert into public.tareas(familia_id,persona_a_cargo_id,ambito_id,titulo,ejecutor_id,por_revisar) values(f,hogar,amb,'QA tres',ia,false) returning id into t;
@@ -76,7 +79,7 @@ do $$declare ca uuid;cb uuid;cc uuid;cx uuid;f uuid;g uuid;ia uuid;ib uuid;ic uu
  if (select count(*) from public.tareas where responsabilidad_id=r)<10 then raise exception 'QA_0026_PREPARACION';end if;
  q:=gen_random_uuid();perform public.proponer_objeto(f,ca,'responsabilidad',r,0,ib,q);
  begin perform public.responder_propuesta(f,cb,q,0,'ajustada',hoy+1);raise exception 'QA_0026_FECHA_RESP';exception when raise_exception then if sqlerrm<>'DATOS_INVALIDOS' then raise;end if;end;
- perform public.responder_propuesta(f,cb,q,0,'ajustada',null,'QA solo semana');
+ perform public.responder_propuesta(f,cb,q,0,'ajustada',null,' Me sirve tener los datos ');
  if (select titular_id from public.responsabilidades where id=r)<>ib or exists(select 1 from public.tareas where responsabilidad_id=r and plazo_fecha>=hoy and ejecutor_id<>ib)
   or not exists(select 1 from public.tareas where responsabilidad_id=r and plazo_fecha<hoy) or exists(select 1 from public.tareas where responsabilidad_id=r and plazo_fecha<hoy and ejecutor_id<>ia) then raise exception 'QA_0026_TITULAR';end if;
 

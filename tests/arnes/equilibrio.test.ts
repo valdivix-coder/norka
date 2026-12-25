@@ -58,7 +58,35 @@ describe("4.6 · sugerencia única de traspaso",()=>{
  const sugerir=(integrantes:IntegranteCarga[],tareas:TareaEquilibrio[],responsabilidades:{id:string;titularId:string|null}[],excluidos:{responsabilidadId:string;paraId:string}[]=[])=>
   sugerirTraspaso({integrantes,tareas,responsabilidades,hoy:HOY,excluidos});
  it("en el ejemplo del prompt maestro propone traspasar Colaciones a Pablo",()=>{
-  expect(sugerir(dos,colaciones,[{id:"col",titularId:"ana"}])).toEqual({responsabilidadId:"col",paraId:"pablo"});
+  // Con el resto de la familia: Ana 270 y Pablo 130. Si Pablo además hace las de Ana, quedan 200 y 200.
+  const familia=[...colaciones,hecha("ana",200),hecha("pablo",100)];
+  expect(sugerir(dos,familia,[{id:"col",titularId:"ana"}])).toEqual({responsabilidadId:"col",paraId:"pablo"});
+ });
+ it("4.8: no sugiere lo que dejaría a la otra persona sobrecargada si además pasa a hacerlo",()=>{
+  // Si Colaciones es lo único que se hace, traspasarla no reparte: solo cambia quién lleva todo.
+  expect(sugerir(dos,colaciones,[{id:"col",titularId:"ana"}])).toBeNull();
+  // Ana 65 % y Pablo 35 %. «aco» sola dejaría 54/46, pero 19/81 si Pablo además la hace: se elige la siguiente, que llega a 52/48.
+  const varias=(n:number,t:TareaEquilibrio)=>Array(n).fill(t) as TareaEquilibrio[];
+  const tareas=[...varias(24,de("ana",30,"aco","ana")),...varias(8,de("ana",10,"age","ana")),...varias(18,de("ana",10,"col","ana")),
+   ...varias(8,de("pablo",60,"com","pablo")),...varias(10,de("pablo",5,"bas","pablo"))];
+  const r=["aco","age","col"].map(id=>({id,titularId:"ana"}));
+  expect(calcular(dos,tareas).corresponsables.map(c=>c.proporcion)).toEqual([65,35]);
+  expect(sugerir(dos,tareas,r)).toEqual({responsabilidadId:"col",paraId:"pablo"});
+  expect(sugerir(dos,tareas,[r[0]])).toBeNull();
+ });
+ it("4.8: en familias al azar, lo sugerido nunca deja a la otra persona a más de 10 puntos sobre lo acordado",()=>{
+  let semilla=7;const azar=(n:number)=>{semilla=(semilla*48271)%2147483647;return semilla%n;};
+  let sugeridas=0;
+  for(let caso=0;caso<400;caso++){
+   const gente=caso%2?dos:[cor("ana",40),cor("pablo",35),cor("rosa",25)],ids=gente.map(i=>i.id);
+   const r=Array.from({length:3+azar(6)},(_,n)=>({id:"r"+n,titularId:ids[azar(10)<7?0:azar(ids.length)]}));
+   const tareas=r.flatMap(x=>Array.from({length:1+azar(12)},()=>de(azar(10)<7?x.titularId:ids[azar(ids.length)],5+5*azar(12),x.id,x.titularId)));
+   const s=sugerir(gente,tareas,r);if(!s)continue;sugeridas++;
+   const antes=r.find(x=>x.id===s.responsabilidadId)!.titularId;
+   const despues=calcular(gente,tareas.map(t=>t.responsabilidadId!==s.responsabilidadId?t:{...t,titularId:s.paraId,cerradaPor:t.cerradaPor===antes?s.paraId:t.cerradaPor}));
+   expect(despues.corresponsables.find(c=>c.id===s.paraId)!.proporcion!-gente.find(i=>i.id===s.paraId)!.objetivo!).toBeLessThanOrEqual(10);
+  }
+  expect(sugeridas).toBeGreaterThan(50);
  });
  it("dentro del margen, sin acuerdo o con una sola persona no sugiere nada",()=>{
   const r=[{id:"col",titularId:"ana"}];
@@ -74,11 +102,11 @@ describe("4.6 · sugerencia única de traspaso",()=>{
   expect(sugerir(dos,[...colaciones,hecha("pablo",900)],[{id:"col",titularId:"ana"}])).toBeNull();
   expect(sugerir(dos,colaciones,[{id:"otra",titularId:"ana"}])).toBeNull();
   expect(sugerir([...dos,apoyo("eva")],[...colaciones,de("eva",60,"x","eva")],[{id:"x",titularId:"eva"},{id:"col",titularId:null}])).toBeNull();
-  expect(sugerir(dos,colaciones,[{id:"col",titularId:"ana"}],[{responsabilidadId:"col",paraId:"pablo"}])).toBeNull();
+  expect(sugerir(dos,[...colaciones,hecha("ana",200),hecha("pablo",100)],[{id:"col",titularId:"ana"}],[{responsabilidadId:"col",paraId:"pablo"}])).toBeNull();
  });
  it("con tres corresponsables el destino es quien más lo acerca, nunca un apoyo",()=>{
   const tres=[cor("a",34),cor("b",33),cor("c",33),apoyo("eva")];
-  expect(sugerir(tres,[...Array(6).fill(de("a",10,"r","a")),hecha("b",50),hecha("c",10)] as TareaEquilibrio[],[{id:"r",titularId:"a"}])).toEqual({responsabilidadId:"r",paraId:"c"});
+  expect(sugerir(tres,[...Array(6).fill(de("a",10,"r","a")),hecha("a",150),hecha("b",200),hecha("c",100)] as TareaEquilibrio[],[{id:"r",titularId:"a"}])).toEqual({responsabilidadId:"r",paraId:"c"});
  });
  it("solo la persona titular puede proponer; quien ya propuso o recibió la propuesta ve su estado",()=>{
   const modo=(yo:number,p:[number,number]|null)=>armarEquilibrio({cuentaId:id(90),yo:id(yo),reparto:calcular([],[]),integrantes:[],personas:[],ambitos:[],desde:"2026-11-23",

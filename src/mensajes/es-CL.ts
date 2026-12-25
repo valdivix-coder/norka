@@ -1015,7 +1015,11 @@ export const version = {
   comprobar: "Volver a comprobar",
 };
 
-// 4.2 · Avisos. Declinar tiene siempre el mismo texto y nunca lleva motivo (§6.14).
+// 4.8 · Lo que ve quien propone si la otra persona declinó lo mismo hace menos de 30 días. No nombra a nadie ni dice «declinó».
+export const propuestaEnPausa=(titulo:string,desde:string,esTarea:boolean)=>
+ `Por ahora, ${titulo} sigue como estaba. Puedes volver a proponerlo desde el ${desde}${esTarea?" o si cambia su fecha":""}.`;
+
+// 4.2 · Avisos. Declinar tiene siempre el mismo texto, sin motivo (§6.14) y sin decir quién declinó (4.8).
 export const avisosFamilia={
  contador:(n:number)=>n===1?"Avisos, 1 sin leer":`Avisos, ${n} sin leer`,
  alguien:"Alguien de la familia",nuevo:"Nuevo. ",
@@ -1023,13 +1027,13 @@ export const avisosFamilia={
  respuesta:{
   aceptada:(nombre:string,titulo:string)=>`${nombre} se hizo cargo de ${titulo}`,
   ajustada:(nombre:string,titulo:string)=>`${nombre} se hizo cargo de ${titulo}, con un cambio`,
-  declinada:(nombre:string)=>`${nombre} no puede tomarlo. Sigue sin titular.`,
+  declinada:(_:string,titulo:string)=>`Por ahora, ${titulo} sigue como estaba.`,
  } as Record<"aceptada"|"ajustada"|"declinada",(nombre:string,titulo:string)=>string>,
  miRespuesta:{aceptada:"Aceptaste",ajustada:"Aceptaste con un cambio",declinada:"Declinaste"},
  hecho:{
   aceptada:(titulo:string)=>`Aceptaste ${titulo}`,ajustada:(titulo:string)=>`Aceptaste ${titulo} con un cambio`,declinada:(titulo:string)=>`Declinaste ${titulo}`,
  },
- sobre:(titulo:string)=>`Sobre: ${titulo}`,plazo:(f:string)=>`Plazo: ${f}`,nuevaFecha:(f:string)=>`Nueva fecha: ${f}`,nota:(n:string)=>`“${n}”`,
+ plazo:(f:string)=>`Plazo: ${f}`,nuevaFecha:(f:string)=>`Nueva fecha: ${f}`,nota:(n:string)=>`“${n}”`,
  pidioNumero:"Te pidieron tu número. Ya está en tu perfil.",
  acuerdo:{acuerdo:(nombre:string)=>`${nombre} propone cambiar lo acordado`,acuerdo_vigente:()=>"El nuevo acuerdo del reparto ya rige",acuerdo_declinado:()=>"El reparto sigue como estaba acordado"} as Record<string,(nombre:string)=>string>,
  verEquilibrio:"Ver en Equilibrio",
@@ -1038,8 +1042,8 @@ export const avisosFamilia={
  aceptar:"Aceptar",ajustar:"Ajustar",declinar:"Declinar",archivar:"Archivar",
  aceptarDe:(t:string)=>`Aceptar: ${t}`,ajustarDe:(t:string)=>`Ajustar: ${t}`,declinarDe:(t:string)=>`Declinar: ${t}`,archivarDe:(t:string)=>`Archivar: ${t}`,
  leerTodo:"Marcar todo como leído",archivado:"Aviso archivado",reintentar:"Reintentar",
- ayudaAjustarTarea:"Te haces cargo con otra fecha, con una nota o con ambas.",ayudaAjustar:"Te haces cargo y dejas una nota para quien te lo propuso.",
- otraFecha:"Otra fecha",manana:"Mañana",en3Dias:"En 3 días",enUnaSemana:"En una semana",escribirNota:"Escribir una nota",tomarAsi:"Aceptar con este cambio",
+ ayudaAjustarTarea:"Te haces cargo, con otra fecha.",ayudaAjustar:"Te haces cargo y le llega una de estas frases a quien te lo propuso.",
+ otraFecha:"Otra fecha",manana:"Mañana",en3Dias:"En 3 días",enUnaSemana:"En una semana",frases:"Frase para acompañar",tomarAsi:"Aceptar con este cambio",
  noSePudo:"No se pudieron cargar tus avisos.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. Tu respuesta no se envió.",
  tomada:"Ya lo tiene otra persona.",noDisponible:"Ya no está disponible.",cambio:"Esto cambió mientras tanto. Mira cómo quedó.",
 };
@@ -1091,6 +1095,8 @@ export const equilibrio={
  quedar:"Quedar como titular",proponerA:(nombre:string)=>`Proponer a ${nombre}`,ayudaProponer:"Será titular cuando acepte.",
  quedaste:(titulo:string)=>`Quedaste como titular de ${titulo}`,propusiste:(titulo:string,nombre:string)=>`Propusiste ${titulo} a ${nombre}`,
  enviada:(nombre:string)=>`Propuesta enviada a ${nombre}.`,enviadaSinNombre:"Propuesta enviada.",teLaPropusieron:"Te la propusieron.",responder:"Responder en Avisos",
+ /** 4.8: en la cápsula de aviso cabe lo justo; la fila vuelve a quedar a la vista. */
+ enPausa:(desde:string)=>`Puedes volver a proponerlo desde el ${desde}.`,
  cambio:"Esto cambió mientras tanto. Mira cómo quedó.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. No se guardó.",reintentar:"Reintentar",
  noSePudo:"No se pudo cargar el reparto.",
  // «Cambiar lo acordado».

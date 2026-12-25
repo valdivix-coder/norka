@@ -20,7 +20,8 @@ import { diasSemana, type Recurrencia } from '@/core/contracts/recurrencia';
 import type { EdicionFamilia, PlantillaPropia } from '@/core/contracts/edicion-familia';
 import type { ResponsabilidadGestion, TareaGestion } from '@/core/contracts/gestion-familia';
 import type { GestionEnPantalla } from '@/lib/familia/gestion';
-import { gestionFamilia as m, interfaz as mi, plantillas } from '@/mensajes/es-CL';
+import { diaYMes } from '@/lib/familia/formato-entendi';
+import { gestionFamilia as m, interfaz as mi, plantillas, propuestaEnPausa } from '@/mensajes/es-CL';
 import s from '@/components/interfaz/interfaz.module.css';
 import e from './GestionFamilia.module.css';
 const minutos = [5, 15, 30, 60, 120];
@@ -138,7 +139,7 @@ function ObjetoEditable({ tipo, item, datos, familiaId, guardar, avisar,aviso,de
         return; enviar(true);avisar(m.guardando); if (!intento.current || intento.current.para !== paraId)
         intento.current = { para: paraId, id: crypto.randomUUID() }; try {
         const resultado = await proponerObjetoAccion(familiaId, datos.cuentaId, { objeto: tipo, objetoId: item.id, revision: item.revision, paraId, propuestaId: intento.current.id });
-        avisar(resultado.ok ? m.propuesta : m.error);
+        avisar(resultado.ok ? m.propuesta : 'desde' in resultado && resultado.desde ? propuestaEnPausa(item.titulo, diaYMes(resultado.desde), tipo === 'tarea') : m.error);
         if (resultado.ok) {
             ponerDestinatarioContacto(paraId);
             elegir(false);

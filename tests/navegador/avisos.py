@@ -7,7 +7,7 @@ OUT=Path(os.environ["NORKA_QA_OUT"]);URL=os.environ.get("NORKA_URL","http://127.
 c=ssl.create_default_context();c.check_hostname=False;c.verify_mode=ssl.CERT_NONE
 def propuesta(titulo):
     with urllib.request.urlopen("https://127.0.0.1:3193/qa/resolver",context=c) as r:d=json.loads(r.read())
-    t=next(x for x in d["tareas"] if x["titulo"]=="QA aviso "+titulo);return t,next(p for p in d["propuestas"] if p["tarea_id"]==t["id"])
+    t=next(x for x in d["tareas"]+d["responsabilidades"] if x["titulo"]=="QA aviso "+titulo);return t,next(p for p in d["propuestas"] if t["id"] in (p["tarea_id"],p.get("responsabilidad_id")))
 async def hasta(titulo,estado):
     for _ in range(80):
         if propuesta(titulo)[1]["estado"]==estado:return propuesta(titulo)
@@ -26,7 +26,7 @@ async def main():
         mensaje=page.locator("[data-aviso-respuesta]")
         # 1. La campana dice cuántos hay sin leer, con máximo «9+», y abre la pantalla.
         await page.goto(BASE+"/hoy")
-        campana=page.get_by_role("link",name="Avisos, 10 sin leer",exact=True)
+        campana=page.get_by_role("link",name="Avisos, 11 sin leer",exact=True)
         await expect(campana).to_be_visible();await expect(campana).to_have_text("9+")
         await campana.click();await expect(page.get_by_role("heading",name="Avisos",level=1)).to_be_visible()
         await expect(tarjeta("aceptar")).to_contain_text(f"{otra} te propone hacerte cargo de QA aviso aceptar")
@@ -46,15 +46,27 @@ async def main():
         await page.wait_for_timeout(5500);assert propuesta("aceptar")[1]["estado"]=="enviada"
         await boton("Aceptar","aceptar").click();await page.wait_for_timeout(3500);assert propuesta("aceptar")[1]["estado"]=="enviada"
         t,_=await hasta("aceptar","aceptada");assert t["ejecutor_id"]==INTEGRANTE_RESOLVER
-        # 4. Ajustar exige una fecha o una nota; lo que se envía es exactamente eso.
+        # 4. Ajustar una tarea exige otra fecha; no hay dónde escribir.
         await boton("Ajustar","ajustar").click();hoja=page.get_by_role("dialog");guardar=hoja.get_by_role("button",name="Aceptar con este cambio",exact=True)
-        await expect(guardar).to_be_disabled();await hoja.get_by_role("textbox",name="Otra fecha").or_(hoja.get_by_label("Otra fecha").and_(hoja.locator("input"))).fill("2027-01-05");await hoja.get_by_label("Escribir una nota").fill(" QA nota ")
+        await expect(hoja.locator("textarea,input:not([type=date])")).to_have_count(0)
+        await expect(guardar).to_be_disabled();await hoja.get_by_role("textbox",name="Otra fecha").or_(hoja.get_by_label("Otra fecha").and_(hoja.locator("input"))).fill("2027-01-05");await expect(guardar).to_be_enabled()
         await page.add_script_tag(path=os.environ["NORKA_AXE"]);v=await page.evaluate("async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id)");assert not v,v
         await page.screenshot(path=str(OUT/"avisos-42-ajustar-360.png"))
-        await guardar.click();await expect(tarjeta("ajustar")).to_contain_text("Nueva fecha: 5 de enero");await expect(tarjeta("ajustar")).to_contain_text("“QA nota”")
+        await guardar.click();await expect(tarjeta("ajustar")).to_contain_text("Nueva fecha: 5 de enero")
+        # 4.8: una responsabilidad se ajusta con una de dos frases fijas, sin fecha ni texto libre.
+        await boton("Ajustar","frase").click();await expect(hoja.locator("textarea,input")).to_have_count(0);await expect(guardar).to_be_disabled()
+        frases=hoja.get_by_role("group",name="Frase para acompañar").get_by_role("button");await expect(frases).to_have_text(["Me sirve tener los datos","Me sirve ver cómo se hace"])
+        await frases.nth(1).click();await expect(frases.nth(1)).to_have_attribute("aria-pressed","true");await frases.nth(1).click();await expect(guardar).to_be_disabled();await frases.nth(0).click()
+        for tema in ["claro","oscuro"]:
+            await page.evaluate("t=>document.documentElement.dataset.tema=t",tema)
+            v=await page.evaluate("async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21aa']}})).violations.map(v=>v.id)");assert not v,v
+            await page.screenshot(path=str(OUT/f"avisos-48-frase-{tema}-360.png"))
+        assert await page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+        await guardar.click();await expect(tarjeta("frase")).to_contain_text("“Me sirve tener los datos”")
         # 5. Declinar no pide motivo; otra respuesta envía antes la que esperaba.
         await boton("Declinar","declinar").click();await expect(page.get_by_role("dialog")).to_have_count(0)
-        t,q=await hasta("ajustar","ajustada");assert (t["plazo_fecha"],q["respuesta_nota"])==("2027-01-05","QA nota"),(t,q)
+        t,q=await hasta("ajustar","ajustada");assert (t["plazo_fecha"],q["respuesta_nota"])==("2027-01-05",None),(t,q)
+        t,q=await hasta("frase","ajustada");assert t["titular_id"]==INTEGRANTE_RESOLVER and q["respuesta_nota"]=="Me sirve tener los datos"
         # Al ir a otra pantalla de la app, lo que esperaba se envía enseguida.
         await page.get_by_role("navigation").get_by_role("link",name="Hoy",exact=True).click();await page.wait_for_url("**/hoy")
         t,q=await hasta("declinar","declinada");assert t["ejecutor_id"]!=INTEGRANTE_RESOLVER and q["respuesta_nota"] is None
@@ -78,7 +90,8 @@ async def main():
         await ctx.set_offline(True);await boton("Declinar","tomada").click()
         await expect(mensaje).to_contain_text("Sin conexión",timeout=8000);await expect(boton("Declinar","tomada")).to_be_visible();await ctx.set_offline(False)
         # 8. Respuestas a lo que propuse, con los textos fijos; archivar y recuperar.
-        await expect(tarjeta("respuesta tres")).to_contain_text(f"{otra} no puede tomarlo. Sigue sin titular.")
+        await expect(tarjeta("respuesta tres")).to_contain_text("Por ahora, QA aviso respuesta tres sigue como estaba.")
+        await expect(tarjeta("respuesta tres")).not_to_contain_text(otra)
         await expect(tarjeta("respuesta dos")).to_contain_text("“QA después de las seis”")
         uno=tarjeta("respuesta uno");await uno.get_by_role("button",name="Archivar").click();await expect(uno).to_have_count(0)
         await mensaje.get_by_role("button",name="Deshacer").click();await expect(uno).to_have_count(1)

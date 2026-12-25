@@ -1,12 +1,12 @@
 import {z} from "zod";
 import {fechaValida} from "../usecases/cambiar-tarea";
-import {LARGO_NOTA,MAXIMO_AVISOS,notaLimpia,respuestaInvalida,type AccionAvisos} from "../usecases/propuestas";
+import {MAXIMO_AVISOS,notaLimpia,respuestaInvalida,type AccionAvisos} from "../usecases/propuestas";
 
 // 4.1 · Lo único que el navegador puede pedir. Quién responde sale de la sesión, nunca de aquí.
 const respuesta=z.discriminatedUnion("respuesta",[
  z.strictObject({respuesta:z.literal("aceptada")}),
  z.strictObject({respuesta:z.literal("ajustada"),fecha:z.string().refine(fechaValida).nullable(),
-  nota:z.string().max(LARGO_NOTA*4).nullable().transform(notaLimpia)}),
+  nota:z.string().max(100).nullable().transform(notaLimpia)}),
  z.strictObject({respuesta:z.literal("declinada")}),
 ]);
 export const esquemaResponderPropuesta=z.strictObject({

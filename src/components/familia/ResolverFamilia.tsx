@@ -15,7 +15,7 @@ import { diaYMes } from '@/lib/familia/formato-entendi';
 import { movimientoReducido } from '@/lib/movimiento';
 import { sonar } from '@/data/sonidos';
 import { vibrar } from '@/data/haptica';
-import { resolver as m, pagos as mp } from '@/mensajes/es-CL';
+import { resolver as m, pagos as mp, propuestaEnPausa } from '@/mensajes/es-CL';
 import { HojaPago } from './PagoTarea';
 import s from '@/components/interfaz/interfaz.module.css';
 import e from './ResolverFamilia.module.css';
@@ -74,6 +74,15 @@ export function ResolverFamilia({ familiaId, datos, calma }: {
         try {
             const op = p.op;
             const r = 'cambio' in op ? await cambiarTareaAccion(familiaId, datos.cuentaId, { tareaId: op.tarea.id, revision: op.tarea.revision, cambio: op.cambio }) : await proponerObjetoAccion(familiaId, datos.cuentaId, { objeto: 'tarea', objetoId: op.tarea.id, revision: op.tarea.revision, paraId: op.para, propuestaId: op.id });
+            if (!r.ok && 'desde' in r && r.desde) {
+                // 4.8: no es una falla. La tarea vuelve a la cola para resolverla de otra forma.
+                pendiente.current = null;
+                resolver(v => v.filter(id => id !== op.tarea.id));
+                registrar(v => { const n = { ...v }; delete n[op.tarea.id]; return n; });
+                fallar(false);
+                avisar(propuestaEnPausa(op.tarea.titulo, diaYMes(r.desde), true));
+                return;
+            }
             if (!r.ok) {
                 fallar(true);
                 avisar(r.motivo === 'conflicto' || r.motivo === 'CONFLICTO_REVISION' ? m.conflicto : m.error);

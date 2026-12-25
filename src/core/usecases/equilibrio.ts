@@ -1,4 +1,4 @@
-import {calcularCarga,titularSugerido,ventanaCarga,type CargaFamilia,type IntegranteCarga,type TareaCarga} from "./carga";
+import {TOLERANCIA_PUNTOS,calcularCarga,titularSugerido,ventanaCarga,type CargaFamilia,type IntegranteCarga,type TareaCarga} from "./carga";
 import {fechaFamilia} from "./recurrencia";
 
 // 4.5 · Lo que muestra Equilibrio (§7.2). Describe el reparto: no ordena a las personas ni las compara.
@@ -58,13 +58,17 @@ export function calcularEquilibrio({integrantes,tareas,ambitos,personas,hoy,yo}:
 export type Traspaso={responsabilidadId:string;paraId:string};
 /** Lo que debe acercarse, sumando a todas las personas, para que valga la pena decirlo. */
 const MEJORA_MINIMA=2;
+/** 4.8 · Días en que la app no vuelve a sugerir por su cuenta un traspaso que se declinó. */
+export const DIAS_SIN_SUGERIR=60;
 /**
  * 4.6 · UNA sola sugerencia (§7.2): el traspaso de titular que más acerca el reparto a lo acordado, y solo fuera del margen.
  * Se vuelve a calcular la misma fórmula con otro titular; lo que cada persona hizo no cambia.
+ * Freno (4.8): al aceptar, las repeticiones que vienen también pasan a la otra persona. Si con eso quedara más de 10 puntos
+ * sobre lo acordado, no se sugiere: daría vuelta el desequilibrio en vez de acercarlo.
  */
 export function sugerirTraspaso({integrantes,tareas,responsabilidades,hoy,excluidos=[]}:{
  integrantes:readonly IntegranteCarga[];tareas:readonly TareaEquilibrio[];responsabilidades:readonly {id:string;titularId:string|null}[];hoy:string;
- /** Traspasos que ya se declinaron en la ventana: no se insiste. */
+ /** Traspasos que ya se declinaron hace menos de DIAS_SIN_SUGERIR: no se insiste. */
  excluidos?:readonly Traspaso[];
 }):Traspaso|null{
  const actual=calcularCarga(integrantes,tareas,hoy),cor=actual.corresponsables;
@@ -77,7 +81,10 @@ export function sugerirTraspaso({integrantes,tareas,responsabilidades,hoy,exclui
   for(const {id} of cor){
    if(id===r.titularId||excluidos.some(x=>x.responsabilidadId===r.id&&x.paraId===id))continue;
    const d=distancia(calcularCarga(integrantes,tareas.map(t=>t.responsabilidadId===r.id?{...t,titularId:id}:t),hoy));
-   if(d<menor-1e-9||(!mejor&&d<=menor)){menor=d;mejor={responsabilidadId:r.id,paraId:id};}
+   if(!(d<menor-1e-9||(!mejor&&d<=menor)))continue;
+   const siLaHace=calcularCarga(integrantes,tareas.map(t=>t.responsabilidadId!==r.id?t:{...t,titularId:id,cerradaPor:t.cerradaPor===r.titularId?id:t.cerradaPor}),hoy);
+   if(siLaHace.corresponsables.some(c=>c.id===id&&c.diferencia!>TOLERANCIA_PUNTOS))continue;
+   menor=d;mejor={responsabilidadId:r.id,paraId:id};
   }
  }
  return mejor;

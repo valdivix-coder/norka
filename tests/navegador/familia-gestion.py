@@ -54,6 +54,13 @@ async def main():
         await expect(hoja.get_by_role('status')).to_contain_text('Propuesta enviada',timeout=12000)
         assert estado()['responsabilidades'][0]['titular_id']==INTEGRANTE_GESTION
         assert len(estado()['propuestas'])==1
+        # 4.8: si la declinan, no se puede insistir con lo mismo.
+        await ctx.request.post(f'https://127.0.0.1:3193/qa/declinar?familia={FAMILIA_GESTION}',data={})
+        await hoja.get_by_role('button',name='Proponer a…',exact=True).click()
+        await hoja.get_by_role('button',name='QA Luz',exact=True).click()
+        await expect(hoja.get_by_role('status')).to_contain_text('Por ahora, QA ordenar terraza sigue como estaba. Puedes volver a proponerlo desde el ',timeout=12000)
+        await hoja.get_by_role('status').scroll_into_view_if_needed();await page.screenshot(path=str(OUT/'familia-48-pausa-360.png'))
+        assert len(estado()['propuestas'])==1
         r['controles'].append('Anillos por persona/ámbito; edición en hoja sin anidarlas; título, esfuerzo y recurrencia; pausa/Deshacer; propuesta con Deshacer previo y sin reasignación')
         await hoja.get_by_role('button',name='Guardar como plantilla propia',exact=True).click()
         await expect(hoja.get_by_role('status')).to_contain_text('Cambio guardado')

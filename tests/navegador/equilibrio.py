@@ -102,6 +102,13 @@ async def main():
         assert titular("QA controles médicos") is None,"Proponer cambió el titular"
         await page.reload();await expect(page.get_by_text("Propuesta enviada a QA Luz.")).to_have_count(2);await expect(medicos).to_have_count(0)
         r["controles"].append("Proponer: una propuesta, el titular no cambia y no se vuelve a ofrecer")
+        # 4.8: si lo declina, la sugerencia no vuelve y proponer lo mismo dice desde cuándo se puede. No se envía otra propuesta.
+        await ctx.request.post("https://127.0.0.1:3193/qa/declinar?familia="+fam,data={});await page.reload()
+        await expect(medicos).to_be_visible();await expect(page.get_by_text("Traspasar QA colaciones a QA Luz")).to_have_count(0)
+        await medicos.click();await hoja.get_by_role("button",name="Proponer a QA Luz",exact=True).click()
+        await expect(aviso).to_contain_text("Puedes volver a proponerlo desde el ",timeout=9000)
+        await expect(medicos).to_be_visible();assert len(base_qa(fam)["propuestas"])==2;await page.screenshot(path=str(OUT/"equilibrio-48-pausa-360.png"))
+        r["controles"].append("Lo declinado descansa: no se vuelve a sugerir ni a enviar")
         # Conmigo: rige enseguida. Sin conexión se dice y se puede reintentar.
         await basura.click();await hoja.get_by_role("button",name="QA Mar (tú)",exact=True).click()
         await hoja.get_by_role("button",name="Quedar como titular",exact=True).click()
