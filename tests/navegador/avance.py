@@ -43,6 +43,8 @@ async def main():
         await expect(detalle.get_by_role("heading",name="Sin persona a cargo")).to_be_visible()
         for fuera in ["Tarea descartada","Captura sin confirmar","Fuera de la semana"]:
             await expect(page.get_by_text(fuera)).to_have_count(0)
+        # Con la página ya cargada. Antes de eso el toque también lleva a la lista, pero Next.js reescribe la dirección al terminar de cargar y le quita la marca.
+        await page.wait_for_load_state("networkidle")
         await semana.get_by_role("link",name="Avance de la familia: 1 de 4").click()
         await expect(page).to_have_url(f"{URL}/familia/{FAMILIA_AVANCE}/hoy#avance-detalle")
         await expect(page.get_by_role("heading",name="Lo que cuenta esta semana")).to_be_in_viewport()

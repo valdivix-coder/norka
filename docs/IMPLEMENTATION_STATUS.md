@@ -8,6 +8,7 @@ La propietaria pidió seguir avanzando «mientras tanto» con «lo que considere
 - **Cambiar lo acordado.** El mismo reparto declinado descansa 30 días; otro se puede proponer enseguida. Migración `0034`, sin aplicar. Reglas: [DECISION-4-8](fases/DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
 - **Fase 5 preparada en papel.** Orden en seis bloques, ocho hallazgos y la lista de un año escrita a mano: [PREPARACION-FASE-5](fases/PREPARACION-FASE-5.md). La fase no ha empezado.
 - **Evidencia.** Arnés 1368/1368, tipos y estilo en verde; 52 verificaciones SQL en PostgreSQL local; `plantillas.py`, `equilibrio.py`, `familia-gestion.py`, `avisos.py` e `hidratacion.py`. `0031_prueba.sql` cambió de porcentajes y comprueba lo mismo.
+- **Prueba inestable, resuelta.** `avance.py` falló en GitHub: tocaba el anillo antes de que Hoy terminara de cargar. La persona llega igual a su lista; solo se perdía la marca en la dirección. Ahora espera la carga y comprueba lo mismo: con el procesador normal y cuatro veces más lento, de 3 y 10 fallas en 10 intentos a 0 y 0.
 - **Límites.** Sin tocar producción, la base real, Gemini ni datos familiares. El 43 % no cambia.
 
 **Sigue:** autorización para publicar y aplicar `0034`. De la propietaria: la página de prueba, 4.7, los dos teléfonos y «apruebo la fase 4». Vuelta atrás: `git revert`.
