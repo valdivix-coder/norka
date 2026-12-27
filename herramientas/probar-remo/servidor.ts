@@ -74,7 +74,7 @@ export function crearServidor(escena:Escena,notificar:(n:Notificacion)=>void){
  tarea("Sacar el reciclaje",PABLO,HOGAR,"Hogar",hoy(),{plazo_hora:"20:00"});
  tarea("Supermercado",ANA,HOGAR,"Compras",sumarDias(hoy(),2),{responsabilidad_id:RESPONSABILIDAD.supermercado,ocurrencia:sumarDias(hoy(),2),minutos:60});
  const propuestas:Propuesta[]=[],avisos:AvisoGuardado[]=[];
- let acuerdo:{id:string;de:string;partes:Parte[];aceptaron:string[]}|null=null;
+ let acuerdo:{id:string;de:string;partes:Parte[];aceptaron:string[]}|null=null,repartosDeclinados:{de:string;partes:Parte[];cuando:string}[]=[];
 
  const integrante=(id:string|null)=>PERSONAS.find(p=>p.id===id);
  const deQuien=(quien:Quien)=>PERSONAS.find(p=>p.quien===quien)!;
@@ -202,6 +202,9 @@ export function crearServidor(escena:Escena,notificar:(n:Notificacion)=>void){
   if(!d.success)return {ok:false,motivo:"datos"};
   if(acuerdo)return acuerdo.id===d.data.id?{ok:true,estado:"enviado"}:{ok:false,motivo:"en_espera"};
   if(mismoAcuerdo(d.data.partes,[...cuota].map(([id,proporcion])=>({id,proporcion}))))return {ok:false,motivo:"cambio"};
+  // 0034: el mismo reparto, recién declinado, descansa 30 días.
+  const no=repartosDeclinados.filter(r=>r.de===yo&&mismoAcuerdo(r.partes,d.data.partes)).at(-1),desde=no&&sumarDias(fechaFamilia(Date.parse(no.cuando)),30);
+  if(desde&&desde>hoy())return {ok:false,motivo:"en_pausa",desde};
   acuerdo={id:d.data.id,de:yo,partes:d.data.partes,aceptaron:[yo]};
   for(const p of PERSONAS)if(p.id!==yo)avisar(p.id,yo,"acuerdo");
   return {ok:true,estado:"enviado"};
@@ -213,7 +216,8 @@ export function crearServidor(escena:Escena,notificar:(n:Notificacion)=>void){
   if(!a||a.id!==id||(respuesta==="retirar")!==(a.de===yo))return {ok:false,motivo:"cambio"};
   const estado=respuesta==="aceptar"?"vigente":respuesta==="declinar"?"declinado":"retirado";
   acuerdo=null;
-  if(estado==="vigente")for(const p of a.partes)cuota.set(p.id,p.proporcion);
+  if(estado==="vigente"){repartosDeclinados=[];for(const p of a.partes)cuota.set(p.id,p.proporcion);}
+  if(estado==="declinado")repartosDeclinados.push({de:a.de,partes:a.partes,cuando:ahora()});
   for(const x of avisos)if(x.tipo==="acuerdo"){x.leido=true;if(estado==="retirado")x.archivado=true;}
   if(estado!=="retirado")for(const p of a.partes)if(p.id!==yo)avisar(p.id,null,"acuerdo_"+estado);
   return {ok:true,estado};

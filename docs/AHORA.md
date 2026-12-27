@@ -1,5 +1,17 @@
 # Ahora
 
+## 27-dic-2026 UTC · Avance sin depender de la propietaria · sin publicar
+
+La propietaria pidió seguir avanzando «mientras tanto» con «lo que consideres más estratégico según el plan».
+
+- **Plantillas.** La franja «Saltar» ya no tapa el resplandor de la cabecera. Además, al bajar quedaban 12 px por donde se asomaba la lista; ya no.
+- **Cambiar lo acordado.** El mismo reparto declinado descansa 30 días; otro se puede proponer enseguida. Migración `0034`, sin aplicar. Reglas: [DECISION-4-8](fases/DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
+- **Fase 5 preparada en papel.** Orden en seis bloques, ocho hallazgos y la lista de un año escrita a mano: [PREPARACION-FASE-5](fases/PREPARACION-FASE-5.md). La fase no ha empezado.
+- **Evidencia.** Arnés 1368/1368, tipos y estilo en verde; 52 verificaciones SQL en PostgreSQL local; `plantillas.py`, `equilibrio.py`, `familia-gestion.py`, `avisos.py` e `hidratacion.py`. `0031_prueba.sql` cambió de porcentajes y comprueba lo mismo.
+- **Límites.** Sin tocar producción, la base real, Gemini ni datos familiares. El 43 % no cambia.
+
+**Sigue:** autorización para publicar y aplicar `0034`. De la propietaria: la página de prueba, 4.7, los dos teléfonos y «apruebo la fase 4». Vuelta atrás: `git revert`.
+
 ## 25-dic-2026 UTC · Página para probar lo construido en la fase 4
 
 La propietaria pidió «un artefacto que me permita probar directamente las funciones que se construyeron para poder evaluar y responder».
@@ -9,7 +21,7 @@ La propietaria pidió «un artefacto que me permita probar directamente las func
 - **Evidencia.** Las ocho pruebas completas en 320, 360, 390 y 1280 px dentro de un marco restringido; «Deshacer», cambio de teléfono a medio envío y cambio de prueba a medio envío; respuestas guardadas y aviso si no se pueden guardar; axe 0 en 320, 390 y 1280 px; una mirada en el visor de claude.ai. Arnés, tipos y estilo en verde.
 - **Corregido al revisar.** Un comentario podía guardarse en la prueba siguiente; ya no.
 - **Límites.** No reemplaza la prueba 4.7 con 5 personas, el aviso real entre dos teléfonos ni «apruebo la fase 4». El 43 % no cambia. NO VERIFICADO en un iPhone real.
-- **Hallazgo menor en remo, sin corregir.** En Plantillas, la franja fija de «Saltar» deja un rectángulo oscuro sobre el resplandor del encabezado (`PlantillasFamilia.module.css`, `.saltar`).
+- **Hallazgo menor en remo, corregido el 27-dic.** En Plantillas, la franja fija de «Saltar» deja un rectángulo oscuro sobre el resplandor del encabezado (`PlantillasFamilia.module.css`, `.saltar`).
 
 **Sigue:** la propietaria evalúa y escribe «ya evalué»; se leen sus respuestas y se proponen los ajustes. Vuelta atrás: borrar `herramientas/probar-remo`.
 

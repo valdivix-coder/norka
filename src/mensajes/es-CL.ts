@@ -1105,5 +1105,5 @@ export const equilibrio={
  propusisteAcuerdo:"Propusiste un cambio.",proponeAcuerdo:(nombre:string)=>`${nombre} propone un cambio.`,aceptasteAcuerdo:"Aceptaste.",
  aceptarAcuerdo:"Aceptar el cambio",declinarAcuerdo:"Declinar",retirar:"Retirar propuesta",
  respondiste:{aceptar:"Aceptaste el cambio",declinar:"Declinaste el cambio",retirar:"Retiraste la propuesta"},
- rige:"El nuevo acuerdo ya rige.",yaHayUno:"Ya hay un cambio en espera de respuesta.",
+ rige:"El nuevo acuerdo ya rige.",yaHayUno:"Ya hay un cambio en espera de respuesta.",repartoEnPausa:(desde:string)=>`Puedes volver a proponer este reparto desde el ${desde}.`,
 };

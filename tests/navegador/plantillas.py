@@ -21,6 +21,18 @@ async def main():
             await expect(page).to_have_url(base+"/plantillas")
             await expect(page.get_by_role("heading",name="Plantillas",exact=True)).to_be_visible()
             await expect(page.get_by_role("navigation",name="Navegación principal")).not_to_be_visible()
+            # «Saltar» no tapa el resplandor de la cabecera al abrir; al bajar tiene fondo, para que la lista no se lea debajo.
+            franja=page.get_by_role("main").get_by_role("link",name="Saltar",exact=True)
+            async def alfa():
+                # Opacidad del fondo de la franja: 0 es transparente y 1 es sólido.
+                return await franja.evaluate("n=>{const c=getComputedStyle(n.parentElement).backgroundColor,p=/\\/ ([\\d.]+)\\)$/.exec(c)??/^rgba\\(.*, ([\\d.]+)\\)$/.exec(c);return p?Number(p[1]):1}")
+            assert await alfa()==0,await alfa()
+            await page.evaluate("window.scrollTo(0,400)");await page.wait_for_timeout(200);assert await alfa()==1,await alfa()
+            # Queda pegada a la cabecera ya recogida: entre las dos no se asoma la lista.
+            hueco=await franja.evaluate("n=>{const f=n.parentElement.getBoundingClientRect(),c=[...document.querySelectorAll('header *')].find(x=>getComputedStyle(x).position==='absolute'&&getComputedStyle(x).backdropFilter!=='none').getBoundingClientRect();return Math.abs(f.top-c.bottom)}");assert hueco<=1,hueco
+            await page.screenshot(path=str(OUT/f"plantillas-{'varios' if varios else 'unico'}-saltar-abajo.png"));await page.evaluate("window.scrollTo(0,0)");await page.wait_for_timeout(200)
+            await page.screenshot(path=str(OUT/f"plantillas-{'varios' if varios else 'unico'}-saltar-arriba.png"))
+            resultado["controles"].append("«Saltar»: sin rectángulo arriba y con fondo al bajar")
             grupo=page.get_by_role("region",name="El hogar",exact=True)
             fila=grupo.locator('[data-plantilla="hogar.aseo"]')
             boton=fila.get_by_role("button",name="Activar Aseo para El hogar",exact=True)

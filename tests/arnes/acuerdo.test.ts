@@ -2,7 +2,7 @@ import {describe,expect,it,vi} from "vitest";
 import {cambiarParte,divisionCercana,mismoAcuerdo,moverDivision,partesValidas} from "../../src/core/usecases/acuerdo";
 import {esquemaProponerAcuerdo,esquemaResponderAcuerdo} from "../../src/core/contracts/acuerdo";
 import {ErrorAcuerdo,leerAcuerdo,proponerAcuerdo,responderAcuerdo} from "../../src/data/acuerdo-supabase";
-import {avisosFamilia} from "../../src/mensajes/es-CL";
+import {avisosFamilia,equilibrio} from "../../src/mensajes/es-CL";
 const id=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,"0")}`,p=(n:number,proporcion:number)=>({id:id(n),proporcion});
 const conexion={url:"https://qa.invalid",claveServicio:"qa",familiaId:id(1),cuentaId:id(2)};
 const con=(valor:unknown,ok=true)=>vi.fn(async()=>({ok,json:async()=>valor}) as Response);
@@ -35,6 +35,12 @@ describe("4.5 · cambiar lo acordado",()=>{
   for(const [mensaje,motivo] of [["YA_HAY_UNO","en_espera"],["ACUERDO_VENCIDO","cambio"],["otra cosa","conexion"]])
    await expect(responderAcuerdo({...conexion,solicitar:con({message:mensaje},false)},{id:id(9),respuesta:"aceptar"})).rejects.toEqual(new ErrorAcuerdo(motivo as "cambio"));
   await expect(responderAcuerdo({...conexion,solicitar:con({id:id(8),estado:"vigente"})},{id:id(9),respuesta:"aceptar"})).rejects.toThrow("ACUERDO_conexion");
+ });
+ it("el mismo reparto declinado descansa: llega el día en que vuelve, sin la fecha no se inventa",async()=>{
+  const pedir=(cuerpo:unknown)=>proponerAcuerdo({...conexion,solicitar:con(cuerpo,false)},{id:id(9),partes:[p(3,60),p(4,40)]}).catch(e=>[e.motivo,e.desde]);
+  expect(await pedir({message:"ACUERDO_EN_PAUSA",details:"2027-01-24"})).toEqual(["en_pausa","2027-01-24"]);
+  for(const details of [undefined,null,"24 de enero","2027-02-30"])expect(await pedir({message:"ACUERDO_EN_PAUSA",details})).toEqual(["conexion",undefined]);
+  expect(equilibrio.repartoEnPausa("24 de enero")).toBe("Puedes volver a proponer este reparto desde el 24 de enero.");
  });
  it("el aviso de un cambio declinado no dice quién lo declinó",()=>{expect(avisosFamilia.acuerdo.acuerdo_declinado("Pablo")).not.toContain("Pablo");});
 });

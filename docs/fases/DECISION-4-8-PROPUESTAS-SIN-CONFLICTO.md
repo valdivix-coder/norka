@@ -50,6 +50,23 @@ Con `0033` aplicada, un teléfono que conserve la versión anterior no podrá gu
 
 ## Límites y pendientes
 
-- «Cambiar lo acordado» aún permite repetir el mismo reparto justo después de un «no». Decisión en PLAN-ESTRATEGICO §5.
+- «Cambiar lo acordado» aún permite repetir el mismo reparto justo después de un «no» en lo publicado. Resuelto en `0034`, sin publicar: ver abajo.
 - NO VERIFICADO: cómo se siente en dos teléfonos reales. Se comprueba junto con la prueba del aviso.
 - Vuelta atrás: `git revert`. La base, con otra migración que repita `0016` y `0026`; la columna puede quedar y no se borran filas.
+
+## Complemento · el mismo reparto descansa · 27-dic-2026
+
+**Construido y probado; no publicado ni aplicado en la base real.** Sigue la recomendación de PLAN-ESTRATEGICO §5.
+
+| Tema | Regla |
+|---|---|
+| Qué descansa | Solo el reparto idéntico que yo propuse y se declinó, por 30 días |
+| Qué no descansa | Otros porcentajes, lo que retiré y lo que propone la otra persona |
+| Excepción | Si después empezó a regir otro acuerdo, ya se puede volver a proponer |
+| Lo que ve quien insiste | «Puedes volver a proponer este reparto desde el [día].» No dice quién declinó |
+
+- **Base:** `0034` reemplaza solo `proponer_acuerdo`, con la misma firma y permisos. No toca filas.
+- **Orden al publicar:** primero la app, después `0034`. Con la base actual, la app nueva funciona igual que hoy.
+- **Prueba adaptada:** `0031_prueba.sql` repetía el reparto declinado para probar el aviso de «ya rige»; ahora usa otro. Comprueba lo mismo.
+- **Evidencia:** `0034_prueba.sql` (días 29 y 30, repetición, privacidad y otro acuerdo vigente); las 52 verificaciones pasan en PostgreSQL 16 local; `equilibrio.py`, con axe en claro y oscuro.
+- **Vuelta atrás:** otra migración con el cuerpo de `0029`.

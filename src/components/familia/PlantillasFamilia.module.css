@@ -2,7 +2,8 @@
 .pantalla { padding-bottom:calc(var(--e-6) + env(safe-area-inset-bottom)); }
 /* La nueva ruta es subpantalla: ocultar exclusivamente la barra hermana del main que la contiene. */
 :global(main):has(> .pantalla) + :global(nav) { display:none; }
-.saltar { position:sticky; top:calc(var(--cabecera-alta) + env(safe-area-inset-top)); z-index:var(--capa-barra); background:var(--fondo); display:flex; justify-content:flex-end; }
+/* Transparente arriba, para no tapar el resplandor; se cubre y sube al mismo tiempo que la cabecera, que se recoge 12 de sus 56 px. */
+.saltar { position:sticky; top:calc((var(--cabecera-alta) + env(safe-area-inset-top)) * (1 - var(--recogida,0) * 12 / 56)); z-index:var(--capa-barra); background:color-mix(in srgb,var(--fondo) calc(var(--recogida,0) * 100%),transparent); display:flex; justify-content:flex-end; }
 .filaPlantilla { padding-block:var(--e-3); display:grid; gap:var(--e-2); }
 .contenidoFila { display:flex; gap:var(--e-3); align-items:center; min-height:var(--alto-fila); flex-wrap:wrap; }
 .datos { display:grid; gap:var(--e-1); flex:1; min-width:0; overflow-wrap:anywhere; }

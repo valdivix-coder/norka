@@ -30,7 +30,8 @@ do $$declare c uuid[]:='{}';i uuid[]:='{}';x uuid;f uuid;n int;h text;q uuid;v j
  g:=gen_random_uuid();if not public.reservar_envio(f,i[1],g,array[v->0->>'clave'],true) then raise exception 'QA_0031_RESERVA';end if;
  perform public.cerrar_envio(i[1],g,true,null);if public.hay_envios_telefono(mediodia) then raise exception 'QA_0031_REPITE';end if;
  -- 5. Aceptada: avisa que rige. Si cambian los corresponsables, una propuesta abierta deja de avisarse.
- q:=gen_random_uuid();perform public.proponer_acuerdo(f,c[1],q,jsonb_build_object(i[1],60,i[2],40));perform public.responder_acuerdo(f,c[2],q,'aceptar');
+ -- Es otro reparto: desde 0034, el que se acaba de declinar descansa 30 días.
+ q:=gen_random_uuid();perform public.proponer_acuerdo(f,c[1],q,jsonb_build_object(i[1],65,i[2],35));perform public.responder_acuerdo(f,c[2],q,'aceptar');
  select jsonb_agg(p||jsonb_build_object('para',e->>'integrante_id')) into v from jsonb_array_elements(public.leer_pendientes_telefono(now())) e,jsonb_array_elements(e->'pendientes') p;
  if jsonb_array_length(v)<>1 or v->0->>'para'<>i[1]::text or v->0->>'tipo'<>'acuerdo_vigente' then raise exception 'QA_0031_VIGENTE %',v;end if;
  update public.avisos set leido_en=now() where familia_id=f;

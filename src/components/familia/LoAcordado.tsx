@@ -8,6 +8,7 @@ import {cambiarParte,divisionCercana,mismoAcuerdo,moverDivision,partesValidas,su
 import {vibrar,vibrarDeshacer,vibrarPaso} from "@/data/haptica";
 import {sonar} from "@/data/sonidos";
 import type {IntegranteEnEquilibrio} from "@/lib/familia/equilibrio-presentacion";
+import {diaYMes} from "@/lib/familia/formato-entendi";
 import {equilibrio as m,interfaz as mi} from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import {Barra,colorDe} from "./BarraReparto";
@@ -24,8 +25,9 @@ export function LoAcordado({familiaId,cuentaId,yo,partes,integrantes,acuerdo}:{
  const [cambiando,cambiar]=useState(false),[aviso,avisar]=useState<Aviso|null>(null),[elegida,elegir]=useState<RespuestaAcuerdo|null>(null);
  const [recibido,recibir]=useState(acuerdo);
  if(recibido!==acuerdo){recibir(acuerdo);elegir(null);}
- function fallo(motivo:string){
+ function fallo(motivo:string,desde?:string){
   elegir(null);
+  if(desde){avisar({texto:m.repartoEnPausa(diaYMes(desde))});return;}
   avisar({texto:motivo==="conexion"?navigator.onLine?m.errorGuardar:m.sinConexion:motivo==="en_espera"?m.yaHayUno:m.cambio});
   if(motivo!=="conexion")router.refresh();
  }
@@ -62,7 +64,7 @@ export function LoAcordado({familiaId,cuentaId,yo,partes,integrantes,acuerdo}:{
      const r=await proponerAcuerdoAccion(familiaId,cuentaId,{id,partes:nuevas});
      if(!r.ok&&r.motivo==="conexion")return false;
      cambiar(false);
-     if(r.ok){vibrar();sonar("acuerdo");router.refresh();}else fallo(r.motivo);
+     if(r.ok){vibrar();sonar("acuerdo");router.refresh();}else fallo(r.motivo,r.desde);
      return true;
     }catch{return false;}
    }}/>

@@ -352,6 +352,7 @@ def normalizar_gestion():
 
 # 4.5: un cambio de lo acordado en espera por familia.
 acuerdos_qa={}
+acuerdos_declinados=[]
 # Registro de llamadas a cambiar_tarea y falla programada: así la prueba comprueba cuándo se envía cada cambio.
 llamadas_cambio=[]
 fallas_cambio=[]
@@ -592,7 +593,11 @@ class REST(BaseHTTPRequestHandler):
         if ruta.path == "/qa/acuerdo":
             # La otra persona propone: así se prueba responder con una sola sesión.
             with lock:
-                fam=parse_qs(ruta.query)["familia"][0];cor=[i["id"] for i in tablas["integrantes"] if i["familia_id"]==fam and i["participacion"]=="corresponsable"]
+                fam=parse_qs(ruta.query)["familia"][0]
+                if "declinar" in ruta.query:
+                    # La otra persona declina lo que está en espera.
+                    a=acuerdos_qa.pop(fam);acuerdos_declinados.append((fam,a["de_id"],sorted(a["partes"].items())));self.responder_json(200,{});return
+                cor=[i["id"] for i in tablas["integrantes"] if i["familia_id"]==fam and i["participacion"]=="corresponsable"]
                 acuerdos_qa[fam]=dict(id=str(uuid.uuid4()),de_id=cor[1],partes={cor[0]:40,cor[1]:60},si={cor[1]})
                 tablas["avisos"].append(dict(id=str(uuid.uuid4()),familia_id=fam,para_id=cor[0],de_id=cor[1],tipo="acuerdo",objeto_tipo="acuerdo",objeto_id=acuerdos_qa[fam]["id"],leido_en=None,creado_en=datetime.now(timezone.utc).isoformat()))
             self.responder_json(200,{});return
@@ -763,7 +768,7 @@ class REST(BaseHTTPRequestHandler):
                 if accion=="quitar_suscripcion":telefonos_qa.pop(d["p_endpoint"],None)
                 self.responder_json(200,dict(ajustes_telefono) if "ajustes" in accion else None);return
         if self.path in ("/rest/v1/rpc/leer_acuerdo","/rest/v1/rpc/proponer_acuerdo","/rest/v1/rpc/responder_acuerdo"):
-            # Mismas reglas que la 0029, que se prueba aparte en PostgreSQL.
+            # Mismas reglas que la 0029 y la 0034, que se prueban aparte en PostgreSQL.
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));accion=self.path.rsplit("/",1)[1]
             with lock:
                 cor=[i for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"] and i.get("participacion")=="corresponsable"]
@@ -771,6 +776,8 @@ class REST(BaseHTTPRequestHandler):
                 if accion=="leer_acuerdo":self.responder_json(200,a and yo and dict(id=a["id"],de_id=a["de_id"],partes=a["partes"],acepte=yo in a["si"]));return
                 if accion=="proponer_acuerdo":
                     if a:self.responder_json(400,{"message":"YA_HAY_UNO"});return
+                    if (d["p_familia"],yo,sorted(d["p_partes"].items())) in acuerdos_declinados:
+                        self.responder_json(400,{"message":"ACUERDO_EN_PAUSA","details":(HOY_CHILE+timedelta(days=30)).isoformat()});return
                     acuerdos_qa[d["p_familia"]]=dict(id=d["p_id"],de_id=yo,partes=d["p_partes"],si={yo});self.responder_json(200,dict(id=d["p_id"],estado="enviado"));return
                 if not a or a["id"]!=d["p_id"]:self.responder_json(400,{"message":"ACUERDO_NO_ENCONTRADO"});return
                 estado={"retirar":"retirado","declinar":"declinado"}.get(d["p_respuesta"])
@@ -778,6 +785,7 @@ class REST(BaseHTTPRequestHandler):
                     a["si"].add(yo);estado="vigente" if a["si"]==set(a["partes"]) else "enviado"
                     if estado=="vigente":
                         for i in cor:i["cuota_objetivo"]=a["partes"][i["id"]]
+                if estado=="declinado":acuerdos_declinados.append((d["p_familia"],a["de_id"],sorted(a["partes"].items())))
                 if estado!="enviado":acuerdos_qa.pop(d["p_familia"])
                 self.responder_json(200,dict(id=d["p_id"],estado=estado));return
         if self.path == "/rest/v1/rpc/proponer_objeto":

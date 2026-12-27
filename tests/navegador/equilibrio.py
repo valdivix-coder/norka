@@ -151,6 +151,16 @@ async def main():
         await expect(page.get_by_text("Acordado: 50 / 50 · margen de 10 %",exact=True)).to_be_visible()
         await zona.get_by_role("button",name="Retirar propuesta",exact=True).click();await expect(zona.get_by_role("status")).to_contain_text("Retiraste la propuesta")
         await expect(cambiar).to_be_visible(timeout=9000)
+        # Lo mismo, recién declinado, descansa: se dice desde cuándo, sin error y sin enviarlo. Otro reparto sí se puede.
+        async def proponer(n):
+            await cambiar.click();await hoja.get_by_label("QA Mar",exact=True).fill(n);await enviar.click()
+        await proponer("55");await expect(zona.get_by_text("Propusiste un cambio.")).to_be_visible()
+        await ctx.request.post("https://127.0.0.1:3193/qa/acuerdo?declinar&familia="+fam,data={});await page.reload();await expect(cambiar).to_be_visible()
+        await proponer("55");await expect(page.get_by_text(re.compile(r"^Puedes volver a proponer este reparto desde el \d+ de [a-z]+\.$"))).to_be_visible();await expect(hoja).to_have_count(0)
+        await expect(zona.get_by_text("Propusiste un cambio.")).to_have_count(0);await revisar(page,"acuerdo-en-pausa")
+        await proponer("60");await expect(zona.get_by_text("Propusiste un cambio.")).to_be_visible()
+        await zona.get_by_role("button",name="Retirar propuesta",exact=True).click();await expect(zona.get_by_role("status")).to_contain_text("Retiraste la propuesta");await expect(cambiar).to_be_visible(timeout=9000)
+        r["controles"].append("Cambiar lo acordado: el mismo reparto declinado descansa y otro no")
         async def propone():await ctx.request.post("https://127.0.0.1:3193/qa/acuerdo?familia="+fam,data={})
         await propone();await page.goto(f"{URL}/familia/{fam}/avisos")
         await expect(page.get_by_text("QA Luz propone cambiar lo acordado")).to_be_visible();await page.get_by_role("link",name="Ver en Equilibrio",exact=True).click()
