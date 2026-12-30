@@ -24,3 +24,13 @@ A pedido de la propietaria, cada persona recibe un PDF por WhatsApp y responde e
 - **El criterio no cambia:** 5 de 5 explican qué muestra; ninguna lo llama «nota» o «castigo».
 - **Límite:** sin observador no se puede repreguntar. Una respuesta incompleta se marca «No» o «Duda», no se interpreta a favor.
 - **Audios:** quedan en el teléfono de la propietaria. No se guardan en el repositorio ni en remo.
+
+## Material al día (30-dic-2026)
+
+El 24-dic cambiaron los colores de las personas y la barra de lo acordado, y el PDF del 23-dic seguía mostrando la pantalla anterior. Se rehízo con la pantalla actual.
+
+- **PDF nuevo:** `prueba-4-7/tu-opinion-en-un-audio.pdf`, 5 páginas para teléfono, con la pantalla completa en tres partes. Las tres preguntas y el criterio son los mismos.
+- **Para volver a hacerlo:** `herramientas/prueba-4-7/foto.py` toma la pantalla real con una familia inventada y `pdf.py` arma el documento. Si Equilibrio cambia otra vez, se rehace.
+- **Planilla de toques:** una página privada (`herramientas/cierre-fase-4`) reemplaza a `remo-planilla-audios.pdf`. Guarda por número, sin nombres ni audios. «Algo parecido» queda por revisar con la palabra exacta; la página no decide esos casos ni aprueba la fase.
+- **Ya no se usan:** `remo-prueba-equilibrio-guion-y-planilla.pdf` (pantalla anterior) ni `remo-planilla-audios.pdf`. Se conservan como registro.
+- **Si alguien ya respondió con el PDF anterior:** esa respuesta no cuenta para esta pantalla y se registra aparte. NO VERIFICADO si se alcanzó a enviar; lo sabe la propietaria.

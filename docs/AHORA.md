@@ -1,5 +1,16 @@
 # Ahora
 
+## 30-dic-2026 UTC · Cierre de la fase 4, más fácil · sin publicar en remo
+
+La propietaria autorizó seguir con «la tarea pertinente más estratégica» y pidió que se le explicara el descanso de 30 días. Se le explicó; `0034` sigue sin publicar ni aplicar hasta que confirme.
+
+- **Hallazgo.** El PDF para las 5 personas mostraba la pantalla del 23-dic, anterior al cambio de colores y de barra. Se rehízo con la pantalla actual: [DECISION-4-7](fases/DECISION-4-7-PRUEBA-EQUILIBRIO.md).
+- **Página «Cerrar la fase 4».** Privada y aparte de remo: guía la prueba entre dos teléfonos paso a paso y registra las 5 personas con toques. Se guarda sola y se retoma otro día. No aprueba nada por sí misma.
+- **Evidencia.** `herramientas/cierre-fase-4/prueba.py` en 320, 360, 390 y 1280 px: completa, con fallas, sin poder guardar, volver, borrar y retomar; axe 0. PDF revisado página por página. Arnés, tipos y estilo en verde.
+- **Límites.** `src/`, la base, Gemini y los datos familiares no se tocaron. El 43 % no cambia. NO VERIFICADO en un iPhone real.
+
+**Sigue:** la propietaria confirma si publicar `claude/fase-4-detalles` y aplicar `0034`. Para cerrar la fase: los dos teléfonos, las 5 personas y «apruebo la fase 4». Vuelta atrás: `git revert`.
+
 ## 27-dic-2026 UTC · Avance sin depender de la propietaria · sin publicar
 
 La propietaria pidió seguir avanzando «mientras tanto» con «lo que consideres más estratégico según el plan».
