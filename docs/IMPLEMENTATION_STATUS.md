@@ -1,6 +1,6 @@
 # Estado de la implementación
 
-## 1-ene-2027 UTC · El aviso lleva directo a la propuesta · construido, sin publicar
+## 1-ene-2027 UTC · El aviso lleva directo a la propuesta · publicado
 
 La propietaria midió entre 5 y 10 segundos por aviso («así que bien»). Informó tres cosas: «from remo», dos toques para aceptar y que el aviso del reparto lleva al inicio.
 
@@ -12,7 +12,9 @@ La propietaria midió entre 5 y 10 segundos por aviso («así que bien»). Infor
 - **Pruebas adaptadas.** Títulos nuevos, y «Ver en Equilibrio» ahora comprueba la hoja además de la sección.
 - **Límites.** Sin migración. El toque del aviso se simula; falta verlo en los dos teléfonos. El 43 % no cambia.
 
-**Sigue:** autorización para publicar y «apruebo la fase 4». Vuelta atrás: `git revert`, sin datos.
+**Publicado** en `603c406` (`fase-4` y `main`) con «Si, publica»; `Arnés` y `Navegador fase 1` en verde sobre ese SHA.
+
+**Sigue:** probarlo en los dos teléfonos y «apruebo la fase 4». Vuelta atrás: `git revert`, sin datos.
 
 ## 1-ene-2027 UTC · Avisos al instante · publicado; 4.7 cumplida
 
