@@ -1,5 +1,14 @@
 # Ahora
 
+## 1-ene-2027 UTC · Fase 4 aprobada · fase 5, bloque A construido
+
+- **Fase 4 aprobada** por la propietaria: «Sí, apruebo y continuemos avanzando con la fase 5». [Acta](fases/ACTA-PUERTA-FASE-4.md). Hito 4.1 acreditado: **47 % ponderado, 12 de 30**.
+- **Fase 5, bloque A (5.1, 5.2 y 5.3).** Datos, cálculo de fechas y motor de anticipación, con un año simulado día por día. Detalle, decisiones y límites: [FASE-5](fases/FASE-5.md).
+- **Evidencia.** Arnés 1397/1397, tipos y estilo; 54 verificaciones SQL en PostgreSQL local.
+- **Sin publicar.** La migración `0035` no está en la base real. Nada cambia todavía en el teléfono.
+
+**Sigue:** autorización para aplicar `0035` en la base real; después, 5.4 «Se viene». Falta ver en los dos teléfonos el aviso directo (`603c406`). Vuelta atrás: `git revert`, sin datos.
+
 ## 1-ene-2027 UTC · El aviso lleva directo a la propuesta · publicado
 
 La propietaria midió entre 5 y 10 segundos por aviso («así que bien»). Informó tres cosas: «from remo», dos toques para aceptar y que el aviso del reparto lleva al inicio.

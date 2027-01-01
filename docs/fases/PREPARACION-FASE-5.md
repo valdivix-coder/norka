@@ -41,6 +41,7 @@ Comprobado en las migraciones `0001` a `0033`. La 5.1 es más corta de lo que di
 | P-6 | El motor vive en la app y los procesos diarios de hoy viven en la base | Una sola llamada diaria al servidor, a las 06:00 de Chile. Sin Gemini, sin GitHub Actions y sin costo |
 | P-7 | «Faltan los días de Aparece» puede ser ese día exacto o desde ese día. Si fuera exacto, una fecha agregada tarde no avisaría nunca | Desde ese día y hasta el día anterior a la fecha |
 | P-8 | El cumpleaños no se muestra a quien cumple | El filtro va en el servidor y cubre Hoy, Avisos, el teléfono y el número de pendientes |
+| P-9 | Una pregunta del colegio sin respuesta quedaría a la vista todo el año | Se retira a los 45 días |
 
 **R10** (fin de tratamiento) es de la fase 6. No se adelanta.
 
@@ -90,4 +91,4 @@ Son 20 sugerencias; nunca más de 3 a la vez. El Año Nuevo de 2027 no aparece, 
 - **Dos casas.** remo no cuenta noches ni muestra porcentajes. Una prueba lo comprueba en las respuestas del servidor.
 - **NO VERIFICADO:** que el proceso diario llegue a su hora en el cambio de hora de Chile. Se mide al activarlo.
 
-**Estado:** 0 de 10 tareas. Vuelta atrás: borrar este documento.
+**Estado:** 5.2 y 5.3 hechas; 5.1 construida, sin aplicar en la base real. Vuelta atrás: borrar este documento.
