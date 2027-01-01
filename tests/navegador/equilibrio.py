@@ -238,7 +238,7 @@ async def main():
         await page.goto(f"{URL}/familia/{FAMILIAS_EQUILIBRIO[2][0]}/equilibrio");await expect(page.get_by_text("No se pudo preparar la captura sin conexión.")).to_be_visible(timeout=20000)
         r["controles"].append("Captura sin conexión: solo se avisa si no se pudo preparar");await ctx.close()
         # Sin tareas hechas: estado vacío.
-        ctx,page=await abrir(FAMILIA,TOKEN);await expect(page.get_by_text("Cada familia acuerda su reparto.")).to_be_visible();await expect(page.locator("[data-reparto]")).to_have_count(0)
+        ctx,page=await abrir(FAMILIA,TOKEN);await expect(page.locator("#contenido").get_by_text("Cada familia acuerda su reparto.")).to_be_visible();await expect(page.locator("[data-reparto]")).to_have_count(0)
         r["controles"].append("Sin tareas hechas: estado vacío");await ctx.close();await b.close()
     assert not r["errores_js"],r["errores_js"]
     (OUT/"equilibrio.json").write_text(json.dumps(r,ensure_ascii=False,indent=1));print(json.dumps(r["controles"],ensure_ascii=False,indent=1))

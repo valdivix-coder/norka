@@ -15,6 +15,7 @@ import { esUuid } from "@/core/usecases/personas-reales";
 import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { capturasDeFamilia } from "@/lib/familia/capturas";
 import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
+import { seVieneDeFamilia, type SeVieneEnPantalla } from "@/lib/familia/anticipacion";
 import { hoyDeFamilia, type HoyEnPantalla } from "@/lib/familia/hoy";
 import { pagosDeFamilia, type PagosDeFamilia } from "@/lib/familia/pagos";
 import { equilibrioDeFamilia } from "@/lib/familia/equilibrio";
@@ -45,6 +46,8 @@ export default async function Page({params,searchParams}: {
   let recordatorios:RecordatorioEnPantalla[]=[];
   // undefined = no se pudieron leer las tareas; Hoy lo dice en vez de mostrar «Sin plazos».
   let hoy:HoyEnPantalla|undefined;
+  // 5.4: undefined = no se pudo leer; Hoy sigue sin el bloque.
+  let seViene:SeVieneEnPantalla|undefined;
   let busqueda:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}|undefined;
   // 4.5: undefined = no se pudo leer; Equilibrio lo dice en vez de mostrar un reparto incompleto.
   let equilibrio:EquilibrioEnPantalla|undefined;
@@ -63,10 +66,11 @@ export default async function Page({params,searchParams}: {
       let pagos:PagosDeFamilia|undefined;
       // 4.3: con los recordatorios en «Apagado», tampoco se listan en Hoy.
       const alTelefono=cuentaActual().then(c=>c?ajustesAvisos(familiaId,c):null);
-      [capturas,recordatorios,hoy,pagos]=await Promise.all([capturasDeFamilia(familiaId),
+      [capturas,recordatorios,hoy,pagos,seViene]=await Promise.all([capturasDeFamilia(familiaId),
         recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
         hoyDeFamilia(familiaId,activas,almacen.listar("ambitos")).catch(e=>tolerar(e,undefined)),
-        pagosDeFamilia(familiaId).catch(e=>tolerar(e,undefined))]);
+        pagosDeFamilia(familiaId).catch(e=>tolerar(e,undefined)),
+        cuentaActual().then(c=>c?seVieneDeFamilia(familiaId,c):undefined).catch(e=>tolerar(e,undefined))]);
       if(hoy&&pagos)hoy={...hoy,pagos};
       if((await alTelefono)?.ajustes.recordatorios==="apagado")recordatorios=[];
       if(process.env.COMPRENSION_LOCAL!=="0")try{contexto=await contextoComprensionHabilitado({...configuracion(),familiaId,cuentaId:(await cuentaActual())!});}catch{/* Capturas disponibles sin comprensión. */}
@@ -90,6 +94,6 @@ export default async function Page({params,searchParams}: {
   }
   if(pantalla==="equilibrio")return <PantallaEquilibrio familiaId={familiaId} datos={equilibrio}/>;
   if(pantalla==="avisos")return <PantallaAvisos/>;
-  return <PantallaRealVacia contexto={contexto} pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} busqueda={busqueda}
+  return <PantallaRealVacia contexto={contexto} pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} seViene={seViene} busqueda={busqueda}
     calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;
 }

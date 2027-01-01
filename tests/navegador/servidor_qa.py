@@ -531,6 +531,23 @@ def rpc_examen(nombre,d):
     nuevo=str(uuid.uuid4());examen_frases.append(dict(id=nuevo,integrante_id=autor["id"],grupo=d["p_grupo"],intencion=d["p_intencion"],texto=d["p_texto"].strip(),elementos=d["p_elementos"],escrita_el=datetime.now(ZoneInfo("America/Santiago")).date().isoformat()))
     return 200,nuevo
 
+# 5.4: fechas inventadas para la familia de dos, con el reloj del servidor en el 20 de mayo de 2027.
+TOKEN_SE_VIENE="Z"*43;llamadas_se_viene=[];se_viene_falla=[]
+def datos_se_viene():
+    fam=FAMILIAS_EQUILIBRIO[2][0];yo,otra=[i["id"] for i in tablas["integrantes"] if i["familia_id"]==fam];uid=lambda n:f"00000000-0000-4000-8000-0000000c{n:04d}"
+    tablas["sesiones"].append(dict(tablas["sesiones"][0],cuenta_id=next(i["cuenta_id"] for i in tablas["integrantes"] if i["id"]==yo),hash_token=hashlib.sha256(TOKEN_SE_VIENE.encode()).hexdigest(),caduca_en="2030-01-01T00:00:00+00:00"))
+    personas=[p for p in tablas["personas_a_cargo"] if p["familia_id"]==fam];nina=next(p for p in personas if p["tipo"]=="hija_hijo");amb=next(a["id"] for a in tablas["ambitos"] if a["familia_id"]==fam)
+    paso=lambda n,dias,titulo:dict(id=uid(n),titulo=titulo,dias_antes=dias,ambito_id=amb,minutos_estimados=20,solo_colegio=False)
+    fecha=lambda n,**k:dict(dict(id=uid(n),tipo="cumpleanos",clave=None,titulo=None,persona_a_cargo_id=None,integrante_id=None,regla=None,fecha_inicio=None,activa=True,guion_id=uid(2),revision=0),**k)
+    return dict(yo=yo,guardadas=[],
+        guiones=[dict(id=uid(1),aparece_dias=37,pasos=[paso(11,30,"Decidir cómo celebrar y cuánto gastar"),paso(12,21,"Lista de invitados y enviar invitaciones"),paso(13,14,"Reservar el lugar o definir que es en casa"),paso(14,10,"Comprar el regalo"),
+            paso(15,7,"Encargar la torta"),paso(16,5,"Comprar cotillón y decoración"),paso(17,2,"Compras de comida"),paso(18,1,"Preparar y decorar")]),dict(id=uid(2),aparece_dias=21,pasos=[paso(21,14,"Elegir y comprar el regalo"),paso(22,0,"Saludar")])],
+        fechas=[fecha(31,persona_a_cargo_id=nina["id"],guion_id=uid(1)),fecha(32,integrante_id=otra),fecha(33,integrante_id=yo),fecha(34,tipo="propia",titulo="Aniversario",regla=dict(tipo="fija",dia=5,mes=6)),
+            fecha(35,tipo="periodo_escolar",clave="vacaciones_de_invierno",titulo="Vacaciones de invierno",regla=dict(tipo="ingresada"))],
+        personas=[dict(id=p["id"],nombre=p["nombre"],tipo=p["tipo"],cumple_dia=10 if p is nina else None,cumple_mes=6 if p is nina else None,va_al_colegio=p is nina) for p in personas],
+        integrantes=[dict(id=yo,nombre="QA Mar",cumple_dia=25,cumple_mes=5),dict(id=otra,nombre="QA Luz",cumple_dia=30,cumple_mes=5)])
+se_viene_qa=datos_se_viene()
+
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
         cuerpo = json.dumps(datos).encode()
@@ -769,6 +786,21 @@ class REST(BaseHTTPRequestHandler):
                 if accion=="guardar_suscripcion":telefonos_qa[d["p_endpoint"]]=dict(familia=d["p_familia"],sesion=len(d["p_hash_token"]))
                 if accion=="quitar_suscripcion":telefonos_qa.pop(d["p_endpoint"],None)
                 self.responder_json(200,dict(ajustes_telefono) if "ajustes" in accion else None);return
+        if self.path in ("/rest/v1/rpc/leer_anticipacion","/rest/v1/rpc/guardar_sugerencia","/rest/v1/rpc/aceptar_plan","/rest/v1/rpc/guardar_fecha_escolar"):
+            # 5.4: la 0036 se prueba aparte en PostgreSQL. Solo esta familia tiene fechas; el servidor corre en mayo de 2027.
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));accion=self.path.rsplit("/",1)[1]
+            with lock:
+                if d["p_familia"]!=FAMILIAS_EQUILIBRIO[2][0]:self.responder_json(400,{"message":"FUERA_DE_FAMILIA"});return
+                if accion=="leer_anticipacion":self.responder_json(200,se_viene_qa);return
+                llamadas_se_viene.append(dict(d,accion=accion))
+                if se_viene_falla:self.responder_json(400,{"message":se_viene_falla.pop()});return
+                if accion=="guardar_fecha_escolar":
+                    f=next(f for f in se_viene_qa["fechas"] if f["id"]==d["p_fecha_clave"]);f.update(fecha_inicio=d["p_inicio"],revision=f["revision"]+1)
+                    self.responder_json(200,dict(revision=f["revision"]));return
+                fila=dict(regla=d["p_regla"],objeto_tipo=d.get("p_objeto_tipo","fecha_clave"),objeto_id=d.get("p_objeto_id") or d["p_fecha_clave"],anio=d["p_anio"],
+                    estado=d.get("p_estado","aceptada"),mostrar_desde=d.get("p_mostrar_desde","2027-05-20"),veces_aplazada=d.get("p_veces",0))
+                se_viene_qa["guardadas"][:]=[g for g in se_viene_qa["guardadas"] if g["objeto_id"]!=fila["objeto_id"]]+[fila]
+                self.responder_json(200,dict(estado=fila["estado"]));return
         if self.path=="/rest/v1/rpc/leer_pendientes_telefono":
             self.rfile.read(int(self.headers["Content-Length"]))
             with lock:lecturas_telefono.append(1);self.responder_json(200,[])
@@ -953,6 +985,9 @@ class REST(BaseHTTPRequestHandler):
             return
         if u.path == "/qa/avisos-telefono":
             with lock:self.responder_json(200,dict(ajustes=ajustes_telefono,telefonos=telefonos_qa));return
+        if u.path == "/qa/se-viene":
+            if "falla" in u.query:se_viene_falla.append(parse_qs(u.query)["falla"][0])
+            self.responder_json(200,llamadas_se_viene);return
         if u.path == "/qa/lecturas-telefono":
             with lock:self.responder_json(200,len(lecturas_telefono))
             return

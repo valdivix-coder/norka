@@ -18,6 +18,8 @@ import { interfaz as m, entrada, captura as textos, recordatorios as mr, avanceH
 import type { RecordatorioEnPantalla } from "@/lib/familia/recordatorios-presentacion";
 import type { HoyEnPantalla } from "@/lib/familia/hoy-presentacion";
 import { HoyTareas } from "./HoyTareas";
+import { SeViene } from "./SeViene";
+import type { SeVieneEnPantalla } from "@/lib/familia/anticipacion";
 import { BuscarFamilia } from "./BuscarFamilia";
 import type { EntradaBuscar } from "@/lib/familia/buscar-presentacion";
 import { pantallaLista } from "@/lib/transicion";
@@ -66,9 +68,9 @@ export function EncabezadoReal({ pantalla, titulo, contexto, persona }: {
 function fichaPendiente(t:TareaCapturadaVisible,contexto:ContextoComprension){return {
           ...fichasDesdeObjetos(t.captura_id,[completarDudas({tipo:"tarea",titulo:t.titulo,persona_a_cargo_id:t.persona_a_cargo_id??null,ambito_id:t.ambito_id??null,plazo_fecha:t.plazo_fecha??null,plazo_hora:t.plazo_hora??null,recurrencia:null,dirigida_a_id:null,ejecutor_id:null,por_revisar:true},contexto.ambitos)],[{tarea_id:t.id,responsabilidad_id:null,propuesta_id:null}])[0],revision:t.revision
         };}
-export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], hoy, busqueda, calma, contexto=null }: {
+export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], recordatorios=[], hoy, seViene, busqueda, calma, contexto=null }: {
   pantalla:PantallaReal; familiaId:string; personas:PersonaBusca[]; capturas?:TareaCapturadaVisible[]; recordatorios?:RecordatorioEnPantalla[];
-  contexto?:ContextoComprension|null; hoy?:HoyEnPantalla; busqueda?:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}; calma?:ReactNode;
+  contexto?:ContextoComprension|null; hoy?:HoyEnPantalla; seViene?:SeVieneEnPantalla; busqueda?:{entradas:EntradaBuscar[];disponible:boolean;incompleto:boolean}; calma?:ReactNode;
 }) {
   const router=useRouter();
   const filaResuelta=useRef<string|null>(null);
@@ -84,6 +86,7 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], 
   const gestion=useGestionCaptura();
   const ultimaPropia=capturas.find(t=>t.editable)?.id;
   const intermedio=<>
+    {seViene&&<SeViene familiaId={familiaId} datos={seViene}/>}
     {recordatorios.length>0&&<section className={s.pila} aria-labelledby="recordatorios-titulo">
       <h2 id="recordatorios-titulo" className={s.seccionTitulo}>{mr.titulo}</h2>
       <p className={s.suave}>{mr.ayuda}</p>
@@ -123,7 +126,7 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], 
       disponible={busqueda?.disponible??false} incompleto={busqueda?.incompleto??false}/>
     : pantalla==="hoy" ? <div className={`${s.pila} ${s.hoyReal}`}>
       {hoy
-        ? <HoyTareas datos={hoy} familiaId={familiaId} intermedio={intermedio} vacio={capturas.length===0&&recordatorios.length===0?vacio:null}/>
+        ? <HoyTareas datos={hoy} familiaId={familiaId} intermedio={intermedio} conSugerencias={!!seViene?.sugerencias.length} vacio={capturas.length===0&&recordatorios.length===0&&!seViene?.sugerencias.length?vacio:null}/>
         : <>
           {/* No se pudieron leer las tareas: se dice, sin inventar «Sin plazos». Captura y recordatorios siguen. */}
           <section className={s.fila} aria-label={m.semana} data-avance="no-disponible">

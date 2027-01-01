@@ -1107,3 +1107,15 @@ export const equilibrio={
  respondiste:{aceptar:"Aceptaste el cambio",declinar:"Declinaste el cambio",retirar:"Retiraste la propuesta"},
  rige:"El nuevo acuerdo ya rige.",yaHayUno:"Ya hay un cambio en espera de respuesta.",repartoEnPausa:(desde:string)=>`Puedes volver a proponer este reparto desde el ${desde}.`,
 };
+
+// 5.4 · «Se viene» (§6.9; guía 7.5 y 11.2). Los textos de cada sugerencia salen de core/usecases/plan-anticipacion.ts.
+export const seViene={
+ titulo:"Se viene",armar:"Armar el plan",elegirFecha:"Elegir fecha",ahoraNo:"Ahora no",noSugerir:"No sugerir esto",
+ verTodas:(n:number)=>`Ver todas (${n})`,verMenos:"Ver menos",
+ quien:"¿Quién lo lleva?",yo:(nombre:string)=>`${nombre} (tú)`,pasos:"Tareas",quitar:(t:string)=>`Quitar: ${t}`,poner:(t:string)=>`Volver a poner: ${t}`,
+ proponerA:(nombre:string)=>`Proponer a ${nombre}`,ayudaProponer:"Será titular cuando acepte.",
+ primerDia:"Primer día",ultimoDia:"Último día",guardar:"Guardar fecha",
+ armado:(n:number)=>n===1?"Plan armado: 1 tarea":`Plan armado: ${n} tareas`,propuesto:(nombre:string)=>`Plan propuesto a ${nombre}`,
+ vuelve:"No la verás en 3 días",descartada:"No la verás este año",fechaGuardada:"Fecha guardada",deshacer:"Deshacer",
+ cambio:"Esto cambió mientras tanto. Mira cómo quedó.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. No se guardó.",reintentar:"Reintentar",
+};

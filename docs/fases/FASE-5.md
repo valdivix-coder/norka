@@ -2,7 +2,30 @@
 
 Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y hallazgos: [PREPARACION-FASE-5](PREPARACION-FASE-5.md).
 
-## 1-ene-2027 UTC · Bloque A · Las fechas · construido y probado; `0035` sin aplicar
+## 1-ene-2027 UTC · 5.4, parte 1 · «Se viene» en Hoy · construida y probada; `0036` sin aplicar y sin publicar
+
+- **Hoy.** Hasta tres tarjetas, la más cercana primero, y «Ver todas». Quien cumple años no ve la suya. Sin sugerencias no hay bloque.
+- **«Armar el plan».** Hoja con las tareas y sus fechas, quién lo lleva ya marcado y un toque para quitar cada paso. Nada se envía hasta que se cierra «Deshacer».
+- **Un plan es una responsabilidad con sus tareas.** Para otra persona sale una sola propuesta y un solo aviso. Al aceptarla, las tareas pasan a quien aceptó.
+- **«Ahora no»**, también deslizando a la izquierda. **«No sugerir esto»** está dentro de la hoja.
+- **«Elegir fecha»** para el colegio. En invierno pide primer y último día.
+- **Migración `0036`:** una columna en `sugerencias`, cuatro funciones y un disparador que solo actúa sobre planes. Si aún no está aplicada, Hoy se muestra igual, sin el bloque.
+
+**Evidencia**
+- `tests/arnes/plan-anticipacion.test.ts`, `supabase/verificaciones/0036_prueba.sql` y `tests/navegador/se-viene.py` (360 px, oscuro y claro, axe 0). 56 verificaciones SQL locales.
+
+**Decisiones**
+- La tarjeta lleva los dos botones de la guía 7.5; la tercera acción de §6.9 va en la hoja. El motivo no se repite en la tarjeta, porque la fecha ya está en el texto; se guarda en la base.
+- El servidor vuelve a calcular la sugerencia al responder. El navegador solo dice cuál, qué pasos y quién.
+- Abrir Hoy no escribe nada: la fila se guarda al responder.
+- El plan queda en el ámbito de la mayoría de sus pasos; cada tarea conserva el suyo.
+- `equilibrio.py` busca un texto dentro del contenido de la página: mientras carga, el mismo texto puede estar dos veces en el documento. La exigencia es la misma.
+
+**Falta de 5.4 (parte 2):** tarjeta en Avisos, proceso de las 06:00 y aviso al teléfono. «¿Lo armo igual que el año pasado?» necesita un año de historia y queda para 5.5.
+
+**Vuelta atrás.** `git revert`; en la base, quitar el disparador `responsabilidades_plan_titular`. Los planes ya armados siguen como tareas normales.
+
+## 1-ene-2027 UTC · Bloque A · Las fechas · `0035` aplicada en la base real
 
 Nada se ve todavía en el teléfono. Es la base de «Se viene».
 
@@ -24,7 +47,7 @@ Nada se ve todavía en el teléfono. Es la base de «Se viene».
 - Ámbito de cada paso: lo que se compra va en Compras; todo el inicio de clases y el traje, en Colegio; el resto, en Hogar.
 
 **Límites**
-- `0035` no está en la base real. Aplicarla agrega filas nuevas y una columna; necesita autorización de la propietaria.
+- `0035` se aplicó el 1-ene-2027 UTC con autorización de la propietaria. Comprobación: [HISTORIAL](../../supabase/migrations/HISTORIAL.md).
 - El proceso diario de las 06:00 llega con la 5.4, cuando exista algo que mostrar.
 - Pendiente para 5.4: la ficha de una persona nacida un 29 de febrero cuenta los días hasta el próximo 29 real; §6.9 dice que se celebra el 28.
 

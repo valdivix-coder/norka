@@ -44,8 +44,8 @@ const enLinea = () => typeof navigator === "undefined" || navigator.onLine;
 /** Lunes siguiente a `hoy` (formato yyyy-mm-dd, días civiles). */
 function proximoLunes(hoy: string) { const w = new Date(hoy + "T00:00:00Z").getUTCDay(); return sumarDias(hoy, w === 1 ? 7 : (8 - w) % 7 || 7); }
 
-export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
-  datos: HoyEnPantalla; familiaId: string; intermedio?: ReactNode; vacio?: ReactNode;
+export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias = false }: {
+  datos: HoyEnPantalla; familiaId: string; intermedio?: ReactNode; vacio?: ReactNode; conSugerencias?: boolean;
 }) {
   const router = useRouter();
   const { bandeja, recargar } = useAvisos();
@@ -333,7 +333,7 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio }: {
       <h2 id="te-toca-titulo" className={s.seccionTitulo}>{mi.teToca}</h2>
       {listas.teToca.length > 0
         ? <ul className={s.listaTareas}>{listas.teToca.map(t => fila(t, true))}</ul>
-        : !nadaEnSemana && <p className={s.suave}>{m.teTocaVacio}</p>}
+        : (!nadaEnSemana || conSugerencias) && <p className={s.suave}>{m.teTocaVacio}</p>}
       {datos.vencidasIncompletas && <p className={s.suave}>{m.vencidasIncompletas}</p>}
     </section>
     {intermedio}

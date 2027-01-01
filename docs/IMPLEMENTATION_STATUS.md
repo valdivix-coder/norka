@@ -4,10 +4,11 @@
 
 - **Fase 4 aprobada** por la propietaria: «Sí, apruebo y continuemos avanzando con la fase 5». [Acta](fases/ACTA-PUERTA-FASE-4.md). Hito 4.1 acreditado: **47 % ponderado, 12 de 30**.
 - **Fase 5, bloque A (5.1, 5.2 y 5.3).** Datos, cálculo de fechas y motor de anticipación, con un año simulado día por día. Detalle, decisiones y límites: [FASE-5](fases/FASE-5.md).
-- **Evidencia.** Arnés 1397/1397, tipos y estilo; 54 verificaciones SQL en PostgreSQL local.
-- **Sin publicar.** La migración `0035` no está en la base real. Nada cambia todavía en el teléfono.
+- **Evidencia.** Arnés 1405/1405, tipos y estilo; 56 verificaciones SQL en PostgreSQL local.
+- **`0035` aplicada en la base real** y comprobada.
+- **5.4, parte 1: «Se viene» en Hoy.** Construida y probada. Sin publicar; la migración `0036` no está en la base real.
 
-**Sigue:** autorización para aplicar `0035` en la base real; después, 5.4 «Se viene». Falta ver en los dos teléfonos el aviso directo (`603c406`). Vuelta atrás: `git revert`, sin datos.
+**Sigue:** autorización para aplicar `0036` y publicar «Se viene»; después, 5.4 parte 2 (Avisos, proceso diario y aviso al teléfono). Falta ver en los dos teléfonos el aviso directo (`603c406`). Vuelta atrás: `git revert`, sin datos.
 
 ## 1-ene-2027 UTC · El aviso lleva directo a la propuesta · publicado
 
