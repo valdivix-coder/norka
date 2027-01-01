@@ -3,6 +3,8 @@ import {useEffect,useLayoutEffect,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
 import {marcarAvisosAccion,responderPropuestaAccion} from "@/app/familia/avisos-acciones";
 import {Icono} from "@/components/Icono";
+import {SeViene} from "./SeViene";
+import type {SeVieneEnPantalla} from "@/lib/familia/anticipacion";
 import {Boton,Vacio} from "@/components/interfaz/Elementos";
 import Link from "@/components/interfaz/Enlace";
 import {HojaInferior} from "@/components/interfaz/HojaInferior";
@@ -25,7 +27,7 @@ type Mensaje={texto:string;deshacer?:()=>void;reintentar?:()=>void};
 type Hoja={aviso:Aviso;propuesta:PropuestaEnAviso;vista:"opciones"|"ajustar"};
 const enSantiago=(d:Date)=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Santiago",year:"numeric",month:"2-digit",day:"2-digit"}).format(d);
 
-export function PantallaAvisos(){
+export function PantallaAvisos({seViene}:{seViene?:SeVieneEnPantalla}){
  const {familiaId,cuentaId,nombres,conTelefono,bandeja,cambiar,recargar}=useAvisos();
  const router=useRouter();
  const [hoy]=useState(()=>enSantiago(new Date()));
@@ -214,8 +216,9 @@ export function PantallaAvisos(){
  }
  return <>
   <EncabezadoReal pantalla="avisos"/>
+  {seViene&&<div className={s.pila}><SeViene familiaId={familiaId} datos={seViene}/></div>}
   {!bandeja?<section className={s.tarjeta}><p role="alert">{m.noSePudo}</p><Boton onClick={()=>router.refresh()}>{m.reintentar}</Boton></section>
-   :bandeja.avisos.length===0?<Vacio tipo="avisos" titulo={mi.sinAvisos} ayuda={mi.ayudaAvisos}><Link className={`${s.boton} ${s.principal}`} href={base+"/hoy"}>{mi.volverHoy}</Link></Vacio>
+   :bandeja.avisos.length===0?!seViene?.sugerencias.length&&<Vacio tipo="avisos" titulo={mi.sinAvisos} ayuda={mi.ayudaAvisos}><Link className={`${s.boton} ${s.principal}`} href={base+"/hoy"}>{mi.volverHoy}</Link></Vacio>
    :<div className={s.pila}>
      {bandeja.sinLeer>0&&<Boton texto className={s.avisosLeerTodo} onClick={()=>void leerTodo()}>{m.leerTodo}</Boton>}
      <ul ref={lista} className={s.listaAvisos}>{bandeja.avisos.map(tarjeta)}</ul>

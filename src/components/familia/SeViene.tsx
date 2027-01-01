@@ -1,5 +1,5 @@
 "use client";
-import {useCallback,useEffect,useRef,useState,type FormEvent} from "react";
+import {useCallback,useEffect,useLayoutEffect,useRef,useState,type FormEvent} from "react";
 import {useRouter} from "next/navigation";
 import {responderSugerenciaAccion} from "@/app/familia/anticipacion-acciones";
 import {Icono} from "@/components/Icono";
@@ -34,6 +34,21 @@ export function SeViene({familiaId,datos}:{familiaId:string;datos:SeVieneEnPanta
   if(a&&!a.reintentar)reloj.current=setTimeout(()=>ponerAviso(x=>x===a?null:x),DURACION_DESHACER_MS);
  },[]);
  useEffect(()=>()=>clearTimeout(reloj.current),[]);
+ // Al tocar el aviso del teléfono se abre su plan (#se-viene-…). La marca se retira para no abrirlo otra vez.
+ const conocidas=useRef(datos.sugerencias);
+ useLayoutEffect(()=>{conocidas.current=datos.sugerencias;});
+ useEffect(()=>{
+  const ir=()=>{
+   const id=/^#se-viene-([0-9a-f-]{36})$/.exec(window.location.hash)?.[1];
+   if(!id)return;
+   window.history.replaceState(window.history.state,"",window.location.pathname);
+   const x=conocidas.current.find(y=>y.objetoId===id);
+   if(x)abrir(x);else mostrar({texto:m.yaRespondida});
+  };
+  const espera=setTimeout(ir,0);
+  window.addEventListener("hashchange",ir);
+  return()=>{clearTimeout(espera);window.removeEventListener("hashchange",ir);};
+ },[mostrar]);
  const volver=useCallback((clave:string)=>ponerFuera(x=>{const y=new Set(x);y.delete(clave);return y;}),[]);
  const {preparar,cancelar}=useEnvioDiferido<Envio>(async envio=>{
   let r:Awaited<ReturnType<typeof responderSugerenciaAccion>>;

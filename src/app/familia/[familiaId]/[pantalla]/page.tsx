@@ -57,6 +57,7 @@ export default async function Page({params,searchParams}: {
       if(e instanceof SesionInvalida||e instanceof NoEsIntegrante)throw e;
       return undefined;
     });
+    if(pantalla==="avisos")seViene=await cuentaActual().then(c=>c?seVieneDeFamilia(familiaId,c):undefined).catch(e=>{if(e instanceof SesionInvalida)throw e;return undefined;});
     if(pantalla==="hoy") {
       // En paralelo, para no alargar la carga de Hoy. 3.3: si la lista de recordatorios falla, Hoy sigue sin ella.
       // 3.4/3.5: el avance y las listas usan las personas a cargo activas y los ámbitos, también en paralelo.
@@ -93,7 +94,7 @@ export default async function Page({params,searchParams}: {
     return <FichaPersonaFamilia familiaId={familiaId} personaId={ficha.id} datos={gestion}/>;
   }
   if(pantalla==="equilibrio")return <PantallaEquilibrio familiaId={familiaId} datos={equilibrio}/>;
-  if(pantalla==="avisos")return <PantallaAvisos/>;
+  if(pantalla==="avisos")return <PantallaAvisos seViene={seViene}/>;
   return <PantallaRealVacia contexto={contexto} pantalla={pantalla as PantallaReal} familiaId={familiaId} personas={personas} capturas={capturas} recordatorios={recordatorios} hoy={hoy} seViene={seViene} busqueda={busqueda}
     calma={pantalla==="hoy" && capturas.length===0 ? <CalmaVacia/> : undefined}/>;
 }

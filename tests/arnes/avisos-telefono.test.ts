@@ -158,3 +158,15 @@ describe("4.3 · pasada del proceso",()=>{
  it("si otra pasada ya lo tomó, no envía",async()=>{const {r,enviar}=await correr(false,[]);expect(r).toEqual({enviados:0,fallidos:0});expect(enviar).not.toHaveBeenCalled();});
  it("si ninguno lo recibió, queda para reintentar",async()=>expect((await correr(true,["fallido","fallido"])).llamadas[2][1]).toMatchObject({p_enviado:false}));
 });
+describe("5.4 · «Se viene» al teléfono",()=>{
+ const s=propuesta(7,H,"06:00",{clave:"sugerencia:"+u(7),tipo:"sugerencia",nombre:null,titulo:"Se viene Navidad (25 de diciembre). Tengo el plan listo.",estado:null,objetoId:u(8)});
+ it("sale al terminar el silencio y lleva directo a su plan",()=>{
+  const p=persona({pendientes:[s],ajustes:{sugerencias:"telefono"}});
+  expect(plan(p,H,"06:30")).toEqual([]);
+  expect(plan(p,H,"07:30")).toMatchObject([{titulo:"Se viene",cuerpo:"Se viene Navidad (25 de diciembre). Tengo el plan listo.",ruta:`/familia/${u(1)}/hoy#se-viene-${u(8)}`,cuentaMaximo:true,claves:["sugerencia:"+u(7)]}]);
+ });
+ it("respeta el máximo diario y «Solo en la app»",()=>{
+  expect(plan(persona({pendientes:[s],enviadosHoy:6,ajustes:{sugerencias:"telefono"}}),H,"07:30")).toEqual([]);
+  expect(plan(persona({pendientes:[s],ajustes:{sugerencias:"solo_app"}}),H,"07:30")).toEqual([]);expect(plan(persona({pendientes:[s]}),H,"07:30")).toEqual([]);
+ });
+});

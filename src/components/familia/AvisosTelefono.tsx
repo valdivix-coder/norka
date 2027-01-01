@@ -48,7 +48,7 @@ export function PermisoAvisos({ajustes,...d}:Datos&{ajustes:FilaAjustes}){
  </div></HojaInferior>;
 }
 
-const OPCIONES={propuestas:["telefono","solo_app"],recordatorios:["telefono","solo_app","apagado"],tu_dia:["telefono","apagado"],tu_semana:["telefono","apagado"]} as const;
+const OPCIONES={propuestas:["telefono","solo_app"],recordatorios:["telefono","solo_app","apagado"],sugerencias:["telefono","solo_app"],tu_dia:["telefono","apagado"],tu_semana:["telefono","apagado"]} as const;
 export function AjustesAvisosTelefono({inicial,...d}:Datos&{inicial:FilaAjustes}){
  const [ajustes,poner]=useState(inicial),[estado,ponerEstado]=useState<EstadoTelefono|null>(null),[ocupado,ocupar]=useState(false),[error,ponerError]=useState("");
  const turno=useRef(0);
@@ -76,7 +76,7 @@ export function AjustesAvisosTelefono({inicial,...d}:Datos&{inicial:FilaAjustes}
   <h2 id="avisos-telefono" className={s.seccionTitulo}>{m.titulo}</h2>
   <p role="status">{estado===null?"":estado==="activo"?m.activos:estado==="negado"?m.negado:estado==="instalar"?m.instalar:estado==="no_compatible"?m.noCompatible:m.inactivos}</p>
   {(estado==="activo"||estado==="inactivo")&&<Boton principal={estado==="inactivo"} disabled={ocupado} onClick={()=>void alternar()}>{estado==="activo"?m.desactivar:m.activar}</Boton>}
-  {(Object.keys(OPCIONES) as (keyof typeof OPCIONES)[]).map(k=><div key={k} className={s.pila}>
+  {(Object.keys(OPCIONES) as (keyof typeof OPCIONES)[]).filter(k=>ajustes[k]).map(k=><div key={k} className={s.pila}>
    <label className={s.campo}><span>{m.categorias[k]}</span>
     <select className={s.entradaCampo} value={ajustes[k]} onChange={e=>void cambiar({[k]:e.target.value})}>{OPCIONES[k].map(c=><option key={c} value={c}>{m.canales[c]}</option>)}</select></label>
    {k==="tu_dia"&&ajustes.tu_dia==="telefono"&&hora("hora_tu_dia",m.horaDe(m.tuDia))}

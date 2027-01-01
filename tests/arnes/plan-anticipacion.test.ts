@@ -2,7 +2,7 @@ import {describe,expect,it,vi} from "vitest";
 import {esquemaResponderSugerencia,filaAnticipacion} from "../../src/core/contracts/anticipacion";
 import type {Sugerencia} from "../../src/core/usecases/anticipacion";
 import {armarPlan,pasosDelPlan,textosSugerencia,type LecturaAnticipacion} from "../../src/core/usecases/plan-anticipacion";
-import {aceptarPlan,ErrorAnticipacion,leerAnticipacion} from "../../src/data/anticipacion-supabase";
+import {aceptarPlan,anticiparDia,ErrorAnticipacion,leerAnticipacion} from "../../src/data/anticipacion-supabase";
 const id=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,"0")}`;
 const paso=(n:number,diasAntes:number,ambito:number,soloColegio=false)=>({id:id(n),titulo:"Paso "+n,diasAntes,ambitoId:id(ambito),minutos:10,soloColegio});
 const fecha=(n:number,mas:object)=>({id:id(n),tipo:"celebracion" as const,clave:null,titulo:null,personaId:null,integranteId:null,regla:null,fechaInicio:null,activa:true,guionId:id(1),revision:0,...mas});
@@ -58,5 +58,14 @@ describe("5.4 · contratos",()=>{
   expect(JSON.parse(String((solicitar.mock.calls[0][1] as RequestInit).body))).toMatchObject({p_cuenta:id(2),p_para:id(50),p_tareas:[{titulo:"Paso 12",plazo_fecha:"2027-05-31",ambito_id:id(81),minutos_estimados:10}]});
   for(const [mensaje,motivo] of [["SUGERENCIA_CAMBIO","cambio"],["DATOS_INVALIDOS","datos"],["otra","conexion"]])
    await expect(aceptarPlan({...c,solicitar:con({message:mensaje},false)},pedido)).rejects.toEqual(new ErrorAnticipacion(motivo as "cambio"));
+ });
+});
+describe("5.4 · proceso de las 06:00",()=>{
+ it("guarda lo nuevo con su texto; una familia con error no detiene a las demás",async()=>{
+  const datos={yo:id(50),guiones:[{id:id(1),aparece_dias:21,pasos:[]}],fechas:[{id:id(21),tipo:"celebracion",clave:"navidad",titulo:"Navidad",persona_a_cargo_id:null,integrante_id:null,regla:{tipo:"fija",dia:25,mes:12},fecha_inicio:null,activa:true,guion_id:id(1),revision:0}],personas:[],integrantes:[],guardadas:[]};
+  const solicitar=vi.fn(async(u:URL|RequestInfo,_o?:RequestInit)=>({ok:true,json:async()=>String(u).endsWith("leer_anticipacion_dia")?[{familia_id:id(8),datos:{}},{familia_id:id(9),datos}]:_o?1:0}) as Response);
+  expect(await anticiparDia({url:"https://qa.invalid",claveServicio:"qa",solicitar},Date.parse("2027-12-10T10:00:00Z"))).toEqual({nuevas:1,fallidas:1});
+  expect(JSON.parse(String(solicitar.mock.calls[1][1]?.body))).toEqual({p_familia:id(9),p_filas:[{regla:"R2",objeto_tipo:"fecha_clave",objeto_id:id(21),anio:2027,texto:"Se viene Navidad (25 de diciembre). Tengo el plan listo.",motivo:"Porque la fecha es el 25 de diciembre"}]});
+  solicitar.mockClear();await anticiparDia({url:"https://qa.invalid",claveServicio:"qa",solicitar},Date.parse("2027-11-10T10:00:00Z"));expect(solicitar).toHaveBeenCalledTimes(1);
  });
 });

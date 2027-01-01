@@ -57,6 +57,15 @@ async def main():
         await expect(aviso).to_contain_text("Plan propuesto a QA Luz");x=await hasta(1)
         assert x["accion"]=="aceptar_plan" and x["p_titulo"]=="Cumpleaños de QA Emilia" and len(x["p_tareas"])==7 and x["p_tareas"][0]["plazo_fecha"]=="2027-05-21",x
         await expect(emilia).to_have_count(0);r["controles"].append("Plan para otra persona en una sola llamada, sin el paso quitado")
+        # El aviso del teléfono lleva directo a su plan; si ya se respondió, se dice.
+        luz_id="00000000-0000-4000-8000-0000000c0032"
+        await page.evaluate("h=>{location.hash=h}","se-viene-"+luz_id);directa=page.get_by_role("dialog",name="Cumpleaños de QA Luz");await expect(directa).to_be_visible();assert await page.evaluate("location.hash")==""
+        await directa.get_by_role("button",name="Cerrar").click();await expect(directa).to_have_count(0)
+        await page.evaluate("h=>{location.hash=h}","se-viene-00000000-0000-4000-8000-0000000c0031");await expect(aviso).to_contain_text("Esto ya se respondió.")
+        await page.goto(f"{URL}/familia/{FAM}/hoy#se-viene-{luz_id}");await expect(directa).to_be_visible();await directa.get_by_role("button",name="Cerrar").click();await expect(directa).to_have_count(0)
+        # Las mismas tarjetas, en Avisos.
+        await page.goto(f"{URL}/familia/{FAM}/avisos");await expect(tarjeta).to_have_count(3);await expect(page.get_by_role("link",name="Volver a Hoy")).to_have_count(0);await revisar("avisos")
+        await page.goto(f"{URL}/familia/{FAM}/hoy");await expect(tarjeta).to_have_count(3);r["controles"].append("Aviso directo al plan y tarjetas en Avisos")
         # Quien cumple años no aparece para llevar su propio plan.
         luz=tarjeta.filter(has_text="QA Luz");await luz.get_by_role("button",name="Armar el plan").click()
         hoja2=page.get_by_role("dialog",name="Cumpleaños de QA Luz");await expect(hoja2.locator("li")).to_have_count(2);await expect(hoja2.get_by_role("button",name="QA Luz")).to_have_count(0)

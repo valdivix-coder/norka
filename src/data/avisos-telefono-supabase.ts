@@ -39,9 +39,9 @@ export async function enviarAlTelefono(t:Telefono,e:EnvioTelefono,claves:ClavesA
  }catch{return "fallido";}
 }
 const persona=(f:FilaPersonaTelefono)=>({familiaId:f.familia_id,integranteId:f.integrante_id,desde:f.desde,enviadosHoy:f.enviados_hoy,programadosHechos:f.programados_hechos,
- ajustes:{propuestas:f.propuestas,recordatorios:f.recordatorios,tuDia:f.tu_dia,tuSemana:f.tu_semana,horaTuDia:f.hora_tu_dia,horaTuSemana:f.hora_tu_semana,
+ ajustes:{propuestas:f.propuestas,recordatorios:f.recordatorios,sugerencias:f.sugerencias,tuDia:f.tu_dia,tuSemana:f.tu_semana,horaTuDia:f.hora_tu_dia,horaTuSemana:f.hora_tu_semana,
   silencioDesde:f.silencio_desde,silencioHasta:f.silencio_hasta,maximo:f.maximo},dia:f.dia,semana:f.semana,
- pendientes:f.pendientes.map(p=>({clave:p.clave,tipo:p.tipo,desde:p.desde,nombre:p.nombre,titulo:p.titulo,estado:p.estado,plazoFecha:p.plazo_fecha,plazoHora:p.plazo_hora,tareaId:p.tarea_id}))});
+ pendientes:f.pendientes.map(p=>({clave:p.clave,tipo:p.tipo,desde:p.desde,nombre:p.nombre,titulo:p.titulo,estado:p.estado,plazoFecha:p.plazo_fecha,plazoHora:p.plazo_hora,tareaId:p.tarea_id,objetoId:p.objeto_id}))});
 
 /** Una pasada: de todas las familias (cada minuto) o de una sola (al instante). Se reserva antes de enviar: un corte a mitad no repite el aviso. */
 export async function procesarAvisosTelefono(c:Conexion,ahoraMs:number,claves:ClavesAvisos,textos:TextosAvisos,enviar=enviarAlTelefono,soloFamilia?:string):Promise<{enviados:number;fallidos:number}>{

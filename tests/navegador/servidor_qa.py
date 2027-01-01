@@ -386,7 +386,7 @@ def cambiar_tarea(d):
 
 tablas["avisos"]=[]
 pedidos_contacto=[]
-AJUSTES_TELEFONO=dict(propuestas="telefono",recordatorios="telefono",tu_dia="telefono",tu_semana="telefono",hora_tu_dia="07:45",hora_tu_semana="19:00",silencio_desde="21:00",silencio_hasta="07:30",maximo=6,permiso_visto=True,con_tareas=True)
+AJUSTES_TELEFONO=dict(propuestas="telefono",recordatorios="telefono",sugerencias="telefono",tu_dia="telefono",tu_semana="telefono",hora_tu_dia="07:45",hora_tu_semana="19:00",silencio_desde="21:00",silencio_hasta="07:30",maximo=6,permiso_visto=True,con_tareas=True)
 ajustes_telefono=dict(AJUSTES_TELEFONO)
 telefonos_qa={}
 

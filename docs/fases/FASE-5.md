@@ -2,6 +2,22 @@
 
 Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y hallazgos: [PREPARACION-FASE-5](PREPARACION-FASE-5.md).
 
+## 1-ene-2027 UTC · 5.4, parte 2 · «Se viene» en Avisos y al teléfono · construida y probada; `0037` y `0038` sin aplicar y sin publicar
+
+- **Avisos.** Las mismas tarjetas y los mismos botones que en Hoy.
+- **Teléfono.** Una sugerencia al día por persona como máximo, dentro del máximo diario, después del silencio. Nunca a quien cumple años. Al tocarla se abre ese plan.
+- **Perfil.** «Se viene» tiene su propio ajuste: al teléfono o solo en la app. Aparece cuando la base ya lo conoce.
+- **Proceso de las 06:00 de Santiago (`0038`).** Una llamada al día y solo si alguien tiene avisos activos. Sin Gemini ni GitHub Actions. Guarda lo nuevo; el proceso de cada minuto, que ya existía, lo envía.
+- **`0037`.** Reemplaza cuatro funciones de avisos con el mismo contrato, suma dos y admite el tipo nuevo en el registro de envíos. No modifica filas.
+
+**Evidencia:** `0037_prueba.sql`, casos nuevos en `avisos-telefono.test.ts` y `plan-anticipacion.test.ts`, y `se-viene.py` con el toque del aviso y Avisos en 360 px. 58 verificaciones SQL locales.
+
+**Orden para activarla:** publicar el código, aplicar `0037` y después `0038`.
+
+**Límites.** `0038` solo se puede probar en Supabase. Lo que lleva más de 72 horas sin avisarse queda solo en la app. «Ahora no» vuelve a mostrar la tarjeta, sin otro aviso al teléfono. NO VERIFICADO en los teléfonos: se comprueba con el primer aviso real.
+
+**Vuelta atrás.** `select cron.unschedule('remo-se-viene');` y `git revert`.
+
 ## 1-ene-2027 UTC · 5.4, parte 1 · «Se viene» en Hoy · construida y probada; `0036` sin aplicar y sin publicar
 
 - **Hoy.** Hasta tres tarjetas, la más cercana primero, y «Ver todas». Quien cumple años no ve la suya. Sin sugerencias no hay bloque.

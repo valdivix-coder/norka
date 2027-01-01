@@ -2,11 +2,11 @@ import {sumarDias,ZONA_FAMILIA} from "./recurrencia";
 
 // 4.3 · Qué se avisa al teléfono y cuándo (§6.15). Núcleo puro: recibe la hora, no la consulta.
 export type Canal="telefono"|"solo_app"|"apagado";
-export type AjustesAvisos={propuestas:Canal;recordatorios:Canal;tuDia:Canal;tuSemana:Canal;horaTuDia:string;horaTuSemana:string;
+export type AjustesAvisos={propuestas:Canal;recordatorios:Canal;sugerencias?:Canal;tuDia:Canal;tuSemana:Canal;horaTuDia:string;horaTuSemana:string;
  silencioDesde:string;silencioHasta:string;maximo:number};
 type TipoAcuerdo="acuerdo"|"acuerdo_vigente"|"acuerdo_declinado";
-export type PendienteTelefono={clave:string;tipo:"propuesta"|"respuesta"|"pedir_telefono"|"recordatorio"|TipoAcuerdo;desde:string;nombre:string|null;titulo:string|null;
- estado:"enviada"|"aceptada"|"ajustada"|"declinada"|null;plazoFecha:string|null;plazoHora:string|null;tareaId:string|null};
+export type PendienteTelefono={clave:string;tipo:"propuesta"|"respuesta"|"pedir_telefono"|"recordatorio"|"sugerencia"|TipoAcuerdo;desde:string;nombre:string|null;titulo:string|null;
+ estado:"enviada"|"aceptada"|"ajustada"|"declinada"|null;plazoFecha:string|null;plazoHora:string|null;tareaId:string|null;objetoId?:string|null};
 export type PersonaTelefono={familiaId:string;integranteId:string;desde:string;ajustes:AjustesAvisos;enviadosHoy:number;programadosHechos:readonly string[];
  dia:{total:number;primera:string|null};semana:{mias:number;familia:number};pendientes:readonly PendienteTelefono[]};
 export type EnvioTelefono={claves:string[];cuentaMaximo:boolean;titulo:string;cuerpo:string;ruta:string;duraSegundos:number;botones?:{action:"aceptar"|"declinar";title:string}[]};
@@ -15,7 +15,7 @@ type Respondida="aceptada"|"ajustada"|"declinada";
 /** Los textos llegan desde src/mensajes: el núcleo no los conoce. */
 export type TextosAvisos={hoy:string;manana:string;plazo:(iso:string)=>string;conHora:(cuando:string,hora:string)=>string;recordatorio:string;propuesta:string;respuesta:string;
  aceptar:string;declinar:string;pidioNumero:(nombre:string)=>string;abrirPerfil:string;varios:(n:number)=>string;miraAvisos:string;variosRecordatorios:(n:number)=>string;
- tuDia:string;textoTuDia:(n:number,primera:string)=>string;tuSemana:string;textoTuSemana:(mias:number,familia:number)=>string;
+ seViene:string;tuDia:string;textoTuDia:(n:number,primera:string)=>string;tuSemana:string;textoTuSemana:(mias:number,familia:number)=>string;
  acuerdo:Record<TipoAcuerdo,(nombre:string)=>{titulo:string;cuerpo:string}>;
  alguien:string;propone:(nombre:string,titulo:string)=>string;respondio:Record<Respondida,(nombre:string,titulo:string)=>string>};
 
@@ -41,6 +41,8 @@ function textoPlazo(p:PendienteTelefono,hoy:string,m:TextosAvisos):string{
 }
 function uno(p:PendienteTelefono,hoy:string,base:string,m:TextosAvisos):Pick<EnvioTelefono,"titulo"|"cuerpo"|"ruta"|"botones">{
  if(p.tipo==="recordatorio")return {titulo:p.titulo??m.recordatorio,cuerpo:textoPlazo(p,hoy,m),ruta:`${base}/hoy#tarea-${p.tareaId}`};
+ // Lleva directo al plan; el texto ya dice qué viene y cuándo.
+ if(p.tipo==="sugerencia")return {titulo:m.seViene,cuerpo:p.titulo??"",ruta:`${base}/hoy#se-viene-${p.objetoId}`};
  const ruta=`${base}/avisos#${p.clave.replace(":","-")}`,nombre=p.nombre??m.alguien,titulo=p.titulo??"";
  if(p.tipo==="pedir_telefono")return {titulo:m.pidioNumero(nombre),cuerpo:m.abrirPerfil,ruta};
  // Una propuesta de acuerdo se responde en Equilibrio: se abre ahí, con sus botones a la vista.
@@ -70,7 +72,7 @@ export function planificarEnvios(p:PersonaTelefono,ahoraMs:number,m:TextosAvisos
   salida.push({claves:["semana:"+hoy],cuentaMaximo:false,titulo:m.tuSemana,cuerpo:m.textoTuSemana(p.semana.mias,p.semana.familia),ruta:base+"/hoy",duraSegundos:4*HORA_S});
 
  if(enSilencio(hora,a.silencioDesde,a.silencioHasta))return salida;
- const vivos=p.pendientes.filter(x=>(x.tipo==="recordatorio"?a.recordatorios:a.propuestas)==="telefono");
+ const vivos=p.pendientes.filter(x=>(x.tipo==="recordatorio"?a.recordatorios:x.tipo==="sugerencia"?a.sugerencias:a.propuestas)==="telefono");
  // Lo anterior al último fin de silencio (quedó en la noche, o sobró del máximo) sale junto en un solo aviso.
  const fin=a.silencioDesde===a.silencioHasta?MANANA_SIN_SILENCIO:a.silencioHasta;
  const corte=`${hora>=fin?hoy:sumarDias(hoy,-1)}T${fin}`;
