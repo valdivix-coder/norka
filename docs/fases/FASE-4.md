@@ -962,9 +962,9 @@ Pedido de la propietaria: que el ejemplo del cuadro de la frase cambie con el gr
 
 Vuelta atrás: `git revert`.
 
-## Registro · 27-dic-2026 · Ajustes finales, sin publicar
+## Registro · 27-dic-2026 · Ajustes finales, publicados el 30-dic
 
 - **Plantillas:** la franja «Saltar» acompaña a la cabecera; no tapa el resplandor ni deja asomar la lista.
-- **Cambiar lo acordado:** el mismo reparto declinado descansa 30 días (`0034`, sin aplicar).
+- **Cambiar lo acordado:** el mismo reparto declinado descansa 30 días (`0034`, aplicada el 1-ene-2027).
 
 Reglas y evidencia: [DECISION-4-8](DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md). Vuelta atrás: `git revert`.

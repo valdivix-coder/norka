@@ -40,5 +40,5 @@ NO VERIFICADO: vibración de la barra en iPhone, lectura con la voz del teléfon
 ## Actualización · 27-dic-2026
 
 - Lo publicado sigue siendo `4238930`. Sin errores en el servidor en los últimos tres días.
-- **Listo para publicar, con autorización:** la franja «Saltar» de Plantillas ya no tapa el resplandor ni deja asomar la lista, y un reparto declinado descansa 30 días (`0034`). Ver [DECISION-4-8](DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
+- **Publicado el 30-dic-2026, con `0034` aplicada el 1-ene-2027:** la franja «Saltar» de Plantillas ya no tapa el resplandor ni deja asomar la lista, y un reparto declinado descansa 30 días (`0034`). Ver [DECISION-4-8](DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
 - **Al recibir «apruebo la fase 4»:** se registra el acta con las palabras de la propietaria, los resultados de 4.7 y la prueba entre dos teléfonos; y la fase 5 empieza por el bloque A de [PREPARACION-FASE-5](PREPARACION-FASE-5.md).

@@ -1,28 +1,39 @@
 # Estado de la implementación
 
+## 1-ene-2027 UTC · Descanso del reparto y Plantillas · publicado
+
+La propietaria escribió «Si» a publicar el descanso de 30 días para el reparto y el arreglo de Plantillas, y a aplicar el cambio en la base real.
+
+- **App.** `fase-4` y `main` en `ed55da1` el 30-dic, con `Arnés`, `Navegador fase 1` y `SQL de fase 2 (aislado)` en verde sobre ese mismo SHA. Vercel `dpl_994EwXMSJoiVqacgZtjhRbEwft15`; `/version` responde `ed55da1`.
+- **Base.** `0034` quedó registrada el 1-ene (`20270101180754`). Antes, la función era exactamente la de `0029`; después, el cuerpo es el del archivo, con los mismos permisos. Solo se leyeron metadatos; ninguna fila cambió.
+- **Salud.** Sin errores de ejecución en Vercel en 3 días.
+- **Límites.** NO VERIFICADO con una propuesta real entre dos teléfonos. El 43 % no cambia.
+
+**Sigue:** los dos teléfonos, las 5 personas y «apruebo la fase 4». Vuelta atrás: `git revert` y otra migración con el cuerpo de `0029`.
+
 ## 30-dic-2026 UTC · Cierre de la fase 4, más fácil · sin publicar en remo
 
-La propietaria autorizó seguir con «la tarea pertinente más estratégica» y pidió que se le explicara el descanso de 30 días. Se le explicó; `0034` sigue sin publicar ni aplicar hasta que confirme.
+La propietaria autorizó seguir con «la tarea pertinente más estratégica» y pidió que se le explicara el descanso de 30 días. Se le explicó; `0034` esperó su confirmación (ver arriba).
 
 - **Hallazgo.** El PDF para las 5 personas mostraba la pantalla del 23-dic, anterior al cambio de colores y de barra. Se rehízo con la pantalla actual: [DECISION-4-7](fases/DECISION-4-7-PRUEBA-EQUILIBRIO.md).
 - **Página «Cerrar la fase 4».** Privada y aparte de remo: guía la prueba entre dos teléfonos paso a paso y registra las 5 personas con toques. Se guarda sola y se retoma otro día. No aprueba nada por sí misma.
 - **Evidencia.** `herramientas/cierre-fase-4/prueba.py` en 320, 360, 390 y 1280 px: completa, con fallas, sin poder guardar, volver, borrar y retomar; axe 0. PDF revisado página por página. Arnés, tipos y estilo en verde.
 - **Límites.** `src/`, la base, Gemini y los datos familiares no se tocaron. El 43 % no cambia. NO VERIFICADO en un iPhone real.
 
-**Sigue:** la propietaria confirma si publicar `claude/fase-4-detalles` y aplicar `0034`. Para cerrar la fase: los dos teléfonos, las 5 personas y «apruebo la fase 4». Vuelta atrás: `git revert`.
+**Sigue:** ver arriba. Para cerrar la fase: los dos teléfonos, las 5 personas y «apruebo la fase 4». Vuelta atrás: `git revert`.
 
-## 27-dic-2026 UTC · Avance sin depender de la propietaria · sin publicar
+## 27-dic-2026 UTC · Avance sin depender de la propietaria · publicado el 30-dic
 
 La propietaria pidió seguir avanzando «mientras tanto» con «lo que consideres más estratégico según el plan».
 
 - **Plantillas.** La franja «Saltar» ya no tapa el resplandor de la cabecera. Además, al bajar quedaban 12 px por donde se asomaba la lista; ya no.
-- **Cambiar lo acordado.** El mismo reparto declinado descansa 30 días; otro se puede proponer enseguida. Migración `0034`, sin aplicar. Reglas: [DECISION-4-8](fases/DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
+- **Cambiar lo acordado.** El mismo reparto declinado descansa 30 días; otro se puede proponer enseguida. Migración `0034`, aplicada el 1-ene. Reglas: [DECISION-4-8](fases/DECISION-4-8-PROPUESTAS-SIN-CONFLICTO.md).
 - **Fase 5 preparada en papel.** Orden en seis bloques, ocho hallazgos y la lista de un año escrita a mano: [PREPARACION-FASE-5](fases/PREPARACION-FASE-5.md). La fase no ha empezado.
 - **Evidencia.** Arnés 1368/1368, tipos y estilo en verde; 52 verificaciones SQL en PostgreSQL local; `plantillas.py`, `equilibrio.py`, `familia-gestion.py`, `avisos.py` e `hidratacion.py`. `0031_prueba.sql` cambió de porcentajes y comprueba lo mismo.
 - **Prueba inestable, resuelta.** `avance.py` falló en GitHub: tocaba el anillo antes de que Hoy terminara de cargar. La persona llega igual a su lista; solo se perdía la marca en la dirección. Ahora espera la carga y comprueba lo mismo: con el procesador normal y cuatro veces más lento, de 3 y 10 fallas en 10 intentos a 0 y 0.
 - **Límites.** Sin tocar producción, la base real, Gemini ni datos familiares. El 43 % no cambia.
 
-**Sigue:** autorización para publicar y aplicar `0034`. De la propietaria: la página de prueba, 4.7, los dos teléfonos y «apruebo la fase 4». Vuelta atrás: `git revert`.
+**Sigue:** de la propietaria: la página de prueba, 4.7, los dos teléfonos y «apruebo la fase 4». Vuelta atrás: `git revert`.
 
 ## 25-dic-2026 UTC · Página para probar lo construido en la fase 4
 

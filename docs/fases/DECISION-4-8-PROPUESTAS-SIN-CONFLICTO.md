@@ -50,13 +50,13 @@ Con `0033` aplicada, un teléfono que conserve la versión anterior no podrá gu
 
 ## Límites y pendientes
 
-- «Cambiar lo acordado» aún permite repetir el mismo reparto justo después de un «no» en lo publicado. Resuelto en `0034`, sin publicar: ver abajo.
+- «Cambiar lo acordado» permitía repetir el mismo reparto justo después de un «no». Resuelto en `0034`, publicado: ver abajo.
 - NO VERIFICADO: cómo se siente en dos teléfonos reales. Se comprueba junto con la prueba del aviso.
 - Vuelta atrás: `git revert`. La base, con otra migración que repita `0016` y `0026`; la columna puede quedar y no se borran filas.
 
 ## Complemento · el mismo reparto descansa · 27-dic-2026
 
-**Construido y probado; no publicado ni aplicado en la base real.** Sigue la recomendación de PLAN-ESTRATEGICO §5.
+**Publicado el 30-dic-2026 (`ed55da1`); `0034` aplicada en la base real el 1-ene-2027.** Sigue la recomendación de PLAN-ESTRATEGICO §5.
 
 | Tema | Regla |
 |---|---|

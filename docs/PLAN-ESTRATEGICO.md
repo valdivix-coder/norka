@@ -104,7 +104,7 @@ Las notas ya escritas se conservan.
 
 | Decisión | Cuándo | Recomendación |
 |---|---|---|
-| Repetir el mismo cambio de «Cambiar lo acordado» justo después de un «no» | Cuando quiera; no frena la fase 4 | Que descanse solo el reparto idéntico. Proponer otros porcentajes es conversar. **Construido en `0034`; falta autorizar** |
+| Repetir el mismo cambio de «Cambiar lo acordado» justo después de un «no» | Cuando quiera; no frena la fase 4 | Que descanse solo el reparto idéntico. Proponer otros porcentajes es conversar. **Publicado con `0034`** |
 | Las cuatro preguntas del cierre | Antes de C0 | Sí; C0 dirá si se entienden |
 | Agregar el cierre (C1 a C6) al prompt maestro y a la guía | Antes de C1 | Sí, con los textos de §11 de su documento |
 | La escala y las puertas de sugerencias | Antes de C3 | Sí |
