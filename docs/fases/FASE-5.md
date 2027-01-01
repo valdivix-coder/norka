@@ -18,7 +18,7 @@ Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y 
 
 **Vuelta atrás.** `select cron.unschedule('remo-se-viene');` y `git revert`.
 
-## 1-ene-2027 UTC · 5.4, parte 1 · «Se viene» en Hoy · construida y probada; `0036` sin aplicar y sin publicar
+## 1-ene-2027 UTC · 5.4, parte 1 · «Se viene» en Hoy · publicada en `e1ab7ad`; `0036` aplicada
 
 - **Hoy.** Hasta tres tarjetas, la más cercana primero, y «Ver todas». Quien cumple años no ve la suya. Sin sugerencias no hay bloque.
 - **«Armar el plan».** Hoja con las tareas y sus fechas, quién lo lleva ya marcado y un toque para quitar cada paso. Nada se envía hasta que se cierra «Deshacer».
