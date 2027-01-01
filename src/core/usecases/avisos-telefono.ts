@@ -43,7 +43,9 @@ function uno(p:PendienteTelefono,hoy:string,base:string,m:TextosAvisos):{titulo:
  if(p.tipo==="recordatorio")return {titulo:p.titulo??m.recordatorio,cuerpo:textoPlazo(p,hoy,m),ruta:`${base}/hoy#tarea-${p.tareaId}`};
  const ruta=`${base}/avisos#${p.clave.replace(":","-")}`,nombre=p.nombre??m.alguien,titulo=p.titulo??"";
  if(p.tipo==="pedir_telefono")return {titulo:m.pidioNumero(nombre),cuerpo:m.abrirPerfil,ruta};
- if(p.tipo==="acuerdo"||p.tipo==="acuerdo_vigente"||p.tipo==="acuerdo_declinado")return {...m.acuerdo[p.tipo](nombre),ruta};
+ // Una propuesta de acuerdo se responde en Equilibrio: se abre ahí, con sus botones a la vista.
+ if(p.tipo==="acuerdo")return {...m.acuerdo.acuerdo(nombre),ruta:base+"/equilibrio#acuerdo"};
+ if(p.tipo==="acuerdo_vigente"||p.tipo==="acuerdo_declinado")return {...m.acuerdo[p.tipo](nombre),ruta};
  if(p.tipo==="propuesta")return {titulo:m.propuesta,cuerpo:m.propone(nombre,titulo),ruta};
  return {titulo:m.respuesta,cuerpo:p.estado&&p.estado!=="enviada"?m.respondio[p.estado](nombre,titulo):titulo,ruta};
 }

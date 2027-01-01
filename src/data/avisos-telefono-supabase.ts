@@ -43,11 +43,11 @@ const persona=(f:FilaPersonaTelefono)=>({familiaId:f.familia_id,integranteId:f.i
   silencioDesde:f.silencio_desde,silencioHasta:f.silencio_hasta,maximo:f.maximo},dia:f.dia,semana:f.semana,
  pendientes:f.pendientes.map(p=>({clave:p.clave,tipo:p.tipo,desde:p.desde,nombre:p.nombre,titulo:p.titulo,estado:p.estado,plazoFecha:p.plazo_fecha,plazoHora:p.plazo_hora,tareaId:p.tarea_id}))});
 
-/** Una pasada del proceso de cada minuto. Se reserva antes de enviar: un corte a mitad no repite el aviso. */
-export async function procesarAvisosTelefono(c:Conexion,ahoraMs:number,claves:ClavesAvisos,textos:TextosAvisos,enviar=enviarAlTelefono):Promise<{enviados:number;fallidos:number}>{
+/** Una pasada: de todas las familias (cada minuto) o de una sola (al instante). Se reserva antes de enviar: un corte a mitad no repite el aviso. */
+export async function procesarAvisosTelefono(c:Conexion,ahoraMs:number,claves:ClavesAvisos,textos:TextosAvisos,enviar=enviarAlTelefono,soloFamilia?:string):Promise<{enviados:number;fallidos:number}>{
  const filas=filaPersonaTelefono.array().parse(await llamar(c,"leer_pendientes_telefono",{p_ahora:new Date(ahoraMs).toISOString()}));
  let enviados=0,fallidos=0;
- for(const f of filas)for(const e of planificarEnvios(persona(f),ahoraMs,textos)){
+ for(const f of filas)if(!soloFamilia||f.familia_id===soloFamilia)for(const e of planificarEnvios(persona(f),ahoraMs,textos)){
   try{
    const grupo=randomUUID();
    if(await llamar(c,"reservar_envio",{p_familia:f.familia_id,p_para:f.integrante_id,p_grupo:grupo,p_claves:e.claves,p_cuenta_maximo:e.cuentaMaximo})!==true)continue;

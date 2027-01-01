@@ -43,3 +43,9 @@
 ## Vuelta atrás
 
 `select cron.unschedule('remo-avisos-telefono');` detiene los envíos de inmediato. Quitar las variables `AVISOS_*` esconde la función. El código se revierte sin borrar datos.
+
+## Al instante · 1-ene-2027
+
+- Lo que una persona hace para otra (proponer, responder, pedir el número) se envía apenas se guarda, con `after` de Next.js. Recordatorios, «Tu día» y «Tu semana» siguen con el proceso de cada minuto, que además reintenta.
+- Si coinciden los dos, `reservar_envio` deja pasar solo uno.
+- La propuesta de cambiar lo acordado abre Equilibrio; el resultado abre Avisos.

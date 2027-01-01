@@ -3,6 +3,7 @@ import {esquemaAccionAvisos,esquemaResponderPropuesta} from "../../core/contract
 import {esUuid} from "../../core/usecases/personas-reales";
 import type {Bandeja,EstadoPropuesta} from "../../core/usecases/propuestas";
 import {ErrorPropuesta,leerAvisos,marcarAvisos,responderPropuesta,type MotivoPropuesta} from "../../data/propuestas-supabase";
+import {avisarAhora} from "../../lib/familia/avisar-ahora";
 import {cuentaActual} from "../../lib/familia/cuenta";
 import {configuracion} from "../../lib/entrada/servidor";
 
@@ -24,5 +25,8 @@ export async function marcarAvisosAccion(familiaId:string,cuentaEsperada:string,
 }
 export async function responderPropuestaAccion(familiaId:string,cuentaEsperada:string,pedido:unknown):Promise<{ok:true;valor:{estado:EstadoPropuesta;revision:number}}|Falla>{
  const d=esquemaResponderPropuesta.safeParse(pedido);
- return d.success?con(familiaId,cuentaEsperada,c=>responderPropuesta(c,d.data)):{ok:false,motivo:"datos"};
+ if(!d.success)return {ok:false,motivo:"datos"};
+ const r=await con(familiaId,cuentaEsperada,c=>responderPropuesta(c,d.data));
+ if(r.ok)avisarAhora(familiaId);
+ return r;
 }

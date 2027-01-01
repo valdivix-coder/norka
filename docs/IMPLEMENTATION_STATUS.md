@@ -1,5 +1,21 @@
 # Estado de la implementación
 
+## 1-ene-2027 UTC · Avisos al instante · construido, sin publicar
+
+La propietaria hizo la prueba entre dos teléfonos (iPhone y Android): todo llegó y «funcionó». Pidió agilizar los avisos, revisar el idioma y revisar si el reparto también avisa al teléfono.
+
+- **Qué pasó en la prueba** (solo metadatos). Tres avisos salieron al primer intento, a los 24, 25 y 34 segundos. El cuarto no salió porque ya se había leído dentro de la app a los 13 segundos. La espera era el proceso de cada minuto.
+- **Al instante.** Al proponer, responder o pedir el número, el servidor envía el aviso apenas guarda, después de contestar a quien tocó. El proceso de cada minuto queda de respaldo; la reserva de `0027` evita repetir. Silencio, máximo y canales no cambian.
+- **Reparto.** Sí llegaba al teléfono, pero abría Avisos y desde ahí había que ir a Equilibrio. Ahora la propuesta abre Equilibrio con «Aceptar el cambio» y «Declinar» a la vista.
+- **App abierta.** Al llegar un aviso, la campana y Equilibrio se ponen al día sin recargar.
+- **«from …» en iPhone.** No está en los textos de remo: lo agrega iOS a los avisos de apps instaladas desde Safari. Según la ayuda de Progressier, sale en inglés y no se puede quitar. NO VERIFICADO con documentación de Apple. El nombre que sigue es el que se dio al ícono al instalar; remo propone «remo».
+- **Evidencia.** Arnés, tipos y estilo en verde; `avisos-telefono.py` (service worker real), `equilibrio.py`, `avisos.py` e `hidratacion.py`. Una prueba cambió a propósito: la ruta que abre la propuesta de acuerdo.
+- **Límites.** Sin migración, Gemini ni GitHub Actions. Al responder se conservan los 5 segundos de «Deshacer». NO VERIFICADO: demora real en los teléfonos una vez publicado. El 43 % no cambia.
+
+**4.7, lo informado por la propietaria:** las personas lo vieron como un indicador objetivo que permite ajustar. Poniéndose en el lugar de Pablo, sintieron que «no hicieron bien las cosas»; en el de Ana, sobrecarga. Falta confirmar si 5 de 5 explicaron qué muestra y si alguien dijo «nota», «castigo» o algo parecido. NO ACREDITADA todavía.
+
+**Sigue:** autorización para publicar; confirmar 4.7; «apruebo la fase 4». Vuelta atrás: `git revert`, sin datos.
+
 ## 1-ene-2027 UTC · Descanso del reparto y Plantillas · publicado
 
 La propietaria escribió «Si» a publicar el descanso de 30 días para el reparto y el arreglo de Plantillas, y a aplicar el cambio en la base real.

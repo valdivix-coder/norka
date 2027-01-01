@@ -1,4 +1,5 @@
 'use server';
+import {avisarAhora} from '../../lib/familia/avisar-ahora';
 import {cuentaActual,familiaDeCuenta} from '../../lib/familia/cuenta';
 import {configuracion} from '../../lib/entrada/servidor';
 import {esUuid} from '../../core/usecases/personas-reales';
@@ -6,7 +7,7 @@ import {pedidoTelefono,resultadoPedidoTelefono} from '../../core/contracts/conta
 export async function pedirTelefonoAccion(familiaId:string,cuentaEsperada:string,entrada:unknown){
  const cuenta=await cuentaActual();if(!cuenta||cuenta!==cuentaEsperada)return {ok:false as const};
  const d=pedidoTelefono.safeParse(entrada);if(!esUuid(familiaId)||!d.success)return {ok:false as const};
- try{await familiaDeCuenta(cuenta,familiaId);const c=configuracion();if(new URL(c.url).protocol!=='https:')return {ok:false as const};const r=await fetch(new URL('/rest/v1/rpc/pedir_telefono',c.url),{method:'POST',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000),headers:{apikey:c.claveServicio,'Content-Type':'application/json'},body:JSON.stringify({p_familia:familiaId,p_cuenta:cuenta,p_id:d.data.id,p_para:d.data.paraId})});if(!r.ok)return {ok:false as const};return {ok:true as const,valor:resultadoPedidoTelefono.parse(await r.json())};}catch{return {ok:false as const};}
+ try{await familiaDeCuenta(cuenta,familiaId);const c=configuracion();if(new URL(c.url).protocol!=='https:')return {ok:false as const};const r=await fetch(new URL('/rest/v1/rpc/pedir_telefono',c.url),{method:'POST',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(10000),headers:{apikey:c.claveServicio,'Content-Type':'application/json'},body:JSON.stringify({p_familia:familiaId,p_cuenta:cuenta,p_id:d.data.id,p_para:d.data.paraId})});if(!r.ok)return {ok:false as const};const valor=resultadoPedidoTelefono.parse(await r.json());avisarAhora(familiaId);return {ok:true as const,valor};}catch{return {ok:false as const};}
 }
 
 export async function referentesTareaAccion(familiaId:string,cuentaEsperada:string,tareaId:string){

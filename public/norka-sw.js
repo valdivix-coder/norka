@@ -62,13 +62,14 @@ self.addEventListener("message",evento=>{
  })());
 });
 // 4.3 · Avisos al teléfono. El contenido llega cifrado; aquí solo se muestra y, al tocarlo, se abre su objeto.
-const rutaSegura=r=>typeof r==="string"&&/^\/familia\/[0-9a-f-]{36}\/(?:hoy|avisos)(?:#[a-z0-9-]{1,60})?$/.test(r)?r:"/";
+const rutaSegura=r=>typeof r==="string"&&/^\/familia\/[0-9a-f-]{36}\/(?:hoy|avisos|equilibrio)(?:#[a-z0-9-]{1,60})?$/.test(r)?r:"/";
 self.addEventListener("push",evento=>{
   let d={};
   try{d=evento.data?.json()??{};}catch{/* se muestra igual: el sistema exige un aviso visible por cada envío */}
-  evento.waitUntil(self.registration.showNotification(typeof d.titulo==="string"&&d.titulo?d.titulo:"remo",{
+  // Si remo está abierto, se pone al día en el momento.
+  evento.waitUntil(Promise.all([self.clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>l.forEach(c=>c.postMessage({tipo:"AVISO_NUEVO"}))).catch(()=>{}),self.registration.showNotification(typeof d.titulo==="string"&&d.titulo?d.titulo:"remo",{
     body:typeof d.cuerpo==="string"?d.cuerpo:"",tag:typeof d.etiqueta==="string"?d.etiqueta:undefined,
-    icon:"/remo-192-v2.png",lang:"es-CL",data:{ruta:rutaSegura(d.ruta)}}));
+    icon:"/remo-192-v2.png",lang:"es-CL",data:{ruta:rutaSegura(d.ruta)}})]));
 });
 self.addEventListener("notificationclick",evento=>{
   evento.notification.close();

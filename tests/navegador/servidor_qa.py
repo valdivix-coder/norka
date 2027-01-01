@@ -355,6 +355,8 @@ acuerdos_qa={}
 acuerdos_declinados=[]
 # Registro de llamadas a cambiar_tarea y falla programada: así la prueba comprueba cuándo se envía cada cambio.
 llamadas_cambio=[]
+# Lecturas de avisos por enviar: así la prueba comprueba que el aviso sale al instante.
+lecturas_telefono=[]
 fallas_cambio=[]
 
 def cambiar_tarea(d):
@@ -767,6 +769,10 @@ class REST(BaseHTTPRequestHandler):
                 if accion=="guardar_suscripcion":telefonos_qa[d["p_endpoint"]]=dict(familia=d["p_familia"],sesion=len(d["p_hash_token"]))
                 if accion=="quitar_suscripcion":telefonos_qa.pop(d["p_endpoint"],None)
                 self.responder_json(200,dict(ajustes_telefono) if "ajustes" in accion else None);return
+        if self.path=="/rest/v1/rpc/leer_pendientes_telefono":
+            self.rfile.read(int(self.headers["Content-Length"]))
+            with lock:lecturas_telefono.append(1);self.responder_json(200,[])
+            return
         if self.path in ("/rest/v1/rpc/leer_acuerdo","/rest/v1/rpc/proponer_acuerdo","/rest/v1/rpc/responder_acuerdo"):
             # Mismas reglas que la 0029 y la 0034, que se prueban aparte en PostgreSQL.
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));accion=self.path.rsplit("/",1)[1]
@@ -947,6 +953,9 @@ class REST(BaseHTTPRequestHandler):
             return
         if u.path == "/qa/avisos-telefono":
             with lock:self.responder_json(200,dict(ajustes=ajustes_telefono,telefonos=telefonos_qa));return
+        if u.path == "/qa/lecturas-telefono":
+            with lock:self.responder_json(200,len(lecturas_telefono))
+            return
         if u.path == "/qa/equilibrio":
             fam=parse_qs(u.query)["familia"][0]
             with lock: self.responder_json(200,{t:[x for x in tablas[t] if x.get("familia_id")==fam] for t in ("responsabilidades","propuestas")})

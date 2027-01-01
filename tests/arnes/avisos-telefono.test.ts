@@ -57,9 +57,9 @@ describe("4.3 · agrupación, canales y destino",()=>{
  it("declinar usa siempre el mismo texto",()=>expect(plan(persona({pendientes:[propuesta(1,H,"12:00",{tipo:"respuesta",estado:"declinada"})]}),H,"12:00")[0]).toMatchObject({titulo:"Respondieron tu propuesta",cuerpo:"Por ahora, Veterinario 1 sigue como estaba."}));
  it.each([["acuerdo","QA Pablo",{titulo:"Te proponen un acuerdo",cuerpo:"QA Pablo propone cambiar lo acordado. Rige cuando todos acepten."}],
   ["acuerdo_vigente",null,{titulo:"Equilibrio",cuerpo:"El nuevo acuerdo del reparto ya rige."}],["acuerdo_declinado",null,{titulo:"Equilibrio",cuerpo:"El reparto sigue como estaba acordado."}]] as const)(
-  "«Cambiar lo acordado» (%s) abre su aviso y sigue el canal, el silencio y el máximo de las propuestas",(tipo,nombre,texto)=>{
+  "«Cambiar lo acordado» (%s) abre donde se responde o su aviso, y sigue el canal, el silencio y el máximo de las propuestas",(tipo,nombre,texto)=>{
   const pendientes=[propuesta(1,H,"12:00",{tipo,nombre,titulo:null,estado:null})];
-  expect(plan(persona({pendientes}),H,"12:00")).toEqual([{claves:["aviso:"+u(1)],cuentaMaximo:true,duraSegundos:43200,ruta:`/familia/${u(1)}/avisos#aviso-${u(1)}`,...texto}]);
+  expect(plan(persona({pendientes}),H,"12:00")).toEqual([{claves:["aviso:"+u(1)],cuentaMaximo:true,duraSegundos:43200,ruta:tipo==="acuerdo"?`/familia/${u(1)}/equilibrio#acuerdo`:`/familia/${u(1)}/avisos#aviso-${u(1)}`,...texto}]);
   expect(plan(persona({pendientes,ajustes:{propuestas:"solo_app"}}),H,"12:00")).toEqual([]);expect(plan(persona({pendientes,enviadosHoy:6}),H,"12:00")).toEqual([]);
   expect(plan(persona({pendientes}),H,"21:30")).toEqual([]);
  });
@@ -130,11 +130,11 @@ describe("4.3 · pasada del proceso",()=>{
  const p=persona({pendientes:[]}),a=p.ajustes;
  const fila={familia_id:u(1),integrante_id:u(2),desde:p.desde,propuestas:a.propuestas,recordatorios:a.recordatorios,tu_dia:a.tuDia,tu_semana:a.tuSemana,hora_tu_dia:a.horaTuDia,hora_tu_semana:a.horaTuSemana,silencio_desde:a.silencioDesde,silencio_hasta:a.silencioHasta,maximo:6,
   enviados_hoy:0,programados_hechos:[],telefonos:[telefono,{...telefono,id:u(6)}],dia:p.dia,semana:p.semana,pendientes:[{clave:"aviso:"+u(1),tipo:"propuesta",desde:iso(H,"12:00"),nombre:"QA",titulo:"QA",estado:"enviada",plazo_fecha:null,plazo_hora:null,tarea_id:null}]};
- const correr=async(reserva:boolean,r:("enviado"|"caducado"|"fallido")[])=>{
+ const correr=async(reserva:boolean,r:("enviado"|"caducado"|"fallido")[],soloFamilia?:string)=>{
   const llamadas:[string,Record<string,unknown>][]=[],cola=[...r],enviar=vi.fn(async()=>cola.shift()!);
   const solicitar:typeof fetch=async(url,o)=>{const f=String(url).split("/").pop()!;llamadas.push([f,JSON.parse(String(o!.body))]);
    return f==="cerrar_envio"?new Response(null,{status:204}):Response.json(f==="reservar_envio"?reserva:[fila]);};
-  return {r:await procesarAvisosTelefono({url:"https://qa.invalid",claveServicio:"qa",solicitar},en(H,"12:00"),claves,textos,enviar),llamadas,enviar};
+  return {r:await procesarAvisosTelefono({url:"https://qa.invalid",claveServicio:"qa",solicitar},en(H,"12:00"),claves,textos,enviar,soloFamilia),llamadas,enviar};
  };
  it("reserva antes de enviar, basta un teléfono y retira el que ya no existe",async()=>{
   const {r,llamadas}=await correr(true,["enviado","caducado"]);
@@ -145,6 +145,10 @@ describe("4.3 · pasada del proceso",()=>{
   const antes=fila.pendientes;fila.pendientes=[{...antes[0],tipo:"acuerdo",titulo:null,estado:null} as unknown as typeof antes[0]];
   try{const {r,enviar}=await correr(true,["enviado","enviado"]);expect(r.enviados).toBe(1);expect(enviar).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({titulo:"Te proponen un acuerdo"}),claves);}
   finally{fila.pendientes=antes;}
+ });
+ it("al instante solo atiende a la familia que lo pidió",async()=>{
+  expect((await correr(true,["enviado","enviado"],u(1))).r).toEqual({enviados:1,fallidos:0});
+  const {r,llamadas}=await correr(true,[],u(9));expect(r).toEqual({enviados:0,fallidos:0});expect(llamadas.map(x=>x[0])).toEqual(["leer_pendientes_telefono"]);
  });
  it("si otra pasada ya lo tomó, no envía",async()=>{const {r,enviar}=await correr(false,[]);expect(r).toEqual({enviados:0,fallidos:0});expect(enviar).not.toHaveBeenCalled();});
  it("si ninguno lo recibió, queda para reintentar",async()=>expect((await correr(true,["fallido","fallido"])).llamadas[2][1]).toMatchObject({p_enviado:false}));

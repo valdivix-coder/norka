@@ -74,6 +74,10 @@ async def main():
         # Una ruta ajena se descarta.
         await cdp.send("ServiceWorker.deliverPushMessage",dict(origin=URL,registrationId=altas[-1]["registrationId"],data=json.dumps(dict(titulo="QA ajena",ruta="https://qa.invalid/",etiqueta="qa"))));await page.wait_for_timeout(500)
         assert ["QA ajena","","qa","/"] in await page.evaluate(mostrados)
+        # La propuesta de cambiar lo acordado abre Equilibrio. Si remo está abierto, recibe la señal para ponerse al día.
+        await page.evaluate("()=>{window.senales=0;navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.tipo==='AVISO_NUEVO')window.senales++})}");destino=f"/familia/{FAMILIA_RESOLVER}/equilibrio#acuerdo"
+        await cdp.send("ServiceWorker.deliverPushMessage",dict(origin=URL,registrationId=altas[-1]["registrationId"],data=json.dumps(dict(titulo="QA acuerdo",ruta=destino,etiqueta="qa-acuerdo"))));await page.wait_for_function("window.senales===1")
+        await page.wait_for_timeout(300);assert ["QA acuerdo","","qa-acuerdo",destino] in await page.evaluate(mostrados)
         # 6. El destino del aviso abre esa tarea y ese aviso.
         t=next(t for t in leer("resolver")["tareas"] if t["ejecutor_id"]=="%s"%__import__("servidor_qa").INTEGRANTE_RESOLVER and t["estado"]=="pendiente" and t["plazo_fecha"])
         await page.goto(f"{BASE}/hoy#tarea-{t['id']}");await expect(page.get_by_role("dialog")).to_contain_text(t["titulo"]);assert "#" not in page.url

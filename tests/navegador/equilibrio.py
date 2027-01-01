@@ -13,6 +13,8 @@ async def hasta(condicion):
         if condicion():return
         await asyncio.sleep(.1)
     raise AssertionError("No llegó al servidor")
+def lecturas():
+    with urllib.request.urlopen("https://127.0.0.1:3193/qa/lecturas-telefono",context=c) as r:return json.loads(r.read())
 CIFRAS={1:["2 h 3 min"],2:["70 %","30 %"],3:["34 %","32 %","34 %"],6:None}
 async def main():
     OUT.mkdir(parents=True,exist_ok=True);r={"controles":[],"axe":[],"capturas":[],"errores_js":[]}
@@ -146,8 +148,10 @@ async def main():
         await mar.fill("50");await expect(luz).to_have_value("50");await expect(enviar).to_be_disabled()
         await page.touchscreen.tap(x(55),y)
         await expect(hoja.get_by_label("QA Mar",exact=True)).to_have_value("55");await expect(hoja.get_by_label("QA Luz",exact=True)).to_have_value("45")
-        await page.wait_for_timeout(400);await revisar(page,"acuerdo");await enviar.click()
+        await page.wait_for_timeout(400);await revisar(page,"acuerdo");antes=lecturas();await enviar.click()
         await expect(zona.get_by_text("Propusiste un cambio.")).to_be_visible();await expect(zona.get_by_text("QA Mar 55 % · QA Luz 45 %")).to_be_visible()
+        # El aviso a la otra persona sale al guardar, sin esperar el proceso de cada minuto.
+        await hasta(lambda:lecturas()>antes)
         await expect(page.get_by_text("Acordado: 50 / 50 · margen de 10 %",exact=True)).to_be_visible()
         await zona.get_by_role("button",name="Retirar propuesta",exact=True).click();await expect(zona.get_by_role("status")).to_contain_text("Retiraste la propuesta")
         await expect(cambiar).to_be_visible(timeout=9000)
@@ -169,7 +173,13 @@ async def main():
         await page.wait_for_timeout(5500);await expect(page.get_by_text("Acordado: 50 / 50 · margen de 10 %",exact=True)).to_be_visible()
         await zona.get_by_role("button",name="Declinar",exact=True).click();await expect(cambiar).to_be_visible(timeout=9000)
         await expect(page.get_by_text("Acordado: 50 / 50 · margen de 10 %",exact=True)).to_be_visible()
-        await propone();await page.reload();await zona.get_by_role("button",name="Aceptar el cambio",exact=True).click()
+        # Con Equilibrio abierto, la propuesta aparece al llegar el aviso al teléfono, sin recargar.
+        await propone();await expect(zona.get_by_text("QA Luz propone un cambio.")).to_have_count(0)
+        await page.evaluate("navigator.serviceWorker.dispatchEvent(new MessageEvent('message',{data:{tipo:'AVISO_NUEVO'}}))")
+        await expect(zona.get_by_text("QA Luz propone un cambio.")).to_be_visible();await expect(page.get_by_role("link",name=re.compile("sin leer"))).to_be_visible()
+        # Lo que abre el aviso del teléfono: la propuesta con sus botones a la vista.
+        await page.goto("about:blank");await page.goto(f"{URL}/familia/{fam}/equilibrio#acuerdo");aceptar=zona.get_by_role("button",name="Aceptar el cambio",exact=True)
+        await expect(aceptar).to_be_in_viewport(ratio=1);await expect(zona.get_by_role("button",name="Declinar",exact=True)).to_be_in_viewport(ratio=1);await page.screenshot(path=str(OUT/"equilibrio-desde-aviso-360.png"));await aceptar.click()
         await expect(page.get_by_text("Acordado: 40 / 60 · margen de 10 %",exact=True)).to_be_visible(timeout=9000)
         r["controles"].append("Cambiar lo acordado: proponer, retirar, abrir desde Avisos, deshacer, declinar y aceptar");await ctx.close()
         # Con tres, cada parte va por separado y hay que sumar 100.

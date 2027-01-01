@@ -1,6 +1,7 @@
 'use server';
 import { esquemaPropuestaObjeto } from '../../core/contracts/propuesta-objeto';
 import { esUuid } from '../../core/usecases/personas-reales';
+import { avisarAhora } from '../../lib/familia/avisar-ahora';
 import { cuentaActual } from '../../lib/familia/cuenta';
 import { almacenFamiliaActual } from '../../lib/familia/servidor';
 import { configuracion } from '../../lib/entrada/servidor';
@@ -14,7 +15,9 @@ export async function proponerObjetoAccion(familiaId: string, cuentaEsperada:str
         if (!esUuid(familiaId) || !d.success)
             return { ok: false as const, motivo: 'DATOS_INVALIDOS' };
         await almacenFamiliaActual(familiaId);
-        return { ok: true as const, ...await proponerObjeto({ ...configuracion(), familiaId, cuentaId }, d.data) };
+        const r = await proponerObjeto({ ...configuracion(), familiaId, cuentaId }, d.data);
+        avisarAhora(familiaId);
+        return { ok: true as const, ...r };
     }
     catch (e) {
         if (e instanceof PropuestaEnPausa)
