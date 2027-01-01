@@ -16,7 +16,7 @@ remo ayuda a que una familia reparta mejor lo que hay que hacer, sin tomar parti
 
 | Frente | Estado |
 |---|---|
-| Producto | **36 de 91 tareas.** Fases 1 a 3 aprobadas. Fase 4: 7 de 8; falta la prueba con personas (4.7) |
+| Producto | **37 de 91 tareas.** Fases 1 a 3 aprobadas. Fase 4: 8 de 8; falta «apruebo la fase 4» |
 | Entender lo dictado | **43 %** oficial, 11 de 30 hitos. El examen espera 25 frases de cada adulto |
 | Sugerencias | **0 de 100** en su escala propia, aún sin aprobar. Existe una sola sugerencia, de traspaso |
 | Cierre del mes | Diseñado; el mar y el enfoque, aprobados. Sin construir |
@@ -32,7 +32,7 @@ Una sola lista de fases, con los números de siempre. Lo nuevo entra como una ta
 | 1 | Base | 9 | Aprobada |
 | 2 | Captura | 9 | Aprobada |
 | 3 | Centro de control | 11 | Aprobada |
-| **4** | **Reparto** | **8** | **7 publicadas; falta 4.7** |
+| **4** | **Reparto** | **8** | **8 hechas; falta su aprobación** |
 | C | Cierre del mes · parte privada (C0, C1, C2) | 3 | Propuesta |
 | 5 | Anticipación | 10 | Por hacer |
 | C | Cierre del mes · sugerencias (C3 a C6) | 4 | Propuesta |

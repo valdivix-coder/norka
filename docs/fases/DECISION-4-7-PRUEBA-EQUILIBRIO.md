@@ -1,6 +1,6 @@
 # 4.7 · Prueba de comprensión de Equilibrio con 5 personas
 
-**Estado:** guion, planilla e imagen entregados el 23-dic-2026. La prueba NO está hecha. La fase 4 sigue abierta hasta tener los resultados y la frase «apruebo la fase 4».
+**Estado:** guion, planilla e imagen entregados el 23-dic-2026. **Cumplida el 1-ene-2027**, ver «Resultado». La fase 4 sigue abierta hasta la frase «apruebo la fase 4».
 
 - **Criterio (§12, sin cambios):** 5 de 5 personas explican qué muestra; ninguna lo llama «nota» o «castigo».
 - **Material:** `prueba-4-7/remo-prueba-equilibrio-guion-y-planilla.pdf` (4 páginas) y `prueba-4-7/equilibrio-familia-inventada.png`.
@@ -34,3 +34,10 @@ El 24-dic cambiaron los colores de las personas y la barra de lo acordado, y el 
 - **Planilla de toques:** una página privada (`herramientas/cierre-fase-4`) reemplaza a `remo-planilla-audios.pdf`. Guarda por número, sin nombres ni audios. «Algo parecido» queda por revisar con la palabra exacta; la página no decide esos casos ni aprueba la fase.
 - **Ya no se usan:** `remo-prueba-equilibrio-guion-y-planilla.pdf` (pantalla anterior) ni `remo-planilla-audios.pdf`. Se conservan como registro.
 - **Si alguien ya respondió con el PDF anterior:** esa respuesta no cuenta para esta pantalla y se registra aparte. NO VERIFICADO si se alcanzó a enviar; lo sabe la propietaria.
+
+## Resultado · 1-ene-2027
+
+**Cumple el criterio**, según lo informado por la propietaria: «todas las personas notaron que era una pantalla que reflejaba el reparto de tareas y nadie lo mencionó como castigo, como evaluación». La describieron como una pantalla que muestra cómo funciona el reparto para ver qué mejorar.
+
+- **Para mejorar, no bloquea:** en el lugar de Pablo, sintieron que «no hicieron bien las cosas»; en el de Ana, sobrecarga.
+- **Límite:** es un resumen de la propietaria. No se guardaron audios, nombres ni respuestas una por una.

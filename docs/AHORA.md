@@ -1,6 +1,15 @@
 # Ahora
 
-## 1-ene-2027 UTC · Avisos al instante · construido, sin publicar
+## 1-ene-2027 UTC · Avisos al instante · publicado; 4.7 cumplida
+
+- **Publicado.** La propietaria respondió «Sí». `fase-4` y `main` en `acccee0`, con `Arnés` y `Navegador fase 1` en verde sobre ese SHA. Sin migración.
+- **4.7 cumplida.** En palabras de la propietaria: «todas las personas notaron que era una pantalla que reflejaba el reparto de tareas y nadie lo mencionó como castigo, como evaluación». Nota para mejorar: quien se puso en el lugar de Pablo sintió que «no hizo bien las cosas».
+- **Dos teléfonos, cumplida.** iPhone y Android; avisos recibidos y lo acordado sin cambios al declinar.
+- **Fase 4: 8 de 8 tareas.** Sigue abierta: la propietaria dijo que corresponde cerrarla y seguir; falta la frase «apruebo la fase 4». El 43 % no cambia hasta entonces.
+
+**Sigue:** la propietaria revisa los avisos en sus teléfonos y escribe la frase. Después, acta e inicio del bloque A de [PREPARACION-FASE-5](fases/PREPARACION-FASE-5.md). Vuelta atrás: `git revert`, sin datos.
+
+## 1-ene-2027 UTC · Avisos al instante · cómo se hizo
 
 La propietaria hizo la prueba entre dos teléfonos (iPhone y Android): todo llegó y «funcionó». Pidió agilizar los avisos, revisar el idioma y revisar si el reparto también avisa al teléfono.
 
@@ -12,7 +21,7 @@ La propietaria hizo la prueba entre dos teléfonos (iPhone y Android): todo lleg
 - **Evidencia.** Arnés, tipos y estilo en verde; `avisos-telefono.py` (service worker real), `equilibrio.py`, `avisos.py` e `hidratacion.py`. Una prueba cambió a propósito: la ruta que abre la propuesta de acuerdo.
 - **Límites.** Sin migración, Gemini ni GitHub Actions. Al responder se conservan los 5 segundos de «Deshacer». NO VERIFICADO: demora real en los teléfonos una vez publicado. El 43 % no cambia.
 
-**4.7, lo informado por la propietaria:** las personas lo vieron como un indicador objetivo que permite ajustar. Poniéndose en el lugar de Pablo, sintieron que «no hicieron bien las cosas»; en el de Ana, sobrecarga. Falta confirmar si 5 de 5 explicaron qué muestra y si alguien dijo «nota», «castigo» o algo parecido. NO ACREDITADA todavía.
+**4.7, lo informado por la propietaria:** las personas lo vieron como un indicador objetivo que permite ajustar. Poniéndose en el lugar de Pablo, sintieron que «no hicieron bien las cosas»; en el de Ana, sobrecarga. Falta confirmar si 5 de 5 explicaron qué muestra y si alguien dijo «nota», «castigo» o algo parecido. Confirmado después: ver arriba.
 
 **Sigue:** autorización para publicar; confirmar 4.7; «apruebo la fase 4». Vuelta atrás: `git revert`, sin datos.
 
