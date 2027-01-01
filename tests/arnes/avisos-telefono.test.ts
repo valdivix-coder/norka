@@ -54,14 +54,19 @@ describe("4.3 · agrupación, canales y destino",()=>{
   expect(de({plazoHora:"10:00"})).toMatchObject({titulo:"Veterinario 1",cuerpo:"Para hoy a las 10:00",ruta:`/familia/${u(1)}/hoy#tarea-${u(1)}`});
   expect(de({plazoFecha:"2026-12-24"}).cuerpo).toBe("Para mañana");expect(de({plazoFecha:"2026-12-26"}).cuerpo).toBe("Plazo: 26/12");
  });
- it("declinar usa siempre el mismo texto",()=>expect(plan(persona({pendientes:[propuesta(1,H,"12:00",{tipo:"respuesta",estado:"declinada"})]}),H,"12:00")[0]).toMatchObject({titulo:"Respondieron tu propuesta",cuerpo:"Por ahora, Veterinario 1 sigue como estaba."}));
- it.each([["acuerdo","QA Pablo",{titulo:"Te proponen un acuerdo",cuerpo:"QA Pablo propone cambiar lo acordado. Rige cuando todos acepten."}],
+ it("declinar usa siempre el mismo texto",()=>expect(plan(persona({pendientes:[propuesta(1,H,"12:00",{tipo:"respuesta",estado:"declinada"})]}),H,"12:00")[0]).toMatchObject({titulo:"Te respondieron",cuerpo:"Por ahora, Veterinario 1 sigue como estaba."}));
+ it.each([["acuerdo","QA Pablo",{titulo:"Cambiar el reparto",cuerpo:"QA Pablo propone cambiar lo acordado. Rige cuando todos acepten."}],
   ["acuerdo_vigente",null,{titulo:"Equilibrio",cuerpo:"El nuevo acuerdo del reparto ya rige."}],["acuerdo_declinado",null,{titulo:"Equilibrio",cuerpo:"El reparto sigue como estaba acordado."}]] as const)(
   "«Cambiar lo acordado» (%s) abre donde se responde o su aviso, y sigue el canal, el silencio y el máximo de las propuestas",(tipo,nombre,texto)=>{
   const pendientes=[propuesta(1,H,"12:00",{tipo,nombre,titulo:null,estado:null})];
   expect(plan(persona({pendientes}),H,"12:00")).toEqual([{claves:["aviso:"+u(1)],cuentaMaximo:true,duraSegundos:43200,ruta:tipo==="acuerdo"?`/familia/${u(1)}/equilibrio#acuerdo`:`/familia/${u(1)}/avisos#aviso-${u(1)}`,...texto}]);
   expect(plan(persona({pendientes,ajustes:{propuestas:"solo_app"}}),H,"12:00")).toEqual([]);expect(plan(persona({pendientes,enviadosHoy:6}),H,"12:00")).toEqual([]);
   expect(plan(persona({pendientes}),H,"21:30")).toEqual([]);
+ });
+ it("solo una propuesta suelta se responde desde el propio aviso",()=>{
+  const de=(l:PendienteTelefono[])=>plan(persona({pendientes:l}),H,"12:00")[0].botones;
+  expect(de([propuesta(1,H,"12:00")])).toEqual([{action:"aceptar",title:"Aceptar"},{action:"declinar",title:"Declinar"}]);
+  for(const l of [[propuesta(1,H,"12:00"),propuesta(2,H,"12:00")],[propuesta(1,H,"12:00",{tipo:"acuerdo",titulo:null,estado:null})],[recordar(1,H,"12:00")]])expect(de(l)).toBeUndefined();
  });
  it.each(["solo_app","apagado"] as const)("con «%s» no llega nada al teléfono",canal=>{
   const p=persona({dia:{total:1,primera:"QA"},pendientes:[propuesta(1,H,"08:00"),recordar(2,H,"08:00")],ajustes:{propuestas:canal,recordatorios:canal,tuDia:canal}});
@@ -143,7 +148,7 @@ describe("4.3 · pasada del proceso",()=>{
  });
  it("la lectura de la base acepta un cambio de acuerdo y lo envía",async()=>{
   const antes=fila.pendientes;fila.pendientes=[{...antes[0],tipo:"acuerdo",titulo:null,estado:null} as unknown as typeof antes[0]];
-  try{const {r,enviar}=await correr(true,["enviado","enviado"]);expect(r.enviados).toBe(1);expect(enviar).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({titulo:"Te proponen un acuerdo"}),claves);}
+  try{const {r,enviar}=await correr(true,["enviado","enviado"]);expect(r.enviados).toBe(1);expect(enviar).toHaveBeenCalledWith(expect.anything(),expect.objectContaining({titulo:"Cambiar el reparto"}),claves);}
   finally{fila.pendientes=antes;}
  });
  it("al instante solo atiende a la familia que lo pidió",async()=>{

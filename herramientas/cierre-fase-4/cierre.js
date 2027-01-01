@@ -7,7 +7,7 @@ const de=id=>datos[id]??{};
 const PASOS=[
  {clave:"propuesta",texto:"En Hoy, toque «Resolver» y, en una tarea poco importante, «Proponer a…». Elija a la otra persona, espere 5 segundos y cierre remo.",opciones:[["Ya está","sí"]]},
  {clave:"declinada",texto:"En el otro teléfono, abran Avisos, toquen «Declinar» y esperen 5 segundos.",opciones:[["Ya declinó","sí"]]},
- {clave:"aviso",texto:"¿Le llegó a usted el aviso «Respondieron tu propuesta»? Puede tardar un par de minutos.",opciones:[["Sí, llegó","sí"],["No llegó","no"]]},
+ {clave:"aviso",texto:"¿Le llegó a usted el aviso «Te respondieron»? Puede tardar un par de minutos.",opciones:[["Sí, llegó","sí"],["No llegó","no"]]},
  {clave:"acuerdo",texto:"En Equilibrio, toque «Cambiar lo acordado», mueva la barra y proponga. ¿Le llegó el aviso a la otra persona?",opciones:[["Sí, llegó","sí"],["No llegó","no"]]},
  {clave:"igual",texto:"La otra persona lo abre, toca «Declinar» y espera 5 segundos. ¿Lo acordado quedó como estaba?",opciones:[["Sí","sí"],["No","no"]]},
 ];

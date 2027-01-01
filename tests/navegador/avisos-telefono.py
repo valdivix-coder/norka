@@ -78,6 +78,23 @@ async def main():
         await page.evaluate("()=>{window.senales=0;navigator.serviceWorker.addEventListener('message',e=>{if(e.data?.tipo==='AVISO_NUEVO')window.senales++})}");destino=f"/familia/{FAMILIA_RESOLVER}/equilibrio#acuerdo"
         await cdp.send("ServiceWorker.deliverPushMessage",dict(origin=URL,registrationId=altas[-1]["registrationId"],data=json.dumps(dict(titulo="QA acuerdo",ruta=destino,etiqueta="qa-acuerdo"))));await page.wait_for_function("window.senales===1")
         await page.wait_for_timeout(300);assert ["QA acuerdo","","qa-acuerdo",destino] in await page.evaluate(mostrados)
+        # 5b. Tocar el aviso con remo abierto en otra pantalla lleva al lugar exacto; con un botón, queda respondido y con «Deshacer».
+        sw=ctx.service_workers[0]
+        # Sin un toque real el navegador no deja enfocar: solo eso se reemplaza.
+        await sw.evaluate("WindowClient.prototype.focus=async function(){return this}")
+        async def tocar(ruta,accion=""):
+            await sw.evaluate("""async([ruta,accion])=>{await registration.showNotification('QA toque',{tag:'qa-toque',data:{ruta}});
+const notification=(await registration.getNotifications({tag:'qa-toque'}))[0];self.dispatchEvent(new NotificationEvent('notificationclick',{notification,action:accion}))}""",[ruta,accion])
+        await page.goto(BASE+"/hoy");await expect(page.get_by_role("heading",name="Hoy",exact=True)).to_be_visible();await page.evaluate("window.misma=1")
+        await tocar(f"/familia/{FAMILIA_RESOLVER}/equilibrio#acuerdo");await expect(page.get_by_role("heading",name="Equilibrio",exact=True)).to_be_visible();assert await page.evaluate("window.misma")==1
+        filas=page.locator("[data-aviso]")
+        await page.goto(BASE+"/avisos");aviso=filas.filter(has=page.get_by_role("button",name="Aceptar: ")).first;ida=await aviso.get_attribute("data-aviso");await page.goto(BASE+"/hoy");await expect(page.get_by_role("heading",name="Hoy",exact=True)).to_be_visible()
+        elegido=page.locator(f'[data-aviso="{ida}"]')
+        await tocar(f"/familia/{FAMILIA_RESOLVER}/avisos#aviso-{ida}","aceptar");await expect(elegido).to_contain_text("Aceptaste");await expect(elegido).to_be_in_viewport();assert "#" not in page.url
+        await page.get_by_role("button",name="Deshacer",exact=True).click();await expect(elegido.get_by_role("button",name="Aceptar: ")).to_be_visible()
+        # En la misma pantalla también sirve, y con remo cerrado se abre con la respuesta puesta.
+        await tocar(f"/familia/{FAMILIA_RESOLVER}/avisos#aviso-{ida}","declinar");await expect(elegido).to_contain_text("Declinaste");await page.get_by_role("button",name="Deshacer",exact=True).click()
+        await page.goto("about:blank");await page.goto(f"{BASE}/avisos#aceptar-{ida}");await expect(elegido).to_contain_text("Aceptaste");await page.get_by_role("button",name="Deshacer",exact=True).click();await page.reload();await expect(elegido.get_by_role("button",name="Aceptar: ")).to_be_visible()
         # 6. El destino del aviso abre esa tarea y ese aviso.
         t=next(t for t in leer("resolver")["tareas"] if t["ejecutor_id"]=="%s"%__import__("servidor_qa").INTEGRANTE_RESOLVER and t["estado"]=="pendiente" and t["plazo_fecha"])
         await page.goto(f"{BASE}/hoy#tarea-{t['id']}");await expect(page.get_by_role("dialog")).to_contain_text(t["titulo"]);assert "#" not in page.url

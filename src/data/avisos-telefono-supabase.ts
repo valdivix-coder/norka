@@ -31,7 +31,7 @@ export async function enviarAlTelefono(t:Telefono,e:EnvioTelefono,claves:ClavesA
  if(!esServicioDeAvisos(t.endpoint))return "caducado";
  try{
   const d=generateRequestDetails({endpoint:t.endpoint,keys:{p256dh:t.p256dh,auth:t.auth}},
-   JSON.stringify({titulo:e.titulo.slice(0,120),cuerpo:e.cuerpo.slice(0,300),ruta:e.ruta,etiqueta:e.claves[0]}),
+   JSON.stringify({titulo:e.titulo.slice(0,120),cuerpo:e.cuerpo.slice(0,300),ruta:e.ruta,etiqueta:e.claves[0],botones:e.botones}),
    {TTL:e.duraSegundos,urgency:"high",vapidDetails:{subject:claves.contacto,publicKey:claves.publica,privateKey:claves.privada}});
   const cabeceras=Object.fromEntries(Object.entries(d.headers).filter(([k])=>k.toLowerCase()!=="content-length").map(([k,v])=>[k,String(v)]));
   const r=await solicitar(d.endpoint,{method:"POST",redirect:"error",cache:"no-store",signal:AbortSignal.timeout(8000),headers:cabeceras,body:new Uint8Array(d.body!)});

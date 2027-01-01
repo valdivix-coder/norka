@@ -1,5 +1,5 @@
 "use client";
-import {useRef,useState} from "react";
+import {useEffect,useRef,useState} from "react";
 import {useRouter} from "next/navigation";
 import {proponerAcuerdoAccion,responderAcuerdoAccion} from "@/app/familia/acuerdo-acciones";
 import {Boton} from "@/components/interfaz/Elementos";
@@ -25,6 +25,15 @@ export function LoAcordado({familiaId,cuentaId,yo,partes,integrantes,acuerdo}:{
  const [cambiando,cambiar]=useState(false),[aviso,avisar]=useState<Aviso|null>(null),[elegida,elegir]=useState<RespuestaAcuerdo|null>(null);
  const [recibido,recibir]=useState(acuerdo);
  if(recibido!==acuerdo){recibir(acuerdo);elegir(null);}
+ // Desde un aviso (#acuerdo) la propuesta se abre en una hoja, sin tener que buscarla más abajo.
+ const [directa,abrirDirecta]=useState(false);
+ useEffect(()=>{
+  const mirar=()=>{if(window.location.hash!=="#acuerdo")return;window.history.replaceState(window.history.state,"",window.location.pathname);abrirDirecta(true);};
+  const reloj=setTimeout(mirar,0);
+  window.addEventListener("hashchange",mirar);
+  return()=>{clearTimeout(reloj);window.removeEventListener("hashchange",mirar);};
+ },[]);
+ const porResponder=!!acuerdo&&acuerdo.deId!==yo&&!acuerdo.acepte&&!elegida;
  function fallo(motivo:string,desde?:string){
   elegir(null);
   if(desde){avisar({texto:m.repartoEnPausa(diaYMes(desde))});return;}
@@ -40,24 +49,34 @@ export function LoAcordado({familiaId,cuentaId,yo,partes,integrantes,acuerdo}:{
  });
  function responder(respuesta:RespuestaAcuerdo){
   elegir(respuesta);vibrar();if(respuesta==="aceptar")sonar("acuerdo");
-  preparar({id:acuerdo!.id,respuesta});avisar({texto:m.respondiste[respuesta],deshacer:true});zona.current?.focus({preventScroll:true});
+  preparar({id:acuerdo!.id,respuesta});avisar({texto:m.respondiste[respuesta],deshacer:true});
+  // Desde la hoja, la sección puede estar más abajo: se muestra con su «Deshacer».
+  if(directa)zona.current?.scrollIntoView({block:"end"});
+  abrirDirecta(false);zona.current?.focus({preventScroll:true});
  }
  const describir=(l:readonly Parte[])=>partes.map(p=>m.parte(nombre(p.id),l.find(x=>x.id===p.id)?.proporcion??0)).join(" · ");
+ const detalle=(a:Acuerdo)=><>
+  <p>{a.deId===yo?m.propusisteAcuerdo:m.proponeAcuerdo(nombre(a.deId))}</p>
+  <Barra partes={partes.map(p=>({id:p.id,proporcion:a.partes.find(x=>x.id===p.id)?.proporcion??0}))} integrantes={integrantes}/>
+  <p><strong>{describir(a.partes)}</strong></p>
+ </>;
+ const botones=<div className={s.opciones}><Boton principal onClick={()=>responder("aceptar")}>{m.aceptarAcuerdo}</Boton><Boton texto onClick={()=>responder("declinar")}>{m.declinarAcuerdo}</Boton></div>;
  return <section ref={zona} id="acuerdo" tabIndex={-1} className={s.pila}>
   <h2 className={s.seccionTitulo}>{m.loAcordado}</h2>
   <Barra partes={partes} integrantes={integrantes}/>
   <p>{describir(partes)}</p>
   {acuerdo?<div className={`${s.tarjeta} ${s.pila}`} data-acuerdo={acuerdo.deId===yo?"mio":acuerdo.acepte?"aceptado":"recibido"}>
-    <p>{acuerdo.deId===yo?m.propusisteAcuerdo:m.proponeAcuerdo(nombre(acuerdo.deId))}</p>
-    <Barra partes={partes.map(p=>({id:p.id,proporcion:acuerdo.partes.find(x=>x.id===p.id)?.proporcion??0}))} integrantes={integrantes}/>
-    <p><strong>{describir(acuerdo.partes)}</strong></p>
+    {detalle(acuerdo)}
     <p className={s.suave}>{(acuerdo.acepte&&acuerdo.deId!==yo)||elegida==="aceptar"?m.aceptasteAcuerdo+" ":""}{m.cuandoAcepten}</p>
     {!elegida&&(acuerdo.deId===yo?<div className={s.opciones}><Boton onClick={()=>responder("retirar")}>{m.retirar}</Boton></div>
-     :!acuerdo.acepte&&<div className={s.opciones}><Boton principal onClick={()=>responder("aceptar")}>{m.aceptarAcuerdo}</Boton><Boton texto onClick={()=>responder("declinar")}>{m.declinarAcuerdo}</Boton></div>)}
+     :!acuerdo.acepte&&botones)}
    </div>
    :<div className={s.opciones}><Boton onClick={()=>{avisar(null);cambiar(true);}}>{m.cambiarAcordado}</Boton></div>}
   {aviso&&<p role="status" aria-live="polite" className={e.avisoAcuerdo}>{aviso.texto}
    {aviso.deshacer&&elegida&&<Boton texto onClick={()=>{if(!cancelar())return;elegir(null);avisar(null);vibrarDeshacer();sonar("deshacer");}}>{mi.deshacer}</Boton>}</p>}
+  {directa&&porResponder&&<HojaInferior titulo={m.loAcordado} cerrar={()=>abrirDirecta(false)}>
+   <div className={s.pila}>{detalle(acuerdo)}<p className={s.suave}>{m.ahora(partes.map(p=>p.proporcion))}. {m.cuandoAcepten}</p>{botones}</div>
+  </HojaInferior>}
   {cambiando&&<HojaInferior titulo={m.cambiarAcordado} cerrar={()=>cambiar(false)}>
    <Cambiar actuales={partes} integrantes={integrantes} enviar={async(id,nuevas)=>{
     try{

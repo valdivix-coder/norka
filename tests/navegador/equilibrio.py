@@ -168,7 +168,9 @@ async def main():
         async def propone():await ctx.request.post("https://127.0.0.1:3193/qa/acuerdo?familia="+fam,data={})
         await propone();await page.goto(f"{URL}/familia/{fam}/avisos")
         await expect(page.get_by_text("QA Luz propone cambiar lo acordado")).to_be_visible();await page.get_by_role("link",name="Ver en Equilibrio",exact=True).click()
-        await expect(zona.get_by_text("QA Luz propone un cambio.")).to_be_visible();await expect(zona).to_be_in_viewport()
+        # Se abre la propuesta en una hoja, sin bajar a buscarla. Cerrada, sigue en su sección.
+        await expect(hoja.get_by_text("QA Luz propone un cambio.")).to_be_visible();await expect(hoja.get_by_role("button",name="Aceptar el cambio",exact=True)).to_be_in_viewport(ratio=1);assert "#" not in page.url
+        await revisar(page,"acuerdo-desde-aviso");await hoja.get_by_role("button",name="Cerrar",exact=True).click();await expect(hoja).to_have_count(0);await expect(zona.get_by_text("QA Luz propone un cambio.")).to_be_visible()
         await zona.get_by_role("button",name="Aceptar el cambio",exact=True).click();await zona.get_by_role("button",name="Deshacer",exact=True).click()
         await page.wait_for_timeout(5500);await expect(page.get_by_text("Acordado: 50 / 50 · margen de 10 %",exact=True)).to_be_visible()
         await zona.get_by_role("button",name="Declinar",exact=True).click();await expect(cambiar).to_be_visible(timeout=9000)
@@ -178,8 +180,9 @@ async def main():
         await page.evaluate("navigator.serviceWorker.dispatchEvent(new MessageEvent('message',{data:{tipo:'AVISO_NUEVO'}}))")
         await expect(zona.get_by_text("QA Luz propone un cambio.")).to_be_visible();await expect(page.get_by_role("link",name=re.compile("sin leer"))).to_be_visible()
         # Lo que abre el aviso del teléfono: la propuesta con sus botones a la vista.
-        await page.goto("about:blank");await page.goto(f"{URL}/familia/{fam}/equilibrio#acuerdo");aceptar=zona.get_by_role("button",name="Aceptar el cambio",exact=True)
-        await expect(aceptar).to_be_in_viewport(ratio=1);await expect(zona.get_by_role("button",name="Declinar",exact=True)).to_be_in_viewport(ratio=1);await page.screenshot(path=str(OUT/"equilibrio-desde-aviso-360.png"));await aceptar.click()
+        await page.goto("about:blank");await page.goto(f"{URL}/familia/{fam}/equilibrio#acuerdo");aceptar=hoja.get_by_role("button",name="Aceptar el cambio",exact=True)
+        await expect(aceptar).to_be_in_viewport(ratio=1);await expect(hoja.get_by_role("button",name="Declinar",exact=True)).to_be_in_viewport(ratio=1);await page.wait_for_timeout(400);await page.screenshot(path=str(OUT/"equilibrio-desde-aviso-360.png"));await aceptar.click()
+        await expect(hoja).to_have_count(0);await expect(zona.get_by_role("button",name="Deshacer",exact=True)).to_be_in_viewport(ratio=1)
         await expect(page.get_by_text("Acordado: 40 / 60 · margen de 10 %",exact=True)).to_be_visible(timeout=9000)
         r["controles"].append("Cambiar lo acordado: proponer, retirar, abrir desde Avisos, deshacer, declinar y aceptar");await ctx.close()
         # Con tres, cada parte va por separado y hay que sumar 100.

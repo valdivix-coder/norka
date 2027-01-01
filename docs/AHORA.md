@@ -1,5 +1,19 @@
 # Ahora
 
+## 1-ene-2027 UTC · El aviso lleva directo a la propuesta · construido, sin publicar
+
+La propietaria midió entre 5 y 10 segundos por aviso («así que bien»). Informó tres cosas: «from remo», dos toques para aceptar y que el aviso del reparto lleva al inicio.
+
+- **Aviso del reparto.** Al tocarlo con remo abierto, la app misma cambia de pantalla y lo confirma; si no confirma, el teléfono navega o abre una ventana. Antes dependía solo de lo segundo. NO VERIFICADA la causa exacta en su Android.
+- **La propuesta, al frente.** Se abre en una hoja con el reparto propuesto, el actual y los dos botones. Ya no hay que bajar.
+- **Un toque en Android.** El aviso de una tarea o responsabilidad trae «Aceptar» y «Declinar». Abre remo con la respuesta puesta y 5 segundos de «Deshacer». El de un acuerdo no los trae: se responde viendo el reparto. iPhone web no muestra esos botones; ahí son dos toques.
+- **«from remo».** La captura lo confirma: es una línea que agrega iOS, no un texto de remo. No hay ajuste conocido para quitarla. Se acortaron los títulos que quedaban cortados: «Te respondieron» y «Cambiar el reparto».
+- **Evidencia.** Arnés 1377/1377, tipos y estilo; `avisos-telefono.py` toca avisos en el service worker real (otra pantalla, la misma, con botón y con remo cerrado), `equilibrio.py`, `avisos.py`, `hidratacion.py`, `resolver.py`, `contacto.py` y `familia-gestion.py`; axe 0 en la hoja.
+- **Pruebas adaptadas.** Títulos nuevos, y «Ver en Equilibrio» ahora comprueba la hoja además de la sección.
+- **Límites.** Sin migración. El toque del aviso se simula; falta verlo en los dos teléfonos. El 43 % no cambia.
+
+**Sigue:** autorización para publicar y «apruebo la fase 4». Vuelta atrás: `git revert`, sin datos.
+
 ## 1-ene-2027 UTC · Avisos al instante · publicado; 4.7 cumplida
 
 - **Publicado.** La propietaria respondió «Sí». `fase-4` y `main` en `acccee0`, con `Arnés` y `Navegador fase 1` en verde sobre ese SHA. Sin migración.

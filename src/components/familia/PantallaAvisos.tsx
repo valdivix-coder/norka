@@ -143,6 +143,22 @@ export function PantallaAvisos(){
   return()=>{clearTimeout(reloj);window.removeEventListener("hashchange",ir);};
  },[]);
 
+ // «Aceptar» o «Declinar» tocados en el propio aviso del teléfono: queda respondido, con «Deshacer» a la vista. El ancla se usa una sola vez.
+ const desdeAviso=useRef<()=>void>(()=>{});
+ useLayoutEffect(()=>{desdeAviso.current=()=>{
+  const [,accion,id]=/^#(aceptar|declinar)-([0-9a-f-]{36})$/.exec(window.location.hash)??[];
+  const a=id?bandeja?.avisos.find(x=>x.id===id):undefined;
+  if(!a)return;
+  window.history.replaceState(window.history.state,"",window.location.pathname);
+  document.getElementById("aviso-"+id)?.scrollIntoView({block:"center"});
+  if(a.propuesta&&puedeResponder(a)&&!respondidas.has(a.propuesta.id))responder({avisoId:a.id,propuesta:a.propuesta,respuesta:{respuesta:accion==="aceptar"?"aceptada":"declinada"}});
+ };});
+ useEffect(()=>{
+  const ir=()=>desdeAviso.current(),reloj=setTimeout(ir,0);
+  window.addEventListener("hashchange",ir);
+  return()=>{clearTimeout(reloj);window.removeEventListener("hashchange",ir);};
+ },[bandeja]);
+
  const base=`/familia/${familiaId}`;
  /** Un recordatorio que ya llegó: lleva a su tarea en Hoy, donde están «Hecho» y «Posponer». */
  function recordatorio(a:Aviso,t:TareaEnAviso){

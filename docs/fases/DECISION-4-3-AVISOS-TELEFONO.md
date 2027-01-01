@@ -23,7 +23,7 @@
 - «Tu día» y «Tu semana» ofrecen «Al teléfono» o «Apagado»: dentro de la app, Hoy ya lo muestra.
 - «Recordatorios» en «Apagado» tampoco se listan en Hoy.
 - Quedan para su fase: «Silenciar a…» y las categorías de reacciones, sugerencias, tomas, cambio de casa y resumen familiar.
-- Los botones dentro del aviso («Hecho», «Aceptar») que la guía marca como de plataforma no se incluyen: iPhone web no los muestra (NO VERIFICADO en equipo físico).
+- (Cambió el 1-ene-2027, ver el final.) Los botones dentro del aviso («Hecho», «Aceptar») que la guía marca como de plataforma no se incluyen: iPhone web no los muestra (NO VERIFICADO en equipo físico).
 - Dependencia nueva: `web-push` 4.0.0 (MPL-2.0), para el cifrado estándar. `npm audit --omit=dev`: 0.
 
 ## Privacidad y costo
@@ -49,3 +49,9 @@
 - Lo que una persona hace para otra (proponer, responder, pedir el número) se envía apenas se guarda, con `after` de Next.js. Recordatorios, «Tu día» y «Tu semana» siguen con el proceso de cada minuto, que además reintenta.
 - Si coinciden los dos, `reservar_envio` deja pasar solo uno.
 - La propuesta de cambiar lo acordado abre Equilibrio; el resultado abre Avisos.
+
+## Directo a la propuesta · 1-ene-2027
+
+- Al tocar un aviso, la app abierta va al lugar exacto por sí misma; navegar o abrir una ventana queda de respaldo.
+- Android muestra «Aceptar» y «Declinar» en el aviso de una propuesta suelta. Abren remo con la respuesta puesta y «Deshacer»: nada se envía sin esos 5 segundos.
+- La propuesta de acuerdo no lleva botones en el aviso: se acepta viendo los porcentajes, que no van en la pantalla bloqueada. Se abre en una hoja.

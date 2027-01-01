@@ -63,21 +63,33 @@ self.addEventListener("message",evento=>{
 });
 // 4.3 · Avisos al teléfono. El contenido llega cifrado; aquí solo se muestra y, al tocarlo, se abre su objeto.
 const rutaSegura=r=>typeof r==="string"&&/^\/familia\/[0-9a-f-]{36}\/(?:hoy|avisos|equilibrio)(?:#[a-z0-9-]{1,60})?$/.test(r)?r:"/";
+// Botones del propio aviso (Android los muestra; iPhone no). Abren remo con la respuesta puesta y «Deshacer» a la vista.
+const RESPUESTAS=["aceptar","declinar"];
+const botones=l=>Array.isArray(l)?l.filter(b=>RESPUESTAS.includes(b?.action)&&typeof b.title==="string").map(b=>({action:b.action,title:b.title})):[];
 self.addEventListener("push",evento=>{
   let d={};
   try{d=evento.data?.json()??{};}catch{/* se muestra igual: el sistema exige un aviso visible por cada envío */}
   // Si remo está abierto, se pone al día en el momento.
   evento.waitUntil(Promise.all([self.clients.matchAll({type:"window",includeUncontrolled:true}).then(l=>l.forEach(c=>c.postMessage({tipo:"AVISO_NUEVO"}))).catch(()=>{}),self.registration.showNotification(typeof d.titulo==="string"&&d.titulo?d.titulo:"remo",{
     body:typeof d.cuerpo==="string"?d.cuerpo:"",tag:typeof d.etiqueta==="string"?d.etiqueta:undefined,
-    icon:"/remo-192-v2.png",lang:"es-CL",data:{ruta:rutaSegura(d.ruta)}})]));
+    icon:"/remo-192-v2.png",lang:"es-CL",actions:botones(d.botones),data:{ruta:rutaSegura(d.ruta)}})]));
 });
+// La app abierta cambia de pantalla por sí misma y avisa que lo hizo. Si no responde, se navega o se abre una ventana.
+function pedirAbrir(c,ruta){
+  return new Promise(listo=>{
+    const canal=new MessageChannel(),reloj=setTimeout(()=>listo(false),1200);
+    canal.port1.onmessage=()=>{clearTimeout(reloj);listo(true);};
+    c.postMessage({tipo:"ABRIR",ruta},[canal.port2]);
+  });
+}
 self.addEventListener("notificationclick",evento=>{
   evento.notification.close();
-  const destino=url(rutaSegura(evento.notification.data?.ruta));
+  let ruta=rutaSegura(evento.notification.data?.ruta);
+  if(RESPUESTAS.includes(evento.action))ruta=ruta.replace("#aviso-","#"+evento.action+"-");
   evento.waitUntil((async()=>{
     for(const c of await self.clients.matchAll({type:"window",includeUncontrolled:true})){
-      try{await c.focus();if(await c.navigate(destino))return;}catch{/* se abre una ventana nueva */}
+      try{await c.focus();if(await pedirAbrir(c,ruta)||await c.navigate(url(ruta)))return;}catch{/* se abre una ventana nueva */}
     }
-    await self.clients.openWindow(destino);
+    await self.clients.openWindow(url(ruta));
   })());
 });

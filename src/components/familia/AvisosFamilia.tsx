@@ -39,6 +39,22 @@ export function AvisosFamilia({familiaId,cuentaId,integrantes,conTelefono,inicia
   const reloj=seguido?setInterval(volver,CADA_MS):undefined;
   return()=>{document.removeEventListener("visibilitychange",volver);clearInterval(reloj);};
  },[recargar,seguido]);
+ // Al tocar un aviso del teléfono con remo abierto, la app misma va al lugar exacto.
+ useEffect(()=>{
+  const sw=navigator.serviceWorker;
+  const abrir=(e:MessageEvent)=>{
+   const destino=e.data?.tipo==="ABRIR"&&typeof e.data.ruta==="string"?e.data.ruta as string:"";
+   const [camino,ancla]=destino.split("#");
+   if(!camino.startsWith(`/familia/${familiaId}/`))return;
+   e.ports[0]?.postMessage(true);
+   if(camino!==window.location.pathname){router.push(destino);return;}
+   // Ya está en esa pantalla: se pone al día y el ancla avisa aunque sea la misma de antes.
+   void recargar();router.refresh();
+   if(ancla){window.history.replaceState(window.history.state,"",camino);window.location.hash=ancla;}
+  };
+  sw?.addEventListener("message",abrir);
+  return()=>sw?.removeEventListener("message",abrir);
+ },[familiaId,recargar,router]);
  const enEquilibrio=ruta.endsWith("/equilibrio");
  useEffect(()=>{
   const sw=navigator.serviceWorker;
