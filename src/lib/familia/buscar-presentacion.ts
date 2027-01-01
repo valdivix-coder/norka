@@ -31,7 +31,7 @@ const cumpleValido=(d:number|null,mes:number|null):[number,number]|null=>
  d&&mes&&mes>=1&&mes<=12&&d>=1&&d<=new Date(Date.UTC(2000,mes,0)).getUTCDate()?[d,mes]:null;
 
 /** Índice de Buscar armado en el servidor con datos de UNA familia. `datos` null = no se pudieron leer tareas ni responsabilidades. */
-export function indiceBuscar(base:string,personas:readonly PersonaVisible[],integrantes:readonly IntegranteVisible[],datos:DatosBuscables|null,fichas:readonly FichaBuscable[]=[]):EntradaBuscar[]{
+export function indiceBuscar(base:string,personas:readonly PersonaVisible[],integrantes:readonly IntegranteVisible[],datos:DatosBuscables|null,fichas:readonly FichaBuscable[]=[],fechas:readonly {id:string;titulo:string;fecha:string|null}[]=[]):EntradaBuscar[]{
  const persona=new Map(personas.map(p=>[p.id,p.nombre]));
  const integrante=new Map(integrantes.map(i=>[i.id,i.nombre]));
  const ambito=new Map((datos?.ambitos??[]).map(a=>[a.id,a.nombre]));
@@ -60,6 +60,8 @@ export function indiceBuscar(base:string,personas:readonly PersonaVisible[],inte
   const c=cumpleValido(i.cumple_dia,i.cumple_mes);
   if(c)salida.push({grupo:"fechas",id:"cumple-"+i.id,titulo:m.cumpleanos(i.nombre),extras:[i.nombre,m.palabraCumpleanos],lineas:[cumple(...c)]});
  }
+ for(const f of fechas)
+  salida.push({grupo:"fechas",id:f.id,titulo:f.titulo,lineas:f.fecha?[dia.format(new Date(f.fecha+"T12:00:00Z"))]:[],enlace:`${base}/fechas#fecha-${f.id}`});
  for(const f of fichas)
   salida.push({grupo:"pagos",id:f.id,titulo:f.nombre,extras:nombres(f.destinatario??undefined),
    lineas:nombres(f.destinatario??undefined,f.monto_habitual?m.montoHabitual(formatearMonto(f.monto_habitual)):undefined)});

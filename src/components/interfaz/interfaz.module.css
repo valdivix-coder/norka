@@ -36,6 +36,8 @@
   margin: auto;
   position: relative;
   isolation: isolate;
+  /* La entrada lateral de una pantalla no ensancha la página mientras dura. */
+  overflow-x: clip;
 }
 .app button,
 .entrada button,

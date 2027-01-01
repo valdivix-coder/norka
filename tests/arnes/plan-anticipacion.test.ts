@@ -62,10 +62,15 @@ describe("5.4 · contratos",()=>{
 });
 describe("5.4 · proceso de las 06:00",()=>{
  it("guarda lo nuevo con su texto; una familia con error no detiene a las demás",async()=>{
-  const datos={yo:id(50),guiones:[{id:id(1),aparece_dias:21,pasos:[]}],fechas:[{id:id(21),tipo:"celebracion",clave:"navidad",titulo:"Navidad",persona_a_cargo_id:null,integrante_id:null,regla:{tipo:"fija",dia:25,mes:12},fecha_inicio:null,activa:true,guion_id:id(1),revision:0}],personas:[],integrantes:[],guardadas:[]};
+  const datos={yo:id(50),guiones:[{id:id(1),aparece_dias:21,pasos:[{id:id(2),titulo:"Comprar",dias_antes:3,ambito_id:id(3),minutos_estimados:null,solo_colegio:false}]}],fechas:[{id:id(21),tipo:"celebracion",clave:"navidad",titulo:"Navidad",persona_a_cargo_id:null,integrante_id:null,regla:{tipo:"fija",dia:25,mes:12},fecha_inicio:null,activa:true,guion_id:id(1),revision:0}],personas:[],integrantes:[],guardadas:[]};
   const solicitar=vi.fn(async(u:URL|RequestInfo,_o?:RequestInit)=>({ok:true,json:async()=>String(u).endsWith("leer_anticipacion_dia")?[{familia_id:id(8),datos:{}},{familia_id:id(9),datos}]:_o?1:0}) as Response);
   expect(await anticiparDia({url:"https://qa.invalid",claveServicio:"qa",solicitar},Date.parse("2027-12-10T10:00:00Z"))).toEqual({nuevas:1,fallidas:1});
   expect(JSON.parse(String(solicitar.mock.calls[1][1]?.body))).toEqual({p_familia:id(9),p_filas:[{regla:"R2",objeto_tipo:"fecha_clave",objeto_id:id(21),anio:2027,texto:"Se viene Navidad (25 de diciembre). Tengo el plan listo.",motivo:"Porque la fecha es el 25 de diciembre"}]});
   solicitar.mockClear();await anticiparDia({url:"https://qa.invalid",claveServicio:"qa",solicitar},Date.parse("2027-11-10T10:00:00Z"));expect(solicitar).toHaveBeenCalledTimes(1);
+ });
+ it("sin tareas en el plan no avisa al teléfono",async()=>{
+  const datos={yo:id(50),guiones:[{id:id(1),aparece_dias:21,pasos:[]}],fechas:[{id:id(21),tipo:"celebracion",clave:"navidad",titulo:"Navidad",persona_a_cargo_id:null,integrante_id:null,regla:{tipo:"fija",dia:25,mes:12},fecha_inicio:null,activa:true,guion_id:id(1),revision:0}],personas:[],integrantes:[],guardadas:[]};
+  const solicitar=vi.fn<(...a:unknown[])=>Promise<Response>>(async()=>({ok:true,json:async()=>[{familia_id:id(9),datos}]}) as Response);
+  expect(await anticiparDia({url:"https://qa.invalid",claveServicio:"qa",solicitar:solicitar as unknown as typeof fetch},Date.parse("2027-12-10T10:00:00Z"))).toEqual({nuevas:0,fallidas:0});expect(solicitar).toHaveBeenCalledTimes(1);
  });
 });

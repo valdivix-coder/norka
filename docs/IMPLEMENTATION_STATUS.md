@@ -7,9 +7,10 @@
 - **Evidencia.** Arnés 1405/1405, tipos y estilo; 56 verificaciones SQL en PostgreSQL local.
 - **`0035` aplicada en la base real** y comprobada.
 - **5.4, parte 1: «Se viene» en Hoy.** Publicada en `e1ab7ad` (`fase-5` y `main`), con `0036` aplicada.
-- **5.4, parte 2: Avisos y aviso al teléfono.** Construida y probada. Sin publicar; `0037` y `0038` no están en la base real.
+- **5.4, parte 2: Avisos y aviso al teléfono.** Publicada en `ef92c97`, con `0037` y `0038` aplicadas. Falta ver la primera corrida de las 06:00 y el primer aviso real.
+- **5.5: pantalla «Fechas clave».** Construida y probada; se publica con las comprobaciones en verde, después de aplicar `0039`.
 
-**Sigue:** autorización para publicar la parte 2 y aplicar `0037` y `0038`; después, 5.5. Falta ver en los dos teléfonos el aviso directo (`603c406`). Vuelta atrás: `git revert`, sin datos.
+**Sigue:** publicar 5.5; después, bloque D (5.6 y 5.7). Falta ver en los dos teléfonos el aviso directo (`603c406`). Vuelta atrás: `git revert`, sin datos.
 
 ## 1-ene-2027 UTC · El aviso lleva directo a la propuesta · publicado
 

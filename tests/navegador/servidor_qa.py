@@ -801,6 +801,29 @@ class REST(BaseHTTPRequestHandler):
                     estado=d.get("p_estado","aceptada"),mostrar_desde=d.get("p_mostrar_desde","2027-05-20"),veces_aplazada=d.get("p_veces",0))
                 se_viene_qa["guardadas"][:]=[g for g in se_viene_qa["guardadas"] if g["objeto_id"]!=fila["objeto_id"]]+[fila]
                 self.responder_json(200,dict(estado=fila["estado"]));return
+        if self.path in ("/rest/v1/rpc/leer_fechas_clave","/rest/v1/rpc/activar_fecha_clave","/rest/v1/rpc/guardar_fecha_propia","/rest/v1/rpc/quitar_fecha_propia","/rest/v1/rpc/guardar_guion"):
+            # 5.5: la 0039 se prueba aparte en PostgreSQL.
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));accion=self.path.rsplit("/",1)[1]
+            with lock:
+                if d["p_familia"]!=FAMILIAS_EQUILIBRIO[2][0]:self.responder_json(400,{"message":"FUERA_DE_FAMILIA"});return
+                fechas,guiones=se_viene_qa["fechas"],se_viene_qa["guiones"]
+                if accion=="leer_fechas_clave":
+                    self.responder_json(200,dict(anticipacion=se_viene_qa,guiones=[dict(id=g["id"],nombre=g.get("nombre",f"QA guion {n+1}"),revision=g.get("revision",0)) for n,g in enumerate(guiones)],finales=[],
+                        ambitos=[dict(id=a["id"],nombre=a["nombre"],archivado=False) for a in tablas["ambitos"] if a["familia_id"]==d["p_familia"]]));return
+                llamadas_se_viene.append(dict(d,accion=accion))
+                if se_viene_falla:self.responder_json(400,{"message":se_viene_falla.pop()});return
+                f=next((f for f in fechas if f["id"]==d.get("p_fecha_clave")),None)
+                if accion=="activar_fecha_clave":f.update(activa=d["p_activa"],revision=f["revision"]+1)
+                elif accion=="quitar_fecha_propia":fechas.remove(f)
+                elif accion=="guardar_guion":
+                    g=next(g for g in guiones if g["id"]==d["p_guion"]);g["revision"]=g.get("revision",0)+1
+                    g["pasos"]=[dict(p,id=p["id"] or str(uuid.uuid4()),minutos_estimados=None,solo_colegio=False) for p in d["p_pasos"]]
+                elif f:f.update(titulo=d["p_titulo"],regla=d["p_regla"],fecha_inicio=d["p_inicio"],revision=f["revision"]+1)
+                else:
+                    como=next((g for g in guiones if g["id"]==d["p_como"]),None);nuevo=str(uuid.uuid4())
+                    guiones.append(dict(id=nuevo,nombre=d["p_titulo"],aparece_dias=21,pasos=[dict(p,id=str(uuid.uuid4())) for p in como["pasos"]] if como else []))
+                    fechas.append(dict(id=d["p_fecha_clave"],tipo="propia",clave=None,titulo=d["p_titulo"],persona_a_cargo_id=None,integrante_id=None,regla=d["p_regla"],fecha_inicio=d["p_inicio"],activa=True,guion_id=nuevo,revision=0))
+                self.responder_json(200,dict(revision=1));return
         if self.path=="/rest/v1/rpc/leer_pendientes_telefono":
             self.rfile.read(int(self.headers["Content-Length"]))
             with lock:lecturas_telefono.append(1);self.responder_json(200,[])

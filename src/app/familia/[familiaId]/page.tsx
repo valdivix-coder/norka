@@ -9,10 +9,11 @@ import { EncabezadoReal } from "@/components/familia/PantallaReal";
 import { PersonasReales } from "@/components/familia/PersonasReales";
 import { notFound, redirect } from "next/navigation";
 import { FormularioInvitacion } from "@/components/familia/FormularioInvitacion";
+import {Icono} from "@/components/Icono";
 import s from "@/components/interfaz/interfaz.module.css";
 import { NoEsIntegrante } from "@/core/domain/integrante";
 import { familiaDeCuenta, cuentaActual } from "@/lib/familia/cuenta";
-import { familia as m, interfaz as mi, plantillas as mp,gestionFamilia as mg } from "@/mensajes/es-CL";
+import { familia as m, interfaz as mi, plantillas as mp,gestionFamilia as mg,fechasClave as mf } from "@/mensajes/es-CL";
 import estilos from "../familia.module.css";
 
 export const metadata = { title: mi.familia };
@@ -80,7 +81,11 @@ export default async function Familia({
           </li>
         ))}
       </ul>
-      <Link className={s.boton} href={`/familia/${familiaId}/ajustes`}>{mg.ajustes}</Link>
+      {/* Guía 10.8: Fechas clave y Ajustes, como filas de lista. */}
+      <div className={s.lista}>
+        {([["fechas",mf.titulo],["ajustes",mg.ajustes]] as const).map(([ruta,nombre])=><Link key={ruta} className={`${s.filaLista} ${s.enlaceFila}`} href={`/familia/${familiaId}/${ruta}`}>
+          <span>{nombre}</span><Icono tipo="siguiente"/></Link>)}
+      </div>
       <Link className={`${s.boton} ${s.ancho}`} href={`/familia/${familiaId}/perfil`}>
         {m.ver.tuPerfil}
       </Link>

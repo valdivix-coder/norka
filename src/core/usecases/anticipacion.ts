@@ -24,6 +24,10 @@ const PREGUNTAS:Readonly<Record<string,string>>={inicio_de_clases:"01-15",vacaci
 export const DIAS_PREGUNTA=45;
 export const DIAS_AHORA_NO=3,MAXIMO_AHORA_NO=2,MAXIMO_A_LA_VISTA=3;
 
+/** La fecha clave en un año dado. Nulo si falta el cumpleaños o la familia no la ha dicho. */
+export const fechaEnAnio=(f:FechaClave,quien:Cumple|undefined,a:number):string|null=>f.tipo==="cumpleanos"?(quien?.cumpleDia&&quien.cumpleMes?fechaFija(a,quien.cumpleMes,quien.cumpleDia):null)
+ :f.regla&&f.regla.tipo!=="ingresada"?fechaDeRegla(f.regla,a):f.fechaInicio?.startsWith(String(a))?f.fechaInicio:null;
+
 /** Lo que corresponde sugerir hoy, de la fecha más cercana a la más lejana. Desde el día en que aparece hasta el día anterior a la fecha. */
 export function sugerenciasDelDia(d:DatosAnticipacion,hoy:string):Sugerencia[]{
  const anio=Number(hoy.slice(0,4)),aparece=new Map(d.guiones.map(g=>[g.id,g.aparece])),salida:Sugerencia[]=[];
@@ -38,10 +42,8 @@ export function sugerenciasDelDia(d:DatosAnticipacion,hoy:string):Sugerencia[]{
   const dias=f.guionId?aparece.get(f.guionId):undefined;
   if(dias===undefined)continue;
   const quien=f.personaId?personas.get(f.personaId):f.integranteId?integrantes.get(f.integranteId):undefined;
-  const en=(a:number)=>f.tipo==="cumpleanos"?(quien?.cumpleDia&&quien.cumpleMes?fechaFija(a,quien.cumpleMes,quien.cumpleDia):null)
-   :f.regla&&f.regla.tipo!=="ingresada"?fechaDeRegla(f.regla,a):f.fechaInicio?.startsWith(String(a))?f.fechaInicio:null;
   for(const a of [anio,anio+1]){
-   const fecha=en(a);
+   const fecha=fechaEnAnio(f,quien,a);
    if(fecha&&hoy<fecha&&sumarDias(fecha,-dias)<=hoy)salida.push({regla,objetoTipo:"fecha_clave",objetoId:f.id,anio:a,fecha,ocultaA:f.integranteId});
   }
  }

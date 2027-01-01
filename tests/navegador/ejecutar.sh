@@ -68,5 +68,6 @@ rm -f "$NORKA_QA_RELOJ"
 "$PYTHON" tests/navegador/avisos-telefono.py
 "$PYTHON" tests/navegador/equilibrio.py
 "$PYTHON" tests/navegador/se-viene.py
+"$PYTHON" tests/navegador/fechas.py
 
 "$PYTHON" tests/navegador/semana.py

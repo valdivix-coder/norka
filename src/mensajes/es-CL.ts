@@ -1110,7 +1110,7 @@ export const equilibrio={
 
 // 5.4 · «Se viene» (§6.9; guía 7.5 y 11.2). Los textos de cada sugerencia salen de core/usecases/plan-anticipacion.ts.
 export const seViene={
- titulo:"Se viene",armar:"Armar el plan",elegirFecha:"Elegir fecha",ahoraNo:"Ahora no",noSugerir:"No sugerir esto",
+ titulo:"Se viene",cumpleDe:(nombre:string)=>`Cumpleaños de ${nombre}`,armar:"Armar el plan",elegirFecha:"Elegir fecha",ahoraNo:"Ahora no",noSugerir:"No sugerir esto",
  verTodas:(n:number)=>`Ver todas (${n})`,verMenos:"Ver menos",
  quien:"¿Quién lo lleva?",yo:(nombre:string)=>`${nombre} (tú)`,pasos:"Tareas",quitar:(t:string)=>`Quitar: ${t}`,poner:(t:string)=>`Volver a poner: ${t}`,
  proponerA:(nombre:string)=>`Proponer a ${nombre}`,ayudaProponer:"Será titular cuando acepte.",
@@ -1118,4 +1118,21 @@ export const seViene={
  armado:(n:number)=>n===1?"Plan armado: 1 tarea":`Plan armado: ${n} tareas`,propuesto:(nombre:string)=>`Plan propuesto a ${nombre}`,
  vuelve:"No la verás en 3 días",descartada:"No la verás este año",yaRespondida:"Esto ya se respondió.",fechaGuardada:"Fecha guardada",deshacer:"Deshacer",
  cambio:"Esto cambió mientras tanto. Mira cómo quedó.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. No se guardó.",reintentar:"Reintentar",
+};
+
+// 5.5 · Fechas clave (§6.9 y §6.11).
+export const fechasClave={
+ titulo:"Fechas clave",ayuda:"remo te avisa con tiempo de las que están encendidas.",
+ ayudaNueva:"remo te avisará con tiempo de estas fechas. Apaga las que no celebren.",listo:"Listo",
+ grupos:{cumpleanos:"Cumpleaños",celebracion:"Celebraciones",colegio:"Colegio",propia:"Sus fechas"},
+ vigilar:(t:string)=>`Avisar de ${t}`,sinFecha:"Falta la fecha",yaPaso:"Ya pasó",desdeHasta:(a:string,b:string)=>`${a} al ${b}`,
+ ayudaPropias:"Un aniversario, un viaje, lo que quieran preparar con tiempo.",ayudaPropiasMas:"Puedes agregar las que quieras.",agregar:"Agregar fecha",
+ cambiarFecha:"Cambiar",elegirFecha:"Elegir fecha",cumpleEnPerfil:"Cambiar en tu perfil",cumpleEnFicha:"Cambiar en su ficha",cumpleSuyo:"El día lo cambia esa persona en su perfil.",
+ tareas:"Tareas",avisa:(n:number)=>n===1?"remo te ofrece el plan 1 día antes.":`remo te ofrece el plan ${n} días antes.`,sinTareas:"Sin tareas, remo no avisa. Agrega la primera.",
+ compartido:(t:readonly string[])=>`Las mismas tareas sirven para: ${t.join(", ")}.`,
+ antes:(n:number)=>n===0?"El mismo día":n===1?"1 día antes":`${n} días antes`,editar:(t:string)=>`Editar: ${t}`,agregarTarea:"Agregar tarea",editarTarea:"Editar tarea",quitarTarea:"Quitar tarea",
+ nombre:"Nombre",nombreEjemplo:"Aniversario",dia:"Día",repite:"Se repite cada año",lasPongoYo:"Las agrego yo",comoEn:(n:string)=>`Como en ${n}`,
+ primerDia:"Primer día",ultimoDia:"Último día",tarea:"Tarea",cuando:"¿Cuándo?",otro:"Otro",diasAntes:"Días antes",ambito:"Ámbito",elegir:"Elegir",guardar:"Guardar",
+ agregada:"Fecha agregada",guardada:"Fecha guardada",tareaGuardada:"Tarea guardada",tareaQuitada:"Tarea quitada",quitar:"Quitar esta fecha",quitada:"Fecha quitada",deshacer:"Deshacer",
+ cambio:"Esto cambió mientras tanto. Mira cómo quedó.",revisa:"Revisa los datos.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. No se guardó.",
 };

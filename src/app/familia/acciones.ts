@@ -58,7 +58,7 @@ export async function crearFamiliaAccion(formulario: FormData) {
       },
       almacenFamilias(),
     );
-    destino = `/familia/${familia_id}`;
+    destino = `/familia/${familia_id}/fechas?nueva=1`;
   } catch (error) {
     destino = `/familia/nueva?error=${clave(error)}`;
   }

@@ -2,7 +2,24 @@
 
 Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y hallazgos: [PREPARACION-FASE-5](PREPARACION-FASE-5.md).
 
-## 1-ene-2027 UTC · 5.4, parte 2 · «Se viene» en Avisos y al teléfono · construida y probada; `0037` y `0038` sin aplicar y sin publicar
+## 1-ene-2027 UTC · 5.5 · «Fechas clave» · construida y probada; `0039` sin aplicar
+
+- **Se llega** desde Familia, en una fila de lista (guía 10.8); desde Buscar, directo a la fecha; y al crear la familia, donde «Listo» basta.
+- **Un toque** enciende o apaga cada fecha. Lo que la familia apaga, remo no lo vuelve a encender.
+- **Fechas propias.** Nombre, día y si se repite. Puede partir con las tareas de otra fecha: es una copia, cambiarla no toca la original. Quitarla tiene «Deshacer».
+- **Colegio.** Se elige o corrige el día, sin esperar a que remo pregunte.
+- **Tareas de cada plan.** Cambiar, agregar y quitar. Rige desde la próxima vez. Si otras fechas usan las mismas tareas, lo dice.
+- **Cuándo avisa.** No se pregunta: una semana antes de la primera tarea si esa tarea cambia. Sin tareas no avisa, tampoco al teléfono.
+- **`0039`.** Cinco funciones nuevas y permiso para borrar fechas y planes propios. No modifica filas.
+- **De paso.** La animación de entrada ensanchaba la página por un instante (hasta 385 px en 360). Corregido para todas las pantallas.
+
+**Evidencia:** `0039_prueba.sql`, `fechas-familia.test.ts` y `fechas.py` en 360 px, oscuro y claro, axe 0.
+
+**Límites.** El día de un cumpleaños se cambia en la ficha o el perfil. En la ficha, los días que faltan para un 29 de febrero siguen contando hasta el próximo bisiesto; aquí se usa el 28. Al crear la familia, Pascua, Día del Niño y Halloween se encienden cuando se agrega la primera hija o hijo.
+
+**Vuelta atrás.** `git revert`; las funciones pueden quedar.
+
+## 1-ene-2027 UTC · 5.4, parte 2 · «Se viene» en Avisos y al teléfono · publicada en `ef92c97`; `0037` y `0038` aplicadas
 
 - **Avisos.** Las mismas tarjetas y los mismos botones que en Hoy.
 - **Teléfono.** Una sugerencia al día por persona como máximo, dentro del máximo diario, después del silencio. Nunca a quien cumple años. Al tocarla se abre ese plan.

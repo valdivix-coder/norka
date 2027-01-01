@@ -2,13 +2,14 @@ import {esUuid} from "../core/usecases/personas-reales";
 import {filaAnticipacion} from "../core/contracts/anticipacion";
 import {z} from "zod";
 import {revisarAnticipacion,type Guardada} from "../core/usecases/anticipacion";
-import {textosSugerencia,type LecturaAnticipacion,type PasoPlan} from "../core/usecases/plan-anticipacion";
+import {fechaFamilia} from "../core/usecases/recurrencia";
+import {pasosDelPlan,textosSugerencia,type LecturaAnticipacion,type PasoPlan} from "../core/usecases/plan-anticipacion";
 // Solo servidor. 5.4: leer_anticipacion, guardar_sugerencia, aceptar_plan y guardar_fecha_escolar (0036). Nunca registra nombres ni textos.
 export type MotivoAnticipacion="cambio"|"datos"|"conexion";
 export class ErrorAnticipacion extends Error{constructor(public readonly motivo:MotivoAnticipacion){super("ANTICIPACION_"+motivo);}}
-const MOTIVOS:Record<string,MotivoAnticipacion>={SUGERENCIA_CAMBIO:"cambio",SUGERENCIA_NO_DISPONIBLE:"cambio",PARA_INVALIDO:"cambio",PERSONA_INVALIDA:"cambio",FUERA_DE_FAMILIA:"cambio",DATOS_INVALIDOS:"datos"};
+const MOTIVOS:Record<string,MotivoAnticipacion>={SUGERENCIA_CAMBIO:"cambio",SUGERENCIA_NO_DISPONIBLE:"cambio",PARA_INVALIDO:"cambio",PERSONA_INVALIDA:"cambio",FUERA_DE_FAMILIA:"cambio",FECHA_CAMBIO:"cambio",FECHA_NO_DISPONIBLE:"cambio",DATOS_INVALIDOS:"datos"};
 export type ConexionAnticipacion={url:string;claveServicio:string;familiaId:string;cuentaId:string;solicitar?:typeof fetch};
-async function llamar(c:ConexionAnticipacion,funcion:string,cuerpo:Record<string,unknown>):Promise<unknown>{
+export async function llamar(c:ConexionAnticipacion,funcion:string,cuerpo:Record<string,unknown>):Promise<unknown>{
  if(!esUuid(c.familiaId)||!esUuid(c.cuentaId))throw new Error("CONFIGURACION_INVALIDA");
  return pedir(c,funcion,{p_familia:c.familiaId,p_cuenta:c.cuentaId,...cuerpo});
 }
@@ -34,9 +35,11 @@ export async function anticiparDia(c:Servicio,ahoraMs:number):Promise<{nuevas:nu
  let nuevas=0,fallidas=0;
  for(const f of filas)try{
   const d=filaAnticipacion.parse(f.datos);
+  const hoy=fechaFamilia(ahoraMs);
   const p_filas=revisarAnticipacion(d,d.guardadas,{ahoraMs:()=>ahoraMs}).nuevas.flatMap(s=>{
    const t=textosSugerencia(s,d);
-   return t?[{regla:s.regla,objeto_tipo:s.objetoTipo,objeto_id:s.objetoId,anio:s.anio,texto:t.texto,motivo:t.motivo}]:[];
+   // Un plan al que le quitaron todas las tareas no avisa: no habría nada que armar.
+   return t&&(s.objetoTipo==="pregunta_fecha"||pasosDelPlan(s,d,hoy).length)?[{regla:s.regla,objeto_tipo:s.objetoTipo,objeto_id:s.objetoId,anio:s.anio,texto:t.texto,motivo:t.motivo}]:[];
   });
   if(p_filas.length)nuevas+=z.number().int().parse(await pedir(c,"guardar_sugerencias_nuevas",{p_familia:f.familia_id,p_filas}));
  }catch{fallidas++;}
