@@ -16,8 +16,8 @@ remo ayuda a que una familia reparta mejor lo que hay que hacer, sin tomar parti
 
 | Frente | Estado |
 |---|---|
-| Producto | **37 de 91 tareas.** Fases 1 a 3 aprobadas. Fase 4: 8 de 8; falta «apruebo la fase 4» |
-| Entender lo dictado | **43 %** oficial, 11 de 30 hitos. El examen espera 25 frases de cada adulto |
+| Producto | **37 de 91 tareas.** Fases 1 a 4 aprobadas. Fase 5 en curso: bloque A, las fechas |
+| Entender lo dictado | **47 %** oficial, 12 de 30 hitos. El examen espera 25 frases de cada adulto |
 | Sugerencias | **0 de 100** en su escala propia, aún sin aprobar. Existe una sola sugerencia, de traspaso |
 | Cierre del mes | Diseñado; el mar y el enfoque, aprobados. Sin construir |
 
@@ -44,14 +44,14 @@ Una sola lista de fases, con los números de siempre. Lo nuevo entra como una ta
 
 Cada fase termina con una puerta: la propietaria escribe «apruebo la fase N». Contar tareas dice cuánto falta por hacer, no cuánto tiempo toma: no todas pesan lo mismo.
 
-### Fase 4 · Reparto · ahora
+### Fase 4 · Reparto · aprobada el 1-ene-2027
 
 | Tarea | Qué | Quién |
 |---|---|---|
 | **4.8 · Propuestas sin conflicto** | Ver §4 | Publicada |
 | **4.7 · Prueba con 5 personas** | Equilibrio se entiende sin explicación | Propietaria. El material está listo |
 | **Prueba entre dos teléfonos** | Llega el aviso de una respuesta | Propietaria |
-| **Puerta** | «apruebo la fase 4» | Propietaria |
+| **Puerta** | [Aprobada](fases/ACTA-PUERTA-FASE-4.md) | Propietaria |
 
 ### C · Cierre del mes, parte privada · después de la fase 4
 
@@ -63,7 +63,7 @@ Cada fase termina con una puerta: la propietaria escribe «apruebo la fase N». 
 
 Hito visible: el primer cierre de mes completo.
 
-### Fase 5 · Anticipación
+### Fase 5 · Anticipación · ahora
 
 Orden, hallazgos y simulación de un año: [PREPARACION-FASE-5](fases/PREPARACION-FASE-5.md). 5.1 a 5.7, 5.9, 5.10 y 5.8, como están escritas: cumpleaños, fechas, período escolar, reglas y más de una casa. Aquí nace la estructura de sugerencias que reutiliza el bloque siguiente.
 

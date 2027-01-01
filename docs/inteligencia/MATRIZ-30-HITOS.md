@@ -2,7 +2,9 @@
 
 7-dic-2026. Fuente normativa: [PLAN-INTELIGENCIA-FAMILIAR-POR-VOZ.md](PLAN-INTELIGENCIA-FAMILIAR-POR-VOZ.md), §4. No sustituye sus criterios completos ni el prompt maestro. L1–L6 transversales son distintos de L-1–L-6 del laboratorio. Se conserva el estado acreditado histórico, no se recertifican aquí los runs antiguos. Parcial no suma. Para acreditar un hito registrar commit, run/artefacto, denominador, criterio completo y aprobación si aplica. No sumar pruebas, preparación ni resultados exploratorios como hitos.
 
-**11/30 = 43 % ponderado (36,7 % simple), al 11-dic-2026.** Pesos acreditados: 1.1 = 3; 2.1–2.5 = 20; 3.1–3.5 = 5 × 4 = 20; total 43 de 100 puntos. Sincronizado el 12-dic-2026 por la adenda A4 de ENCARGO-IA-V8 con las acreditaciones ya registradas en docs/fases/FASE-3.md y en el acta de la puerta de fase 3; no acredita nada nuevo. Antes: 6/30 = 23 % (10-dic-2026).
+**12/30 = 47 % ponderado (40 % simple), al 1-ene-2027.** Se suma 4.1 (4 puntos) por la [puerta de la fase 4](../fases/ACTA-PUERTA-FASE-4.md).
+
+Antes: **11/30 = 43 % ponderado (36,7 % simple), al 11-dic-2026.** Pesos acreditados: 1.1 = 3; 2.1–2.5 = 20; 3.1–3.5 = 5 × 4 = 20; total 43 de 100 puntos. Sincronizado el 12-dic-2026 por la adenda A4 de ENCARGO-IA-V8 con las acreditaciones ya registradas en docs/fases/FASE-3.md y en el acta de la puerta de fase 3; no acredita nada nuevo. Antes: 6/30 = 23 % (10-dic-2026).
 
 | ID | Peso (pp) | Criterio resumido | Estado | Evidencia / bloqueo | Bloqueo |
 |---|---:|---|---|---|---|
@@ -21,7 +23,7 @@
 | 3.3 | 4 | Hoy/Resolver/Familia y acceso contextual | acreditado | [FASE-3.md](../fases/FASE-3.md), entrada «Grupo 3.5/3.6/3.7 completo», 11-dic-2026: 35 %, 9/30 | — |
 | 3.4 | 4 | Fichas de pago manual y contacto | acreditado | [FASE-3.md](../fases/FASE-3.md), entrada «Hito 3.4 (3.8 + 3.10) acreditado», 11-dic-2026: 39 %, 10/30 | — |
 | 3.5 | 4 | Semana simulada y pruebas cruzadas voz/manual | acreditado | [acta](../fases/ACTA-PUERTA-FASE-3.md), 11-dic-2026, «apruebo la fase 3»: 43 %, 11/30 | — |
-| 4.1 | 4 | Propuestas y avisos fase 4 | pendiente | puerta de fase 4 pendiente | F |
+| 4.1 | 4 | Propuestas y avisos fase 4 | acreditado | [acta](../fases/ACTA-PUERTA-FASE-4.md), 1-ene-2027, aprobada por la propietaria: 47 %, 12/30 | — |
 | 4.2 | 4 | Fechas, anticipación y casas fase 5 | pendiente | puerta de fase 5 pendiente | F |
 | 4.3 | 4 | Tratamientos fase 6 y consentimiento | pendiente | puerta de fase 6 pendiente | F |
 | 4.4 | 4 | Presupuesto fase 7 | pendiente | puerta de fase 7 pendiente | F |
@@ -39,4 +41,4 @@
 
 Bloqueo (auditoría 7-dic): A = requiere autorización de la propietaria (Gemini, examen, fusión, fase); H = prueba humana o física; F = fase posterior; D = solo desarrollo. Ningún hito pendiente es solo D: planificar ciclos por bloqueo. Detalle en AUDITORIA-ESTRATEGICA-CLAUDE-L5-L6.md.
 
-Para actualizar: cambiar estado solo tras comprobar el criterio original íntegro, anexar evidencia fechada, recalcular suma de pesos. Ante regresión reabrir el hito afectado y documentar. No confundir con precisión ni porcentaje total de app. Totales vigentes: 11/30 acreditados, 43 % ponderado. El hito 2.5 ya está acreditado; los demás mantienen sus criterios y bloqueos, no se suman por esta aprobación. Reversión: revertir commit documental.
+Para actualizar: cambiar estado solo tras comprobar el criterio original íntegro, anexar evidencia fechada, recalcular suma de pesos. Ante regresión reabrir el hito afectado y documentar. No confundir con precisión ni porcentaje total de app. Totales vigentes: 12/30 acreditados, 47 % ponderado. El hito 2.5 ya está acreditado; los demás mantienen sus criterios y bloqueos, no se suman por esta aprobación. Reversión: revertir commit documental.

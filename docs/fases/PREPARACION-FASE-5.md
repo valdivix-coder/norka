@@ -1,6 +1,6 @@
 # Preparación de la fase 5 · Anticipación · 27-dic-2026
 
-**Documento de planificación. No inicia la fase ni acredita hitos.** La puerta anterior sigue cerrada: faltan la prueba 4.7, la prueba entre dos teléfonos y «apruebo la fase 4». Fuentes: PROMPT-MAESTRO §13.5, §6.9, §6.15 y §6.18; guía gráfica 4.0 §7.5. Sin código, sin migraciones y sin datos familiares.
+**Documento de planificación.** La fase 5 empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Lo construido va en [FASE-5](FASE-5.md). Fuentes: PROMPT-MAESTRO §13.5, §6.9, §6.15 y §6.18; guía gráfica 4.0 §7.5. Sin código, sin migraciones y sin datos familiares.
 
 ## 1. Qué gana la familia
 
