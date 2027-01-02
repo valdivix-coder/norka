@@ -2,7 +2,7 @@
 
 Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y hallazgos: [PREPARACION-FASE-5](PREPARACION-FASE-5.md).
 
-## 2-ene-2027 UTC · 5.6 y 5.7 · La próxima y las ayudas del día a día
+## 2-ene-2027 UTC · 5.6 y 5.7 · La próxima y las ayudas del día a día · publicadas en `220de19`; `0040` y `0041` aplicadas
 
 **5.6 · «¿Cuándo toca la próxima?» (R4).**
 - Al cerrar una tarea de Salud, o una con seguimiento guardado, se abre una hoja. Un toque deja la próxima creada; «No hace falta» solo cierra.

@@ -9,7 +9,7 @@
 - **5.4, parte 1: «Se viene» en Hoy.** Publicada en `e1ab7ad` (`fase-5` y `main`), con `0036` aplicada.
 - **5.4, parte 2: Avisos y aviso al teléfono.** Publicada en `ef92c97`, con `0037` y `0038` aplicadas. Falta ver la primera corrida de las 06:00 y el primer aviso real.
 - **5.5: pantalla «Fechas clave».** Publicada en `6117b0c`, con `0039` aplicada. Falta que la propietaria la pruebe en su teléfono.
-- **Bloque D (5.6 y 5.7): «¿Cuándo toca la próxima?» y siete ayudas del día a día.** Construido y probado en `claude/fase-5-ayudas`; `0040` y `0041` por aplicar.
+- **Bloque D (5.6 y 5.7): «¿Cuándo toca la próxima?» y siete ayudas del día a día.** Publicado en `220de19` (`fase-5` y `main`), con `0040` y `0041` aplicadas. Falta que la propietaria lo pruebe en su teléfono.
 
 **Sigue:** bloque D (5.6 y 5.7). Falta ver en los dos teléfonos el aviso directo (`603c406`). Vuelta atrás: `git revert`, sin datos.
 
