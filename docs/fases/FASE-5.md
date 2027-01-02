@@ -2,7 +2,7 @@
 
 Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y hallazgos: [PREPARACION-FASE-5](PREPARACION-FASE-5.md).
 
-## 2-ene-2027 UTC · 5.9 · Más de una casa, parte 1
+## 2-ene-2027 UTC · 5.9 · Más de una casa, parte 1 · publicada en `bbf2ce1`; `0042` aplicada
 
 - **Qué hace.** Desde Familia › «Vivimos en más de una casa»: casas con un toque, quién vive en cada una y dónde duerme cada persona a cargo («Siempre en…», «Semana por medio», «Días fijos», «Lo anoto cada vez»). Con dos casas o más aparece «En [casa]» en Hoy y en la ficha, la tira de 14 días y «Cambiar este día».
 - **Con una sola casa no cambia nada.** `casas.py` recorre 11 pantallas, con cero casas y con una, y no encuentra la palabra ni ninguna pieza. Única excepción: la entrada en Familia. Por eso «Cómo le dicen en la casa» pasó a «en la familia» y «Beneficia a la casa» a «Beneficia al hogar»; `entendi.py` se adaptó a ese texto con la misma exigencia.
@@ -16,6 +16,8 @@ Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y 
 - *El color no se guarda aparte*: sale del orden de la casa.
 
 **Evidencia.** `casaDe` con sus cinco pruebas obligatorias (una semana, dos semanas, un día, varios días, cambio de año) y diez más; `0042` con `_antes`, `_despues` y `_prueba`; `casas.py` a 360 px, oscuro y claro, con axe en 0, medidas de la guía 7.25 y 7.26 y el gesto de mantener presionado.
+
+**Publicación.** `arnes`, `sql` y `recorrido` en verde sobre `bbf2ce1`. La primera corrida de `recorrido` falló en `avisos.py`: cruzó la medianoche de Chile y «Vence hoy» pasó a «Vencida». Se repitió sin cambiar nada y pasó. `0042` (20270102141915): diez funciones idénticas a las probadas y permisos correctos.
 
 **Límites.** Una prueba en teléfono real: NO VERIFICADA. El aviso de estadía no llega al teléfono; los avisos de «Cambio de casa» son de 5.10. En Hoy la pastilla va en una fila propia por persona. **Vuelta atrás:** `git revert`; las tablas pueden quedar sin uso.
 
