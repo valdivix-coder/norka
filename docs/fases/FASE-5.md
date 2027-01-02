@@ -2,6 +2,23 @@
 
 Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y hallazgos: [PREPARACION-FASE-5](PREPARACION-FASE-5.md).
 
+## 2-ene-2027 UTC · 5.9 · Más de una casa, parte 1
+
+- **Qué hace.** Desde Familia › «Vivimos en más de una casa»: casas con un toque, quién vive en cada una y dónde duerme cada persona a cargo («Siempre en…», «Semana por medio», «Días fijos», «Lo anoto cada vez»). Con dos casas o más aparece «En [casa]» en Hoy y en la ficha, la tira de 14 días y «Cambiar este día».
+- **Con una sola casa no cambia nada.** `casas.py` recorre 11 pantallas, con cero casas y con una, y no encuentra la palabra ni ninguna pieza. Única excepción: la entrada en Familia. Por eso «Cómo le dicen en la casa» pasó a «en la familia» y «Beneficia a la casa» a «Beneficia al hogar»; `entendi.py` se adaptó a ese texto con la misma exigencia.
+- **Sin totales.** La base no cuenta noches y el contrato rechaza cualquier campo de más. Una prueba revisa lo que llega a la pantalla.
+- **Resguardos.** Escriben solo corresponsables; apoyo mira. Cada cambio queda en el historial y avisa dentro de la app a las demás personas corresponsables, un solo aviso mientras no lo lean.
+
+**Decisiones distintas del prompt maestro.**
+- *Sin nota libre* en un cambio de un día: la propietaria pidió evitar texto entre personas. Hay tres motivos opcionales de un toque.
+- *Una sola pantalla* en vez de una hoja de tres pasos más otra de estadías. El segundo y el tercer paso aparecen al anotar la segunda casa.
+- *No se siembra «Casa»* en cada familia: no tener casas anotadas equivale a vivir en una. Así `0042` no toca datos existentes.
+- *El color no se guarda aparte*: sale del orden de la casa.
+
+**Evidencia.** `casaDe` con sus cinco pruebas obligatorias (una semana, dos semanas, un día, varios días, cambio de año) y diez más; `0042` con `_antes`, `_despues` y `_prueba`; `casas.py` a 360 px, oscuro y claro, con axe en 0, medidas de la guía 7.25 y 7.26 y el gesto de mantener presionado.
+
+**Límites.** Una prueba en teléfono real: NO VERIFICADA. El aviso de estadía no llega al teléfono; los avisos de «Cambio de casa» son de 5.10. En Hoy la pastilla va en una fila propia por persona. **Vuelta atrás:** `git revert`; las tablas pueden quedar sin uso.
+
 ## 2-ene-2027 UTC · 5.6 y 5.7 · La próxima y las ayudas del día a día · publicadas en `220de19`; `0040` y `0041` aplicadas
 
 **5.6 · «¿Cuándo toca la próxima?» (R4).**

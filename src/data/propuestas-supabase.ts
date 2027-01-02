@@ -40,7 +40,7 @@ export async function leerAvisos(c:ConexionPropuestas):Promise<Bandeja>{
   propuesta:a.propuesta&&{id:a.propuesta.id,tipo:a.propuesta.tipo,estado:a.propuesta.estado,revision:a.propuesta.revision,titulo:a.propuesta.titulo,
    plazoFecha:a.propuesta.plazo_fecha,respuestaFecha:a.propuesta.respuesta_fecha,respuestaNota:a.propuesta.respuesta_nota,
    tareaId:a.propuesta.tarea_id,responsabilidadId:a.propuesta.responsabilidad_id},
-  tarea:a.tarea?{id:a.tarea.id,titulo:a.tarea.titulo,plazoFecha:a.tarea.plazo_fecha,plazoHora:a.tarea.plazo_hora}:null}))};
+  tarea:a.tarea?{id:a.tarea.id,titulo:a.tarea.titulo,plazoFecha:a.tarea.plazo_fecha,plazoHora:a.tarea.plazo_hora}:null,persona:a.persona??null}))};
 }
 
 /** Cuántos avisos cambiaron. */

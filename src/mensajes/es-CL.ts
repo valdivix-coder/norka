@@ -766,7 +766,7 @@ entendi:{
   region:"Lo que entendí", etiqueta:"ENTENDÍ", fichas:"Datos de la tarea", volver:"Volver", otra:"Otra…",
   sinPlazo:"Sin plazo", sinAmbito:"Sin ámbito", sinPersona:"¿A quién beneficia?", sinTitular:"¿Quién lo hace?",
   // 8.1: «para quién» confundía beneficiario y responsable. Persona a cargo = a quién beneficia; titular = quién lo hace.
-  beneficia:(nombre:string,hogar:boolean)=>hogar?"Beneficia a la casa":"Beneficia a "+nombre, loHacesTu:"Lo haces tú",
+  beneficia:(nombre:string,hogar:boolean)=>hogar?"Beneficia al hogar":"Beneficia a "+nombre, loHacesTu:"Lo haces tú",
   hoy:"Hoy", manana:"Mañana", elegirFecha:"Elegir fecha",
   pregunta:{persona:"¿A quién beneficia?",ambito:"¿De qué se trata?",fecha:"¿Para cuándo?",hora:"¿A qué hora?"},
   propuestaPara:(nombre:string)=>"Se lo pides a "+nombre,
@@ -778,7 +778,7 @@ entendi:{
   errorConflicto:"Esto cambió en otro teléfono. Ciérralo y vuelve a abrirlo.",
 },
 apodos:{
-  etiqueta:"Apodos (opcional)", ayuda:"Cómo le dicen en la casa. Hasta 5, separados por coma.",
+  etiqueta:"Apodos (opcional)", ayuda:"Cómo le dicen en la familia. Hasta 5, separados por coma.",
   guardado:(apodo:string)=>"Listo, la próxima vez entiendo «"+apodo+"».",
   apodo_es_nombre:"Ese apodo ya es el nombre de otra persona de la familia.",
   apodo_en_uso:"Ese apodo ya lo tiene otra persona.",
@@ -1153,4 +1153,24 @@ export const fechasClave={
  primerDia:"Primer día",ultimoDia:"Último día",tarea:"Tarea",cuando:"¿Cuándo?",otro:"Otro",diasAntes:"Días antes",ambito:"Ámbito",elegir:"Elegir",guardar:"Guardar",
  agregada:"Fecha agregada",guardada:"Fecha guardada",tareaGuardada:"Tarea guardada",tareaQuitada:"Tarea quitada",quitar:"Quitar esta fecha",quitada:"Fecha quitada",deshacer:"Deshacer",
  cambio:"Esto cambió mientras tanto. Mira cómo quedó.",revisa:"Revisa los datos.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. No se guardó.",
+};
+
+// 5.9 · Más de una casa (§6.18). Palabras: casa, estadía y cambio; nunca lenguaje legal ni totales.
+export const casas={
+ titulo:"Vivimos en más de una casa",ayuda:"Anota cada casa con un toque. Con dos o más, verás en cuál duerme cada quien.",
+ soloLeer:"Esto lo cambian las personas corresponsables.",
+ casas:"Casas",deQuien:(n:string)=>`Casa de ${n}`,otra:"Otro nombre",cambiar:(c:string)=>`Cambiar: ${c}`,agregar:(c:string)=>`Agregar: ${c}`,
+ nombre:"Nombre",nueva:"Agregar casa",editar:"Cambiar casa",repetida:"Ya hay una casa con ese nombre.",guardar:"Guardar",
+ quitar:"Quitar esta casa",quitarAyuda:"Las estadías que la usan quedan sin anotar. Nada más cambia.",siQuitar:"Sí, quitar",
+ vive:"Quién vive en cada una",sinFija:"Sin casa fija",viveEn:(n:string)=>`Dónde vive ${n}`,
+ estadias:"Dónde duerme",sinPersonas:"Cuando agregues hijas, hijos, mascotas o personas a tu cuidado, aparecerán aquí.",estadiaDe:(n:string)=>`Estadía de ${n}`,
+ siempre:(c:string)=>`Siempre en ${c}`,semanas:"Semana por medio",dias:"Días fijos",cadaVez:"Lo anoto cada vez",
+ esta:"Esta semana",proxima:"La próxima",cadaSemana:"Cada semana",cadaDos:"Cada dos semanas",tocaDia:"Toca un día para cambiar su casa.",semana:(n:number)=>`Semana ${n}`,
+ letras:["L","M","M","J","V","S","D"],diaEn:(dia:string,casa:string|null)=>`${dia}: ${casa??"sin anotar"}`,
+ cambiarUno:"Cambiar un día",cambiarEste:"Cambiar este día",dia:"Día",casa:"Casa",cuanto:"¿Cuánto dura?",soloDia:"Solo este día",hasta:"Hasta el…",ultimo:"Último día",
+ motivo:"Motivo (opcional)",motivos:{viaje:"Viaje",vacaciones:"Vacaciones",celebracion:"Celebración"},volver:"Volver a lo de siempre",
+ en:(c:string)=>`En ${c}`,hoyCambia:(c:string)=>`Hoy cambia a ${c}`,hoy:"Dónde duerme hoy",
+ pie:"Esto es una ayuda para organizarse. No reemplaza lo que ustedes hayan acordado o lo que diga una resolución.",
+ guardado:"Guardado",cambio:"Esto cambió mientras tanto. Mira cómo quedó.",revisa:"Revisa los datos.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. No se guardó.",
+ aviso:(quien:string,persona:string)=>`${quien} cambió la estadía de ${persona}`,ver:"Ver",verDe:(p:string)=>`Ver la estadía de ${p}`,
 };

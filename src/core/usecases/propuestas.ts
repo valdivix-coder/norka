@@ -15,7 +15,7 @@ export type PropuestaEnAviso={id:string;tipo:TipoPropuesta;estado:EstadoPropuest
  plazoFecha:string|null;respuestaFecha:string|null;respuestaNota:string|null;tareaId:string|null;responsabilidadId:string|null};
 /** Un recordatorio que ya llegó (0032). Solo existe mientras la tarea siga abierta y sea mía. */
 export type TareaEnAviso={id:string;titulo:string;plazoFecha:string;plazoHora:string|null};
-export type Aviso={id:string;tipo:string;deId:string|null;leido:boolean;creadoEn:string;propuesta:PropuestaEnAviso|null;tarea?:TareaEnAviso|null};
+export type Aviso={id:string;tipo:string;deId:string|null;leido:boolean;creadoEn:string;propuesta:PropuestaEnAviso|null;tarea?:TareaEnAviso|null;persona?:{id:string;nombre:string}|null};
 export type Bandeja={sinLeer:number;avisos:Aviso[]};
 export type AccionAvisos={accion:"leer";ids:string[]|null}|{accion:"archivar"|"recuperar";ids:string[]};
 export const MAXIMO_AVISOS=100;

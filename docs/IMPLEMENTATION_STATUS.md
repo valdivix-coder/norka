@@ -10,8 +10,9 @@
 - **5.4, parte 2: Avisos y aviso al teléfono.** Publicada en `ef92c97`, con `0037` y `0038` aplicadas. Falta ver la primera corrida de las 06:00 y el primer aviso real.
 - **5.5: pantalla «Fechas clave».** Publicada en `6117b0c`, con `0039` aplicada. Falta que la propietaria la pruebe en su teléfono.
 - **Bloque D (5.6 y 5.7): «¿Cuándo toca la próxima?» y siete ayudas del día a día.** Publicado en `220de19` (`fase-5` y `main`), con `0040` y `0041` aplicadas. Falta que la propietaria lo pruebe en su teléfono.
+- **5.9: más de una casa, parte 1.** Construida; falta publicarla y aplicar `0042`. [FASE-5](fases/FASE-5.md).
 
-**Sigue:** bloque D (5.6 y 5.7). Falta ver en los dos teléfonos el aviso directo (`603c406`). Vuelta atrás: `git revert`, sin datos.
+**Sigue:** 5.10 (lo que viaja) y 5.8. Falta ver en los dos teléfonos el aviso directo (`603c406`). Vuelta atrás: `git revert`, sin datos.
 
 ## 1-ene-2027 UTC · El aviso lleva directo a la propuesta · publicado
 

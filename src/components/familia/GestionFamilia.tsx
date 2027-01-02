@@ -203,7 +203,9 @@ function Agregar({ tipo, personaId, ambitoId, guardar, yo, exigePlazo = false }:
     const texto = tipo === 'tarea' ? m.agregarTarea : tipo === 'responsabilidad' ? m.agregarResponsabilidad : tipo === 'plantilla' ? m.agregarPlantilla : m.agregarAmbito;
     return <div className={e.campo}><Boton aria-expanded={abierto} onClick={() => abrir(!abierto)}>{texto}</Boton>{abierto && <div className={s.opciones}><label>{tipo === 'ambito' ? m.nombre : m.tituloCampo}<input maxLength={tipo === 'ambito' ? 60 : 200} value={titulo} onChange={v => cambiar(v.target.value)}/></label>{tipo!=='ambito'&&<Esfuerzo valor={minutosNuevos} guardar={async(v)=>{ponerMinutos(typeof v==='number'?v:null);return true;}}/>}{(tipo==='responsabilidad'||tipo==='tarea')&&<p className={s.suave}>{tipo==='responsabilidad'?m.titular:m.ejecutor}: {m.yo}</p>}{tipo === 'tarea' && <label>{m.plazo}<input type="date" required={exigePlazo} value={plazo} onChange={v => cambiarPlazo(v.target.value)}/></label>}<Boton disabled={!titulo.trim() || (tipo === 'tarea' && exigePlazo && !plazo)} onClick={() => void agregar()}>{m.guardar}</Boton><Boton texto onClick={() => abrir(false)}>{m.cancelar}</Boton></div>}</div>;
 }
-export function FichaPersonaFamilia({ familiaId, personaId, datos }: {
+export function FichaPersonaFamilia({ familiaId, personaId, datos, casa }: {
+    /** 5.9: dónde duerme. Ausente con una sola casa. */
+    casa?: ReactNode;
     familiaId: string;
     personaId: string;
     datos: GestionEnPantalla;
@@ -240,7 +242,7 @@ export function FichaPersonaFamilia({ familiaId, personaId, datos }: {
         enUso.current.delete(p.id);
         ponerUsando(null);
     } }
-    return <section data-ficha-persona className={`${s.pila} ${e.pantalla}`}><EncabezadoReal pantalla="persona" titulo={persona.nombre} contexto={mi.tipos[persona.tipo]}/><AvatarPersona nombre={persona.nombre} tipo={persona.tipo} color={colorPersona(persona.color,persona.tipo)}/><AnilloAvance tamano="grande" nombre={persona.nombre} alDia={cifras.alDia} proximas={cifras.proximas} vencidas={cifras.vencidas} destino="#ambitos-persona"/>
+    return <section data-ficha-persona className={`${s.pila} ${e.pantalla}`}><EncabezadoReal pantalla="persona" titulo={persona.nombre} contexto={mi.tipos[persona.tipo]}/><AvatarPersona nombre={persona.nombre} tipo={persona.tipo} color={colorPersona(persona.color,persona.tipo)}/>{casa}<AnilloAvance tamano="grande" nombre={persona.nombre} alDia={cifras.alDia} proximas={cifras.proximas} vencidas={cifras.vencidas} destino="#ambitos-persona"/>
 
  <div id="ambitos-persona" className={s.pila}>{datos.ambitos.filter(a => !a.archivada&&(a.id===ambito||responsabilidades.some(r=>r.ambito_id===a.id&&r.estado!=='archivada')||tareas.some(t=>t.ambito_id===a.id&&t.estado!=='descartada'))).sort((a, b) => a.orden - b.orden).map(a => {
             const lista = responsabilidades.filter(r => r.ambito_id === a.id&&r.estado!=='archivada');

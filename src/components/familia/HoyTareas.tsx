@@ -3,6 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import {useAvisos} from "./AvisosFamilia";
 import {ContactoDeTarea} from "./ContactoFamilia";
 import Link from "@/components/interfaz/Enlace";
+import {CasasEnHoy} from "./CasasFamilia";
 import {resolver as mr} from "@/mensajes/es-CL";
 import { useRouter } from "next/navigation";
 import { AnilloAvance } from "@/components/AnilloAvance";
@@ -371,6 +372,7 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias 
         alDia={p.cifras.alDia} proximas={p.cifras.proximas} vencidas={p.cifras.vencidas}
         destino={p.conTareas ? "#avance-" + p.id : `/familia/${familiaId}/persona?id=${p.id}`} />)}</div>
     </section>}
+    {datos.casas && <CasasEnHoy familiaId={familiaId} personas={datos.casas} />}
     {!nadaEnSemana && <section aria-label={m.filtros} className={s.filtrosHoy}>
       <div className={s.opciones}>
         <Boton className={s.opcion} aria-pressed={!filtro.persona && !filtro.ambito} onClick={() => ponerFiltro(SIN_FILTRO)}>{m.todas}</Boton>

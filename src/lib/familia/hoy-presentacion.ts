@@ -1,6 +1,7 @@
 import type {PagosDeFamilia} from "../../data/pagos-supabase";
 import type {Ambito,PersonaACargo} from "../../core/domain/familia";
 import {colorPersona} from "../../core/usecases/personas-reales";
+import type {PastillaHoy} from "../../core/usecases/casas";
 import type {TareaHoy} from "../../core/usecases/cambiar-tarea";
 
 // 3.5 · Lo que la pantalla Hoy recibe del servidor. El navegador arma las listas con el núcleo (core/usecases/hoy.ts).
@@ -18,6 +19,8 @@ export type HoyEnPantalla={
  pagos?:PagosDeFamilia;
  /** 5.6: tareas que al cerrarse preguntan por la próxima, con sus meses guardados. */
  seguimiento?:Record<string,number|null>;
+ /** 5.9: dónde duerme hoy cada persona a cargo. Ausente con una sola casa. */
+ casas?:PastillaHoy[];
 };
 const ICONOS:Record<string,IconoAmbito>={cruz:"salud",birrete:"colegio",tarjeta:"pagos",corazon:"crianza",puerta:"puerta",huella:"mascota",documento:"tramites",bolsa:"compras"};
 const COLORES=new Set(["ambito-salud","ambito-colegio","ambito-pagos","ambito-crianza","ambito-hogar","ambito-mascotas","ambito-tramites","ambito-compras"]);

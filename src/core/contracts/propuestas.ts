@@ -31,5 +31,7 @@ export const filaBandeja=z.object({sin_leer:z.number().int().min(0),avisos:z.arr
   tarea_id:uuidONulo,responsabilidad_id:uuidONulo}).nullable(),
  // Ausente hasta aplicar la 0032.
  tarea:z.object({id:z.uuid(),titulo:z.string().min(1),plazo_fecha:z.string().refine(fechaValida),plazo_hora:z.string().regex(/^\d{2}:\d{2}$/).nullable()}).nullish(),
-}).refine(a=>(a.tipo==="recordatorio")===!!a.tarea)).max(MAXIMO_AVISOS)});
+ // 5.9: la persona a cargo cuya estadía cambió. Ausente hasta aplicar la 0042.
+ persona:z.object({id:z.uuid(),nombre:z.string().min(1)}).nullish(),
+}).refine(a=>(a.tipo==="recordatorio")===!!a.tarea&&(a.tipo==="estadia")===!!a.persona)).max(MAXIMO_AVISOS)});
 export const filaRespuesta=z.object({id:z.uuid(),estado:z.enum(["aceptada","ajustada","declinada"]),revision:z.number().int().min(1)});

@@ -16,6 +16,9 @@ import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { capturasDeFamilia } from "@/lib/familia/capturas";
 import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
 import { seVieneDeFamilia, type SeVieneEnPantalla } from "@/lib/familia/anticipacion";
+import { casasDeFamilia } from "@/lib/familia/casas";
+import { casasDeHoy, type CasasEnPantalla } from "@/core/usecases/casas";
+import { CasaEnFicha } from "@/components/familia/CasasFamilia";
 import { leerSeguimiento } from "@/data/ayudas-supabase";
 import { hoyDeFamilia, type HoyEnPantalla } from "@/lib/familia/hoy";
 import { pagosDeFamilia, type PagosDeFamilia } from "@/lib/familia/pagos";
@@ -42,6 +45,9 @@ export default async function Page({params,searchParams}: {
   let personas: Parameters<typeof PantallaRealVacia>[0]["personas"] = [];
   let ficha: PersonaACargo | null = null;
   let gestion:GestionEnPantalla|undefined;
+  // 5.9: undefined = no se pudo leer; la ficha y Hoy siguen sin la casa.
+  let casas:CasasEnPantalla|undefined;
+  const leerCasa=()=>cuentaActual().then(c=>c?casasDeFamilia(familiaId,c):undefined).catch(()=>undefined);
   let capturas:TareaCapturadaVisible[]=[];
   let contexto:ContextoComprension|null=null;
   let recordatorios:RecordatorioEnPantalla[]=[];
@@ -69,6 +75,7 @@ export default async function Page({params,searchParams}: {
       // 4.3: con los recordatorios en «Apagado», tampoco se listan en Hoy.
       // 5.6: sin esta lectura, «Hecho» funciona igual y solo no pregunta por la próxima.
       const seguimiento=cuentaActual().then(c=>c?leerSeguimiento({...configuracion(),familiaId,cuentaId:c}):undefined).catch(()=>undefined);
+      const enCasas=leerCasa();
       const alTelefono=cuentaActual().then(c=>c?ajustesAvisos(familiaId,c):null);
       [capturas,recordatorios,hoy,pagos,seViene]=await Promise.all([capturasDeFamilia(familiaId),
         recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
@@ -77,6 +84,8 @@ export default async function Page({params,searchParams}: {
         cuentaActual().then(c=>c?seVieneDeFamilia(familiaId,c):undefined).catch(e=>tolerar(e,undefined))]);
       if(hoy&&pagos)hoy={...hoy,pagos};
       const porCerrar=await seguimiento;
+      const dondeDuermen=await enCasas;
+      if(hoy&&dondeDuermen&&dondeDuermen.casas.length>1)hoy={...hoy,casas:casasDeHoy(dondeDuermen)};
       if(hoy&&porCerrar)hoy={...hoy,seguimiento:porCerrar};
       if((await alTelefono)?.ajustes.recordatorios==="apagado")recordatorios=[];
       if(process.env.COMPRENSION_LOCAL!=="0")try{contexto=await contextoComprensionHabilitado({...configuracion(),familiaId,cuentaId:(await cuentaActual())!});}catch{/* Capturas disponibles sin comprensión. */}
@@ -88,7 +97,7 @@ export default async function Page({params,searchParams}: {
       [personas,busqueda]=await Promise.all([activas.then(l=>l.map(({id,nombre,tipo,color})=>({id,nombre,tipo,color}))),
         indiceDeFamilia(familiaId,activas)]);
     }
-    if(pantalla==="persona" && esUuid(id)) [ficha,gestion]=await Promise.all([almacen.obtener("personas_a_cargo",id),gestionDeFamilia(familiaId)]);
+    if(pantalla==="persona" && esUuid(id)) [ficha,gestion,casas]=await Promise.all([almacen.obtener("personas_a_cargo",id),gestionDeFamilia(familiaId),leerCasa()]);
   } catch(e) {
     if(e instanceof SesionInvalida) redirect("/entrar");
     if(e instanceof FueraDeFamilia || e instanceof RegistroAusente || e instanceof NoEsIntegrante) notFound();
@@ -96,7 +105,7 @@ export default async function Page({params,searchParams}: {
   }
   if(pantalla==="persona") {
     if(!ficha || ficha.archivada_en||!gestion) notFound();
-    return <FichaPersonaFamilia familiaId={familiaId} personaId={ficha.id} datos={gestion}/>;
+    return <FichaPersonaFamilia familiaId={familiaId} personaId={ficha.id} datos={gestion} casa={casas&&casas.casas.length>1?<CasaEnFicha familiaId={familiaId} personaId={ficha.id} inicial={casas}/>:undefined}/>;
   }
   if(pantalla==="equilibrio")return <PantallaEquilibrio familiaId={familiaId} datos={equilibrio}/>;
   if(pantalla==="avisos")return <PantallaAvisos seViene={seViene}/>;

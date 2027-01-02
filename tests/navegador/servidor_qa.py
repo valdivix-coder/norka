@@ -551,6 +551,35 @@ se_viene_qa=datos_se_viene();se_viene_inicial=json.dumps(se_viene_qa)
 # 5.6 y 5.7: la misma familia y el mismo reloj. Solo existen mientras corre ayudas.py; las demás rutas leen listas vacías.
 ayudas_qa={};llamadas_ayudas=[]
 AY=lambda n:f"00000000-0000-4000-8000-0000000d{n:04d}"
+# 5.9: casas de la familia de dos; la 0042 se prueba aparte en PostgreSQL. Las demás familias viven en una sola.
+casas_qa={"casas":[],"vive":{},"estadias":[],"cambios":[]};llamadas_casas=[];casas_falla=[]
+def atender_casas(accion,d):
+    fam=d["p_familia"];c=casas_qa if fam==FAMILIAS_EQUILIBRIO[2][0] else {"casas":[],"vive":{},"estadias":[],"cambios":[]}
+    ints=[i for i in tablas["integrantes"] if i["familia_id"]==fam];yo=next((i for i in ints if i["cuenta_id"]==d["p_cuenta"]),None)
+    if not yo:return 400,{"message":"FUERA_DE_FAMILIA"}
+    if accion=="leer_casas":
+        nombre=lambda i:next((x["nombre"] for x in tablas["cuentas"] if x["id"]==i["cuenta_id"]),"QA")
+        return 200,dict(yo=yo["id"],puede_cambiar=not casas_qa.get("apoyo"),casas=sorted(c["casas"],key=lambda x:x["orden"]),integrantes=[dict(id=i["id"],nombre=nombre(i),casa_id=c["vive"].get(i["id"])) for i in ints],
+            personas=[dict(id=x["id"],nombre=x["nombre"],tipo=x["tipo"],color=x.get("color")) for x in tablas["personas_a_cargo"] if x["familia_id"]==fam and x["tipo"]!="hogar" and not x.get("archivada_en")],estadias=c["estadias"],cambios=c["cambios"])
+    llamadas_casas.append(dict(d,accion=accion))
+    if casas_falla:return 400,{"message":casas_falla.pop()}
+    if accion=="guardar_casa":
+        k=next((x for x in c["casas"] if x["id"]==d["p_id"]),None)
+        if k:k.update(nombre=d["p_nombre"],revision=k["revision"]+1)
+        else:c["casas"].append(dict(id=d["p_id"],nombre=d["p_nombre"],orden=next(n for n in range(1,5) if n not in [x["orden"] for x in c["casas"]]),revision=0))
+    elif accion=="quitar_casa":
+        c["casas"][:]=[x for x in c["casas"] if x["id"]!=d["p_id"]];c["cambios"][:]=[x for x in c["cambios"] if x["casa_id"]!=d["p_id"]];c["vive"]={k:v for k,v in c["vive"].items() if v!=d["p_id"]}
+        for e in c["estadias"]:
+            if d["p_id"] in e["noches"]:e.update(noches=[],revision=e["revision"]+1)
+    elif accion=="elegir_casa":c["vive"][d["p_integrante"]]=d["p_casa"]
+    elif accion=="guardar_estadia":
+        e=next((x for x in c["estadias"] if x["persona_id"]==d["p_persona"]),None)
+        if d["p_revision"]!=(e and e["revision"]):return 400,{"message":"ESTADIA_CAMBIO"}
+        if e:e.update(inicio=d["p_inicio"],noches=d["p_noches"],revision=e["revision"]+1)
+        else:c["estadias"].append(dict(persona_id=d["p_persona"],inicio=d["p_inicio"],noches=d["p_noches"],revision=0))
+    elif accion=="cambiar_noches":c["cambios"].insert(0,dict(id=d["p_id"],persona_id=d["p_persona"],desde=d["p_desde"],hasta=d["p_hasta"],casa_id=d["p_casa"],motivo=d["p_motivo"]))
+    elif accion=="quitar_noches":c["cambios"][:]=[x for x in c["cambios"] if x["id"]!=d["p_id"]]
+    return 200,dict(revision=0)
 def encender_ayudas(si):
     fam=FAMILIAS_EQUILIBRIO[2][0];suyos=lambda x:str(x.get("id","")).startswith(AY(0)[:-4]) or x.get("titulo")=="QA comprar fruta" or x.get("qa_ayudas")
     for tabla in ("tareas","responsabilidades","fichas_de_pago","propuestas"):tablas[tabla][:]=[x for x in tablas[tabla] if not suyos(x) and not str(x.get("objeto_id","")).startswith(AY(0)[:-4])]
@@ -796,6 +825,8 @@ class REST(BaseHTTPRequestHandler):
                         if a["objeto_tipo"]=="propuesta" and not p:continue
                         t=p and next(x for x in tablas["tareas"]+tablas["responsabilidades"] if x["id"]==(p["tarea_id"] or p["responsabilidad_id"]))
                         filas.append(dict(id=a["id"],tipo=a["tipo"],de_id=a["de_id"],leido_en=a.get("leido_en"),creado_en=a.get("creado_en") or momento,propuesta=p and dict(id=p["id"],tipo=p["tipo"],estado=p["estado"],revision=p["revision"],titulo=t["titulo"],plazo_fecha=t.get("plazo_fecha"),respuesta_fecha=p.get("respuesta_fecha"),respuesta_nota=p.get("respuesta_nota"),tarea_id=p["tarea_id"],responsabilidad_id=p.get("responsabilidad_id"))))
+                    for f in filas:
+                        if f["tipo"]=="estadia":f["persona"]=next(dict(id=x["id"],nombre=x["nombre"]) for x in tablas["personas_a_cargo"] for a in mios if a["id"]==f["id"] and x["id"]==a["objeto_id"])
                     for a in recordatorios_avisos.values():
                         t=next(x for x in tablas["tareas"] if x["id"]==a["tarea_id"])
                         if yo["id"]==INTEGRANTE_RESOLVER and not a["archivado_en"] and t["ejecutor_id"]==yo["id"] and t["estado"] in ("pendiente","pospuesta") and t["plazo_fecha"]==a["plazo"]:
@@ -851,6 +882,10 @@ class REST(BaseHTTPRequestHandler):
             # 5.6 y 5.7: la 0040 y la 0041 se prueban aparte en PostgreSQL.
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with lock:estado,datos=atender_ayudas(self.path.rsplit("/",1)[1],d)
+            self.responder_json(estado,datos);return
+        if self.path.rsplit("/",1)[1] in ("leer_casas","guardar_casa","quitar_casa","elegir_casa","guardar_estadia","cambiar_noches","quitar_noches"):
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:estado,datos=atender_casas(self.path.rsplit("/",1)[1],d)
             self.responder_json(estado,datos);return
         if self.path in ("/rest/v1/rpc/leer_fechas_clave","/rest/v1/rpc/activar_fecha_clave","/rest/v1/rpc/guardar_fecha_propia","/rest/v1/rpc/quitar_fecha_propia","/rest/v1/rpc/guardar_guion"):
             # 5.5: la 0039 se prueba aparte en PostgreSQL.
@@ -1065,6 +1100,16 @@ class REST(BaseHTTPRequestHandler):
                 with lock:se_viene_qa.clear();se_viene_qa.update(json.loads(se_viene_inicial));llamadas_se_viene.clear();se_viene_falla.clear()
             if "falla" in u.query:se_viene_falla.append(parse_qs(u.query)["falla"][0])
             self.responder_json(200,llamadas_se_viene);return
+        if u.path == "/qa/casas":
+            with lock:
+                if u.query=="reiniciar=1":casas_qa.clear();casas_qa.update(casas=[],vive={},estadias=[],cambios=[]);llamadas_casas.clear();casas_falla.clear()
+                elif u.query=="aviso=1":
+                    fam=FAMILIAS_EQUILIBRIO[2][0];yo,otra=[i["id"] for i in tablas["integrantes"] if i["familia_id"]==fam]
+                    tablas["avisos"].append(dict(id=str(uuid.uuid4()),familia_id=fam,para_id=yo,de_id=otra,tipo="estadia",objeto_tipo="persona_a_cargo",objeto_id=next(x["id"] for x in tablas["personas_a_cargo"] if x["familia_id"]==fam and x["tipo"]!="hogar"),creado_en="2027-05-20T14:00:00+00:00"))
+                elif u.query=="apoyo=1":casas_qa["apoyo"]=True
+                elif u.query.startswith("falla="):casas_falla.append(u.query[6:])
+                self.responder_json(200,llamadas_casas)
+            return
         if u.path == "/qa/ayudas":
             with lock:
                 if u.query:

@@ -16,7 +16,7 @@ remo ayuda a que una familia reparta mejor lo que hay que hacer, sin tomar parti
 
 | Frente | Estado |
 |---|---|
-| Producto | **44 de 91 tareas.** Fases 1 a 4 aprobadas. Fase 5 en curso: construidas 5.1 a 5.7 |
+| Producto | **45 de 91 tareas.** Fases 1 a 4 aprobadas. Fase 5 en curso: construidas 5.1 a 5.7 y 5.9 |
 | Entender lo dictado | **47 %** oficial, 12 de 30 hitos. El examen espera 25 frases de cada adulto |
 | Sugerencias | **0 de 100** en su escala propia, aún sin aprobar. Existe una sola sugerencia, de traspaso |
 | Cierre del mes | Diseñado; el mar y el enfoque, aprobados. Sin construir |
@@ -109,7 +109,7 @@ Las notas ya escritas se conservan.
 | Agregar el cierre (C1 a C6) al prompt maestro y a la guía | Antes de C1 | Sí, con los textos de §11 de su documento |
 | La escala y las puertas de sugerencias | Antes de C3 | Sí |
 | Comentarios de la fase 8, hoy previstos con texto libre | Al llegar a la fase 8 | Solo las 5 reacciones y frases fijas |
-| Nota libre en los cambios de casa (§6.18) | Al llegar a 5.9 | Revisarla con el mismo criterio |
+| Nota libre en los cambios de casa (§6.18) | Resuelta en 5.9 | Tres motivos de un toque (Viaje, Vacaciones, Celebración) en vez de texto. Mismo criterio para la nota de 5.10 |
 
 ## 6. Cómo se sabe si va bien
 

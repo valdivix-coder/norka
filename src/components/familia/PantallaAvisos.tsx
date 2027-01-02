@@ -15,7 +15,7 @@ import {sumarDias} from "@/core/usecases/recurrencia";
 import {vibrar,vibrarDeshacer} from "@/data/haptica";
 import {sonar} from "@/data/sonidos";
 import {diaYMes} from "@/lib/familia/formato-entendi";
-import {avisosFamilia as m,contactoFamilia as mc,interfaz as mi} from "@/mensajes/es-CL";
+import {avisosFamilia as m,casas as mk,contactoFamilia as mc,interfaz as mi} from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 import {useAvisos} from "./AvisosFamilia";
 import {EncabezadoReal} from "./PantallaReal";
@@ -189,7 +189,9 @@ export function PantallaAvisos({seViene}:{seViene?:SeVieneEnPantalla}){
   const fecha=local?.respuesta==="ajustada"?local.fecha:p?.respuestaFecha,nota=local?.respuesta==="ajustada"?local.nota:p?.respuestaNota;
   let texto:string;
   const acuerdo=Object.hasOwn(m.acuerdo,a.tipo)?m.acuerdo[a.tipo](nombre):null;
+  const persona=a.persona;
   if(acuerdo)texto=acuerdo;
+  else if(persona)texto=mk.aviso(nombre,persona.nombre);
   else if(!p)texto=conTelefono?m.pidioNumero:mc.avisoTelefono;
   else if(a.tipo==="respuesta")texto=p.estado==="enviada"?p.titulo:m.respuesta[p.estado](nombre,p.titulo);
   else texto=m.propone(nombre,p.titulo);
@@ -208,7 +210,8 @@ export function PantallaAvisos({seViene}:{seViene?:SeVieneEnPantalla}){
       <Boton texto aria-label={m.declinarDe(p!.titulo)} onClick={()=>r({respuesta:"declinada"})}>{m.declinar}</Boton>
      </>:<>
       {acuerdo&&<Link className={s.boton} href={base+"/equilibrio#acuerdo"}>{m.verEquilibrio}</Link>}
-      {!acuerdo&&!p&&!conTelefono&&<Link className={s.boton} href={base+"/perfil"}>{mc.agregarTelefono}</Link>}
+      {persona&&<Link className={s.boton} aria-label={mk.verDe(persona.nombre)} href={`${base}/persona?id=${persona.id}`}>{mk.ver}</Link>}
+      {!acuerdo&&!persona&&!p&&!conTelefono&&<Link className={s.boton} href={base+"/perfil"}>{mc.agregarTelefono}</Link>}
       {!local&&<Boton texto aria-label={m.archivarDe(texto)} onClick={()=>void archivar(a)}>{m.archivar}</Boton>}
      </>}
     </div>

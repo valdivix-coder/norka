@@ -1,0 +1,17 @@
+/* 5.9 · Pastilla de casa (guía 7.25) y tira de estadía (7.26). */
+.pastilla { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border-radius: var(--radio-completo); background: color-mix(in srgb, currentColor 16%, transparent); font: 600 var(--t-12) / 1.3 var(--fuente-texto); overflow-wrap: anywhere; }
+.pastilla :global(.icono) { width: 14px; height: 14px; flex-shrink: 0; }
+.hoy { list-style: none; margin: 0; padding: 0; }
+.hoy a { display: flex; align-items: center; justify-content: space-between; gap: var(--e-3); min-height: var(--toque-minimo); color: var(--tinta); text-decoration: none; }
+.hoy a > span:first-child { overflow-wrap: anywhere; }
+.tira { display: flex; gap: 3px; }
+.tira > :nth-child(7) { margin-right: 5px; }
+.dia { display: grid; place-items: center; box-sizing: border-box; width: var(--ancho-dia); height: 28px; padding: 0; border: 0; border-radius: 6px; color: var(--sobre-casa); font: 600 var(--contador-e-inicial-dia) / 1 var(--fuente-texto); touch-action: manipulation; -webkit-touch-callout: none; user-select: none; }
+button.dia { cursor: pointer; }
+.sin { background: var(--superficie-alta); color: var(--tinta); }
+.hoyDia { border: 2px solid var(--tinta); }
+.leyenda { display: flex; flex-wrap: wrap; gap: var(--e-2); margin: 0; padding: 0; list-style: none; }
+.semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.semana button { min-height: var(--toque-minimo); padding: 0; border: 0; border-radius: var(--radio-control); color: var(--sobre-casa); font: 600 var(--t-14) / 1 var(--fuente-texto); cursor: pointer; }
+.persona { display: grid; gap: var(--e-3); }
+.lista { list-style: none; margin: 0; }

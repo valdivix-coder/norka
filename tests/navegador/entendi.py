@@ -86,7 +86,7 @@ async def main(red):
             await capturar("Comprar pan")
             await region.get_by_role("group",name="¿A quién beneficia?",exact=True).get_by_role("button",name="El hogar",exact=True).click()
             await expect(region.get_by_role("group",name="¿A quién beneficia?",exact=True)).to_have_count(0)
-            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Beneficia a la casa",exact=True)).to_be_visible()
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Beneficia al hogar",exact=True)).to_be_visible()
             await auditar("5-hogar")
             await capturar("Todos los domingos hacer las mochilas")
             await region.get_by_role("group",name="¿A quién beneficia?",exact=True).get_by_role("button",name="Sofía",exact=True).click()
@@ -182,7 +182,7 @@ async def main(red):
             await expect(dialogo).to_have_count(0)
             await expect(region).to_be_visible()
             await expect(region.get_by_role("group",name="¿A quién beneficia?",exact=True)).to_have_count(0)
-            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Beneficia a la casa",exact=True)).to_be_visible()
+            await expect(region.get_by_role("group",name="Datos de la tarea").get_by_role("button",name="Beneficia al hogar",exact=True)).to_be_visible()
             await auditar("v85-resultado-ajustado")
             await region.get_by_role("button",name="Cerrar",exact=True).click()
             # Si el texto cambia después de elegir, el servidor conserva la captura para revisar.
