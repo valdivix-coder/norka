@@ -2,7 +2,7 @@
 
 Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y hallazgos: [PREPARACION-FASE-5](PREPARACION-FASE-5.md).
 
-## 1-ene-2027 UTC · 5.5 · «Fechas clave» · construida y probada; `0039` sin aplicar
+## 1-ene-2027 UTC · 5.5 · «Fechas clave» · publicada en `6117b0c`; `0039` aplicada
 
 - **Se llega** desde Familia, en una fila de lista (guía 10.8); desde Buscar, directo a la fecha; y al crear la familia, donde «Listo» basta.
 - **Un toque** enciende o apaga cada fecha. Lo que la familia apaga, remo no lo vuelve a encender.
