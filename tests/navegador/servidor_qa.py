@@ -546,7 +546,7 @@ def datos_se_viene():
             fecha(35,tipo="periodo_escolar",clave="vacaciones_de_invierno",titulo="Vacaciones de invierno",regla=dict(tipo="ingresada"))],
         personas=[dict(id=p["id"],nombre=p["nombre"],tipo=p["tipo"],cumple_dia=10 if p is nina else None,cumple_mes=6 if p is nina else None,va_al_colegio=p is nina) for p in personas],
         integrantes=[dict(id=yo,nombre="QA Mar",cumple_dia=25,cumple_mes=5),dict(id=otra,nombre="QA Luz",cumple_dia=30,cumple_mes=5)])
-se_viene_qa=datos_se_viene()
+se_viene_qa=datos_se_viene();se_viene_inicial=json.dumps(se_viene_qa)
 
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
@@ -1009,6 +1009,9 @@ class REST(BaseHTTPRequestHandler):
         if u.path == "/qa/avisos-telefono":
             with lock:self.responder_json(200,dict(ajustes=ajustes_telefono,telefonos=telefonos_qa));return
         if u.path == "/qa/se-viene":
+            # Cada recorrido parte de los datos iniciales: todos comparten este servidor.
+            if u.query=="reiniciar=1":
+                with lock:se_viene_qa.clear();se_viene_qa.update(json.loads(se_viene_inicial));llamadas_se_viene.clear();se_viene_falla.clear()
             if "falla" in u.query:se_viene_falla.append(parse_qs(u.query)["falla"][0])
             self.responder_json(200,llamadas_se_viene);return
         if u.path == "/qa/lecturas-telefono":

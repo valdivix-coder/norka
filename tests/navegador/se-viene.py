@@ -93,6 +93,6 @@ async def main():
         await b.close()
     assert not r["errores_js"],r["errores_js"]
     (OUT/"se-viene.json").write_text(json.dumps(r,ensure_ascii=False,indent=1));print("SE VIENE OK")
-RELOJ.write_text("2027-05-20T15:00:00Z")
+llamadas("?reiniciar=1");RELOJ.write_text("2027-05-20T15:00:00Z")
 try:asyncio.run(main())
 finally:RELOJ.unlink(missing_ok=True)
