@@ -4,6 +4,7 @@ import {useRouter} from "next/navigation";
 import {marcarAvisosAccion,responderPropuestaAccion} from "@/app/familia/avisos-acciones";
 import {Icono} from "@/components/Icono";
 import {SeViene} from "./SeViene";
+import {haySeViene} from "@/core/usecases/anticipacion";
 import type {SeVieneEnPantalla} from "@/lib/familia/anticipacion";
 import {Boton,Vacio} from "@/components/interfaz/Elementos";
 import Link from "@/components/interfaz/Enlace";
@@ -218,7 +219,7 @@ export function PantallaAvisos({seViene}:{seViene?:SeVieneEnPantalla}){
   <EncabezadoReal pantalla="avisos"/>
   {seViene&&<div className={s.pila}><SeViene familiaId={familiaId} datos={seViene}/></div>}
   {!bandeja?<section className={s.tarjeta}><p role="alert">{m.noSePudo}</p><Boton onClick={()=>router.refresh()}>{m.reintentar}</Boton></section>
-   :bandeja.avisos.length===0?!seViene?.sugerencias.length&&<Vacio tipo="avisos" titulo={mi.sinAvisos} ayuda={mi.ayudaAvisos}><Link className={`${s.boton} ${s.principal}`} href={base+"/hoy"}>{mi.volverHoy}</Link></Vacio>
+   :bandeja.avisos.length===0?!haySeViene(seViene)&&<Vacio tipo="avisos" titulo={mi.sinAvisos} ayuda={mi.ayudaAvisos}><Link className={`${s.boton} ${s.principal}`} href={base+"/hoy"}>{mi.volverHoy}</Link></Vacio>
    :<div className={s.pila}>
      {bandeja.sinLeer>0&&<Boton texto className={s.avisosLeerTodo} onClick={()=>void leerTodo()}>{m.leerTodo}</Boton>}
      <ul ref={lista} className={s.listaAvisos}>{bandeja.avisos.map(tarjeta)}</ul>

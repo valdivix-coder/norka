@@ -7,7 +7,7 @@ import {pasosDelPlan,textosSugerencia,type LecturaAnticipacion,type PasoPlan} fr
 // Solo servidor. 5.4: leer_anticipacion, guardar_sugerencia, aceptar_plan y guardar_fecha_escolar (0036). Nunca registra nombres ni textos.
 export type MotivoAnticipacion="cambio"|"datos"|"conexion";
 export class ErrorAnticipacion extends Error{constructor(public readonly motivo:MotivoAnticipacion){super("ANTICIPACION_"+motivo);}}
-const MOTIVOS:Record<string,MotivoAnticipacion>={SUGERENCIA_CAMBIO:"cambio",SUGERENCIA_NO_DISPONIBLE:"cambio",PARA_INVALIDO:"cambio",PERSONA_INVALIDA:"cambio",FUERA_DE_FAMILIA:"cambio",FECHA_CAMBIO:"cambio",FECHA_NO_DISPONIBLE:"cambio",DATOS_INVALIDOS:"datos"};
+const MOTIVOS:Record<string,MotivoAnticipacion>={SUGERENCIA_CAMBIO:"cambio",SUGERENCIA_NO_DISPONIBLE:"cambio",PARA_INVALIDO:"cambio",PERSONA_INVALIDA:"cambio",FUERA_DE_FAMILIA:"cambio",FECHA_CAMBIO:"cambio",FECHA_NO_DISPONIBLE:"cambio",TAREA_CERRADA:"cambio",TAREA_NO_ENCONTRADA:"cambio",ID_EN_USO:"cambio",DATOS_INVALIDOS:"datos"};
 export type ConexionAnticipacion={url:string;claveServicio:string;familiaId:string;cuentaId:string;solicitar?:typeof fetch};
 export async function llamar(c:ConexionAnticipacion,funcion:string,cuerpo:Record<string,unknown>):Promise<unknown>{
  if(!esUuid(c.familiaId)||!esUuid(c.cuentaId))throw new Error("CONFIGURACION_INVALIDA");

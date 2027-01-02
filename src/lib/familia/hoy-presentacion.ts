@@ -16,6 +16,8 @@ export type HoyEnPantalla={
  vencidasIncompletas:boolean;
  /** 3.8: fichas de pago y pagos recientes. Ausente si no se pudieron leer: Hoy sigue con «Hecho». */
  pagos?:PagosDeFamilia;
+ /** 5.6: tareas que al cerrarse preguntan por la próxima, con sus meses guardados. */
+ seguimiento?:Record<string,number|null>;
 };
 const ICONOS:Record<string,IconoAmbito>={cruz:"salud",birrete:"colegio",tarjeta:"pagos",corazon:"crianza",puerta:"puerta",huella:"mascota",documento:"tramites",bolsa:"compras"};
 const COLORES=new Set(["ambito-salud","ambito-colegio","ambito-pagos","ambito-crianza","ambito-hogar","ambito-mascotas","ambito-tramites","ambito-compras"]);

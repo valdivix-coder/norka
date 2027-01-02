@@ -2,7 +2,9 @@ import {esUuid} from "../core/usecases/personas-reales";
 import type {ReglaRecordatorio} from "../core/usecases/recordatorios";
 // Solo servidor. Lista los recordatorios pendientes del integrante y programa los de una familia.
 export type RecordatorioVisible={id:string;regla:ReglaRecordatorio;enviar_en:string;titulo:string;plazo_fecha:string;plazo_hora:string|null};
-const reglas=new Set(["pagos_3_dias","pagos_dia","dia_plazo","hora_antes"]);
+/** 5.6 · El mismo texto que usan Avisos y el teléfono (0040). */
+const PEDIR_HORA="Pedir hora: ";
+const reglas=new Set(["pagos_3_dias","pagos_dia","dia_plazo","hora_antes","pedir_hora"]);
 function validar(url:string,claveServicio:string,familiaId:string){
  if(typeof window!=="undefined")throw new Error("SOLO_SERVIDOR");
  if(new URL(url).protocol!=="https:"||!claveServicio||!esUuid(familiaId))throw new Error("CONFIGURACION_INVALIDA");
@@ -31,7 +33,7 @@ export async function listarRecordatorios({url,claveServicio,familiaId,integrant
  if(!Array.isArray(tareas)||tareas.some(x=>x.familia_id!==familiaId))throw new Error("RESPUESTA_INVALIDA");
  const porId=new Map(tareas.map(x=>[x.id,x]));
  // Una tarea ajena, ausente o sin plazo nunca se muestra.
- return filas.flatMap(f=>{const x=porId.get(f.tarea_id);return x&&x.plazo_fecha?[{id:f.id,regla:f.regla as ReglaRecordatorio,enviar_en:f.enviar_en,titulo:x.titulo,plazo_fecha:x.plazo_fecha,plazo_hora:x.plazo_hora}]:[];});
+ return filas.flatMap(f=>{const x=porId.get(f.tarea_id);return x&&x.plazo_fecha?[{id:f.id,regla:f.regla as ReglaRecordatorio,enviar_en:f.enviar_en,titulo:f.regla==="pedir_hora"?PEDIR_HORA+x.titulo:x.titulo,plazo_fecha:x.plazo_fecha,plazo_hora:x.plazo_hora}]:[];});
 }
 
 export async function programarRecordatorios({url,claveServicio,familiaId,ahora,solicitar=fetch}:{

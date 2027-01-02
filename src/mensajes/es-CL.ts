@@ -1120,6 +1120,24 @@ export const seViene={
  cambio:"Esto cambió mientras tanto. Mira cómo quedó.",errorGuardar:"No se pudo guardar. Reintenta.",sinConexion:"Sin conexión. No se guardó.",reintentar:"Reintentar",
 };
 
+// 5.6 · «¿Cuándo toca la próxima?» (§6.9, regla R4). El texto fijo nunca se quita.
+export const proxima={
+ titulo:"¿Cuándo toca la próxima?",meses:(n:number)=>n===1?"1 mes":n===12?"1 año":n%12===0?`${n/12} años`:`${n} meses`,
+ elegirFecha:"Elegir fecha",fecha:"Fecha",guardar:"Guardar fecha",noHaceFalta:"No hace falta",
+ nota:"Es solo un recordatorio. Sigue la indicación de tu profesional.",
+ quedo:(t:string,f:string)=>`${t}: la próxima, ${f}`,
+};
+
+// 5.7 · Ayudas del día a día (§6.9, reglas R5 a R13). Hablan de la tarea, nunca de la persona.
+export const ayudas={
+ etiqueta:"Sugerencia",boton:{R5:"Dejar mensual",R6:"Dejar fija",R7:"Elegir titular",R8:"Elegir",R9:"Actualizar",R12:"Elegir",R13:"Agregar fecha"},
+ cada:{dia:"Todos los días",semana:(d:string)=>`Cada ${d}`,mes:(n:number)=>`El ${n} de cada mes`},repetir:"¿Cada cuánto?",
+ yo:"Yo",quien:"¿Quién la lleva?",ayudaProponer:"A las demás personas les llega como propuesta.",proponerA:"Proponer a",cambiarPlazo:"Cambiar plazo",descartar:"Descartar la tarea",
+ dia:"Día",mes:"Mes",guardar:"Guardar fecha",
+ mensual:"Quedó mensual",fija:"Quedó fija",titular:"Quedó contigo",propuesta:(n:string)=>`Propuesta enviada a ${n}`,plazo:"Plazo cambiado",quitada:"Tarea descartada",monto:"Monto actualizado",cumple:"Cumpleaños agregado",
+ noSugerir:"No se volverá a sugerir",pausa:(f:string)=>`Puedes volver a proponerlo desde el ${f}.`,
+};
+
 // 5.5 · Fechas clave (§6.9 y §6.11).
 export const fechasClave={
  titulo:"Fechas clave",ayuda:"remo te avisa con tiempo de las que están encendidas.",

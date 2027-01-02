@@ -19,6 +19,7 @@ import type { RecordatorioEnPantalla } from "@/lib/familia/recordatorios-present
 import type { HoyEnPantalla } from "@/lib/familia/hoy-presentacion";
 import { HoyTareas } from "./HoyTareas";
 import { SeViene } from "./SeViene";
+import { haySeViene } from "@/core/usecases/anticipacion";
 import type { SeVieneEnPantalla } from "@/lib/familia/anticipacion";
 import { BuscarFamilia } from "./BuscarFamilia";
 import type { EntradaBuscar } from "@/lib/familia/buscar-presentacion";
@@ -126,7 +127,7 @@ export function PantallaRealVacia({ pantalla, familiaId, personas, capturas=[], 
       disponible={busqueda?.disponible??false} incompleto={busqueda?.incompleto??false}/>
     : pantalla==="hoy" ? <div className={`${s.pila} ${s.hoyReal}`}>
       {hoy
-        ? <HoyTareas datos={hoy} familiaId={familiaId} intermedio={intermedio} conSugerencias={!!seViene?.sugerencias.length} vacio={capturas.length===0&&recordatorios.length===0&&!seViene?.sugerencias.length?vacio:null}/>
+        ? <HoyTareas datos={hoy} familiaId={familiaId} intermedio={intermedio} conSugerencias={haySeViene(seViene)} vacio={capturas.length===0&&recordatorios.length===0&&!haySeViene(seViene)?vacio:null}/>
         : <>
           {/* No se pudieron leer las tareas: se dice, sin inventar «Sin plazos». Captura y recordatorios siguen. */}
           <section className={s.fila} aria-label={m.semana} data-avance="no-disponible">

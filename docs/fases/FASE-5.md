@@ -2,6 +2,29 @@
 
 Empezó el 1-ene-2027, con la [fase 4 aprobada](ACTA-PUERTA-FASE-4.md). Orden y hallazgos: [PREPARACION-FASE-5](PREPARACION-FASE-5.md).
 
+## 2-ene-2027 UTC · 5.6 y 5.7 · La próxima y las ayudas del día a día
+
+**5.6 · «¿Cuándo toca la próxima?» (R4).**
+- Al cerrar una tarea de Salud, o una con seguimiento guardado, se abre una hoja. Un toque deja la próxima creada; «No hace falta» solo cierra.
+- remo no dice cada cuánto corresponde: va marcado solo lo que la familia guardó. Siempre se lee «Es solo un recordatorio. Sigue la indicación de tu profesional.».
+- Recordatorio «Pedir hora: …» 14 días antes, a las 08:00, en Hoy, Avisos y el teléfono, además del que ya existía para el mismo día.
+- «Deshacer» vale para el cierre y la próxima juntos. Después de un pago, solo para la próxima.
+
+**5.7 · R5, R6, R7, R8, R9, R12 y R13**, con los textos de §6.9. Solo dentro de la app, nunca al teléfono.
+- Una por regla a la vez, después de las que tienen fecha; siguen siendo tres a la vista.
+- Dejar mensual y actualizar el monto: un toque. Las demás abren una hoja con opciones.
+- Cada respuesta usa la misma acción que su pantalla, con sus permisos, revisiones y avisos. El servidor vuelve a calcular; el navegador solo dice cuál y qué se eligió.
+
+**Decisiones donde §6.9 no precisa.** R5 la ve quien marcó el último pago; R6 y R8, quien hace la tarea. R9 pide dos pagos seguidos con el mismo monto nuevo, para no molestar con cuentas que cambian cada mes. R7 espera 3 días y R13, 7. R12 y R13 se ofrecen una vez por persona; las demás pueden volver al año siguiente.
+
+**`0040` y `0041`.** Una columna en `tareas`, seis funciones nuevas y tres reemplazadas con el mismo contrato. No modifican filas.
+
+**Evidencia:** `0040_prueba.sql`, `0041_prueba.sql`, `ayudas.test.ts` (una prueba por regla) y `ayudas.py` en 360 px, oscuro y claro, axe 0.
+
+**Límites.** «Resolver» no pregunta por la próxima; Hoy sí. Falta verlo en los teléfonos.
+
+**Vuelta atrás.** `git revert`; las funciones y la columna pueden quedar.
+
 ## 1-ene-2027 UTC · 5.5 · «Fechas clave» · publicada en `6117b0c`; `0039` aplicada
 
 - **Se llega** desde Familia, en una fila de lista (guía 10.8); desde Buscar, directo a la fecha; y al crear la familia, donde «Listo» basta.

@@ -1,25 +1,33 @@
 "use client";
 import {useCallback,useEffect,useLayoutEffect,useRef,useState,type FormEvent} from "react";
 import {useRouter} from "next/navigation";
+import Link from "@/components/interfaz/Enlace";
 import {responderSugerenciaAccion} from "@/app/familia/anticipacion-acciones";
+import {responderAyudaAccion} from "@/app/familia/ayudas-acciones";
 import {Icono} from "@/components/Icono";
 import {Boton} from "@/components/interfaz/Elementos";
 import {HojaInferior} from "@/components/interfaz/HojaInferior";
 import s from "@/components/interfaz/interfaz.module.css";
 import type {PedidoSugerencia} from "@/core/contracts/anticipacion";
+import type {PedidoAyuda} from "@/core/contracts/ayudas";
 import {MAXIMO_A_LA_VISTA} from "@/core/usecases/anticipacion";
 import {DURACION_DESHACER_MS} from "@/core/usecases/cambiar-tarea";
 import {vibrar,vibrarDeshacer} from "@/data/haptica";
-import type {SeVieneEnPantalla,SugerenciaEnPantalla} from "@/lib/familia/anticipacion";
-import {seViene as m} from "@/mensajes/es-CL";
+import {diaMes} from "@/core/usecases/plan-anticipacion";
+import type {AyudaEnPantalla,SeVieneEnPantalla,SugerenciaEnPantalla} from "@/lib/familia/anticipacion";
+import {ayudas as ma,seViene as m} from "@/mensajes/es-CL";
+import {AyudaHoja} from "./AyudaHoja";
 import {TarjetaDeslizable} from "./TarjetaDeslizable";
 import {useEnvioDiferido} from "./useEnvioDiferido";
 import e from "./seViene.module.css";
 
 // 5.4 · «Se viene» en Hoy. La tarjeta se va al instante; lo elegido se envía cuando se cierra «Deshacer».
-type Envio={clave:string;pedido:PedidoSugerencia};
+type Envio={clave:string;pedido:PedidoSugerencia}|{clave:string;ayuda:PedidoAyuda};
 type Aviso={texto:string;deshacer?:string;reintentar?:Envio};
 const claveDe=(x:Pick<SugerenciaEnPantalla,"regla"|"objetoTipo"|"objetoId"|"anio">)=>[x.regla,x.objetoTipo,x.objetoId,x.anio].join("|");
+const claveAyuda=(x:AyudaEnPantalla)=>[x.regla,x.objetoTipo,x.objetoId].join("|");
+/** Se resuelven en la misma tarjeta, sin hoja. */
+const DIRECTAS:ReadonlySet<string>=new Set(["R5","R9","R12"]);
 const cualDe=({regla,objetoTipo,objetoId,anio}:SugerenciaEnPantalla)=>({regla,objetoTipo,objetoId,anio});
 const diaCorto=new Intl.DateTimeFormat("es-CL",{timeZone:"UTC",day:"numeric",month:"short"});
 const corta=(f:string)=>diaCorto.format(new Date(f+"T12:00:00Z")).replace(".","");
@@ -27,7 +35,7 @@ const corta=(f:string)=>diaCorto.format(new Date(f+"T12:00:00Z")).replace(".",""
 export function SeViene({familiaId,datos}:{familiaId:string;datos:SeVieneEnPantalla}){
  const router=useRouter();
  const [fuera,ponerFuera]=useState<ReadonlySet<string>>(new Set()),[todas,ponerTodas]=useState(false);
- const [aviso,ponerAviso]=useState<Aviso|null>(null),[abierta,abrir]=useState<SugerenciaEnPantalla|null>(null);
+ const [aviso,ponerAviso]=useState<Aviso|null>(null),[abierta,abrir]=useState<SugerenciaEnPantalla|null>(null),[ayuda,abrirAyuda]=useState<AyudaEnPantalla|null>(null);
  const reloj=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
  const mostrar=useCallback((a:Aviso|null)=>{
   clearTimeout(reloj.current);ponerAviso(a);
@@ -51,21 +59,29 @@ export function SeViene({familiaId,datos}:{familiaId:string;datos:SeVieneEnPanta
  },[mostrar]);
  const volver=useCallback((clave:string)=>ponerFuera(x=>{const y=new Set(x);y.delete(clave);return y;}),[]);
  const {preparar,cancelar}=useEnvioDiferido<Envio>(async envio=>{
-  let r:Awaited<ReturnType<typeof responderSugerenciaAccion>>;
-  try{r=await responderSugerenciaAccion(familiaId,datos.cuentaId,envio.pedido);}catch{r={ok:false,motivo:"conexion"};}
+  let r:Awaited<ReturnType<typeof responderAyudaAccion>>;
+  try{r="ayuda" in envio?await responderAyudaAccion(familiaId,datos.cuentaId,envio.ayuda):await responderSugerenciaAccion(familiaId,datos.cuentaId,envio.pedido);}catch{r={ok:false,motivo:"conexion"};}
   if(r.ok||r.motivo==="sesion"){router.refresh();return;}
   volver(envio.clave);
   if(r.motivo==="conexion"){mostrar({texto:navigator.onLine?m.errorGuardar:m.sinConexion,reintentar:envio});return;}
-  mostrar({texto:m.cambio});router.refresh();
+  mostrar({texto:r.motivo==="pausa"?ma.pausa(diaMes(r.desde)):m.cambio});
+  if(r.motivo!=="pausa")router.refresh();
  });
- function responder(x:SugerenciaEnPantalla,pedido:PedidoSugerencia,texto:string){
-  const clave=claveDe(x);
-  abrir(null);vibrar();ponerFuera(y=>new Set(y).add(clave));
-  mostrar({texto,deshacer:clave});preparar({clave,pedido});
+ /** La respuesta se envía al cerrarse «Deshacer». */
+ function guardar(envio:Envio,texto:string){
+  abrir(null);abrirAyuda(null);vibrar();ponerFuera(y=>new Set(y).add(envio.clave));
+  mostrar({texto,deshacer:envio.clave});preparar(envio);
  }
- const vivas=datos.sugerencias.filter(x=>!fuera.has(claveDe(x))),vista=todas?vivas:vivas.slice(0,MAXIMO_A_LA_VISTA);
+ const responderAyuda=(x:AyudaEnPantalla,p:{accion:"aplazar"|"descartar"}|Pick<Extract<PedidoAyuda,{accion:"aceptar"}>,"accion"|"con">,texto:string)=>
+  guardar({clave:claveAyuda(x),ayuda:{...p,cual:{regla:x.regla,objetoTipo:x.objetoTipo,objetoId:x.objetoId}} as PedidoAyuda},texto);
+ function responder(x:SugerenciaEnPantalla,pedido:PedidoSugerencia,texto:string){
+  guardar({clave:claveDe(x),pedido},texto);
+ }
+ // Primero lo que tiene fecha; después, las ayudas.
+ const fechadas=datos.sugerencias.filter(x=>!fuera.has(claveDe(x))),ayudas=datos.ayudas.filter(x=>!fuera.has(claveAyuda(x))),total=fechadas.length+ayudas.length;
+ const vista=todas?fechadas:fechadas.slice(0,MAXIMO_A_LA_VISTA),vistaAyudas=todas?ayudas:ayudas.slice(0,MAXIMO_A_LA_VISTA-vista.length);
  return <>
-  {vivas.length>0&&<section className={s.pila} aria-label={m.titulo} data-se-viene={vivas.length}>
+  {total>0&&<section className={s.pila} aria-label={m.titulo} data-se-viene={total}>
    {vista.map(x=>{
     const aplazar=()=>responder(x,{accion:"aplazar",cual:cualDe(x)},m.vuelve);
     return <div key={claveDe(x)} className={e.tarjeta} data-sugerencia={x.objetoTipo}>
@@ -79,7 +95,22 @@ export function SeViene({familiaId,datos}:{familiaId:string;datos:SeVieneEnPanta
      </TarjetaDeslizable>
     </div>;
    })}
-   {vivas.length>MAXIMO_A_LA_VISTA&&<Boton texto aria-expanded={todas} onClick={()=>ponerTodas(!todas)}>{todas?m.verMenos:m.verTodas(vivas.length)}</Boton>}
+   {vistaAyudas.map(x=>{
+    const aplazar=()=>responderAyuda(x,{accion:"aplazar"},m.vuelve);
+    return <div key={claveAyuda(x)} className={e.tarjeta} data-ayuda={x.regla}>
+     <TarjetaDeslizable izquierda={{texto:m.ahoraNo,hacer:aplazar}}>
+      <h2 className={e.etiqueta}>{ma.etiqueta}</h2>
+      <p className={e.texto}>{x.texto}</p>
+      <div className={e.acciones}>
+       {x.regla==="R12"?<Link className={`${s.boton} ${e.tinta}`} href={`/familia/${familiaId}/plantillas#persona-${x.objetoId}`}>{ma.boton.R12}</Link>
+        :<Boton className={e.tinta} onClick={()=>DIRECTAS.has(x.regla)?responderAyuda(x,{accion:"aceptar",con:{tipo:"directo"}},x.regla==="R5"?ma.mensual:ma.monto):abrirAyuda(x)}>{ma.boton[x.regla]}</Boton>}
+       <Boton texto onClick={aplazar}>{m.ahoraNo}</Boton>
+       {DIRECTAS.has(x.regla)&&<Boton texto onClick={()=>responderAyuda(x,{accion:"descartar"},ma.noSugerir)}>{m.noSugerir}</Boton>}
+      </div>
+     </TarjetaDeslizable>
+    </div>;
+   })}
+   {total>MAXIMO_A_LA_VISTA&&<Boton texto aria-expanded={todas} onClick={()=>ponerTodas(!todas)}>{todas?m.verMenos:m.verTodas(total)}</Boton>}
   </section>}
   {abierta&&<HojaInferior titulo={abierta.titulo} cerrar={()=>abrir(null)}>
    {abierta.objetoTipo==="fecha_clave"
@@ -90,6 +121,10 @@ export function SeViene({familiaId,datos}:{familiaId:string;datos:SeVieneEnPanta
     :<Fecha x={abierta} hoy={datos.hoy} elegir={(inicio,fin)=>responder(abierta,{accion:"fecha",cual:cualDe(abierta),inicio,fin},m.fechaGuardada)}/>}
    {/* La tarjeta lleva los dos botones de la guía 7.5; la tercera acción de §6.9 va aquí. */}
    <Boton texto className={s.ancho} onClick={()=>responder(abierta,{accion:"descartar",cual:cualDe(abierta)},m.descartada)}>{m.noSugerir}</Boton>
+  </HojaInferior>}
+  {ayuda&&<HojaInferior titulo={ayuda.titulo} cerrar={()=>abrirAyuda(null)}>
+   <AyudaHoja x={ayuda} yo={datos.yo} hoy={datos.hoy} elegir={(con,texto)=>responderAyuda(ayuda,{accion:"aceptar",con},texto)}/>
+   <Boton texto className={s.ancho} onClick={()=>responderAyuda(ayuda,{accion:"descartar"},ma.noSugerir)}>{m.noSugerir}</Boton>
   </HojaInferior>}
   {aviso&&<div className={`${s.aviso} ${s.avisoDeshacer}`} role="status" aria-live="polite" data-aviso-se-viene="">
    <span>{aviso.texto}</span>

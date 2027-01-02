@@ -548,6 +548,52 @@ def datos_se_viene():
         integrantes=[dict(id=yo,nombre="QA Mar",cumple_dia=25,cumple_mes=5),dict(id=otra,nombre="QA Luz",cumple_dia=30,cumple_mes=5)])
 se_viene_qa=datos_se_viene();se_viene_inicial=json.dumps(se_viene_qa)
 
+# 5.6 y 5.7: la misma familia y el mismo reloj. Solo existen mientras corre ayudas.py; las demás rutas leen listas vacías.
+ayudas_qa={};llamadas_ayudas=[]
+AY=lambda n:f"00000000-0000-4000-8000-0000000d{n:04d}"
+def encender_ayudas(si):
+    fam=FAMILIAS_EQUILIBRIO[2][0];suyos=lambda x:str(x.get("id","")).startswith(AY(0)[:-4]) or x.get("titulo")=="QA comprar fruta" or x.get("qa_ayudas")
+    for tabla in ("tareas","responsabilidades","fichas_de_pago","propuestas"):tablas[tabla][:]=[x for x in tablas[tabla] if not suyos(x) and not str(x.get("objeto_id","")).startswith(AY(0)[:-4])]
+    ayudas_qa.clear();llamadas_ayudas.clear()
+    if not si:return
+    yo,otra=[i["id"] for i in tablas["integrantes"] if i["familia_id"]==fam];hogar,nina=[x["id"] for x in tablas["personas_a_cargo"] if x["familia_id"]==fam];amb,salud=[a["id"] for a in tablas["ambitos"] if a["familia_id"]==fam]
+    se_viene_qa["fechas"].clear()
+    for n,(titulo,ambito) in enumerate([("QA control de Emilia",salud),("QA vacuna",salud),("QA regar",amb),("QA ordenar fotos",amb)],1):
+        tablas["tareas"].append(dict(id=AY(n),familia_id=fam,titulo=titulo,persona_a_cargo_id=nina,ambito_id=ambito,ejecutor_id=yo,plazo_fecha="2027-05-20",plazo_hora=None,estado="pendiente",por_revisar=False,revision=0,responsabilidad_id=None,
+            minutos_estimados=None,cerrada_por=None,cerrada_en=None,captura_id=None,creado_en=ahora.isoformat(),ocurrencia=None))
+    for n,titulo in [(11,"QA mochilas"),(12,"QA luz")]:
+        tablas["responsabilidades"].append(dict(id=AY(n),familia_id=fam,titulo=titulo,persona_a_cargo_id=hogar,ambito_id=amb,titular_id=None if n==11 else yo,estado="activa",revision=0,recurrencia=None,minutos_estimados=None,seguimiento_meses=None,
+            telefono=None,enlace=None,plantilla=None,ficha_de_pago_id=None if n==11 else AY(21)))
+    for n,nombre,monto in [(21,"QA luz",20000),(22,"QA agua",9000)]:
+        tablas["fichas_de_pago"].append(dict(id=AY(n),familia_id=fam,nombre=nombre,destinatario=None,banco=None,tipo_cuenta=None,numero_cuenta=None,rut=None,correo=None,monto_habitual=monto,enlace_portal=None,revision=0))
+    pago=lambda monto,fecha:dict(monto=monto,fecha=fecha,plazo=fecha,marcado_por=yo)
+    persona=lambda i,nombre,creada="2027-01-01",sin=False,n=1:dict(id=i,nombre=nombre,creada=creada,sin_cumple=sin,responsabilidades=n)
+    ayudas_qa.update(yo=yo,familia_creada="2027-01-01",integrantes=[dict(id=i,nombre=n,creada="2027-01-01",sin_cumple=False) for i,n in [(yo,"QA Mar"),(otra,"QA Luz")]],
+        personas=[persona(nina,"QA Emilia",sin=True),persona(AY(31),"QA Luna","2027-05-19",n=0)],guardadas=[],sin_titular=[dict(id=AY(11),titulo="QA mochilas",desde="2027-05-01")],
+        fichas=[dict(id=AY(21),nombre="QA luz",pagos=[pago(20000,"2027-05-05"),pago(20000,"2027-04-05")]),dict(id=AY(22),nombre="QA agua",pagos=[pago(12500,"2027-05-06"),pago(12500,"2027-03-06")])],
+        repetidas=[dict(id=AY(41),titulo="QA comprar fruta",veces=3,ultima="2027-05-18",ejecutor_id=yo,persona_id=hogar,ambito_id=amb,minutos=None)],movidas=[dict(id=AY(4),titulo="QA ordenar fotos",veces=3,ejecutor_id=yo,plazo_hora=None)])
+def leer_ayudas_qa():
+    """Como la 0041: lo resuelto deja de aparecer solo, porque su condición ya no se cumple."""
+    de=lambda tabla,i:next(x for x in tablas[tabla] if x["id"]==i);luz=de("responsabilidades",AY(12))
+    return dict(ayudas_qa,sin_titular=[dict(r,revision=de("responsabilidades",r["id"])["revision"]) for r in ayudas_qa["sin_titular"] if not de("responsabilidades",r["id"])["titular_id"] and not any(p.get("objeto_id")==r["id"] for p in tablas["propuestas"])],
+        fichas=[dict(f,revision=de("fichas_de_pago",f["id"])["revision"],monto_habitual=de("fichas_de_pago",f["id"])["monto_habitual"],responsabilidad=dict(id=luz["id"],revision=luz["revision"]) if f["id"]==AY(21) and not luz["recurrencia"] else None) for f in ayudas_qa["fichas"]],
+        repetidas=[x for x in ayudas_qa["repetidas"] if not any(r["titulo"]==x["titulo"] for r in tablas["responsabilidades"])],movidas=[dict(x,revision=de("tareas",x["id"])["revision"]) for x in ayudas_qa["movidas"]])
+def atender_ayudas(accion,d):
+    fam=FAMILIAS_EQUILIBRIO[2][0];mia=bool(ayudas_qa) and d["p_familia"]==fam
+    if accion=="leer_seguimiento":return 200,{t["id"]:6 if t["id"]==AY(1) else None for t in tablas["tareas"] if t["id"] in (AY(1),AY(2)) and t["estado"]=="pendiente"} if mia else {}
+    if accion=="leer_ayudas":return 200,leer_ayudas_qa() if mia else dict(yo=next(i["id"] for i in tablas["integrantes"] if i["familia_id"]==d["p_familia"]),familia_creada="2026-01-01",integrantes=[],personas=[],fichas=[],repetidas=[],sin_titular=[],movidas=[],guardadas=[])
+    if not mia:return 400,{"message":"FUERA_DE_FAMILIA"}
+    llamadas_ayudas.append(dict(d,accion=accion))
+    if accion=="crear_proxima":
+        t=next(t for t in tablas["tareas"] if t["id"]==d["p_tarea"])
+        if t["estado"]!="hecha":return 400,{"message":"TAREA_CERRADA"}
+        if not any(x["id"]==d["p_id"] for x in tablas["tareas"]):tablas["tareas"].append(dict(t,id=d["p_id"],plazo_fecha=d["p_fecha"],estado="pendiente",revision=0,cerrada_por=None,cerrada_en=None,qa_ayudas=True))
+        return 200,dict(id=d["p_id"],plazo_fecha=d["p_fecha"],revision=0)
+    if accion=="completar_cumpleanos":next(x for x in ayudas_qa["personas"]+ayudas_qa["integrantes"] if x["id"]==d["p_id"]).update(sin_cumple=False);return 200,{"ok":True}
+    fila=dict(regla=d["p_regla"],objeto_id=d["p_objeto_id"],anio=d["p_anio"],estado=d["p_estado"],mostrar_desde=d["p_mostrar_desde"],veces_aplazada=d["p_veces"])
+    ayudas_qa["guardadas"][:]=[g for g in ayudas_qa["guardadas"] if (g["regla"],g["objeto_id"])!=(fila["regla"],fila["objeto_id"])]+[fila]
+    return 200,{"estado":fila["estado"]}
+
 class REST(BaseHTTPRequestHandler):
     def responder_json(self, estado, datos):
         cuerpo = json.dumps(datos).encode()
@@ -801,6 +847,11 @@ class REST(BaseHTTPRequestHandler):
                     estado=d.get("p_estado","aceptada"),mostrar_desde=d.get("p_mostrar_desde","2027-05-20"),veces_aplazada=d.get("p_veces",0))
                 se_viene_qa["guardadas"][:]=[g for g in se_viene_qa["guardadas"] if g["objeto_id"]!=fila["objeto_id"]]+[fila]
                 self.responder_json(200,dict(estado=fila["estado"]));return
+        if self.path.rsplit("/",1)[1] in ("leer_seguimiento","leer_ayudas","guardar_ayuda","crear_proxima","completar_cumpleanos"):
+            # 5.6 y 5.7: la 0040 y la 0041 se prueban aparte en PostgreSQL.
+            d=json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            with lock:estado,datos=atender_ayudas(self.path.rsplit("/",1)[1],d)
+            self.responder_json(estado,datos);return
         if self.path in ("/rest/v1/rpc/leer_fechas_clave","/rest/v1/rpc/activar_fecha_clave","/rest/v1/rpc/guardar_fecha_propia","/rest/v1/rpc/quitar_fecha_propia","/rest/v1/rpc/guardar_guion"):
             # 5.5: la 0039 se prueba aparte en PostgreSQL.
             d=json.loads(self.rfile.read(int(self.headers["Content-Length"])));accion=self.path.rsplit("/",1)[1]
@@ -1014,6 +1065,13 @@ class REST(BaseHTTPRequestHandler):
                 with lock:se_viene_qa.clear();se_viene_qa.update(json.loads(se_viene_inicial));llamadas_se_viene.clear();se_viene_falla.clear()
             if "falla" in u.query:se_viene_falla.append(parse_qs(u.query)["falla"][0])
             self.responder_json(200,llamadas_se_viene);return
+        if u.path == "/qa/ayudas":
+            with lock:
+                if u.query:
+                    se_viene_qa.clear();se_viene_qa.update(json.loads(se_viene_inicial));encender_ayudas(u.query=="encender=1")
+                suyas=lambda tabla:[x for x in tablas[tabla] if x.get("familia_id")==FAMILIAS_EQUILIBRIO[2][0]]
+                self.responder_json(200,dict(llamadas=llamadas_ayudas,cambios=[c for c in llamadas_cambio if c["tarea"].startswith(AY(0)[:-4])],**{k:suyas(k) for k in ("tareas","responsabilidades","fichas_de_pago","propuestas")}))
+            return
         if u.path == "/qa/lecturas-telefono":
             with lock:self.responder_json(200,len(lecturas_telefono))
             return

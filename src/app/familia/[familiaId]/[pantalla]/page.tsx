@@ -16,6 +16,7 @@ import { almacenFamiliaActual } from "@/lib/familia/servidor";
 import { capturasDeFamilia } from "@/lib/familia/capturas";
 import { recordatoriosDeFamilia, type RecordatorioEnPantalla } from "@/lib/familia/recordatorios";
 import { seVieneDeFamilia, type SeVieneEnPantalla } from "@/lib/familia/anticipacion";
+import { leerSeguimiento } from "@/data/ayudas-supabase";
 import { hoyDeFamilia, type HoyEnPantalla } from "@/lib/familia/hoy";
 import { pagosDeFamilia, type PagosDeFamilia } from "@/lib/familia/pagos";
 import { equilibrioDeFamilia } from "@/lib/familia/equilibrio";
@@ -66,6 +67,8 @@ export default async function Page({params,searchParams}: {
       // 3.8: sin fichas de pago legibles, Hoy sigue igual y las tareas se marcan con «Hecho».
       let pagos:PagosDeFamilia|undefined;
       // 4.3: con los recordatorios en «Apagado», tampoco se listan en Hoy.
+      // 5.6: sin esta lectura, «Hecho» funciona igual y solo no pregunta por la próxima.
+      const seguimiento=cuentaActual().then(c=>c?leerSeguimiento({...configuracion(),familiaId,cuentaId:c}):undefined).catch(()=>undefined);
       const alTelefono=cuentaActual().then(c=>c?ajustesAvisos(familiaId,c):null);
       [capturas,recordatorios,hoy,pagos,seViene]=await Promise.all([capturasDeFamilia(familiaId),
         recordatoriosDeFamilia(familiaId).catch(e=>tolerar(e,[] as RecordatorioEnPantalla[])),
@@ -73,6 +76,8 @@ export default async function Page({params,searchParams}: {
         pagosDeFamilia(familiaId).catch(e=>tolerar(e,undefined)),
         cuentaActual().then(c=>c?seVieneDeFamilia(familiaId,c):undefined).catch(e=>tolerar(e,undefined))]);
       if(hoy&&pagos)hoy={...hoy,pagos};
+      const porCerrar=await seguimiento;
+      if(hoy&&porCerrar)hoy={...hoy,seguimiento:porCerrar};
       if((await alTelefono)?.ajustes.recordatorios==="apagado")recordatorios=[];
       if(process.env.COMPRENSION_LOCAL!=="0")try{contexto=await contextoComprensionHabilitado({...configuracion(),familiaId,cuentaId:(await cuentaActual())!});}catch{/* Capturas disponibles sin comprensión. */}
     }

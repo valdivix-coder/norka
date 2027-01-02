@@ -7,7 +7,7 @@ export const AMBITO_PAGOS="Pagos y finanzas";
 export const VENTANA_RECORDATORIOS_DIAS=14;
 /** El aviso que más se adelanta: un pago, 3 días antes. */
 export const DIAS_AVISO_PAGO=3;
-export type ReglaRecordatorio="pagos_3_dias"|"pagos_dia"|"dia_plazo"|"hora_antes";
+export type ReglaRecordatorio="pagos_3_dias"|"pagos_dia"|"dia_plazo"|"hora_antes"|"pedir_hora";
 export type Recordatorio={regla:ReglaRecordatorio;enviar_en:string};
 
 const HORA=3_600_000;

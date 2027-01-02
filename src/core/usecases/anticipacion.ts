@@ -68,6 +68,9 @@ export function seViene(vigentes:readonly Sugerencia[],integranteId:string):{aLa
  return {aLaVista:suyas.slice(0,MAXIMO_A_LA_VISTA),resto:Math.max(0,suyas.length-MAXIMO_A_LA_VISTA)};
 }
 
+/** ¿Queda algo que mostrar en «Se viene», con sus ayudas? */
+export const haySeViene=(d?:{sugerencias:readonly unknown[];ayudas:readonly unknown[]})=>!!d&&d.sugerencias.length+d.ayudas.length>0;
+
 /** «Ahora no»: vuelve en 3 días, dos veces como máximo; a la tercera se descarta sola. */
 export function ahoraNo<T extends Guardada>(g:T,hoy:string):T{
  return g.vecesAplazada>=MAXIMO_AHORA_NO?{...g,estado:"descartada"}:{...g,estado:"aplazada",vecesAplazada:g.vecesAplazada+1,mostrarDesde:sumarDias(hoy,DIAS_AHORA_NO)};

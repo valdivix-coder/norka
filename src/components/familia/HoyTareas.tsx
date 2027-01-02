@@ -11,7 +11,10 @@ import { Boton } from "@/components/interfaz/Elementos";
 import { HojaInferior } from "@/components/interfaz/HojaInferior";
 import { FilaTarea } from "./FilaTarea";
 import { HojaPago } from "./PagoTarea";
+import { HojaProxima } from "./HojaProxima";
 import type { PagoRegistrado } from "@/core/usecases/pagos";
+import { crearProximaAccion } from "@/app/familia/ayudas-acciones";
+import { diaMes } from "@/core/usecases/plan-anticipacion";
 import { cambiarTareaAccion, type ResultadoCambio } from "@/app/familia/tareas-acciones";
 import { abierta, aplicarCambio, cambioInverso, CON_DESHACER, DURACION_DESHACER_MS, LARGO_TITULO, motivoInvalido,
   posponerAManana, type CambioTarea, type TareaHoy } from "@/core/usecases/cambiar-tarea";
@@ -22,7 +25,7 @@ import type { AmbitoEnHoy, HoyEnPantalla } from "@/lib/familia/hoy-presentacion"
 import type { TareaDelPeriodo } from "@/data/avance-supabase";
 import { sonar } from "@/data/sonidos";
 import { vibrar, vibrarDeshacer } from "@/data/haptica";
-import { interfaz as mi, avanceHoy as ma, hoyTareas as m, pagos as mp } from "@/mensajes/es-CL";
+import { interfaz as mi, avanceHoy as ma, hoyTareas as m, pagos as mp, proxima as mx } from "@/mensajes/es-CL";
 import s from "@/components/interfaz/interfaz.module.css";
 
 // 3.5 · Hoy (prompt maestro §6.3 y §8.1; guía 4.0 §2.5, §7.2–7.12, §9.2–9.6, §11.2).
@@ -32,7 +35,9 @@ import s from "@/components/interfaz/interfaz.module.css";
 
 /** Copia local de una tarea mientras el servidor no confirma: `pendientes` cambios sin respuesta. */
 type Local = { tarea: TareaHoy; pendientes: number; confirmada: number };
-type Envio = { id: string; cambio: CambioTarea; antes: TareaHoy };
+/** 5.6: `proxima` se crea después de guardar el cierre; sin `cambio`, la tarea ya estaba cerrada. */
+type Proxima = { id: string; fecha: string };
+type Envio = { id: string; cambio?: CambioTarea; antes: TareaHoy; proxima?: Proxima };
 type Pendiente = Envio & { reloj?: ReturnType<typeof setTimeout>; enviado: boolean };
 type Aviso = { texto: string; deshacer?: boolean; otraFecha?: boolean; reintentar?: Envio };
 type Hoja = { id: string; modo: "detalle" | "menu"; vista: "inicio" | "plazo" | "titulo"; posponiendo?: boolean };
@@ -63,6 +68,8 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias 
   const relojAviso = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   // 3.8: tarea cuya hoja de pago está abierta, y pagos anotados en esta visita (antes de recargar).
   const [pagando, ponerPagando] = useState<{ id: string; revision: number } | null>(null);
+  // 5.6: tarea recién cerrada que pregunta «¿Cuándo toca la próxima?».
+  const [siguiente, ponerSiguiente] = useState<{ tarea: TareaHoy; meses: number | null } | null>(null);
   const [anotados, ponerAnotados] = useState<PagoRegistrado[]>([]);
 
   const actualizar = useCallback((id: string, f: (l: Local | undefined) => Local | undefined) => {
@@ -111,6 +118,7 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias 
     const previa = colas.current.get(e.id) ?? Promise.resolve();
     const siguiente = previa.then(async () => {
       if (!enLinea()) { sinRed.current.push(e); mostrar({ texto: m.sinConexion }); return; }
+      if (!e.cambio) { await dejarProxima(e); return; }
       let r: ResultadoCambio;
       try { r = await cambiarTareaAccion(familiaId, cuentaId, { tareaId: e.id, revision: revisionDe(e.id), cambio: e.cambio }); }
       catch { r = { ok: false, motivo: "conexion" }; }
@@ -122,6 +130,7 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias 
           const pendientes = Math.max(0, (l?.pendientes ?? 1) - 1);
           return { tarea: pendientes === 0 ? r.tarea : l!.tarea, pendientes, confirmada: r.tarea.revision };
         });
+        if (e.proxima) await dejarProxima({ ...e, cambio: undefined });
         return;
       }
       if (r.motivo === "conexion" || r.motivo === "respuesta") {
@@ -139,6 +148,18 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias 
       if (r.motivo !== "plazo_obligatorio") { actualizar(e.id, () => undefined); router.refresh(); }
     });
     colas.current.set(e.id, siguiente);
+  }
+
+  async function dejarProxima(e: Envio) {
+    const p = e.proxima;
+    if (!p) return;
+    if (!enLinea()) { sinRed.current.push(e); mostrar({ texto: m.sinConexion }); return; }
+    const r = await crearProximaAccion(familiaId, cuentaId, { tareaId: e.id, ...p }).catch(() => ({ ok: false as const, motivo: "conexion" as const }));
+    if (r.ok) { revisiones.current.set(p.id, 0); router.refresh(); return; }
+    if (r.motivo === "sesion") { router.refresh(); return; }
+    if (r.motivo !== "conexion") { mostrar({ texto: m.noDisponible }); return; }
+    if (!enLinea()) { sinRed.current.push(e); mostrar({ texto: m.sinConexion }); }
+    else mostrar({ texto: m.errorGuardar, reintentar: e });
   }
 
   /** Envía ya lo que esperaba el cierre del aviso (otro aviso lo reemplaza, se sale de la pantalla o se oculta). */
@@ -177,11 +198,35 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias 
     actualizar(id, l => ({ tarea: nueva, pendientes: (l?.pendientes ?? 0) + 1, confirmada: l?.confirmada ?? -1 }));
     if (!CON_DESHACER.has(cambio.accion)) { enviar({ id, cambio, antes }); return; }
     soltarPendiente();
-    const p: Pendiente = { id, cambio, antes, enviado: false };
-    p.reloj = setTimeout(() => ultimas.current.soltarPendiente(), DURACION_DESHACER_MS);
-    pendiente.current = p;
+    const p = esperar({ id, cambio, antes });
+    const meses = cambio.accion === "hecha" ? datos.seguimiento?.[id] : undefined;
+    if (meses !== undefined) {
+      // Mientras la hoja está abierta, el cierre espera: «Deshacer» vale para las dos cosas.
+      clearTimeout(p.reloj);
+      mostrar(null);
+      ponerSiguiente({ tarea: antes, meses });
+      return;
+    }
     mostrar({ texto: cambio.accion === "hecha" ? m.quedoHecha(antes.titulo) : cambio.accion === "posponer" ? m.quedoPospuesta(antes.titulo) : m.quedoDescartada(antes.titulo),
       deshacer: true, otraFecha: cambio.accion === "posponer" });
+  }
+  function esperar(e: Envio): Pendiente {
+    const p: Pendiente = { ...e, enviado: false, reloj: setTimeout(() => ultimas.current.soltarPendiente(), DURACION_DESHACER_MS) };
+    pendiente.current = p;
+    return p;
+  }
+  /** 5.6: cierra la hoja, con la próxima fecha o sin ella, y recién ahí corre «Deshacer». */
+  function cerrarSiguiente(fecha: string | null) {
+    const x = siguiente, p = pendiente.current;
+    ponerSiguiente(null);
+    if (!x) return;
+    const proxima = fecha ? { id: crypto.randomUUID(), fecha } : undefined;
+    const sinEnviar = p && p.id === x.tarea.id && !p.enviado;
+    if (proxima) vibrar();
+    // El cierre ya se guardó (era un pago, o la app pasó a segundo plano) y no hay próxima: nada más que enviar.
+    if (!sinEnviar && !proxima) return;
+    esperar(sinEnviar ? { id: p.id, cambio: p.cambio, antes: p.antes, proxima } : { id: x.tarea.id, antes: x.tarea, proxima });
+    mostrar({ texto: fecha ? mx.quedo(x.tarea.titulo, diaMes(fecha)) : m.quedoHecha(x.tarea.titulo), deshacer: true });
   }
   function hecho(id: string, conSalida = true) {
     const t = porId.get(id);
@@ -221,6 +266,8 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias 
     }
     actualizar(id, () => ({ tarea: r.tarea, pendientes: 0, confirmada: r.tarea.revision }));
     mostrar({ texto: mp.pagado(r.tarea.titulo) });
+    const meses = datos.seguimiento?.[id];
+    if (meses !== undefined) ponerSiguiente({ tarea: r.tarea, meses });
     router.refresh();
   }
   function posponer(id: string) { const t = porId.get(id); if (t) cambiar(id, posponerAManana(t, hoy)); }
@@ -231,6 +278,13 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias 
     pendiente.current = null;
     vibrarDeshacer(); sonar("deshacer");
     ponerSaliendo(prev => { const n = new Map(prev); n.delete(p.id); return n; });
+    if (p.proxima && p.enviado) {
+      // La próxima ya salió: se descarta después de creada.
+      const { id, fecha } = p.proxima;
+      colas.current.set(id, colas.current.get(p.id) ?? Promise.resolve());
+      enviar({ id, cambio: { accion: "descartar" }, antes: { ...p.antes, id, estado: "pendiente", plazo_fecha: fecha, plazo_hora: null, revision: 0 } });
+    }
+    if (!p.cambio) { mostrar(null); return; }
     if (!p.enviado) actualizar(p.id, l => l ? { ...l, tarea: p.antes, pendientes: Math.max(0, l.pendientes - 1) } : undefined);
     else {
       // Ya salió al servidor: se pide lo inverso, en orden, tras la primera respuesta.
@@ -373,6 +427,7 @@ export function HoyTareas({ datos, familiaId, intermedio, vacio, conSugerencias 
       return t && f ? <HojaPago key={pagando.id} familiaId={familiaId} cuentaId={cuentaId} tarea={{ ...t, revision: pagando.revision }} ficha={f}
         pagos={[...anotados.filter(a => !guardados.some(g => g.id === a.id)), ...guardados]} integrantes={datos.integrantes} yo={yo} cerrar={() => ponerPagando(null)} alPagar={pagado} /> : null;
     })()}
+    {siguiente && <HojaProxima hoy={hoy} meses={siguiente.meses} elegir={cerrarSiguiente} cerrar={() => cerrarSiguiente(null)} />}
     {aviso && <div className={`${s.aviso} ${s.avisoDeshacer}`} role="status" aria-live="polite" data-aviso-hoy="">
       <span>{aviso.texto}</span>
       <span className={s.avisoAcciones}>

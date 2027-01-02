@@ -16,7 +16,7 @@ remo ayuda a que una familia reparta mejor lo que hay que hacer, sin tomar parti
 
 | Frente | Estado |
 |---|---|
-| Producto | **40 de 91 tareas.** Fases 1 a 4 aprobadas. Fase 5 en curso: bloque A, las fechas |
+| Producto | **44 de 91 tareas.** Fases 1 a 4 aprobadas. Fase 5 en curso: construidas 5.1 a 5.7 |
 | Entender lo dictado | **47 %** oficial, 12 de 30 hitos. El examen espera 25 frases de cada adulto |
 | Sugerencias | **0 de 100** en su escala propia, aún sin aprobar. Existe una sola sugerencia, de traspaso |
 | Cierre del mes | Diseñado; el mar y el enfoque, aprobados. Sin construir |
